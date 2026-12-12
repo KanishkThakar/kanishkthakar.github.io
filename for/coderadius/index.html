@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cr doctor is in the docs, not in the release · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The docs teach cr doctor 20 times. The build you install has no cr doctor. The fix, and a working demo for the Engineer, CLI and developer tools role at CodeRadius. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="The docs teach cr doctor 20 times. The build you install has no cr doctor.">
+<meta property="og:description" content="The docs teach cr doctor 20 times. The build you install has no cr doctor. The fix, and a working demo for the Engineer, CLI and developer tools role at CodeRadius. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#09090b;--surface:#16161a;--text:#fafafa;--muted:#a1a1aa;--line:#1d1e20;--primary:#5eead4;--onPrimary:#09090b;--accent:#2dd4bf;--radius:8px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/coderadius/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/coderadius/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="cr doctor is in the docs, not in the release · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The docs teach cr doctor 20 times. The build you install has no cr doctor. The fix, and a working demo for the Engineer, CLI and developer tools role at CodeRadius. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → CodeRadius</span><span>Engineer, CLI and developer tools · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Run one command and you get an HTML file with your entire system inside it.”<cite>— <a href="https://coderadius.ai/" rel="noopener nofollow" target="_blank">CodeRadius homepage, read 13 Dec 2026</a></cite></blockquote>
+<h1>The docs teach cr doctor 20 times. The build you install has no cr doctor.</h1>
+<p class="lede">On 13 Dec 2026 I compared the 32 docs pages on coderadius.ai/docs with the CLI that npm install -g coderadius and install.sh actually install. Both resolve to v0.1.0, the only release (6 Jul 2026). cr doctor was added on 8 Jul, when cr review was renamed, so 5 docs pages mention a command the installed binary does not register, 20 times. The 18 commits since the tag are all docs, chore or refactor, which release-please does not release on, so the gap does not close by itself. Below: a tested check that catches this in CI, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the docs-vs-release check</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · npm registry</div><div>coderadius has one version, 0.1.0, published 2026-07-06T13:10Z; its bin/cr.js launches the prebuilt @coderadius/cli-&lt;platform&gt; 0.1.0 binary.</div><a href="https://www.npmjs.com/package/coderadius" rel="noopener nofollow" target="_blank">https://www.npmjs.com/package/coderadius</a></li><li><div class="meta">13 Dec 2026 · GitHub releases</div><div>Latest (and only) release is v0.1.0, 2026-07-06. scripts/install.sh downloads the latest release unless CR_VERSION is set.</div><a href="https://github.com/coderadius-ai/coderadius/releases" rel="noopener nofollow" target="_blank">https://github.com/coderadius-ai/coderadius/releases</a></li><li><div class="meta">8 Jul 2026 · commit f197102</div><div>&quot;refactor: Rename `cr review pending` to `cr doctor`&quot;: adds src/cli/commands/doctor.ts, removes review.ts. At tag v0.1.0, src/cli/index.ts registers review and no doctor.</div><a href="https://github.com/coderadius-ai/coderadius/commit/f197102" rel="noopener nofollow" target="_blank">https://github.com/coderadius-ai/coderadius/commit/f197102</a></li><li><div class="meta">13 Dec 2026 · Live docs</div><div>&quot;cr doctor&quot; appears 20 times on 5 pages: CLI Commands 5, Grounding (guide) 6, Grounding (architecture) 6, coderadius.yaml 2, System Architecture 1. &quot;review pending&quot; appears 0 times.</div><a href="https://coderadius.ai/docs/guide/cli-commands/" rel="noopener nofollow" target="_blank">https://coderadius.ai/docs/guide/cli-commands/</a></li><li><div class="meta">13 Dec 2026 · Commits since v0.1.0</div><div>18 commits on main (15 docs, 2 chore, 1 refactor), 0 of the types release-please releases on. release.yml publishes npm only when a release-please PR is merged. CHANGELOG [Unreleased] is empty.</div><a href="https://github.com/coderadius-ai/coderadius/compare/v0.1.0...main" rel="noopener nofollow" target="_blank">https://github.com/coderadius-ai/coderadius/compare/v0.1.0...main</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Docs from main, binary from July.</h2><p>The live docs match main, which now has cr doctor: the shared-database suggestions plus the pending-review queue. Anyone who installs with npm or the curl installer gets v0.1.0, where the same job is cr review, so the commands on the CLI Commands and Grounding pages do not exist in their binary.</p><p>main also dropped review without a hidden alias, though index.ts keeps sync, eval and others as legacy aliases &quot;so existing CI pipelines, docs, and muscle-memory don&#x27;t break&quot;.</p><p>The README says the project is in maintenance mode with no planned release, so this matters for every new reader of the docs. I read the source, docs and registry metadata; I did not install or run the CLI.</p><div class="tablewrap"><table><thead><tr><th scope="col">Docs page</th><th scope="col">&quot;cr doctor&quot; mentions</th></tr></thead><tbody><tr><td>guide/cli-commands</td><td>5</td></tr><tr><td>guide/grounding</td><td>6</td></tr><tr><td>architecture/grounding</td><td>6</td></tr><tr><td>guide/coderadius-yaml</td><td>2</td></tr><tr><td>architecture/architecture</td><td>1</td></tr><tr><td>Total, 5 of 32 pages</td><td>20</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Check the docs against the tag that ships.</h2><p>drift_check.py reads the top-level commands a release registers in src/cli/index.ts, collects every `cr &lt;command&gt;` in code blocks and inline code across docs/*.md, and exits 1 when the docs teach one the release lacks. It also says whether release-please would release on the commits since the tag.</p><p>On v0.1.0 it reports cr doctor, 20 mentions on 5 pages, and 0 releasable commits of 18; on main it reports nothing, so no false positives. Two small changes close the gap: keep review as a hidden alias of doctor, and land it as fix(cli): or with a Release-As: 0.1.1 footer so release-please cuts the release and release.yml publishes npm. 10 tests, Python 3 standard library, on the real files copied from GitHub.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Docs vs released CLI: which `cr &lt;command&gt;` the docs teach that the shipped binary does not have.
+
+CodeRadius docs (docs/*.md on main, mirrored at coderadius.ai/docs) are built from main, but
+`npm install -g coderadius` and scripts/install.sh both install the latest GitHub release.
+This check reads the top-level commands registered in src/cli/index.ts at a release tag,
+collects every `cr &lt;command&gt;` written in the docs, and lists the ones the release lacks.
+It also says whether release-please would cut a release from the commits since that tag.
+
+  python3 drift_check.py data/index_v0.1.0.ts data/docs data/commits_since_v0.1.0.tsv
+Exit 1 when the docs teach a command the release does not have (fit for a CI step).
+&quot;&quot;&quot;
+import pathlib, re, sys
+
+ARRAY = re.compile(r&quot;const\s+[A-Z_]+_COMMANDS\s*=\s*\[([^\]]*)\]&quot;)
+TOP = re.compile(r&quot;program\.command\(\s*&#x27;([a-z][a-z-]*)&#x27;&quot;)
+MENTION = re.compile(r&quot;(?&lt;![\w/.-])cr\s+([a-z][a-z-]+)&quot;)
+# release-please (node) opens a release PR only for these conventional-commit types, or a breaking change.
+RELEASABLE = {&quot;feat&quot;, &quot;fix&quot;, &quot;perf&quot;, &quot;revert&quot;, &quot;deps&quot;}
+CC = re.compile(r&quot;^(?P&lt;type&gt;[a-z]+)(?:\((?P&lt;scope&gt;[^)]*)\))?(?P&lt;bang&gt;!)?:&quot;)
+
+
+def released_commands(index_ts: str) -&gt; set:
+    cmds = set(TOP.findall(index_ts))
+    for body in ARRAY.findall(index_ts):
+        cmds |= set(re.findall(r&quot;&#x27;([a-z][a-z-]*)&#x27;&quot;, body))
+    return cmds
+
+
+def doc_mentions(md: str) -&gt; list:
+    &quot;&quot;&quot;`cr &lt;command&gt;` inside code (fenced blocks and inline backticks) only, so prose like &#x27;cr is&#x27; is skipped.&quot;&quot;&quot;
+    code = re.findall(r&quot;```.*?```&quot;, md, flags=re.S) + re.findall(r&quot;`[^`\n]+`&quot;, re.sub(r&quot;```.*?```&quot;, &quot;&quot;, md, flags=re.S))
+    out = []
+    for chunk in code:
+        out += MENTION.findall(chunk)
+    return out
+
+
+def drift(index_ts: str, docs: dict) -&gt; dict:
+    &quot;&quot;&quot;{command: {page: count}} for commands in the docs that the release does not register.&quot;&quot;&quot;
+    have = released_commands(index_ts)
+    missing = {}
+    for page, md in sorted(docs.items()):
+        for cmd in doc_mentions(md):
+            if cmd not in have:
+                missing.setdefault(cmd, {}).setdefault(page, 0)
+                missing[cmd][page] += 1
+    return missing
+
+
+def releasable(subjects: list) -&gt; list:
+    &quot;&quot;&quot;Commit subjects release-please would count; an empty list means no release PR is opened.&quot;&quot;&quot;
+    hits = []
+    for s in subjects:
+        m = CC.match(s)
+        if m and (m.group(&quot;type&quot;) in RELEASABLE or m.group(&quot;bang&quot;)):
+            hits.append(s)
+        elif &quot;BREAKING CHANGE&quot; in s:
+            hits.append(s)
+    return hits
+
+
+def main(argv):
+    index_ts = pathlib.Path(argv[1]).read_text()
+    docs = {p.name: p.read_text() for p in pathlib.Path(argv[2]).glob(&quot;*.md&quot;)}
+    found = drift(index_ts, docs)
+    for cmd, pages in found.items():
+        print(f&quot;cr {cmd}: {sum(pages.values())} mentions on {len(pages)} pages, not in this release&quot;)
+        for page, n in pages.items():
+            print(f&quot;  {page}: {n}&quot;)
+    if len(argv) &gt; 3:
+        subjects = [l.split(&quot;\t&quot;)[2] for l in pathlib.Path(argv[3]).read_text().splitlines() if l.count(&quot;\t&quot;) &gt;= 2]
+        rel = releasable(subjects)
+        print(f&quot;{len(subjects)} commits since the tag, {len(rel)} release-please would release on&quot;)
+    return 1 if found else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_18_commits_none_releasable (__main__.RealRepo.test_18_commits_none_releasable) ... ok
+test_33_doc_pages_read (__main__.RealRepo.test_33_doc_pages_read) ... ok
+test_docs_teach_doctor_20_times_on_5_pages (__main__.RealRepo.test_docs_teach_doctor_20_times_on_5_pages) ... ok
+test_main_has_doctor (__main__.RealRepo.test_main_has_doctor) ... ok
+test_no_drift_against_main (__main__.RealRepo.test_no_drift_against_main) ... ok
+test_v010_has_review_not_doctor (__main__.RealRepo.test_v010_has_review_not_doctor) ... ok
+test_arrays_and_program_commands (__main__.Rules.test_arrays_and_program_commands) ... ok
+test_flags_are_not_commands (__main__.Rules.test_flags_are_not_commands) ... ok
+test_mentions_only_in_code (__main__.Rules.test_mentions_only_in_code) ... ok
+test_releasable_types (__main__.Rules.test_releasable_types) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK
+cr doctor: 20 mentions on 5 pages, not in this release
+  architecture__architecture.md: 1
+  architecture__grounding.md: 6
+  guide__cli-commands.md: 5
+  guide__coderadius-yaml.md: 2
+  guide__grounding.md: 6
+18 commits since the tag, 0 release-please would release on
+</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_drift_check.py &amp;&amp; python3 drift_check.py data/index_v0.1.0.ts data/docs data/commits_since_v0.1.0.tsv</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick a build, see what it has.</h2><p>Runs in your browser, nothing is sent anywhere. It holds the command lists from v0.1.0 and main and the 18 commit subjects since the tag.</p><div class="demo"><div id="crd">
+<p><b>Does the release you install have the command the docs teach?</b> Pick the build, edit the commands, and each line is checked against the top-level commands registered in that ref's <code>src/cli/index.ts</code> (copied from GitHub on 13 Dec 2026). Nothing is sent anywhere.</p>
+<label>Build to check against
+<select id="crRef"><option value="v010">v0.1.0, what npm and install.sh give you (6 Jul 2026)</option><option value="main">main, what the docs describe (18 commits later)</option></select></label>
+<label style="display:block;margin-top:12px">Commands from the docs, one per line
+<textarea id="crIn" rows="7" spellcheck="false"># from docs/guide/cli-commands.md (main)
+cr analyze
+cr doctor
+cr doctor --label MessageChannel
+cr doctor --quality-at-least medium --source llm
+cr blast main
+cr review pending</textarea></label>
+<div id="crOut" style="margin-top:12px;font-family:var(--mono);font-size:14px"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+<p><b>Will release-please cut a release from these commits?</b> These are the 18 commit subjects on main since v0.1.0. release-please (node) only releases on feat, fix, perf, revert, deps or a breaking change. Add a line such as <code>fix(cli): ship cr doctor</code> and check again.</p>
+<textarea id="crCm" rows="8" spellcheck="false">docs: blast-radius demo GIF in the README (VHS tape included for re-recording)
+chore(deps): reconcile bun.lock with the merged dependency bumps
+docs: tighter demo GIF (auto-discovery analyze, full one-line diff, faster pacing)
+docs: update blast-radius demo GIF and tape
+docs: 12-second demo GIF cut (diff + blast only, bigger type, mobile-legible)
+docs: demo GIF with analyze scene restored, no wrapped lines (1200x700 @18)
+docs: enterprise README header (SVG logo, centered hero, badge row, no emoji)
+docs: README doc links point at the site, drop redundant title prefix
+docs: update tables and remove redundant emojis
+docs: remove emoji and stray dashes from all doc pages
+docs(mcp): disambiguate setup vs detected-files, per-client path table, Claude Code manual command
+docs: add og.png
+docs: single teal logo readable on both GitHub themes
+docs: white logo on dark rounded tile (works on both GitHub themes)
+refactor: Rename `cr review pending` to `cr doctor`
+docs: Improve `coderadius.yaml` and `cr doctor` explanation
+chore: remove Dependabot config (project in maintenance mode)
+docs: mark project as in maintenance mode in README</textarea>
+<p><button type="button" id="crGo">Check commits</button></p>
+<div id="crRel" style="font-family:var(--mono);font-size:14px"></div>
+</div>
+<script>
+(function(){
+var REF={"v010": ["analyze", "ask", "blast", "chat", "completion", "config", "doc", "docs", "down", "drift", "eval", "init", "mcp", "policy", "prune", "review", "start", "state", "stop", "sync", "team-alias", "ui", "up", "validate"], "main": ["analyze", "ask", "blast", "chat", "completion", "config", "doc", "docs", "doctor", "down", "drift", "eval", "init", "mcp", "policy", "prune", "start", "state", "stop", "sync", "team-alias", "ui", "up", "validate"]};
+var REL={feat:1,fix:1,perf:1,revert:1,deps:1};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function check(){
+  var have=REF[$('crRef').value], ok=0, bad=0, out=[];
+  $('crIn').value.split('\n').forEach(function(l){
+    var m=l.match(/(?:^|\s)cr\s+([a-z][a-z-]+)/); if(!m||/^\s*#/.test(l)) return;
+    var hit=have.indexOf(m[1])>=0; hit?ok++:bad++;
+    out.push('<div>'+(hit?'<span class="pass">has it</span>':'<span style="color:#f87171;font-weight:600">missing</span>')+' &nbsp;'+esc(l.trim())+'</div>');
+  });
+  $('crOut').innerHTML=out.join('')+'<div style="margin-top:8px;color:var(--muted)">'+ok+' found, '+bad+' missing in '+($('crRef').value=='v010'?'v0.1.0':'main')+'</div>';
+}
+function rel(){
+  var lines=$('crCm').value.split('\n').filter(function(x){return x.trim()}), hits=[];
+  lines.forEach(function(s){var m=s.trim().match(/^([a-z]+)(?:\(([^)]*)\))?(!)?:/); if((m&&(REL[m[1]]||m[3]))||/BREAKING CHANGE/.test(s)) hits.push(s.trim());});
+  $('crRel').innerHTML=lines.length+' commits, '+hits.length+' releasable. '+(hits.length?'<span class="pass">release-please opens a release PR.</span><br>'+hits.map(esc).join('<br>'):'<span style="color:#fbbf24">No release PR: npm stays on v0.1.0.</span>');
+}
+$('crRef').addEventListener('change',check); $('crIn').addEventListener('input',check); $('crGo').addEventListener('click',rel);
+check(); rel();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, CLI and developer tools · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>A graph your agents read over MCP</h3><p>Human Graph, my voice-agent project, connects speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions. I use Claude Code, Cursor and Codex daily.</p></div><div class="card"><h3>Deterministic checks around LLM output</h3><p>Your pipeline refuses edges it cannot prove. My exam timetable generator pairs a CP-SAT solver with an independent validator, and my OCR screening pipelines keep confidence and image-region evidence for human review.</p></div><div class="card"><h3>Source-linked evidence</h3><p>In research I built source-linked extraction and evidence-review workflows for takeover documents and assembled 1,100 source-linked evidence entries across five issuers, the same idea as your grounding tiers.</p></div><div class="card"><h3>TypeScript and Python across the stack</h3><p>I write TypeScript, Python and SQL and have built on FastAPI, Next.js, React and Expo / React Native, with Docker and PostgreSQL, so a polyglot parser plugin or a dashboard fix is familiar work.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours that overlap Italy, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the check in CI and a v0.1.1 on npm that matches the docs?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, CLI and developer tools%20at%20CodeRadius">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_CodeRadius_Engineer_CLI_and_Developer_Tools.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with CodeRadius. Colours and type follow <a href="https://coderadius.ai/" rel="noopener nofollow">CodeRadius’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
