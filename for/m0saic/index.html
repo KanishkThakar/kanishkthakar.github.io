@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>m0saic can burn captions but not write them · a job sample by Kanishk Thakar</title>
+<meta name="description" content="59 templates. None writes captions from speech. The fix, and a working demo for the Engineer, templates and media pipelines role at m0saic. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050314">
+<meta property="og:title" content="59 templates. None writes captions from speech.">
+<meta property="og:description" content="59 templates. None writes captions from speech. The fix, and a working demo for the Engineer, templates and media pipelines role at m0saic. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#050314;--surface:#0d0b1f;--text:#d4d4d8;--muted:#6d6d84;--line:#1f1e30;--primary:#ef7525;--onPrimary:#050314;--accent:#ff9d66;--radius:6px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/m0saic/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/m0saic/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="m0saic can burn captions but not write them · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="59 templates. None writes captions from speech. The fix, and a working demo for the Engineer, templates and media pipelines role at m0saic. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → m0saic</span><span>Engineer, templates and media pipelines · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Reads subtitle cues from an MKV/MP4&#x27;s embedded subtitle stream (text-based codecs) and burns them onto the video as m0saic text overlays.”<cite>— <a href="https://m0saic.io/llms-full.txt" rel="noopener nofollow" target="_blank">m0saic, Subtitle Burn (@m0saic/media/subtitle-burn/v2), llms-full.txt, read 13 Dec 2026</a></cite></blockquote>
+<h1>59 templates. None writes captions from speech.</h1>
+<p class="lede">On 13 Dec 2026 I read all 59 templates in m0saic&#x27;s llms-full.txt (44 built-in, 15 community). Three put timed words on video: Subtitle Burn needs a subtitle track already inside the file, Dual Subtitles works from subtitles you supply, and Lyric Video has you tap lyrics in time by hand. A creator&#x27;s talking-head MP4 has no subtitle track, so the most common caption job has no path. Below: a tested script that adds that track from the speech, so Subtitle Burn works unchanged, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the cue builder</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · llms-full.txt</div><div>59 template sections (#### headings): 44 @m0saic built-ins and 15 community templates. Searched for transcribe, whisper, speech, srt, vtt: no template that takes speech and writes cues.</div><a href="https://m0saic.io/llms-full.txt" rel="noopener nofollow" target="_blank">https://m0saic.io/llms-full.txt</a></li><li><div class="meta">13 Dec 2026 · Subtitle Burn v2 source</div><div>Cues come from ffprobe of an embedded track (&quot;Source cues come from ffprobe in source-time&quot;); the test fixture is a mov_text stream tagged eng. No props for a sidecar .srt or for audio.</div><a href="https://github.com/m0saic-project/m0saic-packages/tree/main/packages/templates/src/m0saic/media/subtitle-burn/v2" rel="noopener nofollow" target="_blank">https://github.com/m0saic-project/m0saic-packages/tree/main/packages/templates/src/m0saic/media/subtitle-burn/v2</a></li><li><div class="meta">13 Dec 2026 · community templates</div><div>Dual Subtitles burns target and native subtitles; Lyric Video: &quot;Paste lyrics, tap them in time to your song&quot;. Both start from words someone already has.</div><a href="https://github.com/m0saic-project/m0saic-community-templates" rel="noopener nofollow" target="_blank">https://github.com/m0saic-project/m0saic-community-templates</a></li><li><div class="meta">13 Dec 2026 · my run</div><div>67 s talking-head MP4 with no subtitle stream -&gt; Whisper base word timestamps -&gt; 23 cues -&gt; mov_text track tagged eng; ffprobe sees it, ffmpeg reads back all 23 cues, video stream copied (1743 frames).</div><a href="https://github.com/openai/whisper" rel="noopener nofollow" target="_blank">https://github.com/openai/whisper</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Burn yes, write no.</h2><p>m0saic already does the hard half well: Subtitle Burn re-wraps long cues to the frame and steps the font down rather than lose words, and clips and offsets cues to a window. What it reads is a text subtitle stream inside the MP4 or MKV.</p><p>Short-form creators mostly start from a phone or camera file with speech and no subtitles at all. For them the template renders a pass-through (&quot;no subtitle track&quot; is a named test case in subtitle-burn.test.ts) and the captions step happens in another tool.</p><p>I did not run the m0saic CLI or install the npm package; everything about the templates here comes from llms-full.txt and the public template source on GitHub.</p><div class="tablewrap"><table><thead><tr><th scope="col">Template</th><th scope="col">Where the words come from</th><th scope="col">Works on a raw talking-head MP4?</th></tr></thead><tbody><tr><td>Subtitle Burn v2</td><td>Embedded text subtitle stream (ffprobe)</td><td>No, pass-through</td></tr><tr><td>Dual Subtitles v1 (community)</td><td>Two subtitle tracks you provide (embedded, or external .srt/.ass)</td><td>No</td></tr><tr><td>Lyric Video v1 (community)</td><td>Lyrics you paste and tap in time</td><td>No</td></tr><tr><td>Narrated Chapters v2</td><td>narrationText you write in story.json</td><td>Not a captions template</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Write the subtitle track first, then burn it.</h2><p>captions_from_speech.py takes the MP4, gets word timestamps from Whisper, cuts cues at pauses and sentence ends with at most 2 balanced lines of 42 characters and 7 seconds, and writes an SRT, a cues.json in Subtitle Burn&#x27;s {startMs, endMs, text} shape, and a copy of the MP4 with a mov_text track tagged by language. Video and audio are stream-copied, so nothing is re-encoded.</p><p>That output is what Subtitle Burn already reads, and the SRT can also go to Dual Subtitles, which accepts external .srt files, so no engine change is needed. The same cue builder could become a template step that publishes cues as a MosaicDataSource. 19 tests: 13 rule tests and an end-to-end run on a 67-second clip with Whisper base (mlx, Apple Silicon), ffmpeg and ffprobe 9.0.2.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Captions for a talking-head video that has no subtitle track, in the shape Subtitle Burn reads.
+
+m0saic&#x27;s @m0saic/media/subtitle-burn/v2 burns cues from a video&#x27;s *embedded* text subtitle stream.
+A creator&#x27;s raw MP4 has none. This script writes one from the speech:
+
+  python3 captions_from_speech.py talk.mp4 -o talk.captioned.mp4      # Whisper -&gt; cues -&gt; SRT -&gt; mov_text track
+  m0saic make @m0saic/media/subtitle-burn/v2 --props &#x27;{&quot;sourceId&quot;:&quot;...&quot;}&#x27; -o out.mp4   # unchanged template
+
+Steps: Whisper word timestamps (mlx_whisper here; any ASR with word times works) -&gt; cues cut at
+pauses and sentence ends, at most 2 lines of 42 characters and 7 seconds each -&gt; talk.srt and
+talk.cues.json ({startMs, endMs, text}, the fields MosaicSubtitleCue uses) -&gt; ffmpeg copies the
+video and audio untouched and adds the SRT as a mov_text track tagged with the language.
+&quot;&quot;&quot;
+import argparse, json, pathlib, re, subprocess
+
+MAX_CHARS, MAX_LINES, MAX_DUR, MIN_DUR, PAUSE = 42, 2, 7.0, 1.0, 0.4
+END = re.compile(r&quot;[.!?।]$&quot;)
+SOFT = re.compile(r&quot;[,;:]$&quot;)
+
+
+def wrap(words, width=MAX_CHARS):
+    &quot;&quot;&quot;Greedy wrap into lines of at most `width` characters (a single longer word gets its own line).&quot;&quot;&quot;
+    lines, cur = [], &quot;&quot;
+    for w in words:
+        if cur and len(cur) + 1 + len(w) &gt; width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f&quot;{cur} {w}&quot; if cur else w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def balanced(words, width=MAX_CHARS):
+    &quot;&quot;&quot;Two lines of similar length read better than one full line and a stub.&quot;&quot;&quot;
+    lines = wrap(words, width)
+    if len(lines) != 2:
+        return lines
+    best = lines
+    for i in range(1, len(words)):
+        a, b = &quot; &quot;.join(words[:i]), &quot; &quot;.join(words[i:])
+        if len(a) &lt;= width and len(b) &lt;= width and abs(len(a) - len(b)) &lt; abs(len(best[0]) - len(best[1])):
+            best = [a, b]
+    return best
+
+
+def segment(words, max_chars=MAX_CHARS, max_lines=MAX_LINES, max_dur=MAX_DUR, pause=PAUSE):
+    &quot;&quot;&quot;words: [{&quot;word&quot;, &quot;start&quot;, &quot;end&quot;}] in seconds -&gt; cues [{&quot;startMs&quot;, &quot;endMs&quot;, &quot;text&quot;}].&quot;&quot;&quot;
+    words = [dict(w, word=w[&quot;word&quot;].strip()) for w in words if w[&quot;word&quot;].strip()]
+    cues, cur = [], []
+
+    def flush():
+        if cur:
+            cues.append({&quot;startMs&quot;: round(cur[0][&quot;start&quot;] * 1000), &quot;endMs&quot;: round(cur[-1][&quot;end&quot;] * 1000),
+                         &quot;text&quot;: &quot;\n&quot;.join(balanced([w[&quot;word&quot;] for w in cur], max_chars))})
+            cur.clear()
+
+    for i, w in enumerate(words):
+        if cur:
+            trial = [x[&quot;word&quot;] for x in cur] + [w[&quot;word&quot;]]
+            too_long = len(wrap(trial, max_chars)) &gt; max_lines
+            too_slow = w[&quot;end&quot;] - cur[0][&quot;start&quot;] &gt; max_dur
+            gap = w[&quot;start&quot;] - cur[-1][&quot;end&quot;] &gt;= pause
+            # a comma is a good place to break once the cue already holds a full line
+            soft = SOFT.search(cur[-1][&quot;word&quot;]) and len(&quot; &quot;.join(x[&quot;word&quot;] for x in cur)) &gt;= max_chars
+            if too_long or too_slow or gap or soft:
+                flush()
+        cur.append(w)
+        if END.search(w[&quot;word&quot;]):
+            flush()
+    flush()
+    # never overlap; stretch very short cues into the silence after them so they can be read
+    for a, b in zip(cues, cues[1:] + [None]):
+        limit = b[&quot;startMs&quot;] if b else a[&quot;endMs&quot;] + 1000
+        if a[&quot;endMs&quot;] - a[&quot;startMs&quot;] &lt; MIN_DUR * 1000:
+            a[&quot;endMs&quot;] = min(limit, a[&quot;startMs&quot;] + round(MIN_DUR * 1000))
+        a[&quot;endMs&quot;] = min(a[&quot;endMs&quot;], limit)
+    return cues
+
+
+def ts(ms):
+    h, ms = divmod(ms, 3_600_000)
+    m, ms = divmod(ms, 60_000)
+    s, ms = divmod(ms, 1000)
+    return f&quot;{h:02d}:{m:02d}:{s:02d},{ms:03d}&quot;
+
+
+def to_srt(cues):
+    return &quot;&quot;.join(f&quot;{i}\n{ts(c[&#x27;startMs&#x27;])} --&gt; {ts(c[&#x27;endMs&#x27;])}\n{c[&#x27;text&#x27;]}\n\n&quot; for i, c in enumerate(cues, 1))
+
+
+def transcribe(media, model=&quot;mlx-community/whisper-base-mlx&quot;, language=None):
+    import mlx_whisper  # pip install mlx-whisper (Apple Silicon); swap for faster-whisper elsewhere
+    r = mlx_whisper.transcribe(str(media), path_or_hf_repo=model, word_timestamps=True, language=language)
+    return [w for seg in r[&quot;segments&quot;] for w in seg.get(&quot;words&quot;, [])], r.get(&quot;language&quot;, &quot;en&quot;)
+
+
+ISO3 = {&quot;en&quot;: &quot;eng&quot;, &quot;hi&quot;: &quot;hin&quot;, &quot;gu&quot;: &quot;guj&quot;, &quot;es&quot;: &quot;spa&quot;, &quot;fr&quot;: &quot;fra&quot;, &quot;de&quot;: &quot;deu&quot;, &quot;pt&quot;: &quot;por&quot;, &quot;ja&quot;: &quot;jpn&quot;}
+
+
+def mux(video, srt, out, lang=&quot;en&quot;):
+    &quot;&quot;&quot;Copy video and audio as they are, add the SRT as an MP4 text track (mov_text).&quot;&quot;&quot;
+    subprocess.run([&quot;ffmpeg&quot;, &quot;-loglevel&quot;, &quot;error&quot;, &quot;-y&quot;, &quot;-i&quot;, str(video), &quot;-i&quot;, str(srt),
+                    &quot;-map&quot;, &quot;0:v&quot;, &quot;-map&quot;, &quot;0:a?&quot;, &quot;-map&quot;, &quot;1:0&quot;, &quot;-c:v&quot;, &quot;copy&quot;, &quot;-c:a&quot;, &quot;copy&quot;,
+                    &quot;-c:s&quot;, &quot;mov_text&quot;, &quot;-metadata:s:s:0&quot;, f&quot;language={ISO3.get(lang, lang)}&quot;,
+                    &quot;-disposition:s:0&quot;, &quot;default&quot;, str(out)], check=True)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split(&quot;\n&quot;)[0])
+    ap.add_argument(&quot;video&quot;)
+    ap.add_argument(&quot;-o&quot;, &quot;--out&quot;)
+    ap.add_argument(&quot;--model&quot;, default=&quot;mlx-community/whisper-base-mlx&quot;)
+    ap.add_argument(&quot;--language&quot;)
+    a = ap.parse_args()
+    v = pathlib.Path(a.video)
+    words, lang = transcribe(v, a.model, a.language)
+    cues = segment(words)
+    srt = v.with_suffix(&quot;.srt&quot;)
+    srt.write_text(to_srt(cues), encoding=&quot;utf-8&quot;)
+    v.with_suffix(&quot;.cues.json&quot;).write_text(json.dumps(cues, ensure_ascii=False, indent=1), encoding=&quot;utf-8&quot;)
+    out = pathlib.Path(a.out or v.with_name(v.stem + &quot;.captioned.mp4&quot;))
+    mux(v, srt, out, lang)
+    print(f&quot;{len(cues)} cues, language {lang} -&gt; {srt.name}, {out.name}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS every line fits 42 characters  (longest 37)
+PASS at most 2 lines per cue
+PASS no cue longer than 7 s  (longest 4.75 s)
+PASS cues never overlap
+PASS no word lost, added or reordered
+PASS a sentence end closes the cue  (3 cues)
+PASS a 1.2 s pause starts a new cue  ([&quot;so we went to the studio&quot;, &quot;and then nothing worked at all&quot;])
+PASS a one-word cue is held for at least 1 s  (1000 ms)
+PASS but not into the next cue
+PASS two lines are balanced, not a full line and a stub  (40+32 chars -&gt; 37+35)
+PASS SRT timestamps
+PASS SRT block format
+PASS Hindi danda ends a cue
+PASS input has no subtitle stream (what a creator&#x27;s MP4 looks like)
+PASS Whisper base word timestamps -&gt; cues  (197 words, 23 cues, language en)
+PASS real speech: lines &lt;= 42, &lt;= 2 lines, &lt;= 7 s, no overlap, all words  (longest line 42, longest cue 4.34 s)
+PASS output has one mov_text track tagged eng  (stream 2 mov_text)
+PASS video stream copied, not re-encoded  (1743 frames)
+PASS the embedded track reads back with every cue  (23 cues)
+pass 19, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 captions_from_speech.py talk.mp4 -o talk.captioned.mp4
+ffprobe -v error -select_streams s -show_entries stream=codec_name:stream_tags=language talk.captioned.mp4
+# codec_name=mov_text  TAG:language=eng   -&gt; then @m0saic/media/subtitle-burn/v2 with that file</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Build the cues, scrub the frame.</h2><p>Runs in your browser, nothing is sent anywhere. It holds the word timings from my test clip; move the limits and the cues, the SRT and the 16:9 or 9:16 preview update.</p><div class="demo"><div id="cp">
+<p><b>Speech in, Subtitle Burn cues out.</b> These are the 196 Whisper base word timings from my 67-second test clip (Sun Tzu, read by a synthetic voice). Change the limits and the cues are rebuilt here the way captions_from_speech.py builds them; drag the time to see what Subtitle Burn would draw.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+<label>Characters per line <span id="cpCv"></span><input id="cpC" type="range" min="24" max="60" value="42"></label>
+<label>Lines per cue <span id="cpLv"></span><input id="cpL" type="range" min="1" max="3" value="2"></label>
+<label>Longest cue, s <span id="cpDv"></span><input id="cpD" type="range" min="2" max="10" step="0.5" value="7"></label>
+<label>Pause that splits, s <span id="cpPv"></span><input id="cpP" type="range" min="0.2" max="1.5" step="0.05" value="0.4"></label>
+</div>
+<p id="cpStat" aria-live="polite" style="margin:12px 0 6px;font-weight:600"></p>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0">
+<button type="button" id="cpAr">Switch to 9:16</button>
+<label style="flex:1;min-width:200px">Time <span id="cpTv">0.0</span> s<input id="cpT" type="range" min="0" max="67" step="0.1" value="5"></label>
+</div>
+<div id="cpF" style="position:relative;aspect-ratio:16/9;max-width:560px;background:#000;border:1px solid var(--line);border-radius:6px;overflow:hidden">
+<div id="cpCap" style="position:absolute;left:5%;right:5%;bottom:8%;text-align:center;color:#fff;font-weight:600;font-size:15px;line-height:1.35;text-shadow:0 0 3px #000,0 0 3px #000;white-space:pre-line"></div>
+</div>
+<details style="margin-top:14px"><summary>SRT</summary><pre id="cpSrt" style="max-height:260px;overflow:auto"></pre></details>
+</div>
+<script>
+(function(){
+const W=[["Sunzu", 0.0, 0.4], ["said,", 0.4, 0.8], ["the", 1.08, 1.18], ["art", 1.18, 1.34], ["of", 1.34, 1.54], ["war", 1.54, 1.68], ["is", 1.68, 1.88], ["of", 1.88, 1.98], ["vital", 1.98, 2.28], ["importance", 2.28, 2.74], ["to", 2.74, 3.04], ["the", 3.04, 3.16], ["state.", 3.16, 3.6], ["It", 3.76, 3.94], ["is", 3.94, 4.06], ["a", 4.06, 4.16], ["matter", 4.16, 4.4], ["of", 4.4, 4.64], ["life", 4.64, 4.84], ["and", 4.84, 5.04], ["death,", 5.04, 5.42], ["a", 5.64, 5.72], ["road", 5.72, 5.86], ["either", 5.86, 6.1], ["to", 6.1, 6.28], ["safety", 6.28, 6.52], ["or", 6.52, 6.9], ["to", 6.9, 7.02], ["ruin.", 7.02, 7.32], ["Hence", 7.7, 7.98], ["it", 7.98, 8.08], ["is", 8.08, 8.2], ["a", 8.2, 8.3], ["subject", 8.3, 8.64], ["of", 8.64, 8.94], ["inquiry", 8.94, 9.22], ["which", 9.22, 9.6], ["can", 9.6, 9.84], ["on", 9.84, 9.96], ["no", 9.96, 10.16], ["account", 10.16, 10.5], ["be", 10.5, 10.72], ["neglected.", 10.72, 11.18], ["The", 11.64, 11.74], ["art", 11.74, 11.92], ["of", 11.92, 12.1], ["war,", 12.1, 12.36], ["then,", 12.58, 12.88], ["is", 13.18, 13.36], ["governed", 13.36, 13.66], ["by", 13.66, 13.9], ["five", 13.9, 14.26], ["constant", 14.26, 14.7], ["factors,", 14.7, 15.2], ["to", 15.66, 15.78], ["be", 15.78, 15.94], ["taken", 15.94, 16.28], ["into", 16.28, 16.54], ["account", 16.54, 16.88], ["in", 16.88, 17.1], ["one's", 17.1, 17.42], ["deliberations.", 17.42, 18.26], ["When", 18.52, 18.74], ["seeking", 18.74, 19.08], ["to", 19.08, 19.32], ["determine", 19.32, 19.74], ["the", 19.74, 19.94], ["conditions", 19.94, 20.32], ["obtaining", 20.32, 20.82], ["in", 20.82, 21.06], ["the", 21.06, 21.18], ["field,", 21.18, 21.56], ["these", 21.86, 22.02], ["are,", 22.02, 22.3], ["the", 22.56, 22.66], ["moral", 22.66, 22.92], ["law,", 22.92, 23.28], ["heaven,", 23.54, 23.8], ["earth,", 24.16, 24.38], ["the", 24.68, 24.78], ["commander,", 24.78, 25.22], ["method", 25.58, 25.84], ["and", 25.84, 26.04], ["discipline.", 26.04, 26.48], ["The", 26.48, 27.0], ["moral", 27.0, 27.24], ["law", 27.24, 27.56], ["causes", 27.56, 27.96], ["the", 27.96, 28.16], ["people", 28.16, 28.46], ["to", 28.46, 28.68], ["be", 28.68, 28.84], ["incomplete", 28.84, 29.26], ["accord", 29.26, 29.66], ["with", 29.66, 29.9], ["their", 29.9, 30.08], ["ruler,", 30.08, 30.42], ["so", 30.68, 30.96], ["that", 30.96, 31.14], ["they", 31.14, 31.32], ["will", 31.32, 31.46], ["follow", 31.46, 31.82], ["him", 31.82, 32.04], ["regardless", 32.04, 32.36], ["of", 32.36, 32.76], ["their", 32.76, 32.92], ["lives.", 32.92, 33.34], ["Undesmaid", 33.64, 34.2], ["by", 34.2, 34.34], ["any", 34.34, 34.54], ["danger,", 34.54, 34.96], ["heaven", 35.24, 35.58], ["signifies", 35.58, 36.26], ["night", 36.26, 36.5], ["and", 36.5, 36.72], ["day,", 36.72, 37.0], ["cold", 37.46, 37.58], ["and", 37.58, 37.8], ["heat,", 37.8, 38.02], ["times", 38.52, 38.68], ["and", 38.68, 38.88], ["seasons,", 38.88, 39.24], ["earth", 39.74, 39.94], ["comprises", 39.94, 40.46], ["distances,", 40.46, 41.04], ["great", 41.58, 41.72], ["and", 41.72, 41.92], ["small,", 41.92, 42.3], ["danger", 42.68, 42.94], ["and", 42.94, 43.2], ["security,", 43.2, 43.78], ["open", 44.14, 44.38], ["ground", 44.38, 44.66], ["and", 44.66, 44.88], ["narrow", 44.88, 45.14], ["passes,", 45.14, 45.58], ["the", 46.04, 46.14], ["chances", 46.14, 46.52], ["of", 46.52, 46.78], ["life", 46.78, 47.0], ["and", 47.0, 47.18], ["death,", 47.18, 47.54], ["the", 47.84, 47.92], ["commander", 47.92, 48.26], ["stands", 48.26, 48.66], ["for", 48.66, 48.94], ["the", 48.94, 49.08], ["virtues", 49.08, 49.38], ["of", 49.38, 49.64], ["wisdom,", 49.64, 49.96], ["sincerity,", 50.36, 50.84], ["benevolence,", 51.46, 52.02], ["courage", 52.36, 52.58], ["and", 52.58, 52.84], ["strictness,", 52.84, 53.5], ["by", 53.8, 53.88], ["method", 53.88, 54.2], ["and", 54.2, 54.36], ["discipline", 54.36, 54.8], ["are", 54.8, 55.0], ["to", 55.0, 55.16], ["be", 55.16, 55.3], ["understood", 55.3, 55.68], ["the", 55.68, 55.9], ["marshaling", 55.9, 56.38], ["of", 56.38, 56.52], ["the", 56.52, 56.68], ["army", 56.68, 56.94], ["in", 56.94, 57.14], ["its", 57.14, 57.3], ["proper", 57.3, 57.64], ["subdivisions,", 57.64, 58.52], ["the", 58.82, 58.9], ["graduations", 58.9, 59.64], ["of", 59.64, 59.82], ["rank", 59.82, 60.06], ["among", 60.06, 60.32], ["the", 60.32, 60.52], ["officers,", 60.52, 61.02], ["the", 61.44, 61.54], ["maintenance", 61.54, 61.9], ["of", 61.9, 62.22], ["roads", 62.22, 62.4], ["by", 62.4, 62.66], ["which", 62.66, 62.86], ["supplies", 62.86, 63.34], ["may", 63.34, 63.64], ["reach", 63.64, 63.94], ["the", 63.94, 64.08], ["army,", 64.08, 64.44], ["and", 64.7, 64.82], ["the", 64.82, 64.94], ["control", 64.94, 65.32], ["of", 65.32, 65.56], ["military", 65.56, 65.96], ["expenditure.", 65.96, 66.72]].map(([w,s,e])=>({w,s,e}));
+const $=id=>document.getElementById(id);
+let tall=false,cues=[];
+function wrap(ws,n){const L=[];let c='';for(const w of ws){if(c&&c.length+1+w.length>n){L.push(c);c=w;}else c=c?c+' '+w:w;}if(c)L.push(c);return L;}
+function bal(ws,n){const L=wrap(ws,n);if(L.length!==2)return L;let b=L;for(let i=1;i<ws.length;i++){const a=ws.slice(0,i).join(' '),z=ws.slice(i).join(' ');if(a.length<=n&&z.length<=n&&Math.abs(a.length-z.length)<Math.abs(b[0].length-b[1].length))b=[a,z];}return b;}
+function seg(n,lines,dur,pause){const out=[];let cur=[];const flush=()=>{if(cur.length){out.push({s:cur[0].s,e:cur[cur.length-1].e,t:bal(cur.map(x=>x.w),n).join('\n')});cur=[];}};
+ for(const w of W){if(cur.length){const tr=cur.map(x=>x.w).concat(w.w);const soft=/[,;:]$/.test(cur[cur.length-1].w)&&cur.map(x=>x.w).join(' ').length>=n;
+  if(wrap(tr,n).length>lines||w.e-cur[0].s>dur||w.s-cur[cur.length-1].e>=pause||soft)flush();}
+  cur.push(w);if(/[.!?]$/.test(w.w))flush();}
+ flush();out.forEach((a,i)=>{const b=out[i+1];const lim=b?b.s:a.e+1;if(a.e-a.s<1)a.e=Math.min(lim,a.s+1);a.e=Math.min(a.e,lim);});return out;}
+function ts(x){const ms=Math.round(x*1000),h=Math.floor(ms/3600000),m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60,r=ms%1000;const p=(v,k)=>String(v).padStart(k,'0');return p(h,2)+':'+p(m,2)+':'+p(s,2)+','+p(r,3);}
+function build(){const n=+$('cpC').value,l=+$('cpL').value,d=+$('cpD').value,p=+$('cpP').value;
+ $('cpCv').textContent=n;$('cpLv').textContent=l;$('cpDv').textContent=d;$('cpPv').textContent=p;
+ cues=seg(n,l,d,p);const longest=Math.max(...cues.map(c=>c.e-c.s)),widest=Math.max(...cues.flatMap(c=>c.t.split('\n').map(x=>x.length)));
+ const words=cues.map(c=>c.t.replace(/\n/g,' ')).join(' ').split(' ').length;
+ $('cpStat').textContent=cues.length+' cues from '+W.length+' words ('+words+' kept). Widest line '+widest+' characters, longest cue '+longest.toFixed(2)+' s.';
+ $('cpSrt').textContent=cues.map((c,i)=>(i+1)+'\n'+ts(c.s)+' --> '+ts(c.e)+'\n'+c.t+'\n').join('\n');show();}
+function show(){const t=+$('cpT').value;$('cpTv').textContent=t.toFixed(1);const c=cues.find(c=>t>=c.s&&t<c.e);$('cpCap').textContent=c?c.t:'';}
+['cpC','cpL','cpD','cpP'].forEach(id=>$(id).addEventListener('input',build));$('cpT').addEventListener('input',show);
+$('cpAr').addEventListener('click',()=>{tall=!tall;$('cpF').style.aspectRatio=tall?'9/16':'16/9';$('cpF').style.maxWidth=tall?'260px':'560px';$('cpAr').textContent=tall?'Switch to 16:9':'Switch to 9:16';});
+build();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, templates and media pipelines · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai who also edits short-form video.</p><div class="cards"><div class="card"><h3>Speech into the pipeline</h3><p>I built local voice prototypes on streaming Whisper, Qwen and Kokoro and an on-device speech-to-speech system on Apple Silicon (MLX) for English, Hindi and Gujarati, so a speech step for templates is familiar ground.</p></div><div class="card"><h3>TypeScript templates an agent can write</h3><p>I write TypeScript and Python and use Claude Code, Cursor and Codex daily. Human Graph, my voice-agent project, turns spoken requests into structured, observable agent actions across browser and file workflows.</p></div><div class="card"><h3>Deterministic checks, like your gate</h3><p>My exam timetable generator pairs a CP-SAT solver with an independent validator, and my OCR screening pipelines keep confidence and image-region evidence for human review.</p></div><div class="card"><h3>Captions as an editor sees them</h3><p>I edit in Premiere Pro, DaVinci Resolve, After Effects and CapCut, and I have planned Reels with hooks and captions for creator pages, including one now at 58K followers.</p></div><div class="card"><h3>Templates for creators and businesses</h3><p>Mosaic Consumer and the jewelry solutions sell to people who are not developers. I have run content and social media marketing, so I can test a template the way they will use it.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want a captions-from-speech template in the library, with English and Hindi test clips?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, templates and media pipelines%20at%20m0saic">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_m0saic_Engineer_Templates_and_Media_Pipelines.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with m0saic. Colours and type follow <a href="https://m0saic.io/_next/static/css/6be370b46981b7c1.css" rel="noopener nofollow">m0saic’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
