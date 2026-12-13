@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8gent&#x27;s booking page returns HTTP 500 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Every &quot;Unverbindliches Gespräch&quot; button on 8gent.tech opens a server error. The fix, and a working demo for the AI agent and full-stack engineer (founder outreach) role at 8gent. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafafa">
+<meta property="og:title" content="Every &quot;Unverbindliches Gespräch&quot; button on 8gent.tech opens a server error.">
+<meta property="og:description" content="Every &quot;Unverbindliches Gespräch&quot; button on 8gent.tech opens a server error. The fix, and a working demo for the AI agent and full-stack engineer (founder outreach) role at 8gent. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fafafa;--surface:#ffffff;--text:#18181b;--muted:#71717b;--line:#e4e4e7;--primary:#b45309;--onPrimary:#ffffff;--accent:#e2913f;--radius:12px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/8gent/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/8gent/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="8gent&#x27;s booking page returns HTTP 500 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Every &quot;Unverbindliches Gespräch&quot; button on 8gent.tech opens a server error. The fix, and a working demo for the AI agent and full-stack engineer (founder outreach) role at 8gent. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → 8gent</span><span>AI agent and full-stack engineer (founder outreach) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Wir richten alles ein und bleiben Ihr Ansprechpartner.”<cite>— <a href="https://8gent.tech/" rel="noopener nofollow" target="_blank">8gent, home page hero, read 13 Dec 2026</a></cite></blockquote>
+<h1>Every &quot;Unverbindliches Gespräch&quot; button on 8gent.tech opens a server error.</h1>
+<p class="lede">On 13 Dec 2026 I opened 8gent.tech in Chrome and clicked the hero button &quot;Unverbindliches Gespräch&quot;. /gespraech answered &quot;This page couldn&#x27;t load. A server error occurred.&quot; twice, and HTTP 500 from curl. It is the only broken page of the 16 in your sitemap, but 40 links on the other 15 point to it: the header button on every page, &quot;Termin vereinbaren&quot; on the Telefon-Assistent prices and &quot;Lieber gleich einen Termin aussuchen&quot; on the Posteingang page. Below: the count, a tested checker that catches this after each deploy, and a demo of your own Posteingang rules as a testable router.</p>
+<div class="btns"><a class="btn" href="#demo">Try the demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026, 02:44 UTC · /gespraech in Chrome, two loads</div><div>Clicked from the home hero, then reloaded: &quot;This page couldn&#x27;t load. A server error occurred. Reload to try again.&quot; (ERROR 431805090, then ERROR 1399311970). curl: HTTP 500 on two requests.</div><a href="https://8gent.tech/gespraech" rel="noopener nofollow" target="_blank">https://8gent.tech/gespraech</a></li><li><div class="meta">13 Dec 2026 · home page hero</div><div>The first button under &quot;Ihr Team wird entlastet.&quot; is &quot;Unverbindliches Gespräch&quot; with href=&quot;/gespraech&quot;. The same button sits in the header of all 15 working sitemap pages, including /impressum.</div><a href="https://8gent.tech/" rel="noopener nofollow" target="_blank">https://8gent.tech/</a></li><li><div class="meta">13 Dec 2026 · Telefon-Assistent prices</div><div>The &quot;Individuell&quot; package&#x27;s &quot;Termin vereinbaren&quot; button links to /gespraech. Start (299 € im Monat) and Plus (399 € im Monat) use other buttons.</div><a href="https://8gent.tech/use-cases/telefon-assistent" rel="noopener nofollow" target="_blank">https://8gent.tech/use-cases/telefon-assistent</a></li><li><div class="meta">13 Dec 2026 · Posteingang-Assistent</div><div>&quot;Lieber gleich einen Termin aussuchen →&quot; links to /gespraech, next to the rules list this page&#x27;s demo below is built from.</div><a href="https://8gent.tech/use-cases/posteingang-assistent" rel="noopener nofollow" target="_blank">https://8gent.tech/use-cases/posteingang-assistent</a></li><li><div class="meta">lastmod 17 Nov 2026 · sitemap.xml</div><div>16 URLs, all with lastmod 2026-11-17T04:07:44Z; /gespraech is listed with priority 0.8. 15 return 200, /gespraech returns 500.</div><a href="https://8gent.tech/sitemap.xml" rel="noopener nofollow" target="_blank">https://8gent.tech/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">40 links on 15 pages lead to the one page that fails.</h2><p>I fetched all 16 URLs in /sitemap.xml on 13 Dec 2026, collected every same-site link on the 15 that load, and requested each of the 22 distinct targets. One target fails: /gespraech, HTTP 500.</p><p>That page is where the site sends anyone who wants to talk: the header button on every page, the hero button, the Individuell package and the Posteingang page&#x27;s direct booking link. A visitor from your Allgäu Handwerk or Gastgeber pages meets 4 such links on that one page.</p><p>Not claimed: why it fails, or since when. The sitemap was regenerated on 17 Nov 2026; the error may be newer than that. Nele&#x27;s chat and &quot;Jetzt testen&quot; use other routes and were not part of this check.</p><div class="tablewrap"><table><thead><tr><th scope="col">Page</th><th scope="col">Links to /gespraech</th><th scope="col">Link texts</th></tr></thead><tbody><tr><td>/ (home)</td><td>3</td><td>Unverbindliches Gespräch (header, hero, end)</td></tr><tr><td>/use-cases/telefon-assistent</td><td>3</td><td>Unverbindliches Gespräch; Termin vereinbaren</td></tr><tr><td>/use-cases/posteingang-assistent</td><td>3</td><td>Unverbindliches Gespräch; Lieber gleich einen Termin aussuchen</td></tr><tr><td>/allgaeu, /allgaeu/gastgeber, /allgaeu/handwerk</td><td>4 each</td><td>Unverbindliches Gespräch and local variants</td></tr><tr><td>8 other pages (use cases, /local, /website, /digitale-mitarbeiter, legal)</td><td>1 to 3 each</td><td>Unverbindliches Gespräch</td></tr><tr><td>Total</td><td>40 on 15 pages</td><td>Target answers HTTP 500</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Check every link target after each deploy, starting from the sitemap.</h2><p>linkcheck.py reads /sitemap.xml, fetches each page, collects every same-site &lt;a href&gt;, requests each distinct target once and reports any 4xx or 5xx target with the number of links and pages that point at it. Exit 1 if anything is broken, so it can run as a post-deploy step or a cron job that pings you.</p><p>I ran it on the live site on 13 Dec 2026: 15 pages, 22 targets, 1 broken (/gespraech, 500), 40 links to it, exit 1. The fix for the page itself is on your side; until then, the 40 buttons could point to the Telefon-Assistent form or a calendar link.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Find internal links that lead visitors to an error page, and count how many links point at each one.
+
+  python3 linkcheck.py https://8gent.tech          # reads /sitemap.xml, then follows internal links one level
+  python3 linkcheck.py --dir saved/                # offline: saved pages, name.html + name.status
+
+Every page in the sitemap is fetched, every same-site &lt;a href&gt; on those pages is collected, and every
+distinct target is requested. A target that answers 4xx/5xx is BROKEN; the report lists how many links,
+on how many pages, send people there. Exit code 1 if anything is BROKEN, so it can run after each deploy.
+&quot;&quot;&quot;
+import json, re, sys, urllib.error, urllib.parse, urllib.request
+from collections import defaultdict
+
+UA = {&quot;User-Agent&quot;: &quot;linkcheck/1.0 (+site health check)&quot;}
+HREF = re.compile(r&#x27;&lt;a\b[^&gt;]*\bhref=&quot;([^&quot;]+)&quot;&#x27;, re.I)
+
+
+def internal_links(html, base):
+    host = urllib.parse.urlsplit(base).netloc
+    out = []
+    for h in HREF.findall(html):
+        if h.startswith((&quot;mailto:&quot;, &quot;tel:&quot;, &quot;javascript:&quot;, &quot;#&quot;)):
+            continue
+        u = urllib.parse.urljoin(base, h)
+        p = urllib.parse.urlsplit(u)
+        if p.netloc != host:
+            continue
+        out.append(urllib.parse.urlunsplit((p.scheme, p.netloc, p.path.rstrip(&quot;/&quot;) or &quot;/&quot;, &quot;&quot;, &quot;&quot;)))
+    return out
+
+
+def analyse(pages, status):
+    &quot;&quot;&quot;pages: {page_url: html}; status: {url: http_code}. Returns a report dict.&quot;&quot;&quot;
+    refs = defaultdict(lambda: {&quot;links&quot;: 0, &quot;pages&quot;: set()})
+    for page, html in pages.items():
+        for t in internal_links(html, page):
+            refs[t][&quot;links&quot;] += 1
+            refs[t][&quot;pages&quot;].add(page)
+    broken = []
+    for t, r in sorted(refs.items()):
+        code = status.get(t)
+        if code is not None and code &gt;= 400:
+            broken.append({&quot;url&quot;: t, &quot;status&quot;: code, &quot;links&quot;: r[&quot;links&quot;], &quot;pages&quot;: len(r[&quot;pages&quot;])})
+    broken.sort(key=lambda b: -b[&quot;links&quot;])
+    return {&quot;pages&quot;: len(pages), &quot;targets&quot;: len(refs), &quot;broken&quot;: broken}
+
+
+def code_of(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            return r.status, r.read().decode(&quot;utf-8&quot;, &quot;ignore&quot;)
+    except urllib.error.HTTPError as e:
+        return e.code, &quot;&quot;
+    except Exception:
+        return 0, &quot;&quot;
+
+
+def norm(u):
+    p = urllib.parse.urlsplit(u)
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path.rstrip(&quot;/&quot;) or &quot;/&quot;, &quot;&quot;, &quot;&quot;))
+
+
+def crawl(base):
+    base = base.rstrip(&quot;/&quot;)
+    _, sm = code_of(base + &quot;/sitemap.xml&quot;)
+    locs = [norm(u) for u in re.findall(r&quot;&lt;loc&gt;\s*([^&lt;\s]+)\s*&lt;/loc&gt;&quot;, sm)] or [norm(base)]
+    pages, status = {}, {}
+    for u in locs:
+        c, html = code_of(u)
+        status[u] = c
+        if c and c &lt; 400:
+            pages[u] = html
+    targets = {t for p, h in pages.items() for t in internal_links(h, p)}
+    for t in sorted(targets - set(status)):
+        status[t] = code_of(t)[0]
+    return pages, status
+
+
+def main(argv):
+    if argv[1:2] == [&quot;--dir&quot;]:
+        import pathlib
+        d = pathlib.Path(argv[2])
+        meta = json.loads((d / &quot;status.json&quot;).read_text())
+        pages = {u: (d / f).read_text() for u, f in meta[&quot;pages&quot;].items()}
+        status = {u: int(c) for u, c in meta[&quot;status&quot;].items()}
+    else:
+        pages, status = crawl(argv[1])
+    rep = analyse(pages, status)
+    for b in rep[&quot;broken&quot;]:
+        print(f&#x27;BROKEN {b[&quot;status&quot;]} {b[&quot;url&quot;]}: {b[&quot;links&quot;]} links on {b[&quot;pages&quot;]} pages&#x27;)
+    print(json.dumps({&quot;pages&quot;: rep[&quot;pages&quot;], &quot;targets&quot;: rep[&quot;targets&quot;], &quot;broken&quot;: len(rep[&quot;broken&quot;]),
+                      &quot;links_to_broken&quot;: sum(b[&quot;links&quot;] for b in rep[&quot;broken&quot;])}))
+    return 1 if rep[&quot;broken&quot;] else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_linkcheck.py
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK
+pass 8, fail 0
+
+$ python3 linkcheck.py https://8gent.tech   # 13 Dec 2026, 02:45 UTC
+BROKEN 500 https://8gent.tech/gespraech: 40 links on 15 pages
+{&quot;pages&quot;: 15, &quot;targets&quot;: 22, &quot;broken&quot;: 1, &quot;links_to_broken&quot;: 40}
+exit 1</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 linkcheck.py https://8gent.tech; echo $?   # 0 once /gespraech loads</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Your six Posteingang rules, as a router with a test set.</h2><p>Runs in your browser; nothing is sent anywhere. Paste an email or load an example; the router applies the rules from your Posteingang-Assistent page, shows the words it acted on, flags urgency, and sends anything unclear or tied to a person, as your last rule says.</p><div class="demo"><div id="pa">
+<p><b>Your Posteingang rules, as a checkable router.</b> Your Posteingang-Assistent page lists six rules a customer sets. This applies them to one email with plain keyword rules and shows the words it acted on. It is the kind of fixed test set I would keep next to an LLM router: every mail has an expected route, and anything unclear goes to a person, as your last rule says.</p>
+<label for="paMail"><b>Incoming email</b> (German or English)</label>
+<textarea id="paMail" rows="5" spellcheck="false">Betreff: Reklamation Auftrag 2291
+Guten Tag, die gestern gelieferte Tür ist beschädigt. Bitte melden Sie sich dringend, wir brauchen bis Freitag eine Lösung.</textarea>
+<p style="margin:12px 0"><button id="paGo" type="button">Route this email</button>
+<select id="paEx" aria-label="Load an example email" style="width:auto;display:inline-block;margin-left:8px">
+<option value="">Load an example...</option>
+<option value="0">Öffnungszeiten question</option>
+<option value="1">Invoice</option>
+<option value="2">New enquiry</option>
+<option value="3">Newsletter</option>
+<option value="4">Unclear</option>
+</select></p>
+<div id="paOut" aria-live="polite"></div>
+<details style="margin-top:14px"><summary>Rules used (from your page)</summary>
+<ol id="paRules" style="color:var(--muted);font-size:15px"></ol></details>
+</div>
+<script>
+(function(){
+  var RULES = [
+    {name:"Reklamation", route:"Sofort an Sie", rule:"Reklamationen sofort an mich", words:["reklamation","beschädigt","defekt","kaputt","mangel","beschwerde","falsch geliefert","complaint","damaged","broken"]},
+    {name:"Rechnung / Beleg", route:"An die Buchhaltung", rule:"Rechnungen und Belege an die Buchhaltung", words:["rechnung","beleg","quittung","gutschrift","mahnung","zahlungserinnerung","invoice","receipt"]},
+    {name:"Standardfrage", route:"Selbst beantworten", rule:"Fragen zu Öffnungszeiten selbst beantworten", words:["öffnungszeit","geöffnet","wann haben sie","lieferzeit","anfahrt","parken","opening hours"]},
+    {name:"Neue Anfrage", route:"An den Vertrieb", rule:"Neue Anfragen an den Vertrieb", words:["angebot","anfrage","kostenvoranschlag","preis für","interesse an","quote","pricing"]},
+    {name:"Newsletter / Werbung", route:"Ablegen", rule:"Newsletter und Werbung ablegen", words:["newsletter","abmelden","unsubscribe","rabatt","% off","gutschein","webinar"]}
+  ];
+  var URGENT = ["dringend","eilt","sofort","asap","heute noch","bis morgen","bis freitag","frist","urgent"];
+  var EX = [
+    "Hallo, wann haben Sie zwischen den Feiertagen geöffnet? Gilt Samstag die normale Öffnungszeit?",
+    "Sehr geehrte Damen und Herren, anbei unsere Rechnung Nr. 4471 über 1.280,00 EUR, zahlbar bis 30.12.",
+    "Guten Tag, wir planen einen Anbau und hätten gern ein Angebot für neue Fenster im Erdgeschoss.",
+    "Unser Dezember-Newsletter: 20 % Rabatt auf alle Werkzeuge. Hier abmelden.",
+    "Hallo, kurze Frage zu dem, was wir letzte Woche besprochen hatten. Rufen Sie mich an?"
+  ];
+  function hits(t, list){ return list.filter(function(w){ return t.indexOf(w) >= 0; }); }
+  function route(text){
+    var t = text.toLowerCase(), scored = [];
+    RULES.forEach(function(r){ var h = hits(t, r.words); if (h.length) scored.push({r:r, h:h}); });
+    scored.sort(function(a,b){ return b.h.length - a.h.length; });
+    var urgent = hits(t, URGENT);
+    if (!scored.length) return {cat:"Unklar", route:"Ihnen vorlegen", rule:"Alles Unklare mir vorlegen", h:[], urgent:urgent, note:"No rule matched, so a person decides."};
+    var top = scored[0], tie = scored[1] && scored[1].h.length === top.h.length && top.r.name !== "Reklamation";
+    if (tie) return {cat:"Unklar", route:"Ihnen vorlegen", rule:"Alles Unklare mir vorlegen", h:top.h.concat(scored[1].h), urgent:urgent, note:"Two rules matched equally (" + top.r.name + ", " + scored[1].r.name + "), so a person decides."};
+    return {cat:top.r.name, route:top.r.route, rule:top.r.rule, h:top.h, urgent:urgent, note:""};
+  }
+  function el(tag, txt, css){ var e = document.createElement(tag); e.textContent = txt; if (css) e.style.cssText = css; return e; }
+  function run(){
+    var r = route(document.getElementById("paMail").value), out = document.getElementById("paOut");
+    out.innerHTML = "";
+    out.appendChild(el("p", r.cat + " → " + r.route + (r.urgent.length ? "  (eilt)" : ""), "font:600 18px var(--display);margin:0 0 6px"));
+    out.appendChild(el("div", "Rule: “" + r.rule + "”", "color:var(--muted);font-size:15px"));
+    out.appendChild(el("div", "Matched words: " + (r.h.length ? r.h.join(", ") : "none") + (r.urgent.length ? " | urgency: " + r.urgent.join(", ") : ""), "font:400 14px var(--mono);margin-top:6px"));
+    if (r.note) out.appendChild(el("p", r.note, "padding:10px 14px;border-left:3px solid var(--accent);background:var(--bg);margin:10px 0 0"));
+  }
+  var ol = document.getElementById("paRules");
+  RULES.concat([{rule:"Alles Unklare mir vorlegen"}]).forEach(function(r){ ol.appendChild(el("li", r.rule)); });
+  document.getElementById("paGo").addEventListener("click", run);
+  document.getElementById("paEx").addEventListener("change", function(e){ if (e.target.value !== "") { document.getElementById("paMail").value = EX[+e.target.value]; run(); } });
+  if (typeof module !== "undefined") module.exports = {route:route, EX:EX};
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI agent and full-stack engineer (founder outreach) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer from Mumbai.</p><div class="cards"><div class="card"><h3>A phone assistant that can be interrupted</h3><p>For Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory. Those are the parts a voice assistant on the phone or in the browser is built from.</p></div><div class="card"><h3>Spoken requests into checked actions</h3><p>Human Graph connected local speech recognition, LLM planning and speech synthesis to browser and file workflows, with approvals, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Rules the customer sets, tested</h3><p>Your pages promise &quot;Sie legen fest, was sie darf&quot;. The demo above keeps a fixed test set per rule and routes anything unclear to a person, the check I would run on each change to an LLM router.</p></div><div class="card"><h3>Product engineering across web and mobile</h3><p>FastAPI, Next.js and Expo / React Native for Taiuo&#x27;s skin-analysis workflows with response validation, plus projects for multiple US clients. I use Claude Code, Cursor and Copilot daily.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai. IST is 4.5 hours ahead of Germany in winter, so my afternoon is your morning, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the booking path fixed and checked after every deploy?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI agent and full-stack engineer (founder outreach)%20at%208gent">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_8gent_AI_Agent_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with 8gent. Colours and type follow <a href="https://8gent.tech/_next/static/chunks/0qcmnaqo-35l4.css" rel="noopener nofollow">8gent’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
