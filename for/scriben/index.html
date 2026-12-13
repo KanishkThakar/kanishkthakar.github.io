@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scriben&#x27;s API docs count 9 endpoints; the schema has 11 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your API page says nine endpoints, one write. The schema has 11 and two. The fix, and a working demo for the AI engineer, voice and meeting intelligence (Scriben) role at Scriben. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffdf8">
+<meta property="og:title" content="Your API page says nine endpoints, one write. The schema has 11 and two.">
+<meta property="og:description" content="Your API page says nine endpoints, one write. The schema has 11 and two. The fix, and a working demo for the AI engineer, voice and meeting intelligence (Scriben) role at Scriben. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fffdf8;--surface:#fbf3e2;--text:#231f18;--muted:#6b6459;--line:#e8dcc2;--primary:#231f18;--onPrimary:#fffdf8;--accent:#b07d1e;--radius:11px;--display:'Newsreader';--body:'Inter';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/scriben/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/scriben/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Scriben&#x27;s API docs count 9 endpoints; the schema has 11 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your API page says nine endpoints, one write. The schema has 11 and two. The fix, and a working demo for the AI engineer, voice and meeting intelligence (Scriben) role at Scriben. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Scriben</span><span>AI engineer, voice and meeting intelligence (Scriben) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Where this page and openapi.json disagree, the schema is right — it is generated from the running server.”<cite>— <a href="https://scriben.ai/docs" rel="noopener nofollow" target="_blank">Scriben API docs, Versioning, read 13 Dec 2026</a></cite></blockquote>
+<h1>Your API page says nine endpoints, one write. The schema has 11 and two.</h1>
+<p class="lede">On 13 Dec 2026 I read the Scriben API docs next to the OpenAPI 3.1 schema they link. The Reference heading says &quot;Nine endpoints. One of them writes.&quot; and the SDK section says &quot;seven endpoints and one header&quot;. openapi.json (version 2026-08-01) has 11 operations, two of them writes: POST /v1/imports/{source} and POST /v1/notes/{ref}/share. The list right under that heading also shows all 11, and the Boundaries section correctly says two doors. Below: a 70-line check that fails the build when a stated count drifts, its 6 passing tests, and a small demo of attributed action items.</p>
+<div class="btns"><a class="btn" href="#demo">Try the action-item demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · API docs, Reference heading</div><div>&quot;Nine endpoints. One of them writes.&quot; Read in a rendered Chrome tab; the list beneath it shows 11 method + path rows.</div><a href="https://scriben.ai/docs#endpoints" rel="noopener nofollow" target="_blank">https://scriben.ai/docs#endpoints</a></li><li><div class="meta">13 Dec 2026 · API docs, Clients section</div><div>&quot;seven endpoints and one header is an afternoon&#x27;s worth of fetch&quot;.</div><a href="https://scriben.ai/docs#sdks" rel="noopener nofollow" target="_blank">https://scriben.ai/docs#sdks</a></li><li><div class="meta">13 Dec 2026 (schema version 2026-08-01) · openapi.json</div><div>11 operations: 9 GET, 2 POST (importNotes, createShare). The info block itself says every endpoint reads except two.</div><a href="https://scriben.ai/docs/openapi.json" rel="noopener nofollow" target="_blank">https://scriben.ai/docs/openapi.json</a></li><li><div class="meta">13 Dec 2026 · API docs, Boundaries</div><div>&quot;Read-only, with two doors&quot;: the same page already names both writes, so only the two counts are stale.</div><a href="https://scriben.ai/docs#which" rel="noopener nofollow" target="_blank">https://scriben.ai/docs#which</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two sentences fell behind the schema. The rest of the page is right.</h2><p>The docs make a careful promise: the schema is generated from the route table, a test fails the build if they disagree, and where prose and schema disagree the schema wins. The endpoint list, the Boundaries section and openapi.json all agree on 11 operations and two scoped writes.</p><p>Two counts in the prose did not move when share and the imports endpoints arrived. A developer deciding which key scopes to request reads &quot;One of them writes&quot; first. Small, but it is the one place the page contradicts itself, on a page whose whole pitch is exact limits.</p><div class="tablewrap"><table><thead><tr><th scope="col">Where</th><th scope="col">Says</th><th scope="col">openapi.json</th></tr></thead><tbody><tr><td>Reference heading</td><td>Nine endpoints</td><td>11 operations</td></tr><tr><td>Reference heading</td><td>One of them writes</td><td>2 writes: POST /v1/imports/{source}, POST /v1/notes/{ref}/share</td></tr><tr><td>Clients section</td><td>seven endpoints and one header</td><td>11 operations</td></tr><tr><td>Endpoint list under the heading</td><td>11 rows</td><td>11 operations (matches)</td></tr><tr><td>Boundaries</td><td>Read-only, with two doors</td><td>2 writes (matches)</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Check the prose counts against openapi.json in the same build.</h2><p>docs_drift.py reads the docs page and the schema, finds every &quot;N endpoints&quot; and &quot;N of them write(s)&quot; sentence (digits or number words), and compares them with the operations in openapi.json. It also confirms each schema operation appears in the page&#x27;s endpoint list. Run it next to your existing schema-vs-routes test; it exits 1 on drift.</p><p>Run against the live pages on 13 Dec 2026 it reports exactly the three stale counts above and nothing else. The copy fix is two edits: &quot;Eleven endpoints. Two of them write.&quot; and &quot;eleven endpoints and one header&quot;.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Fail the docs build when the prose counts on the API page drift from openapi.json.
+
+Scriben&#x27;s docs say the schema is generated from the running server and &quot;a test fails the build if the
+two disagree&quot;. That test covers schema vs routes. This one covers schema vs the sentences people read:
+&quot;Nine endpoints. One of them writes.&quot; and &quot;seven endpoints and one header&quot; are checked against the
+operations in openapi.json and against the endpoint list rendered on the same page.
+
+  python3 docs_drift.py https://scriben.ai/docs https://scriben.ai/docs/openapi.json
+  python3 docs_drift.py docs.html openapi.json          # local files work too (CI)
+Exit code 1 when any stated count is wrong.
+&quot;&quot;&quot;
+import html as H, json, re, sys, urllib.request
+
+WORDS = {w: i for i, w in enumerate(
+    &quot;zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen&quot;.split())}
+NUM = r&quot;(\d+|&quot; + &quot;|&quot;.join(WORDS) + r&quot;)&quot;
+CLAIM = re.compile(NUM + r&quot;\s+endpoints\b&quot;, re.I)
+WRITES = re.compile(r&quot;\b&quot; + NUM + r&quot;\s+of\s+them\s+writes?\b&quot;, re.I)
+ROW = re.compile(r&quot;\b(GET|POST|PUT|PATCH|DELETE)\s+(/v\d+/[A-Za-z0-9_{}/.-]*)&quot;)
+WRITE_METHODS = {&quot;POST&quot;, &quot;PUT&quot;, &quot;PATCH&quot;, &quot;DELETE&quot;}
+
+
+def to_int(tok):
+    return int(tok) if tok.isdigit() else WORDS[tok.lower()]
+
+
+def text_of(page_html):
+    t = re.sub(r&quot;&lt;script.*?&lt;/script&gt;|&lt;style.*?&lt;/style&gt;&quot;, &quot; &quot;, page_html, flags=re.S | re.I)
+    t = H.unescape(re.sub(r&quot;&lt;[^&gt;]+&gt;&quot;, &quot; &quot;, t))
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, t)
+
+
+def schema_ops(spec):
+    return sorted((m.upper(), p) for p, ops in spec.get(&quot;paths&quot;, {}).items()
+                  for m in ops if m.upper() in WRITE_METHODS | {&quot;GET&quot;})
+
+
+def check(page_html, spec):
+    &quot;&quot;&quot;Return (facts, problems). facts: what the schema and page list say; problems: stated counts that disagree.&quot;&quot;&quot;
+    text = text_of(page_html)
+    ops = schema_ops(spec)
+    writes = [o for o in ops if o[0] in WRITE_METHODS]
+    listed = sorted(set(ROW.findall(text)))
+    facts = {&quot;schema_endpoints&quot;: len(ops), &quot;schema_writes&quot;: len(writes), &quot;page_list_endpoints&quot;: len(listed)}
+    problems = []
+    for m in CLAIM.finditer(text):
+        n = to_int(m.group(1))
+        if n != len(ops):
+            problems.append({&quot;says&quot;: m.group(0), &quot;stated&quot;: n, &quot;schema&quot;: len(ops)})
+    for m in WRITES.finditer(text):
+        n = to_int(m.group(1))
+        if n != len(writes):
+            problems.append({&quot;says&quot;: m.group(0), &quot;stated&quot;: n, &quot;schema&quot;: len(writes),
+                             &quot;writes&quot;: [&quot; &quot;.join(w) for w in writes]})
+    missing = sorted(set(ops) - set(listed))
+    if missing:
+        problems.append({&quot;says&quot;: &quot;endpoint list on the page&quot;, &quot;missing&quot;: [&quot; &quot;.join(x) for x in missing]})
+    return facts, problems
+
+
+def load(src):
+    if src.startswith(&quot;http&quot;):
+        req = urllib.request.Request(src, headers={&quot;User-Agent&quot;: &quot;docs-drift-check&quot;})
+        return urllib.request.urlopen(req, timeout=20).read().decode(&quot;utf-8&quot;)
+    return open(src, encoding=&quot;utf-8&quot;).read()
+
+
+if __name__ == &quot;__main__&quot;:
+    page, schema = (sys.argv[1:3] if len(sys.argv) &gt;= 3 else
+                    (&quot;https://scriben.ai/docs&quot;, &quot;https://scriben.ai/docs/openapi.json&quot;))
+    facts, problems = check(load(page), json.loads(load(schema)))
+    print(json.dumps({&quot;facts&quot;: facts, &quot;problems&quot;: problems}, indent=1))
+    sys.exit(1 if problems else 0)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_correct_page_passes (__main__.DocsDrift.test_correct_page_passes) ... ok
+test_endpoint_missing_from_page_list (__main__.DocsDrift.test_endpoint_missing_from_page_list) ... ok
+test_number_words (__main__.DocsDrift.test_number_words) ... ok
+test_scripts_and_entities_ignored (__main__.DocsDrift.test_scripts_and_entities_ignored) ... ok
+test_stale_count_in_body_prose_is_caught (__main__.DocsDrift.test_stale_count_in_body_prose_is_caught) ... ok
+test_stale_heading_is_caught (__main__.DocsDrift.test_stale_heading_is_caught) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+
+Live run, 13 Dec 2026:
+{
+ &quot;facts&quot;: {
+  &quot;schema_endpoints&quot;: 11,
+  &quot;schema_writes&quot;: 2,
+  &quot;page_list_endpoints&quot;: 11
+ },
+ &quot;problems&quot;: [
+  {
+   &quot;says&quot;: &quot;Nine endpoints&quot;,
+   &quot;stated&quot;: 9,
+   &quot;schema&quot;: 11
+  },
+  {
+   &quot;says&quot;: &quot;seven endpoints&quot;,
+   &quot;stated&quot;: 7,
+   &quot;schema&quot;: 11
+  },
+  {
+   &quot;says&quot;: &quot;One of them writes&quot;,
+   &quot;stated&quot;: 1,
+   &quot;schema&quot;: 2,
+   &quot;writes&quot;: [
+    &quot;POST /v1/imports/{source}&quot;,
+    &quot;POST /v1/notes/{ref}/share&quot;
+   ]
+  }
+ ]
+}</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 docs_drift.py https://scriben.ai/docs https://scriben.ai/docs/openapi.json &amp;&amp; echo docs match schema</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Action items that name their source, and abstain when the owner is unclear.</h2><p>Runs in your browser, nothing is sent anywhere. It follows the rules your research page sets out: provenance travels with the output, and when a line says &quot;someone&quot; or &quot;we&quot; the owner stays unassigned for a person to decide. A follow-up like &quot;Sure, I will book it tomorrow&quot; updates the item it answers instead of making a duplicate.</p><div class="demo"><div id="sc-demo">
+<p style="margin-top:0">Paste a transcript, one line per turn: <code>[mm:ss] Speaker: text</code>. Commitments come out with owner, due phrase and the line they came from. If a line says "someone" or "we", the owner is left as <em>unassigned</em> instead of guessed.</p>
+<textarea id="sc-in" rows="8" aria-label="Transcript">[00:41] Maya: Pricing looks right to me, let's approve the launch.
+[01:12] Dev: I'll send the revised proposal to Sarah by Friday.
+[01:30] Maya: Can you book the review with legal next week, Dev?
+[02:05] Dev: Sure, I will book it tomorrow.
+[02:40] Maya: Someone should update the CRM after the call.
+[03:02] Priya: I can prepare the review deck before Thursday.</textarea>
+<div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap"><button type="button" id="sc-run">Extract action items</button><button type="button" id="sc-clear">Clear</button></div>
+<div id="sc-out" aria-live="polite"></div>
+<script>
+(function(){
+  var LINE=/^\s*\[(\d{1,2}:\d{2})\]\s*([^:]{1,40}):\s*(.+)$/;
+  var COMMIT=/\b(i'll|i will|i can|i'm going to|we'll|we will|we should|someone should|can you|could you)\b\s+(.+)/i;
+  var DUE=/\b(by|before|on|after)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|end of (day|week)|next week|the call)\b|\b(tomorrow|next week|today)\b/i;
+  function extract(text){
+    var items=[], last=null;
+    text.split(/\n/).forEach(function(raw,i){
+      var m=raw.match(LINE); if(!m) return;
+      var ts=m[1], who=m[2].trim(), said=m[3].trim(), c=said.match(COMMIT);
+      if(last && /^(sure|yes|ok|okay)\b/i.test(said) && last.owner===who && last.speaker!==who){
+        var d2=said.match(DUE); if(d2) last.due=d2[0]; last.confirmed=ts; return;
+      }
+      if(c){
+        var verb=c[1].toLowerCase(), owner=who;
+        if(/^(we|someone)/.test(verb)) owner=null;
+        if(/^(can|could) you/.test(verb)){ var n=said.match(/,\s*([A-Z][a-z]+)\?*\s*$/); owner=n?n[1]:null; }
+        var task=c[2].replace(/[,?]\s*[A-Z][a-z]+\?*\s*$/,'').replace(/[.?!]+$/,'');
+        var d=said.match(DUE);
+        items.push({task:task,owner:owner,due:d?d[0]:null,ts:ts,speaker:who,line:i+1});
+        last=items[items.length-1];
+      }
+    });
+    return items;
+  }
+  window.scExtract=extract;
+  var out=document.getElementById('sc-out'), inp=document.getElementById('sc-in');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  document.getElementById('sc-run').onclick=function(){
+    var it=extract(inp.value);
+    if(!it.length){out.innerHTML='<p>No commitments found. That is an answer too.</p>';return;}
+    out.innerHTML='<table><thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>Source</th></tr></thead><tbody>'+it.map(function(x){
+      return '<tr><td>'+esc(x.task)+'</td><td>'+(x.owner?esc(x.owner):'<em>unassigned</em>')+'</td><td>'+(x.due?esc(x.due):'-')+'</td><td>line '+x.line+' · '+esc(x.speaker)+' ['+esc(x.ts)+']'+(x.confirmed?' · confirmed ['+esc(x.confirmed)+']':'')+'</td></tr>';
+    }).join('')+'</tbody></table><p style="font-size:14px">'+it.length+' items, '+it.filter(function(x){return !x.owner;}).length+' left unassigned for a human to decide.</p>';
+  };
+  document.getElementById('sc-clear').onclick=function(){inp.value='';out.innerHTML='';};
+})();
+</script>
+</div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, voice and meeting intelligence (Scriben) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I build speech pipelines, agents that act only after approval, and extraction that keeps its evidence.</p><div class="cards"><div class="card"><h3>Conversations captured, transcribed, understood</h3><p>Built local voice prototypes with streaming Whisper, Qwen and Kokoro, with interruption handling, turn detection and conversational memory, and an on-device speech-to-speech system on Apple Silicon (MLX) in English, Hindi and Gujarati.</p></div><div class="card"><h3>Agents that act, with a human approving</h3><p>Human Graph connects speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions with approval steps.</p></div><div class="card"><h3>Provenance kept with every answer</h3><p>NyayaLens keeps OCR confidence and image-region evidence beside each result for human review; my takeover-document research builds source-linked extraction and evidence-review workflows.</p></div><div class="card"><h3>Evaluation, not vibes</h3><p>Ran held-out evaluation with WER, CER and synthesis timing across Hindi speech-adaptation experiments, and co-authored LeafScope, which reports 99.41% internal vs 17.51% external accuracy to expose domain shift.</p></div><div class="card"><h3>Full-stack across web and mobile</h3><p>Shipped FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech, the web plus iPhone and Android spread Scriben ships on.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>Reliable internet, full-time remote, meetings Monday to Friday in agreed hours that overlap San Francisco, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the docs check wired into your build this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, voice and meeting intelligence (Scriben)%20at%20Scriben">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Scriben_AI_Engineer_Voice_and_Meeting_Intelligence.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Scriben. Colours and type follow <a href="https://scriben.ai/docs/docs.css" rel="noopener nofollow">Scriben’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
