@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 30-line program on weavemind.ai, checked against Weft 0.2.293 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your home page program uses two names Weft no longer has. The fix, and a working demo for the AI engineer, Weft (founder outreach) role at WeaveMind. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:title" content="Your home page program uses two names Weft no longer has.">
+<meta property="og:description" content="Your home page program uses two names Weft no longer has. The fix, and a working demo for the AI engineer, Weft (founder outreach) role at WeaveMind. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0b0a09;--surface:#141210;--text:#f2f0ec;--muted:#837f7b;--line:#212120;--primary:#da7e1e;--onPrimary:#0b0a09;--accent:#00bc7d;--radius:10px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/weavemind/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/weavemind/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The 30-line program on weavemind.ai, checked against Weft 0.2.293 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your home page program uses two names Weft no longer has. The fix, and a working demo for the AI engineer, Weft (founder outreach) role at WeaveMind. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → WeaveMind</span><span>AI engineer, Weft (founder outreach) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“The compiler catches a broken system before it runs.”<cite>— <a href="https://weavemind.ai" rel="noopener nofollow" target="_blank">WeaveMind home page, under the 30-line main.weft program, read 13 Dec 2026</a></cite></blockquote>
+<h1>Your home page program uses two names Weft no longer has.</h1>
+<p class="lede">On 13 Dec 2026 I read the 30-line main.weft on weavemind.ai, the program that sits next to &#x27;The compiler catches a broken system before it runs.&#x27; I checked every node and port in it against the 262 node types in catalog/**/metadata.json at weft 0.2.293 (26 Nov 2026). Two lines use names from before the 20 Oct changelog. Below: the two lines, a tested checker that reads your catalog and catches this before a site deploy, and an in-browser version you can try.</p>
+<div class="btns"><a class="btn" href="#demo">Try the demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · weavemind.ai, main.weft, line 10</div><div>provider: OpenRouterProvider { model: &quot;anthropic/claude-sonnet-5.5&quot; }.provider</div><a href="https://weavemind.ai" rel="noopener nofollow" target="_blank">https://weavemind.ai</a></li><li><div class="meta">13 Dec 2026 · weavemind.ai, main.weft, line 25</div><div>_should_flow: review.send_approved</div><a href="https://weavemind.ai" rel="noopener nofollow" target="_blank">https://weavemind.ai</a></li><li><div class="meta">20 Oct 2026 (0.2.270) · CHANGELOG.md</div><div>&quot;AnthropicProvider, OpenAIProvider and OpenRouterProvider are each two nodes now&quot;: OpenRouterAccess plus OpenRouterModel { access, model }. The renames are &quot;refused, mostly with an error naming the new spelling&quot;.</div><a href="https://github.com/WeaveMindAI/weft/blob/main/CHANGELOG.md" rel="noopener nofollow" target="_blank">https://github.com/WeaveMindAI/weft/blob/main/CHANGELOG.md</a></li><li><div class="meta">commit a965f02, 26 Nov 2026 · catalog/human/metadata.json</div><div>approve_reject adds the outputs {key}Approved and {key}Rejected, so key &quot;send&quot; gives sendApproved. The docs page &#x27;Putting a person in the loop&#x27; uses review.sendApproved.</div><a href="https://github.com/WeaveMindAI/weft/blob/main/catalog/human/metadata.json" rel="noopener nofollow" target="_blank">https://github.com/WeaveMindAI/weft/blob/main/catalog/human/metadata.json</a></li><li><div class="meta">commit a965f02, 26 Nov 2026 · catalog</div><div>262 metadata.json files with a node type; none is OpenRouterProvider. The 59 weft code blocks in docs/src all check clean.</div><a href="https://github.com/WeaveMindAI/weft/tree/main/catalog" rel="noopener nofollow" target="_blank">https://github.com/WeaveMindAI/weft/tree/main/catalog</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">2 of 30 lines on your home page use names from before 0.2.270.</h2><p>I copied the program from the rendered home page in Chrome on 13 Dec 2026 and checked each node type, each setting and each node.port wire against the catalog of weft at commit a965f02 (0.2.293).</p><p>Line 10 builds an OpenRouterProvider. The 20 Oct 2026 changelog split it into OpenRouterAccess, which holds the connection, and OpenRouterModel, which takes that access and a model. Line 25 gates GmailSend on review.send_approved; HumanQuery&#x27;s approve_reject field now names its outputs sendApproved and sendRejected.</p><p>The other 28 lines match the catalog. This is the first Weft code a visitor reads, and it is the example someone is most likely to paste into a new project, so it is worth checking on every release. Your docs already pass: all 59 weft blocks in docs/src check clean.</p><div class="tablewrap"><table><thead><tr><th scope="col">Line</th><th scope="col">On the home page</th><th scope="col">Weft 0.2.293</th></tr></thead><tbody><tr><td>10</td><td>OpenRouterProvider { model: &quot;anthropic/claude-sonnet-5.5&quot; }.provider</td><td>openrouter = OpenRouterAccess, then OpenRouterModel { access: openrouter.access, model: &quot;anthropic/claude-sonnet-5.5&quot; }.provider</td></tr><tr><td>25</td><td>_should_flow: review.send_approved</td><td>_should_flow: review.sendApproved</td></tr><tr><td>18</td><td>{ &quot;kind&quot;: &quot;editable_textarea&quot;, &quot;key&quot;: &quot;reply&quot; }</td><td>Same: a current field kind</td></tr><tr><td>3-6, 24-30</td><td>GmailNewEmail, GmailSend and their ports</td><td>Same: all exist</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Check site snippets against the catalog on every release.</h2><p>weftcheck.py reads every catalog/**/metadata.json: node types, inputs, outputs, the canAddInputPorts and canAddOutputPorts features, and portsFromConfig field kinds (HumanQuery&#x27;s fields, Switch&#x27;s cases) so config-made ports like sendApproved count. It then reports UNKNOWN_NODE, UNKNOWN_PORT, UNKNOWN_INPUT and UNKNOWN_KIND, names the changelog replacement for removed provider nodes, and exits 1. It only reads JSON; it never runs Weft.</p><p>On 13 Dec 2026: the home page program gives 2 issues and exit 1; the corrected program gives 0; the 59 weft blocks in docs/src give 0 (with --allow WordCount, the node the &#x27;Writing a node&#x27; page teaches you to build). Run it in the site&#x27;s build with the catalog of the release you ship.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check a Weft snippet (from a web page, a README or a doc) against the node catalog it claims to use.
+
+  python3 weftcheck.py --catalog weft/catalog home_program.weft
+  python3 weftcheck.py --catalog weft/catalog --md weft/docs/src --allow WordCount
+      # every ```weft block in the docs; --allow names a node the snippet itself teaches you to write
+
+It reads every catalog/**/metadata.json (node &quot;type&quot;, its inputs and outputs, and the HumanQuery-style
+&quot;portsFromConfig&quot; field kinds that add ports per field key), then for each snippet reports:
+
+  UNKNOWN_NODE   a node type the catalog does not have (with the catalog&#x27;s nearest names)
+  UNKNOWN_PORT   a wire `node.port` that the node does not output (with the nearest real port)
+  UNKNOWN_INPUT  a `key: value` setting that is not one of the node&#x27;s inputs
+
+It never runs Weft itself: it only reads JSON. Exit 1 if anything is reported, so the site build can
+run it over the code it shows visitors.
+&quot;&quot;&quot;
+import difflib, json, pathlib, re, sys
+
+RESERVED = {&quot;_should_flow&quot;, &quot;_should_not_flow&quot;, &quot;_label&quot;, &quot;_tags&quot;, &quot;_error&quot;}
+KEYWORDS = {&quot;Group&quot;, &quot;Loop&quot;}  # language constructs, not catalog nodes
+# Renames the CHANGELOG announces, so the report can say what to write instead.
+RENAMED = {
+    &quot;OpenRouterProvider&quot;: &quot;OpenRouterAccess + OpenRouterModel { access, model } (CHANGELOG 2026-10-20, 0.2.270)&quot;,
+    &quot;AnthropicProvider&quot;: &quot;AnthropicAccess + AnthropicModel { access, model } (CHANGELOG 2026-10-20, 0.2.270)&quot;,
+    &quot;OpenAIProvider&quot;: &quot;OpenAIAccess + OpenAIModel { access, model } (CHANGELOG 2026-10-20, 0.2.270)&quot;,
+}
+
+
+def _kinds(meta):
+    &quot;&quot;&quot;portsFromConfig -&gt; {kind: {&quot;key&quot;: keyField, &quot;in&quot;: [...], &quot;out&quot;: [...]}}&quot;&quot;&quot;
+    out = {}
+    for spec in (meta.get(&quot;portsFromConfig&quot;) or {}).get(&quot;specs&quot;, []):
+        out[spec[&quot;kind&quot;]] = {
+            &quot;key&quot;: spec.get(&quot;keyField&quot;, &quot;key&quot;),
+            &quot;in&quot;: [x[&quot;nameTemplate&quot;] for x in spec.get(&quot;addsInputs&quot;, [])],
+            &quot;out&quot;: [x[&quot;nameTemplate&quot;] for x in spec.get(&quot;addsOutputs&quot;, [])],
+        }
+    return out
+
+
+def load_catalog(root):
+    &quot;&quot;&quot;-&gt; {node type: {&quot;in&quot;, &quot;out&quot;, &quot;open_in&quot;, &quot;open_out&quot;, &quot;kinds&quot;}}. A node&#x27;s config-driven ports
+    (portsFromConfig) come from its own metadata.json or the nearest folder metadata.json above it.&quot;&quot;&quot;
+    root = pathlib.Path(root)
+    metas = {p.parent: json.loads(p.read_text()) for p in sorted(root.rglob(&quot;metadata.json&quot;))}
+    nodes = {}
+    for folder, d in metas.items():
+        if &quot;type&quot; not in d:
+            continue
+        kinds, up = _kinds(d), folder
+        while not kinds and up != root:
+            up = up.parent
+            if up in metas and &quot;type&quot; not in metas[up]:
+                kinds = _kinds(metas[up])
+        feats = d.get(&quot;features&quot;) or {}
+        nodes[d[&quot;type&quot;]] = {
+            &quot;in&quot;: [i[&quot;name&quot;] for i in d.get(&quot;inputs&quot;, [])],
+            &quot;out&quot;: [o[&quot;name&quot;] for o in d.get(&quot;outputs&quot;, [])],
+            &quot;open_in&quot;: bool(feats.get(&quot;canAddInputPorts&quot;)),
+            &quot;open_out&quot;: bool(feats.get(&quot;canAddOutputPorts&quot;)),
+            &quot;kinds&quot;: kinds,
+            &quot;kinds_field&quot;: ((d.get(&quot;portsFromConfig&quot;) or {}).get(&quot;field&quot;)),
+        }
+    return nodes
+
+
+DECL = re.compile(r&quot;^\s*([a-z_][A-Za-z0-9_]*)\s*=\s*([A-Z][A-Za-z0-9]*)\b(\s*-&gt;\s*\(([^)]*)\))?&quot;)
+INLINE = re.compile(r&quot;\b([A-Z][A-Za-z0-9]*)\s*\{&quot;)
+KEYVAL = re.compile(r&quot;^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:&quot;)
+WIRE = re.compile(r&quot;(?&lt;![\w.\&quot;])([a-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\b&quot;)
+ENTRY = re.compile(r&quot;\{[^{}]*\&quot;kind\&quot;[^{}]*\}&quot;)
+
+
+def strip_strings(line):
+    return re.sub(r&#x27;&quot;(?:[^&quot;\\]|\\.)*&quot;&#x27;, &#x27;&quot;&quot;&#x27;, line.split(&quot;#&quot;, 1)[0])
+
+
+def check(src, nodes):
+    &quot;&quot;&quot;src: Weft text. Returns a list of (line_no, code, message).&quot;&quot;&quot;
+    lines = src.splitlines()
+    decl, issues = {}, []
+    # pass 1: top-level declarations, their declared outputs, and field-derived ports
+    current = None
+    for n, raw in enumerate(lines, 1):
+        m = DECL.match(raw)
+        if m:
+            name, typ = m.group(1), m.group(2)
+            outs = [x.split(&quot;:&quot;)[0].strip().rstrip(&quot;?&quot;) for x in (m.group(4) or &quot;&quot;).split(&quot;,&quot;) if x.strip()]
+            decl[name] = {&quot;type&quot;: typ, &quot;line&quot;: n, &quot;extra_out&quot;: outs, &quot;extra_in&quot;: []}
+            current = name
+        node = nodes.get(decl[current][&quot;type&quot;]) if current else None
+        if node and node[&quot;kinds&quot;]:
+            for blob in ENTRY.findall(raw):
+                try:
+                    entry = json.loads(blob)
+                except ValueError:
+                    continue
+                spec = node[&quot;kinds&quot;].get(entry.get(&quot;kind&quot;))
+                if spec is None:
+                    issues.append((n, &quot;UNKNOWN_KIND&quot;, f&#x27;{decl[current][&quot;type&quot;]} has no entry kind &quot;{entry.get(&quot;kind&quot;)}&quot;&#x27;))
+                    continue
+                key = str(entry.get(spec[&quot;key&quot;], &quot;&quot;))
+                decl[current][&quot;extra_out&quot;] += [t.replace(&quot;{key}&quot;, key) for t in spec[&quot;out&quot;]]
+                decl[current][&quot;extra_in&quot;] += [t.replace(&quot;{key}&quot;, key) for t in spec[&quot;in&quot;]]
+    # pass 2: node types, settings, wires
+    stack = []  # node type for each open brace
+    for n, raw in enumerate(lines, 1):
+        line = strip_strings(raw)
+        m = DECL.match(raw)
+        types_here = INLINE.findall(line)
+        if m and m.group(2) not in types_here:
+            types_here.insert(0, m.group(2))
+        for typ in types_here:
+            if typ not in nodes and typ not in KEYWORDS:
+                hint = RENAMED.get(typ) or &quot;, &quot;.join(difflib.get_close_matches(typ, nodes, 3, 0.6)) or &quot;no close match&quot;
+                issues.append((n, &quot;UNKNOWN_NODE&quot;, f&quot;{typ} is not in the catalog; use {hint}&quot;))
+        kv = KEYVAL.match(line)
+        if kv and stack and not m:
+            key, owner = kv.group(1), stack[-1]
+            if owner and key not in RESERVED:
+                node = nodes.get(owner[0])
+                allowed = (node[&quot;in&quot;] if node else []) + owner[1]
+                if node and not node[&quot;open_in&quot;] and key not in allowed and key not in (&quot;fields&quot;, &quot;title&quot;, &quot;description&quot;):
+                    issues.append((n, &quot;UNKNOWN_INPUT&quot;, f&quot;{owner[0]} has no input &#x27;{key}&#x27;&quot;))
+        lhs = re.match(r&quot;^\s*([a-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)\s*=&quot;, line)
+        if lhs:  # `node.input = wire` sets an input of node: check it as an input, not an output
+            d = decl.get(lhs.group(1))
+            node = nodes.get(d[&quot;type&quot;]) if d else None
+            if node and not node[&quot;open_in&quot;] and lhs.group(2) not in node[&quot;in&quot;] + d[&quot;extra_in&quot;] + list(RESERVED):
+                issues.append((n, &quot;UNKNOWN_INPUT&quot;, f&quot;{d[&#x27;type&#x27;]} has no input &#x27;{lhs.group(2)}&#x27;&quot;))
+            line = line[lhs.end():]
+        for obj, port in WIRE.findall(line):
+            d = decl.get(obj)
+            if not d or d[&quot;type&quot;] not in nodes or (nodes[d[&quot;type&quot;]][&quot;open_out&quot;] and port not in nodes[d[&quot;type&quot;]][&quot;out&quot;]):
+                continue
+            outs = nodes[d[&quot;type&quot;]][&quot;out&quot;] + d[&quot;extra_out&quot;] + [&quot;_error&quot;]
+            if port not in outs:
+                near = difflib.get_close_matches(port, outs, 1, 0.5)
+                issues.append((n, &quot;UNKNOWN_PORT&quot;, f&quot;{obj} ({d[&#x27;type&#x27;]}) has no output &#x27;{port}&#x27;&quot;
+                               + (f&quot;; did you mean &#x27;{near[0]}&#x27;?&quot; if near else &quot;&quot;)))
+        # brace tracking: an opening brace belongs to the last node type named before it on this line
+        for ch_i, ch in enumerate(line):
+            if ch == &quot;{&quot;:
+                before = INLINE.findall(line[: ch_i + 1])
+                if before:
+                    t = before[-1]
+                    extra = decl[m.group(1)][&quot;extra_in&quot;] if (m and t == m.group(2)) else []
+                    stack.append((t, extra))
+                else:
+                    stack.append(None)
+            elif ch == &quot;}&quot; and stack:
+                stack.pop()
+    return issues
+
+
+def weft_blocks(md_text):
+    return re.findall(r&quot;```weft\n(.*?)```&quot;, md_text, re.S)
+
+
+def main(argv):
+    args = argv[1:]
+    cat = args[args.index(&quot;--catalog&quot;) + 1]
+    nodes = load_catalog(cat)
+    catalog_size = len(nodes)
+    for i, a in enumerate(args):
+        if a == &quot;--allow&quot;:
+            nodes.setdefault(args[i + 1], {&quot;in&quot;: [], &quot;out&quot;: [], &quot;open_in&quot;: True, &quot;open_out&quot;: True, &quot;kinds&quot;: {}, &quot;kinds_field&quot;: None})
+    targets = []
+    if &quot;--md&quot; in args:
+        for p in sorted(pathlib.Path(args[args.index(&quot;--md&quot;) + 1]).rglob(&quot;*.md&quot;)):
+            for i, b in enumerate(weft_blocks(p.read_text())):
+                targets.append((f&quot;{p}#{i + 1}&quot;, b))
+    else:
+        skip = {cat} | {args[i + 1] for i, a in enumerate(args) if a == &quot;--allow&quot;}
+        targets = [(f, pathlib.Path(f).read_text()) for f in args if not f.startswith(&quot;--&quot;) and f not in skip]
+    total = 0
+    for name, src in targets:
+        for n, code, msg in check(src, nodes):
+            total += 1
+            print(f&quot;{code:13} {name}:{n}  {msg}&quot;)
+    print(json.dumps({&quot;catalog_nodes&quot;: catalog_size, &quot;snippets&quot;: len(targets), &quot;issues&quot;: total}))
+    return 1 if total else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_weftcheck.py
+Ran 9 tests in 0.005s
+OK
+pass 9, fail 0
+
+$ python3 weftcheck.py --catalog weft/catalog home_program.weft
+UNKNOWN_NODE  home_program.weft:10  OpenRouterProvider is not in the catalog; use OpenRouterAccess + OpenRouterModel { access, model } (CHANGELOG 2026-10-20, 0.2.270)
+UNKNOWN_PORT  home_program.weft:25  review (HumanQuery) has no output &#x27;send_approved&#x27;; did you mean &#x27;sendApproved&#x27;?
+{&quot;catalog_nodes&quot;: 262, &quot;snippets&quot;: 1, &quot;issues&quot;: 2}
+exit 1
+$ python3 weftcheck.py --catalog weft/catalog home_program_fixed.weft
+{&quot;catalog_nodes&quot;: 262, &quot;snippets&quot;: 1, &quot;issues&quot;: 0}
+exit 0
+$ python3 weftcheck.py --catalog weft/catalog --md weft/docs/src --allow WordCount
+{&quot;catalog_nodes&quot;: 262, &quot;snippets&quot;: 59, &quot;issues&quot;: 0}
+exit 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 weftcheck.py --catalog weft/catalog home_program.weft; echo $?   # 0 once lines 10 and 25 use OpenRouterModel and sendApproved</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">The same check, in your browser.</h2><p>Runs in your browser; nothing is sent anywhere. It holds the home page program and 13 node definitions copied from the 0.2.293 catalog. Press Check, then Apply suggested fixes, or edit the program yourself.</p><div class="demo"><div id="wc">
+<p><b>Check a Weft program against the catalog, in your browser.</b> The box holds the 30-line program from your home page. The checker knows the inputs, outputs and HumanQuery field kinds of 13 nodes, copied from <code>catalog/**/metadata.json</code> at weft 0.2.293. It lists unknown nodes and ports, counts nodes and wires like your <code>weft run</code> mock, and can apply the two fixes. Edit anything and check again.</p>
+<textarea id="wcSrc" rows="16" spellcheck="false" style="font-family:var(--mono);font-size:13px">google = GoogleAccess
+
+email = GmailNewEmail {
+  account: google.access
+  query: "label:inbox -from:me"
+}
+
+draft = LlmInference -> (response: String) {
+  prompt: email.body
+  provider: OpenRouterProvider { model: "anthropic/claude-sonnet-5.5" }.provider
+  params: LlmParams {
+    systemPrompt: "Draft a short, friendly reply to this email."
+  }.params
+}
+
+review = HumanQuery {
+  fields: [
+    { "kind": "editable_textarea", "key": "reply" },
+    { "kind": "approve_reject", "key": "send" }
+  ]
+  reply: draft.response
+}
+
+send = GmailSend {
+  _should_flow: review.send_approved
+  account: google.access
+  to: email.from
+  replyTo: email.id
+  text: review.reply
+}
+</textarea>
+<p style="margin:12px 0"><button id="wcGo" type="button">Check</button> <button id="wcFix" type="button" style="background:transparent;color:var(--primary);border:1px solid var(--primary)">Apply suggested fixes</button> <button id="wcReset" type="button" style="background:transparent;color:var(--muted);border:1px solid var(--line)">Reset</button></p>
+<pre id="wcOut" aria-live="polite" style="white-space:pre-wrap;margin:0"></pre>
+</div>
+<script>
+(function(){
+  var CAT = {"nodes":{"GoogleAccess":{"in":["account"],"out":["access"]},"GmailNewEmail":{"in":["account","query","intervalSecs","includeAttachments","maxBodyChars"],"out":["id","subject","from","to","date","body","bodyIsHtml","bodyTruncated","threadId","snippet","labels","attachments"]},"GmailSend":{"in":["account","from","to","cc","bcc","subject","text","html","replyTo","attachments"],"out":["id","threadId"]},"LlmInference":{"in":["prompt","historyFile","media","provider","params","tools","toolChoice","autoCache"],"out":["response","historyFile","toolCalls"]},"LlmParams":{"in":["systemPrompt","maxTokens","temperature","topP","topK","frequencyPenalty","presencePenalty","stop","reasoning","reasoningEffort","forcePrepend","seed"],"out":["params"]},"OpenRouterAccess":{"in":["account"],"out":["access"]},"OpenRouterModel":{"in":["access","model","servingProvider","providerFallbacks"],"out":["provider"]},"HumanQuery":{"in":["title","description","fields"],"out":[]},"AnthropicAccess":{"in":["account"],"out":["access"]},"AnthropicModel":{"in":["access","model"],"out":["provider"]},"SlackSendMessage":{"in":["account","channel","user","text","blocks","threadTs","postAt"],"out":["ts","channel","permalink","scheduledId"]},"HttpRequest":{"in":["connection","url","body","headers","method"],"out":["status","body","file","ok"]},"Debug":{"in":["data"],"out":[]}},"kinds":{"display":{"in":["{key}"],"out":[]},"display_image":{"in":["{key}"],"out":[]},"approve_reject":{"in":[],"out":["{key}Approved","{key}Rejected"]},"select":{"in":[],"out":["{key}"]},"multi_select":{"in":[],"out":["{key}"]},"select_input":{"in":["{key}"],"out":["{key}"]},"multi_select_input":{"in":["{key}"],"out":["{key}"]},"text_input":{"in":[],"out":["{key}"]},"textarea":{"in":[],"out":["{key}"]},"editable_text_input":{"in":["{key}"],"out":["{key}"]},"editable_textarea":{"in":["{key}"],"out":["{key}"]}}};
+  var ORIGINAL = document.getElementById("wcSrc").value;
+  var RENAMED = {OpenRouterProvider: "OpenRouterAccess + OpenRouterModel { access, model }", AnthropicProvider: "AnthropicAccess + AnthropicModel { access, model }"};
+  var KEYWORDS = {Group: 1, Loop: 1};
+  function strip(l){ return l.split("#")[0].replace(/"(?:[^"\\]|\\.)*"/g, '""'); }
+  function near(w, list){
+    var best = null, score = 0, a = w.toLowerCase().replace(/_/g, "");
+    list.forEach(function(x){ var b = x.toLowerCase(); if (a === b) { best = x; score = 9; } else if (score < 9 && (b.indexOf(a) >= 0 || a.indexOf(b) >= 0)) { best = x; score = 1; } });
+    return best;
+  }
+  function check(src){
+    var lines = src.split("\n"), decl = {}, issues = [], cur = null, edges = 0;
+    lines.forEach(function(raw, i){
+      var m = raw.match(/^\s*([a-z_]\w*)\s*=\s*([A-Z]\w*)\b(?:\s*->\s*\(([^)]*)\))?/);
+      if (m) { decl[m[1]] = {type: m[2], out: (m[3] || "").split(",").map(function(x){ return x.split(":")[0].trim(); }).filter(Boolean)}; cur = m[1]; }
+      var re = /\{[^{}]*"kind"[^{}]*\}/g, e;
+      while (cur && (e = re.exec(raw))) {
+        try { var o = JSON.parse(e[0]); } catch (x) { continue; }
+        var k = CAT.kinds[o.kind];
+        if (!k) { issues.push([i + 1, "UNKNOWN_KIND", "no field kind \"" + o.kind + "\""]); continue; }
+        k.out.forEach(function(t){ decl[cur].out.push(t.replace("{key}", o.key)); });
+      }
+    });
+    lines.forEach(function(raw, i){
+      var line = strip(raw), m, re = /\b([A-Z]\w*)\s*\{|^\s*[a-z_]\w*\s*=\s*([A-Z]\w*)\s*$/g;
+      while ((m = re.exec(line))) {
+        var t = m[1] || m[2];
+        if (!CAT.nodes[t] && !KEYWORDS[t]) issues.push([i + 1, "UNKNOWN_NODE", t + " is not in the catalog" + (RENAMED[t] ? "; use " + RENAMED[t] : "")]);
+      }
+      var w = /(^|[^\w."])([a-z_]\w*)\.([A-Za-z_]\w*)\b/g;
+      while ((m = w.exec(line))) {
+        var d = decl[m[2]]; if (!d) continue; edges++;
+        var node = CAT.nodes[d.type]; if (!node) continue;
+        var outs = node.out.concat(d.out, ["_error"]);
+        if (outs.indexOf(m[3]) < 0) { var n = near(m[3], outs); issues.push([i + 1, "UNKNOWN_PORT", m[2] + " (" + d.type + ") has no output '" + m[3] + "'" + (n ? "; did you mean '" + n + "'?" : "")]); }
+      }
+    });
+    return {issues: issues, nodes: Object.keys(decl).length, edges: edges};
+  }
+  function fix(src){
+    src = src.replace(/OpenRouterProvider\s*\{\s*model:/g, "OpenRouterModel { access: openrouter.access, model:");
+    if (/OpenRouterModel/.test(src) && !/^\s*openrouter\s*=\s*OpenRouterAccess/m.test(src)) src = src.replace(/^(google[ \t]*=[ \t]*GoogleAccess[ \t]*\n)/m, "$1openrouter = OpenRouterAccess\n");
+    return src.replace(/\.([a-z]\w*)_(approved|rejected)\b/g, function(_, k, s){ return "." + k + s.charAt(0).toUpperCase() + s.slice(1); });
+  }
+  function run(){
+    var r = check(document.getElementById("wcSrc").value), out = [];
+    r.issues.forEach(function(x){ out.push("✗ line " + x[0] + "  " + x[1] + "  " + x[2]); });
+    out.push(r.issues.length ? "\n" + r.issues.length + " problem(s): names the weft 0.2.293 catalog does not have." : "✓ Type-checked " + r.nodes + " nodes, " + r.edges + " wires: every node and port exists in the catalog.");
+    document.getElementById("wcOut").textContent = out.join("\n");
+  }
+  document.getElementById("wcGo").addEventListener("click", run);
+  document.getElementById("wcFix").addEventListener("click", function(){ var s = document.getElementById("wcSrc"); s.value = fix(s.value); run(); });
+  document.getElementById("wcReset").addEventListener("click", function(){ document.getElementById("wcSrc").value = ORIGINAL; run(); });
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, Weft (founder outreach) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer from Mumbai.</p><div class="cards"><div class="card"><h3>Agents as observable, approved steps</h3><p>Weft&#x27;s pitch is that every node is scoped and every value is journaled. In Human Graph I connected local speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions with approvals.</p></div><div class="card"><h3>Voice nodes: Socket, Transcribe, Speak</h3><p>Your home page shows a voice program built from Socket, realtime transcription, an LLM and streaming speech. I built an on-device speech-to-speech system for English, Hindi and Gujarati with 24 kHz PCM streaming, interruption handling and session memory.</p></div><div class="card"><h3>A person in the loop</h3><p>HumanQuery is the review step. In NyayaLens AI I built OCR screening pipelines that keep confidence and image-region evidence for human review, rather than letting the model decide alone.</p></div><div class="card"><h3>Nodes, tooling and docs</h3><p>weftcheck.py on this page reads your catalog the way a node author or Tangle would. I work in Python and TypeScript, ship FastAPI, Next.js and Expo / React Native, and use Claude Code, Cursor and Copilot daily.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai. IST is 4.5 hours ahead of Paris and 13.5 ahead of San Francisco, so I can cover the hours before your day starts, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the home page checked on every release, and another pair of hands on Weft?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits you.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, Weft (founder outreach)%20at%20WeaveMind">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_WeaveMind_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with WeaveMind. Colours and type follow <a href="https://weavemind.ai/_app/immutable/assets/0.TwvXT0QP.css" rel="noopener nofollow">WeaveMind’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
