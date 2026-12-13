@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheBlue.social&#x27;s Mastodon count vs Mastodon&#x27;s own rule · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your counter says a Mastodon post is 41 over. Mastodon counts it 36 under. The fix, and a working demo for the Full-stack engineer (founder outreach) role at TheBlue.social. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Your counter says a Mastodon post is 41 over. Mastodon counts it 36 under.">
+<meta property="og:description" content="Your counter says a Mastodon post is 41 over. Mastodon counts it 36 under. The fix, and a working demo for the Full-stack engineer (founder outreach) role at TheBlue.social. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#000000;--surface:#09090b;--text:#fafafa;--muted:#a1a1aa;--line:#27272a;--primary:#3b82f6;--onPrimary:#ffffff;--accent:#60a5fa;--radius:8px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/theblue-social/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/theblue-social/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TheBlue.social&#x27;s Mastodon count vs Mastodon&#x27;s own rule · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your counter says a Mastodon post is 41 over. Mastodon counts it 36 under. The fix, and a working demo for the Full-stack engineer (founder outreach) role at TheBlue.social. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → TheBlue.social</span><span>Full-stack engineer (founder outreach) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Check one social post against Bluesky, X, Threads, Instagram, LinkedIn, Pinterest, and Mastodon limits before you publish.”<cite>— <a href="https://theblue.social/tools/multi-platform-character-counter" rel="noopener nofollow" target="_blank">TheBlue.social Multi-Platform Character Counter, read 13 Dec 2026</a></cite></blockquote>
+<h1>Your counter says a Mastodon post is 41 over. Mastodon counts it 36 under.</h1>
+<p class="lede">On 13 Dec 2026 I ran three posts through the Multi-Platform Character Counter. Its Bluesky and X rows already handle links and emoji well. The Mastodon row counts links and remote mentions at full length, while a Mastodon server counts every link as 23 characters and @user@domain as @user. A 541-character post with one 100-character link shows &quot;Too long, 41 over&quot;; mastodon.social counts it as 464 and accepts it. The Multi-Platform Post Previewer shows the same Mastodon count. Below: the cases, a tested counter, and a demo that reads each server&#x27;s own limits.</p>
+<div class="btns"><a class="btn" href="#demo">Try the demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026, 05:23 UTC · character counter, rendered in Chrome</div><div>440 &quot;a&quot; + a 100-character link (541 characters): Mastodon row &quot;Too long&quot;, 541 / 500, 41 over; 2/7 platforms fit.</div><a href="https://theblue.social/tools/multi-platform-character-counter" rel="noopener nofollow" target="_blank">https://theblue.social/tools/multi-platform-character-counter</a></li><li><div class="meta">13 Dec 2026 · character counter, two more posts</div><div>&quot;see https://example.com/a/very/long/path/that/goes/on/and/on/for/a/while ok&quot;: Mastodon 75 (Bluesky 29, X 30). &quot;thanks @alice@mastodon.social&quot;: Mastodon 29.</div><a href="https://theblue.social/tools/multi-platform-character-counter" rel="noopener nofollow" target="_blank">https://theblue.social/tools/multi-platform-character-counter</a></li><li><div class="meta">13 Dec 2026 · post previewer, rendered in Chrome, check 2</div><div>Same link post: Mastodon 75/500 characters (Bluesky 29/300, X 30/280).</div><a href="https://theblue.social/tools/multi-platform-post-previewer" rel="noopener nofollow" target="_blank">https://theblue.social/tools/multi-platform-post-previewer</a></li><li><div class="meta">13 Dec 2026 · mastodon.social /api/v2/instance</div><div>configuration.statuses: max_characters 500, characters_reserved_per_url 23. Same 23 on mastodon.online and fosstodon.org; hachyderm.io max_characters 2263.</div><a href="https://mastodon.social/api/v2/instance" rel="noopener nofollow" target="_blank">https://mastodon.social/api/v2/instance</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Links and remote mentions are counted at full length on the Mastodon row.</h2><p>Mastodon&#x27;s server does not count raw characters. Each http(s) link is replaced by a placeholder of characters_reserved_per_url characters, 23 on the four servers I checked, and a mention of a remote account counts only its username. The counter&#x27;s Bluesky and X rows already apply their platforms&#x27; link rules, so the Mastodon row is the one that differs.</p><p>The effect runs one way: the tool overcounts, so posts that fit get flagged Too long, and a thread splitter or scheduler using the same count would split or trim posts that did not need it. The note &quot;Some instances differ&quot; is right, and those limits are readable from each server&#x27;s /api/v2/instance.</p><div class="tablewrap"><table><thead><tr><th scope="col">Post (13 Dec 2026)</th><th scope="col">TheBlue.social Mastodon row</th><th scope="col">Mastodon counts</th><th scope="col">Off by</th></tr></thead><tbody><tr><td>Short post with one long link</td><td>75 / 500</td><td>30</td><td>45</td></tr><tr><td>440 characters + a 100-character link</td><td>541 / 500, Too long</td><td>464, fits</td><td>77</td></tr><tr><td>thanks @alice@mastodon.social</td><td>29 / 500</td><td>13</td><td>16</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Count with the server&#x27;s rule, and read the server&#x27;s limits.</h2><p>mastocount.py applies Mastodon&#x27;s StatusLengthValidator rules: http(s) links become characters_reserved_per_url characters, @user@domain becomes @user, and the result is counted in grapheme clusters. --instance reads max_characters and characters_reserved_per_url from that server&#x27;s /api/v2/instance, so a hachyderm.io user gets 2,263. The same function can back the counter, the previewer, the thread splitter and the Mastodon scheduler.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Count a post the way a Mastodon server does, and read each instance&#x27;s own limits.
+
+  python3 mastocount.py &quot;thanks @alice@mastodon.social https://example.com/long/path&quot;
+  python3 mastocount.py --instance hachyderm.io &quot;post text&quot;     # use that server&#x27;s limits
+  python3 mastocount.py --cases                                  # the 13 Dec 2026 cases from theblue.social
+
+Mastodon does not count raw characters. Its StatusLengthValidator:
+  * replaces every http(s) URL with a placeholder of `characters_reserved_per_url` characters (23 by default);
+  * counts a remote mention @user@domain as just @user;
+  * counts grapheme clusters, so a family emoji or a flag is 1.
+Each server publishes its limits at /api/v2/instance: configuration.statuses.max_characters and
+configuration.statuses.characters_reserved_per_url (mastodon.social: 500 and 23; hachyderm.io: 2263 and 23).
+&quot;&quot;&quot;
+import json
+import re
+import sys
+import unicodedata
+import urllib.request
+
+URL_RE = re.compile(r&quot;https?://[^\s&lt;&gt;\&quot;]+[^\s&lt;&gt;\&quot;.,:;!?)\]&#x27;’”]&quot;, re.I)
+# simplified Account::MENTION_RE: @user or @user@domain, not preceded by a word char, &#x27;=&#x27; or &#x27;/&#x27;
+MENTION_RE = re.compile(r&quot;(?&lt;![=/\w])@([a-z0-9_]+(?:[a-z0-9_.-]+[a-z0-9_]+)?)(?:@[\w]+(?:[.-]+[\w]+)*)?&quot;, re.I)
+
+ZWJ, VS16, VS15 = &quot;‍&quot;, &quot;️&quot;, &quot;︎&quot;
+
+
+def _extends(ch):
+    cp = ord(ch)
+    return (unicodedata.combining(ch) or unicodedata.category(ch) in (&quot;Mn&quot;, &quot;Me&quot;, &quot;Mc&quot;)
+            or ch in (VS15, VS16) or 0x1F3FB &lt;= cp &lt;= 0x1F3FF or 0xE0020 &lt;= cp &lt;= 0xE007F)
+
+
+def _regional(ch):
+    return 0x1F1E6 &lt;= ord(ch) &lt;= 0x1F1FF
+
+
+def graphemes(s):
+    &quot;&quot;&quot;Grapheme clusters for the cases social posts hit: combining marks, variation selectors,
+    skin tones, tag sequences, ZWJ emoji sequences, regional-indicator flags, CRLF.&quot;&quot;&quot;
+    out, i, n = [], 0, len(s)
+    while i &lt; n:
+        j = i + 1
+        if s[i] == &quot;\r&quot; and j &lt; n and s[j] == &quot;\n&quot;:
+            out.append(&quot;\r\n&quot;)
+            i = j + 1
+            continue
+        if _regional(s[i]) and j &lt; n and _regional(s[j]):
+            j += 1
+        while j &lt; n:
+            if _extends(s[j]):
+                j += 1
+            elif s[j] == ZWJ and j + 1 &lt; n:
+                j += 2
+            else:
+                break
+        out.append(s[i:j])
+        i = j
+    return out
+
+
+def countable(text, reserved=23):
+    text = URL_RE.sub(&quot;x&quot; * reserved, text)
+    return MENTION_RE.sub(lambda m: &quot;@&quot; + m.group(1), text)
+
+
+def mastodon_length(text, reserved=23):
+    return len(graphemes(countable(text, reserved)))
+
+
+def instance_limits(host):
+    req = urllib.request.Request(f&quot;https://{host}/api/v2/instance&quot;, headers={&quot;User-Agent&quot;: &quot;mastocount/1.0&quot;})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        st = json.load(r)[&quot;configuration&quot;][&quot;statuses&quot;]
+    return st[&quot;max_characters&quot;], st[&quot;characters_reserved_per_url&quot;]
+
+
+def report(text, limit=500, reserved=23):
+    raw = len(text)
+    m = mastodon_length(text, reserved)
+    return {&quot;raw_length&quot;: raw, &quot;mastodon_length&quot;: m, &quot;limit&quot;: limit, &quot;fits&quot;: m &lt;= limit,
+            &quot;raw_says&quot;: &quot;fits&quot; if raw &lt;= limit else f&quot;{raw - limit} over&quot;}
+
+
+# What theblue.social showed for Mastodon on 13 Dec 2026 (multi-platform character counter, rendered).
+CASES = [
+    (&quot;URL in a short post&quot;, &quot;see https://example.com/a/very/long/path/that/goes/on/and/on/for/a/while ok&quot;, 75),
+    (&quot;440 chars + a 100-char URL&quot;, &quot;a&quot; * 440 + &quot; https://example.com/&quot; + &quot;p&quot; * 80, 541),
+    (&quot;remote mention&quot;, &quot;thanks @alice@mastodon.social&quot;, 29),
+]
+
+
+def main(argv):
+    args = argv[1:]
+    if args[:1] == [&quot;--cases&quot;]:
+        for name, text, shown in CASES:
+            r = report(text)
+            print(f&quot;{name}: theblue.social showed {shown}/500; Mastodon counts {r[&#x27;mastodon_length&#x27;]}/500 &quot;
+                  f&quot;({&#x27;fits&#x27; if r[&#x27;fits&#x27;] else &#x27;too long&#x27;}); off by {shown - r[&#x27;mastodon_length&#x27;]}&quot;)
+        return 0
+    limit, reserved = 500, 23
+    if args[:1] == [&quot;--instance&quot;]:
+        limit, reserved = instance_limits(args[1])
+        args = args[2:]
+    print(json.dumps(report(&quot; &quot;.join(args), limit, reserved)))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+pass 13, fail 0
+
+The three 13 Dec cases:
+URL in a short post: theblue.social showed 75/500; Mastodon counts 30/500 (fits); off by 45
+440 chars + a 100-char URL: theblue.social showed 541/500; Mastodon counts 464/500 (fits); off by 77
+remote mention: theblue.social showed 29/500; Mastodon counts 13/500 (fits); off by 16</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 mastocount.py --cases</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Count a toot the way the server will</h2><p>Runs in your browser with server limits read on 13 Dec 2026. No network, nothing stored.</p><div class="demo"><div id="tb">
+<p><b>Count a toot the way the server will.</b> Type or load a case. The left number is a plain character count (what the Mastodon row showed on 13 Dec 2026); the right is Mastodon's own rule: every http(s) link counts as the server's <code>characters_reserved_per_url</code>, a remote mention <code>@user@domain</code> counts as <code>@user</code>, and emoji count as one. Limits below are what each server's <code>/api/v2/instance</code> returned on 13 Dec 2026.</p>
+<label for="tbInst"><b>Server</b></label>
+<select id="tbInst">
+<option value="500,23">mastodon.social (500, links 23)</option>
+<option value="500,23">fosstodon.org (500, links 23)</option>
+<option value="2263,23">hachyderm.io (2263, links 23)</option>
+</select>
+<label for="tbText" style="display:block;margin-top:10px"><b>Post</b></label>
+<textarea id="tbText" rows="6"></textarea>
+<p style="margin:10px 0;display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" data-case="0">Case 1: link in a short post</button>
+<button type="button" data-case="1">Case 2: 440 characters + a 100-character link</button>
+<button type="button" data-case="2">Case 3: remote mention</button>
+</p>
+<div id="tbOut" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+var CASES=["see https://example.com/a/very/long/path/that/goes/on/and/on/for/a/while ok",
+  new Array(441).join("a")+" https://example.com/"+new Array(81).join("p"),
+  "thanks @alice@mastodon.social"];
+var URL_RE=/https?:\/\/[^\s<>"]+[^\s<>".,:;!?)\]'’”]/gi;
+var MENTION_RE=/(^|[^=\/\w])@([a-z0-9_]+(?:[a-z0-9_.-]+[a-z0-9_]+)?)(?:@\w+(?:[.-]+\w+)*)?/gi;
+var ta=document.getElementById("tbText"), sel=document.getElementById("tbInst");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function g(s){if(window.Intl&&Intl.Segmenter){var n=0,it=new Intl.Segmenter("en",{granularity:"grapheme"}).segment(s);for(var x of it)n++;return n;}return Array.from(s).length;}
+function countable(t,res){return t.replace(URL_RE,new Array(res+1).join("x")).replace(MENTION_RE,function(m,pre,u){return pre+"@"+u;});}
+function run(){
+  var p=sel.value.split(","), lim=+p[0], res=+p[1], t=ta.value;
+  var raw=g(t), m=g(countable(t,res));
+  var urls=(t.match(URL_RE)||[]).length, ments=(t.match(MENTION_RE)||[]).filter(function(x){return x.split("@").length>2;}).length;
+  var rawTxt=raw<=lim?(lim-raw)+" remaining":"<b>"+(raw-lim)+" over (Too long)</b>";
+  var mTxt=m<=lim?"<b>fits</b>, "+(lim-m)+" remaining":"<b>"+(m-lim)+" over</b>";
+  document.getElementById("tbOut").innerHTML="<table><tr><th>Count</th><th>Characters</th><th>Against "+lim+"</th></tr>"+
+    "<tr><td>Plain length (as shown today)</td><td>"+raw+"</td><td>"+rawTxt+"</td></tr>"+
+    "<tr><td>Mastodon rule</td><td>"+m+"</td><td>"+mTxt+"</td></tr></table>"+
+    "<p>"+urls+" link(s) counted as "+res+" each; "+ments+" remote mention(s) counted without the domain. "+
+    (raw!==m?"Difference: <b>"+(raw-m)+"</b> characters.":"No difference for this post.")+"</p>";
+}
+[].forEach.call(document.querySelectorAll("#tb [data-case]"),function(b){b.onclick=function(){ta.value=CASES[+b.getAttribute("data-case")];run();};});
+ta.addEventListener("input",run); sel.addEventListener("change",run);
+ta.value=CASES[0]; run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-stack engineer (founder outreach) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer from Mumbai.</p><div class="cards"><div class="card"><h3>Tools that match each network&#x27;s rules</h3><p>I build with TypeScript, JavaScript, React, Next.js, Node.js and Python, and write tests against the published rule, like mastocount.py against the Mastodon instance API.</p></div><div class="card"><h3>Scheduling for creators</h3><p>I planned Reels, hooks, captions and posting cadence and coordinated brand deals for creator accounts, including one now at 58K followers, and grew another to 4K.</p></div><div class="card"><h3>Network growth that starts with people</h3><p>I built a WhatsApp community of psychologists and student psychologists in 4 days through LinkedIn outreach and social media, and lead tech marketing and social content at Soul Yatri.</p></div><div class="card"><h3>Client product work</h3><p>At Taiuo I built product work for multiple US clients across FastAPI, Next.js and Expo / React Native. I use Claude Code, Cursor, GitHub Copilot and Codex every day.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>I work remotely from Mumbai, am available for meetings Monday to Friday during agreed working hours, and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the Mastodon count fixed across the tools?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits TheBlue.social.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-stack engineer (founder outreach)%20at%20TheBlue.social">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_TheBlue_social_Full_Stack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with TheBlue.social. Colours and type follow <a href="https://theblue.social/assets/main-CAv3OzLM.css" rel="noopener nofollow">TheBlue.social’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
