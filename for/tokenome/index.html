@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokenome&#x27;s MCP schemas drop the Args text · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your 10 MCP tools send 27 parameters. None has a description. The fix, and a working demo for the AI engineer, MCP and agent tooling (Tokenome) role at Tokenome. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0c16">
+<meta property="og:title" content="Your 10 MCP tools send 27 parameters. None has a description.">
+<meta property="og:description" content="Your 10 MCP tools send 27 parameters. None has a description. The fix, and a working demo for the AI engineer, MCP and agent tooling (Tokenome) role at Tokenome. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0a0c16;--surface:#141827;--text:#e9ecf7;--muted:#9aa3c0;--line:#232840;--primary:#7c5cff;--onPrimary:#ffffff;--accent:#2bd9c8;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/tokenome/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/tokenome/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tokenome&#x27;s MCP schemas drop the Args text · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your 10 MCP tools send 27 parameters. None has a description. The fix, and a working demo for the AI engineer, MCP and agent tooling (Tokenome) role at Tokenome. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Tokenome</span><span>AI engineer, MCP and agent tooling (Tokenome) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“MCP: agents query the index themselves through the tools ask_faq, why_was and search_memory.”<cite>— <a href="https://tokenome.ai/llms.txt" rel="noopener nofollow" target="_blank">Tokenome, llms.txt, read 13 Dec 2026</a></cite></blockquote>
+<h1>Your 10 MCP tools send 27 parameters. None has a description.</h1>
+<p class="lede">On 13 Dec 2026 I installed tokenome-ai 0.5.5 (the version the desktop app ships) and listed the MCP tools the way a client does. All 10 tools have careful Args sections: top_k 1-50, days 1-31, the four scope values, ISO timestamps. FastMCP builds the input schema from the signature only, so every one of the 27 properties reaches the client with a type and a default and no description. Below: the count, a short enrich() that moves the Args text into the schema, 9 passing tests against your real server, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the schema enricher</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · Agents and MCP docs</div><div>Lists the ten MCP tools an agent gets: search_memory, browse_by_label, get_recent, get_conversation, get_document, find_related, find_conversations_near, ask_faq, get_journal, why_was.</div><a href="https://tokenome.ai/docs/agents" rel="noopener nofollow" target="_blank">https://tokenome.ai/docs/agents</a></li><li><div class="meta">6 Oct 2026 (released) · tokenome-ai 0.5.5 on PyPI, desktop 0.5.5 on GitHub</div><div>Latest package and latest desktop release are both 0.5.5; the daemon&#x27;s web app mounts the same tokenome.mcp.server.</div><a href="https://github.com/tokenome/releases/releases" rel="noopener nofollow" target="_blank">https://github.com/tokenome/releases/releases</a></li><li><div class="meta">13 Dec 2026 · tools/list, run locally</div><div>mcp 1.30.0 FastMCP, list_tools(): 10 tools, 27 parameters, 0 with a description, 0 with a minimum or maximum. The Args text is inside each tool&#x27;s description string.</div><a href="https://pypi.org/project/tokenome-ai/0.5.5/" rel="noopener nofollow" target="_blank">https://pypi.org/project/tokenome-ai/0.5.5/</a></li><li><div class="meta">13 Dec 2026 · server.py clamps</div><div>The ranges in the Args text match what the code enforces: min(top_k, 50), min(limit, 100), min(window_minutes, 120), max(1, min(days, 31)), max(1, min(top_k, 20)).</div><a href="https://pypi.org/project/tokenome-ai/0.5.5/#files" rel="noopener nofollow" target="_blank">https://pypi.org/project/tokenome-ai/0.5.5/#files</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The guidance is written. It sits in the wrong field.</h2><p>Each tool&#x27;s docstring has a precise Args section. FastMCP puts the whole docstring into the tool description and derives inputSchema from the type hints, so a client listing get_journal sees days as {&quot;type&quot;: &quot;integer&quot;, &quot;default&quot;: 1} with no hint that 31 is the ceiling or that date is YYYY-MM-DD.</p><p>Models do read the description, so this is not broken. But clients show per-parameter descriptions in their tool UIs, strict tool-calling modes validate against the schema, and a range stated in the schema is one a model can&#x27;t miss. Eight of the 27 parameters have a range in the Args text that the server clamps to; none is in the schema.</p><div class="tablewrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Parameters (no description in schema today)</th><th scope="col">Limits stated only in the Args text</th></tr></thead><tbody><tr><td>search_memory</td><td>query, top_k, ai_label, platform, model, project, scope</td><td>top_k 1-50; scope auto / team / mine / all</td></tr><tr><td>browse_by_label</td><td>ai_label, limit</td><td>limit 1-100</td></tr><tr><td>get_recent</td><td>limit</td><td>limit 1-100</td></tr><tr><td>get_conversation</td><td>conversation_id, full, max_segments</td><td>when to use full</td></tr><tr><td>get_document</td><td>doc_id, match, window, full</td><td></td></tr><tr><td>find_related</td><td>doc_id, top_k</td><td>top_k 1-50</td></tr><tr><td>find_conversations_near</td><td>timestamp, window_minutes</td><td>ISO 8601; max 120 minutes</td></tr><tr><td>ask_faq</td><td>question, top_k</td><td>top_k 1-20</td></tr><tr><td>get_journal</td><td>date, days</td><td>YYYY-MM-DD; days 1-31</td></tr><tr><td>why_was</td><td>decision, top_k</td><td>top_k 1-20</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Copy each Args entry onto its property at startup.</h2><p>enrich(mcp) walks the registered FastMCP tools, parses each Google-style Args block, and sets the property&#x27;s description; where the text states a range (&quot;1-50&quot;, &quot;max 120&quot;) on an integer it adds minimum and maximum. It does not touch FastMCP&#x27;s argument model, so calls validate and clamp exactly as before (a test checks days=40 still reaches the function).</p><p>Run against the real tokenome.mcp.server from 0.5.5: 27 of 27 parameters gain a description, 8 gain a range, and every range equals the clamp in server.py.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Put each MCP tool&#x27;s &quot;Args:&quot; docstring text into its input schema.
+
+FastMCP (mcp 1.30) builds a tool&#x27;s inputSchema from the signature only. The per-parameter guidance
+Tokenome writes in Google-style &quot;Args:&quot; sections (ranges such as &quot;1-50&quot;, formats such as &quot;YYYY-MM-DD&quot;,
+the four scope values) stays in the tool&#x27;s description, and every property in tools/list has a type
+and a default but no description. enrich(mcp) copies each Args entry onto its property, and turns a
+stated numeric range (&quot;1-50&quot;, &quot;max 120&quot;) into minimum / maximum. Call it once after the tools are registered:
+
+    from tokenome.mcp.server import mcp
+    import args_schema; args_schema.enrich(mcp)
+
+Nothing about calling the tools changes: FastMCP still validates arguments with its own model,
+and the server still clamps top_k. Only what clients and models are shown gets richer.
+
+  python3 args_schema.py      # report on tokenome.mcp.server (before / after)
+&quot;&quot;&quot;
+import asyncio, inspect, json, re, sys
+
+ARG_LINE = re.compile(r&quot;^(\s*)(\w+)\s*(?:\([^)]*\))?:\s*(.*)$&quot;)
+RANGE = re.compile(r&quot;\((\d+)\s*[-–]\s*(\d+)\b&quot;)
+MAX_ONLY = re.compile(r&quot;\bmax(?:imum)?\s+(\d+)\b&quot;, re.I)
+
+
+def parse_args(doc):
+    &quot;&quot;&quot;Google-style &#x27;Args:&#x27; block -&gt; {name: description}. Continuation lines are joined.&quot;&quot;&quot;
+    out, lines, i = {}, inspect.cleandoc(doc or &quot;&quot;).splitlines(), 0
+    while i &lt; len(lines) and lines[i].strip() != &quot;Args:&quot;:
+        i += 1
+    i += 1
+    base, name = None, None
+    while i &lt; len(lines):
+        line = lines[i]
+        if line.strip() and not line.startswith((&quot; &quot;, &quot;\t&quot;)):        # next section (Returns:, ...)
+            break
+        m = ARG_LINE.match(line)
+        if m and (base is None or len(m.group(1)) == base):
+            base, name = len(m.group(1)), m.group(2)
+            out[name] = m.group(3).strip()
+        elif name and line.strip():
+            out[name] += &quot; &quot; + line.strip()
+        i += 1
+    return {k: re.sub(r&quot;``([^`]+)``&quot;, r&quot;\1&quot;, v) for k, v in out.items()}
+
+
+def enrich_schema(schema, args):
+    &quot;&quot;&quot;Return a copy of a JSON schema with descriptions (and ranges for integers) from args.&quot;&quot;&quot;
+    schema = json.loads(json.dumps(schema))
+    for name, prop in schema.get(&quot;properties&quot;, {}).items():
+        desc = args.get(name)
+        if not desc:
+            continue
+        prop.setdefault(&quot;description&quot;, desc)
+        r = RANGE.search(desc)
+        if prop.get(&quot;type&quot;) == &quot;integer&quot;:
+            if r:
+                prop.setdefault(&quot;minimum&quot;, int(r.group(1)))
+                prop.setdefault(&quot;maximum&quot;, int(r.group(2)))
+            elif MAX_ONLY.search(desc):                  # &quot;(default 30, max 120)&quot;
+                prop.setdefault(&quot;maximum&quot;, int(MAX_ONLY.search(desc).group(1)))
+    return schema
+
+
+def enrich(mcp):
+    &quot;&quot;&quot;Mutate every registered FastMCP tool&#x27;s parameters in place. Returns the count of properties changed.&quot;&quot;&quot;
+    changed = 0
+    for tool in mcp._tool_manager.list_tools():
+        args = parse_args(tool.fn.__doc__)
+        new = enrich_schema(tool.parameters, args)
+        changed += sum(1 for k in new.get(&quot;properties&quot;, {}) if new[&quot;properties&quot;][k] != tool.parameters[&quot;properties&quot;].get(k))
+        tool.parameters = new
+    return changed
+
+
+def report(mcp):
+    tools = asyncio.run(mcp.list_tools())
+    params = [(t.name, k, v) for t in tools for k, v in t.inputSchema.get(&quot;properties&quot;, {}).items()]
+    return {&quot;tools&quot;: len(tools), &quot;params&quot;: len(params),
+            &quot;with_description&quot;: sum(1 for _, _, v in params if v.get(&quot;description&quot;)),
+            &quot;with_range&quot;: sum(1 for _, _, v in params if &quot;maximum&quot; in v)}
+
+
+if __name__ == &quot;__main__&quot;:
+    from tokenome.mcp.server import mcp
+    print(&quot;before&quot;, json.dumps(report(mcp)))
+    print(&quot;changed&quot;, enrich(mcp))
+    print(&quot;after &quot;, json.dumps(report(mcp)))
+    t = {x.name: x for x in asyncio.run(mcp.list_tools())}
+    print(json.dumps(t[&quot;get_journal&quot;].inputSchema[&quot;properties&quot;], indent=1))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python args_schema.py   # tokenome-ai 0.5.5 from PyPI (6 Oct 2026), mcp 1.30.0, Python 3.12, 13 Dec 2026
+before {&quot;tools&quot;: 10, &quot;params&quot;: 27, &quot;with_description&quot;: 0, &quot;with_range&quot;: 0}
+changed 27
+after  {&quot;tools&quot;: 10, &quot;params&quot;: 27, &quot;with_description&quot;: 27, &quot;with_range&quot;: 8}
+
+$ python test_args_schema.py
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.379s
+
+OK
+pass 9, fail 0
+</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>pip install tokenome-ai==0.5.5 &amp;&amp; python args_schema.py &amp;&amp; python test_args_schema.py   # before 0/27, after 27/27; 9 tests pass</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a tool. See what clients get.</h2><p>Runs in your browser; nothing is sent anywhere. It parses the signature and the Args block the same way args_schema.py does and shows the property schema FastMCP sends today next to the enriched one. Checked against the Python output for the sample.</p><div class="demo"><div id="as">
+<p><label for="asIn"><b>Paste an MCP tool</b> written with a Google-style <code>Args:</code> section. The sample is <code>get_journal</code> and <code>find_conversations_near</code> from tokenome-ai 0.5.5, signatures and Args lines as shipped, the rest of each docstring shortened.</label></p>
+<textarea id="asIn" rows="16" spellcheck="false" style="font-family:var(--mono);font-size:14px">@mcp.tool()
+def get_journal(date: Optional[str] = None, days: int = 1) -> str:
+    """Read the development journal: what was done on a day, and why.
+
+    Args:
+        date: ISO date (YYYY-MM-DD). Defaults to the most recent entry.
+        days: How many consecutive days to return, ending at ``date``
+            (1-31, default 1).
+    """
+
+@mcp.tool()
+def find_conversations_near(timestamp: str, window_minutes: int = 30) -> str:
+    """Find what was being discussed when a change was made.
+
+    Args:
+        timestamp: ISO 8601 timestamp (e.g., ``2025-03-15T14:30:00``).
+        window_minutes: Search window in minutes (default 30, max 120).
+    """</textarea>
+<p style="margin:12px 0"><button id="asGo" type="button">Show both schemas</button></p>
+<p id="asMsg" aria-live="polite" style="font-weight:600;margin:8px 0"></p>
+<div style="overflow-x:auto"><table id="asOut"><thead><tr><th scope="col">Tool · parameter</th><th scope="col">tools/list today</th><th scope="col">After enrich()</th></tr></thead><tbody></tbody></table></div>
+</div>
+<script>
+(function(){
+  var BASIC = {str:"string", int:"integer", float:"number", bool:"boolean"};
+  function typeSchema(t){ t=(t||"").trim(); var m=t.match(/^Optional\[(.+)\]$/) || t.match(/^(.+?)\s*\|\s*None$/);
+    if (m) return {anyOf:[typeSchema(m[1]), {type:"null"}]}; return BASIC[t] ? {type:BASIC[t]} : {}; }
+  function title(n){ return n.split("_").map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join(" "); }
+  function splitParams(s){ var out=[], d=0, cur=""; for (var i=0;i<s.length;i++){ var c=s[i]; if (c==="["||c==="(") d++; if (c==="]"||c===")") d--; if (c===","&&!d){ out.push(cur); cur=""; } else cur+=c; } if (cur.trim()) out.push(cur); return out.map(function(x){ return x.trim(); }).filter(Boolean); }
+  function parseArgs(doc){ var lines=doc.split("\n"), i=0, out={}, base=null, name=null;
+    while (i<lines.length && lines[i].trim()!=="Args:") i++; i++;
+    var argIndent=null;
+    for (; i<lines.length; i++){ var l=lines[i]; if (!l.trim()) continue;
+      var ind=l.match(/^\s*/)[0].length; if (argIndent===null) argIndent=ind; if (ind<argIndent) break;
+      var m=l.match(/^\s*(\w+)\s*(?:\([^)]*\))?:\s*(.*)$/);
+      if (m && ind===argIndent){ name=m[1]; out[name]=m[2].trim(); } else if (name) out[name]+=" "+l.trim(); }
+    Object.keys(out).forEach(function(k){ out[k]=out[k].replace(/``([^`]+)``/g,"$1"); }); return out; }
+  function tools(src){ var re=/def\s+(\w+)\s*\(([\s\S]*?)\)\s*(?:->\s*[^:]+)?:\s*\n\s*("""[\s\S]*?""")?/g, m, out=[];
+    while ((m=re.exec(src))){ var params=splitParams(m[2]).map(function(p){ var eq=p.indexOf("="), left=eq<0?p:p.slice(0,eq), c=left.indexOf(":");
+        return {name:(c<0?left:left.slice(0,c)).trim(), type:c<0?"":left.slice(c+1).trim(), def:eq<0?undefined:p.slice(eq+1).trim()}; });
+      out.push({name:m[1], params:params, args:parseArgs((m[3]||"").replace(/"""/g,""))}); }
+    return out; }
+  function lit(v){ if (v===undefined) return undefined; if (v==="None") return null; if (/^-?\d+$/.test(v)) return +v; if (v==="True") return true; if (v==="False") return false; return v.replace(/^["']|["']$/g,""); }
+  function today(p){ var s=typeSchema(p.type); if (p.def!==undefined) s["default"]=lit(p.def); s.title=title(p.name); return s; }
+  function after(p, desc){ var s=today(p); if (!desc) return s; s.description=desc;
+    if (s.type==="integer"){ var r=desc.match(/\((\d+)\s*[-–]\s*(\d+)\b/), mx=desc.match(/\bmax(?:imum)?\s+(\d+)\b/i);
+      if (r){ s.minimum=+r[1]; s.maximum=+r[2]; } else if (mx) s.maximum=+mx[1]; }
+    return s; }
+  function cell(t){ var td=document.createElement("td"), c=document.createElement("code"); c.textContent=t; td.appendChild(c); return td; }
+  function run(){ var body=document.querySelector("#asOut tbody"), msg=document.getElementById("asMsg"); body.innerHTML="";
+    var ts=tools(document.getElementById("asIn").value), n=0, d=0, r=0;
+    ts.forEach(function(t){ t.params.forEach(function(p){ n++; var a=after(p, t.args[p.name]); if (a.description) d++; if ("maximum" in a) r++;
+      var tr=document.createElement("tr"); tr.appendChild(cell(t.name+" · "+p.name)); tr.appendChild(cell(JSON.stringify(today(p)))); tr.appendChild(cell(JSON.stringify(a))); body.appendChild(tr); }); });
+    msg.textContent = ts.length ? ts.length+" tools, "+n+" parameters: 0 with a description today; "+d+" with a description and "+r+" with a range after enrich()." : "No def found.";
+  }
+  document.getElementById("asGo").addEventListener("click", run); run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, MCP and agent tooling (Tokenome) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Agents that query tools for themselves</h3><p>Human Graph connects speech recognition, LLM planning with Ollama and speech synthesis to browser and file workflows through Playwright, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Claude Code, Codex, ChatGPT: the tools you capture</h3><p>I work in Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day, so the transcripts Tokenome indexes are the ones I produce.</p></div><div class="card"><h3>Answers with receipts</h3><p>My takeover-documents research builds source-linked extraction and evidence-review workflows, and When Earnings Adjustments Expire assembled 1,100 source-linked evidence entries: the same quote-or-don&#x27;t-write rule as your journal.</p></div><div class="card"><h3>Evaluation you can check</h3><p>I built held-out evaluation with loss, WER, CER and timing for my voice lab, and an 11-model benchmark with chronological splits for thermal-comfort forecasting. Your 40-session evaluation page is the kind of work I like to extend.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>IST is 9.5 to 13.5 hours ahead of US time zones, so my evening overlaps your morning. I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want enrich() as a pull request, plus the same check in your test suite?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, MCP and agent tooling (Tokenome)%20at%20Tokenome">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Tokenome_AI_Engineer_MCP_Tooling.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Tokenome. Colours and type follow <a href="https://tokenome.ai/styles.css" rel="noopener nofollow">Tokenome’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
