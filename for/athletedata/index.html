@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>athletedata race predictor: more miles, slower half · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Five more miles a week, and your predictor says 2:45 slower. The fix, and a working demo for the AI engineer role at athletedata. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Five more miles a week, and your predictor says 2:45 slower.">
+<meta property="og:description" content="Five more miles a week, and your predictor says 2:45 slower. The fix, and a working demo for the AI engineer role at athletedata. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f2f3f5;--text:#0e1116;--muted:#6b7280;--line:#e7e7ea;--primary:#1a2744;--onPrimary:#ffffff;--accent:#274710;--radius:4px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/athletedata/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/athletedata/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="athletedata race predictor: more miles, slower half · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Five more miles a week, and your predictor says 2:45 slower. The fix, and a working demo for the AI engineer role at athletedata. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → athletedata</span><span>AI engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A coach that reads every app you train with. And texts you first.”<cite>— <a href="https://www.athletedata.health/" rel="noopener nofollow" target="_blank">athletedata.health homepage, read 13 Dec 2026</a></cite></blockquote>
+<h1>Five more miles a week, and your predictor says 2:45 slower.</h1>
+<p class="lede">On 13 Dec 2026 I ran the free race time predictor in Chrome with a 20:00 5K and 30 weekly mileage values (blank, and 0 to 100 mi/wk). At 0 mi/wk it predicts a 1:33:51 half marathon; at 5 mi/wk, 1:36:36. The mileage adjustment comes in fixed buckets, so one extra mile a week, from 24 to 25, moves the marathon prediction by 7:40, and a blank mileage field adds 15:21 to plain Riegel for the marathon but 1:51 for the half. Below: the measurements, a tested smooth version that keeps your calibration, and a demo to compare them.</p>
+<div class="btns"><a class="btn" href="#demo">Try the demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · Race time predictor, 5K 20:00, rendered in Chrome</div><div>Half: blank or 0 mi/wk 1:33:51; 1 to 19 mi/wk 1:36:36; 20 to 29 1:33:51; 30 to 39 1:32:00; 40+ 1:30:10. Marathon: blank or 0 to 24 mi/wk 3:27:10; 25 to 34 3:19:30; 35 to 44 3:13:44; 45 to 54 3:09:54; 55+ 3:06:04. 10K 41:42 at every mileage. 30 mileage values tried in mi (blank and 0 to 100), 6 in km (km converts correctly).</div><a href="https://www.athletedata.health/tools/race-predictor" rel="noopener nofollow" target="_blank">https://www.athletedata.health/tools/race-predictor</a></li><li><div class="meta">Read 13 Dec 2026 · How this works, same page</div><div>The page names the Riegel formula (exponent 1.06) and says it nudges half and marathon predictions by training volume. Plain Riegel for a 20:00 5K: half 1:32:00, marathon 3:11:49.</div><a href="https://www.athletedata.health/tools/race-predictor" rel="noopener nofollow" target="_blank">https://www.athletedata.health/tools/race-predictor</a></li><li><div class="meta">13 Dec 2026 · Sitemap</div><div>14 free tools, 65 guides and 45 integration pages listed.</div><a href="https://www.athletedata.health/sitemap.xml" rel="noopener nofollow" target="_blank">https://www.athletedata.health/sitemap.xml</a></li><li><div class="meta">Show HN, 22 Apr 2026 · AthleteData: AI coach for endurance athletes that messages you first</div><div>The Show HN launch post.</div><a href="https://news.ycombinator.com/item?id=47865161" rel="noopener nofollow" target="_blank">https://news.ycombinator.com/item?id=47865161</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The adjustment is a set of buckets, and two of them point the wrong way.</h2><p>The page converts mileage into one multiplier per distance. Measured from the outside, the half marathon uses 1.02 for blank or 0, 1.05 for 1 to 19 mi/wk, 1.02 for 20 to 29, 1.00 for 30 to 39 and 0.98 from 40. The marathon uses 1.08 up to 24 mi/wk, then 1.04, 1.01, 0.99 and 0.97.</p><p>Two results follow. A runner who types 0 gets a faster half than one who types 5. And a blank field is read differently per distance: like 20 to 29 mi/wk for the half, but like the lowest volume for the marathon, so leaving the optional field empty costs 15 minutes on the marathon prediction.</p><p>This is a free tool on a site that sells coaching by the numbers, so it is often the first thing a runner checks you on. Smooth, monotonic factors keep your calibration and remove both effects.</p><div class="tablewrap"><table><thead><tr><th scope="col">mi/wk (20:00 5K)</th><th scope="col">Half, page</th><th scope="col">Half, smooth</th><th scope="col">Marathon, page</th><th scope="col">Marathon, smooth</th></tr></thead><tbody><tr><td>blank</td><td>1:33:51</td><td>1:32:00</td><td>3:27:10</td><td>3:11:49</td></tr><tr><td>0</td><td>1:33:51</td><td>1:36:36</td><td>3:27:10</td><td>3:27:10</td></tr><tr><td>5</td><td>1:36:36</td><td>1:36:36</td><td>3:27:10</td><td>3:27:10</td></tr><tr><td>24</td><td>1:33:51</td><td>1:34:02</td><td>3:27:10</td><td>3:22:03</td></tr><tr><td>25</td><td>1:33:51</td><td>1:33:51</td><td>3:19:30</td><td>3:21:38</td></tr><tr><td>30</td><td>1:32:00</td><td>1:32:55</td><td>3:19:30</td><td>3:19:30</td></tr><tr><td>40</td><td>1:30:10</td><td>1:31:05</td><td>3:13:44</td><td>3:13:44</td></tr><tr><td>60</td><td>1:30:10</td><td>1:30:10</td><td>3:06:04</td><td>3:06:04</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Interpolate between your own bucket values. Blank means no adjustment.</h2><p>predictor.py keeps Riegel and your factors, placed at the middle of each bucket, and interpolates linearly between them, flat beyond the ends. The prediction can only get faster as mileage rises, and one extra mile a week moves it by at most 35 seconds instead of 7:40. Blank returns plain Riegel; 0 is treated as a real, very low volume.</p><p>The tests also pin a model of today&#x27;s page to the values I read off it, so the comparison table above is reproducible. Calibration is still yours to set: the points are four and five pairs at the top of the file.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Riegel race prediction with a smooth, monotonic weekly-mileage adjustment.
+
+The live race predictor (athletedata.health/tools/race-predictor, 13 Dec 2026) multiplies the Riegel time by
+a factor picked from mileage buckets. Measured on the page for a 20:00 5K (see STEPS_OBSERVED):
+  - half marathon: 0 or blank -&gt; x1.02, 5-16 mi/wk -&gt; x1.05, 20-29 -&gt; x1.02, 30-39 -&gt; x1.00, 40+ -&gt; x0.98
+  - marathon:      blank, 0-24 -&gt; x1.08, 25-34 -&gt; x1.04, 35-44 -&gt; x1.01, 45-54 -&gt; x0.99, 55+ -&gt; x0.97
+So typing 0 predicts a faster half than typing 5, and one extra mile a week can move a marathon by minutes.
+
+This keeps the same calibration points (each bucket&#x27;s factor at the bucket&#x27;s middle) but interpolates
+between them, so the factor never rises as mileage rises and never jumps. Blank mileage means &quot;no
+adjustment&quot; (plain Riegel), and 0 is treated as a real, very low volume.
+
+  python3 predictor.py 20:00 5k            # plain Riegel for every distance
+  python3 predictor.py 20:00 5k 30 mi      # with 30 mi/wk
+  python3 predictor.py --compare 20:00     # observed step factors vs smooth, 0 to 80 mi/wk
+&quot;&quot;&quot;
+import sys
+
+DIST_KM = {&quot;5k&quot;: 5.0, &quot;10k&quot;: 10.0, &quot;half&quot;: 21.0975, &quot;marathon&quot;: 42.195}
+KM_PER_MI = 1.609344
+EXPONENT = 1.06
+
+# (mi/wk, factor) calibration points: the middle of each bucket measured on the site.
+POINTS = {
+    &quot;half&quot;: [(10, 1.05), (25, 1.02), (35, 1.00), (45, 0.98)],
+    &quot;marathon&quot;: [(12, 1.08), (30, 1.04), (40, 1.01), (50, 0.99), (60, 0.97)],
+}
+
+# Factors read off the live page on 13 Dec 2026 (20:00 5K): (lowest mi/wk of bucket, factor).
+STEPS_OBSERVED = {
+    &quot;half&quot;: [(0, 1.0201), (1, 1.05), (20, 1.0201), (30, 1.00), (40, 0.98)],
+    &quot;marathon&quot;: [(0, 1.08), (25, 1.04), (35, 1.01), (45, 0.99), (55, 0.97)],
+}
+
+
+def parse_time(s):
+    parts = [int(p) for p in s.split(&quot;:&quot;)]
+    secs = 0
+    for p in parts:
+        secs = secs * 60 + p
+    return secs
+
+
+def fmt(secs):
+    secs = int(round(secs))
+    h, rem = divmod(secs, 3600)
+    m, s = divmod(rem, 60)
+    return f&quot;{h}:{m:02d}:{s:02d}&quot; if h else f&quot;{m}:{s:02d}&quot;
+
+
+def riegel(t1, d1_km, d2_km, exponent=EXPONENT):
+    return t1 * (d2_km / d1_km) ** exponent
+
+
+def to_miles(volume, unit=&quot;mi&quot;):
+    if volume is None:
+        return None
+    return volume / KM_PER_MI if unit == &quot;km&quot; else float(volume)
+
+
+def smooth_factor(distance, miles):
+    &quot;&quot;&quot;Piecewise-linear through POINTS, flat beyond the ends. None (blank) -&gt; 1.0.&quot;&quot;&quot;
+    if miles is None or distance not in POINTS:
+        return 1.0
+    pts = POINTS[distance]
+    if miles &lt;= pts[0][0]:
+        return pts[0][1]
+    if miles &gt;= pts[-1][0]:
+        return pts[-1][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 &lt;= miles &lt;= x1:
+            return y0 + (y1 - y0) * (miles - x0) / (x1 - x0)
+    raise AssertionError(&quot;unreachable&quot;)
+
+
+def step_factor(distance, miles):
+    &quot;&quot;&quot;The live page&#x27;s behaviour as measured (blank and 0 give the same result).&quot;&quot;&quot;
+    steps = STEPS_OBSERVED[distance]
+    miles = 0 if miles is None else miles
+    f = steps[0][1]
+    for lo, val in steps:
+        if miles &gt;= lo:
+            f = val
+    return f
+
+
+def predict(t1, d1, d2, volume=None, unit=&quot;mi&quot;, factor=smooth_factor):
+    base = riegel(t1, DIST_KM[d1], DIST_KM[d2])
+    return base * factor(d2, to_miles(volume, unit))
+
+
+def biggest_jump(distance, factor, t1=1200, lo=0, hi=80, step=1):
+    &quot;&quot;&quot;Largest change in predicted seconds for one more mile a week.&quot;&quot;&quot;
+    prev, worst = None, (0, None)
+    for mi in range(lo, hi + 1, step):
+        t = predict(t1, &quot;5k&quot;, distance, mi, factor=factor)
+        if prev is not None and abs(t - prev) &gt; worst[0]:
+            worst = (abs(t - prev), mi)
+        prev = t
+    return worst
+
+
+def main(argv):
+    if argv[:1] == [&quot;--compare&quot;]:
+        t1 = parse_time(argv[1])
+        print(f&quot;5K {fmt(t1)}  plain Riegel: half {fmt(riegel(t1, 5, DIST_KM[&#x27;half&#x27;]))}, marathon {fmt(riegel(t1, 5, DIST_KM[&#x27;marathon&#x27;]))}&quot;)
+        print(&quot; mi/wk | half now  smooth | marathon now  smooth&quot;)
+        for mi in (None, 0, 5, 10, 15, 20, 24, 25, 29, 30, 35, 40, 50, 60, 80):
+            h_now = predict(t1, &quot;5k&quot;, &quot;half&quot;, mi, factor=step_factor)
+            h_new = predict(t1, &quot;5k&quot;, &quot;half&quot;, mi)
+            m_now = predict(t1, &quot;5k&quot;, &quot;marathon&quot;, mi, factor=step_factor)
+            m_new = predict(t1, &quot;5k&quot;, &quot;marathon&quot;, mi)
+            label = &quot;blank&quot; if mi is None else str(mi)
+            print(f&quot; {label:&gt;5} | {fmt(h_now):&gt;8} {fmt(h_new):&gt;7} | {fmt(m_now):&gt;12} {fmt(m_new):&gt;7}&quot;)
+        for d in (&quot;half&quot;, &quot;marathon&quot;):
+            j_now, at_now = biggest_jump(d, step_factor)
+            j_new, at_new = biggest_jump(d, smooth_factor)
+            print(f&quot;largest change for +1 mi/wk, {d}: now {j_now:.0f} s (at {at_now} mi), smooth {j_new:.0f} s (at {at_new} mi)&quot;)
+        return 0
+    t1, d1 = parse_time(argv[0]), argv[1]
+    vol = float(argv[2]) if len(argv) &gt; 2 else None
+    unit = argv[3] if len(argv) &gt; 3 else &quot;mi&quot;
+    for d2 in DIST_KM:
+        if d2 != d1:
+            print(f&quot;{d2:&gt;8}: {fmt(predict(t1, d1, d2, vol, unit))}&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1:]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_predictor.py
+........
+----------------------------------------------------------------------
+Ran 8 tests
+
+OK
+pass 8, fail 0
+
+$ python3 predictor.py --compare 20:00
+5K 20:00  plain Riegel: half 1:32:00, marathon 3:11:49
+ mi/wk | half now  smooth | marathon now  smooth
+ blank |  1:33:51 1:32:00 |      3:27:10 3:11:49
+     0 |  1:33:51 1:36:36 |      3:27:10 3:27:10
+     5 |  1:36:36 1:36:36 |      3:27:10 3:27:10
+    10 |  1:36:36 1:36:36 |      3:27:10 3:27:10
+    15 |  1:36:36 1:35:41 |      3:27:10 3:25:53
+    20 |  1:33:51 1:34:46 |      3:27:10 3:23:45
+    24 |  1:33:51 1:34:02 |      3:27:10 3:22:03
+    25 |  1:33:51 1:33:51 |      3:19:30 3:21:38
+    29 |  1:33:51 1:33:06 |      3:19:30 3:19:55
+    30 |  1:32:00 1:32:55 |      3:19:30 3:19:30
+    35 |  1:32:00 1:32:00 |      3:13:44 3:16:37
+    40 |  1:30:10 1:31:05 |      3:13:44 3:13:44
+    50 |  1:30:10 1:30:10 |      3:09:54 3:09:54
+    60 |  1:30:10 1:30:10 |      3:06:04 3:06:04
+    80 |  1:30:10 1:30:10 |      3:06:04 3:06:04
+largest change for +1 mi/wk, half: now 165 s (at 1 mi), smooth 11 s (at 14 mi)
+largest change for +1 mi/wk, marathon: now 460 s (at 25 mi), smooth 35 s (at 31 mi)</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 predictor.py --compare 20:00   # page buckets vs smooth, and the largest change per extra mile</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Drag the mileage and watch both predictions</h2><p>Runs in your browser; nothing is sent anywhere. Enter a 5K time and move the weekly mileage: each distance shows plain Riegel, today&#x27;s page and the smooth version, with a note wherever one more mile a week jumps the result.</p><div class="demo"><div id="rp">
+<p><b>Race predictor with a smooth mileage adjustment.</b> Enter a recent 5K and drag the weekly mileage. Each row shows the prediction the live page gives today (bucket factors, measured 13 Dec 2026) next to the smooth version from predictor.py. Watch the half marathon between 0 and 5 mi/wk, and the marathon between 24 and 25.</p>
+<p><label for="rpT">5K time (mm:ss)</label><input id="rpT" type="text" value="20:00" inputmode="numeric"></p>
+<p><label for="rpM">Weekly mileage: <b id="rpMV">0</b> mi/wk (<span id="rpKm">0</span> km)</label>
+<input id="rpM" type="range" min="0" max="80" step="1" value="0" style="width:100%"></p>
+<p><label><input id="rpBlank" type="checkbox" style="width:auto"> Leave mileage blank</label></p>
+<p><button id="rpGo" type="button">Predict</button></p>
+<p id="rpMsg" aria-live="polite"></p>
+<div style="overflow-x:auto"><table id="rpOut"><thead><tr><th scope="col">Distance</th><th scope="col">Plain Riegel</th><th scope="col">Page today</th><th scope="col">Smooth</th></tr></thead><tbody></tbody></table></div>
+<p style="color:var(--muted);font-size:15px">Riegel: T2 = T1 x (D2/D1)^1.06. Smooth factors pass through the middle of each bucket the page uses and interpolate between them; blank means no adjustment, 0 means very low volume.</p>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var D={"10K":10,"Half":21.0975,"Marathon":42.195};
+  var PTS={"Half":[[10,1.05],[25,1.02],[35,1.00],[45,0.98]],"Marathon":[[12,1.08],[30,1.04],[40,1.01],[50,0.99],[60,0.97]]};
+  var STEP={"Half":[[0,1.0201],[1,1.05],[20,1.0201],[30,1.00],[40,0.98]],"Marathon":[[0,1.08],[25,1.04],[35,1.01],[45,0.99],[55,0.97]]};
+  function parse(s){var p=s.trim().split(":").map(Number);if(p.some(isNaN)||!p.length)return null;var t=0;p.forEach(function(x){t=t*60+x});return t>0?t:null}
+  function fmt(s){s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
+  function smooth(d,mi){if(mi===null||!PTS[d])return 1;var p=PTS[d];if(mi<=p[0][0])return p[0][1];if(mi>=p[p.length-1][0])return p[p.length-1][1];for(var i=0;i<p.length-1;i++){if(mi>=p[i][0]&&mi<=p[i+1][0])return p[i][1]+(p[i+1][1]-p[i][1])*(mi-p[i][0])/(p[i+1][0]-p[i][0])}return 1}
+  function step(d,mi){if(!STEP[d])return 1;mi=mi===null?0:mi;var f=STEP[d][0][1];STEP[d].forEach(function(s){if(mi>=s[0])f=s[1]});return f}
+  function run(){
+    var t=parse($("rpT").value), blank=$("rpBlank").checked, mi=blank?null:+$("rpM").value;
+    $("rpMV").textContent=blank?"blank":mi; $("rpKm").textContent=blank?"-":(mi*1.609344).toFixed(0);
+    if(!t){$("rpMsg").textContent="Enter the 5K time as mm:ss, for example 20:00.";return}
+    var rows="",notes=[];
+    for(var k in D){
+      var base=t*Math.pow(D[k]/5,1.06), now=base*step(k,mi), sm=base*smooth(k,mi);
+      rows+="<tr><td>"+k+"</td><td>"+fmt(base)+"</td><td>"+fmt(now)+"</td><td>"+fmt(sm)+"</td></tr>";
+      if(!blank){var nxt=base*step(k,mi+1);if(Math.abs(nxt-now)>=60)notes.push(k+": one more mi/wk changes today's prediction by "+fmt(Math.abs(nxt-now)))}
+    }
+    if(!blank&&mi===0){var z=t*Math.pow(D.Half/5,1.06);notes.push("Half: 0 mi/wk predicts "+fmt(z*step("Half",0))+" today, 5 mi/wk predicts "+fmt(z*step("Half",5))+" (more training, slower)")}
+    $("rpOut").querySelector("tbody").innerHTML=rows;
+    $("rpMsg").textContent=notes.length?notes.join(". ")+".":"No jumps at this mileage.";
+  }
+  ["rpGo"].forEach(function(i){$(i).addEventListener("click",run)});
+  $("rpM").addEventListener("input",run);$("rpBlank").addEventListener("change",run);
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer from Mumbai.</p><div class="cards"><div class="card"><h3>A coach that remembers and messages first</h3><p>I built local voice prototypes with streaming Whisper, Qwen and Kokoro, with interruption handling, turn detection and conversational memory, and Human Graph, which turns spoken requests into observable agent actions.</p></div><div class="card"><h3>Meal photos read by a model</h3><p>At Taiuo Tech I built skin-analysis workflows on FastAPI, Next.js and Expo / React Native with local vision models, photo-quality gates and structured response validation.</p></div><div class="card"><h3>Trends across many data sources</h3><p>I benchmarked 11 models for thermal comfort forecasting (time-series modelling), and I work in Python, SQL, PostgreSQL and FastAPI.</p></div><div class="card"><h3>Numbers athletes can check</h3><p>My NMIMS exam timetable generator pairs every generated schedule with an independent validator; the predictor fix on this page is tested the same way.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai. IST is 4.5 hours ahead of Switzerland in winter, so my afternoon covers your morning, and my late evening reaches San Francisco&#x27;s morning. I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want every free tool on athletedata checked like this one?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer%20at%20athletedata">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_athletedata_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with athletedata. Colours and type follow <a href="https://www.athletedata.health/_next/static/immutable/chunks/24-yqqv1ir-9q.css" rel="noopener nofollow">athletedata’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
