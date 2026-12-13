@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sectr @tool drops Literal, Enum and date schemas · a job sample by Kanishk Thakar</title>
+<meta name="description" content="8 of 15 common parameter types reach the model with an empty or wrong schema. The fix, and a working demo for the AI engineer, Python SDK and adapters (Sectr) role at Sectr. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:title" content="8 of 15 common parameter types reach the model with an empty or wrong schema.">
+<meta property="og:description" content="8 of 15 common parameter types reach the model with an empty or wrong schema. The fix, and a working demo for the AI engineer, Python SDK and adapters (Sectr) role at Sectr. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0c0c0e;--surface:#17171a;--text:#f4f4f5;--muted:#a2a2ab;--line:#26262b;--primary:#f5a866;--onPrimary:#3a2008;--accent:#3fc39c;--radius:6px;--display:'Inter';--body:'Inter';--mono:'Geist Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/sectr/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/sectr/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sectr @tool drops Literal, Enum and date schemas · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="8 of 15 common parameter types reach the model with an empty or wrong schema. The fix, and a working demo for the AI engineer, Python SDK and adapters (Sectr) role at Sectr. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Sectr</span><span>AI engineer, Python SDK and adapters (Sectr) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“openai_schema — a chat-completions tools=[…] entry whose parameters JSON schema is derived from the signature’s type annotations”<cite>— <a href="https://docs.sectr.dev/reference/sdk/tools/" rel="noopener nofollow" target="_blank">Sectr docs, Tools reference, read 13 Dec 2026</a></cite></blockquote>
+<h1>8 of 15 common parameter types reach the model with an empty or wrong schema.</h1>
+<p class="lede">On 13 Dec 2026 I installed sectr 0.2.4 from PyPI and built one @tool per annotation. str, int, float, bool, list, dict and Optional come out right. Literal, Enum, date, datetime, Pydantic models and TypedDict come out as {}, which tells the model any JSON is fine. tuple[int, str] is typed as a list of integers, and an Annotated description is dropped. tools.py on main is the same file. Below: the probe, a drop-in schema_for() with 16 passing tests, and a demo that compares both schemas for any tool you paste.</p>
+<div class="btns"><a class="btn" href="#demo">Try the schema comparer</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · Tools reference</div><div>Says openai_schema&#x27;s parameters are derived from the signature&#x27;s type annotations, and that un-annotated parameters accept any JSON.</div><a href="https://docs.sectr.dev/reference/sdk/tools/" rel="noopener nofollow" target="_blank">https://docs.sectr.dev/reference/sdk/tools/</a></li><li><div class="meta">4 Dec 2026 (released) · sectr 0.2.4 on PyPI</div><div>Latest release. sectr/tools.py _json_schema_for maps str, int, float, bool, list, tuple, set, dict and unions; anything else returns {}.</div><a href="https://pypi.org/project/sectr/0.2.4/" rel="noopener nofollow" target="_blank">https://pypi.org/project/sectr/0.2.4/</a></li><li><div class="meta">13 Dec 2026 · tools.py on main</div><div>sdk-python/src/sectr/tools.py on main is byte-for-byte the same as the 0.2.4 wheel, so the next release has the same gap.</div><a href="https://github.com/sectr-dev/sectr/blob/main/sdk-python/src/sectr/tools.py" rel="noopener nofollow" target="_blank">https://github.com/sectr-dev/sectr/blob/main/sdk-python/src/sectr/tools.py</a></li><li><div class="meta">13 Dec 2026 · probe run</div><div>15 annotations, one tool each: 6 empty schemas ({}), 2 wrong or incomplete (tuple[int, str] and Annotated with a description). Output is in the fix section below.</div><a href="https://github.com/sectr-dev/sectr/tree/main/sdk-python" rel="noopener nofollow" target="_blank">https://github.com/sectr-dev/sectr/tree/main/sdk-python</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Six types become {}, two lose detail.</h2><p>openai_schema is what the no-framework path hands to the model ([t.openai_schema for t in TOOLS], as the Tools page says). When a parameter&#x27;s schema is {}, the model is told any JSON value is valid. A Literal[&quot;refund&quot;, &quot;replace&quot;] action, a Priority enum or a ship_by date then gets no choices and no format, so the first time a wrong value shows up is inside the tool.</p><p>Your own examples and templates use only str and list[str], so the shipped samples never hit this. It shows up as soon as someone writes a tool the way Python developers usually type them.</p><p>This is about the framework-free @tool path only. The OpenAI Agents SDK and Pydantic AI define tools their own way, as your docs say.</p><div class="tablewrap"><table><thead><tr><th scope="col">Annotation</th><th scope="col">sectr 0.2.4 sends</th><th scope="col">With schema_for()</th></tr></thead><tbody><tr><td>Literal[&quot;refund&quot;, &quot;replace&quot;]</td><td>{}</td><td>enum, type string</td></tr><tr><td>Enum (Priority)</td><td>{}</td><td>enum of the member values</td></tr><tr><td>datetime.date</td><td>{}</td><td>string, format date</td></tr><tr><td>datetime.datetime</td><td>{}</td><td>string, format date-time</td></tr><tr><td>Pydantic BaseModel</td><td>{}</td><td>the model&#x27;s own JSON schema</td></tr><tr><td>TypedDict</td><td>{}</td><td>object with properties and required</td></tr><tr><td>tuple[int, str]</td><td>array of integers</td><td>prefixItems integer, string</td></tr><tr><td>Annotated[str, Field(description=...)]</td><td>string, description dropped</td><td>string with the description</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">One function, same signature as _json_schema_for.</h2><p>schema_for() keeps sectr&#x27;s output for every type it already handles (a test checks a lookup_order tool gives an identical schema) and adds Literal, Enum, dates, UUID, Decimal, Pydantic models, TypedDict, dataclasses, positional tuples and Annotated descriptions. It can replace sectr.tools._json_schema_for directly, or be used through openai_schema(tool).</p><p>The tests run against the real sectr 0.2.4 package, not a copy: one builds a resolve_ticket tool with sectr and asserts which four parameters come back empty, then asserts the fixed schema has none.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;A fuller JSON schema for sectr.tools.@tool parameters.
+
+sectr 0.2.4 (sectr/tools.py, _json_schema_for) maps str, int, float, bool, list, dict and unions.
+Every other annotation becomes {} (&quot;any JSON&quot;), so Literal choices, Enum values, dates, Pydantic
+models and TypedDicts reach the model with no shape at all, and tuple[int, str] is typed as a list
+of integers. schema_for() keeps sectr&#x27;s output for the types it already handles and adds the rest.
+
+  from tool_schema import openai_schema
+  tools = [openai_schema(t) for t in TOOLS]     # instead of [t.openai_schema for t in TOOLS]
+
+Or patch the SDK in place (same signature): sectr.tools._json_schema_for = tool_schema.schema_for
+&quot;&quot;&quot;
+import collections.abc, dataclasses, datetime, decimal, enum, inspect, types, typing, uuid
+from typing import Any
+
+_BASIC = {str: &quot;string&quot;, int: &quot;integer&quot;, float: &quot;number&quot;, bool: &quot;boolean&quot;}
+_FORMATS = {datetime.date: &quot;date&quot;, datetime.datetime: &quot;date-time&quot;, datetime.time: &quot;time&quot;,
+            uuid.UUID: &quot;uuid&quot;}
+
+
+def _is_typeddict(t):
+    return isinstance(t, type) and issubclass(t, dict) and hasattr(t, &quot;__total__&quot;) and hasattr(t, &quot;__annotations__&quot;)
+
+
+def _object(fields, required):
+    s = {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: fields}
+    if required:
+        s[&quot;required&quot;] = required
+    return s
+
+
+def schema_for(annotation: Any) -&gt; dict:
+    if annotation is inspect.Parameter.empty or annotation is Any:
+        return {}
+    origin, args = typing.get_origin(annotation), typing.get_args(annotation)
+
+    if origin is typing.Annotated:                      # Annotated[str, Field(description=...)] or &quot;plain text&quot;
+        s = dict(schema_for(args[0]))
+        for meta in args[1:]:
+            desc = meta if isinstance(meta, str) else getattr(meta, &quot;description&quot;, None)
+            if desc:
+                s[&quot;description&quot;] = desc
+        return s
+    if origin is typing.Literal:
+        vals = list(args)
+        kinds = {_BASIC.get(type(v)) for v in vals}
+        s = {&quot;enum&quot;: vals}
+        if len(kinds) == 1 and None not in kinds:
+            s[&quot;type&quot;] = kinds.pop()
+        return s
+    if origin in (types.UnionType, typing.Union):
+        subs = [schema_for(a) for a in args if a is not type(None)]
+        if type(None) in args:
+            subs.append({&quot;type&quot;: &quot;null&quot;})
+        return {&quot;anyOf&quot;: subs} if len(subs) &gt; 1 else (subs[0] if subs else {})
+    if origin is tuple:
+        if len(args) == 2 and args[1] is Ellipsis:      # tuple[int, ...]
+            return {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: schema_for(args[0])}
+        if args:
+            return {&quot;type&quot;: &quot;array&quot;, &quot;prefixItems&quot;: [schema_for(a) for a in args],
+                    &quot;minItems&quot;: len(args), &quot;maxItems&quot;: len(args)}
+        return {&quot;type&quot;: &quot;array&quot;}
+    if origin in (list, set, frozenset, collections.abc.Sequence):
+        s = {&quot;type&quot;: &quot;array&quot;}
+        if args:
+            s[&quot;items&quot;] = schema_for(args[0])
+        if origin in (set, frozenset):
+            s[&quot;uniqueItems&quot;] = True
+        return s
+    if origin is dict:
+        s = {&quot;type&quot;: &quot;object&quot;}
+        if len(args) == 2:
+            s[&quot;additionalProperties&quot;] = schema_for(args[1])
+        return s
+
+    if annotation in _BASIC:
+        return {&quot;type&quot;: _BASIC[annotation]}
+    if annotation in _FORMATS:
+        return {&quot;type&quot;: &quot;string&quot;, &quot;format&quot;: _FORMATS[annotation]}
+    if annotation is decimal.Decimal:
+        return {&quot;type&quot;: &quot;number&quot;}
+    if annotation in (list, tuple, set):
+        return {&quot;type&quot;: &quot;array&quot;}
+    if annotation is dict:
+        return {&quot;type&quot;: &quot;object&quot;}
+    if isinstance(annotation, type) and issubclass(annotation, enum.Enum):
+        vals = [m.value for m in annotation]
+        s = {&quot;enum&quot;: vals}
+        kinds = {_BASIC.get(type(v)) for v in vals}
+        if len(kinds) == 1 and None not in kinds:
+            s[&quot;type&quot;] = kinds.pop()
+        return s
+    if hasattr(annotation, &quot;model_json_schema&quot;):          # Pydantic v2 model
+        s = annotation.model_json_schema()
+        s.pop(&quot;title&quot;, None)
+        return s
+    if _is_typeddict(annotation):
+        hints = typing.get_type_hints(annotation, include_extras=True)
+        req = sorted(getattr(annotation, &quot;__required_keys__&quot;, hints.keys()))
+        return _object({k: schema_for(v) for k, v in hints.items()}, [k for k in hints if k in req])
+    if dataclasses.is_dataclass(annotation):
+        hints = typing.get_type_hints(annotation, include_extras=True)
+        fields = dataclasses.fields(annotation)
+        req = [f.name for f in fields if f.default is dataclasses.MISSING and f.default_factory is dataclasses.MISSING]
+        return _object({f.name: schema_for(hints[f.name]) for f in fields}, req)
+    return {}
+
+
+def openai_schema(t) -&gt; dict:
+    &quot;&quot;&quot;Same output shape as sectr Tool.openai_schema, with schema_for() for each parameter.&quot;&quot;&quot;
+    hints = typing.get_type_hints(t.fn, include_extras=True)   # keep Annotated descriptions
+    props, required = {}, []
+    for name, p in inspect.signature(t.fn).parameters.items():
+        if p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD):
+            continue
+        props[name] = schema_for(hints.get(name, inspect.Parameter.empty))
+        if p.default is inspect.Parameter.empty:
+            required.append(name)
+    params = {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: props}
+    if required:
+        params[&quot;required&quot;] = required
+    return {&quot;type&quot;: &quot;function&quot;, &quot;function&quot;: {&quot;name&quot;: t.name, &quot;description&quot;: (t.description or t.name).strip(),
+                                             &quot;parameters&quot;: params}}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python probe_sectr.py   # sectr 0.2.4 from PyPI (4 Dec 2026), Python 3.12, 13 Dec 2026
+ok     str                                        {&quot;type&quot;: &quot;string&quot;}
+ok     int                                        {&quot;type&quot;: &quot;integer&quot;}
+ok     float                                      {&quot;type&quot;: &quot;number&quot;}
+ok     bool                                       {&quot;type&quot;: &quot;boolean&quot;}
+ok     list[int]                                  {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: {&quot;type&quot;: &quot;integer&quot;}}
+ok     dict[str, str]                             {&quot;type&quot;: &quot;object&quot;, &quot;additionalProperties&quot;: {&quot;type&quot;: &quot;string&quot;}}
+ok     Optional[str]                              {&quot;anyOf&quot;: [{&quot;type&quot;: &quot;string&quot;}, {&quot;type&quot;: &quot;null&quot;}]}
+EMPTY  Literal[&quot;refund&quot;, &quot;replace&quot;]               {}
+EMPTY  Enum (Priority)                            {}
+EMPTY  datetime.date                              {}
+EMPTY  datetime.datetime                          {}
+EMPTY  pydantic BaseModel                         {}
+EMPTY  TypedDict                                  {}
+WRONG  Annotated[str, Field(description=&quot;...&quot;)]   {&quot;type&quot;: &quot;string&quot;}
+WRONG  tuple[int, str]                            {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: {&quot;type&quot;: &quot;integer&quot;}}
+{&quot;cases&quot;: 15, &quot;empty_schema&quot;: 6, &quot;wrong_or_incomplete&quot;: 2}
+
+$ python test_tool_schema.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.005s
+
+OK
+pass 16, fail 0
+</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>pip install sectr==0.2.4 &amp;&amp; python probe_sectr.py &amp;&amp; python test_tool_schema.py   # 6 empty + 2 wrong today; 16 tests pass</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a tool. See both schemas.</h2><p>Runs in your browser; nothing is sent anywhere. It is a JavaScript port of sectr 0.2.4&#x27;s _json_schema_for and of schema_for(), checked against the Python output for the sample tool. It reads Enum, BaseModel and TypedDict classes defined in the box.</p><div class="demo"><div id="ts">
+<p><label for="tsIn"><b>Paste a tool</b>: a Python function with type hints, plus any <code>Enum</code>, <code>BaseModel</code> or <code>TypedDict</code> classes it uses. The sample is a support tool written the way the Tools page suggests.</label></p>
+<textarea id="tsIn" rows="14" spellcheck="false" style="font-family:var(--mono);font-size:14px">class Priority(Enum):
+    low = "low"
+    high = "high"
+
+class Address(BaseModel):
+    city: str
+    zip: str
+
+@tool(needs_approval=True)
+async def resolve_ticket(
+    order_id: Annotated[str, Field(description="Order id, e.g. A-1001")],
+    action: Literal["refund", "replace"],
+    priority: Priority,
+    ship_by: date,
+    address: Address,
+    items: tuple[str, int],
+    note: Optional[str] = None,
+) -> str:
+    """Resolve a support ticket."""</textarea>
+<p style="margin:12px 0"><button id="tsGo" type="button">Build both schemas</button></p>
+<p id="tsMsg" aria-live="polite" style="margin:8px 0;font-weight:600"></p>
+<div style="overflow-x:auto"><table id="tsOut"><thead><tr><th scope="col">Parameter</th><th scope="col">Annotation</th><th scope="col">sectr 0.2.4 sends</th><th scope="col">With schema_for()</th></tr></thead><tbody></tbody></table></div>
+</div>
+<script>
+(function(){
+  var BASIC = {str:"string", int:"integer", float:"number", bool:"boolean"};
+  var FMT = {date:"date", datetime:"date-time", time:"time", UUID:"uuid"};
+  function splitTop(s){ var out=[], d=0, cur="", q=null; for (var i=0;i<s.length;i++){ var c=s[i];
+      if (q){ cur+=c; if (c===q && s[i-1]!=="\\") q=null; continue; }
+      if (c==='"'||c==="'"){ q=c; cur+=c; continue; }
+      if (c==="["||c==="(") d++; if (c==="]"||c===")") d--;
+      if (c==="," && d===0){ out.push(cur.trim()); cur=""; } else cur+=c; }
+    if (cur.trim()) out.push(cur.trim()); return out; }
+  function head(t){ var i=t.indexOf("["); return i<0 ? [t.trim(), null] : [t.slice(0,i).trim().replace(/^typing\./,""), t.slice(i+1, t.lastIndexOf("]"))]; }
+  function lit(v){ v=v.trim(); if (/^["']/.test(v)) return v.slice(1,-1); if (v==="True") return true; if (v==="False") return false; if (/^-?\d+(\.\d+)?$/.test(v)) return Number(v); return v; }
+  function topUnion(t){ var d=0, parts=[], cur=""; for (var i=0;i<t.length;i++){ var c=t[i]; if (c==="["||c==="(") d++; if (c==="]"||c===")") d--; if (c==="|" && d===0){ parts.push(cur.trim()); cur=""; } else cur+=c; } parts.push(cur.trim()); return parts; }
+  // sectr 0.2.4 _json_schema_for, ported line for line
+  function sectr(t, cls){ t=t.trim(); if (!t || t==="Any") return {};
+    var u=topUnion(t); if (u.length>1) return union(u.map(function(x){return x;}), sectr);
+    var h=head(t), n=h[0], a=h[1];
+    if (n==="Annotated") return sectr(splitTop(a)[0], cls);
+    if (n==="Optional") return union([a,"None"], sectr);
+    if (n==="Union") return union(splitTop(a), sectr);
+    if (/^(list|List|tuple|Tuple|set|Set|frozenset)$/.test(n) && a!==null){ return {type:"array", items:sectr(splitTop(a)[0], cls)}; }
+    if (/^(dict|Dict)$/.test(n) && a!==null){ var p=splitTop(a); return p.length===2 ? {type:"object", additionalProperties:sectr(p[1], cls)} : {type:"object"}; }
+    return BASIC[n] ? {type:BASIC[n]} : {}; }
+  function union(parts, f, cls){ var subs=[], none=false; parts.forEach(function(p){ if (p==="None") none=true; else subs.push(f(p, cls)); });
+    if (none) subs.push({type:"null"}); return subs.length>1 ? {anyOf:subs} : (subs[0]||{}); }
+  function kindOf(vals){ var k={}; vals.forEach(function(v){ k[typeof v==="string"?"string":typeof v==="boolean"?"boolean":Number.isInteger(v)?"integer":"number"]=1; }); var ks=Object.keys(k); return ks.length===1?ks[0]:null; }
+  // tool_schema.schema_for, same rules as the Python file
+  function fixed(t, cls){ t=t.trim(); if (!t || t==="Any") return {};
+    var u=topUnion(t); if (u.length>1) return union(u, function(x){return fixed(x, cls);});
+    var h=head(t), n=h[0], a=h[1];
+    if (n==="Annotated"){ var p=splitTop(a), s=Object.assign({}, fixed(p[0], cls)); p.slice(1).forEach(function(m){ var d=m.match(/description\s*=\s*["']([^"']*)["']/) || m.match(/^["']([^"']*)["']$/); if (d) s.description=d[1]; }); return s; }
+    if (n==="Literal"){ var vals=splitTop(a).map(lit), s2={enum:vals}, k=kindOf(vals); if (k) s2.type=k; return s2; }
+    if (n==="Optional") return union([a,"None"], function(x){return fixed(x, cls);});
+    if (n==="Union") return union(splitTop(a), function(x){return fixed(x, cls);});
+    if (/^(tuple|Tuple)$/.test(n) && a!==null){ var tp=splitTop(a); if (tp.length===2 && tp[1]==="...") return {type:"array", items:fixed(tp[0], cls)};
+      return {type:"array", prefixItems:tp.map(function(x){return fixed(x, cls);}), minItems:tp.length, maxItems:tp.length}; }
+    if (/^(list|List|set|Set|frozenset|Sequence)$/.test(n) && a!==null){ var s3={type:"array", items:fixed(splitTop(a)[0], cls)}; if (/set/i.test(n)) s3.uniqueItems=true; return s3; }
+    if (/^(dict|Dict)$/.test(n) && a!==null){ var dp=splitTop(a); return dp.length===2 ? {type:"object", additionalProperties:fixed(dp[1], cls)} : {type:"object"}; }
+    if (BASIC[n]) return {type:BASIC[n]};
+    if (FMT[n]) return {type:"string", format:FMT[n]};
+    if (n==="Decimal") return {type:"number"};
+    var c=cls[n];
+    if (c && c.kind==="enum"){ var ev=c.values, s4={enum:ev}, k2=kindOf(ev); if (k2) s4.type=k2; return s4; }
+    if (c){ var props={}, req=[]; c.fields.forEach(function(f){ props[f.name]=fixed(f.type, cls); if (!f.hasDefault) req.push(f.name); });
+      var o={type:"object", properties:props}; if (req.length) o.required=req; return o; }
+    return {}; }
+  function parseClasses(src){ var cls={}, cur=null; src.split("\n").forEach(function(line){
+      var m=line.match(/^class\s+(\w+)\s*\(([^)]*)\)\s*:/);
+      if (m){ var base=m[2]; cur={kind:/Enum/.test(base)?"enum":"object", values:[], fields:[]}; cls[m[1]]=cur; return; }
+      if (cur && /^\S/.test(line) && line.trim()) { cur=null; return; }
+      if (!cur) return;
+      var e=line.match(/^\s+(\w+)\s*=\s*(.+?)\s*$/); var f=line.match(/^\s+(\w+)\s*:\s*([^=]+?)(\s*=.*)?$/);
+      if (cur.kind==="enum" && e) cur.values.push(lit(e[2]));
+      else if (cur.kind==="object" && f) cur.fields.push({name:f[1], type:f[2].trim(), hasDefault:!!f[3]}); });
+    return cls; }
+  function parseDef(src){ var i=src.search(/def\s+\w+\s*\(/); if (i<0) return null; var name=src.slice(i).match(/def\s+(\w+)/)[1];
+    var j=src.indexOf("(", i), d=0, k=j; for (; k<src.length; k++){ if (src[k]==="(") d++; if (src[k]===")"){ d--; if (!d) break; } }
+    var params=splitTop(src.slice(j+1, k).replace(/#[^\n]*/g,"").replace(/\s+/g," ")).filter(function(p){ return p && p!=="self" && p!=="*" && !/^\*/.test(p); });
+    return {name:name, params:params.map(function(p){ var eq=-1, d2=0; for (var x=0;x<p.length;x++){ var ch=p[x]; if (ch==="["||ch==="(") d2++; if (ch==="]"||ch===")") d2--; if (ch==="=" && !d2){ eq=x; break; } }
+      var left=eq<0?p:p.slice(0,eq), c=left.indexOf(":"); return {name:(c<0?left:left.slice(0,c)).trim(), type:c<0?"":left.slice(c+1).trim(), hasDefault:eq>=0}; })}; }
+  function cell(txt, css){ var td=document.createElement("td"); var code=document.createElement("code"); code.textContent=txt; td.appendChild(code); if (css) td.style.cssText=css; return td; }
+  function run(){ var src=document.getElementById("tsIn").value, msg=document.getElementById("tsMsg"), body=document.querySelector("#tsOut tbody");
+    body.innerHTML=""; var cls=parseClasses(src), def=parseDef(src);
+    if (!def){ msg.textContent="No def found. Paste a function that starts with def or async def."; return; }
+    var lost=0, wrong=0;
+    def.params.forEach(function(p){ var a=sectr(p.type, cls), b=fixed(p.type, cls), sa=JSON.stringify(a), sb=JSON.stringify(b);
+      var isLost = sa==="{}" && sb!=="{}", isWrong = !isLost && sa!==sb; lost+=isLost; wrong+=isWrong;
+      var tr=document.createElement("tr"); tr.appendChild(cell(p.name+(p.hasDefault?" (optional)":"")));
+      tr.appendChild(cell(p.type||"(none)"));
+      tr.appendChild(cell(sa+(isLost?"  ← any JSON":isWrong?"  ← differs":""), isLost||isWrong?"color:var(--primary)":""));
+      tr.appendChild(cell(sb)); body.appendChild(tr); });
+    msg.textContent=def.name+": "+def.params.length+" parameters. sectr 0.2.4 sends "+lost+" as {} (any JSON) and "+wrong+" with a different or thinner schema.";
+  }
+  document.getElementById("tsGo").addEventListener("click", run); run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, Python SDK and adapters (Sectr) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Tools that agents call, with approvals</h3><p>Human Graph connects speech recognition, LLM planning with Ollama and speech synthesis to browser and file workflows through Playwright, turning spoken requests into structured, observable agent actions with approval steps.</p></div><div class="card"><h3>Python SDK work, tested against the real package</h3><p>The fix above runs against sectr 0.2.4 itself. On the NMIMS Exam Timetable Generator I paired a CP-SAT generator with an independent validator: the same habit of checking output, not trusting it.</p></div><div class="card"><h3>Frontends for streamed agents (CopilotKit, AG-UI)</h3><p>I build in Next.js, React and Expo / React Native. For Taiuo I built skin-analysis workflows across FastAPI, Next.js and React Native with structured response validation.</p></div><div class="card"><h3>Agents that stream and get interrupted</h3><p>I built voice prototypes with streaming Whisper, Qwen and Kokoro, with interruption handling, turn detection and conversational memory: the same pause-and-resume shape Sectr journals.</p></div><div class="card"><h3>LangGraph and agent workflows</h3><p>I completed RAG Systems and Agentic Workflows with Pinecone and LangGraph (Board Infinity, Aug 2026), and I work in Claude Code, Cursor, GitHub Copilot and Codex daily.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>IST is 9.5 to 13.5 hours ahead of US time zones, so my evening overlaps your morning. I can start immediately, full-time or part-time.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want schema_for() as a pull request with the tests?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, Python SDK and adapters (Sectr)%20at%20Sectr">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Sectr_AI_Engineer_Python_SDK.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Sectr. Colours and type follow <a href="https://sectr.dev/_astro/NavHeader.CnGeGxnl.css" rel="noopener nofollow">Sectr’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
