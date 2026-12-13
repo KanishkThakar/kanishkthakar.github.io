@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>43 LLMOps Database sources appear twice · a job sample by Kanishk Thakar</title>
+<meta name="description" content="2,329 case studies. 43 sources are in there twice. The fix, and a working demo for the AI engineer, LLMOps Database and evals (ZenML) role at ZenML. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="2,329 case studies. 43 sources are in there twice.">
+<meta property="og:description" content="2,329 case studies. 43 sources are in there twice. The fix, and a working demo for the AI engineer, LLMOps Database and evals (ZenML) role at ZenML. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Rethink+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f7f4;--text:#111827;--muted:#645d54;--line:#eee8dc;--primary:#3c4c38;--onPrimary:#f6f9f1;--accent:#7a9268;--radius:12px;--display:'Plus Jakarta Sans';--body:'Rethink Sans';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/zenml/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/zenml/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="43 LLMOps Database sources appear twice · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="2,329 case studies. 43 sources are in there twice. The fix, and a working demo for the AI engineer, LLMOps Database and evals (ZenML) role at ZenML. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → ZenML</span><span>AI engineer, LLMOps Database and evals (ZenML) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“2,329 LLMOps case studies, searchable”<cite>— <a href="https://www.zenml.io/llmops-database" rel="noopener nofollow" target="_blank">ZenML site navigation, read 13 Dec 2026</a></cite></blockquote>
+<h1>2,329 case studies. 43 sources are in there twice.</h1>
+<p class="lede">On 13 Dec 2026 I read all 2,329 LLMOps Database entries listed in zenml.io&#x27;s sitemap and compared their View source links after normalising them (www, trailing slash, tracking parameters, youtu.be). 43 sources are used by two entries each: 86 entries, usually the same write-up summarised twice under reworded titles. In one pair the page title names the wrong company. Below: the list, a checker with 9 passing tests, and a demo you can paste an ingestion batch into.</p>
+<div class="btns"><a class="btn" href="#demo">Check a batch for duplicates</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · Spotify, part 1 of the background coding agent series</div><div>Two entries, one source: &quot;AI-Powered Background Coding Agents for Large-Scale Software Maintenance&quot; and &quot;Background Coding Agents for Large-Scale Software Maintenance and Migrations&quot;. Parts 2 and 3 of the same series are also in twice.</div><a href="https://www.zenml.io/llmops-database/background-coding-agents-for-large-scale-software-maintenance-and-migr" rel="noopener nofollow" target="_blank">https://www.zenml.io/llmops-database/background-coding-agents-for-large-scale-software-maintenance-and-migr</a></li><li><div class="meta">13 Dec 2026 · Harvey talk filed twice, once as Unify</div><div>Both entries link youtube.com/watch?v=kuXtW03cZEA (LangChain: &quot;How Harvey Built Reliable AI Agents with LangSmith &amp; Custom Tools&quot;). One page&#x27;s title tag reads &quot;Unify: Building and Evaluating Legal AI...&quot; while its body says Harvey · 2025.</div><a href="https://www.zenml.io/llmops-database/building-and-evaluating-legal-ai-with-multi-modal-evaluation-systems" rel="noopener nofollow" target="_blank">https://www.zenml.io/llmops-database/building-and-evaluating-legal-ai-with-multi-modal-evaluation-systems</a></li><li><div class="meta">13 Dec 2026 · Ramp</div><div>5 Ramp posts are each in twice (merchant classification, background agent, MCP, trustworthy agents, industry classification).</div><a href="https://www.zenml.io/llmops-database/mcp-server-for-natural-language-business-data-analytics" rel="noopener nofollow" target="_blank">https://www.zenml.io/llmops-database/mcp-server-for-natural-language-business-data-analytics</a></li><li><div class="meta">13 Dec 2026 · Re-ingested slugs</div><div>Some second copies carry a hash suffix, e.g. production-evaluation-and-data-foundations-for-go-to-market-agents and ...-agents-3e9 (Clay), and multi-track-approach-to-developer-productivity-using-llms and ...-llms-b75bf (eBay).</div><a href="https://www.zenml.io/llmops-database/production-evaluation-and-data-foundations-for-go-to-market-agents-3e9" rel="noopener nofollow" target="_blank">https://www.zenml.io/llmops-database/production-evaluation-and-data-foundations-for-go-to-market-agents-3e9</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">About 1 in 54 entries is a second copy.</h2><p>The database is a real resource: 2,329 entries, each with a summary, tags and a link to the source talk or post. Every entry has a View source link, which makes duplicates easy to see once the links are normalised. 43 sources are attached to two entries each. Most pairs are the same write-up summarised twice under reworded titles; a few are panels where two entries may be intentional.</p><p>Six pairs name the company differently. Four are naming variants (Azercell and Azercell Telecom LLC, Booking.com and Booking, Mixedbread AI and MixedBread, two speaker lists for one Meta / Google panel) and one is a panel filed under different speakers. One is wrong: the Harvey talk&#x27;s second entry has Unify in its page title, which is what search results and shared links show. One Notion entry has no company in its title. I did not judge summary quality; this is only what the source links show.</p><div class="tablewrap"><table><thead><tr><th scope="col">Source</th><th scope="col">Entries</th><th scope="col">Note</th></tr></thead><tbody><tr><td>Spotify background coding agents, parts 1-3</td><td>6</td><td>each part in twice</td></tr><tr><td>Ramp builders blog (5 posts)</td><td>10</td><td>each post in twice</td></tr><tr><td>youtube.com/watch?v=kuXtW03cZEA (Harvey)</td><td>2</td><td>one titled Unify</td></tr><tr><td>notion.com/blog/two-years-of-vector-search-at-notion</td><td>2</td><td>one title has no company</td></tr><tr><td>33 other sources</td><td>66</td><td>mostly reworded titles</td></tr><tr><td>Total</td><td>86 entries, 43 sources</td><td>of 2,329 entries</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Key every entry on its normalised source before it is published.</h2><p>llmops_dupes.py normalises each View source link (scheme, www, m., trailing slash, utm and other tracking parameters, youtu.be, /live/ and /shorts/ to one YouTube id) and groups entries that share one. Each group is printed with its titles and flagged when the company names differ or one title has no company. It exits 1 when a group exists, so it can gate a new ingestion batch before it reaches the site.</p><p>I ran it on the 2,329 entries scraped on 13 Dec 2026 (saved as JSON in this folder): 43 groups, 86 entries, 6 company-name differences, 1 title without a company. The same key also works as a unique constraint in whatever store feeds the database.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Find case studies that were ingested twice into the ZenML LLMOps Database.
+
+  python3 llmops_dupes.py entries.json            # [{&quot;slug&quot;, &quot;title&quot;, &quot;src&quot;}, ...] scraped from the entry pages
+  python3 llmops_dupes.py --live                  # fetch the sitemap and every entry page first
+
+Two entries are the same case study when their &quot;View source&quot; links point at the same document after
+normalisation (scheme, www, trailing slash, tracking parameters, youtu.be vs youtube.com/watch, /shorts/).
+Each group is reported with its titles, and with a COMPANY-MISMATCH flag when the duplicates name
+different companies for the same source (one of them is mislabelled).
+Exit 1 if any group is found, so it can gate a new ingestion batch.
+&quot;&quot;&quot;
+import collections, html, json, re, subprocess, sys, urllib.parse
+
+TRACKING = re.compile(r&quot;^(utm_|ref$|ref_src$|source$|si$|feature$|fbclid$|gclid$)&quot;)
+
+
+def norm_url(u):
+    if not u:
+        return &quot;&quot;
+    p = urllib.parse.urlsplit(u.strip())
+    host = p.netloc.lower().removeprefix(&quot;www.&quot;).removeprefix(&quot;m.&quot;)
+    path = p.path.rstrip(&quot;/&quot;) or &quot;/&quot;
+    q = urllib.parse.parse_qsl(p.query, keep_blank_values=True)
+    if host == &quot;youtu.be&quot;:
+        return &quot;youtube:&quot; + path.strip(&quot;/&quot;)
+    if host.endswith(&quot;youtube.com&quot;):
+        vid = dict(q).get(&quot;v&quot;) or (path.split(&quot;/&quot;)[-1] if path.startswith((&quot;/shorts/&quot;, &quot;/live/&quot;, &quot;/embed/&quot;)) else &quot;&quot;)
+        if vid:
+            return &quot;youtube:&quot; + vid
+    q = [(k, v) for k, v in q if not TRACKING.match(k)]
+    return f&quot;{host}{path}&quot; + (&quot;?&quot; + urllib.parse.urlencode(sorted(q)) if q else &quot;&quot;)
+
+
+def company(title):
+    t = re.sub(r&quot;\s*-\s*ZenML LLMOps Database\s*$&quot;, &quot;&quot;, title or &quot;&quot;)
+    return t.split(&quot;:&quot;, 1)[0].strip().lower() if &quot;:&quot; in t else &quot;&quot;
+
+
+def groups(entries):
+    by = collections.defaultdict(list)
+    for e in entries:
+        k = norm_url(e.get(&quot;src&quot;))
+        if k:
+            by[k].append(e)
+    out = []
+    for k, es in sorted(by.items()):
+        if len(es) &gt; 1:
+            cos = {company(e[&quot;title&quot;]) for e in es} - {&quot;&quot;}
+            norm = {re.sub(r&quot;[^a-z]&quot;, &quot;&quot;, c) for c in cos}
+            out.append({&quot;source&quot;: es[0][&quot;src&quot;], &quot;entries&quot;: [e[&quot;slug&quot;] for e in es],
+                        &quot;titles&quot;: [re.sub(r&quot;\s*-\s*ZenML LLMOps Database\s*$&quot;, &quot;&quot;, e[&quot;title&quot;]) for e in es],
+                        &quot;company_mismatch&quot;: len(norm) &gt; 1,
+                        &quot;missing_company&quot;: any(company(e[&quot;title&quot;]) == &quot;&quot; for e in es)})
+    return out
+
+
+def _live():
+    sm = subprocess.run([&quot;curl&quot;, &quot;-sL&quot;, &quot;-A&quot;, &quot;Mozilla/5.0&quot;, &quot;https://www.zenml.io/sitemap-0.xml&quot;], capture_output=True, text=True).stdout
+    urls = [u for u in re.findall(r&quot;&lt;loc&gt;([^&lt;]+)&lt;/loc&gt;&quot;, sm) if &quot;/llmops-database/&quot; in u]
+    import concurrent.futures as cf
+
+    def one(u):
+        t = subprocess.run([&quot;curl&quot;, &quot;-sL&quot;, &quot;--max-time&quot;, &quot;25&quot;, &quot;-A&quot;, &quot;Mozilla/5.0&quot;, u], capture_output=True, text=True).stdout
+        m = re.search(r&#x27;href=&quot;([^&quot;]+)&quot;[^&gt;]*data-analytics=&quot;Database-Entry-Source&quot;&#x27;, t)
+        ti = re.search(r&quot;&lt;title&gt;(.*?)&lt;/title&gt;&quot;, t, re.S)
+        return {&quot;slug&quot;: u.rsplit(&quot;/&quot;, 1)[-1], &quot;src&quot;: html.unescape(m.group(1)) if m else None,
+                &quot;title&quot;: html.unescape(ti.group(1)).strip() if ti else &quot;&quot;}
+    with cf.ThreadPoolExecutor(16) as ex:
+        return list(ex.map(one, urls))
+
+
+def main(argv):
+    entries = _live() if argv[:1] == [&quot;--live&quot;] else json.load(open(argv[0]))
+    gs = groups(entries)
+    n = sum(len(g[&quot;entries&quot;]) for g in gs)
+    print(f&quot;entries {len(entries)}, with a source {sum(1 for e in entries if e.get(&#x27;src&#x27;))}, &quot;
+          f&quot;duplicate groups {len(gs)} ({n} entries), company mismatches {sum(g[&#x27;company_mismatch&#x27;] for g in gs)}, &quot;
+          f&quot;titles without a company {sum(g[&#x27;missing_company&#x27;] for g in gs)}&quot;)
+    for g in gs:
+        flag = &quot; COMPANY-MISMATCH&quot; if g[&quot;company_mismatch&quot;] else &quot;&quot;
+        print(f&quot;\n{g[&#x27;source&#x27;]}{flag}&quot;)
+        for s, t in zip(g[&quot;entries&quot;], g[&quot;titles&quot;]):
+            print(f&quot;   /llmops-database/{s}  |  {t}&quot;)
+    return 1 if gs else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1:]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_case_and_punctuation_not_a_mismatch (__main__.T.test_case_and_punctuation_not_a_mismatch) ... ok
+test_company_from_title (__main__.T.test_company_from_title) ... ok
+test_company_mismatch_flagged (__main__.T.test_company_mismatch_flagged) ... ok
+test_missing_company_flagged (__main__.T.test_missing_company_flagged) ... ok
+test_no_source_ignored (__main__.T.test_no_source_ignored) ... ok
+test_real_query_kept (__main__.T.test_real_query_kept) ... ok
+test_reworded_duplicate_found (__main__.T.test_reworded_duplicate_found) ... ok
+test_trailing_slash_www_and_utm (__main__.T.test_trailing_slash_www_and_utm) ... ok
+test_youtube_forms_match (__main__.T.test_youtube_forms_match) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 llmops_dupes.py entries-2026-12-13.json
+# 13 Dec 2026: entries 2329, duplicate groups 43 (86 entries), company mismatches 6, titles without a company 1, exit 1
+# python3 llmops_dupes.py --live   re-scrapes the sitemap first</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a batch, see which entries are already in.</h2><p>Paste lines of Title | source URL. Find duplicates groups them by normalised source and flags company differences; Keep the first of each group removes the rest. The starter titles are from your database; two URLs are shown in another form (youtu.be, a utm tag) to show the normalising. Nothing leaves your browser.</p><div class="demo"><div id="zx">
+<label for="zx-in" style="display:block;font-weight:600;margin-bottom:6px">One entry per line: Title | source URL (a new ingestion batch, or an export of the database)</label>
+<textarea id="zx-in" rows="11" spellcheck="false" style="font-family:var(--mono);font-size:13px">Spotify: AI-Powered Background Coding Agents for Large-Scale Software Maintenance | https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1
+Spotify: Background Coding Agents for Large-Scale Software Maintenance and Migrations | https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1/
+Harvey: Building and Evaluating Legal AI at Scale with Domain Expert Integration | https://www.youtube.com/watch?v=kuXtW03cZEA
+Unify: Building and Evaluating Legal AI with Multi-Modal Evaluation Systems | https://youtu.be/kuXtW03cZEA
+Notion: Scaling Vector Search Infrastructure for AI-Powered Workspace Search | https://www.notion.com/blog/two-years-of-vector-search-at-notion
+Scaling Vector Search Infrastructure for AI-Powered Workspace Search | https://www.notion.com/blog/two-years-of-vector-search-at-notion?utm_source=newsletter
+Duolingo: Engineering Human-AI Interaction for High-Stakes Exam Proctoring | https://www.youtube.com/watch?v=CDqzWpwkSls&list=PLcfpQ4tk2k0V1LNigteMgExP1rb4Hy8wn&index=73
+Duolingo: Designing Human-AI Interaction for Critical Decision-Making in High-Stakes Testing | https://www.youtube.com/watch?v=CDqzWpwkSls
+Intercom: 2x Engineering Throughput Through AI-First Development Platform | https://www.youtube.com/watch?v=BRDKft0-dUU
+Ramp: MCP Server for Natural Language Business Data Analytics | https://builders.ramp.com/post/ramp-mcp</textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+<button id="zx-go" type="button">Find duplicates</button>
+<button id="zx-keep" type="button">Keep the first of each group</button>
+</div>
+<div id="zx-out" aria-live="polite" style="font-family:var(--mono);font-size:13px;white-space:pre-wrap"></div>
+</div>
+<script>
+(function(){
+var TRACK=/^(utm_|ref$|ref_src$|source$|si$|feature$|fbclid$|gclid$|list$|index$|t$)/;
+function norm(u){
+  try{var x=new URL(u.trim());}catch(e){return '';}
+  var host=x.hostname.toLowerCase().replace(/^www\./,'').replace(/^m\./,''),path=x.pathname.replace(/\/+$/,'')||'/';
+  if(host==='youtu.be')return 'youtube:'+path.replace(/^\//,'');
+  if(/youtube\.com$/.test(host)){var v=x.searchParams.get('v')||(/^\/(shorts|live|embed)\//.test(path)?path.split('/').pop():'');if(v)return 'youtube:'+v;}
+  var q=[];x.searchParams.forEach(function(val,k){if(!TRACK.test(k))q.push(k+'='+val);});q.sort();
+  return host+path+(q.length?'?'+q.join('&'):'');
+}
+function company(t){var i=t.indexOf(':');return i>0?t.slice(0,i).trim():'';}
+function key(c){return c.toLowerCase().replace(/[^a-z]/g,'');}
+function parse(text){return text.split('\n').map(function(l){var i=l.lastIndexOf('|');return i<0?null:{title:l.slice(0,i).trim(),src:l.slice(i+1).trim(),line:l};}).filter(Boolean);}
+function groups(rows){var by={},order=[];rows.forEach(function(r){var k=norm(r.src);if(!k)return;if(!by[k]){by[k]=[];order.push(k);}by[k].push(r);});return order.filter(function(k){return by[k].length>1;}).map(function(k){return {key:k,rows:by[k]};});}
+var inp=document.getElementById('zx-in'),out=document.getElementById('zx-out');
+function run(){
+  var rows=parse(inp.value),gs=groups(rows),n=0,lines=[];
+  gs.forEach(function(g){
+    n+=g.rows.length;
+    var cos={};g.rows.forEach(function(r){var c=company(r.title);cos[c?key(c):'(none)']=1;});
+    var flags=[];if(Object.keys(cos).length>1)flags.push(cos['(none)']?'TITLE WITHOUT COMPANY':'COMPANY DIFFERS');
+    lines.push('SAME SOURCE '+g.key+(flags.length?'  ['+flags.join(', ')+']':''));
+    g.rows.forEach(function(r){lines.push('   '+r.title);});
+  });
+  out.textContent=rows.length+' entries, '+gs.length+' duplicate groups ('+n+' entries)\n\n'+(lines.join('\n')||'No duplicates.');
+  return gs;
+}
+document.getElementById('zx-go').onclick=run;
+document.getElementById('zx-keep').onclick=function(){
+  var gs=run(),drop={};gs.forEach(function(g){g.rows.slice(1).forEach(function(r){drop[r.line]=1;});});
+  inp.value=inp.value.split('\n').filter(function(l){return !drop[l];}).join('\n');run();
+};
+run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, LLMOps Database and evals (ZenML) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who builds LLM pipelines that keep their sources attached.</p><div class="cards"><div class="card"><h3>Source-linked extraction at volume</h3><p>For my research draft When Earnings Adjustments Expire I assembled 1,100 source-linked evidence entries across five issuers, with reproducible analysis and a 100-document review sample.</p></div><div class="card"><h3>LLM workflows with a human check</h3><p>Open-Source LLMs for Takeover Documents: source-linked extraction and evidence-review workflows across India, the UK, Hong Kong and the US (in progress). NyayaLens keeps OCR confidence and image-region evidence for human review.</p></div><div class="card"><h3>Evals that report the uncomfortable number</h3><p>LeafScope (co-author): 99.41% internal accuracy and 17.51% on 99 external images, reported side by side. My Hindi voice adapters were scored on held-out WER and CER.</p></div><div class="card"><h3>Agents and pipelines in Python</h3><p>Human Graph connects speech recognition, LLM planning (Ollama) and speech synthesis to browser and file workflows with Playwright. Python, FastAPI, Docker, Git; I use Claude Code and Codex daily.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai, with a good overlap with Munich working hours, Monday to Friday. I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the next ingestion batch checked before it ships?</h2><p>Full-time, part-time or internship role, or a paid trial on the LLMOps Database pipeline or Kitaru evals.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, LLMOps Database and evals (ZenML)%20at%20ZenML">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_ZenML_AI_Engineer_LLMOps_Database.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with ZenML. Colours and type follow <a href="https://www.zenml.io/llmops-database" rel="noopener nofollow">ZenML’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
