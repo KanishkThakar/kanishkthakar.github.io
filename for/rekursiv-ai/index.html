@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 of 66 sagent doc references are broken · a job sample by Kanishk Thakar</title>
+<meta name="description" content="sagent&#x27;s compaction guide imports two modules that are not in the tree. The fix, and a working demo for the Founding Engineer (founder outreach) role at rekursiv.ai. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafaf7">
+<meta property="og:title" content="sagent&#x27;s compaction guide imports two modules that are not in the tree.">
+<meta property="og:description" content="sagent&#x27;s compaction guide imports two modules that are not in the tree. The fix, and a working demo for the Founding Engineer (founder outreach) role at rekursiv.ai. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fafaf7;--surface:#f4f4f0;--text:#0b0d10;--muted:#454a50;--line:#e7e6df;--primary:#1d8a73;--onPrimary:#ffffff;--accent:#d97400;--radius:6px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/rekursiv-ai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/rekursiv-ai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2 of 66 sagent doc references are broken · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="sagent&#x27;s compaction guide imports two modules that are not in the tree. The fix, and a working demo for the Founding Engineer (founder outreach) role at rekursiv.ai. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → rekursiv.ai</span><span>Founding Engineer (founder outreach) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Agent, Tool, Model, Provider, and the session records are protocols and dataclasses you import, compose, and unit-test.”<cite>— <a href="https://github.com/rekursiv-ai/sagent" rel="noopener nofollow" target="_blank">sagent README, read 13 Dec 2026</a></cite></blockquote>
+<h1>sagent&#x27;s compaction guide imports two modules that are not in the tree.</h1>
+<p class="lede">On 13 Dec 2026 I checked every sagent import and relative link in the README and the 13 files in docs/ against the repo tree at commit 45a15f9 (main, 11 Dec 2026). 64 of 66 resolve. The two that do not are both in docs/compaction.md: the examples import sagent.agent.compactor and sagent.agent.pruner, while the classes they name, SummaryCompactor and Pruner, live in sagent/agent/compaction/. Below: the list, a tested checker that suggests the new path and exits 1 in CI, and a demo that runs it on the real tree.</p>
+<div class="btns"><a class="btn" href="#demo">Try the demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · docs/compaction.md, line 19</div><div>from sagent.agent.compactor import SummaryCompactor</div><a href="https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/docs/compaction.md#L19" rel="noopener nofollow" target="_blank">https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/docs/compaction.md#L19</a></li><li><div class="meta">13 Dec 2026 · docs/compaction.md, line 75</div><div>from sagent.agent.pruner import Pruner</div><a href="https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/docs/compaction.md#L75" rel="noopener nofollow" target="_blank">https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/docs/compaction.md#L75</a></li><li><div class="meta">13 Dec 2026 · where SummaryCompactor is defined</div><div>sagent/agent/compaction/compactor.py, line 147: class SummaryCompactor. There is no sagent/agent/compactor.py.</div><a href="https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/sagent/agent/compaction/compactor.py#L147" rel="noopener nofollow" target="_blank">https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/sagent/agent/compaction/compactor.py#L147</a></li><li><div class="meta">13 Dec 2026 · where Pruner is defined</div><div>sagent/agent/compaction/pruner.py, line 92: class Pruner. There is no sagent/agent/pruner.py.</div><a href="https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/sagent/agent/compaction/pruner.py#L92" rel="noopener nofollow" target="_blank">https://github.com/rekursiv-ai/sagent/blob/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663/sagent/agent/compaction/pruner.py#L92</a></li><li><div class="meta">11 Dec 2026 · commit checked</div><div>45a15f9, newest commit on main when checked; docs/compaction.md last changed 23 Nov 2026 (d82b676), pruner.py last changed 9 Dec 2026 (1d5fadc).</div><a href="https://github.com/rekursiv-ai/sagent/commit/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663" rel="noopener nofollow" target="_blank">https://github.com/rekursiv-ai/sagent/commit/45a15f98793f9ddcbae1bc0951e7b4e58a1f4663</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">66 references checked. 64 resolve. 2 point at modules that are not there.</h2><p>I saved the file list of rekursiv-ai/sagent at 45a15f9 (692 paths) with the README and all 13 docs, then resolved every `from sagent... import` and `import sagent...` line and every relative Markdown link against that list.</p><p>Every link resolves, and so do the imports in the README, tutorial, API and tools pages. The two misses are the code examples a reader copies first in the compaction guide: the import paths skip the compaction package. Since sagent/agent/__init__.py is only a docstring, there is no re-export that would make the short path work.</p><p>Both fixes are one line each: sagent.agent.compaction.compactor and sagent.agent.compaction.pruner.</p><div class="tablewrap"><table><thead><tr><th scope="col">Doc line</th><th scope="col">Import in the doc</th><th scope="col">Module in the tree</th></tr></thead><tbody><tr><td>docs/compaction.md:19</td><td>sagent.agent.compactor</td><td>sagent.agent.compaction.compactor</td></tr><tr><td>docs/compaction.md:75</td><td>sagent.agent.pruner</td><td>sagent.agent.compaction.pruner</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Resolve every doc reference against the tree, in CI.</h2><p>doccheck.py reads a tree listing plus the README and docs/*.md, checks each sagent import and relative link, and prints the module with the same name when a path has moved. It exits 1 on any miss, so it can sit next to the strict type checks the README already lists.</p><p>Run against the 45a15f9 snapshot on 13 Dec 2026: 14 docs, 66 references, 2 broken, both with a suggested path. The tests cover moved modules, package imports, indented code-block imports, folder links, anchors and URLs.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check that every code reference in a repo&#x27;s Markdown docs still points at something real.
+
+  python3 doccheck.py snapshot/                 # a folder with tree.txt (git ls-tree paths), README.md, docs/*.md
+  python3 doccheck.py snapshot/ --package sagent
+
+Two kinds of reference are checked:
+  * Python imports inside the docs (`from sagent.x.y import Z`, `import sagent.x`): the module must
+    exist in the tree as x/y.py or as a package x/y/__init__.py.
+  * Relative Markdown links (`[Tools](tools.md)`, `[license](../LICENSE)`): the target file or folder
+    must exist in the tree.
+For a broken import, it suggests the module in the tree with the same last name, so the fix is one edit.
+Exit code 1 when anything is broken, so it can run in CI next to the docs.
+&quot;&quot;&quot;
+import argparse, pathlib, posixpath, re, sys
+
+IMPORT = re.compile(r&quot;^\s*(?:from\s+([\w.]+)\s+import\b|import\s+([\w.]+))&quot;, re.M)
+LINK = re.compile(r&quot;\]\(([^)\s]+)\)&quot;)
+
+
+def modules(tree):
+    mods = set()
+    for p in tree:
+        if p.endswith(&quot;/__init__.py&quot;):
+            mods.add(p[: -len(&quot;/__init__.py&quot;)].replace(&quot;/&quot;, &quot;.&quot;))
+        elif p.endswith(&quot;.py&quot;):
+            mods.add(p[:-3].replace(&quot;/&quot;, &quot;.&quot;))
+    return mods
+
+
+def suggest(mod, mods):
+    last = mod.rsplit(&quot;.&quot;, 1)[-1]
+    head = mod.split(&quot;.&quot;, 1)[0]
+    hits = sorted(m for m in mods if m.rsplit(&quot;.&quot;, 1)[-1] == last and m.split(&quot;.&quot;, 1)[0] == head
+                  and not m.rsplit(&quot;.&quot;, 1)[-1].endswith(&quot;_test&quot;))
+    return hits
+
+
+def check_doc(doc_path, text, tree, package):
+    &quot;&quot;&quot;Return (references_checked, problems) for one Markdown file. doc_path is relative to the repo root.&quot;&quot;&quot;
+    tree = set(tree)
+    mods = modules(tree)
+    base = posixpath.dirname(doc_path)
+    checked, problems = 0, []
+    for lineno, line in enumerate(text.splitlines(), 1):
+        for m in IMPORT.finditer(line):
+            mod = m.group(1) or m.group(2)
+            if mod.split(&quot;.&quot;)[0] != package:
+                continue
+            checked += 1
+            if mod not in mods:
+                problems.append({&quot;doc&quot;: doc_path, &quot;line&quot;: lineno, &quot;kind&quot;: &quot;import&quot;, &quot;ref&quot;: mod,
+                                 &quot;suggest&quot;: suggest(mod, mods)})
+        for target in LINK.findall(line):
+            if target.startswith((&quot;http://&quot;, &quot;https://&quot;, &quot;mailto:&quot;, &quot;#&quot;)):
+                continue
+            checked += 1
+            path = posixpath.normpath(posixpath.join(base, target.split(&quot;#&quot;)[0]))
+            if path not in tree and not any(t.startswith(path + &quot;/&quot;) for t in tree):
+                problems.append({&quot;doc&quot;: doc_path, &quot;line&quot;: lineno, &quot;kind&quot;: &quot;link&quot;, &quot;ref&quot;: target, &quot;suggest&quot;: []})
+    return checked, problems
+
+
+def check_folder(root, package):
+    root = pathlib.Path(root)
+    tree = root.joinpath(&quot;tree.txt&quot;).read_text().split()
+    docs = sorted([root / &quot;README.md&quot;] + list((root / &quot;docs&quot;).glob(&quot;*.md&quot;)))
+    total, problems = 0, []
+    for d in docs:
+        if d.exists():
+            n, p = check_doc(str(d.relative_to(root)), d.read_text(), tree, package)
+            total += n
+            problems += p
+    return len(docs), total, problems
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;root&quot;)
+    ap.add_argument(&quot;--package&quot;, default=&quot;sagent&quot;)
+    a = ap.parse_args(argv)
+    ndocs, total, problems = check_folder(a.root, a.package)
+    for p in problems:
+        fix = f&quot;  -&gt; did you mean {&#x27;, &#x27;.join(p[&#x27;suggest&#x27;])}?&quot; if p[&quot;suggest&quot;] else &quot;&quot;
+        print(f&quot;BROKEN {p[&#x27;kind&#x27;]:6} {p[&#x27;doc&#x27;]}:{p[&#x27;line&#x27;]}  {p[&#x27;ref&#x27;]}{fix}&quot;)
+    print(f&quot;{ndocs} docs, {total} references checked, {len(problems)} broken&quot;)
+    return 1 if problems else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">pass 11, fail 0 (python3 test_doccheck.py, 11 tests)
+
+Live run, 13 Dec 2026:
+BROKEN import docs/compaction.md:19  sagent.agent.compactor  -&gt; did you mean sagent.agent.compaction.compactor?
+BROKEN import docs/compaction.md:75  sagent.agent.pruner  -&gt; did you mean sagent.agent.compaction.pruner?
+14 docs, 66 references checked, 2 broken</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 doccheck.py snapshot/   # snapshot = git ls-tree paths + README.md + docs/*.md at 45a15f9</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Check a sagent doc against the real tree</h2><p>Runs in your browser with the 274 non-test Python files of sagent/ at 45a15f9 built in. No network, nothing stored.</p><div class="demo"><div id="dk">
+<p><b>Paste a doc, see what no longer exists.</b> The module list below is the real <code>sagent/</code> tree at commit 45a15f9 (274 Python files, tests left out). Paste any Markdown from the sagent docs, or edit the sample, and press Check. Every <code>sagent.*</code> import and relative link is resolved against the tree; a moved module gets the path it moved to.</p>
+<label for="dkIn"><b>Markdown</b></label>
+<textarea id="dkIn" rows="11" spellcheck="false"></textarea>
+<p style="margin:12px 0"><button id="dkGo" type="button">Check</button> <button id="dkReset" type="button">Reset sample</button></p>
+<div id="dkOut" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+var TREE=["sagent/__init__.py", "sagent/__main__.py", "sagent/agent/__init__.py", "sagent/agent/agent.py", "sagent/agent/agents_md.py", "sagent/agent/compaction/__init__.py", "sagent/agent/compaction/boundaries.py", "sagent/agent/compaction/compactor.py", "sagent/agent/compaction/fold.py", "sagent/agent/compaction/pruner.py", "sagent/agent/compaction/usable.py", "sagent/agent/environment.py", "sagent/agent/team.py", "sagent/agent/types.py", "sagent/host/__init__.py", "sagent/host/daemon.py", "sagent/host/server.py", "sagent/host/session.py", "sagent/host/settings.py", "sagent/host/shared.py", "sagent/host/strings.py", "sagent/host/testing.py", "sagent/host/tls.py", "sagent/host/wire.py", "sagent/journal/__init__.py", "sagent/journal/jsonl.py", "sagent/journal/legacy_journal.py", "sagent/journal/projects.py", "sagent/journal/recording.py", "sagent/journal/types.py", "sagent/lib/__init__.py", "sagent/lib/asyncio_stalls.py", "sagent/lib/files/__init__.py", "sagent/lib/files/glob.py", "sagent/lib/files/grep.py", "sagent/lib/files/owner_only.py", "sagent/lib/files/source_version.py", "sagent/lib/files/tempclaim.py", "sagent/lib/files/walk.py", "sagent/lib/posix/__init__.py", "sagent/lib/posix/attach.py", "sagent/lib/posix/child.py", "sagent/lib/posix/detached.py", "sagent/lib/posix/host.py", "sagent/lib/posix/pids.py", "sagent/lib/posix/relay.py", "sagent/lib/posix/sockets.py", "sagent/lib/posix/systemd.py", "sagent/lib/posix/terminal.py", "sagent/lib/testing/__init__.py", "sagent/lib/testing/basetemp.py", "sagent/lib/testing/checks.py", "sagent/lib/testing/clock_fake.py", "sagent/lib/testing/hypothesis_profiles.py", "sagent/lib/testing/import_graph.py", "sagent/lib/testing/resources.py", "sagent/lib/testing/runner.py", "sagent/lib/testing/wheel.py", "sagent/lib/userdirs.py", "sagent/lib/yaml.py", "sagent/model/__init__.py", "sagent/model/capability.py", "sagent/model/context.py", "sagent/model/cost.py", "sagent/model/exceptions.py", "sagent/model/image.py", "sagent/model/scripted.py", "sagent/model/token_accounting.py", "sagent/model/types.py", "sagent/providers/__init__.py", "sagent/providers/amazon/__init__.py", "sagent/providers/amazon/api.py", "sagent/providers/amazon/cli.py", "sagent/providers/amazon/login.py", "sagent/providers/amazon/wire.py", "sagent/providers/anthropic/__init__.py", "sagent/providers/anthropic/api.py", "sagent/providers/anthropic/cli.py", "sagent/providers/anthropic/wire.py", "sagent/providers/azure/__init__.py", "sagent/providers/azure/api.py", "sagent/providers/bedrock/__init__.py", "sagent/providers/bedrock/api.py", "sagent/providers/catalog.py", "sagent/providers/cerebras/__init__.py", "sagent/providers/cerebras/api.py", "sagent/providers/cli_conversation.py", "sagent/providers/cli_login.py", "sagent/providers/cloudflare/__init__.py", "sagent/providers/cloudflare/api.py", "sagent/providers/cohere/__init__.py", "sagent/providers/cohere/api.py", "sagent/providers/dashscope/__init__.py", "sagent/providers/dashscope/api.py", "sagent/providers/deepinfra/__init__.py", "sagent/providers/deepinfra/api.py", "sagent/providers/deepseek/__init__.py", "sagent/providers/deepseek/api.py", "sagent/providers/fireworks/__init__.py", "sagent/providers/fireworks/api.py", "sagent/providers/google/__init__.py", "sagent/providers/google/api.py", "sagent/providers/google/cli.py", "sagent/providers/google/wire.py", "sagent/providers/groq/__init__.py", "sagent/providers/groq/api.py", "sagent/providers/huggingface/__init__.py", "sagent/providers/huggingface/api.py", "sagent/providers/keyring.py", "sagent/providers/llamacpp/__init__.py", "sagent/providers/llamacpp/server.py", "sagent/providers/lmstudio/__init__.py", "sagent/providers/lmstudio/api.py", "sagent/providers/login.py", "sagent/providers/minimax/__init__.py", "sagent/providers/minimax/api.py", "sagent/providers/mistral/__init__.py", "sagent/providers/mistral/api.py", "sagent/providers/moonshot/__init__.py", "sagent/providers/moonshot/api.py", "sagent/providers/moonshot/kimi_code/__init__.py", "sagent/providers/moonshot/sub.py", "sagent/providers/nvidia/__init__.py", "sagent/providers/nvidia/api.py", "sagent/providers/ollama/__init__.py", "sagent/providers/ollama/api.py", "sagent/providers/openai/__init__.py", "sagent/providers/openai/api.py", "sagent/providers/openai/chat.py", "sagent/providers/openai/compat.py", "sagent/providers/openai/lease.py", "sagent/providers/openai/login.py", "sagent/providers/openai/responses.py", "sagent/providers/openai/sub.py", "sagent/providers/openai/token_count.py", "sagent/providers/openai/wire.py", "sagent/providers/openrouter/__init__.py", "sagent/providers/openrouter/api.py", "sagent/providers/perplexity/__init__.py", "sagent/providers/perplexity/api.py", "sagent/providers/replicate/__init__.py", "sagent/providers/replicate/api.py", "sagent/providers/resources.py", "sagent/providers/retry.py", "sagent/providers/saved_key.py", "sagent/providers/selfhosted/__init__.py", "sagent/providers/selfhosted/calls.py", "sagent/providers/selfhosted/server.py", "sagent/providers/selfhosted/vision.py", "sagent/providers/table.py", "sagent/providers/testing.py", "sagent/providers/together/__init__.py", "sagent/providers/together/api.py", "sagent/providers/tool_server.py", "sagent/providers/types.py", "sagent/providers/vertex/__init__.py", "sagent/providers/vertex/api.py", "sagent/providers/workload_identity.py", "sagent/providers/xai/__init__.py", "sagent/providers/xai/api.py", "sagent/providers/zai/__init__.py", "sagent/providers/zai/api.py", "sagent/runtime/__init__.py", "sagent/runtime/context.py", "sagent/runtime/exceptions.py", "sagent/runtime/runtime.py", "sagent/runtime/tape.py", "sagent/runtime/types.py", "sagent/scripts/__init__.py", "sagent/scripts/check_catalog/__init__.py", "sagent/scripts/check_catalog/__main__.py", "sagent/scripts/check_catalog/cli.py", "sagent/scripts/check_catalog/sources.py", "sagent/scripts/check_catalog/write.py", "sagent/scripts/check_wheel/__init__.py", "sagent/scripts/check_wheel/__main__.py", "sagent/scripts/check_wheel/cli.py", "sagent/scripts/extract_write_from_session/__init__.py", "sagent/scripts/extract_write_from_session/recover_session_file.py", "sagent/scripts/prompt_debug/__init__.py", "sagent/scripts/prompt_debug/__main__.py", "sagent/scripts/prompt_debug/cases/__init__.py", "sagent/scripts/prompt_debug/cli.py", "sagent/scripts/prompt_debug/experiments/__init__.py", "sagent/scripts/prompt_debug/experiments/prune_note.py", "sagent/scripts/prompt_debug/harness.py", "sagent/scripts/prompt_debug/modes/__init__.py", "sagent/scripts/prompt_debug/modes/code.py", "sagent/scripts/prompt_debug/modes/prune.py", "sagent/scripts/prompt_debug/modes/skill.py", "sagent/scripts/prompt_debug/modes/text.py", "sagent/scripts/prompt_debug/modes/tool_volume.py", "sagent/scripts/swebench/__init__.py", "sagent/scripts/swebench/__main__.py", "sagent/scripts/swebench/cli.py", "sagent/scripts/terminalbench/__init__.py", "sagent/scripts/terminalbench/__main__.py", "sagent/scripts/terminalbench/agents.py", "sagent/scripts/terminalbench/cli.py", "sagent/scripts/terminalbench/image.py", "sagent/scripts/terminalbench/pod.py", "sagent/scripts/terminalbench/process.py", "sagent/scripts/terminalbench/sandbox.py", "sagent/scripts/terminalbench/task.py", "sagent/scripts/terminalbench/trial.py", "sagent/settings/__init__.py", "sagent/settings/exceptions.py", "sagent/settings/flags.py", "sagent/settings/harvest.py", "sagent/settings/match.py", "sagent/settings/types.py", "sagent/tools/__init__.py", "sagent/tools/agent_self.py", "sagent/tools/agent_send.py", "sagent/tools/agent_session.py", "sagent/tools/agent_spawn.py", "sagent/tools/agent_tool.py", "sagent/tools/background_task.py", "sagent/tools/bash.py", "sagent/tools/builtin.py", "sagent/tools/command_analyzer.py", "sagent/tools/display.py", "sagent/tools/edit.py", "sagent/tools/function.py", "sagent/tools/glob_tool.py", "sagent/tools/grep.py", "sagent/tools/list.py", "sagent/tools/mcp.py", "sagent/tools/mcp_auth.py", "sagent/tools/mcp_settings.py", "sagent/tools/memory.py", "sagent/tools/paper_author.py", "sagent/tools/paper_common.py", "sagent/tools/paper_details.py", "sagent/tools/paper_fetch.py", "sagent/tools/paper_search.py", "sagent/tools/plan.py", "sagent/tools/play_audio.py", "sagent/tools/read.py", "sagent/tools/recall.py", "sagent/tools/remote.py", "sagent/tools/remote_settings.py", "sagent/tools/skill.py", "sagent/tools/testing.py", "sagent/tools/types.py", "sagent/tools/watch.py", "sagent/tools/web_browser.py", "sagent/tools/web_fetch.py", "sagent/tools/web_search.py", "sagent/tools/write.py", "sagent/tui/__init__.py", "sagent/tui/console.py", "sagent/tui/diff.py", "sagent/tui/holiday.py", "sagent/tui/main.py", "sagent/tui/markdown.py", "sagent/tui/prompt.py", "sagent/tui/recording.py", "sagent/tui/render.py", "sagent/tui/replay.py", "sagent/tui/settings/__init__.py", "sagent/tui/settings/model.py", "sagent/tui/settings/recall.py", "sagent/tui/settings/runtime.py", "sagent/tui/settings/screen.py", "sagent/tui/settings/tool.py", "sagent/tui/slash.py", "sagent/tui/status.py", "sagent/tui/theme.py", "sagent/tui/tree.py", "sagent/tui/types.py", "sagent/tui/views.py", "sagent/tui/welcome.py", "sagent/types.py"];
+var DOCS=["api.md", "architecture.md", "cli.md", "compaction.md", "concepts.md", "providers.md", "security.md", "selfhosted.md", "sessions.md", "showcase.md", "streaming.md", "tools.md", "tutorial.md"];
+var SAMPLE="In Python, pass a compactor factory:\n\n```python\nfrom sagent.agent.agent import Agent\nfrom sagent.agent.compactor import SummaryCompactor\nfrom sagent.agent.pruner import Pruner\nfrom sagent.tools.read import Read\n```\n\nSee [Tools](tools.md) and [Recipes](recipes.md).";
+var mods={};
+TREE.forEach(function(p){ if(/\/__init__\.py$/.test(p)) mods[p.slice(0,-12).split("/").join(".")]=1; else mods[p.slice(0,-3).split("/").join(".")]=1; });
+function suggest(m){ var last=m.split(".").pop(); return Object.keys(mods).filter(function(k){return k.split(".").pop()===last;}).sort(); }
+function esc(s){ return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+function norm(p){ var out=[]; p.split("/").forEach(function(s){ if(s===".."){out.pop();} else if(s&&s!=="."){out.push(s);} }); return out.join("/"); }
+function run(){
+  var lines=document.getElementById("dkIn").value.split("\n"), n=0, bad=[];
+  lines.forEach(function(line,i){
+    var m=line.match(/^\s*(?:from\s+([\w.]+)\s+import\b|import\s+([\w.]+))/);
+    if(m){ var mod=m[1]||m[2]; if(mod.split(".")[0]==="sagent"){ n++; if(!mods[mod]) bad.push([i+1,"import",mod,suggest(mod)]); } }
+    var re=/\]\(([^)\s]+)\)/g, l;
+    while((l=re.exec(line))){ var t=l[1]; if(/^(https?:|mailto:|#)/.test(t)) continue; n++;
+      var p=norm("docs/"+t.split("#")[0]); var ok=DOCS.indexOf(p.replace(/^docs\//,""))>=0 || TREE.indexOf(p)>=0 || ["LICENSE","README.md","pyproject.toml","CONTRIBUTING.md"].indexOf(p)>=0;
+      if(!ok) bad.push([i+1,"link",t,[]]); }
+  });
+  var h="<p><b>"+n+" references checked, "+bad.length+" broken.</b></p>";
+  if(bad.length){ h+="<table><tr><th>Line</th><th>Kind</th><th>Reference</th><th>Fix</th></tr>";
+    bad.forEach(function(b){ h+="<tr><td>"+b[0]+"</td><td>"+b[1]+"</td><td><code>"+esc(b[2])+"</code></td><td>"+(b[3].length?"<code>"+esc(b[3].join(", "))+"</code>":"no file by that name")+"</td></tr>"; });
+    h+="</table>"; } else { h+="<p>Everything resolves. This doc would pass in CI.</p>"; }
+  document.getElementById("dkOut").innerHTML=h;
+}
+document.getElementById("dkGo").onclick=run;
+document.getElementById("dkReset").onclick=function(){ document.getElementById("dkIn").value=SAMPLE; run(); };
+document.getElementById("dkIn").value=SAMPLE; run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Founding Engineer (founder outreach) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer from Mumbai.</p><div class="cards"><div class="card"><h3>AI Scientists that run experiments</h3><p>In my Expressive Multilingual Voice Lab I ran 500 optimizer steps across three Hindi speech-adaptation experiments and picked a rank-8 adapter by development loss, with checkpoint-resume checks and held-out WER and CER.</p></div><div class="card"><h3>speech-tts on your leaderboard</h3><p>Soul Yatri Voice is an on-device speech-to-speech system in English, Hindi and Gujarati with 24 kHz PCM streaming, interruption handling and session memory. I also built local voice prototypes on streaming Whisper, Qwen and Kokoro.</p></div><div class="card"><h3>A coding-agent runtime with tools</h3><p>Human Graph connects local speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions. I use Claude Code, Cursor, GitHub Copilot and Codex every day.</p></div><div class="card"><h3>Benchmarks that hold up</h3><p>I built an 11-model forecasting benchmark with chronological evaluation and train-only preprocessing, and co-authored LeafScope: 99.41% internal accuracy against 17.51% on external images, reported to expose domain shift.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>Your Founding Engineer role is listed as Bay Area or Remote. I work remotely from Mumbai, am available for meetings Monday to Friday during agreed working hours, and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the checker in sagent&#x27;s CI this week?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits rekursiv.ai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Founding Engineer (founder outreach)%20at%20rekursiv.ai">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_rekursiv_ai_Founding_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with rekursiv.ai. Colours and type follow <a href="https://rekursiv.ai/" rel="noopener nofollow">rekursiv.ai’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
