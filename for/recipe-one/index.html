@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipe One&#x27;s converter scales only the first half of 1 tbsp + 1 tsp · a job sample by Kanishk Thakar</title>
+<meta name="description" content="&quot;1 tbsp + 1 tsp&quot; times 3 comes out as 3 tbsp + 1 tsp. The second amount never scales. The fix, and a working demo for the React Native and AI engineer (Recipe One) role at Recipe One. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="&quot;1 tbsp + 1 tsp&quot; times 3 comes out as 3 tbsp + 1 tsp. The second amount never scales.">
+<meta property="og:description" content="&quot;1 tbsp + 1 tsp&quot; times 3 comes out as 3 tbsp + 1 tsp. The second amount never scales. The fix, and a working demo for the React Native and AI engineer (Recipe One) role at Recipe One. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f9fb;--text:#1e293b;--muted:#64748b;--line:#e5e7eb;--primary:#178c43;--onPrimary:#ffffff;--accent:#20ac54;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/recipe-one/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/recipe-one/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Recipe One&#x27;s converter scales only the first half of 1 tbsp + 1 tsp · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="&quot;1 tbsp + 1 tsp&quot; times 3 comes out as 3 tbsp + 1 tsp. The second amount never scales. The fix, and a working demo for the React Native and AI engineer (Recipe One) role at Recipe One. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Recipe One</span><span>React Native and AI engineer (Recipe One) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Enter the original and desired servings, or choose ½×, 2×, 3×, or a custom multiplier. Cups, teaspoons, and tablespoons come back as kitchen fractions.”<cite>— <a href="https://www.recipeone.app/tools/recipe-converter" rel="noopener nofollow" target="_blank">Recipe One, Recipe Converter, read 13 Dec 2026</a></cite></blockquote>
+<h1>&quot;1 tbsp + 1 tsp&quot; times 3 comes out as 3 tbsp + 1 tsp. The second amount never scales.</h1>
+<p class="lede">On 13 Dec 2026 I pasted six ingredient lines into recipeone.app/tools/recipe-converter in a rendered Chrome tab, twice, and pressed 1/2×, 2× and 3×. Of the 18 scaled lines, 6 were wrong the same way: in a line with two amounts (&quot;1 tbsp + 1 tsp&quot;, &quot;1 cup + 2 tbsp&quot;) only the first amount was scaled. Halving also turned 1/3 cup into 1/8 cup and 1/8 tsp into &quot;0.06 tsp&quot;. Below: the results, a small scaler that adds both amounts before scaling and writes the total back in cups, tbsp and tsp, its 12 passing tests, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the scaler</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · Recipe Converter, 3× button</div><div>Input &quot;1 tbsp + 1 tsp vanilla extract&quot; -&gt; &quot;3 tbsp + 1 tsp vanilla extract&quot; (4 tsp x 3 is 12 tsp, 1/4 cup). &quot;1 cup + 2 tbsp flour&quot; -&gt; &quot;3 cups + 2 tbsp flour&quot; (should be 3 3/8 cups).</div><a href="https://www.recipeone.app/tools/recipe-converter" rel="noopener nofollow" target="_blank">https://www.recipeone.app/tools/recipe-converter</a></li><li><div class="meta">13 Dec 2026 · Recipe Converter, 1/2× button</div><div>&quot;1 tbsp + 1 tsp&quot; -&gt; &quot;1/2 tbsp + 1 tsp&quot; (should be 2 tsp). &quot;1/3 cup oil&quot; -&gt; &quot;1/8 cup oil&quot; (1/6 cup is 2 tbsp + 2 tsp). &quot;1/8 tsp cayenne&quot; -&gt; &quot;0.06 tsp cayenne&quot;.</div><a href="https://www.recipeone.app/tools/recipe-converter" rel="noopener nofollow" target="_blank">https://www.recipeone.app/tools/recipe-converter</a></li><li><div class="meta">13 Dec 2026 · Same lines, custom multiplier 1.5</div><div>First run, 15 lines: &quot;1 tbsp + 1 tsp vanilla&quot; -&gt; &quot;1 1/2 tbsp + 1 tsp&quot; (should be 2 tbsp). Simple lines (1 1/2 cups, 2/3 cup, 2-3 cloves, 250 g) all scaled correctly.</div><a href="https://www.recipeone.app/tools/recipe-converter" rel="noopener nofollow" target="_blank">https://www.recipeone.app/tools/recipe-converter</a></li><li><div class="meta">13 Dec 2026 · Docs: Recipe One for AI assistants</div><div>The MCP server lists get_recipe (&quot;optionally scaled&quot;) and show_recipe (&quot;scales it to any number of servings&quot;). I did not test those; whether they share the converter&#x27;s code is a question, not a claim.</div><a href="https://www.recipeone.app/docs" rel="noopener nofollow" target="_blank">https://www.recipeone.app/docs</a></li><li><div class="meta">30 Oct 2026 · Recipe saving trends, Fall 2026</div><div>13,491 completed saves from 757 users in October 2026; 6.9% from photos and screenshots.</div><a href="https://www.recipeone.app/data/recipe-saving-trends-2026" rel="noopener nofollow" target="_blank">https://www.recipeone.app/data/recipe-saving-trends-2026</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Lines with two amounts keep the second one unscaled.</h2><p>Single amounts scale well, including thirds and mixed numbers: 2/3 cup doubles to 1 1/3 cups and 1 1/2 cups triples to 4 1/2 cups. The trouble is the line shape that baking recipes use for precision, an amount plus a top-up. The converter finds the first number, scales it, and leaves &quot;+ 1 tsp&quot; or &quot;+ 2 tbsp&quot; as text.</p><p>At 3× a cook adds 3 tbsp + 1 tsp of vanilla where the recipe needs 4 tbsp, and 2 tbsp less flour than 3 3/8 cups. At 1/2× the second amount is double what it should be. Two smaller things show up on halving: 1/3 cup becomes 1/8 cup, 25% less than 1/6 cup, and 1/8 tsp becomes 0.06 tsp, the only decimal on a page that promises kitchen fractions.</p><div class="tablewrap"><table><thead><tr><th scope="col">Line</th><th scope="col">Scale</th><th scope="col">Converter said</th><th scope="col">Correct</th></tr></thead><tbody><tr><td>1 tbsp + 1 tsp vanilla extract</td><td>1/2×</td><td>1/2 tbsp + 1 tsp</td><td>2 tsp</td></tr><tr><td>1 tbsp + 1 tsp vanilla extract</td><td>2×</td><td>2 tbsp + 1 tsp</td><td>2 tbsp + 2 tsp</td></tr><tr><td>1 tbsp + 1 tsp vanilla extract</td><td>3×</td><td>3 tbsp + 1 tsp</td><td>1/4 cup</td></tr><tr><td>1 cup + 2 tbsp flour</td><td>1/2×</td><td>1/2 cup + 2 tbsp</td><td>1/2 cup + 1 tbsp</td></tr><tr><td>1 cup + 2 tbsp flour</td><td>2×</td><td>2 cups + 2 tbsp</td><td>2 1/4 cups</td></tr><tr><td>1 cup + 2 tbsp flour</td><td>3×</td><td>3 cups + 2 tbsp</td><td>3 3/8 cups</td></tr><tr><td>1/3 cup oil</td><td>1/2×</td><td>1/8 cup</td><td>2 tbsp + 2 tsp</td></tr><tr><td>1/8 tsp cayenne</td><td>1/2×</td><td>0.06 tsp</td><td>1/16 tsp</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Add every amount on the line, scale once, write it back in kitchen measures.</h2><p>recipescale.py reads all the cup, tbsp and tsp amounts at the start of a line (joined by +, plus or and), converts them to teaspoons, adds them and scales the total once. It then writes the total back the way a cook measures: cups in eighths or thirds, then tablespoons, then teaspoons to 1/8 (1/16 below that). Any rendering more than 2% away from the exact amount is refused; a test walks every 1/8 tsp step up to 200 tsp.</p><p>Grams, eggs, cans and ranges keep their own path, and lines like &quot;salt to taste&quot; are left alone. On the six lines above it gives the Correct column at 1/2×, 2× and 3×.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Scale ingredient lines, including compound amounts like &quot;1 cup + 2 tbsp&quot;, without losing a part.
+
+  python3 recipescale.py 0.5 &lt; ingredients.txt
+  echo &quot;1 tbsp + 1 tsp vanilla extract&quot; | python3 recipescale.py 3        # -&gt; 1/4 cup vanilla extract
+
+On 13 Dec 2026 the recipe converter at recipeone.app/tools/recipe-converter scaled only the first amount
+of a compound line (&quot;1 tbsp + 1 tsp&quot; x3 -&gt; &quot;3 tbsp + 1 tsp&quot;), rounded 1/3 cup halved to 1/8 cup
+(1/6 cup is 33% more) and printed 1/8 tsp halved as &quot;0.06 tsp&quot;. This module:
+  1. reads every amount on a line (whole, decimal, 1/3, 1 1/2, unicode fractions, ranges like 2-3),
+  2. converts every cup/tbsp/tsp part to teaspoons, adds them, and scales the total once,
+  3. writes the total back in kitchen measures (cups in 1/8 or 1/3 steps, then tbsp, then tsp in 1/8 steps)
+     and refuses any rendering more than 2% away from the exact amount.
+Everything else (g, ml, eggs, cans, &quot;to taste&quot;) is scaled as a plain number or left alone.
+&quot;&quot;&quot;
+import re, sys
+from fractions import Fraction as F
+
+UNI = {&quot;½&quot;: &quot;1/2&quot;, &quot;¼&quot;: &quot;1/4&quot;, &quot;¾&quot;: &quot;3/4&quot;, &quot;⅓&quot;: &quot;1/3&quot;, &quot;⅔&quot;: &quot;2/3&quot;, &quot;⅛&quot;: &quot;1/8&quot;, &quot;⅜&quot;: &quot;3/8&quot;, &quot;⅝&quot;: &quot;5/8&quot;, &quot;⅞&quot;: &quot;7/8&quot;}
+NUM = r&quot;(?:\d+\s+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?)&quot;
+TSP = {&quot;cup&quot;: 48, &quot;cups&quot;: 48, &quot;c&quot;: 48, &quot;tbsp&quot;: 3, &quot;tablespoon&quot;: 3, &quot;tablespoons&quot;: 3, &quot;tbs&quot;: 3, &quot;tsp&quot;: 1, &quot;teaspoon&quot;: 1, &quot;teaspoons&quot;: 1}
+VOL = re.compile(rf&quot;^\s*(?P&lt;n&gt;{NUM})\s*(?P&lt;u&gt;cups?|c|tbsp|tbs|tablespoons?|tsp|teaspoons?)\b\.?&quot;, re.I)
+LEAD = re.compile(rf&quot;^\s*(?P&lt;a&gt;{NUM})(?:\s*[-–]\s*(?P&lt;b&gt;{NUM}))?(?P&lt;rest&gt;.*)$&quot;, re.S)
+
+
+def num(s):
+    s = s.strip()
+    if &quot; &quot; in s:
+        w, fr = s.split()
+        return int(w) + F(fr)
+    return F(s)
+
+
+def norm(line):
+    for k, v in UNI.items():
+        line = re.sub(rf&quot;(\d){k}&quot;, rf&quot;\1 {v}&quot;, line).replace(k, v)
+    return line
+
+
+def split_compound(line):
+    &quot;&quot;&quot;&#x27;1 cup + 2 tbsp flour&#x27; -&gt; ([(1,&#x27;cup&#x27;), (2,&#x27;tbsp&#x27;)], &#x27;flour&#x27;), or None if the line is not volume-led.&quot;&quot;&quot;
+    parts, rest = [], line
+    while True:
+        m = VOL.match(rest)
+        if not m:
+            break
+        parts.append((num(m[&quot;n&quot;]), m[&quot;u&quot;].lower()))
+        rest = rest[m.end():]
+        plus = re.match(r&quot;\s*(\+|and|plus)\s*&quot;, rest, re.I)
+        if plus and VOL.match(rest[plus.end():]):
+            rest = rest[plus.end():]
+            continue
+        break
+    return (parts, rest.strip()) if parts else None
+
+
+def frac(x, den):
+    &quot;&quot;&quot;Mixed number string for x rounded to 1/den.&quot;&quot;&quot;
+    q = round(x * den)
+    w, r = divmod(q, den)
+    s = F(r, den)
+    if r == 0:
+        return str(w)
+    return f&quot;{w} {s.numerator}/{s.denominator}&quot; if w else f&quot;{s.numerator}/{s.denominator}&quot;
+
+
+def kitchen(tsp):
+    &quot;&quot;&quot;Exact teaspoons -&gt; readable cups/tbsp/tsp, at most 2% off.&quot;&quot;&quot;
+    tsp = F(tsp)
+    if tsp &lt; 3:                                   # under a tablespoon: teaspoons, to 1/8 (1/16 below 1/8)
+        den = 16 if tsp &lt; F(1, 8) else 8
+        out = f&quot;{frac(tsp, den)} tsp&quot;
+        return out, F(round(tsp * den), den)
+    if tsp &lt; 12:                                  # under 1/4 cup: tablespoons + teaspoons
+        tb, rem = divmod(tsp, 3)
+        t = F(round(rem * 8), 8)
+        tb = int(tb)
+        if t == 3:
+            tb, t = tb + 1, F(0)
+        s = f&quot;{tb} tbsp&quot; + (f&quot; + {frac(t, 8)} tsp&quot; if t else &quot;&quot;)
+        return s, tb * 3 + t
+    best = None
+    for den in (8, 3, 4, 2, 1):                   # cups in common steps, remainder in tbsp/tsp
+        c = F(int(tsp / 48 * den), den)
+        if c == 0:
+            continue
+        rem = tsp - c * 48
+        rem_s, rem_v = (&quot;&quot;, F(0)) if rem == 0 else kitchen(rem)
+        unit = &quot;cup&quot; if c &lt;= 1 else &quot;cups&quot;
+        s = f&quot;{frac(c, den)} {unit}&quot; + (f&quot; + {rem_s}&quot; if rem_s else &quot;&quot;)
+        cand = (rem != 0, len(s), s, c * 48 + rem_v)
+        if best is None or cand &lt; best:
+            best = cand
+    return best[2], best[3]
+
+
+def scale_line(line, k):
+    k = F(str(k))
+    line = norm(line.rstrip(&quot;\n&quot;))
+    comp = split_compound(line)
+    if comp:
+        parts, rest = comp
+        total = sum(n * TSP[u] for n, u in parts) * k
+        s, shown = kitchen(total)
+        if abs(shown - total) &gt; total * F(2, 100):
+            raise ValueError(f&quot;cannot write {float(total)} tsp within 2%: {s}&quot;)
+        return f&quot;{s} {rest}&quot;.strip()
+    m = LEAD.match(line)
+    if not m:
+        return line                                # &quot;salt to taste&quot;
+    a = num(m[&quot;a&quot;]) * k
+    lead = frac(a, 8) if a.denominator != 1 else str(a.numerator)
+    if m[&quot;b&quot;]:
+        b = num(m[&quot;b&quot;]) * k
+        lead += &quot;-&quot; + (frac(b, 8) if b.denominator != 1 else str(b.numerator))
+    return lead + m[&quot;rest&quot;]
+
+
+if __name__ == &quot;__main__&quot;:
+    k = sys.argv[1] if len(sys.argv) &gt; 1 else &quot;1&quot;
+    for ln in sys.stdin:
+        if ln.strip():
+            print(scale_line(ln, k))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_cup_plus_tbsp_double (__main__.Compound.test_cup_plus_tbsp_double) ... ok
+test_cup_plus_tbsp_half (__main__.Compound.test_cup_plus_tbsp_half) ... ok
+test_cup_plus_tbsp_triple (__main__.Compound.test_cup_plus_tbsp_triple) ... ok
+test_plus_word (__main__.Compound.test_plus_word) ... ok
+test_tbsp_plus_tsp_half (__main__.Compound.test_tbsp_plus_tsp_half) ... ok
+test_tbsp_plus_tsp_times_3 (__main__.Compound.test_tbsp_plus_tsp_times_3) ... ok
+test_eighth_tsp_halved (__main__.Rounding.test_eighth_tsp_halved) ... ok
+test_third_cup_halved (__main__.Rounding.test_third_cup_halved) ... ok
+test_within_two_percent (__main__.Rounding.test_within_two_percent) ... ok
+test_ranges_and_grams (__main__.Unchanged.test_ranges_and_grams) ... ok
+test_simple_lines_match_the_site (__main__.Unchanged.test_simple_lines_match_the_site) ... ok
+test_to_taste_untouched (__main__.Unchanged.test_to_taste_untouched) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.095s
+
+OK
+
+$ python3 recipescale.py 0.5 &lt; lines.txt
+2 tsp vanilla extract
+1/2 cup + 1 tbsp flour
+2 tbsp + 2 tsp oil
+1/3 cup milk
+1/16 tsp cayenne
+3/4 cup flour
+
+$ python3 recipescale.py 2 &lt; lines.txt
+2 tbsp + 2 tsp vanilla extract
+2 1/4 cups flour
+2/3 cup oil
+1 1/3 cups milk
+1/4 tsp cayenne
+3 cups flour
+
+$ python3 recipescale.py 3 &lt; lines.txt
+1/4 cup vanilla extract
+3 3/8 cups flour
+1 cup oil
+2 cups milk
+3/8 tsp cayenne
+4 1/2 cups flour</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>echo &quot;1 tbsp + 1 tsp vanilla extract&quot; | python3 recipescale.py 3   # 1/4 cup vanilla extract</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste ingredients, pick a scale, check every line.</h2><p>Runs in your browser; nothing is sent anywhere. It is recipescale.py ported to JavaScript. Lines with two amounts are shown in bold, with the exact volume next to the result so the rounding can be checked.</p><div class="demo"><div id="rs">
+<p><label for="rsT"><b>Ingredients</b>: one per line. The sample is the six lines I ran through recipeone.app/tools/recipe-converter on 13 Dec 2026.</label></p>
+<textarea id="rsT" rows="7" spellcheck="false">1 tbsp + 1 tsp vanilla extract
+1 cup + 2 tbsp flour
+1/3 cup oil
+2/3 cup milk
+1/8 tsp cayenne
+1 1/2 cups flour</textarea>
+<p style="margin:14px 0 6px"><b>Scale by</b> (bold lines had two amounts; both are scaled, then written back in cups, tbsp and tsp)</p>
+<p style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
+<button type="button" class="rsK" data-k="0.5">1/2×</button>
+<button type="button" class="rsK" data-k="1.5">1.5×</button>
+<button type="button" class="rsK" data-k="2">2×</button>
+<button type="button" class="rsK" data-k="3">3×</button>
+</p>
+<p id="rsMsg" aria-live="polite" style="margin:14px 0 6px;font-weight:600"></p>
+<div style="overflow-x:auto"><table id="rsOut" style="width:100%;border-collapse:collapse;font-size:15px"></table></div>
+</div>
+<script>
+(function(){
+  var UNI = {"½":"1/2","¼":"1/4","¾":"3/4","⅓":"1/3","⅔":"2/3","⅛":"1/8","⅜":"3/8"};
+  var NUM = "(?:\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:\\.\\d+)?)";
+  var TSP = {cup:48, cups:48, c:48, tbsp:3, tbs:3, tablespoon:3, tablespoons:3, tsp:1, teaspoon:1, teaspoons:1};
+  var VOL = new RegExp("^\\s*(" + NUM + ")\\s*(cups?|c|tbsp|tbs|tablespoons?|tsp|teaspoons?)\\b\\.?", "i");
+  var LEAD = new RegExp("^\\s*(" + NUM + ")(?:\\s*[-–]\\s*(" + NUM + "))?([\\s\\S]*)$");
+  function num(s){ s = s.trim(); var p = s.split(/\s+/); if (p.length === 2) return +p[0] + num(p[1]); if (s.indexOf("/") > 0){ var f = s.split("/"); return f[0] / f[1]; } return +s; }
+  function norm(l){ Object.keys(UNI).forEach(function(k){ l = l.replace(new RegExp("(\\d)" + k, "g"), "$1 " + UNI[k]).split(k).join(UNI[k]); }); return l; }
+  function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+  function frac(x, den){ var q = Math.round(x * den), w = Math.floor(q / den), r = q % den; if (!r) return String(w); var g = gcd(r, den); return (w ? w + " " : "") + (r / g) + "/" + (den / g); }
+  function kitchen(t){
+    if (t < 3 - 1e-9){ var d = t < 0.125 - 1e-9 ? 16 : 8; return [frac(t, d) + " tsp", Math.round(t * d) / d]; }
+    if (t < 12 - 1e-9){ var tb = Math.floor(t / 3 + 1e-9), r = Math.round((t - tb * 3) * 8) / 8; if (r >= 3){ tb++; r = 0; }
+      return [tb + " tbsp" + (r ? " + " + frac(r, 8) + " tsp" : ""), tb * 3 + r]; }
+    var best = null;
+    [8, 3, 4, 2, 1].forEach(function(den){
+      var c = Math.floor(t / 48 * den + 1e-9) / den; if (!c) return;
+      var rem = t - c * 48, rr = rem > 1e-9 ? kitchen(rem) : ["", 0];
+      var s = frac(c, den) + (c <= 1 ? " cup" : " cups") + (rr[0] ? " + " + rr[0] : "");
+      var cand = [rem > 1e-9 ? 1 : 0, s.length, s, c * 48 + rr[1]];
+      if (!best || cand[0] < best[0] || (cand[0] === best[0] && cand[1] < best[1])) best = cand;
+    });
+    return [best[2], best[3]];
+  }
+  function compound(l){
+    var parts = [], rest = l, m;
+    while ((m = VOL.exec(rest))){
+      parts.push([num(m[1]), m[2].toLowerCase()]); rest = rest.slice(m[0].length);
+      var p = /^\s*(\+|and|plus)\s*/i.exec(rest);
+      if (p && VOL.test(rest.slice(p[0].length))){ rest = rest.slice(p[0].length); continue; }
+      break;
+    }
+    return parts.length ? [parts, rest.trim()] : null;
+  }
+  function plain(x){ return Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : frac(x, 8); }
+  function scale(line, k){
+    line = norm(line); var c = compound(line);
+    if (c){ var tot = c[0].reduce(function(a, p){ return a + p[0] * TSP[p[1]]; }, 0) * k, r = kitchen(tot);
+      return {text:(r[0] + " " + c[1]).trim(), tsp:tot, shown:r[1]}; }
+    var m = LEAD.exec(line); if (!m) return {text:line};
+    return {text:plain(num(m[1]) * k) + (m[2] ? "-" + plain(num(m[2]) * k) : "") + m[3]};
+  }
+  function cell(tag, txt, css){ var x = document.createElement(tag); x.textContent = txt; x.style.cssText = "text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;" + (css || ""); return x; }
+  function run(k){
+    var tb = document.getElementById("rsOut"); tb.innerHTML = "";
+    var hr = document.createElement("tr");
+    ["Line", "Scaled", "Exact volume"].forEach(function(h){ hr.appendChild(cell("th", h, "font:600 13px var(--mono);color:var(--muted)")); });
+    tb.appendChild(hr);
+    var comp = 0, worst = 0, lines = document.getElementById("rsT").value.split(/\n/).filter(function(s){ return s.trim(); });
+    lines.forEach(function(l){
+      var b = scale(l, k), tr = document.createElement("tr"), two = (compound(norm(l)) || [[]])[0].length > 1;
+      if (two) comp++;
+      if (b.tsp) worst = Math.max(worst, Math.abs(b.shown - b.tsp) / b.tsp);
+      tr.appendChild(cell("td", l)); tr.appendChild(cell("td", b.text, two ? "font-weight:600;color:var(--primary)" : ""));
+      tr.appendChild(cell("td", b.tsp ? (Math.round(b.tsp * 1000) / 1000) + " tsp" + (two ? " (both amounts scaled)" : "") : "not a volume"));
+      tb.appendChild(tr);
+    });
+    document.getElementById("rsMsg").textContent = k + "×: " + lines.length + " lines, " + comp + " with two amounts added before scaling. Largest rounding: " + (Math.round(worst * 1000) / 10) + "% of the exact volume.";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".rsK"), function(b){ b.addEventListener("click", function(){ run(+b.getAttribute("data-k")); }); });
+  run(0.5);
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">React Native and AI engineer (Recipe One) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I build mobile apps on Expo / React Native and the speech, OCR and vision pipelines behind them.</p><div class="cards"><div class="card"><h3>Recipes from videos with no captions</h3><p>I built local voice prototypes with streaming Whisper, Qwen and Kokoro, and an on-device speech-to-speech system on Apple Silicon (MLX), in English, Hindi and Gujarati.</p></div><div class="card"><h3>Cookbook pages, photos and screenshots</h3><p>NyayaLens combines PaddleOCR, Tesseract and OpenCV with deterministic checks and keeps confidence and image-region evidence for human review, the shape of a reliable photo import.</p></div><div class="card"><h3>iPhone, Android and web from one codebase</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native, with local vision models and photo-quality gates, for US clients.</p></div><div class="card"><h3>Maya and the Claude and ChatGPT connectors</h3><p>Human Graph is my agent project: speech recognition, LLM planning and speech synthesis driving browser and file workflows, with approvals before actions. I use Claude Code, Cursor and Copilot every day.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>Reliable internet, full-time remote, meetings Monday to Friday in agreed hours that overlap Israel time, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the scaler behind your converter and recipe cards this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=React Native and AI engineer (Recipe One)%20at%20Recipe One">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Recipe_One_React_Native_and_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Recipe One. Colours and type follow <a href="https://www.recipeone.app/" rel="noopener nofollow">Recipe One’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
