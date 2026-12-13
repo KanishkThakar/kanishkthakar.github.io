@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinro&#x27;s ask_kinro promises 25 MB files; the schema allows 22.5 MiB · a job sample by Kanishk Thakar</title>
+<meta name="description" content="ask_kinro tells agents 25 MB per file. Its schema stops at 22.5 MiB. The fix, and a working demo for the AI engineer, agents and documents (Kinro) role at Kinro. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fefefb">
+<meta property="og:title" content="ask_kinro tells agents 25 MB per file. Its schema stops at 22.5 MiB.">
+<meta property="og:description" content="ask_kinro tells agents 25 MB per file. Its schema stops at 22.5 MiB. The fix, and a working demo for the AI engineer, agents and documents (Kinro) role at Kinro. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fefefb;--surface:#f3f1ea;--text:#262624;--muted:#46453f;--line:#c9c7bc;--primary:#0022ff;--onPrimary:#fefefb;--accent:#001ac7;--radius:0px;--display:'Archivo';--body:'Archivo';--mono:'DM Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/kinro/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/kinro/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kinro&#x27;s ask_kinro promises 25 MB files; the schema allows 22.5 MiB · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="ask_kinro tells agents 25 MB per file. Its schema stops at 22.5 MiB. The fix, and a working demo for the AI engineer, agents and documents (Kinro) role at Kinro. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Kinro</span><span>AI engineer, agents and documents (Kinro) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Connect your AI assistant to Kinro with two MCP tools. No account, API key or partner token is required.”<cite>— <a href="https://kinro.com/docs/ai-agents/tools" rel="noopener nofollow" target="_blank">Kinro docs, AI agent tool reference, read 13 Dec 2026</a></cite></blockquote>
+<h1>ask_kinro tells agents 25 MB per file. Its schema stops at 22.5 MiB.</h1>
+<p class="lede">On 13 Dec 2026 I read Kinro&#x27;s AI agent docs in Chrome and the generated tools/list at kinro.com/docs/mcp-tools.json (server kinro 0.4.0, 2 tools). The files argument of ask_kinro is described as &quot;PDF, PNG, or JPEG, up to 25 MB each&quot;, but files[].data has maxLength 31,457,280. Base64 needs 4 characters per 3 bytes, so the largest file that fits inline is 23,592,960 bytes. Your Documents page does explain the 30 MiB request cap; an agent only sees the tool description. Below: a preflight that plans every file before the call, its 11 passing tests, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Plan a set of documents</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · kinro.com/docs/mcp-tools.json, ask_kinro.files</div><div>Description: &quot;PDF, PNG, or JPEG, up to 25 MB each&quot; and &quot;A request with inline files must stay under 30 MB in total&quot;. items.properties.data.maxLength: 31457280. maxItems: 5. &quot;Generated from the Kinro MCP server&#x27;s tools/list.&quot;</div><a href="https://kinro.com/docs/mcp-tools.json" rel="noopener nofollow" target="_blank">https://kinro.com/docs/mcp-tools.json</a></li><li><div class="meta">13 Dec 2026 · kinro.com/docs/ai-agents/tools</div><div>Rendered reference shows the same &quot;up to 25 MB each&quot; text and says it is &quot;generated from the server&#x27;s own tools/list, so it always matches what your client receives&quot;.</div><a href="https://kinro.com/docs/ai-agents/tools" rel="noopener nofollow" target="_blank">https://kinro.com/docs/ai-agents/tools</a></li><li><div class="meta">13 Dec 2026 · kinro.com/docs/ai-agents/documents</div><div>Limits: &quot;Inline (data) or download link: up to 25 MB per file&quot;, and the request must stay under 30 MiB including base64 overhead, which &quot;leaves room for about 22 MiB of original file bytes across the whole request&quot;.</div><a href="https://kinro.com/docs/ai-agents/documents" rel="noopener nofollow" target="_blank">https://kinro.com/docs/ai-agents/documents</a></li><li><div class="meta">13 Dec 2026 · kinro.com/team</div><div>Parth Ainampudi, Co-founder &amp; CTO, previously led infrastructure and systems work across training and inference at Zoox.</div><a href="https://kinro.com/team" rel="noopener nofollow" target="_blank">https://kinro.com/team</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The number an agent reads is not the number the schema accepts.</h2><p>Kinro&#x27;s MCP path is the cleanest I have seen for an insurance broker: no key, two tools, and a tool description that teaches the agent how to behave. That description is the only documentation most agents will ever read, so its numbers matter.</p><p>It says 25 MB per file. The schema it ships with allows 31,457,280 base64 characters in data, which is 23,592,960 bytes of file. A scanned 5-year loss run or a full policy with endorsements can land in that 1.4 MB gap: the agent follows the description, the call fails validation, and the user has to be asked again. I did not send a file to your endpoint; this is read from the published schema.</p><div class="tablewrap"><table><thead><tr><th scope="col">Where</th><th scope="col">Says</th><th scope="col">Bytes of file</th></tr></thead><tbody><tr><td>ask_kinro description (tools/list)</td><td>up to 25 MB each</td><td>25,000,000</td></tr><tr><td>files[].data maxLength</td><td>31,457,280 base64 chars</td><td>23,592,960</td></tr><tr><td>Documents page</td><td>about 22 MiB across the whole request</td><td>about 23,068,672</td></tr><tr><td>Files that match the description but fail the schema</td><td>23,592,961 to 25,000,000 bytes</td><td>1,407,040 byte window</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Plan every file before the call, from the live schema.</h2><p>kinro_files.py reads mcp-tools.json, derives the real inline limit from data.maxLength, checks each file&#x27;s type from its first bytes (PDF, PNG, JPEG), keeps the whole request under the 30 MiB cap, and returns one action per file: inline, upload_id for partner keys, or ask the user now.</p><p>The one-line fix on your side is in the description itself: say &quot;up to 22 MB each inline&quot; (or raise maxLength to 33,333,336 if 25 MB is the real target), so the number the agent reads is the number the server accepts.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Preflight for documents an AI agent attaches to Kinro&#x27;s ask_kinro MCP tool.
+
+The ask_kinro tool description (what an agent actually reads from tools/list) says files may be
+&quot;PDF, PNG, or JPEG, up to 25 MB each&quot;. The same schema caps files[].data at 31,457,280 characters
+of base64. Base64 turns 3 bytes into 4 characters, so the largest file that fits inline is
+23,592,960 bytes (22.5 MiB). A 24 MB or 25 MB declarations page or loss run passes the agent&#x27;s own
+reading of the description and still fails validation.
+
+This script reads the live schema, works out the real inline limit, and plans each file before the
+call: send inline, send by upload_id (partner keys), or tell the user now, instead of after a
+failed tool call.
+
+  python3 kinro_files.py --audit                      # live schema vs the &quot;25 MB&quot; in the description
+  python3 kinro_files.py policy.pdf loss_run.pdf      # plan real files
+&quot;&quot;&quot;
+import json, math, os, re, sys, urllib.request
+
+SCHEMA_URL = &quot;https://kinro.com/docs/mcp-tools.json&quot;
+REQUEST_CAP = 30 * 1024 * 1024          # docs: inline request under 30 MiB incl. JSON + base64
+UPLOAD_CAP = 50 * 1024 * 1024           # docs: upload_id, partner tokens only
+MAGIC = {b&quot;%PDF-&quot;: &quot;application/pdf&quot;, b&quot;\x89PNG\r\n\x1a\n&quot;: &quot;image/png&quot;, b&quot;\xff\xd8\xff&quot;: &quot;image/jpeg&quot;}
+
+
+def load_schema(src=SCHEMA_URL):
+    if src.startswith(&quot;http&quot;):
+        req = urllib.request.Request(src, headers={&quot;User-Agent&quot;: &quot;kinro-files-preflight&quot;})
+        return json.load(urllib.request.urlopen(req, timeout=20))
+    return json.load(open(src))
+
+
+def ask_tool(schema):
+    return next(t for t in schema[&quot;tools&quot;] if t[&quot;name&quot;] == &quot;ask_kinro&quot;)
+
+
+def b64_len(n):
+    return 4 * math.ceil(n / 3)
+
+
+def limits(schema):
+    &quot;&quot;&quot;Real per-file inline limit from files[].data.maxLength, and what the description promises.&quot;&quot;&quot;
+    t = ask_tool(schema)
+    files = t[&quot;inputSchema&quot;][&quot;properties&quot;][&quot;files&quot;]
+    max_chars = files[&quot;items&quot;][&quot;properties&quot;][&quot;data&quot;][&quot;maxLength&quot;]
+    m = re.search(r&quot;up to (\d+)\s*MB each&quot;, files.get(&quot;description&quot;, &quot;&quot;) + &quot; &quot; + t.get(&quot;description&quot;, &quot;&quot;))
+    promised_mb = int(m.group(1)) if m else None
+    return {
+        &quot;data_max_chars&quot;: max_chars,
+        &quot;max_inline_bytes&quot;: (max_chars // 4) * 3,
+        &quot;max_files&quot;: files.get(&quot;maxItems&quot;),
+        &quot;promised_mb&quot;: promised_mb,
+        &quot;promised_bytes_decimal&quot;: promised_mb * 1000 ** 2 if promised_mb else None,
+        &quot;promised_b64_chars&quot;: b64_len(promised_mb * 1000 ** 2) if promised_mb else None,
+    }
+
+
+def sniff(head):
+    for sig, mime in MAGIC.items():
+        if head.startswith(sig):
+            return mime
+    return None
+
+
+def plan(files, schema, partner_key=False):
+    &quot;&quot;&quot;files: list of (name, size_bytes, first_bytes). Returns one decision per file + request total.&quot;&quot;&quot;
+    L = limits(schema)
+    out, inline_total = [], 0
+    if L[&quot;max_files&quot;] and len(files) &gt; L[&quot;max_files&quot;]:
+        return {&quot;ok&quot;: False, &quot;error&quot;: f&quot;{len(files)} files; ask_kinro takes at most {L[&#x27;max_files&#x27;]} per message&quot;,
+                &quot;files&quot;: []}
+    for name, size, head in files:
+        d = {&quot;file&quot;: name, &quot;bytes&quot;: size, &quot;base64_chars&quot;: b64_len(size), &quot;type&quot;: sniff(head)}
+        if d[&quot;type&quot;] is None:
+            d[&quot;action&quot;] = &quot;refuse: not a PDF, PNG or JPEG by its contents&quot;
+        elif size &lt;= L[&quot;max_inline_bytes&quot;] and inline_total + b64_len(size) &lt;= REQUEST_CAP - 64 * 1024:
+            d[&quot;action&quot;] = &quot;inline&quot;
+            inline_total += b64_len(size)
+        elif partner_key and size &lt;= UPLOAD_CAP:
+            d[&quot;action&quot;] = &quot;upload (create_upload, then upload_id)&quot;
+        else:
+            d[&quot;action&quot;] = &quot;ask user: too large to send inline; send a smaller copy or the relevant pages&quot;
+        out.append(d)
+    return {&quot;ok&quot;: all(f[&quot;action&quot;] in (&quot;inline&quot;,) or f[&quot;action&quot;].startswith(&quot;upload&quot;) for f in out),
+            &quot;inline_base64_chars&quot;: inline_total, &quot;files&quot;: out}
+
+
+def audit(schema):
+    L = limits(schema)
+    gap = L[&quot;promised_b64_chars&quot;] and L[&quot;promised_b64_chars&quot;] &gt; L[&quot;data_max_chars&quot;]
+    return {**L, &quot;description_matches_schema&quot;: not gap,
+            &quot;files_that_fail_but_match_description&quot;: f&quot;{L[&#x27;max_inline_bytes&#x27;] + 1:,} to {L[&#x27;promised_bytes_decimal&#x27;]:,} bytes&quot; if gap else None}
+
+
+if __name__ == &quot;__main__&quot;:
+    args = sys.argv[1:]
+    schema = load_schema(os.environ.get(&quot;KINRO_SCHEMA&quot;, SCHEMA_URL))
+    if args[:1] == [&quot;--audit&quot;]:
+        print(json.dumps(audit(schema), indent=1))
+        sys.exit(0)
+    partner = &quot;--partner&quot; in args
+    paths = [a for a in args if a != &quot;--partner&quot;]
+    files = [(p, os.path.getsize(p), open(p, &quot;rb&quot;).read(16)) for p in paths]
+    r = plan(files, schema, partner)
+    print(json.dumps(r, indent=1))
+    sys.exit(0 if r[&quot;ok&quot;] else 1)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_25mb_file_does_not_fit_data_field (__main__.Limits.test_25mb_file_does_not_fit_data_field) ... ok
+test_audit_reports_the_gap (__main__.Limits.test_audit_reports_the_gap) ... ok
+test_description_promises_25mb (__main__.Limits.test_description_promises_25mb) ... ok
+test_inline_limit_from_schema (__main__.Limits.test_inline_limit_from_schema) ... ok
+test_24mb_pdf_asks_user_without_partner_key (__main__.Plan.test_24mb_pdf_asks_user_without_partner_key) ... ok
+test_24mb_pdf_uploads_with_partner_key (__main__.Plan.test_24mb_pdf_uploads_with_partner_key) ... ok
+test_more_than_five_files (__main__.Plan.test_more_than_five_files) ... ok
+test_png_and_jpeg_magic (__main__.Plan.test_png_and_jpeg_magic) ... ok
+test_request_total_is_capped (__main__.Plan.test_request_total_is_capped) ... ok
+test_small_pdf_goes_inline (__main__.Plan.test_small_pdf_goes_inline) ... ok
+test_type_is_checked_from_contents (__main__.Plan.test_type_is_checked_from_contents) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK
+
+Live run, 13 Dec 2026 (python3 kinro_files.py --audit, schema fetched from https://kinro.com/docs/mcp-tools.json):
+{
+ &quot;data_max_chars&quot;: 31457280,
+ &quot;max_inline_bytes&quot;: 23592960,
+ &quot;max_files&quot;: 5,
+ &quot;promised_mb&quot;: 25,
+ &quot;promised_bytes_decimal&quot;: 25000000,
+ &quot;promised_b64_chars&quot;: 33333336,
+ &quot;description_matches_schema&quot;: false,
+ &quot;files_that_fail_but_match_description&quot;: &quot;23,592,961 to 25,000,000 bytes&quot;
+}
+</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 kinro_files.py --audit &amp;&amp; python3 test_kinro_files.py</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">A document preflight an agent can run before ask_kinro.</h2><p>Runs in your browser; files are read locally, only their first 16 bytes and size, and nothing is sent anywhere. It uses the limits from your published schema and shows the action for each file, with and without a partner key.</p><div class="demo"><div id="kn-demo">
+<p style="margin-top:0">Plan the documents an agent is about to pass to <code>ask_kinro</code>. Pick real files (they are read in this tab only, nothing is uploaded) or try the presets. Each file is checked by its first bytes, sized as base64, and given an action before the tool call is made.</p>
+<label for="kn-file" style="font-weight:600">Insurance documents (PDF, PNG or JPEG)</label>
+<input id="kn-file" type="file" multiple>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+<button type="button" data-p="dec_page.pdf:2.1;coi.png:0.4">Dec page + COI</button>
+<button type="button" data-p="loss_run_5yr.pdf:24">24 MB loss run</button>
+<button type="button" data-p="policy.pdf:12;endorsements.pdf:12">Two 12 MB PDFs</button>
+<button type="button" data-p="a.pdf:1;b.pdf:1;c.pdf:1;d.pdf:1;e.pdf:1;f.pdf:1">6 files</button>
+</div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-bottom:8px"><input id="kn-partner" type="checkbox" style="width:auto"> Partner API key (create_upload allowed)</label>
+<pre id="kn-out" aria-live="polite" style="white-space:pre-wrap"></pre>
+</div>
+<script>
+(function(){
+var DATA_MAX=31457280, MAX_INLINE=Math.floor(DATA_MAX/4)*3, REQ_CAP=30*1024*1024-65536, UPLOAD=50*1024*1024, MAXF=5;
+var last=[];
+function b64(n){return 4*Math.ceil(n/3);}
+function mb(n){return (n/1e6).toFixed(2)+" MB";}
+function sniff(h){
+  if(!h) return "application/pdf";
+  if(h[0]===0x25&&h[1]===0x50&&h[2]===0x44&&h[3]===0x46) return "application/pdf";
+  if(h[0]===0x89&&h[1]===0x50&&h[2]===0x4e&&h[3]===0x47) return "image/png";
+  if(h[0]===0xff&&h[1]===0xd8&&h[2]===0xff) return "image/jpeg";
+  return null;
+}
+function plan(files,partner){
+  if(files.length>MAXF) return "Refuse before calling: "+files.length+" files, ask_kinro takes at most "+MAXF+" per message. Split across two messages in the same conversation_id.";
+  var total=0, lines=[], ok=true;
+  files.forEach(function(f){
+    var t=sniff(f.head), a;
+    if(!t){a="refuse: not a PDF, PNG or JPEG by its contents";ok=false;}
+    else if(f.size<=MAX_INLINE && total+b64(f.size)<=REQ_CAP){a="inline (base64 "+b64(f.size).toLocaleString()+" chars)";total+=b64(f.size);}
+    else if(partner && f.size<=UPLOAD){a="upload: create_upload, then pass upload_id";}
+    else {a="ask the user now: too large to send inline. Send a smaller copy or only the pages that matter";ok=false;}
+    lines.push(f.name+"  "+mb(f.size)+"  "+(t||"unknown type")+"\n  -> "+a);
+  });
+  return lines.join("\n")+"\n\nInline limit per file: "+MAX_INLINE.toLocaleString()+" bytes (from files[].data maxLength "+DATA_MAX.toLocaleString()+").\nInline base64 in this request: "+total.toLocaleString()+" chars.\n"+(ok?"Ready to call ask_kinro.":"Do not call yet: resolve the files above first.");
+}
+function show(){document.getElementById("kn-out").textContent=last.length?plan(last,document.getElementById("kn-partner").checked):"Pick files or a preset.";}
+document.getElementById("kn-file").addEventListener("change",function(e){
+  var fs=Array.prototype.slice.call(e.target.files), done=0; last=[];
+  if(!fs.length){show();return;}
+  fs.forEach(function(f,i){var r=new FileReader();r.onload=function(){last[i]={name:f.name,size:f.size,head:new Uint8Array(r.result)};if(++done===fs.length)show();};r.readAsArrayBuffer(f.slice(0,16));});
+});
+document.getElementById("kn-partner").addEventListener("change",show);
+Array.prototype.forEach.call(document.querySelectorAll("#kn-demo [data-p]"),function(b){b.addEventListener("click",function(){
+  last=b.getAttribute("data-p").split(";").map(function(x){var p=x.split(":");return {name:p[0],size:Math.round(parseFloat(p[1])*1e6),head:null};});show();});});
+window.knPlan=plan;
+last=[{name:"loss_run_5yr.pdf",size:24e6,head:null}];show();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, agents and documents (Kinro) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I build LLM agents that act only after a person approves, and OCR pipelines that keep their evidence for review.</p><div class="cards"><div class="card"><h3>Agents that talk to Leo for the user</h3><p>Human Graph connects speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Declarations pages, COIs and loss runs</h3><p>NyayaLens combines PaddleOCR, Tesseract and OpenCV with deterministic declaration checks and keeps confidence and image-region evidence for human review.</p></div><div class="card"><h3>Answers that rest on the document</h3><p>My takeover-document research builds source-linked extraction and evidence-review workflows across India, the UK, Hong Kong and the US; a separate draft assembled 1,100 source-linked evidence entries.</p></div><div class="card"><h3>Messy inputs into structured requests</h3><p>My exam timetable generator ingests inconsistent spreadsheets with an LLM-assisted reading plan and redacted previews, and pairs generation with an independent validator.</p></div><div class="card"><h3>Quote pages and partner widgets</h3><p>Built FastAPI, Next.js and Expo / React Native workflows with structured response validation for US clients at Taiuo Tech.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>Reliable internet, full-time remote, meetings Monday to Friday in agreed hours that overlap San Francisco, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the preflight wired into your agent docs this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, agents and documents (Kinro)%20at%20Kinro">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Kinro_AI_Engineer_Agents_and_Documents.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Kinro. Colours and type follow <a href="https://kinro.com/_next/static/css/72f17123d010aa95.css" rel="noopener nofollow">Kinro’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
