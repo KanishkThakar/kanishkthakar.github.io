@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leadbeam&#x27;s own pages time Pulse at 12 and 30 seconds · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Pulse logs a visit in 12 seconds on 2 pages and in under 30 seconds on 9. The fix, and a working demo for the AI engineer, voice-to-CRM (Leadbeam) role at Leadbeam. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Pulse logs a visit in 12 seconds on 2 pages and in under 30 seconds on 9.">
+<meta property="og:description" content="Pulse logs a visit in 12 seconds on 2 pages and in under 30 seconds on 9. The fix, and a working demo for the AI engineer, voice-to-CRM (Leadbeam) role at Leadbeam. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f6f7;--text:#111111;--muted:#4b4b4b;--line:#d9d9d9;--primary:#2537ff;--onPrimary:#ffffff;--accent:#5551ff;--radius:12px;--display:'Bricolage Grotesque';--body:'Manrope';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/leadbeam/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/leadbeam/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Leadbeam&#x27;s own pages time Pulse at 12 and 30 seconds · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Pulse logs a visit in 12 seconds on 2 pages and in under 30 seconds on 9. The fix, and a working demo for the AI engineer, voice-to-CRM (Leadbeam) role at Leadbeam. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Leadbeam</span><span>AI engineer, voice-to-CRM (Leadbeam) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Voice, photos or text any combination turned into the fully customized set of CRM records your team needs in 12 seconds.”<cite>— <a href="https://www.leadbeam.ai/features/pulse" rel="noopener nofollow" target="_blank">Leadbeam, Pulse feature page, read 13 Dec 2026</a></cite></blockquote>
+<h1>Pulse logs a visit in 12 seconds on 2 pages and in under 30 seconds on 9.</h1>
+<p class="lede">On 13 Dec 2026 I read all 162 pages in leadbeam.ai&#x27;s sitemap. The home page and the Pulse page say a voice note becomes CRM records in 12 seconds. All 8 /compare pages, the ones a buyer reads while weighing Badger Maps or Spotio, say &quot;Under 30 seconds&quot;, and so does the Spotio alternatives post. Both may be true for different steps, but nothing tells the reader which. Below: the pages, a tested check that keeps every page on one number, and a demo of the step Pulse sells: a spoken visit note drafted into CRM records for the rep to confirm.</p>
+<div class="btns"><a class="btn" href="#demo">Try the visit-note demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · home page, Pulse card</div><div>&quot;PULSE • Field Logging / Log everything in under 12 seconds / Drop a voice note or a photo.&quot;</div><a href="https://www.leadbeam.ai/" rel="noopener nofollow" target="_blank">https://www.leadbeam.ai/</a></li><li><div class="meta">13 Dec 2026 · Pulse feature page</div><div>&quot;... turned into the fully customized set of CRM records your team needs in 12 seconds.&quot;</div><a href="https://www.leadbeam.ai/features/pulse" rel="noopener nofollow" target="_blank">https://www.leadbeam.ai/features/pulse</a></li><li><div class="meta">13 Dec 2026 · Leadbeam vs Badger Maps (same on all 8 compare pages)</div><div>&quot;captures what was said using voice AI in under 30 seconds&quot; and the stat card &quot;VOICE NOTE TO CRM RECORDS / Under 30 seconds&quot;.</div><a href="https://www.leadbeam.ai/compare/badger-maps" rel="noopener nofollow" target="_blank">https://www.leadbeam.ai/compare/badger-maps</a></li><li><div class="meta">13 Dec 2026 · Pulse page, SumUp card</div><div>Large &quot;6X / Data Increase in CRM&quot; above the line &quot;With Leadbeam, SumUp sees 4x more activities logged in Salesforce&quot;. The SumUp case study reports 300% more logged activity (7 to 28+ a day).</div><a href="https://www.leadbeam.ai/case-studies/sumup" rel="noopener nofollow" target="_blank">https://www.leadbeam.ai/case-studies/sumup</a></li><li><div class="meta">20 Nov 2026 · newest blog posts in the sitemap</div><div>Sales call report template, Salesforce duplicate rules for field reps; the compare pages&#x27; blog twins were published 16 Nov 2026.</div><a href="https://www.leadbeam.ai/blog/sales-call-report-template" rel="noopener nofollow" target="_blank">https://www.leadbeam.ai/blog/sales-call-report-template</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One feature, two speeds, and the slower one is where buyers compare.</h2><p>Pulse is the feature with the clearest number: a voice note in, CRM records out. The product pages put that at 12 seconds. The compare pages, built to win a side-by-side against Badger Maps, Spotio, Salesforce Maps and five others, quote 30, two and a half times slower than the home page.</p><p>They may describe different things, the rep talking for 30 seconds against the AI&#x27;s 12 seconds of processing, but the compare pages label it &quot;Voice note to CRM records&quot;, the same thing the Pulse page times at 12. A buyer who reads both gets two answers. The same pattern shows on the Pulse page itself, where a 6X headline sits above a sentence saying SumUp sees 4x.</p><div class="tablewrap"><table><thead><tr><th scope="col">Page</th><th scope="col">Says</th><th scope="col">Pages</th></tr></thead><tbody><tr><td>Home page Pulse card, /features/pulse</td><td>12 seconds</td><td>2</td></tr><tr><td>/compare/ (agentforce-sales, badger-maps, geopointe, map-my-customers, salesforce-maps, salesrabbit, slack-sales-elevate, spotio)</td><td>under 30 seconds, twice per page</td><td>8</td></tr><tr><td>/blog/spotio-alternatives</td><td>under 30 seconds</td><td>1</td></tr><tr><td>/features/pulse SumUp card</td><td>6X headline, 4x in the sentence below</td><td>1</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Declare each product number once. Fail the deploy when a page disagrees.</h2><p>claims.py holds each product claim once, with the official value and the phrasings that quote it, reads every page in the sitemap, and reports any page quoting another value. Exit 1 means a mismatch, so it can run before a Webflow publish. It ignores look-alikes on purpose: &quot;briefs them in the 30 seconds before each visit&quot; is about Beamly, not Pulse, and a test keeps it out.</p><p>Run against the live sitemap (162 URLs) on 13 Dec 2026: 9 pages, 17 quotes at 30 seconds, against 2 pages at 12. Either number can be the official one; the point is one. Adding the 6X / 4x data claim is one more entry in CLAIMS.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Find pages that quote a different number for the same product claim.
+
+  python3 claims.py https://www.leadbeam.ai/sitemap.xml        # live: every page in the sitemap
+  python3 claims.py --dir pages/                                # offline: saved .html files
+
+Each claim is declared once in CLAIMS: the value the product page states, and the patterns that quote it.
+Every page&#x27;s visible text is searched; any quote with another value is a MISMATCH. Exit 1 if any are found,
+so it can run before a site deploy. Example: Pulse (&quot;voice note to CRM records&quot;) is timed at 12 seconds on
+the home page and the Pulse page, and at &quot;under 30 seconds&quot; on the compare pages.
+&quot;&quot;&quot;
+import html, json, pathlib, re, sys, urllib.request
+from collections import defaultdict
+
+CLAIMS = {
+    &quot;voice_note_to_crm_seconds&quot;: {
+        &quot;official&quot;: &quot;12&quot;,
+        &quot;source&quot;: &quot;https://www.leadbeam.ai/features/pulse&quot;,
+        &quot;patterns&quot;: [r&quot;(?:log everything|crm records? your team needs|voice note to crm records|captures what was said using voice ai)[^.]{0,40}?\b(?:in\s+)?(?:under\s+|&lt;\s*)?(\d+)\s*seconds&quot;,
+                     r&quot;turns a voice note into crm records in under (\d+) seconds&quot;],
+    },
+}
+UA = {&quot;User-Agent&quot;: &quot;claims-check/1.0&quot;}
+
+
+def visible_text(raw):
+    raw = re.sub(r&quot;&lt;(script|style|noscript)[^&gt;]*&gt;.*?&lt;/\1&gt;&quot;, &quot; &quot;, raw, flags=re.S | re.I)
+    raw = re.sub(r&quot;&lt;[^&gt;]+&gt;&quot;, &quot; &quot;, raw)
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, html.unescape(raw)).strip()
+
+
+def find(text, claims=CLAIMS):
+    out = []
+    for name, c in claims.items():
+        for p in c[&quot;patterns&quot;]:
+            for m in re.finditer(p, text, re.I):
+                out.append({&quot;claim&quot;: name, &quot;value&quot;: m.group(1), &quot;official&quot;: c[&quot;official&quot;],
+                            &quot;ok&quot;: m.group(1) == c[&quot;official&quot;], &quot;quote&quot;: m.group(0)[:160]})
+    return out
+
+
+def fetch(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+        return r.read().decode(&quot;utf-8&quot;, &quot;ignore&quot;)
+
+
+def pages_from_sitemap(url):
+    for loc in re.findall(r&quot;&lt;loc&gt;([^&lt;]+)&lt;/loc&gt;&quot;, fetch(url)):
+        try:
+            yield loc, fetch(loc)
+        except Exception as e:
+            print(f&quot;skip {loc}: {e}&quot;, file=sys.stderr)
+
+
+def pages_from_dir(d):
+    for f in sorted(pathlib.Path(d).glob(&quot;*.html&quot;)):
+        yield f.name, f.read_text(errors=&quot;ignore&quot;)
+
+
+def run(pages):
+    by_value = defaultdict(lambda: defaultdict(list))
+    bad = []
+    for name, raw in pages:
+        for hit in find(visible_text(raw)):
+            by_value[hit[&quot;claim&quot;]][hit[&quot;value&quot;]].append(name)
+            if not hit[&quot;ok&quot;]:
+                bad.append((name, hit))
+    return by_value, bad
+
+
+def main(argv):
+    pages = pages_from_dir(argv[2]) if argv[1:2] == [&quot;--dir&quot;] else pages_from_sitemap(argv[1])
+    by_value, bad = run(pages)
+    for name, hit in bad:
+        print(f&quot;MISMATCH {name}\n   says {hit[&#x27;value&#x27;]}, product page says {hit[&#x27;official&#x27;]}: \&quot;{hit[&#x27;quote&#x27;]}\&quot;&quot;)
+    summary = {c: {v: len(set(p)) for v, p in vals.items()} for c, vals in by_value.items()}
+    print(json.dumps({&quot;pages_per_value&quot;: summary, &quot;mismatched_pages&quot;: len({n for n, _ in bad})}))
+    return 1 if bad else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_brief_timing_is_not_the_logging_claim (__main__.Claims.test_brief_timing_is_not_the_logging_claim) ... ok
+test_compare_intro (__main__.Claims.test_compare_intro) ... ok
+test_compare_stat_card (__main__.Claims.test_compare_stat_card) ... ok
+test_home_card (__main__.Claims.test_home_card) ... ok
+test_pulse_page (__main__.Claims.test_pulse_page) ... ok
+test_run_counts_pages (__main__.Claims.test_run_counts_pages) ... ok
+test_unrelated_numbers_ignored (__main__.Claims.test_unrelated_numbers_ignored) ... ok
+test_visible_text_drops_scripts (__main__.Claims.test_visible_text_drops_scripts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+
+$ python3 claims.py https://www.leadbeam.ai/sitemap.xml   # 13 Dec 2026, 162 URLs
+MISMATCH https://www.leadbeam.ai/compare/spotio
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/spotio
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/badger-maps
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/badger-maps
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/geopointe
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/geopointe
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/map-my-customers
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/map-my-customers
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/salesrabbit
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/salesrabbit
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/agentforce-sales
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/agentforce-sales
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/salesforce-maps
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/salesforce-maps
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/slack-sales-elevate
+   says 30, product page says 12: &quot;captures what was said using voice AI in under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/compare/slack-sales-elevate
+   says 30, product page says 12: &quot;Voice note to CRM records Under 30 seconds&quot;
+MISMATCH https://www.leadbeam.ai/blog/spotio-alternatives
+   says 30, product page says 12: &quot;turns a voice note into CRM records in under 30 seconds&quot;
+{&quot;pages_per_value&quot;: {&quot;voice_note_to_crm_seconds&quot;: {&quot;12&quot;: 2, &quot;30&quot;: 9}}, &quot;mismatched_pages&quot;: 9}
+exit 1</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 claims.py https://www.leadbeam.ai/sitemap.xml; echo $?   # 0 once every page quotes the same time</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">A spoken visit note, drafted into CRM records for the rep to confirm.</h2><p>Runs in your browser; nothing is sent anywhere. A small rule-based parser, not your model: it pulls the contact, account, location count, current provider, dated follow-ups and people mentioned, and lists what it could not resolve instead of guessing. Every record waits for a tick, the way Pulse asks the rep to review before anything touches the CRM.</p><div class="demo"><div id="vn">
+<p><label for="vnT"><b>Visit note</b> (what a rep says into the phone at the curb; edit it or write your own)</label></p>
+<textarea id="vnT" rows="6" spellcheck="false">Just met Sarah Lopez, store manager at Bayview Bakery. They have two locations and use Clover right now. Interested in the terminal for the second store. Follow up next Tuesday with pricing. Her business partner Mike Chen signs off on anything over 5k.</textarea>
+<p style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:12px 0">
+<label style="flex:1;min-width:160px">Visit date<br><input id="vnD" type="date" value="2026-12-11"></label>
+<button id="vnGo" type="button">Draft the CRM records</button>
+</p>
+<p id="vnMsg" aria-live="polite" style="font-weight:600;margin:8px 0"></p>
+<div id="vnOut"></div>
+</div>
+<script>
+(function(){
+  var DAYS = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+  var WORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,a:1,an:1};
+  var NAME = "([A-Z][a-z]+(?:[ -][A-Z][a-z]+)+)";
+  function iso(d){ return d.toISOString().slice(0, 10); }
+  function addDays(d, n){ var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() + n); return x; }
+  function resolve(phrase, base){
+    var p = phrase.toLowerCase(), m;
+    if (/\btomorrow\b/.test(p)) return addDays(base, 1);
+    if ((m = /\bin (\w+) (day|week)s?\b/.exec(p))){ var n = WORDS[m[1]] || +m[1]; if (n) return addDays(base, n * (m[2] === "week" ? 7 : 1)); }
+    if ((m = /\b(next|this|on)?\s*(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/.exec(p))){
+      var want = DAYS.indexOf(m[2]), diff = (want - base.getUTCDay() + 7) % 7 || 7;
+      return addDays(base, diff);
+    }
+    if ((m = /\bon the (\d{1,2})(st|nd|rd|th)\b/.exec(p))){ var d = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), +m[1])); if (d <= base) d.setUTCMonth(d.getUTCMonth() + 1); return d; }
+    return null;
+  }
+  function draft(text, base){
+    var recs = [], unsure = [], m;
+    var sent = text.split(/(?<=[.!?])\s+/);
+    if ((m = new RegExp("(?:[Mm]et|[Ss]poke (?:to|with)|[Tt]alked (?:to|with)|[Ss]aw)\\s+" + NAME + ",?\\s+(?:the\\s+)?([a-z][a-z ]+?)\\s+at\\s+([A-Z][\\w&' ]+?)[.,]").exec(text))){
+      recs.push({type:"Contact", fields:{Name:m[1], Title:m[2], Account:m[3].trim()}});
+      recs.push({type:"Account", fields:{Name:m[3].trim()}});
+    } else unsure.push("No contact found: say \"met <first last>, <title> at <company>\".");
+    var acct = recs.length ? recs[1].fields : null;
+    if (acct && (m = /\b(?:have|has|run|runs)\s+(\w+)\s+(locations?|stores?|sites?|vans?|reps?)\b/i.exec(text))) acct["Number of " + m[2].replace(/s?$/, "s")] = WORDS[m[1].toLowerCase()] || m[1];
+    if (acct && (m = /\b(?:use|uses|using|on)\s+([A-Z][\w]+)(?:\s+right now|\s+now|\s+today|\s+currently)/.exec(text))) acct["Current provider"] = m[1];
+    sent.forEach(function(s){
+      var f = /\b(follow up|call back|send|email|drop off|come back)\b/i.exec(s);
+      if (!f) return;
+      var when = resolve(s, base);
+      var task = {type:"Task", fields:{Subject:s.replace(/[.!?]$/, ""), Due: when ? iso(when) : "?"}};
+      recs.push(task);
+      if (!when) unsure.push("Task has no date: \"" + s.trim() + "\"");
+    });
+    var re = new RegExp("(?:partner|manager|owner|boss|buyer|wife|husband|colleague)\\s+" + NAME, "g");
+    while ((m = re.exec(text))){ if (!recs.some(function(r){ return r.fields.Name === m[1]; })) recs.push({type:"Contact", fields:{Name:m[1], Role:"mentioned, not met", Account: acct ? acct.Name : "?"}}); }
+    if ((m = /\b(?:interested in|wants|asked about|asked for)\s+([^.]+)\./i.exec(text))) recs.push({type:"Opportunity", fields:{Need:m[1], Account: acct ? acct.Name : "?", Stage:"Discovery"}});
+    return {recs:recs, unsure:unsure};
+  }
+  function el(tag, txt, css){ var x = document.createElement(tag); if (txt !== undefined) x.textContent = txt; if (css) x.style.cssText = css; return x; }
+  function go(){
+    var t0 = Date.now(), base = new Date(document.getElementById("vnD").value + "T00:00:00Z");
+    var r = draft(document.getElementById("vnT").value, base), out = document.getElementById("vnOut");
+    out.innerHTML = "";
+    r.recs.forEach(function(rec){
+      var box = el("div", undefined, "border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:0 0 10px;background:var(--bg)");
+      var lab = el("label", undefined, "display:flex;gap:8px;align-items:center;font:600 13px var(--mono);color:var(--primary)");
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = true; cb.style.width = "auto";
+      lab.appendChild(cb); lab.appendChild(el("span", rec.type.toUpperCase() + " (draft, confirm before push)"));
+      box.appendChild(lab);
+      Object.keys(rec.fields).forEach(function(k){
+        var v = String(rec.fields[k]);
+        box.appendChild(el("div", k + ": " + v, v === "?" ? "color:var(--accent);font-weight:600" : ""));
+      });
+      out.appendChild(box);
+    });
+    r.unsure.forEach(function(u){ out.appendChild(el("p", "Needs the rep: " + u, "color:var(--accent);margin:6px 0")); });
+    document.getElementById("vnMsg").textContent = r.recs.length + " draft records, " + r.unsure.length + " open question" + (r.unsure.length === 1 ? "" : "s") + ", built in " + (Date.now() - t0) + " ms. Nothing is pushed until each box is confirmed.";
+  }
+  document.getElementById("vnGo").addEventListener("click", go);
+  go();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, voice-to-CRM (Leadbeam) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I build speech pipelines and agents that act only after a person approves.</p><div class="cards"><div class="card"><h3>Voice notes into the right CRM fields</h3><p>I built local voice prototypes with streaming Whisper, Qwen and Kokoro, with interruption handling, turn detection and conversational memory, plus an on-device speech-to-speech system on Apple Silicon (MLX).</p></div><div class="card"><h3>Photos of cards, shelves and storefronts</h3><p>NyayaLens combines PaddleOCR, Tesseract and OpenCV with deterministic checks and keeps confidence and image-region evidence for human review.</p></div><div class="card"><h3>Review before anything touches the CRM</h3><p>Human Graph turns spoken requests into structured, observable agent actions across browser and file workflows, with approvals before anything runs.</p></div><div class="card"><h3>Mobile app and dashboard</h3><p>At Taiuo Tech I built workflows across FastAPI, Next.js and Expo / React Native with local vision models and photo-quality gates for US clients.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>Reliable internet, full-time remote, meetings Monday to Friday in agreed hours that overlap San Francisco or New York, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want one number for Pulse, measured, on every page this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, voice-to-CRM (Leadbeam)%20at%20Leadbeam">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Leadbeam_AI_Engineer_Voice_to_CRM.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Leadbeam. Colours and type follow <a href="https://cdn.prod.website-files.com/6741faaa0ab73dfc01ac6b27/css/leadbeam-marketing-site.webflow.shared.0c97bd433.min.css" rel="noopener nofollow">Leadbeam’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
