@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ronda&#x27;s MCP guide misses 12 tools · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your MCP server offers agents 12 tools its agent guide never names. The fix, and a working demo for the AI engineer, MCP server and agent integrations role at ronda. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f8f7">
+<meta property="og:title" content="Your MCP server offers agents 12 tools its agent guide never names.">
+<meta property="og:description" content="Your MCP server offers agents 12 tools its agent guide never names. The fix, and a working demo for the AI engineer, MCP server and agent integrations role at ronda. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f7f8f7;--surface:#ffffff;--text:#191c1f;--muted:#646a78;--line:#dadce2;--primary:#0a7552;--onPrimary:#ffffff;--accent:#096748;--radius:8px;--display:'Bricolage Grotesque';--body:'Bricolage Grotesque';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ronda/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ronda/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ronda&#x27;s MCP guide misses 12 tools · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your MCP server offers agents 12 tools its agent guide never names. The fix, and a working demo for the AI engineer, MCP server and agent integrations role at ronda. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → ronda</span><span>AI engineer, MCP server and agent integrations · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“This document is the single source of truth for agents integrating with ronda over MCP. It&#x27;s self-contained — you should not need to fetch any other URL.”<cite>— <a href="https://useronda.com/mcp.md" rel="noopener nofollow" target="_blank">ronda, mcp.md (agent guide), read 13 Dec 2026</a></cite></blockquote>
+<h1>Your MCP server offers agents 12 tools its agent guide never names.</h1>
+<p class="lede">On 13 Dec 2026 tools/list on mcp.useronda.com (sent without a token, as mcp.md allows) listed 53 tools, 45 of them for the model. mcp.md, which calls itself the single source of truth, names 33 of those 45. Seven of the 12 it misses, including get_screenshot, start_new_site and send_feedback, are not in skill.md either. Below: the list, a checker that can run in CI, and a filterable table of all 53.</p>
+<div class="btns"><a class="btn" href="#demo">Explore the 53 tools</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026, 02:17 UTC · tools/list on https://mcp.useronda.com/</div><div>One discovery call, no token, no tool called: 53 tools; 8 marked app-only in _meta.ui.visibility, 45 for the model.</div><a href="https://useronda.com/mcp.md" rel="noopener nofollow" target="_blank">https://useronda.com/mcp.md</a></li><li><div class="meta">13 Dec 2026 · mcp.md</div><div>&quot;the single source of truth for agents&quot;; tools/list &quot;can be sent without a token&quot;. Names 33 of the 45 model tools (sections or inline).</div><a href="https://useronda.com/mcp.md" rel="noopener nofollow" target="_blank">https://useronda.com/mcp.md</a></li><li><div class="meta">13 Dec 2026 · skill.md</div><div>The Claude skill. Covers 5 of the 12 tools mcp.md misses (get_pr_status, reply_to_pr_comment, show_session_panel, show_projects, show_choices); 7 are in neither doc.</div><a href="https://useronda.com/skill.md" rel="noopener nofollow" target="_blank">https://useronda.com/skill.md</a></li><li><div class="meta">13 Dec 2026 · Home page, MCP pitch</div><div>&quot;Run ronda from ChatGPT, Claude, or Cursor over MCP. The assistant does the editing ... It works as one tool in your agent&#x27;s chain.&quot;</div><a href="https://useronda.com/" rel="noopener nofollow" target="_blank">https://useronda.com/</a></li><li><div class="meta">1 Jun 2026 · Show HN</div><div>&quot;Ronda lets non-technical users safely edit your webapp&quot;, posted by antoinec.</div><a href="https://news.ycombinator.com/item?id=48354236" rel="noopener nofollow" target="_blank">https://news.ycombinator.com/item?id=48354236</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">33 of 45 model tools documented; 7 in neither doc.</h2><p>mcp.md is good: scopes, error codes, latency, what to poll and what not to. It is also confident that an agent needs nothing else. The server has grown past it.</p><p>The 12 model-visible tools it never names include ones agent authors will reach for: get_screenshot (check the edit landed), get_pr_status and reply_to_pr_comment (the review loop after open_pr), and start_new_site and start_sample_project, which create projects under project:create. send_feedback writes to your team and has no scope at all.</p><p>One check the other way: mcp.md has a full section for destroy_session, and the token-less list does not show it. mcp.md says it needs the session:destroy scope, so it may only be listed for keys that have it, like run_command; I report it as a check, not a gap.</p><div class="tablewrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Scope</th><th scope="col">Kind</th><th scope="col">In skill.md</th></tr></thead><tbody><tr><td>start_sample_project</td><td>project:create</td><td>writes</td><td>no</td></tr><tr><td>start_new_site</td><td>project:create</td><td>writes</td><td>no</td></tr><tr><td>create_env_setup_link</td><td>project:update</td><td>writes</td><td>no</td></tr><tr><td>show_env_values</td><td>project:read</td><td>read-only</td><td>no</td></tr><tr><td>save_suggestions</td><td>project:update</td><td>writes</td><td>no</td></tr><tr><td>get_screenshot</td><td>session:read</td><td>read-only</td><td>no</td></tr><tr><td>send_feedback</td><td>none</td><td>writes</td><td>no</td></tr><tr><td>get_pr_status</td><td>session:read</td><td>read-only</td><td>yes</td></tr><tr><td>reply_to_pr_comment</td><td>pr:open</td><td>writes</td><td>yes</td></tr><tr><td>show_session_panel</td><td>session:read</td><td>read-only</td><td>yes</td></tr><tr><td>show_projects</td><td>project:read</td><td>read-only</td><td>yes</td></tr><tr><td>show_choices</td><td>none</td><td>read-only</td><td>yes</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Make the docs fail CI when the server grows.</h2><p>mcp_doc_drift.py calls tools/list (never a tool), reads mcp.md and skill.md, skips app-only tools, and lists every model tool mcp.md never names, with its scope, whether it writes, and whether skill.md covers it. It exits 1 when there is a gap, so a CI job on the docs repo or a nightly check catches the next new tool on the day it ships.</p><p>Doc sections the token-less list does not show are reported as checks, because some tools are listed only for keys with extra scopes. If you run it with a key that has every scope, that check becomes exact.</p><p>Tested on fixtures shaped like the live answer (SSE and plain JSON), then run live on 13 Dec 2026: 53 listed, 45 for the model, 12 undocumented.</p>
+<pre><code>&quot;&quot;&quot;Find tools the ronda MCP server offers agents that the agent docs never mention.
+
+mcp.md says it is &quot;the single source of truth for agents&quot; and that an agent &quot;should not need to
+fetch any other URL&quot;. This compares it with what the server actually lists:
+
+  1. tools/list on https://mcp.useronda.com/ (a discovery call; mcp.md says it needs no token)
+  2. https://useronda.com/mcp.md and https://useronda.com/skill.md
+
+and reports every model-visible tool that mcp.md never names, whether skill.md names it, plus
+names mcp.md documents that the token-less list does not show (these may only be listed for keys
+with an extra scope, as mcp.md says of run_command, so they are reported as &quot;check&quot;, not errors).
+Tools whose _meta.ui.visibility is [&quot;app&quot;] are for ronda&#x27;s cards, not the model, and are skipped.
+
+  python3 mcp_doc_drift.py            # live; exit 1 when a model-visible tool is undocumented
+  python3 mcp_doc_drift.py --json     # machine-readable, for CI
+
+Standard library only. It only calls tools/list; it never calls a tool.
+&quot;&quot;&quot;
+import json
+import re
+import sys
+import urllib.request
+
+MCP = &quot;https://mcp.useronda.com/&quot;
+DOCS = {&quot;mcp.md&quot;: &quot;https://useronda.com/mcp.md&quot;, &quot;skill.md&quot;: &quot;https://useronda.com/skill.md&quot;}
+UA = &quot;mcp-doc-drift/1.0&quot;
+NAME = re.compile(r&quot;\b([a-z]+(?:_[a-z]+)+)\b&quot;)
+
+
+def parse_rpc(body):
+    &quot;&quot;&quot;A JSON-RPC answer sent as plain JSON or as Streamable HTTP SSE (&#x27;data:&#x27; lines).&quot;&quot;&quot;
+    body = body.strip()
+    if body.startswith(&quot;{&quot;):
+        return json.loads(body)
+    data = &quot;&quot;.join(line[5:].strip() for line in body.splitlines() if line.startswith(&quot;data:&quot;))
+    return json.loads(data)
+
+
+def visibility(tool):
+    ui = (tool.get(&quot;_meta&quot;) or {}).get(&quot;ui&quot;) or {}
+    return ui.get(&quot;visibility&quot;) or [&quot;model&quot;, &quot;app&quot;]
+
+
+def scopes(tool):
+    for scheme in (tool.get(&quot;_meta&quot;) or {}).get(&quot;securitySchemes&quot;) or []:
+        return scheme.get(&quot;scopes&quot;) or []
+    return []
+
+
+def drift(tools, docs):
+    &quot;&quot;&quot;tools: the tools/list array. docs: {&quot;mcp.md&quot;: text, &quot;skill.md&quot;: text}.
+    Returns {&quot;listed&quot;, &quot;model_visible&quot;, &quot;undocumented&quot;: [...], &quot;doc_only&quot;: [...]}.&quot;&quot;&quot;
+    named = {k: set(NAME.findall(v)) for k, v in docs.items()}
+    listed = {t[&quot;name&quot;] for t in tools}
+    model = [t for t in tools if &quot;model&quot; in visibility(t)]
+    undocumented = [
+        {&quot;name&quot;: t[&quot;name&quot;], &quot;title&quot;: t.get(&quot;title&quot;, &quot;&quot;), &quot;scopes&quot;: scopes(t),
+         &quot;readOnly&quot;: bool((t.get(&quot;annotations&quot;) or {}).get(&quot;readOnlyHint&quot;)),
+         &quot;in_skill_md&quot;: t[&quot;name&quot;] in named.get(&quot;skill.md&quot;, set())}
+        for t in model if t[&quot;name&quot;] not in named.get(&quot;mcp.md&quot;, set())]
+    headed = set(re.findall(r&quot;^###\s+`([a-z_]+)`&quot;, docs.get(&quot;mcp.md&quot;, &quot;&quot;), re.M))
+    doc_only = sorted(n for n in headed if n not in listed)
+    return {&quot;listed&quot;: len(tools), &quot;model_visible&quot;: len(model), &quot;undocumented&quot;: undocumented, &quot;doc_only&quot;: doc_only}
+
+
+def _get(url, data=None, headers=None):
+    req = urllib.request.Request(url, data=data, headers={&quot;User-Agent&quot;: UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode(&quot;utf-8&quot;, &quot;replace&quot;)
+
+
+def live():
+    body = _get(MCP, json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/list&quot;}).encode(),
+                {&quot;Content-Type&quot;: &quot;application/json&quot;, &quot;Accept&quot;: &quot;application/json, text/event-stream&quot;})
+    tools = parse_rpc(body)[&quot;result&quot;][&quot;tools&quot;]
+    return tools, {k: _get(u) for k, u in DOCS.items()}
+
+
+def main(argv):
+    tools, docs = live()
+    r = drift(tools, docs)
+    if &quot;--json&quot; in argv:
+        print(json.dumps(r, indent=1))
+    else:
+        print(f&quot;tools/list: {r[&#x27;listed&#x27;]} tools, {r[&#x27;model_visible&#x27;]} visible to the model&quot;)
+        print(f&quot;model-visible tools mcp.md never names: {len(r[&#x27;undocumented&#x27;])}&quot;)
+        for t in r[&quot;undocumented&quot;]:
+            print(f&quot;  {t[&#x27;name&#x27;]:24} {t[&#x27;title&#x27;][:38]:38} {&#x27;,&#x27;.join(t[&#x27;scopes&#x27;]) or &#x27;-&#x27;:16} &quot;
+                  f&quot;{&#x27;read-only&#x27; if t[&#x27;readOnly&#x27;] else &#x27;writes&#x27;:9} {&#x27;in skill.md&#x27; if t[&#x27;in_skill_md&#x27;] else &#x27;in neither doc&#x27;}&quot;)
+        for n in r[&quot;doc_only&quot;]:
+            print(f&quot;  check: mcp.md has a section for {n}, the token-less tools/list does not show it (scope-gated?)&quot;)
+    return 1 if r[&quot;undocumented&quot;] else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1:]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS counts listed and model-visible tools
+PASS app-only tool (report_card_event) is not reported
+PASS documented tools are not reported
+PASS finds the 4 undocumented model tools  (get_pr_status, get_screenshot, start_new_site, reply_to_pr_comment)
+PASS marks which ones skill.md covers
+PASS keeps scope and write flag
+PASS a doc section missing from the list is a &#x27;check&#x27;
+PASS visibility defaults to model+app
+PASS scopes read from securitySchemes
+PASS parses an SSE answer
+PASS parses a plain JSON answer
+PASS nothing to report when docs match
+pass 12, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>curl -s -X POST https://mcp.useronda.com/ -H &#x27;Content-Type: application/json&#x27; \
+  -H &#x27;Accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/list&quot;}&#x27; | grep -o &#x27;&quot;name&quot;:&quot;get_screenshot&quot;&#x27;
+curl -s https://useronda.com/mcp.md | grep -c get_screenshot
+# today: the tool is listed; mcp.md: 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">All 53 tools, and which doc names each one.</h2><p>Runs in your browser, nothing is fetched; the 13 Dec snapshot is embedded. Filter by gap, scope or name to see what an agent author meets when they read only mcp.md.</p><div class="demo"><div id="rd">
+<p><b>Every tool your server lists, and which doc names it.</b> A snapshot of tools/list from mcp.useronda.com on 13 Dec 2026 (no token, as mcp.md allows), checked against mcp.md and skill.md. Filter it the way an agent author would read it. Nothing is fetched; the data is in this page.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label>Search <input id="rdQ" placeholder="pr, env, session..."></label>
+<label>Show <select id="rdF"><option value="gap">Model tools mcp.md misses</option><option value="neither">Missing from both docs</option><option value="model">All model-visible tools</option><option value="all">All 53, app-only included</option></select></label>
+<label>Scope <select id="rdS"><option value="">Any scope</option></select></label>
+</div>
+<p id="rdSum" aria-live="polite" style="font-weight:600;margin:14px 0 6px"></p>
+<div class="tablewrap"><table id="rdT"></table></div>
+<p style="font-size:14px;color:var(--muted)">App-only tools (_meta.ui.visibility = app) are for ronda's cards and are left out of the gap, as mcp.md says of get_card_state and keep_variant.</p>
+</div>
+<script>
+(function(){
+var D=[["get_profile","Get connected ronda account","",1,"model",1,1],["create_setup_link","Create a setup link","account:setup",0,"model",1,1],["list_projects","List web app projects","project:read",1,"model",1,1],["list_repos","List GitHub repositories","project:read",1,"model",1,1],["create_project","Connect a GitHub repository","project:create",0,"model",1,1],["start_sample_project","Start from a sample site","project:create",0,"model",0,0],["start_new_site","Start a new website","project:create",0,"model",0,0],["show_project_settings","Show project settings","project:read",1,"model",1,1],["update_project_settings","Change project settings","project:update",0,"model",1,1],["delete_project","Delete a project","project:create",0,"model",1,0],["list_env_vars","List environment variables","project:read",1,"model",1,1],["create_env_setup_link","Create a link to enter environment values","project:update",0,"model",0,0],["show_env_values","Show environment values","project:read",1,"model",0,0],["classify_env_vars","Classify environment variables","project:update",0,"model",1,1],["get_project_profile","Get product profile","project:read",1,"model",1,1],["save_project_profile","Save product profile","project:update",0,"model",1,1],["save_project_rule","Save project rule","project:update",0,"model",1,1],["save_suggestions","Save suggested next changes","project:update",0,"model",0,0],["open_session","Open a live sandbox","session:create",0,"model",1,1],["get_session","Get sandbox status","session:read",1,"model",1,1],["undo_boot_fix","Undo a fix ronda applied","session:edit",0,"model",1,0],["list_sessions","List sandboxes","session:read",1,"model",1,1],["list_files","List files","session:read",1,"model",1,1],["read_file","Read file","session:read",1,"model",1,1],["search_code","Search code","session:read",1,"model",1,1],["get_diff","Get changes","session:read",1,"model",1,1],["get_logs","Get dev server logs","session:read",1,"model",1,1],["get_screenshot","Get page screenshot","session:read",1,"model",0,0],["apply_patch","Edit files (patch)","session:edit",0,"model",1,1],["create_file","Create new file","session:edit",0,"model",1,1],["write_file","Replace whole file","session:edit",0,"model",1,1],["run_script","Run package.json script","session:edit",0,"model",1,1],["install_package","Add npm packages","session:edit",0,"model",1,1],["restart_dev_server","Restart dev server","session:edit",0,"model",1,1],["get_edit","Get edit status","session:read",1,"model",1,1],["open_pr","Open pull request","pr:open",0,"model",1,1],["get_pr_status","Get pull request status","session:read",1,"model",0,1],["reply_to_pr_comment","Reply to a pull request comment","pr:open",0,"model",0,1],["undo_changes","Undo changes","session:edit",0,"model",1,1],["show_changes","Show changes card","session:read",1,"model",1,1],["show_variants","Show design variants","session:read",1,"model",1,1],["show_session_panel","Show ronda side panel","session:read",1,"model",0,1],["show_projects","Show project picker","project:read",1,"model",0,1],["ronda_home","ronda","project:read",1,"app",0,0],["show_choices","Ask a multiple-choice question","",1,"model",0,1],["search_mentions","Search pages to mention","project:read",1,"app",0,0],["set_preview_variant","Switch the preview to a variant","session:read",0,"app",0,1],["get_card_state","Read state for a ronda card","session:read,project:read",1,"app",1,1],["keep_variant","Keep a design variant","session:edit",0,"app",1,1],["submit_feedback","Record feedback from a ronda card","session:read",0,"app",0,0],["report_onboarding_event","Record onboarding interaction","project:read",0,"app",0,0],["report_card_event","Record card interaction","project:read",0,"app",0,0],["send_feedback","Send feedback to the ronda team","",0,"model",0,0]];
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var sc={};D.forEach(function(r){r[2].split(",").forEach(function(s){if(s)sc[s]=1;});});
+Object.keys(sc).sort().forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;$("rdS").appendChild(o);});
+function yes(b){return b?"yes":"<b style=\"color:#b42318\">no</b>";}
+function run(){var q=$("rdQ").value.trim().toLowerCase(),f=$("rdF").value,s=$("rdS").value;
+ var rows=D.filter(function(r){
+  if(f=="gap"&&!(r[4]=="model"&&!r[5]))return false;
+  if(f=="neither"&&!(r[4]=="model"&&!r[5]&&!r[6]))return false;
+  if(f=="model"&&r[4]!="model")return false;
+  if(s&&r[2].split(",").indexOf(s)<0)return false;
+  if(q&&(r[0]+" "+r[1]).toLowerCase().indexOf(q)<0)return false;return true;});
+ var model=D.filter(function(r){return r[4]=="model";}),gap=model.filter(function(r){return !r[5];});
+ $("rdSum").textContent=rows.length+" shown. Server lists "+D.length+" tools, "+model.length+" for the model; mcp.md names "+(model.length-gap.length)+" of those.";
+ $("rdT").innerHTML="<thead><tr><th>Tool</th><th>Title</th><th>Scope</th><th>Kind</th><th>For</th><th>mcp.md</th><th>skill.md</th></tr></thead><tbody>"+rows.map(function(r){return "<tr><td><code>"+esc(r[0])+"</code></td><td>"+esc(r[1])+"</td><td>"+(esc(r[2])||"-")+"</td><td>"+(r[3]?"read-only":"writes")+"</td><td>"+r[4]+"</td><td>"+yes(r[5])+"</td><td>"+yes(r[6])+"</td></tr>";}).join("")+"</tbody>";}
+["rdQ","rdF","rdS"].forEach(function(i){$(i).addEventListener("input",run);$(i).addEventListener("change",run);});run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI engineer, MCP server and agent integrations · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Agents that act through tools</h3><p>Human Graph connects speech recognition, LLM planning with Ollama and speech synthesis to browser and file workflows through Playwright, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>The apps ronda edits</h3><p>I build in Next.js, React, Node.js and FastAPI, plus Expo / React Native, and delivered projects for multiple US clients alongside AI-enabled web and mobile product work.</p></div><div class="card"><h3>Checks that keep AI output honest</h3><p>For the NMIMS Exam Timetable Generator I paired a CP-SAT generator with an independent validator; Taiuo&#x27;s skin-analysis workflows use photo-quality gates and structured response validation.</p></div><div class="card"><h3>Daily user of the clients you plug into</h3><p>I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day, the hosts ronda&#x27;s MCP server and skill are written for.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>IST is 4.5 hours ahead of Central European time and 10.5 ahead of US Eastern, so I overlap a European working day fully and a US morning from my evening. I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the 12 tools written up in mcp.md, and the check in CI?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI engineer, MCP server and agent integrations%20at%20ronda">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_ronda_AI_Engineer_MCP_and_Agent_Integrations.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with ronda. Colours and type follow <a href="https://useronda.com/_next/static/css/f1c410e7b14848c0.css" rel="noopener nofollow">ronda’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
