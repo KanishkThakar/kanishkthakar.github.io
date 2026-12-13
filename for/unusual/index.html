@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Analytics: Google-Extended and Meta-ExternalAgent never match · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Agent Analytics tracks 14 agents. Two can never show up. The fix, and a working demo for the Engineer, agent infrastructure (Unusual) role at Unusual. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Agent Analytics tracks 14 agents. Two can never show up.">
+<meta property="og:description" content="Agent Analytics tracks 14 agents. Two can never show up. The fix, and a working demo for the Engineer, agent infrastructure (Unusual) role at Unusual. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f2f3;--text:#1e2124;--muted:#676d74;--line:#d3d5d8;--primary:#1e2124;--onPrimary:#ffffff;--accent:#039765;--radius:0px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/unusual/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/unusual/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agent Analytics: Google-Extended and Meta-ExternalAgent never match · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Agent Analytics tracks 14 agents. Two can never show up. The fix, and a working demo for the Engineer, agent infrastructure (Unusual) role at Unusual. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Unusual</span><span>Engineer, agent infrastructure (Unusual) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Free web analytics for AI agents: which agents visit a site, the pages they read, and how that changes over time.”<cite>— <a href="https://www.unusual.ai/llms.txt" rel="noopener nofollow" target="_blank">Unusual llms.txt, Agent Analytics, read 13 Dec 2026</a></cite></blockquote>
+<h1>Agent Analytics tracks 14 agents. Two can never show up.</h1>
+<p class="lede">On 13 Dec 2026 I read lib/cloudflare/bots.ts in Pacific-Intelligence-Works/agent-analytics (commit 57ad43e, linked from your launch post) against the vendors&#x27; own crawler docs. The README promises 14 AI agents across 8 organizations. Google-Extended is a robots.txt token that no request carries, and Meta&#x27;s crawler logs as lowercase meta-externalagent/1.1, which the case-sensitive classifier drops. So 2 of the 14 rows, including Meta&#x27;s only agent, stay at zero. Below: the diff, 7 passing tests, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Classify some user agents</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Apr 2026 (commit 57ad43e) · agent-analytics lib/cloudflare/bots.ts</div><div>AI_AGENTS has 14 entries including { ua: &quot;Google-Extended&quot; } and { ua: &quot;Meta-ExternalAgent&quot; }. classifyUserAgent uses userAgent.includes(agent.ua), case-sensitive; sync.ts skips rows where it returns null.</div><a href="https://github.com/Pacific-Intelligence-Works/agent-analytics/blob/main/lib/cloudflare/bots.ts" rel="noopener nofollow" target="_blank">https://github.com/Pacific-Intelligence-Works/agent-analytics/blob/main/lib/cloudflare/bots.ts</a></li><li><div class="meta">13 Dec 2026 · Google: Overview of the Google-Extended token</div><div>&quot;Google doesn&#x27;t run a separate &#x27;Google-Extended web crawler&#x27;. Instead, when Googlebot, GoogleOther, or other ... crawlers crawl a web page, they record the page&#x27;s Google-Extended status.&quot;</div><a href="https://developers.google.com/crawling/docs/google-extended" rel="noopener nofollow" target="_blank">https://developers.google.com/crawling/docs/google-extended</a></li><li><div class="meta">13 Dec 2026 · Meta: web crawlers</div><div>Meta-ExternalAgent: &quot;The specific UA string that you will see in your log files will be similar to one of the following: meta-externalagent/1.1 ...&quot; (lowercase).</div><a href="https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/" rel="noopener nofollow" target="_blank">https://developers.facebook.com/docs/sharing/webmasters/web-crawlers/</a></li><li><div class="meta">13 Dec 2026 · agent-analytics README</div><div>&quot;Agent Analytics identifies 14 AI agents across 8 organizations&quot;; table lists Google: Google-Extended, Google-CloudVertexBot and Meta: Meta-ExternalAgent.</div><a href="https://github.com/Pacific-Intelligence-Works/agent-analytics" rel="noopener nofollow" target="_blank">https://github.com/Pacific-Intelligence-Works/agent-analytics</a></li><li><div class="meta">10 Dec 2026 · unusual.ai blog, by Keller Maloney, Unusual - Founder</div><div>&quot;If we missed a tool or a price has changed, email keller@unusual.ai and we&#x27;ll check it and update the list.&quot;</div><a href="https://www.unusual.ai/blog/every-aeo-geo-tool-on-the-market" rel="noopener nofollow" target="_blank">https://www.unusual.ai/blog/every-aeo-geo-tool-on-the-market</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two rows that stay at zero, whatever the traffic.</h2><p>Agent Analytics pulls Cloudflare request logs filtered by userAgent_like for each token, then classifies each row with a case-sensitive includes(). That works for tokens vendors send in that exact form, and fails for two of the fourteen.</p><p>Google-Extended is a robots.txt product token: Google&#x27;s docs say Googlebot and other crawlers record a page&#x27;s Google-Extended status, and there is no Google-Extended crawler. Meta&#x27;s docs give the logged user agent as meta-externalagent/1.1, lowercase, so includes(&quot;Meta-ExternalAgent&quot;) returns false and the row is skipped. A customer whose site Meta crawls every day sees Meta at zero. I did not connect a Cloudflare zone; this is read from the source and the vendors&#x27; docs.</p><div class="tablewrap"><table><thead><tr><th scope="col">Entry in AI_AGENTS</th><th scope="col">What the vendor sends</th><th scope="col">Counted today</th><th scope="col">With the fix</th></tr></thead><tbody><tr><td>Google-Extended</td><td>nothing: robots.txt token only</td><td>never</td><td>shown as a robots token, not matched</td></tr><tr><td>Meta-ExternalAgent</td><td>meta-externalagent/1.1</td><td>dropped (case)</td><td>counted</td></tr><tr><td>GPTBot, Claude-User and the other 11</td><td>their documented tokens</td><td>counted</td><td>counted</td></tr><tr><td>Total</td><td>14 promised</td><td>12 can match</td><td>13 matchable + 1 token</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Match case-insensitively, and treat Google-Extended as a token.</h2><p>classifyUserAgent lowercases both sides; getBotFilterList sends the documented casing and the lowercase form so Cloudflare&#x27;s LIKE filter returns Meta&#x27;s rows too; Google-Extended moves to ROBOTS_ONLY_TOKENS so the UI can still explain it without a chart line that can only be zero.</p><p>The tests import your file at 57ad43e and the fixed one side by side: the original drops meta-externalagent/1.1 and lists Google-Extended; the fixed one counts Meta, has 13 matchable agents, and changes nothing for the other twelve.</p>
+<pre><code>--- ../src/bots.ts	2026-12-13 12:48:07
++++ bots.ts	2026-12-13 12:49:15
+@@ -53,13 +53,6 @@
+   },
+   // Google
+   {
+-    ua: &quot;Google-Extended&quot;,
+-    org: &quot;Google&quot;,
+-    category: &quot;ai_crawler&quot;,
+-    description:
+-      &quot;Google&#x27;s crawler that collects content for Gemini AI training. Separate from Googlebot (which is for Search indexing).&quot;,
+-  },
+-  {
+     ua: &quot;Google-CloudVertexBot&quot;,
+     org: &quot;Google&quot;,
+     category: &quot;ai_crawler&quot;,
+@@ -115,6 +108,17 @@
+   },
+ ];
+ 
++/**
++ * robots.txt product tokens that never appear in a request&#x27;s User-Agent header.
++ * Google: &quot;Google doesn&#x27;t run a separate &#x27;Google-Extended web crawler&#x27;&quot; — Googlebot and other
++ * crawlers record the page&#x27;s Google-Extended status instead
++ * (developers.google.com/crawling/docs/google-extended). Matching it against Cloudflare
++ * userAgent values always returns zero, so it is listed here for the UI, not for matching.
++ */
++export const ROBOTS_ONLY_TOKENS = [
++  { token: &quot;Google-Extended&quot;, org: &quot;Google&quot;, note: &quot;robots.txt token; traffic arrives as Googlebot / GoogleOther&quot; },
++];
++
+ /** Org → color mapping for charts */
+ export const ORG_COLORS: Record&lt;string, string&gt; = {
+   OpenAI: &quot;#10b981&quot;,
+@@ -149,8 +153,9 @@
+ export function classifyUserAgent(
+   userAgent: string
+ ): { botName: string; org: string; category: string } | null {
++  const ua = userAgent.toLowerCase();
+   for (const agent of AI_AGENTS) {
+-    if (userAgent.includes(agent.ua)) {
++    if (ua.includes(agent.ua.toLowerCase())) {
+       return { botName: agent.ua, org: agent.org, category: agent.category };
+     }
+   }
+@@ -159,5 +164,12 @@
+ 
+ /** Get userAgent_like filter values for the CF GraphQL OR filter */
+ export function getBotFilterList(): string[] {
+-  return AI_AGENTS.map((agent) =&gt; `%${agent.ua}%`);
++  // Cloudflare&#x27;s userAgent_like is a SQL LIKE; send the documented casing and the lowercase
++  // form so crawlers that log in lowercase (meta-externalagent/1.1) are fetched too.
++  const out = new Set&lt;string&gt;();
++  for (const agent of AI_AGENTS) {
++    out.add(`%${agent.ua}%`);
++    out.add(`%${agent.ua.toLowerCase()}%`);
++  }
++  return [...out];
+ }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">ok 1 - original: Meta&#x27;s documented lowercase UA is dropped
+ok 2 - fixed: Meta&#x27;s lowercase UA is classified
+ok 3 - original lists Google-Extended as a user agent; Googlebot never carries it
+ok 4 - fixed: Google-Extended moved to robots-only tokens, 13 matchable agents
+ok 5 - no regressions on documented agents and humans
+ok 6 - every original agent still classifies its own token, any casing
+ok 7 - Cloudflare filter list carries the lowercase Meta pattern, no Google-Extended
+# tests 7
+# pass 7
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --experimental-strip-types --test bots.test.ts
+# after deploy: on a zone Meta crawls, the Meta row in the org breakdown is no longer 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste user agents and compare both classifiers.</h2><p>The 14 tokens are copied from bots.ts. Each line is classified by today&#x27;s logic and by the fix. The first line is Meta&#x27;s documented string.</p><div class="demo"><div id="aa">
+<label for="aa-in" style="display:block;font-weight:600;margin-bottom:6px">Paste User-Agent values from your logs, one per line</label>
+<textarea id="aa-in" rows="7" spellcheck="false" style="font-family:var(--mono);font-size:13px">meta-externalagent/1.1
+Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.1; +https://openai.com/gptbot)
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36</textarea>
+<div style="margin:12px 0"><button type="button" id="aa-go">Classify both ways</button></div>
+<p id="aa-sum" aria-live="polite" style="font-weight:600;margin:8px 0"></p>
+<div class="tablewrap"><table><thead><tr><th scope="col">User-Agent</th><th scope="col">bots.ts today</th><th scope="col">With the fix</th></tr></thead><tbody id="aa-out"></tbody></table></div>
+<p style="font-size:13px;color:var(--muted)">Agent list copied from lib/cloudflare/bots.ts (14 entries). Google-Extended stays visible as a robots.txt token in the fix, but is not matched against traffic.</p>
+</div>
+<script>
+(function(){
+var AGENTS=[{"ua":"GPTBot","org":"OpenAI"},{"ua":"ChatGPT-User","org":"OpenAI"},{"ua":"OAI-SearchBot","org":"OpenAI"},{"ua":"ClaudeBot","org":"Anthropic"},{"ua":"Claude-SearchBot","org":"Anthropic"},{"ua":"Claude-User","org":"Anthropic"},{"ua":"Google-Extended","org":"Google"},{"ua":"Google-CloudVertexBot","org":"Google"},{"ua":"PerplexityBot","org":"Perplexity"},{"ua":"Perplexity-User","org":"Perplexity"},{"ua":"DeepSeekBot","org":"DeepSeek"},{"ua":"Meta-ExternalAgent","org":"Meta"},{"ua":"MistralAI-User","org":"Mistral"},{"ua":"Applebot","org":"Apple"}];
+function today(ua){for(var i=0;i<AGENTS.length;i++){if(ua.indexOf(AGENTS[i].ua)>=0)return AGENTS[i].ua+" ("+AGENTS[i].org+")"}return null}
+function fixed(ua){var l=ua.toLowerCase();for(var i=0;i<AGENTS.length;i++){var a=AGENTS[i];if(a.ua==="Google-Extended")continue;if(l.indexOf(a.ua.toLowerCase())>=0)return a.ua+" ("+a.org+")"}
+ if(l.indexOf("googlebot")>=0)return "not an AI agent row: Googlebot (Google-Extended is a robots.txt status it records)";return null}
+var inp=document.getElementById("aa-in"),out=document.getElementById("aa-out"),sum=document.getElementById("aa-sum");
+function run(){out.innerHTML="";var n=0,a=0,b=0;inp.value.split(/\n/).forEach(function(l){l=l.trim();if(!l)return;n++;var x=today(l),y=fixed(l);if(x)a++;if(y&&y.indexOf("not an AI")<0)b++;
+ var tr=document.createElement("tr");[l,x||"dropped (no match)",y||"dropped (no match)"].forEach(function(v,i){var td=document.createElement("td");td.textContent=v;if(i===0){td.style.fontFamily="var(--mono)";td.style.fontSize="13px";td.style.wordBreak="break-all"}if(i===1&&!x&&y&&y.indexOf("not an AI")<0)td.style.color="var(--accent)";tr.appendChild(td)});out.appendChild(tr)});
+ sum.textContent=n+" user agents: "+a+" counted as AI agents today, "+b+" with the fix."}
+document.getElementById("aa-go").addEventListener("click",run);run();window.__aa={today:today,fixed:fixed};
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, agent infrastructure (Unusual) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who builds agents and the plumbing around them.</p><div class="cards"><div class="card"><h3>Infrastructure for visiting agents</h3><p>Human Graph connects speech recognition, LLM planning and synthesis to browser and file workflows with Playwright, turning requests into structured, observable agent actions.</p></div><div class="card"><h3>Next.js and TypeScript product work</h3><p>Next.js, React, Node.js, FastAPI and Expo / React Native in client work for US clients, with structured response validation.</p></div><div class="card"><h3>Research you can rerun</h3><p>LeafScope (co-author): grouped splits, three seeds, 99.41% internal against 17.51% external. Your arXiv audits ask the same question of AI recommendations: is the number stable?</p></div><div class="card"><h3>Checks against the primary source</h3><p>This sample reads the vendors&#x27; own docs line by line; another project of mine assembled 1,100 source-linked evidence entries across five issuers.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai, with overlap into San Francisco mornings or evenings as agreed, Monday to Friday. I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want Agent Analytics to count every agent it lists?</h2><p>Full-time, part-time or internship role, or a paid trial on Agent Analytics and AgentDesk.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, agent infrastructure (Unusual)%20at%20Unusual">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Unusual_Founding_Engineer_Full_Stack_and_Agents.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Unusual. Colours and type follow <a href="https://www.unusual.ai/_next/static/immutable/chunks/2cd29bvydrnw3.css" rel="noopener nofollow">Unusual’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
