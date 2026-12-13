@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apitally&#x27;s llms.txt repeats 33 titles across SDK v0 and v1 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your llms.txt lists 33 titles twice or more. An agent cannot tell v1 from v0. The fix, and a working demo for the Full-stack engineer, SDKs and docs (Apitally) role at Apitally. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1515">
+<meta property="og:title" content="Your llms.txt lists 33 titles twice or more. An agent cannot tell v1 from v0.">
+<meta property="og:description" content="Your llms.txt lists 33 titles twice or more. An agent cannot tell v1 from v0. The fix, and a working demo for the Full-stack engineer, SDKs and docs (Apitally) role at Apitally. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0e1515;--surface:#0f1919;--text:#ffffff;--muted:#9fa1a1;--line:#262c2c;--primary:#0b9797;--onPrimary:#ffffff;--accent:#0b9797;--radius:8px;--display:'DM Sans';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/apitally/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/apitally/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Apitally&#x27;s llms.txt repeats 33 titles across SDK v0 and v1 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your llms.txt lists 33 titles twice or more. An agent cannot tell v1 from v0. The fix, and a working demo for the Full-stack engineer, SDKs and docs (Apitally) role at Apitally. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Apitally</span><span>Full-stack engineer, SDKs and docs (Apitally) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Fetch the complete documentation index at: https://docs.apitally.io/llms.txt Use this file to discover all available pages before exploring further.”<cite>— <a href="https://docs.apitally.io/sdk-reference/python/v0/setup-guides/fastapi.md" rel="noopener nofollow" target="_blank">Apitally Docs, note at the top of every page, read 13 Dec 2026</a></cite></blockquote>
+<h1>Your llms.txt lists 33 titles twice or more. An agent cannot tell v1 from v0.</h1>
+<p class="lede">On 13 Dec 2026 I read docs.apitally.io/llms.txt, the index every docs page tells agents to fetch first. Since the SDK v1 releases on 20 Oct, it lists the v1 pages and the v0 pages side by side: 124 entries, 92 of them sharing their link text with another entry. All 37 v0 pages for SDKs that now have a v1 use the same titles as the current pages, so &quot;Setup guide for FastAPI&quot; appears twice and the version is only in the URL. Below: the counts, a tested script that relabels the index so every title is unique, and a demo you can paste any llms.txt into.</p>
+<div class="btns"><a class="btn" href="#demo">Try the llms.txt check</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · docs.apitally.io/llms.txt</div><div>124 link entries. 33 titles appear more than once (&quot;Configuration&quot; 10 times, &quot;Tracing instrumentation&quot; 8, &quot;Masking and filtering&quot; 6), covering 92 entries.</div><a href="https://docs.apitally.io/llms.txt" rel="noopener nofollow" target="_blank">https://docs.apitally.io/llms.txt</a></li><li><div class="meta">13 Dec 2026 · same index, lines 33 and 44</div><div>&quot;Setup guide for FastAPI&quot; links to /python/v1/setup-guides/fastapi.md and again to /python/v0/setup-guides/fastapi.md. The v0 page installs &quot;apitally[fastapi]&lt;1&quot; and uses a client ID; v1 uses apitally.init() with a write token.</div><a href="https://docs.apitally.io/sdk-reference/python/v0/setup-guides/fastapi.md" rel="noopener nofollow" target="_blank">https://docs.apitally.io/sdk-reference/python/v0/setup-guides/fastapi.md</a></li><li><div class="meta">20 Oct 2026 · Python SDK v1 release post</div><div>&quot;Today we&#x27;re releasing v1 of the Apitally Python SDK.&quot; JavaScript, Go and .NET v1 posts carry the same date.</div><a href="https://apitally.io/blog/python-sdk-v1" rel="noopener nofollow" target="_blank">https://apitally.io/blog/python-sdk-v1</a></li><li><div class="meta">13 Dec 2026 · Migration from v0 (Python)</div><div>client_id is replaced by write_token, and request_logging_config, consumer_callback and enable_request_logging are no longer accepted, so v0 instructions do not carry over.</div><a href="https://docs.apitally.io/sdk-reference/python/v1/migration" rel="noopener nofollow" target="_blank">https://docs.apitally.io/sdk-reference/python/v1/migration</a></li><li><div class="meta">19 Apr 2026 · Apitally CLI and skill for agents</div><div>Apitally gives coding agents direct access through a CLI, a skill and (12 Nov 2026) an MCP server, so agents are a real audience for the docs index.</div><a href="https://apitally.io/blog/apitally-cli-and-skill-for-agents" rel="noopener nofollow" target="_blank">https://apitally.io/blog/apitally-cli-and-skill-for-agents</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The current and legacy SDK pages share their link text.</h2><p>The docs site itself handles the two versions well: the setup guides have a version switch and the v1 migration pages say exactly what changed. The llms.txt index is generated from the same pages, but it keeps only the page title, and the titles are identical across versions.</p><p>An agent that reads llms.txt to set up Apitally sees two &quot;Setup guide for FastAPI&quot; links with nothing in the link text to say which one is current. The v0 guide is still correct for v0 (it pins apitally below 1), so the risk is an agent wiring a new project to the old SDK and a client ID. The v1 entries happen to come first today, which helps a first-match reader, but the text gives no signal either way.</p><p>Not affected: the two serverless SDKs, which only have a v0, and the non-SDK pages, apart from two entries both called &quot;Introduction&quot; (the docs introduction and the API reference).</p><div class="tablewrap"><table><thead><tr><th scope="col">Link text in llms.txt</th><th scope="col">Times listed</th><th scope="col">Where they point</th></tr></thead><tbody><tr><td>Configuration</td><td>10</td><td>python, javascript, go, dotnet: v0 and v1 each; plus the 2 serverless SDKs</td></tr><tr><td>Tracing instrumentation</td><td>8</td><td>4 SDKs x v0 and v1</td></tr><tr><td>Masking and filtering</td><td>6</td><td>v0 pages of 4 SDKs and the 2 serverless SDKs</td></tr><tr><td>Setup guide for FastAPI</td><td>2</td><td>python/v1 and python/v0</td></tr><tr><td>Setup guide for Express (and 20 more frameworks)</td><td>2 each</td><td>v1 and v0 of the same SDK</td></tr><tr><td>Introduction</td><td>2</td><td>/introduction.md and /api-reference.md</td></tr><tr><td>Total</td><td>92 of 124</td><td>33 repeated titles; 37 v0 pages with no version in the title</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Put the SDK and version in the link text, current pages first.</h2><p>llmscheck.py reads an llms.txt, works out the newest version of each SDK from the URLs, and reports every repeated title. With --fix it writes the same index with each SDK page prefixed (&quot;Python SDK v1: Setup guide for FastAPI&quot;, &quot;Python SDK v0 (legacy): Setup guide for FastAPI&quot;), current pages first and legacy pages last. URLs and descriptions are untouched; a test checks that.</p><p>Run on the live index on 13 Dec 2026 it exits 1 with 33 repeated titles. On its own --fix output it exits 0. It could run in CI after each docs deploy, or the fixed file could be shipped as a custom llms.txt if the docs platform allows one.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check an llms.txt index for entries an agent cannot tell apart, and write a relabelled copy.
+
+  python3 llmscheck.py https://docs.apitally.io/llms.txt            # report, exit 1 if any title repeats
+  python3 llmscheck.py llms.txt --fix &gt; llms.fixed.txt               # same index, every title unique
+
+Apitally&#x27;s docs ask agents to &quot;Fetch the complete documentation index at /llms.txt&quot;. Since the SDK v1
+releases, that index lists the current pages and the v0 pages side by side, and the link text is the
+same for both (&quot;Setup guide for FastAPI&quot; twice). The version only shows inside the URL. This tool:
+  1. parses every &quot;- [Title](url): description&quot; line,
+  2. reports titles used more than once and v0 entries whose title does not say v0,
+  3. with --fix, prefixes each SDK page with its SDK and version (&quot;Python SDK v1: ...&quot;,
+     &quot;Python SDK v0 (legacy): ...&quot;) so every title is unique and current pages come first.
+&quot;&quot;&quot;
+import re, sys, urllib.request
+from collections import Counter
+
+LINE = re.compile(r&quot;^- \[(?P&lt;title&gt;[^\]]+)\]\((?P&lt;url&gt;[^)]+)\)(?::\s*(?P&lt;desc&gt;.*))?$&quot;)
+SDK = re.compile(r&quot;/sdk-reference/(?P&lt;sdk&gt;[a-z-]+)/(?P&lt;ver&gt;v\d+)/&quot;)
+NAMES = {&quot;python&quot;: &quot;Python&quot;, &quot;javascript&quot;: &quot;JavaScript&quot;, &quot;go&quot;: &quot;Go&quot;, &quot;dotnet&quot;: &quot;.NET&quot;,
+         &quot;python-serverless&quot;: &quot;Python serverless&quot;, &quot;javascript-serverless&quot;: &quot;JavaScript serverless&quot;}
+
+
+def parse(text):
+    out = []
+    for n, raw in enumerate(text.splitlines(), 1):
+        m = LINE.match(raw.strip())
+        if m:
+            d = m.groupdict()
+            s = SDK.search(d[&quot;url&quot;])
+            d.update(line=n, sdk=s[&quot;sdk&quot;] if s else None, ver=s[&quot;ver&quot;] if s else None)
+            out.append(d)
+    return out
+
+
+def latest(entries):
+    &quot;&quot;&quot;Highest version listed per SDK, e.g. {&#x27;python&#x27;: &#x27;v1&#x27;, &#x27;python-serverless&#x27;: &#x27;v0&#x27;}.&quot;&quot;&quot;
+    best = {}
+    for e in entries:
+        if e[&quot;sdk&quot;]:
+            best[e[&quot;sdk&quot;]] = max(best.get(e[&quot;sdk&quot;], &quot;v0&quot;), e[&quot;ver&quot;], key=lambda v: int(v[1:]))
+    return best
+
+
+def check(entries):
+    counts = Counter(e[&quot;title&quot;] for e in entries)
+    top = latest(entries)
+    dup = {t: n for t, n in counts.items() if n &gt; 1}
+    old = [e for e in entries if e[&quot;sdk&quot;] and e[&quot;ver&quot;] != top[e[&quot;sdk&quot;]]]
+    unlabelled_old = [e for e in old if e[&quot;ver&quot;] not in e[&quot;title&quot;].lower() and &quot;legacy&quot; not in e[&quot;title&quot;].lower()]
+    return {&quot;entries&quot;: len(entries), &quot;repeated_titles&quot;: len(dup), &quot;entries_with_repeated_title&quot;: sum(dup.values()),
+            &quot;older_version_entries&quot;: len(old), &quot;older_version_entries_without_version_in_title&quot;: len(unlabelled_old),
+            &quot;repeats&quot;: dup}
+
+
+def section(url):
+    &quot;&quot;&quot;&#x27;https://docs.apitally.io/api-reference.md&#x27; -&gt; &#x27;API reference&#x27;.&quot;&quot;&quot;
+    seg = re.sub(r&quot;^https?://[^/]+/&quot;, &quot;&quot;, url).split(&quot;/&quot;)[0].removesuffix(&quot;.md&quot;)
+    return re.sub(r&quot;\bapi\b&quot;, &quot;API&quot;, seg.replace(&quot;-&quot;, &quot; &quot;)).capitalize().replace(&quot;Api &quot;, &quot;API &quot;)
+
+
+def label(e, top, repeated=()):
+    if not e[&quot;sdk&quot;]:
+        sec = section(e[&quot;url&quot;])
+        if e[&quot;title&quot;] in repeated and sec.lower() != e[&quot;title&quot;].lower():
+            return f&quot;{sec}: {e[&#x27;title&#x27;]}&quot;
+        return e[&quot;title&quot;]
+    name = NAMES.get(e[&quot;sdk&quot;], e[&quot;sdk&quot;])
+    tag = f&quot;{name} SDK {e[&#x27;ver&#x27;]}&quot; + (&quot; (legacy)&quot; if e[&quot;ver&quot;] != top[e[&quot;sdk&quot;]] else &quot;&quot;)
+    t = e[&quot;title&quot;]
+    if t.endswith(&quot;SDK reference&quot;):
+        return f&quot;{tag}: reference&quot;
+    return f&quot;{tag}: {t}&quot;
+
+
+def fix(text):
+    lines = text.splitlines()
+    entries = parse(text)
+    top = latest(entries)
+    plain = Counter(e[&quot;title&quot;] for e in entries if not e[&quot;sdk&quot;])
+    repeated = {t for t, n in plain.items() if n &gt; 1}
+    by_line = {e[&quot;line&quot;]: e for e in entries}
+    current = [n for n in by_line if not by_line[n][&quot;sdk&quot;] or by_line[n][&quot;ver&quot;] == top[by_line[n][&quot;sdk&quot;]]]
+    legacy = [n for n in by_line if n not in current]
+    first = min(by_line) if by_line else len(lines) + 1
+    out = lines[:first - 1]
+    for n in current + legacy:          # same pages, current versions first, legacy last
+        e = by_line[n]
+        desc = f&quot;: {e[&#x27;desc&#x27;]}&quot; if e[&quot;desc&quot;] else &quot;&quot;
+        out.append(f&quot;- [{label(e, top, repeated)}]({e[&#x27;url&#x27;]}){desc}&quot;)
+    out += [l for i, l in enumerate(lines, 1) if i &gt; first and i not in by_line]
+    return &quot;\n&quot;.join(out) + &quot;\n&quot;
+
+
+def load(src):
+    if src.startswith(&quot;http&quot;):
+        req = urllib.request.Request(src, headers={&quot;User-Agent&quot;: &quot;llmscheck/1.0&quot;})
+        return urllib.request.urlopen(req, timeout=30).read().decode(&quot;utf-8&quot;)
+    return open(src, encoding=&quot;utf-8&quot;).read()
+
+
+def main(argv):
+    text = load(argv[1])
+    if &quot;--fix&quot; in argv:
+        sys.stdout.write(fix(text))
+        return 0
+    r = check(parse(text))
+    for t, n in sorted(r.pop(&quot;repeats&quot;).items(), key=lambda x: (-x[1], x[0])):
+        print(f&quot;REPEATED x{n}  {t}&quot;)
+    for k, v in r.items():
+        print(f&quot;{k}: {v}&quot;)
+    return 1 if r[&quot;repeated_titles&quot;] else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_counts_repeated_titles (__main__.LlmsCheck.test_counts_repeated_titles) ... ok
+test_fix_keeps_every_url_and_description (__main__.LlmsCheck.test_fix_keeps_every_url_and_description) ... ok
+test_fix_makes_every_title_unique (__main__.LlmsCheck.test_fix_makes_every_title_unique) ... ok
+test_fix_puts_legacy_last_and_labels_it (__main__.LlmsCheck.test_fix_puts_legacy_last_and_labels_it) ... ok
+test_latest_version_per_sdk (__main__.LlmsCheck.test_latest_version_per_sdk) ... ok
+test_non_sdk_repeats_get_their_section (__main__.LlmsCheck.test_non_sdk_repeats_get_their_section) ... ok
+test_parses_every_entry (__main__.LlmsCheck.test_parses_every_entry) ... ok
+test_sdk_and_version_from_url (__main__.LlmsCheck.test_sdk_and_version_from_url) ... ok
+test_serverless_v0_is_not_legacy (__main__.LlmsCheck.test_serverless_v0_is_not_legacy) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+
+$ python3 llmscheck.py https://docs.apitally.io/llms.txt   # 13 Dec 2026
+REPEATED x10  Configuration
+REPEATED x8  Tracing instrumentation
+REPEATED x6  Masking and filtering
+REPEATED x4  Attributes
+REPEATED x4  Masking
+[... 28 more REPEATED lines: Migration from v0 x4, Sampling x4, Introduction x2, the 4 &quot;&lt;language&gt; SDK reference&quot; titles x2 and 21 &quot;Setup guide for &lt;framework&gt;&quot; titles x2; full output in live-2026-12-13.txt]
+entries: 124
+repeated_titles: 33
+entries_with_repeated_title: 92
+older_version_entries: 37
+older_version_entries_without_version_in_title: 37
+exit 1
+
+$ python3 llmscheck.py https://docs.apitally.io/llms.txt --fix &gt; llms.fixed.txt &amp;&amp; python3 llmscheck.py llms.fixed.txt
+entries: 124
+repeated_titles: 0
+entries_with_repeated_title: 0
+older_version_entries: 37
+older_version_entries_without_version_in_title: 0
+exit 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 llmscheck.py https://docs.apitally.io/llms.txt; echo $?   # 0 once every link title is unique</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste an llms.txt. See what an agent sees.</h2><p>Runs in your browser; nothing is sent anywhere. It is llmscheck.py ported to JavaScript. Type what an agent would look for, check the index, then relabel it and check again.</p><div class="demo"><div id="lx">
+<p><label for="lxT"><b>llms.txt</b>: paste any llms.txt. The sample is 10 real lines from docs.apitally.io/llms.txt, read 13 Dec 2026.</label></p>
+<textarea id="lxT" rows="11" spellcheck="false" style="font-family:var(--mono);font-size:13px">- [Introduction](https://docs.apitally.io/introduction.md): Apitally makes API monitoring and analytics simple.
+- [Configuration](https://docs.apitally.io/sdk-reference/python/v1/configuration.md): Configure the Apitally SDK for Python.
+- [Migration from v0](https://docs.apitally.io/sdk-reference/python/v1/migration.md): Migrate your application to the new Apitally SDK for Python.
+- [Setup guide for FastAPI](https://docs.apitally.io/sdk-reference/python/v1/setup-guides/fastapi.md): Set up the Apitally SDK for your FastAPI application.
+- [Configuration](https://docs.apitally.io/sdk-reference/python/v0/configuration.md): Configure the Apitally SDK for Python.
+- [Setup guide for FastAPI](https://docs.apitally.io/sdk-reference/python/v0/setup-guides/fastapi.md): Just a few simple steps to get started with Apitally.
+- [Setup guide for Express](https://docs.apitally.io/sdk-reference/javascript/v1/setup-guides/express.md): Set up the Apitally SDK for your Express application.
+- [Setup guide for Express](https://docs.apitally.io/sdk-reference/javascript/v0/setup-guides/express.md): Just a few simple steps to get started with Apitally.
+- [Setup guide for FastAPI on Cloudflare Workers](https://docs.apitally.io/sdk-reference/python-serverless/v0/setup-guides/fastapi-cloudflare-workers.md): Just a few simple steps to get started with Apitally.
+- [Introduction](https://docs.apitally.io/api-reference.md): Programmatically access logs and metrics for your apps.</textarea>
+<p style="margin:14px 0 6px"><label for="lxQ"><b>What an agent asks for</b> (matched against link text only, as an agent skimming the index would)</label></p>
+<input id="lxQ" value="setup guide fastapi">
+<p style="margin-top:14px"><button id="lxGo" type="button">Check the index</button> <button id="lxFix" type="button">Relabel and check again</button></p>
+<p id="lxMsg" aria-live="polite" style="margin:12px 0 4px;font-weight:600"></p>
+<ol id="lxOut" style="padding-left:20px;margin:0"></ol>
+<pre id="lxNew" style="display:none;white-space:pre-wrap;font-size:12px"></pre>
+</div>
+<script>
+(function(){
+  var LINE = /^- \[([^\]]+)\]\(([^)]+)\)(?::\s*(.*))?$/;
+  var SDK = /\/sdk-reference\/([a-z-]+)\/(v\d+)\//;
+  var NAMES = {python:"Python", javascript:"JavaScript", go:"Go", dotnet:".NET", "python-serverless":"Python serverless", "javascript-serverless":"JavaScript serverless"};
+  function parse(t){
+    var out = [];
+    t.split(/\n/).forEach(function(raw){
+      var m = LINE.exec(raw.trim()); if (!m) return;
+      var s = SDK.exec(m[2]);
+      out.push({title:m[1], url:m[2], desc:m[3] || "", sdk:s ? s[1] : null, ver:s ? s[2] : null});
+    });
+    return out;
+  }
+  function latest(es){ var b = {}; es.forEach(function(e){ if (e.sdk && (!b[e.sdk] || +e.ver.slice(1) > +b[e.sdk].slice(1))) b[e.sdk] = e.ver; }); return b; }
+  function counts(es, f){ var c = {}; es.forEach(function(e){ if (!f || f(e)) c[e.title] = (c[e.title] || 0) + 1; }); return c; }
+  function section(u){ var s = u.replace(/^https?:\/\/[^\/]+\//, "").split("/")[0].replace(/\.md$/, "").replace(/-/g, " ");
+    s = s.charAt(0).toUpperCase() + s.slice(1); return s.replace(/^Api /, "API "); }
+  function relabel(es){
+    var top = latest(es), plain = counts(es, function(e){ return !e.sdk; });
+    var cur = es.filter(function(e){ return !e.sdk || e.ver === top[e.sdk]; }), old = es.filter(function(e){ return e.sdk && e.ver !== top[e.sdk]; });
+    return cur.concat(old).map(function(e){
+      var t = e.title;
+      if (e.sdk) { var tag = (NAMES[e.sdk] || e.sdk) + " SDK " + e.ver + (e.ver !== top[e.sdk] ? " (legacy)" : ""); t = tag + ": " + t; }
+      else if (plain[t] > 1 && section(e.url).toLowerCase() !== t.toLowerCase()) t = section(e.url) + ": " + t;
+      return {title:t, url:e.url, desc:e.desc, sdk:e.sdk, ver:e.ver};
+    });
+  }
+  function el(tag, txt, css){ var x = document.createElement(tag); x.textContent = txt; if (css) x.style.cssText = css; return x; }
+  function report(es, after){
+    var out = document.getElementById("lxOut"), msg = document.getElementById("lxMsg");
+    out.innerHTML = "";
+    var c = counts(es), rep = Object.keys(c).filter(function(k){ return c[k] > 1; });
+    var top = latest(es), old = es.filter(function(e){ return e.sdk && e.ver !== top[e.sdk]; });
+    var words = document.getElementById("lxQ").value.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = es.filter(function(e){ var t = e.title.toLowerCase(); return words.length && words.every(function(w){ return t.indexOf(w) >= 0; }); });
+    msg.textContent = (after ? "After relabelling: " : "") + es.length + " entries, " + rep.length + " titles used more than once, " + old.length + " older-version pages. " +
+      "“" + words.join(" ") + "” matches " + hits.length + " link text" + (hits.length === 1 ? "" : "s") + (hits.length > 1 && hits.some(function(e){ return e.sdk && e.ver !== top[e.sdk]; }) && !after ? ", and nothing in the text says which is current." : ".");
+    rep.forEach(function(t){
+      var li = document.createElement("li"); li.style.margin = "0 0 10px";
+      li.appendChild(el("b", "REPEATED x" + c[t] + " · " + t, "font-family:var(--mono);font-size:13px;color:var(--primary)"));
+      es.filter(function(e){ return e.title === t; }).forEach(function(e){ li.appendChild(el("div", e.url.replace("https://docs.apitally.io", ""), "color:var(--muted);font-size:14px;font-family:var(--mono)")); });
+      out.appendChild(li);
+    });
+    hits.forEach(function(e){
+      var li = document.createElement("li"); li.style.margin = "0 0 10px";
+      li.appendChild(el("b", "MATCH · " + e.title, "font-family:var(--mono);font-size:13px"));
+      li.appendChild(el("div", e.url.replace("https://docs.apitally.io", ""), "color:var(--muted);font-size:14px;font-family:var(--mono)"));
+      out.appendChild(li);
+    });
+  }
+  document.getElementById("lxGo").addEventListener("click", function(){ document.getElementById("lxNew").style.display = "none"; report(parse(document.getElementById("lxT").value), false); });
+  document.getElementById("lxFix").addEventListener("click", function(){
+    var es = relabel(parse(document.getElementById("lxT").value)), pre = document.getElementById("lxNew");
+    pre.textContent = es.map(function(e){ return "- [" + e.title + "](" + e.url + ")" + (e.desc ? ": " + e.desc : ""); }).join("\n");
+    pre.style.display = "block";
+    report(es, true);
+  });
+  report(parse(document.getElementById("lxT").value), false);
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-stack engineer, SDKs and docs (Apitally) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I build Python and TypeScript services and the small checks that keep them honest.</p><div class="cards"><div class="card"><h3>SDKs for FastAPI, Flask and Django</h3><p>FastAPI and Flask are in my daily stack. At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native, with photo-quality gates and structured response validation.</p></div><div class="card"><h3>Express, NestJS and the JavaScript SDK</h3><p>I write TypeScript and JavaScript across Node.js, React and Next.js, so the JS side of a framework matrix is home ground, not a port.</p></div><div class="card"><h3>Docs that coding agents read</h3><p>Human Graph is my agent project: voice agents with Ollama and Playwright, with approvals before actions. I use Claude Code, Cursor and Copilot every day, so I test docs the way an agent reads them.</p></div><div class="card"><h3>Checks that run on every release</h3><p>The script on this page is the kind of thing I add: small, tested, exit code for CI. I have deployed and run services on cloud with Docker and PostgreSQL.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>Reliable internet, full-time remote, meetings Monday to Friday in agreed hours that overlap Australian business hours, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the llms.txt check in your docs pipeline this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-stack engineer, SDKs and docs (Apitally)%20at%20Apitally">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Apitally_Full_Stack_Engineer_SDKs_and_Docs.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with Apitally. Colours and type follow <a href="https://apitally.io/_next/static/immutable/chunks/0762eu-rz6p0f.css" rel="noopener nofollow">Apitally’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
