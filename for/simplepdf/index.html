@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29 Copilot strings missing in all 22 locales · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Copilot speaks 23 languages. 29 of its strings only speak English. The fix, and a working demo for the AI / full-stack engineer (Copilot) role at SimplePDF. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Copilot speaks 23 languages. 29 of its strings only speak English.">
+<meta property="og:description" content="Copilot speaks 23 languages. 29 of its strings only speak English. The fix, and a working demo for the AI / full-stack engineer (Copilot) role at SimplePDF. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f8fa;--text:#0c1523;--muted:#3c4147;--line:#ebedf2;--primary:#3665e1;--onPrimary:#ffffff;--accent:#2a52ba;--radius:6px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/simplepdf/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/simplepdf/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="29 Copilot strings missing in all 22 locales · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Copilot speaks 23 languages. 29 of its strings only speak English. The fix, and a working demo for the AI / full-stack engineer (Copilot) role at SimplePDF. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → SimplePDF</span><span>AI / full-stack engineer (Copilot) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“I built SimplePDF to fight bureaucracy.”<cite>— <a href="https://simplepdf.com/" rel="noopener nofollow" target="_blank">Benjamin André-Micolon, simplepdf.com homepage, read 13 Dec 2026</a></cite></blockquote>
+<h1>Copilot speaks 23 languages. 29 of its strings only speak English.</h1>
+<p class="lede">On 13 Dec 2026 I compared the 23 locale files of SimplePDF Copilot (the MIT code in simplepdf-embed/copilot, commit 93d9fb5 of 12 Dec 2026). en.json has 236 keys. Each of the other 22 locales is missing the same 29, so i18next falls back to English for them. In Chrome, with ?lang=hi and ?lang=fr, the custom-instructions panel shows 7 English strings in a translated dialog. Below: the numbers, a tested check that lists the gaps and fails CI, and an in-browser version of it.</p>
+<div class="btns"><a class="btn" href="#demo">Try the demo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 13 Dec 2026</p><ul class="evidence"><li><div class="meta">13 Dec 2026 · copilot/src/locales, 23 i18next files, checked with locale_gap.py</div><div>en.json: 236 keys. ar, cs, da, de, el, es, et, fi, fr, he, hi, it, nl, no, pl, pt, ro, sv, tr, uk, vi, zh: each missing the same 29 keys (plural forms counted as one family). 0 placeholder problems once singular forms may spell the number out.</div><a href="https://github.com/SimplePDF/simplepdf-embed/tree/main/copilot/src/locales" rel="noopener nofollow" target="_blank">https://github.com/SimplePDF/simplepdf-embed/tree/main/copilot/src/locales</a></li><li><div class="meta">13 Dec 2026 · Rendered in Chrome: copilot.simplepdf.com/?lang=hi, Use your own AI, OpenAI, Advanced</div><div>The dialog title, provider note and buttons are in Hindi; Hide advanced, Append to default, Replace entirely, their two descriptions, View default prompt and 0 / 8192 characters are in English. Same 7 strings in English with ?lang=fr.</div><a href="https://copilot.simplepdf.com/?form=w9&amp;lang=hi&amp;show=model&amp;tab=chat" rel="noopener nofollow" target="_blank">https://copilot.simplepdf.com/?form=w9&amp;lang=hi&amp;show=model&amp;tab=chat</a></li><li><div class="meta">Read 13 Dec 2026 · i18n.ts</div><div>fallbackLng is DEFAULT_UI_LOCALE (&#x27;en&#x27;), so a missing key renders the English text instead of the key name: nothing breaks, which is why the gap is easy to miss.</div><a href="https://github.com/SimplePDF/simplepdf-embed/blob/main/copilot/src/lib/i18n.ts" rel="noopener nofollow" target="_blank">https://github.com/SimplePDF/simplepdf-embed/blob/main/copilot/src/lib/i18n.ts</a></li><li><div class="meta">Show HN, 2 May 2026 · Filling PDF forms with AI using client-side tool calling</div><div>The Copilot launch post on Hacker News (60 points).</div><a href="https://news.ycombinator.com/item?id=47984675" rel="noopener nofollow" target="_blank">https://news.ycombinator.com/item?id=47984675</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The newest features were added in English only.</h2><p>The 29 missing keys are the recent additions: the model picker&#x27;s custom-instructions and default-prompt views (17 keys), the Use your own AI label, two error messages, the Tax use case (2), and five form labels and two subtitles for the W-4, I-9, CERFA and pre-anesthesia demo forms. The older strings are translated in all 22 locales, so this is a process gap, not a translation-quality one.</p><p>Because i18next falls back to English, nothing looks broken in development and no test fails. A user who picked French or Hindi still meets an English settings panel the moment they open the advanced options.</p><p>Copilot is MIT code that customers fork into their own products, so a gap in the reference implementation gets copied into theirs.</p><div class="tablewrap"><table><thead><tr><th scope="col">Locale files</th><th scope="col">Keys</th><th scope="col">Missing</th><th scope="col">Shown in English</th></tr></thead><tbody><tr><td>en (source)</td><td>236</td><td>0</td><td>n/a</td></tr><tr><td>each of 22 others</td><td>210 to 224 (plural forms differ)</td><td>29</td><td>12% of the English keys</td></tr><tr><td>Total</td><td></td><td>638 missing entries</td><td>custom-instructions panel, 2 errors, 7 form labels and subtitles</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Fail CI when a new English key has no translation.</h2><p>locale_gap.py flattens each i18next file, compares it with en.json, treats plural families (_one, _few, _many, _other) as one key, checks that every {{placeholder}} survives translation, and exits 1 on any gap. With --todo it writes one JSON per locale holding exactly the English strings to translate, ready to hand to a translator or a model.</p><p>Run in the copilot CI next to the existing tests, a PR that adds a key to en.json without the other 22 files fails. I ran it on your locales folder at commit 93d9fb5; the output is below.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Find UI strings that a locale file is missing, so the app never falls back to English mid-screen.
+
+Works on i18next JSON catalogues (nested objects, {{placeholders}}, plural suffixes such as
+_one / _other / _few / _many). English is the source of truth.
+
+  python3 locale_gap.py src/locales                 # report, exit 1 if any locale has gaps
+  python3 locale_gap.py src/locales --todo out/     # also write out/&lt;code&gt;.todo.json with the English text to translate
+
+Checks per locale:
+  missing       an English key (or plural family) with no entry in the locale
+  placeholders  a translated string that drops or renames a {{placeholder}} the English string uses
+                (a _zero/_one/_two plural form may leave out {{count}})
+&quot;&quot;&quot;
+import json, os, re, sys
+
+PLURAL = re.compile(r&quot;_(zero|one|two|few|many|other)$&quot;)
+PH = re.compile(r&quot;\{\{\s*([\w.]+)\s*\}\}&quot;)
+
+
+def flatten(d, prefix=&quot;&quot;):
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.update(flatten(v, f&quot;{prefix}{k}.&quot;))
+        else:
+            out[f&quot;{prefix}{k}&quot;] = v
+    return out
+
+
+def family(key):
+    &quot;&quot;&quot;chat.newFieldsHint_one -&gt; chat.newFieldsHint (plural forms differ by language).&quot;&quot;&quot;
+    return PLURAL.sub(&quot;&quot;, key)
+
+
+def placeholders(s):
+    return set(PH.findall(s)) if isinstance(s, str) else set()
+
+
+def compare(en, other):
+    &quot;&quot;&quot;Return (missing keys, placeholder problems) for one locale against English.&quot;&quot;&quot;
+    have = set(other)
+    have_fam = {family(k) for k in other}
+    missing = []
+    for k in en:
+        if k in have:
+            continue
+        if PLURAL.search(k) and family(k) in have_fam:
+            continue  # e.g. Arabic has _few/_many instead of English _one/_other
+        missing.append(k)
+    bad = []
+    for k, v in other.items():
+        src = en.get(k)
+        if src is None and PLURAL.search(k):
+            src = en.get(family(k) + &quot;_other&quot;) or next((en[e] for e in en if family(e) == family(k)), None)
+        if src is None:
+            continue
+        need, got = placeholders(src), placeholders(v)
+        if re.search(r&quot;_(zero|one|two)$&quot;, k):
+            need.discard(&quot;count&quot;)  # &quot;one new field&quot; / &quot;no actions&quot; may spell the number out
+        if need - got:
+            bad.append((k, sorted(need - got)))
+    return missing, bad
+
+
+def load(path):
+    with open(path, encoding=&quot;utf-8&quot;) as f:
+        return flatten(json.load(f))
+
+
+def report(folder, source=&quot;en&quot;):
+    en = load(os.path.join(folder, f&quot;{source}.json&quot;))
+    rows = []
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(&quot;.json&quot;) or name == f&quot;{source}.json&quot;:
+            continue
+        code = name[:-5]
+        missing, bad = compare(en, load(os.path.join(folder, name)))
+        rows.append({&quot;locale&quot;: code, &quot;missing&quot;: missing, &quot;placeholders&quot;: bad})
+    return en, rows
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    folder = argv[0]
+    todo = argv[argv.index(&quot;--todo&quot;) + 1] if &quot;--todo&quot; in argv else None
+    en, rows = report(folder)
+    print(f&quot;English keys: {len(en)}&quot;)
+    gaps = 0
+    for r in rows:
+        n = len(r[&quot;missing&quot;])
+        gaps += n + len(r[&quot;placeholders&quot;])
+        print(f&quot;{r[&#x27;locale&#x27;]:&gt;3}  missing {n:&gt;3}  placeholder problems {len(r[&#x27;placeholders&#x27;])}&quot;)
+        if todo and n:
+            os.makedirs(todo, exist_ok=True)
+            with open(os.path.join(todo, f&quot;{r[&#x27;locale&#x27;]}.todo.json&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+                json.dump({k: en[k] for k in r[&quot;missing&quot;]}, f, ensure_ascii=False, indent=2)
+    common = set.intersection(*(set(r[&quot;missing&quot;]) for r in rows)) if rows else set()
+    print(f&quot;locales with gaps: {sum(1 for r in rows if r[&#x27;missing&#x27;])} of {len(rows)}; keys missing in every locale: {len(common)}&quot;)
+    return 1 if gaps else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv[1:]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_locale_gap.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests
+
+OK
+pass 5, fail 0
+
+$ python3 locale_gap.py simplepdf-embed/copilot/src/locales   # commit 93d9fb5, 13 Dec 2026
+English keys: 236
+ ar  missing  29  placeholder problems 0
+ cs  missing  29  placeholder problems 0
+ da  missing  29  placeholder problems 0
+ de  missing  29  placeholder problems 0
+  ... (17 more locales, each: missing  29  placeholder problems 0)
+ zh  missing  29  placeholder problems 0
+locales with gaps: 22 of 22; keys missing in every locale: 29
+$ echo $?
+1</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 locale_gap.py copilot/src/locales --todo /tmp/todo &amp;&amp; ls /tmp/todo   # 22 files, 29 strings each</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Check a locale before it ships</h2><p>Runs in your browser; nothing is sent anywhere. Paste en.json and one locale: it lists missing keys, dropped placeholders and the English text a user would see instead.</p><div class="demo"><div id="lg">
+<p><b>Which strings will fall back to English?</b> Paste the English catalogue and one locale (i18next JSON, nested or flat). The check runs in your browser: it lists every key the locale is missing, every translated string that drops a <code>{{placeholder}}</code>, and previews what a Hindi or French user would actually see. The English sample is eight keys from Copilot's en.json; the Hindi side is my own test input, with one placeholder slip planted on purpose.</p>
+<p><label for="lgEn">English (source)</label></p>
+<textarea id="lgEn" rows="9" spellcheck="false">{
+  "chat": {
+    "useYourOwnAI": "Use your own AI",
+    "modelPicker": {
+      "customInstructionsToggle": "Advanced: custom instructions",
+      "customInstructionsHide": "Hide advanced",
+      "customInstructionsModeAppend": "Append to default",
+      "customInstructionsModeReplace": "Replace entirely",
+      "customInstructionsViewDefault": "View default prompt",
+      "customInstructionsCharCount": "{{count}} / {{max}} characters"
+    },
+    "newFieldsHint_other": "{{count}} new fields added by the user"
+  }
+}</textarea>
+<p><label for="lgLoc">Locale to check</label></p>
+<textarea id="lgLoc" rows="7" spellcheck="false">{
+  "chat": {
+    "useYourOwnAI": "अपना खुद का AI लाएँ",
+    "modelPicker": {
+      "customInstructionsCharCount": "{{count}} अक्षर"
+    },
+    "newFieldsHint_one": "उपयोगकर्ता द्वारा नया फ़ील्ड जोड़ा गया",
+    "newFieldsHint_other": "उपयोगकर्ता द्वारा {{count}} नए फ़ील्ड जोड़े गए"
+  }
+}</textarea>
+<p style="margin-top:12px"><button id="lgGo" type="button">Check the locale</button></p>
+<p id="lgMsg" aria-live="polite"></p>
+<div style="overflow-x:auto"><table id="lgOut"><thead><tr><th scope="col">Key</th><th scope="col">Problem</th><th scope="col">What the user sees</th></tr></thead><tbody></tbody></table></div>
+<p style="color:var(--muted);font-size:15px">Plural forms count as one family: a locale with <code>_one</code>/<code>_few</code>/<code>_many</code> covers an English <code>_other</code>, and a <code>_zero</code>/<code>_one</code>/<code>_two</code> form may spell the number out instead of using <code>{{count}}</code>. Same rules as locale_gap.py above.</p>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var PL=/_(zero|one|two|few|many|other)$/, PH=/\{\{\s*([\w.]+)\s*\}\}/g;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+  function flat(o,p,out){out=out||{};p=p||"";for(var k in o){var v=o[k];if(v&&typeof v==="object")flat(v,p+k+".",out);else out[p+k]=v}return out}
+  function fam(k){return k.replace(PL,"")}
+  function ph(s){var r={},m;PH.lastIndex=0;while((m=PH.exec(String(s))))r[m[1]]=1;return r}
+  function run(){
+    var en,lo;
+    try{en=flat(JSON.parse($("lgEn").value))}catch(e){$("lgMsg").textContent="English JSON does not parse: "+e.message;return}
+    try{lo=flat(JSON.parse($("lgLoc").value))}catch(e){$("lgMsg").textContent="Locale JSON does not parse: "+e.message;return}
+    var fams={},rows="",miss=0,bad=0,k;
+    for(k in lo)fams[fam(k)]=1;
+    for(k in en){
+      if(k in lo)continue;
+      if(PL.test(k)&&fams[fam(k)])continue;
+      miss++;rows+="<tr><td><code>"+esc(k)+"</code></td><td>Missing</td><td>"+esc(en[k])+" <i>(English fallback)</i></td></tr>";
+    }
+    for(k in lo){
+      var src=k in en?en[k]:(PL.test(k)?en[fam(k)+"_other"]:undefined);
+      if(src===undefined)continue;
+      var need=ph(src),got=ph(lo[k]),lost=[];
+      if(/_(zero|one|two)$/.test(k))delete need.count;
+      for(var n in need)if(!got[n])lost.push(n);
+      if(lost.length){bad++;rows+="<tr><td><code>"+esc(k)+"</code></td><td>Drops {{"+esc(lost.join("}}, {{"))+"}}</td><td>"+esc(lo[k])+"</td></tr>"}
+    }
+    var total=Object.keys(en).length;
+    $("lgOut").querySelector("tbody").innerHTML=rows||"<tr><td colspan=\"3\">No gaps: every English key is translated and every placeholder is kept.</td></tr>";
+    $("lgMsg").textContent=total+" English keys. "+miss+" missing ("+Math.round(100*miss/Math.max(total,1))+"% shown in English), "+bad+" placeholder problem"+(bad===1?"":"s")+".";
+  }
+  $("lgGo").addEventListener("click",run);
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI / full-stack engineer (Copilot) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer from Mumbai.</p><div class="cards"><div class="card"><h3>Voice input in more than English</h3><p>Copilot takes dictation through its speech-to-text panel. I built local voice prototypes with streaming Whisper, Qwen and Kokoro, and an on-device speech-to-speech system for English, Hindi and Gujarati.</p></div><div class="card"><h3>Scanned forms that need OCR</h3><p>Your demo includes a scanned MNDA. My NyayaLens pipelines combine PaddleOCR, Tesseract and OpenCV with deterministic checks, and keep confidence and image-region evidence for human review.</p></div><div class="card"><h3>An assistant that drives the editor with tools</h3><p>In Human Graph I connected speech recognition and LLM planning to browser and file workflows, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>A React and TypeScript product</h3><p>React, Next.js and TypeScript on the front, FastAPI behind it. At Taiuo Tech I built AI web and mobile workflows for multiple US clients, including Expo / React Native.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>Remote from Mumbai. IST is 4.5 hours ahead of Amsterdam in winter, so my afternoon covers your morning and midday, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want every new Copilot string checked in 22 languages before it ships?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits SimplePDF.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI / full-stack engineer (Copilot)%20at%20SimplePDF">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_SimplePDF_AI_Full_Stack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 13 Dec 2026. Not affiliated with SimplePDF. Colours and type follow <a href="https://cdn.simplepdf.com/simple-pdf/production/assets/vendor-CMagOc6-.css" rel="noopener nofollow">SimplePDF’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
