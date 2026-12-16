@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheWhisper streaming trims at the wrong word · a job sample by Kanishk Thakar</title>
+<meta name="description" content="TheWhisper&#x27;s streaming cut ignores the longest pause. The fix, and a working demo for the AI Engineer, streaming speech and on-device inference role at TheStage AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="TheWhisper&#x27;s streaming cut ignores the longest pause.">
+<meta property="og:description" content="TheWhisper&#x27;s streaming cut ignores the longest pause. The fix, and a working demo for the AI Engineer, streaming speech and on-device inference role at TheStage AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton:wght@400;500;600;700&amp;family=Lexend:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#000000;--surface:#111111;--text:#FFFFFF;--muted:#999999;--line:#333333;--primary:#FBCB0A;--onPrimary:#000000;--accent:#950101;--radius:6px;--display:'Anton';--body:'Lexend';--mono:'JetBrains Mono';--dw:400;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/thestage-ai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/thestage-ai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TheWhisper streaming trims at the wrong word · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="TheWhisper&#x27;s streaming cut ignores the longest pause. The fix, and a working demo for the AI Engineer, streaming speech and on-device inference role at TheStage AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → TheStage AI</span><span>AI Engineer, streaming speech and on-device inference · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“It is optimized for low-latency, low power usage, and scalable streaming transcription.”<cite>— <a href="https://github.com/TheStageAI/TheWhisper" rel="noopener nofollow" target="_blank">TheWhisper README, main @ 90e507d, read 16 Dec 2026</a></cite></blockquote>
+<h1>TheWhisper&#x27;s streaming cut ignores the longest pause.</h1>
+<p class="lede">On 16 Dec 2026 I read StreamingPipeline._get_truncation_time in TheWhisper (main @ 90e507d, 11 Dec 2026), the function that decides where the NVIDIA and remote-API streaming paths cut the audio buffer and commit words. Word times there are absolute, but the pause before the first word is measured from 0.0. After the first trim that &quot;pause&quot; is the whole stream so far, so it always wins, its index is -1, the &gt;= 0 check throws it away, and the cut falls to the second-to-last word. Separately, `if last_end_of_sentence_index:` treats index 0 as not found. I ran your function verbatim next to a fix: in 300 random later windows it cut at the second-to-last word 300 times. Below: the fix, 15 tests and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the cut point</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · streaming_pipeline.py, lines 949-1001</div><div>prev_word_end = 0.0; if word[&#x27;start&#x27;] - prev_word_end &gt;= max_pause_duration: max_pause_index = i - 1 ... elif max_pause_index is not None and max_pause_index &gt;= 0 and need_to_trim. Also: if last_end_of_sentence_index: / elif last_comma_index:</div><a href="https://github.com/TheStageAI/TheWhisper/blob/90e507d2478caf446acf0fb3def66a0d3f765feb/thestage_speechkit/streaming/streaming_pipeline.py#L949-L1001" rel="noopener nofollow" target="_blank">https://github.com/TheStageAI/TheWhisper/blob/90e507d2478caf446acf0fb3def66a0d3f765feb/thestage_speechkit/streaming/streaming_pipeline.py#L949-L1001</a></li><li><div class="meta">16 Dec 2026 · word times are absolute</div><div>LocalWhisperBackend.transcribe: &quot;start&quot;: token[&quot;timestamp&quot;][0] + buffer_start_time; _trim_audio_buffer moves buffer_start_time forward to the cut.</div><a href="https://github.com/TheStageAI/TheWhisper/blob/90e507d2478caf446acf0fb3def66a0d3f765feb/thestage_speechkit/streaming/streaming_pipeline.py#L385-L440" rel="noopener nofollow" target="_blank">https://github.com/TheStageAI/TheWhisper/blob/90e507d2478caf446acf0fb3def66a0d3f765feb/thestage_speechkit/streaming/streaming_pipeline.py#L385-L440</a></li><li><div class="meta">16 Dec 2026 · who calls it</div><div>process_new_chunk() calls it when the buffer passes (window_size - min_process_chunk_s) seconds, unless the Apple SDK session is active (that path returns early).</div><a href="https://github.com/TheStageAI/TheWhisper/blob/90e507d2478caf446acf0fb3def66a0d3f765feb/thestage_speechkit/streaming/streaming_pipeline.py#L801-L887" rel="noopener nofollow" target="_blank">https://github.com/TheStageAI/TheWhisper/blob/90e507d2478caf446acf0fb3def66a0d3f765feb/thestage_speechkit/streaming/streaming_pipeline.py#L801-L887</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">After the first trim, the pause rule never fires.</h2><p>The streaming design is sound: commit words only up to a stable point, prefer a sentence end, then a phrase end, then the longest pause, and keep a 2-second margin from the live edge. Two details stop the last three rules working as written.</p><p>I copied lines 949-1001 unchanged into upstream_snapshot.py and ran them on word lists shaped like the pipeline&#x27;s (absolute times). Your function is not changed by the test; the table shows what it returns.</p><div class="tablewrap"><table><thead><tr><th scope="col">Buffer</th><th scope="col">_get_truncation_time today</th><th scope="col">truncation.py</th></tr></thead><tbody><tr><td>Starts at 30.0 s, 1.2 s pause after &quot;servers&quot;, no punctuation</td><td>34.2 s, end of the second-to-last word</td><td>31.6 s, at the pause</td></tr><tr><td>&quot;okay.&quot; is word 1 (index 0)</td><td>41.9 s, sentence end skipped</td><td>40.4 s, after &quot;okay.&quot;</td></tr><tr><td>&quot;well,&quot; is word 1</td><td>51.0 s, phrase end skipped</td><td>50.3 s, after &quot;well,&quot;</td></tr><tr><td>300 random later windows, no punctuation</td><td>second-to-last word in 300 of 300</td><td>longest pause</td></tr><tr><td>300 random first windows (buffer at 0.0)</td><td>same cut</td><td>same cut</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Measure the first gap from the buffer, test indexes with is not None.</h2><p>truncation.py keeps the same order of rules and the same 2-second margin. It starts the gap count at buffer_start_time and only considers gaps between two words, and it checks the sentence and phrase indexes with `is not None` so word 1 counts. as_method() is a drop-in body for StreamingPipeline._get_truncation_time(self, final_words, need_to_trim).</p><p>The tests run your function and the fix on the same inputs. On first windows they agree in all 300 random cases, so the change only moves cuts where the old rule could not apply. A last test re-reads the repo file to prove the snapshot is still verbatim.</p>
+<pre><code>&quot;&quot;&quot;Where to cut the streaming buffer: a drop-in for StreamingPipeline._get_truncation_time.
+
+TheWhisper main @ 90e507d (11 Dec 2026), thestage_speechkit/streaming/streaming_pipeline.py,
+used by the NVIDIA and remote-API streaming paths. Word times there are absolute
+(token timestamp + buffer_start_time). Two things in _get_truncation_time:
+
+1. `if last_end_of_sentence_index:` and `elif last_comma_index:` treat index 0 as &quot;not found&quot;,
+   so a sentence or phrase that ends on the first word of the buffer is skipped.
+2. The pause before the first word is measured from 0.0 (`prev_word_end = 0.0`), not from the
+   start of the buffer. Word times are absolute, so after the first trim that &quot;pause&quot; is the
+   whole stream so far, it always wins, max_pause_index becomes -1, the `&gt;= 0` check rejects it,
+   and the cut falls through to the end of the second-to-last word instead of the longest
+   real pause.
+
+truncation_time() keeps the same priority (sentence end, then phrase end, then longest pause,
+then fallbacks) and the same 2-second safety margin, with both fixed.
+&quot;&quot;&quot;
+from typing import Any, Dict, List, Optional
+
+SENTENCE_END = (&#x27;.&#x27;, &#x27;?&#x27;, &#x27;!&#x27;)
+PHRASE_END = (&#x27;,&#x27;, &#x27;;&#x27;, &#x27;:&#x27;)
+
+
+def truncation_time(words: List[Dict[str, Any]], current_time: float, buffer_start_time: float,
+                    min_process_chunk_s: float = 0.5, need_to_trim: bool = True,
+                    margin_s: float = 2.0) -&gt; Optional[float]:
+    last_sentence = last_phrase = best_pause = None
+    best_pause_len = 0.0
+    prev_end = buffer_start_time                      # fix 2: measure from the buffer start
+    for i, w in enumerate(words):
+        text = w[&#x27;text&#x27;].strip()
+        settled = w[&#x27;end&#x27;] &lt; current_time - margin_s
+        if settled and text.endswith(SENTENCE_END):
+            last_sentence = i
+        if settled and text.endswith(PHRASE_END):
+            last_phrase = i
+        gap = w[&#x27;start&#x27;] - prev_end
+        if i &gt; 0 and gap &gt;= best_pause_len:           # a pause sits between two words
+            best_pause_len, best_pause = gap, i - 1
+        prev_end = w[&#x27;end&#x27;]
+
+    if last_sentence is not None:                      # fix 1: index 0 counts
+        return words[last_sentence][&#x27;end&#x27;]
+    if last_phrase is not None:
+        return words[last_phrase][&#x27;end&#x27;]
+    if not need_to_trim:
+        return None
+    if best_pause is not None:
+        return words[best_pause][&#x27;end&#x27;]
+    if len(words) &gt;= 2:
+        return words[-2][&#x27;end&#x27;]
+    if len(words) == 1:
+        return words[0][&#x27;end&#x27;]
+    return current_time - min_process_chunk_s * 2
+
+
+def as_method(self, final_words, need_to_trim: bool = True):
+    &quot;&quot;&quot;Drop-in body for StreamingPipeline._get_truncation_time(self, final_words, need_to_trim).&quot;&quot;&quot;
+    return truncation_time(final_words, self.current_time, self.buffer_start_time,
+                           self.min_process_chunk_s, need_to_trim)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS A today: pause before the first word counts from 0.0, so the cut is the second-to-last word  cut at 34.2
+PASS A fixed: cut at the real 1.2 s pause, after &quot;servers&quot;  cut at 31.6
+PASS B today: &quot;okay.&quot; at index 0 is ignored  cut at 41.9
+PASS B fixed: cut right after &quot;okay.&quot;  cut at 40.4
+PASS C today: &quot;well,&quot; at index 0 is ignored  cut at 51.0
+PASS C fixed: cut right after &quot;well,&quot;  cut at 50.3
+PASS D sentence end at index 2: both cut after &quot;sentence.&quot;
+PASS E sentence inside the last 2 s is skipped, both use the same fallback
+PASS F need_to_trim=False and no punctuation: both None
+PASS G empty word list: both fall back to now - 2 * min chunk
+PASS H one word: both cut after it
+PASS I 300 random first-window cases give the same cut  300/300
+PASS J later windows, no punctuation: today cuts at the second-to-last word every time  300/300
+PASS K as_method(self, final_words) matches truncation_time()
+PASS L upstream_snapshot.py matches the repo lines 949-1001
+
+pass 15, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>TW_REPO=/path/to/TheWhisper python3 test_truncation.py
+# pass 15, fail 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Edit the buffer, watch both cut points.</h2><p>Runs in your browser with JavaScript ports of both functions; the tests above run the Python originals.</p><div class="demo"><div id="ts">
+<p><label for="tsW"><b>Words in the buffer</b>, one per line: text, start, end (seconds, absolute, as the pipeline stores them).</label></p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px">
+<button type="button" data-k="pause">Later window, one long pause</button>
+<button type="button" data-k="okay">Sentence ends on word 1</button>
+<button type="button" data-k="comma">Comma on word 1</button>
+<button type="button" data-k="first">First window (both agree)</button>
+</p>
+<textarea id="tsW" rows="9" style="width:100%;font-family:var(--mono);font-size:12px"></textarea>
+<p><label>buffer_start_time <input id="tsS" type="number" step="0.1" style="width:90px"></label>
+<label style="margin-left:12px">current_time <input id="tsN" type="number" step="0.1" style="width:90px"></label></p>
+<table><thead><tr><th>Rule</th><th>Cut at</th><th>Committed text</th></tr></thead><tbody>
+<tr><td>Today (_get_truncation_time)</td><td id="tsUp"></td><td id="tsUpT"></td></tr>
+<tr><td>truncation.py</td><td id="tsFx"></td><td id="tsFxT"></td></tr>
+</tbody></table>
+</div>
+<script>
+// JS ports of both functions for this demo only; the tests run the Python originals.
+function upstream(words, now, minChunk, need){
+  var lastS=null,lastC=null,maxIdx=null,maxP=0,prev=0,i,w,t;
+  for(i=0;i<words.length;i++){ w=words[i]; t=w.text.trim();
+    if(/[.?!]$/.test(t) && w.end < now-2) lastS=i;
+    if(/[,;:]$/.test(t) && w.end < now-2) lastC=i;
+    if(w.start-prev >= maxP){ maxP=w.start-prev; maxIdx=i-1; }
+    prev=w.end; }
+  if(lastS) return words[lastS].end;           // index 0 is falsy, as in Python
+  if(lastC) return words[lastC].end;
+  if(maxIdx!==null && maxIdx>=0 && need) return words[maxIdx].end;
+  if(words.length>=2 && need) return words[words.length-2].end;
+  if(words.length===1 && need) return words[0].end;
+  if(need) return now-minChunk*2;
+  return null;
+}
+function fixedCut(words, now, start, minChunk, need){
+  var lastS=null,lastC=null,best=null,bestLen=0,prev=start,i,w,t,gap;
+  for(i=0;i<words.length;i++){ w=words[i]; t=w.text.trim(); var settled=w.end < now-2;
+    if(settled && /[.?!]$/.test(t)) lastS=i;
+    if(settled && /[,;:]$/.test(t)) lastC=i;
+    gap=w.start-prev; if(i>0 && gap>=bestLen){ bestLen=gap; best=i-1; }
+    prev=w.end; }
+  if(lastS!==null) return words[lastS].end;
+  if(lastC!==null) return words[lastC].end;
+  if(!need) return null;
+  if(best!==null) return words[best].end;
+  if(words.length>=2) return words[words.length-2].end;
+  if(words.length===1) return words[0].end;
+  return now-minChunk*2;
+}
+(function(){
+  var EX={"pause": {"start": 30.0, "now": 38.0, "words": "so 30.1 30.3\nwe 30.3 30.5\nmoved 30.5 30.9\nthe 30.9 31.0\nservers 31.0 31.6\nthen 32.8 33.0\nwe 33.0 33.1\ntested 33.1 33.6\nlatency 33.6 34.2\nagain 34.2 34.6"}, "okay": {"start": 40.0, "now": 46.0, "words": "okay. 40.0 40.4\nso 40.6 40.8\nthe 40.8 40.9\nnext 40.9 41.2\npart 41.2 41.5\nis 41.5 41.6\nabout 41.6 41.9\nmemory 41.9 42.4"}, "comma": {"start": 50.0, "now": 55.0, "words": "well, 50.0 50.3\ni 50.5 50.6\nthink 50.6 50.9\nit 50.9 51.0\nworks 51.0 51.4"}, "first": {"start": 0.0, "now": 6.0, "words": "first. 0.0 0.5\nsecond 0.6 1.0\nsentence. 1.0 1.6\ntail 1.7 2.0"}};
+  var W=document.getElementById('tsW'),S=document.getElementById('tsS'),N=document.getElementById('tsN');
+  function parse(){ return W.value.split('\n').map(function(l){var p=l.trim().split(/\s+/);return p.length===3?{text:' '+p[0],start:+p[1],end:+p[2]}:null;}).filter(function(x){return x&&!isNaN(x.start)&&!isNaN(x.end);}); }
+  function said(words,cut){ return words.filter(function(w){return w.start<cut;}).map(function(w){return w.text.trim();}).join(' ')||'(nothing)'; }
+  function run(){ var w=parse(), now=+N.value, st=+S.value;
+    var a=upstream(w,now,0.5,true), b=fixedCut(w,now,st,0.5,true);
+    document.getElementById('tsUp').textContent=a===null?'none':a.toFixed(2)+' s';
+    document.getElementById('tsFx').textContent=b===null?'none':b.toFixed(2)+' s';
+    document.getElementById('tsUpT').textContent=a===null?'':said(w,a);
+    document.getElementById('tsFxT').textContent=b===null?'':said(w,b); }
+  [W,S,N].forEach(function(e){e.addEventListener('input',run);});
+  Array.prototype.forEach.call(document.querySelectorAll('#ts button[data-k]'),function(btn){
+    btn.addEventListener('click',function(){var e=EX[btn.getAttribute('data-k')];W.value=e.words;S.value=e.start;N.value=e.now;run();});
+  });
+  var e=EX.pause; W.value=e.words;S.value=e.start;N.value=e.now; run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer, streaming speech and on-device inference · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI engineer in Mumbai who builds streaming speech systems.</p><div class="cards"><div class="card"><h3>Streaming Whisper with turn detection</h3><p>I built local voice prototypes on streaming Whisper, Qwen and Kokoro with interruption handling, turn detection and conversational memory: the same buffer-and-commit problem as StreamingPipeline.</p></div><div class="card"><h3>On-device speech on Apple Silicon</h3><p>Soul Yatri Voice is my on-device speech-to-speech system on MLX for English, Hindi and Gujarati, with automatic language routing and 24 kHz PCM streaming.</p></div><div class="card"><h3>Fine-tuning speech models</h3><p>In my Expressive Multilingual Voice Lab I trained a rank-8 LoRA adapter with PEFT for 500 optimizer steps.</p></div><div class="card"><h3>Models in shipped products</h3><p>At Taiuo Tech I ran local vision models behind FastAPI, Next.js and Expo / React Native apps for US clients, with quality gates and response validation.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Codex daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this in streaming_pipeline.py, with tests in tests/, this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer, streaming speech and on-device inference%20at%20TheStage AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_TheStage_AI_AI_Engineer_Streaming_Speech.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with TheStage AI. Colours and type follow <a href="https://thestage.ai/about" rel="noopener nofollow">TheStage AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
