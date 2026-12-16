@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alia&#x27;s GitHub Action reads one page of each PR list · a job sample by Kanishk Thakar</title>
+<meta name="description" content="On a long pull request, Alia reads the first 100 comments and misses the newest. The fix, and a working demo for the AI and Full-Stack Engineer (GitHub Action and agents) role at Alia. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3F1E5">
+<meta property="og:title" content="On a long pull request, Alia reads the first 100 comments and misses the newest.">
+<meta property="og:description" content="On a long pull request, Alia reads the first 100 comments and misses the newest. The fix, and a working demo for the AI and Full-Stack Engineer (GitHub Action and agents) role at Alia. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#F3F1E5;--surface:#FFFFFF;--text:#1D1D1D;--muted:#5E5D57;--line:#D8D4BB;--primary:#845CE0;--onPrimary:#FFFFFF;--accent:#845CE0;--radius:6px;--display:'Inter';--body:'Inter';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/alia/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/alia/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Alia&#x27;s GitHub Action reads one page of each PR list · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="On a long pull request, Alia reads the first 100 comments and misses the newest. The fix, and a working demo for the AI and Full-Stack Engineer (GitHub Action and agents) role at Alia. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Alia</span><span>AI and Full-Stack Engineer (GitHub Action and agents) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Alia bridges silos, brings the right people together, and keeps work moving.”<cite>— <a href="https://usealia.com/" rel="noopener nofollow" target="_blank">usealia.com homepage, read 16 Dec 2026</a></cite></blockquote>
+<h1>On a long pull request, Alia reads the first 100 comments and misses the newest.</h1>
+<p class="lede">On 16 Dec 2026 I read the public source of Alia&#x27;s GitHub Action (Prosieve-Inc/alia-action). Each PR list it hands to Claude, the changed files, commits, conversation comments, inline review comments and reviews, comes from a single GitHub API request with per_page: 100. GitHub never returns more than 100 items in one page, so a PR with 140 changed files or 130 comments is analysed on the first 100, and the newest comments, where a slipped promise usually shows up, are the ones left out. Below: a tested helper that reads every page and says when GitHub&#x27;s own limits were hit, a fix for push analysis on repos whose default branch is not main, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try a big pull request</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · src/github/data-fetcher.ts</div><div>fetchFiles, fetchCommits and fetchComments each call the API once with per_page: 100 (lines 77, 97, 115, 146, 168) and return that page. No page parameter, no octokit.paginate.</div><a href="https://github.com/Prosieve-Inc/alia-action/blob/main/src/github/data-fetcher.ts" rel="noopener nofollow" target="_blank">https://github.com/Prosieve-Inc/alia-action/blob/main/src/github/data-fetcher.ts</a></li><li><div class="meta">16 Dec 2026 · src/events/pull-request-opened.ts</div><div>The PR handler passes those lists straight into runClaudeAnalysis(&quot;pr&quot;, context), so the analysis never learns the lists were cut.</div><a href="https://github.com/Prosieve-Inc/alia-action/blob/main/src/events/pull-request-opened.ts" rel="noopener nofollow" target="_blank">https://github.com/Prosieve-Inc/alia-action/blob/main/src/events/pull-request-opened.ts</a></li><li><div class="meta">16 Dec 2026 · src/events/push.ts</div><div>if (payload.ref !== &quot;refs/heads/main&quot;) ... Ignoring push to non-main branch. A repo whose default branch is master or trunk never gets push analysis.</div><a href="https://github.com/Prosieve-Inc/alia-action/blob/main/src/events/push.ts" rel="noopener nofollow" target="_blank">https://github.com/Prosieve-Inc/alia-action/blob/main/src/events/push.ts</a></li><li><div class="meta">16 Dec 2026 · GitHub REST docs, pull requests</div><div>&quot;The number of results per page (max 100).&quot; List PR commits: at most 250. List PR files: at most 3000.</div><a href="https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28" rel="noopener nofollow" target="_blank">https://docs.github.com/en/rest/pulls/pulls?apiVersion=2022-11-28</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One page per list, and the cut is silent.</h2><p>The action is careful in the places that matter for trust: code stays on the runner, the agent has no write tools, the RTK installer is pinned by commit and hash, and merged PRs skip the duplicate push run. The gap is in how much of the PR it reads.</p><p>GitHub sorts issue comments oldest first, so on a busy PR the single page holds the opening discussion and drops the latest replies. For a product whose job is to notice that a promise and the work have drifted apart, those replies are often the signal. The table shows what a few PR shapes look like today.</p><div class="tablewrap"><table><thead><tr><th scope="col">Pull request</th><th scope="col">What the analysis gets today</th><th scope="col">With readAll()</th></tr></thead><tbody><tr><td>12 files, 9 comments</td><td>everything</td><td>everything</td></tr><tr><td>140 files, 130 comments</td><td>files 1-100, comments 1-100 (newest 30 dropped)</td><td>all 140 files, all 130 comments</td></tr><tr><td>900 files, 320 commits, 220 review comments</td><td>100 files, 100 commits, 100 review comments</td><td>900 files; 250 commits (GitHub&#x27;s ceiling) with a note; 220 review comments</td></tr><tr><td>push to master on a master repo</td><td>ignored as a non-main branch</td><td>analysed</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Read every page, and say when GitHub stops.</h2><p>pr_context.js has readAll(), which uses octokit.paginate when the client has it and a plain page loop otherwise, and fetchPrContext(), which reads all five lists in parallel and adds a note when the 250-commit or 3000-file ceiling is reached, so the prompt can say the PR was larger than what it saw. isDefaultBranchPush() compares the ref with payload.repository.default_branch instead of the literal main.</p><p>It is a sketch written from the public README and source, not a patch to your repo (your licence reserves modification). The tests run against a fake Octokit that pages the way GitHub does: 19 tests in Node 22.</p>
+<pre><code>// Full pull-request context for Alia&#x27;s GitHub Action.
+//
+// github.com/Prosieve-Inc/alia-action, src/github/data-fetcher.ts (read 16 Dec 2026):
+// fetchFiles, fetchCommits and fetchComments each make ONE request with per_page: 100.
+// GitHub returns at most 100 items per page, so a PR with 140 changed files, or a thread
+// with 130 comments, reaches Claude with the first 100 only, and nothing says it was cut.
+// For comments the first page is the OLDEST, so the newest discussion is what gets lost.
+//
+// readAll() follows every page (octokit.paginate when present, else a page loop) and
+// reports when GitHub&#x27;s own ceilings were hit (250 commits, 3000 files per PR).
+// Works in Node and the browser (module.exports at the bottom); no dependencies.
+
+const CEILING = { commits: 250, files: 3000 } // GitHub REST docs, pulls endpoints
+
+async function readAll(octokit, method, params) {
+  if (typeof octokit.paginate === &#x27;function&#x27;) {
+    return octokit.paginate(method, { ...params, per_page: 100 })
+  }
+  const out = []
+  for (let page = 1; ; page++) {
+    const { data } = await method({ ...params, per_page: 100, page })
+    out.push(...data)
+    if (data.length &lt; 100) return out
+  }
+}
+
+async function fetchPrContext(octokit, owner, repo, pull_number) {
+  const p = { owner, repo, pull_number }
+  const [files, commits, issueComments, reviewComments, reviews] = await Promise.all([
+    readAll(octokit, octokit.rest.pulls.listFiles, p),
+    readAll(octokit, octokit.rest.pulls.listCommits, p),
+    readAll(octokit, octokit.rest.issues.listComments, { owner, repo, issue_number: pull_number }),
+    readAll(octokit, octokit.rest.pulls.listReviewComments, p),
+    readAll(octokit, octokit.rest.pulls.listReviews, p),
+  ])
+  const notes = []
+  if (commits.length &gt;= CEILING.commits) notes.push(`GitHub lists at most ${CEILING.commits} commits per PR; older commits are not included.`)
+  if (files.length &gt;= CEILING.files) notes.push(`GitHub lists at most ${CEILING.files} files per PR; the rest are not included.`)
+  return { files, commits, issueComments, reviewComments, reviews: reviews.filter((r) =&gt; r.body), notes }
+}
+
+// The push handler only accepts refs/heads/main. Repos whose default branch is master,
+// trunk or develop never get push analysis. The push payload already names the default branch.
+function isDefaultBranchPush(payload) {
+  const def = payload &amp;&amp; payload.repository &amp;&amp; payload.repository.default_branch
+  return Boolean(def) &amp;&amp; payload.ref === `refs/heads/${def}`
+}
+
+if (typeof module !== &#x27;undefined&#x27;) module.exports = { readAll, fetchPrContext, isDefaultBranchPush, CEILING }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS today: a 140-file PR reaches the analysis with 100 files
+PASS readAll: the same PR gives all 140 files
+PASS today: comment 101-130 (the newest) are dropped
+PASS readAll: the newest comment (130) is included
+PASS readAll: exactly 100 items takes 2 requests and returns 100
+PASS readAll: small PR still one request
+PASS readAll: empty list
+PASS readAll: uses octokit.paginate when present
+PASS fetchPrContext: 260 commits stop at the 250 ceiling and say so
+PASS fetchPrContext: 3200 files stop at the 3000 ceiling and say so
+PASS fetchPrContext: big PR, every list complete, no notes
+PASS fetchPrContext: reviews with an empty body are dropped, as today
+PASS push to main on a main repo: analysed
+PASS push to master on a master repo: analysed (today: ignored)
+PASS push to trunk on a trunk repo: analysed (today: ignored)
+PASS push to a feature branch: ignored
+PASS push to main when default is develop: ignored
+PASS tag push refs/tags/main: ignored
+PASS missing repository: ignored, no throw
+
+pass 19, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_pr_context.js
+# pass 19, fail 0
+# in data-fetcher.ts: return octokit.paginate(octokit.rest.pulls.listFiles, { owner, repo, pull_number, per_page: 100 })</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Size a pull request, see what gets read.</h2><p>Runs in your browser against a fake GitHub API that returns 100 items per page. Nothing is sent anywhere.</p><div class="demo"><div id="al">
+<p><b>A pull request</b>: set how big it is. Nothing is sent anywhere: a fake GitHub API in this page answers 100 items per page, as the real one does.</p>
+<p style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<label>Changed files<input id="alF" type="number" min="0" value="140"></label>
+<label>Commits<input id="alC" type="number" min="0" value="60"></label>
+<label>Conversation comments<input id="alM" type="number" min="0" value="130"></label>
+<label>Inline review comments<input id="alR" type="number" min="0" value="45"></label>
+</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" data-p="12,4,9,3">Small PR</button>
+<button type="button" data-p="140,60,130,45">Long-running PR</button>
+<button type="button" data-p="900,320,40,220">Monorepo migration</button>
+</p>
+<table><thead><tr><th>Read by the analysis</th><th>Today (one page)</th><th>readAll()</th></tr></thead><tbody id="alOut"></tbody></table>
+<p id="alNote" style="font-family:var(--mono);font-size:14px"></p>
+<p style="margin-top:20px"><label for="alB"><b>Push check</b>: repository default branch</label></p>
+<p style="display:flex;gap:8px;flex-wrap:wrap"><input id="alB" value="master" style="max-width:220px"><span id="alBOut" style="align-self:center"></span></p>
+</div>
+<script>
+function fakeList(total, cap, label){
+  return async function(p){
+    var n=Math.min(total,cap), size=Math.min(p.per_page||30,100), start=((p.page||1)-1)*size, data=[];
+    for(var i=start;i<Math.min(start+size,n);i++) data.push(label+' '+(i+1));
+    return {data:data};
+  };
+}
+async function onePage(method, params){ return (await method(Object.assign({}, params, {per_page:100}))).data; }
+async function readAll(method, params){
+  var out=[];
+  for(var page=1;;page++){
+    var r=await method(Object.assign({}, params, {per_page:100, page:page}));
+    out.push.apply(out, r.data);
+    if(r.data.length<100) return out;
+  }
+}
+function isDefaultBranchPush(payload){
+  var def=payload&&payload.repository&&payload.repository.default_branch;
+  return Boolean(def)&&payload.ref==='refs/heads/'+def;
+}
+(function(){
+  var ids=['alF','alC','alM','alR'];
+  async function run(){
+    var v=ids.map(function(id){return Math.max(0,parseInt(document.getElementById(id).value||'0',10)||0);});
+    var rows=[['Changed files',fakeList(v[0],3000,'file')],['Commits',fakeList(v[1],250,'commit')],['Conversation comments',fakeList(v[2],Infinity,'comment')],['Inline review comments',fakeList(v[3],Infinity,'review comment')]];
+    var html='', lost=[];
+    for(var i=0;i<rows.length;i++){
+      var a=await onePage(rows[i][1],{}), b=await readAll(rows[i][1],{});
+      var miss=b.length-a.length;
+      if(miss>0) lost.push(rows[i][0].toLowerCase()+': '+b[a.length]+' to '+b[b.length-1]);
+      html+='<tr><td>'+rows[i][0]+'</td><td>'+a.length+(miss>0?' <b>('+miss+' never seen)</b>':'')+'</td><td class="pass">'+b.length+'</td></tr>';
+    }
+    if(v[1]>250) lost.push('GitHub itself lists only 250 commits per PR, so readAll() returns 250 and adds a note saying so');
+    document.getElementById('alOut').innerHTML=html;
+    document.getElementById('alNote').textContent=lost.length?'Dropped today: '+lost.join('; ')+'.':'This PR fits in one page; both read everything.';
+  }
+  function branch(){
+    var d=document.getElementById('alB').value.trim();
+    var today=('refs/heads/'+d)==='refs/heads/main';
+    var fixed=isDefaultBranchPush({ref:'refs/heads/'+d, repository:{default_branch:d}});
+    document.getElementById('alBOut').textContent='A push to '+(d||'(empty)')+': today '+(today?'analysed':'ignored ("non-main branch")')+'; isDefaultBranchPush() '+(fixed?'analysed':'ignored');
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+  Array.prototype.forEach.call(document.querySelectorAll('#al button[data-p]'),function(b){
+    b.addEventListener('click',function(){var p=b.getAttribute('data-p').split(',');ids.forEach(function(id,i){document.getElementById(id).value=p[i];});run();});
+  });
+  document.getElementById('alB').addEventListener('input',branch);
+  run(); branch();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI and Full-Stack Engineer (GitHub Action and agents) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai who builds agents that read real work and act on it.</p><div class="cards"><div class="card"><h3>Agents that act, with approvals</h3><p>Human Graph connects speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Validation before the next step</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native with photo-quality gates and structured response validation for projects for multiple US clients.</p></div><div class="card"><h3>TypeScript and Node, daily</h3><p>Python, TypeScript and JavaScript; React, Next.js and Node.js; Git and Docker. The fix on this page is plain Node with tests, the shape your action already uses.</p></div><div class="card"><h3>Operations seen from the inside</h3><p>I ran operations control and commercial execution as Head of Operations at Go Shoonya, and I run finance, operations and partnerships at Soul Yatri as Co-Founder and CFO.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Codex daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want full-PR reads in alia-action this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI and Full-Stack Engineer (GitHub Action and agents)%20at%20Alia">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Alia_AI_and_Full_Stack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Alia. Colours and type follow <a href="https://usealia.com/" rel="noopener nofollow">Alia’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
