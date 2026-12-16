@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>land-action&#x27;s split eats option values · a job sample by Kanishk Thakar</title>
+<meta name="description" content="With --ignore tests/slow, every land unit ignores its own test file. The fix, and a working demo for the Engineer, agent developer tools role at Ataraxy Labs. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13110C">
+<meta property="og:title" content="With --ignore tests/slow, every land unit ignores its own test file.">
+<meta property="og:description" content="With --ignore tests/slow, every land unit ignores its own test file. The fix, and a working demo for the Engineer, agent developer tools role at Ataraxy Labs. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#13110C;--surface:#1A1812;--text:#E2D9C4;--muted:#8A8472;--line:#2B2820;--primary:#8FB3D9;--onPrimary:#13110C;--accent:#B8CFE6;--radius:4px;--display:'Newsreader';--body:'Inter';--mono:'JetBrains Mono';--dw:500;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ataraxy-labs/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ataraxy-labs/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="land-action&#x27;s split eats option values · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="With --ignore tests/slow, every land unit ignores its own test file. The fix, and a working demo for the Engineer, agent developer tools role at Ataraxy Labs. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Ataraxy Labs</span><span>Engineer, agent developer tools · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“split: files turns one pytest, vitest or jest line into one command per test file ... edit one module and only the test files that read it run”<cite>— <a href="https://github.com/Ataraxy-Labs/land-action" rel="noopener nofollow" target="_blank">land-action README, read 16 Dec 2026</a></cite></blockquote>
+<h1>With --ignore tests/slow, every land unit ignores its own test file.</h1>
+<p class="lede">On 16 Dec 2026 I ran split_files() from land-action&#x27;s land.py on a small repository of my own. It treats every word that is an existing path as a test path to split. When that path is the value of an option, it is taken too: &quot;python -m pytest -q tests --ignore tests/slow&quot; becomes units like &quot;python -m pytest -q --ignore tests/test_cart.py&quot;, which tell pytest to ignore the one file the unit was made for and name no test path at all, and the ignored folder gets units of its own. &quot;pytest --rootdir . -q tests&quot; becomes &quot;pytest --rootdir -q tests/test_cart.py&quot;. Below: a splitter that keeps each option with its value, with 12 passing tests, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try a test line</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · land.py, split_files()</div><div>named = [w for w in words if not w.startswith(&quot;-&quot;) and os.path.exists(...)]; base = &quot; &quot;.join(w for w in words if w not in named). Option values that are paths land in named.</div><a href="https://github.com/Ataraxy-Labs/land-action/blob/main/land.py" rel="noopener nofollow" target="_blank">https://github.com/Ataraxy-Labs/land-action/blob/main/land.py</a></li><li><div class="meta">16 Dec 2026 · split_files() run on a test repo</div><div>&quot;python -m pytest -q tests --ignore tests/slow&quot; -&gt; tests-test_cart =&gt; python -m pytest -q --ignore tests/test_cart.py; tests-slow-test_e2e =&gt; python -m pytest -q --ignore tests/slow/test_e2e.py.</div><a href="https://github.com/Ataraxy-Labs/land-action/blob/main/land.py" rel="noopener nofollow" target="_blank">https://github.com/Ataraxy-Labs/land-action/blob/main/land.py</a></li><li><div class="meta">16 Dec 2026 · land-action README</div><div>split: files is the setting in the README&#x27;s own example workflow; a line &quot;that already names its test files runs whole, as written&quot;.</div><a href="https://github.com/Ataraxy-Labs/land-action" rel="noopener nofollow" target="_blank">https://github.com/Ataraxy-Labs/land-action</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A path after a flag is not always a test path.</h2><p>The recorder side of land is careful (anything it cannot see makes the command run). The split is plain word matching: an option value that happens to be an existing folder or file is pulled out of the command, so the option is left holding the next word. Most lines in the README style are fine; lines with a space-separated --ignore, --rootdir, --confcutdir or --dir are not.</p><p>These rows are what split_files() returned on my test repository (tests/test_cart.py, tests/test_tax.py, tests/slow/test_e2e.py, pytest.ini).</p><div class="tablewrap"><table><thead><tr><th scope="col">run: line</th><th scope="col">split_files() today</th><th scope="col">split_units()</th></tr></thead><tbody><tr><td>pytest -q tests</td><td>one unit per file</td><td>the same</td></tr><tr><td>python -m pytest -q tests --ignore tests/slow</td><td>3 units, each &quot;--ignore &lt;its own file&gt;&quot;, incl. tests/slow</td><td>2 units, &quot;--ignore tests/slow tests/test_cart.py&quot;</td></tr><tr><td>pytest --rootdir . -q tests</td><td>&quot;pytest --rootdir -q tests/test_cart.py&quot;</td><td>&quot;pytest --rootdir . -q tests/test_cart.py&quot;</td></tr><tr><td>pytest -c pytest.ini tests</td><td>no split, runs whole</td><td>one unit per file, -c kept</td></tr><tr><td>pytest -q tests --ignore=tests/slow</td><td>tests/slow still gets a unit</td><td>tests/slow left out</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Parse the line, keep options with their values.</h2><p>split_args.py reads the line with shlex, separates the launcher (python -m pytest, npx vitest run), options and positional paths, and keeps the value of known value-taking options (--ignore, --rootdir, -c, --confcutdir, -k, -m, -p, --dir, --config and others) attached to them. Only positional paths set the scope, --ignore&#x27;d paths are left out of the file list, and quoted -k expressions survive. Lines that already name a file still run whole.</p><p>It is a separate sketch, not a patch (the repo has no licence file). Standard library only; 12 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Split a test command into one command per test file without eating option values.
+
+land-action&#x27;s split_files (land.py, read 16 Dec 2026) treats every word that is an existing path as a
+&quot;named&quot; test path: it lists the test files under those paths, removes the paths from the command and
+appends one file per unit. A path that is the VALUE of an option is caught too:
+
+    pytest -q tests --ignore tests/slow
+      -&gt; tests-test_cart =&gt; pytest -q --ignore tests/test_cart.py      (ignores the one file it should run)
+      -&gt; tests-slow-test_e2e =&gt; ...                                    (the ignored folder gets units)
+    pytest --rootdir . -q tests
+      -&gt; pytest --rootdir -q tests/test_cart.py                        (--rootdir swallows -q)
+
+split_units() reads the command with shlex, keeps every option together with its value, takes only real
+positional paths as the scope, and leaves --ignore&#x27;d paths out of the file list. Standard library only.
+&quot;&quot;&quot;
+import re
+import shlex
+
+# options that take the next word as their value (space form); the `--opt=value` form needs no list
+PYTEST_VALUE_OPTS = {&quot;--ignore&quot;, &quot;--ignore-glob&quot;, &quot;--deselect&quot;, &quot;--rootdir&quot;, &quot;-c&quot;, &quot;--config-file&quot;, &quot;--confcutdir&quot;,
+                     &quot;-p&quot;, &quot;-k&quot;, &quot;-m&quot;, &quot;-o&quot;, &quot;--override-ini&quot;, &quot;--basetemp&quot;, &quot;--junitxml&quot;, &quot;--junit-xml&quot;, &quot;--maxfail&quot;,
+                     &quot;--tb&quot;, &quot;-W&quot;, &quot;--pythonwarnings&quot;, &quot;--log-level&quot;, &quot;--durations&quot;, &quot;-n&quot;, &quot;--numprocesses&quot;, &quot;--dist&quot;,
+                     &quot;--cov-report&quot;, &quot;--cov-config&quot;, &quot;--import-mode&quot;, &quot;--capture&quot;, &quot;-r&quot;, &quot;--color&quot;, &quot;--timeout&quot;}
+JS_VALUE_OPTS = {&quot;--dir&quot;, &quot;--root&quot;, &quot;-r&quot;, &quot;--config&quot;, &quot;-c&quot;, &quot;--project&quot;, &quot;--reporter&quot;, &quot;--outputFile&quot;, &quot;--testNamePattern&quot;,
+                 &quot;-t&quot;, &quot;--testPathIgnorePatterns&quot;, &quot;--rootDir&quot;, &quot;--roots&quot;, &quot;--environment&quot;, &quot;--pool&quot;, &quot;--shard&quot;, &quot;--maxWorkers&quot;, &quot;-w&quot;}
+RUNNERS = {
+    &quot;pytest&quot;: (re.compile(r&quot;(^|[\s/])(py\.test|pytest)(\s|$)&quot;), re.compile(r&quot;(^|/)(test_[^/]*|[^/]*_test)\.py$&quot;), PYTEST_VALUE_OPTS),
+    &quot;vitest&quot;: (re.compile(r&quot;(^|[\s/])(vitest|jest)(\s|$)&quot;), re.compile(r&quot;\.(test|spec)\.[cm]?[jt]sx?$&quot;), JS_VALUE_OPTS),
+}
+LAUNCHERS = {&quot;python&quot;, &quot;python3&quot;, &quot;-m&quot;, &quot;pytest&quot;, &quot;py.test&quot;, &quot;npx&quot;, &quot;pnpm&quot;, &quot;yarn&quot;, &quot;bunx&quot;, &quot;vitest&quot;, &quot;jest&quot;, &quot;run&quot;, &quot;exec&quot;}
+
+
+def slug(path):
+    return re.sub(r&quot;[^A-Za-z0-9_-]+&quot;, &quot;-&quot;, re.sub(r&quot;\.[^./]+$&quot;, &quot;&quot;, path)).strip(&quot;-&quot;) or &quot;root&quot;
+
+
+def parse(cmd, value_opts):
+    &quot;&quot;&quot;-&gt; (head words, option words with their values, positional words)&quot;&quot;&quot;
+    words = shlex.split(cmd)
+    head, opts, pos = [], [], []
+    i = 0
+    while i &lt; len(words) and (words[i] in LAUNCHERS or not head):
+        head.append(words[i]); i += 1
+    while i &lt; len(words):
+        w = words[i]
+        if w.startswith(&quot;-&quot;):
+            opts.append(w)
+            if &quot;=&quot; not in w and w in value_opts and i + 1 &lt; len(words):
+                opts.append(words[i + 1]); i += 1
+        else:
+            pos.append(w)
+        i += 1
+    return head, opts, pos
+
+
+def ignored_paths(opts):
+    out = []
+    for i, w in enumerate(opts):
+        if w == &quot;--ignore&quot; and i + 1 &lt; len(opts):
+            out.append(opts[i + 1].rstrip(&quot;/&quot;))
+        elif w.startswith(&quot;--ignore=&quot;):
+            out.append(w.split(&quot;=&quot;, 1)[1].rstrip(&quot;/&quot;))
+    return out
+
+
+def split_units(cmd, tracked, isfile):
+    &quot;&quot;&quot;cmd: the owner&#x27;s test line. tracked(paths) -&gt; repo files under paths. isfile(path) -&gt; bool.
+    Returns {unit name: command} or None when the line should run whole.&quot;&quot;&quot;
+    for kind, (spot, test, value_opts) in RUNNERS.items():
+        if not spot.search(cmd):
+            continue
+        head, opts, pos = parse(cmd, value_opts)
+        if any(isfile(p) for p in pos):
+            return None  # it already names its files
+        skip = ignored_paths(opts)
+        files = sorted(f for f in tracked(pos) if test.search(f) and &quot;node_modules/&quot; not in f
+                       and not any(f == s or f.startswith(s + &quot;/&quot;) for s in skip))
+        if not files:
+            return None
+        base = &quot; &quot;.join(shlex.quote(w) for w in head + opts)
+        tail = &quot;; rc=$?; [ $rc -eq 5 ] &amp;&amp; exit 0; exit $rc&quot; if kind == &quot;pytest&quot; else &quot;&quot;
+        return {slug(f): f&quot;{base} {shlex.quote(f)}{tail}&quot; for f in files}
+    return None
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_config_file_value_is_not_a_test_path (test_split_args.SplitTests.test_config_file_value_is_not_a_test_path) ... ok
+test_ignore_equals_form_also_skips_the_folder (test_split_args.SplitTests.test_ignore_equals_form_also_skips_the_folder) ... ok
+test_ignore_space_form_keeps_its_value (test_split_args.SplitTests.test_ignore_space_form_keeps_its_value) ... ok
+test_line_naming_a_file_runs_whole (test_split_args.SplitTests.test_line_naming_a_file_runs_whole) ... ok
+test_no_test_files_runs_whole (test_split_args.SplitTests.test_no_test_files_runs_whole) ... ok
+test_not_a_known_runner (test_split_args.SplitTests.test_not_a_known_runner) ... ok
+test_plain_pytest_one_unit_per_file (test_split_args.SplitTests.test_plain_pytest_one_unit_per_file) ... ok
+test_pytest_exit_5_tail_kept (test_split_args.SplitTests.test_pytest_exit_5_tail_kept) ... ok
+test_quoted_k_expression_survives (test_split_args.SplitTests.test_quoted_k_expression_survives) ... ok
+test_rootdir_value_stays_with_rootdir (test_split_args.SplitTests.test_rootdir_value_stays_with_rootdir) ... ok
+test_vitest_dir_value_kept (test_split_args.SplitTests.test_vitest_dir_value_kept) ... ok
+test_whole_repo_when_no_path_given (test_split_args.SplitTests.test_whole_repo_when_no_path_given) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_split_args
+# Ran 12 tests ... OK
+# in land.py:  parts = (split_units(cmd, tracked, isfile) if SPLIT == &#x27;files&#x27; ...) or {name: cmd}</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Type a test line, compare the splits.</h2><p>Runs in your browser against a fake five-file repository. Nothing runs and nothing is sent.</p><div class="demo"><div id="la">
+<p><b>A test line for land-action with <code>split: files</code></b>. The repository is a small fake one: tests/test_cart.py, tests/test_tax.py, tests/slow/test_e2e.py, pytest.ini. Nothing runs and nothing is sent; this page only builds the per-file commands (the pytest exit-code tail is left off for reading).</p>
+<p><label for="laIn">run:</label><input id="laIn" value="python -m pytest -q tests --ignore tests/slow" autocomplete="off" style="font-family:var(--mono)"></p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" data-c="python -m pytest -q tests --ignore tests/slow">--ignore tests/slow</button>
+<button type="button" data-c="pytest --rootdir . -q tests">--rootdir .</button>
+<button type="button" data-c="pytest -q tests">Plain</button>
+<button type="button" data-c="pytest -k &quot;not slow&quot; tests">-k expression</button>
+</p>
+<table><thead><tr><th>Split as land.py does today</th><th>split_units()</th></tr></thead><tbody><tr><td id="laOld" style="vertical-align:top;font-family:var(--mono);font-size:13px"></td><td id="laNew" style="vertical-align:top;font-family:var(--mono);font-size:13px"></td></tr></tbody></table>
+<p id="laNote"></p>
+</div>
+<script>
+var REPO=['src/app.py','pytest.ini','tests/test_cart.py','tests/test_tax.py','tests/slow/test_e2e.py'];
+var TEST=/(^|\/)(test_[^\/]*|[^\/]*_test)\.py$/;
+var VALUE_OPTS=['--ignore','--ignore-glob','--deselect','--rootdir','-c','--confcutdir','-p','-k','-m','-o','--basetemp','--junitxml','--maxfail','--tb','-n'];
+var LAUNCH=['python','python3','-m','pytest','py.test'];
+function exists(p){ p=p.replace(/\/$/,''); return p==='.'||REPO.some(function(f){return f===p||f.indexOf(p+'/')===0;}); }
+function isfile(p){ return REPO.indexOf(p)>=0; }
+function tracked(paths){ if(!paths.length) paths=['.']; return REPO.filter(function(f){return paths.some(function(p){p=p.replace(/\/$/,'');return p==='.'||f===p||f.indexOf(p+'/')===0;});}); }
+function slug(p){ return p.replace(/\.[^.\/]+$/,'').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'root'; }
+function words(cmd){ var out=[],m,re=/"([^"]*)"|'([^']*)'|(\S+)/g; while((m=re.exec(cmd))) out.push(m[1]!==undefined?m[1]:m[2]!==undefined?m[2]:m[3]); return out; }
+function q(w){ return /^[A-Za-z0-9_.\/=:-]+$/.test(w)?w:"'"+w.replace(/'/g,"'\\''")+"'"; }
+// today's rule (land.py split_files): every word that is an existing path is a test path; it is removed and each file appended
+function todaySplit(cmd){
+  var ws=cmd.split(/\s+/).filter(Boolean);
+  var named=ws.filter(function(w){return w.charAt(0)!=='-'&&exists(w)&&w!=='python'&&w!=='python3';});
+  if(named.some(isfile)) return null;
+  var files=tracked(named).filter(function(f){return TEST.test(f);}).sort();
+  if(!files.length) return null;
+  var base=ws.filter(function(w){return named.indexOf(w)<0;}).join(' ');
+  var o={}; files.forEach(function(f){o[slug(f)]=base+' '+f;}); return o;
+}
+function splitUnits(cmd){
+  var ws=words(cmd), head=[], opts=[], pos=[], i=0;
+  while(i<ws.length&&(LAUNCH.indexOf(ws[i])>=0||!head.length)){head.push(ws[i]);i++;}
+  for(;i<ws.length;i++){ var w=ws[i];
+    if(w.charAt(0)==='-'){ opts.push(w); if(w.indexOf('=')<0&&VALUE_OPTS.indexOf(w)>=0&&i+1<ws.length){opts.push(ws[i+1]);i++;} }
+    else pos.push(w); }
+  if(pos.some(isfile)) return null;
+  var skip=[]; opts.forEach(function(w,j){ if(w==='--ignore'&&opts[j+1]) skip.push(opts[j+1].replace(/\/$/,'')); else if(w.indexOf('--ignore=')===0) skip.push(w.slice(9).replace(/\/$/,'')); });
+  var files=tracked(pos).filter(function(f){return TEST.test(f)&&!skip.some(function(s){return f===s||f.indexOf(s+'/')===0;});}).sort();
+  if(!files.length) return null;
+  var base=head.concat(opts).map(q).join(' ');
+  var o={}; files.forEach(function(f){o[slug(f)]=base+' '+q(f);}); return o;
+}
+(function(){
+  function show(o){ return o? Object.keys(o).map(function(k){return '<div style="margin-bottom:6px"><b>'+k+'</b><br>'+o[k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';}).join('') : '<i>runs whole, as written</i>'; }
+  function run(){
+    var c=document.getElementById('laIn').value, a=todaySplit(c), b=splitUnits(c);
+    document.getElementById('laOld').innerHTML=show(a);
+    document.getElementById('laNew').innerHTML=show(b);
+    var note='';
+    if(a&&Object.keys(a).some(function(k){return /--ignore tests\/\S+\.py/.test(a[k]);})) note='Today each unit tells pytest to ignore the one file it was made for and names no test path, and the ignored folder gets units of its own.';
+    else if(a&&Object.keys(a).some(function(k){return /--rootdir -/.test(a[k]);})) note='Today --rootdir loses its value: the next word on the line is now -q.';
+    else note='Both agree on this line.';
+    document.getElementById('laNote').textContent=note;
+  }
+  document.getElementById('laIn').addEventListener('input',run);
+  Array.prototype.forEach.call(document.querySelectorAll('#la button[data-c]'),function(b){ b.addEventListener('click',function(){ document.getElementById('laIn').value=b.getAttribute('data-c').replace(/&quot;/g,'"'); run(); }); });
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, agent developer tools · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai who builds agent tooling and uses coding agents every day.</p><div class="cards"><div class="card"><h3>Agents that act, with approvals</h3><p>Human Graph connects speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Constraint solving, not guesswork</h3><p>The NMIMS Exam Timetable Generator schedules exams with OR-Tools CP-SAT behind a React front end.</p></div><div class="card"><h3>Python and TypeScript, CI included</h3><p>Python, TypeScript and JavaScript; FastAPI, Node.js, React and Next.js; Git and Docker. I have deployed and run services on cloud and containers.</p></div><div class="card"><h3>Your users are my tools</h3><p>I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex daily, the agents whose branches land is built to merge.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want split_units() in land.py, with these 12 cases as tests?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, agent developer tools%20at%20Ataraxy Labs">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Ataraxy_Labs_Engineer_Agent_Developer_Tools.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Ataraxy Labs. Colours and type follow <a href="https://ataraxy-labs.com/" rel="noopener nofollow">Ataraxy Labs’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
