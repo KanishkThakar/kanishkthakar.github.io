@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EmailBuilder.js Button renders javascript: links · a job sample by Kanishk Thakar</title>
+<meta name="description" content="EmailBuilder.js cleans links in Text. Not in Button. The fix, and a working demo for the Full-stack Engineer, email API and EmailBuilder.js role at Waypoint. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="EmailBuilder.js cleans links in Text. Not in Button.">
+<meta property="og:description" content="EmailBuilder.js cleans links in Text. Not in Button. The fix, and a working demo for the Full-stack Engineer, email API and EmailBuilder.js role at Waypoint. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FFFFFF;--surface:#F5F5F5;--text:#1F1F21;--muted:#4F4F4F;--line:#EDEDED;--primary:#0079CC;--onPrimary:#FFFFFF;--accent:#EE2524;--radius:8px;--display:'Inter';--body:'Inter';--mono:'Roboto Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/waypoint/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/waypoint/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EmailBuilder.js Button renders javascript: links · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="EmailBuilder.js cleans links in Text. Not in Button. The fix, and a working demo for the Full-stack Engineer, email API and EmailBuilder.js role at Waypoint. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Waypoint</span><span>Full-stack Engineer, email API and EmailBuilder.js · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A reliable email API for engineers. A visual template builder for everyone else.”<cite>— <a href="https://www.usewaypoint.com/" rel="noopener nofollow" target="_blank">Waypoint homepage, read 16 Dec 2026</a></cite></blockquote>
+<h1>EmailBuilder.js cleans links in Text. Not in Button.</h1>
+<p class="lede">On 16 Dec 2026 I installed @usewaypoint/email-builder 0.0.9 from npm and rendered documents with renderToStaticMarkup(). A markdown link in a Text block loses a javascript: href, because that block&#x27;s sanitizer only allows http, https and mailto. A Button url, an Image linkHref and an Avatar imageUrl get no check at all: a Button with url &quot;javascript:alert(document.domain)&quot; comes out as &lt;a href=&quot;javascript:alert(document.domain)&quot;&gt;. Issue #200 reported this on 4 Oct 2026 and is still open with no reply. Below: a tested drop-in that applies the Text block&#x27;s rule to every URL field, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the URL check</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · npm 0.0.9, rendered locally</div><div>Button url, Image linkHref and Avatar imageUrl set to javascript:alert(document.domain) all appear unchanged in renderToStaticMarkup() output; React prints &quot;A future version of React will block javascript: URLs&quot;.</div><a href="https://www.npmjs.com/package/@usewaypoint/email-builder" rel="noopener nofollow" target="_blank">https://www.npmjs.com/package/@usewaypoint/email-builder</a></li><li><div class="meta">16 Dec 2026 · block-text</div><div>Text runs markdown output through its sanitizer with allowedSchemes [&quot;http&quot;, &quot;https&quot;, &quot;mailto&quot;]; Button, Image and Avatar declare their URLs as a plain z.string().</div><a href="https://github.com/usewaypoint/email-builder-js/tree/main/packages" rel="noopener nofollow" target="_blank">https://github.com/usewaypoint/email-builder-js/tree/main/packages</a></li><li><div class="meta">4 Oct 2026 · issue #200</div><div>&quot;Button url and Image linkHref render javascript: URLs (Text block sanitizes them)&quot;: open, 0 comments on 16 Dec 2026. The repo is active: PR #201 merged 11 Nov, PR #202 opened 11 Dec.</div><a href="https://github.com/usewaypoint/email-builder-js/issues/200" rel="noopener nofollow" target="_blank">https://github.com/usewaypoint/email-builder-js/issues/200</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two rules for one kind of field.</h2><p>EmailBuilder.js is careful where it matters most: Text and Heading escape raw HTML, and markdown links pass through a scheme allowlist. The URL props on the other blocks skip that allowlist, so the same javascript: URL is removed in one block and printed in the next.</p><p>Most email clients will not run a javascript: link, but the same JSON also renders in the editor preview and anywhere an app shows the HTML in a browser. With 1,792 stars and an open-source playground, other teams build on these blocks too.</p><div class="tablewrap"><table><thead><tr><th scope="col">Block and field</th><th scope="col">renderToStaticMarkup today</th><th scope="col">With sanitizeDocument()</th></tr></thead><tbody><tr><td>Text, markdown [x](javascript:...)</td><td>href removed</td><td>unchanged (already safe)</td></tr><tr><td>Button url</td><td>href=&quot;javascript:...&quot;</td><td>url set to &quot;&quot;</td></tr><tr><td>Image linkHref</td><td>href=&quot;javascript:...&quot;</td><td>link removed, image kept</td></tr><tr><td>Avatar imageUrl</td><td>src=&quot;javascript:...&quot;</td><td>src set to &quot;&quot;</td></tr><tr><td>Button inside ColumnsContainer</td><td>href=&quot;javascript:...&quot;</td><td>cleaned</td></tr><tr><td>https, mailto, {{ invoice_url }}</td><td>kept</td><td>kept, output byte-identical</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Use the Text block&#x27;s allowlist everywhere.</h2><p>safe-urls.js has no dependencies. safeUrl() strips whitespace and control characters the way browsers do before reading the scheme (so &quot;java\tscript:&quot; is caught), then allows http, https and mailto for links and http and https for images. Template variables like {{ invoice_url }} and relative paths pass. sanitizeDocument() returns a cleaned copy of the document and a list of what changed, without touching the input.</p><p>It can run before renderToStaticMarkup() today, or the same check can become a z.string().refine() on the Button, Image and Avatar schemas. The 24 tests render real documents with the published 0.0.9 package, before and after.</p>
+<pre><code>// One URL rule for every EmailBuilder.js block, not only Text.
+//
+// @usewaypoint/email-builder 0.0.9 (npm, checked 16 Dec 2026): the Text block runs markdown output
+// through its sanitizer with allowedSchemes [&quot;http&quot;, &quot;https&quot;, &quot;mailto&quot;], so [x](javascript:...) loses
+// its href. Button.props.url, Image.props.linkHref, Image.props.url and Avatar.props.imageUrl are a
+// plain z.string() and go straight into href / src, so renderToStaticMarkup() writes
+// &lt;a href=&quot;javascript:alert(1)&quot;&gt; for a Button (React itself prints a warning about it).
+// Reported as usewaypoint/email-builder-js issue #200 on 4 Oct 2026; still open on 16 Dec 2026.
+//
+//   safeUrl(u, kind)        -&gt; the URL if its scheme is allowed for that kind, else &#x27;&#x27;
+//   sanitizeDocument(doc)   -&gt; { doc, changes }: a copy with every block URL checked
+// Works in the browser and in Node, no dependencies.
+
+const LINK_SCHEMES = [&#x27;http:&#x27;, &#x27;https:&#x27;, &#x27;mailto:&#x27;]          // same list the Text block uses
+const IMAGE_SCHEMES = [&#x27;http:&#x27;, &#x27;https:&#x27;]
+
+// Which props of which block type hold a URL, and what kind of URL it is.
+const URL_FIELDS = {
+  Button: { url: &#x27;link&#x27; },
+  Image: { url: &#x27;image&#x27;, linkHref: &#x27;link&#x27; },
+  Avatar: { imageUrl: &#x27;image&#x27; },
+}
+
+function schemeOf(u) {
+  // Browsers ignore ASCII whitespace and control characters inside a scheme (&quot;java\tscript:&quot;),
+  // so strip them before reading it, then compare case-insensitively.
+  const cleaned = String(u).replace(/[\u0000- \u007f]+/g, &#x27;&#x27;)
+  const m = cleaned.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/)
+  return m ? m[1].toLowerCase() + &#x27;:&#x27; : null
+}
+
+function safeUrl(u, kind = &#x27;link&#x27;) {
+  if (u == null) return u
+  const s = String(u).trim()
+  if (s === &#x27;&#x27;) return &#x27;&#x27;
+  if (/^\{\{[^{}]+\}\}$/.test(s)) return s                       // a template variable, filled in later
+  const scheme = schemeOf(s)
+  if (scheme === null) return s.startsWith(&#x27;//&#x27;) ? &#x27;&#x27; : s        // relative path: no scheme to abuse
+  return (kind === &#x27;image&#x27; ? IMAGE_SCHEMES : LINK_SCHEMES).includes(scheme) ? s : &#x27;&#x27;
+}
+
+function sanitizeDocument(doc) {
+  const out = JSON.parse(JSON.stringify(doc || {}))
+  const changes = []
+  for (const [id, block] of Object.entries(out)) {
+    const fields = block &amp;&amp; URL_FIELDS[block.type]
+    const props = block &amp;&amp; block.data &amp;&amp; block.data.props
+    if (!fields || !props) continue
+    for (const [field, kind] of Object.entries(fields)) {
+      if (props[field] == null) continue
+      const clean = safeUrl(props[field], kind)
+      if (clean !== props[field]) {
+        changes.push({ block: id, type: block.type, field, was: String(props[field]), now: clean })
+        props[field] = clean
+      }
+    }
+  }
+  return { doc: out, changes }
+}
+
+if (typeof module !== &#x27;undefined&#x27;) module.exports = { safeUrl, sanitizeDocument, schemeOf, URL_FIELDS }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS today: Button url javascript: reaches the HTML
+PASS today: Image linkHref javascript: reaches the HTML
+PASS today: Avatar imageUrl javascript: reaches the HTML
+PASS today: Text markdown link loses its javascript: href
+PASS fixed: Button renders with no javascript:  1 change(s)
+PASS fixed: Image renders with no javascript:  1 change(s)
+PASS fixed: Avatar renders with no javascript:  1 change(s)
+PASS fixed: the image itself is kept
+PASS fixed: input document is not mutated
+PASS fixed: http, mailto, template variable and null kept
+PASS fixed: render of a clean document is byte-identical
+PASS link rejects &quot;JaVaScRiPt:alert(1)&quot;
+PASS link rejects &quot;  javascript:alert(1)&quot;
+PASS link rejects &quot;java\tscript:alert(1)&quot;
+PASS link rejects &quot;java\nscript:alert(1)&quot;
+PASS link rejects &quot;vbscript:msgbox(1)&quot;
+PASS link rejects &quot;data:text/html,&lt;script&gt;alert(1)&lt;/script&gt;&quot;
+PASS link rejects &quot;file:///etc/passwd&quot;
+PASS link rejects &quot;//evil.example.com/x&quot;
+PASS image rejects mailto:
+PASS relative path kept
+PASS empty stays empty
+PASS today: nested Button keeps javascript:
+PASS fixed: nested Button cleaned
+
+pass 24, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>npm i @usewaypoint/email-builder@0.0.9 react@18 react-dom@18
+node test_safe_urls.js
+# pass 24, fail 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a document, see which URLs survive.</h2><p>Runs in your browser with safe-urls.js. Nothing is sent anywhere.</p><div class="demo"><div id="wp">
+<p><label for="wpIn"><b>EmailBuilder.js document (JSON)</b>: edit it, or load an example. Nothing leaves this page.</label></p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px">
+<button type="button" data-k="button">Button with javascript:</button>
+<button type="button" data-k="image">Image link with a tab in the scheme</button>
+<button type="button" data-k="avatar">Avatar with data:</button>
+<button type="button" data-k="good">Good URLs</button>
+</p>
+<textarea id="wpIn" rows="9" style="width:100%;font-family:var(--mono);font-size:12px"></textarea>
+<table><thead><tr><th>Block</th><th>Field</th><th>In the document</th><th>After sanitizeDocument()</th></tr></thead><tbody id="wpOut"></tbody></table>
+<p id="wpSum"></p>
+</div>
+<script>
+// One URL rule for every EmailBuilder.js block, not only Text.
+//
+// @usewaypoint/email-builder 0.0.9 (npm, checked 16 Dec 2026): the Text block runs markdown output
+// through its sanitizer with allowedSchemes ["http", "https", "mailto"], so [x](javascript:...) loses
+// its href. Button.props.url, Image.props.linkHref, Image.props.url and Avatar.props.imageUrl are a
+// plain z.string() and go straight into href / src, so renderToStaticMarkup() writes
+// <a href="javascript:alert(1)"> for a Button (React itself prints a warning about it).
+// Reported as usewaypoint/email-builder-js issue #200 on 4 Oct 2026; still open on 16 Dec 2026.
+//
+//   safeUrl(u, kind)        -> the URL if its scheme is allowed for that kind, else ''
+//   sanitizeDocument(doc)   -> { doc, changes }: a copy with every block URL checked
+// Works in the browser and in Node, no dependencies.
+
+const LINK_SCHEMES = ['http:', 'https:', 'mailto:']          // same list the Text block uses
+const IMAGE_SCHEMES = ['http:', 'https:']
+
+// Which props of which block type hold a URL, and what kind of URL it is.
+const URL_FIELDS = {
+  Button: { url: 'link' },
+  Image: { url: 'image', linkHref: 'link' },
+  Avatar: { imageUrl: 'image' },
+}
+
+function schemeOf(u) {
+  // Browsers ignore ASCII whitespace and control characters inside a scheme ("java\tscript:"),
+  // so strip them before reading it, then compare case-insensitively.
+  const cleaned = String(u).replace(/[\u0000- \u007f]+/g, '')
+  const m = cleaned.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/)
+  return m ? m[1].toLowerCase() + ':' : null
+}
+
+function safeUrl(u, kind = 'link') {
+  if (u == null) return u
+  const s = String(u).trim()
+  if (s === '') return ''
+  if (/^\{\{[^{}]+\}\}$/.test(s)) return s                       // a template variable, filled in later
+  const scheme = schemeOf(s)
+  if (scheme === null) return s.startsWith('//') ? '' : s        // relative path: no scheme to abuse
+  return (kind === 'image' ? IMAGE_SCHEMES : LINK_SCHEMES).includes(scheme) ? s : ''
+}
+
+function sanitizeDocument(doc) {
+  const out = JSON.parse(JSON.stringify(doc || {}))
+  const changes = []
+  for (const [id, block] of Object.entries(out)) {
+    const fields = block && URL_FIELDS[block.type]
+    const props = block && block.data && block.data.props
+    if (!fields || !props) continue
+    for (const [field, kind] of Object.entries(fields)) {
+      if (props[field] == null) continue
+      const clean = safeUrl(props[field], kind)
+      if (clean !== props[field]) {
+        changes.push({ block: id, type: block.type, field, was: String(props[field]), now: clean })
+        props[field] = clean
+      }
+    }
+  }
+  return { doc: out, changes }
+}
+
+if (typeof module !== 'undefined') module.exports = { safeUrl, sanitizeDocument, schemeOf, URL_FIELDS }
+
+;(function(){
+  var EX={"button": {"root": {"type": "EmailLayout", "data": {"childrenIds": ["b"]}}, "b": {"type": "Button", "data": {"props": {"text": "Pay invoice", "url": "javascript:alert(document.domain)"}}}}, "image": {"root": {"type": "EmailLayout", "data": {"childrenIds": ["i"]}}, "i": {"type": "Image", "data": {"props": {"url": "https://cdn.example.com/logo.png", "linkHref": "java\tscript:alert(1)", "alt": "logo"}}}}, "good": {"root": {"type": "EmailLayout", "data": {"childrenIds": ["b1", "b2", "b3"]}}, "b1": {"type": "Button", "data": {"props": {"text": "Open", "url": "https://app.example.com/invoices/42"}}}, "b2": {"type": "Button", "data": {"props": {"text": "Mail us", "url": "mailto:billing@example.com"}}}, "b3": {"type": "Button", "data": {"props": {"text": "Var", "url": "{{ invoice_url }}"}}}}, "avatar": {"root": {"type": "EmailLayout", "data": {"childrenIds": ["a"]}}, "a": {"type": "Avatar", "data": {"props": {"imageUrl": "data:text/html,<b>x<\/b>", "alt": "me"}}}}};
+  var inp=document.getElementById('wpIn');
+  function cell(tr,t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td);}
+  function run(){
+    var out=document.getElementById('wpOut'); out.innerHTML='';
+    var d; try{ d=JSON.parse(inp.value); }catch(e){ document.getElementById('wpSum').textContent='Not valid JSON: '+e.message; return; }
+    var r=sanitizeDocument(d), seen=0;
+    Object.keys(d).forEach(function(id){
+      var b=d[id], f=b&&URL_FIELDS[b.type], p=b&&b.data&&b.data.props; if(!f||!p) return;
+      Object.keys(f).forEach(function(k){ if(p[k]==null) return; seen++;
+        var tr=document.createElement('tr'); cell(tr,id+' ('+b.type+')'); cell(tr,k); cell(tr,JSON.stringify(p[k]));
+        var now=r.doc[id].data.props[k]; cell(tr, now===p[k]?'kept':'removed: '+JSON.stringify(now)); out.appendChild(tr); });
+    });
+    document.getElementById('wpSum').textContent=seen+' URL field(s) checked, '+r.changes.length+' removed. Today Button, Image and Avatar render every one of them as written.';
+  }
+  inp.addEventListener('input',run);
+  Array.prototype.forEach.call(document.querySelectorAll('#wp button[data-k]'),function(b){
+    b.addEventListener('click',function(){inp.value=JSON.stringify(EX[b.getAttribute('data-k')],null,1);run();});
+  });
+  inp.value=JSON.stringify(EX.button,null,1); run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-stack Engineer, email API and EmailBuilder.js · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>React, Next.js and APIs for clients</h3><p>At Taiuo Tech I built products for multiple US clients across FastAPI, Next.js and Expo / React Native, with structured response validation between steps.</p></div><div class="card"><h3>Validation before the next step</h3><p>Those workflows used photo-quality gates and response validation so bad input stopped early, the same idea as checking every URL before it is rendered.</p></div><div class="card"><h3>Agents with approvals</h3><p>Human Graph connects LLM planning to browser and file workflows through Playwright, with approvals, so each action is visible before it runs.</p></div><div class="card"><h3>Shipped and run on cloud</h3><p>I have deployed and run services on cloud and in containers (Docker), and I work in Python, TypeScript, JavaScript and SQL.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Codex daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want issue #200 closed with a tested fix this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-stack Engineer, email API and EmailBuilder.js%20at%20Waypoint">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Waypoint_Full_stack_Engineer_email_API_and_EmailBuilder_js.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Waypoint. Colours and type follow <a href="https://www.usewaypoint.com/" rel="noopener nofollow">Waypoint’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
