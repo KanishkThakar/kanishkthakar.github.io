@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luminary&#x27;s sales Loop guardrails as a tested gate · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight checks on the sales Loop. Five need no model. The fix, and a working demo for the Engineer, agents and evals role at Luminary. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080a">
+<meta property="og:title" content="Eight checks on the sales Loop. Five need no model.">
+<meta property="og:description" content="Eight checks on the sales Loop. Five need no model. The fix, and a working demo for the Engineer, agents and evals role at Luminary. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#05080a;--surface:#1f2020;--text:#f0e6d2;--muted:#a8a397;--line:#343432;--primary:#f0e6d2;--onPrimary:#0b1013;--accent:#f2b27a;--radius:3px;--display:'Chakra Petch';--body:'Geist';--mono:'Space Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/luminary/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/luminary/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Luminary&#x27;s sales Loop guardrails as a tested gate · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Eight checks on the sales Loop. Five need no model. The fix, and a working demo for the Engineer, agents and evals role at Luminary. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Luminary</span><span>Engineer, agents and evals · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Write each one a personal note. Skill: Write in your voice. Eval: Every note names a recent fact. Guardrail: Makes no claim it can’t source.”<cite>— <a href="https://meetluminary.ai/" rel="noopener nofollow" target="_blank">Luminary homepage, Loop &quot;Book 20 demos a week with buyers like your best customers&quot;, read 16 Dec 2026</a></cite></blockquote>
+<h1>Eight checks on the sales Loop. Five need no model.</h1>
+<p class="lede">On 16 Dec 2026 I read the example Loop on Luminary&#x27;s homepage, &quot;Book 20 demos a week with buyers like your best customers&quot;. Its four steps carry four evals and four guardrails, and then &quot;You&quot; approve what it sends. Five of the eight can be decided by plain code on each draft, so a founder only sees notes that already pass them. Below: that gate in Python with 20 tests, and a demo you can edit.</p>
+<div class="btns"><a class="btn" href="#demo">Try the gate</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · homepage, sales Loop</div><div>Four steps: Find buyers, Read what each one cares about, Write each one a personal note, then You, then Book the demo and follow up. Each step lists one Skill, one Eval and one Guardrail.</div><a href="https://meetluminary.ai/" rel="noopener nofollow" target="_blank">https://meetluminary.ai/</a></li><li><div class="meta">16 Dec 2026 · llms.txt</div><div>&quot;Build the Loop: Connect its apps, then add what success looks like and what it must never do.&quot; Eight example Loops listed, from demos to SOC 2 evidence.</div><a href="https://meetluminary.ai/llms.txt" rel="noopener nofollow" target="_blank">https://meetluminary.ai/llms.txt</a></li><li><div class="meta">16 Dec 2026 · sitemap</div><div>Homepage lastmod 14 Dec 2026; waitlist 7 Dec. The product is waitlist-only, so everything here comes from the public site.</div><a href="https://meetluminary.ai/sitemap.xml" rel="noopener nofollow" target="_blank">https://meetluminary.ai/sitemap.xml</a></li><li><div class="meta">16 Dec 2026 · my run</div><div>loop_gate.py on six example drafts: 1 ready, 1 to review, 4 blocked (open deal, wrote 4 days ago, Sales Navigator source, a September fact). 20 Python tests and 6 browser-demo checks pass.</div><a href="https://kanishkthakar.github.io/for/luminary/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/luminary/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Most of the guardrails are lookups.</h2><p>The Loop states its bar in words a team can check: skip anyone already in a deal, read public pages only, link every fact, name a recent fact, never write twice in a week. Those are lookups against the CRM, the sent log and the fact list, so they can run on every draft in milliseconds and give the same answer every time.</p><p>Two evals are rates over a batch (nine in ten picks fit, one in ten notes gets a reply), and one guardrail, no claim it can&#x27;t source, needs judgement. For that one a cheap first pass still helps: any number in the note that appears in no cited fact goes to review.</p><p>I have not used Luminary itself (it is waitlist-only), so this says nothing about how Luminary runs these checks today. It is the shape I would build them in.</p><div class="tablewrap"><table><thead><tr><th scope="col">Loop item</th><th scope="col">Kind</th><th scope="col">Checked by</th></tr></thead><tbody><tr><td>Skips anyone already in a deal</td><td>Guardrail</td><td>Code: CRM open-deal lookup by address or domain</td></tr><tr><td>Reads public pages only</td><td>Guardrail</td><td>Code: source URL host and path (no app, inbox, login, Sales Navigator)</td></tr><tr><td>Every fact links to its source</td><td>Eval</td><td>Code: each cited fact has an http(s) link</td></tr><tr><td>Every note names a recent fact</td><td>Eval</td><td>Code: a cited fact from the last N days is quoted in the note</td></tr><tr><td>Never writes twice in a week</td><td>Guardrail</td><td>Code: sent log, same address, under 7 days</td></tr><tr><td>Makes no claim it can&#x27;t source</td><td>Guardrail</td><td>Judgement; code flags unsourced numbers for review</td></tr><tr><td>Nine in ten picks fit your profile</td><td>Eval</td><td>Batch rate against 90%</td></tr><tr><td>One in ten notes gets a reply</td><td>Eval</td><td>Batch rate after sending, against 10%</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Run the lookups first, then show the founder.</h2><p>loop_gate.py takes a batch (drafts with their cited facts, open deals, the sent log) and returns ready, review or block for each draft with the reason, plus the two batch rates against the Loop&#x27;s targets. Blocked notes never reach the approval step; review notes arrive with the flagged number highlighted.</p><p>It is plain Python with no dependencies, so it can sit inside a Loop as a step, or behind an MCP tool an agent calls before it hands a draft over. 20 unit tests cover each rule and its edge cases (closed-lost deals, exact address vs domain, future-dated facts, curly quotes, the 7-day boundary).</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Per-note gate for Luminary&#x27;s example sales Loop, run before the &quot;You approve&quot; step.
+
+meetluminary.ai (sitemap lastmod 14 Dec 2026) shows the Loop &quot;Book 20 demos a week with buyers like your
+best customers&quot; with four evals and four guardrails. Five of them can be decided by plain code on each
+draft, with no model call:
+
+  Skips anyone already in a deal      -&gt; deal:    recipient&#x27;s address or domain has an open deal
+  Reads public pages only             -&gt; public:  every source URL is a public page (no app, inbox, login)
+  Every fact links to its source      -&gt; sourced: every fact the note cites has an http(s) URL
+  Every note names a recent fact      -&gt; recent:  the note quotes a cited fact published in the last N days
+  Never writes twice in a week        -&gt; weekly:  nothing sent to this address in the last 7 days
+
+&quot;Makes no claim it can&#x27;t source&quot; needs judgement; the gate only flags numbers in the note that appear in
+no cited fact (review, not block). &quot;Nine in ten picks fit your profile&quot; and &quot;One in ten notes gets a
+reply&quot; are rates over a batch; batch_rates() reports them against those targets.
+
+  python3 loop_gate.py batch.json        # prints one line per draft and the batch rates, exit 1 if any block
+&quot;&quot;&quot;
+import json, re, sys
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
+
+PRIVATE_HOSTS = (&quot;mail.google.com&quot;, &quot;app.hubspot.com&quot;, &quot;docs.google.com&quot;, &quot;drive.google.com&quot;, &quot;notion.so&quot;,
+                 &quot;www.notion.so&quot;, &quot;slack.com&quot;, &quot;app.slack.com&quot;, &quot;calendar.google.com&quot;)
+PRIVATE_PATHS = re.compile(r&quot;/(login|signin|sign-in|auth|oauth|sales|messaging|inbox|admin|dashboard)(/|$|\?)&quot;, re.I)
+OPEN_STAGES = {&quot;open&quot;, &quot;qualified&quot;, &quot;demo booked&quot;, &quot;proposal&quot;, &quot;negotiation&quot;}
+NUMBER = re.compile(r&quot;(?&lt;![\w.])[$£€]?\d[\d,]*(?:\.\d+)?%?(?![\w])&quot;)
+
+
+def _dt(s):
+    d = datetime.fromisoformat(s.replace(&quot;Z&quot;, &quot;+00:00&quot;))
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def _norm(s):
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, s.replace(&quot;’&quot;, &quot;&#x27;&quot;)).strip().lower()
+
+
+def _domain(addr):
+    return addr.rsplit(&quot;@&quot;, 1)[-1].lower()
+
+
+def is_public(url):
+    u = urlparse(url)
+    if u.scheme not in (&quot;http&quot;, &quot;https&quot;) or not u.netloc:
+        return False
+    host = u.netloc.lower()
+    if host in PRIVATE_HOSTS or host.startswith((&quot;app.&quot;, &quot;mail.&quot;, &quot;admin.&quot;)):
+        return False
+    return not PRIVATE_PATHS.search(u.path or &quot;/&quot;)
+
+
+def check_draft(d, batch):
+    &quot;&quot;&quot;-&gt; {&quot;to&quot;, &quot;status&quot;: ready|review|block, &quot;fails&quot;: [...], &quot;flags&quot;: [...]}&quot;&quot;&quot;
+    now = _dt(batch[&quot;now&quot;])
+    to = d[&quot;to&quot;].lower()
+    fails, flags = [], []
+
+    for deal in batch.get(&quot;deals&quot;, []):
+        key = deal.get(&quot;email&quot;, &quot;&quot;).lower() or deal.get(&quot;domain&quot;, &quot;&quot;).lower()
+        hit = key == to if &quot;@&quot; in key else key == _domain(to)
+        if hit and deal.get(&quot;stage&quot;, &quot;open&quot;).lower() in OPEN_STAGES:
+            fails.append(f&quot;deal: already in a deal ({deal.get(&#x27;stage&#x27;, &#x27;open&#x27;)})&quot;)
+            break
+
+    facts = {f[&quot;id&quot;]: f for f in d.get(&quot;facts&quot;, [])}
+    cited = [facts[i] for i in d.get(&quot;cites&quot;, []) if i in facts]
+    if not cited:
+        fails.append(&quot;sourced: the note cites no fact&quot;)
+    for f in cited:
+        url = f.get(&quot;url&quot;, &quot;&quot;)
+        if not url.startswith((&quot;http://&quot;, &quot;https://&quot;)):
+            fails.append(f&quot;sourced: fact {f[&#x27;id&#x27;]} has no source link&quot;)
+        elif not is_public(url):
+            fails.append(f&quot;public: fact {f[&#x27;id&#x27;]} comes from a non-public page ({urlparse(url).netloc})&quot;)
+
+    body = _norm(d.get(&quot;body&quot;, &quot;&quot;))
+    window = timedelta(days=batch.get(&quot;recent_days&quot;, 30))
+    named_recent = [f for f in cited if f.get(&quot;published&quot;) and now - _dt(f[&quot;published&quot;]) &lt;= window
+                    and _dt(f[&quot;published&quot;]) &lt;= now and _norm(f.get(&quot;quote&quot;, &quot;&quot;)) and _norm(f[&quot;quote&quot;]) in body]
+    if not named_recent:
+        fails.append(f&quot;recent: no cited fact from the last {window.days} days is named in the note&quot;)
+
+    week = timedelta(days=7)
+    for s in batch.get(&quot;sent&quot;, []):
+        if s[&quot;to&quot;].lower() == to and timedelta(0) &lt;= now - _dt(s[&quot;at&quot;]) &lt; week:
+            fails.append(f&quot;weekly: already wrote to {to} on {s[&#x27;at&#x27;][:10]}&quot;)
+            break
+
+    source_text = &quot; &quot;.join(_norm(f.get(&quot;text&quot;, &quot;&quot;) + &quot; &quot; + f.get(&quot;quote&quot;, &quot;&quot;)) for f in cited)
+    for n in NUMBER.findall(d.get(&quot;body&quot;, &quot;&quot;)):
+        if n.lower() not in source_text:
+            flags.append(f&quot;claim: &#x27;{n}&#x27; is in no cited fact&quot;)
+
+    status = &quot;block&quot; if fails else (&quot;review&quot; if flags else &quot;ready&quot;)
+    return {&quot;to&quot;: d[&quot;to&quot;], &quot;status&quot;: status, &quot;fails&quot;: fails, &quot;flags&quot;: flags}
+
+
+def batch_rates(batch):
+    &quot;&quot;&quot;The two batch evals, as rates against the targets on the Loop.&quot;&quot;&quot;
+    drafts = batch.get(&quot;drafts&quot;, [])
+    labelled = [d for d in drafts if &quot;fits_profile&quot; in d]
+    fit = sum(1 for d in labelled if d[&quot;fits_profile&quot;]) / len(labelled) if labelled else None
+    sent = [s for s in batch.get(&quot;sent&quot;, []) if &quot;replied&quot; in s]
+    reply = sum(1 for s in sent if s[&quot;replied&quot;]) / len(sent) if sent else None
+    return {&quot;fit_rate&quot;: fit, &quot;fit_target&quot;: 0.9, &quot;fit_ok&quot;: None if fit is None else fit &gt;= 0.9,
+            &quot;reply_rate&quot;: reply, &quot;reply_target&quot;: 0.1, &quot;reply_ok&quot;: None if reply is None else reply &gt;= 0.1}
+
+
+def run(batch):
+    return [check_draft(d, batch) for d in batch.get(&quot;drafts&quot;, [])], batch_rates(batch)
+
+
+if __name__ == &quot;__main__&quot;:
+    results, rates = run(json.load(open(sys.argv[1])))
+    for r in results:
+        print(f&quot;{r[&#x27;status&#x27;]:6} {r[&#x27;to&#x27;]}&quot; + &quot;&quot;.join(f&quot;\n       - {x}&quot; for x in r[&quot;fails&quot;] + r[&quot;flags&quot;]))
+    print(json.dumps(rates))
+    sys.exit(1 if any(r[&quot;status&quot;] == &quot;block&quot; for r in results) else 0)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">python3 test_loop_gate.py: Ran 20 tests, OK. node demo_check.js: pass 6, fail 0 (the browser demo gives the same six results as the Python gate).</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 loop_gate.py batch_example.json   # 1 ready, 1 review, 4 block, fit rate 0.83 vs 0.9</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Edit a draft, watch the gate.</h2><p>Runs in your browser, nothing is sent anywhere. Six example drafts with made-up companies; change a note, a source link, the window or the sent log.</p><div class="demo"><div id="lg">
+<p><b>The Loop's five per-note checks, before you approve.</b> Six example drafts from the "Book 20 demos a week" Loop. Edit a note, its source link or the dates and the gate re-runs here, the same rules as loop_gate.py. Nothing leaves your browser.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label>Recent fact = last <span id="lgRv"></span> days<input id="lgR" type="range" min="7" max="120" value="30"></label>
+<label>Days since last note to Lee <span id="lgLv"></span><input id="lgL" type="range" min="0" max="20" value="4"></label>
+<label style="display:flex;gap:8px;align-items:center"><input id="lgD" type="checkbox" checked style="width:auto"> Northwind has an open deal</label>
+</div>
+<p id="lgStat" aria-live="polite" style="margin:14px 0 6px;font-weight:600"></p>
+<div id="lgList"></div>
+<p id="lgRates" style="margin-top:12px"></p>
+</div>
+<script>
+(function(){
+var NOW=new Date("2026-12-16T09:00:00Z");
+var DRAFTS=[
+{to:"maya@initech.example",fit:true,body:"Hi Maya, saw Initech opened a Berlin office last week. Worth a call about onboarding the new team?",quote:"opened a Berlin office",text:"Initech opened a Berlin office",url:"https://initech.example/blog/berlin",pub:"2026-12-09"},
+{to:"jo@northwind.example",fit:true,body:"Hi Jo, congrats on the Series A announced this month.",quote:"Series A",text:"Northwind raised a Series A",url:"https://northwind.example/news",pub:"2026-12-02"},
+{to:"lee@globex.example",fit:true,body:"Hi Lee, following up on the hiring post for a RevOps lead.",quote:"RevOps lead",text:"Globex is hiring a RevOps lead",url:"https://globex.example/careers",pub:"2026-12-10"},
+{to:"ivy@acme.example",fit:false,body:"Hi Ivy, I read your post on churn. Teams like yours cut churn 40% with us.",quote:"your post on churn",text:"Ivy posted about churn",url:"https://www.linkedin.com/sales/lead/123",pub:"2026-12-14"},
+{to:"ben@soylent.example",fit:true,body:"Hi Ben, your 2026 launch of Soylent Teams with 3 seat tiers caught my eye.",quote:"launch of Soylent Teams",text:"Soylent launched Soylent Teams with 3 seat tiers",url:"https://soylent.example/changelog",pub:"2026-12-11"},
+{to:"eve@cyberdyne.example",fit:true,body:"Hi Eve, loved your keynote on robotics.",quote:"keynote on robotics",text:"Eve gave a keynote on robotics",url:"https://cyberdyne.example/talks",pub:"2026-09-01"}];
+var PRIV=["mail.google.com","app.hubspot.com","docs.google.com","drive.google.com","notion.so","www.notion.so","slack.com","app.slack.com","calendar.google.com"];
+var PP=/\/(login|signin|sign-in|auth|oauth|sales|messaging|inbox|admin|dashboard)(\/|$|\?)/i;
+var NUM=/(?<![\w.])[$£€]?\d[\d,]*(?:\.\d+)?%?(?![\w])/g;
+function norm(s){return s.replace(/’/g,"'").replace(/\s+/g," ").trim().toLowerCase();}
+function isPublic(url){var u;try{u=new URL(url);}catch(e){return false;}if(u.protocol!=="http:"&&u.protocol!=="https:")return false;var h=u.host.toLowerCase();if(PRIV.indexOf(h)>=0||/^(app|mail|admin)\./.test(h))return false;return !PP.test(u.pathname||"/");}
+function check(d,b){var f=[],fl=[],dom=d.to.split("@")[1];
+b.deals.forEach(function(x){if(x===dom)f.push("deal: already in a deal");});
+if(!/^https?:\/\//.test(d.url))f.push("sourced: the fact has no source link");else if(!isPublic(d.url))f.push("public: the fact comes from a non-public page ("+new URL(d.url).host+")");
+var age=(NOW-new Date(d.pub+"T00:00:00Z"))/864e5;
+if(!(d.pub&&age>=0&&age<=b.recent&&norm(d.quote)&&norm(d.body).indexOf(norm(d.quote))>=0))f.push("recent: no fact from the last "+b.recent+" days is named in the note");
+b.sent.forEach(function(s){if(s.to===d.to&&s.ago>=0&&s.ago<7)f.push("weekly: already wrote to "+d.to+" "+s.ago+" days ago");});
+var src=norm(d.text+" "+d.quote);(d.body.match(NUM)||[]).forEach(function(n){if(src.indexOf(n.toLowerCase())<0)fl.push("claim: '"+n+"' is in no cited fact");});
+return {status:f.length?"block":(fl.length?"review":"ready"),fails:f,flags:fl};}
+window.lgCheck=check;window.lgDrafts=DRAFTS;window.lgIsPublic=isPublic;
+var $=function(i){return document.getElementById(i);};
+var list=$("lg").querySelector("#lgList");
+DRAFTS.forEach(function(d,i){var el=document.createElement("div");el.style.cssText="border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:10px 0";
+el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-family:var(--mono);font-size:14px"></b><span class="st" style="font:600 13px var(--mono);text-transform:uppercase"></span></div>'+
+'<label style="display:block;margin-top:8px;font-size:14px">Note<textarea rows="2"></textarea></label>'+
+'<label style="display:block;margin-top:6px;font-size:14px">Source of the fact "<span class="q"></span>" ('+d.pub+')<input type="text"></label><ul class="why" style="margin:8px 0 0;padding-left:18px;font-size:14px"></ul>';
+el.querySelector("b").textContent=d.to;el.querySelector(".q").textContent=d.quote;
+var ta=el.querySelector("textarea"),inp=el.querySelector("input");ta.value=d.body;inp.value=d.url;
+ta.addEventListener("input",function(){d.body=ta.value;run();});inp.addEventListener("input",function(){d.url=inp.value;run();});
+d.el=el;list.appendChild(el);});
+function run(){var R=+$("lgR").value,L=+$("lgL").value;$("lgRv").textContent=R;$("lgLv").textContent=L;
+var b={recent:R,deals:$("lgD").checked?["northwind.example"]:[],sent:[{to:"lee@globex.example",ago:L}]};
+var c={ready:0,review:0,block:0};
+DRAFTS.forEach(function(d){var r=check(d,b);c[r.status]++;var st=d.el.querySelector(".st");st.textContent=r.status;st.style.color=r.status==="ready"?"var(--primary)":(r.status==="review"?"var(--accent)":"var(--muted)");
+var ul=d.el.querySelector(".why");ul.innerHTML="";r.fails.concat(r.flags).forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});});
+$("lgStat").textContent=c.ready+" ready for your approval, "+c.review+" to review, "+c.block+" blocked.";
+var fit=DRAFTS.filter(function(d){return d.fit;}).length/DRAFTS.length;
+$("lgRates").textContent="Batch eval \"Nine in ten picks fit your profile\": "+Math.round(fit*100)+"% of these six (target 90%). \"One in ten notes gets a reply\" is measured after sending, from the sent log.";}
+["lgR","lgL","lgD"].forEach(function(i){$(i).addEventListener("input",run);});run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, agents and evals · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai who has also run operations and outreach at early companies.</p><div class="cards"><div class="card"><h3>Agents that act where you can see it</h3><p>Human Graph connects local speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>A validator next to the generator</h3><p>My exam timetable generator pairs a CP-SAT solver with an independent validator, and my OCR screening pipelines pair model output with deterministic checks and keep evidence for human review.</p></div><div class="card"><h3>Memory in agents</h3><p>I built local voice prototypes on streaming Whisper, Qwen and Kokoro with interruption handling, turn detection and conversational memory, and an on-device speech-to-speech system with session memory.</p></div><div class="card"><h3>The founder side of the Loop</h3><p>I co-founded Soul Yatri and run its finance and operations, and built a WhatsApp community of psychologists in 4 days through LinkedIn outreach, so founder-led outreach is work I have done myself.</p></div><div class="card"><h3>AI-native day to day</h3><p>I write Python and TypeScript (FastAPI, Next.js, React Native) and use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex daily.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>I can work full-time remotely, join immediately, and meet Monday to Friday in agreed working hours.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the gate as a step in your Loops, with a test set from real drafts?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, agents and evals%20at%20Luminary">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Luminary_Engineer_Agents_and_Evals.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Luminary. Colours and type follow <a href="https://meetluminary.ai/styles.css?v=20c80f00dd9c" rel="noopener nofollow">Luminary’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
