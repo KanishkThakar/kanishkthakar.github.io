@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedric&#x27;s API examples drop the outcome field · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your chat examples exit 0 while the email waits in Action Centre. The fix, and a working demo for the AI Engineer, agents and MCP role at Cedric. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Your chat examples exit 0 while the email waits in Action Centre.">
+<meta property="og:description" content="Your chat examples exit 0 while the email waits in Action Centre. The fix, and a working demo for the AI Engineer, agents and MCP role at Cedric. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FFFFFF;--surface:#F8F8F7;--text:#22160F;--muted:#6F5F51;--line:#E8E6E3;--primary:#B8431A;--onPrimary:#FFFFFF;--accent:#0E7C78;--radius:12px;--display:'Readex Pro';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/cedric/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/cedric/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cedric&#x27;s API examples drop the outcome field · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your chat examples exit 0 while the email waits in Action Centre. The fix, and a working demo for the AI Engineer, agents and MCP role at Cedric. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Cedric</span><span>AI Engineer, agents and MCP · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“outcome is usually answered. It is proposal_created when the turn raised something for a person to approve (a key can raise an approval but never grant one), and budget_blocked when the workspace is out of credits.”<cite>— <a href="https://github.com/meet-cedric/cedric-mcp/blob/main/docs/api.md" rel="noopener nofollow" target="_blank">cedric-mcp docs/api.md, Chat section, read 16 Dec 2026</a></cite></blockquote>
+<h1>Your chat examples exit 0 while the email waits in Action Centre.</h1>
+<p class="lede">On 16 Dec 2026 I read the Cedric API docs and examples in meet-cedric/cedric-mcp. The docs are careful: /api/v1/chat returns an outcome, proposal_created when a send is waiting for a person and budget_blocked when credits are out, plus a files list. The two chat examples, examples/node/chat.mjs and examples/python/chat.py, print reply and session and nothing else. A cron job or CI step copied from them exits 0 when an email is still waiting for approval, gives up on the first 429, and sends messages over the 8,000-character limit. Below: a tested client that reads the whole answer, with exit codes a script can act on, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the outcomes</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · examples/node/chat.mjs</div><div>if (!res.ok) throw ...; const { reply, session } = await res.json(); console.log(reply). outcome and files are never read; no Retry-After handling; no timeout.</div><a href="https://github.com/meet-cedric/cedric-mcp/blob/main/examples/node/chat.mjs" rel="noopener nofollow" target="_blank">https://github.com/meet-cedric/cedric-mcp/blob/main/examples/node/chat.mjs</a></li><li><div class="meta">16 Dec 2026 · examples/python/chat.py</div><div>res.raise_for_status(); data = res.json(); print(data[&quot;reply&quot;]). Same: outcome and files are dropped.</div><a href="https://github.com/meet-cedric/cedric-mcp/blob/main/examples/python/chat.py" rel="noopener nofollow" target="_blank">https://github.com/meet-cedric/cedric-mcp/blob/main/examples/python/chat.py</a></li><li><div class="meta">16 Dec 2026 · docs/api.md and app.meet-cedric.com/openapi.json</div><div>outcome: answered, proposal_created or budget_blocked; files when the turn made files; message maxLength 8000; 429 carries Retry-After; chat limit 30 requests per minute per key.</div><a href="https://app.meet-cedric.com/openapi.json" rel="noopener nofollow" target="_blank">https://app.meet-cedric.com/openapi.json</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The docs return the outcome. The examples throw it away.</h2><p>Cedric&#x27;s approval model is the reason a team can let it near email and calendars: under a standard key a send becomes a card in Action Centre and waits for a person. The chat endpoint reports that honestly with outcome: proposal_created. The examples are what people copy into scripts, and they only print the reply text, so the one signal a script needs to branch on is lost.</p><p>The table is what each example does with each documented response.</p><div class="tablewrap"><table><thead><tr><th scope="col">API answer</th><th scope="col">chat.mjs / chat.py today</th><th scope="col">What a script needs</th></tr></thead><tbody><tr><td>outcome: answered</td><td>prints reply, exit 0</td><td>exit 0</td></tr><tr><td>outcome: proposal_created</td><td>prints reply, exit 0</td><td>know a person must press Send</td></tr><tr><td>outcome: budget_blocked</td><td>prints reply, exit 0</td><td>stop and alert, not report success</td></tr><tr><td>files: [deck.pptx]</td><td>not printed</td><td>the file names and links</td></tr><tr><td>429 with Retry-After: 60</td><td>throws on the first try</td><td>wait 60 s, retry a bounded number of times</td></tr><tr><td>message of 8,001 characters</td><td>sent, 400 back</td><td>stopped before sending, with the reason</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Read the whole answer, and give scripts an exit code.</h2><p>cedric_chat.js has chat(), which checks the message against the 8,000-character limit before sending, waits out Retry-After on 429 (capped at 120 s, two retries), surfaces the API&#x27;s own error text, and returns reply, session, outcome, files, needsApproval and outOfCredits. exitCodeFor() maps them to 0 answered, 3 waiting for approval, 4 out of credits, 5 unknown, so an unknown future outcome is never read as success.</p><p>fetch is injected, so the 16 tests run against a fake API with no key and no network, in Node 22. The same shape works as a drop-in for examples/node/chat.mjs, and the Python example needs the same four lines.</p>
+<pre><code>// A Cedric /api/v1/chat client for scripts and CI that reads the whole answer.
+//
+// meet-cedric/cedric-mcp examples/node/chat.mjs and examples/python/chat.py (read 16 Dec 2026)
+// print `reply` and `session` and stop. docs/api.md says `outcome` is `proposal_created` when
+// the turn raised something for a person to approve and `budget_blocked` when the workspace is
+// out of credits, and that a turn can return `files`. A cron job or CI step built on the example
+// exits 0 in all three cases, so &quot;the email is waiting in Action Centre&quot; looks like &quot;done&quot;.
+// The examples also send messages over the documented 8,000-character limit and give up on 429.
+//
+// chat() checks the message first, waits out Retry-After on 429 (bounded), and returns the
+// outcome as flags. exitCodeFor() turns it into a CI-friendly exit code.
+// Node 18+ (global fetch) or the browser; fetch can be injected for tests.
+
+const MAX_MESSAGE = 8000 // docs/api.md and openapi.json ChatRequest.maxLength
+
+async function chat(message, { key, session, fetchImpl = fetch, base = &#x27;https://app.meet-cedric.com&#x27;, maxRetries = 2, sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms)) } = {}) {
+  const text = String(message || &#x27;&#x27;).trim()
+  if (!text) throw new Error(&#x27;message is empty&#x27;)
+  if (text.length &gt; MAX_MESSAGE) throw new Error(`message is ${text.length} characters; the API takes up to ${MAX_MESSAGE}. Split it, or continue in a session.`)
+  if (!key) throw new Error(&#x27;no API key (CEDRIC_KEY)&#x27;)
+  const body = JSON.stringify(session ? { message: text, session } : { message: text })
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetchImpl(`${base}/api/v1/chat`, {
+      method: &#x27;POST&#x27;,
+      headers: { Authorization: `Bearer ${key}`, &#x27;Content-Type&#x27;: &#x27;application/json&#x27; },
+      body,
+    })
+    if (res.status === 429 &amp;&amp; attempt &lt; maxRetries) {
+      const wait = Math.min(Number(res.headers.get(&#x27;Retry-After&#x27;)) || 60, 120)
+      await sleep(wait * 1000)
+      continue
+    }
+    if (!res.ok) {
+      let err = &#x27;&#x27;
+      try { err = (await res.json()).error } catch (_) { /* not JSON */ }
+      throw new Error(`HTTP ${res.status}${err ? &#x27;: &#x27; + err : &#x27;&#x27;}`)
+    }
+    const data = await res.json()
+    const outcome = data.outcome || &#x27;answered&#x27;
+    return {
+      reply: data.reply,
+      session: data.session,
+      outcome,
+      files: Array.isArray(data.files) ? data.files : [],
+      needsApproval: outcome === &#x27;proposal_created&#x27;,
+      outOfCredits: outcome === &#x27;budget_blocked&#x27;,
+      attempts: attempt + 1,
+    }
+  }
+}
+
+// 0 = answered, 3 = waiting for a person in Action Centre, 4 = out of credits, 5 = unknown outcome.
+function exitCodeFor(r) {
+  if (r.outcome === &#x27;answered&#x27;) return 0
+  if (r.needsApproval) return 3
+  if (r.outOfCredits) return 4
+  return 5
+}
+
+if (typeof module !== &#x27;undefined&#x27;) module.exports = { chat, exitCodeFor, MAX_MESSAGE }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS answered: reply, session, exit 0
+PASS proposal_created: flagged, exit 3 (example prints the reply and exits 0)
+PASS budget_blocked: flagged, exit 4
+PASS unknown outcome is not treated as success: exit 5
+PASS files from the turn are returned
+PASS missing outcome defaults to answered
+PASS 8,000 characters is accepted
+PASS 8,001 characters is stopped before any request
+PASS empty message is stopped
+PASS no key is stopped
+PASS 429 waits Retry-After, then succeeds
+PASS 429 retries are bounded, then the error is raised
+PASS a huge Retry-After is capped at 120 s
+PASS 401 surfaces the API error text
+PASS session is sent only when given
+PASS bearer key and JSON content type are sent
+
+pass 16, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_cedric_chat.js
+# pass 16, fail 0
+# in a cron job:  const r = await chat(msg, { key: process.env.CEDRIC_KEY }); process.exit(exitCodeFor(r))</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick an API answer, see what each client does.</h2><p>Runs in your browser against a fake API. Nothing is sent anywhere and no key is used.</p><div class="demo"><div id="ce">
+<p><b>A script calls /api/v1/chat</b>. Pick what the API answers; a fake API in this page replies. Nothing is sent anywhere.</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" data-c="answered">Answered</button>
+<button type="button" data-c="proposal">Email waits for approval</button>
+<button type="button" data-c="budget">Out of credits</button>
+<button type="button" data-c="ratelimit">429, then answered</button>
+<button type="button" data-c="long">8,001-character message</button>
+</p>
+<table><thead><tr><th></th><th>examples/node/chat.mjs</th><th>cedric_chat.js</th></tr></thead><tbody>
+<tr><td>Prints</td><td id="ceOldOut" style="font-family:var(--mono);font-size:14px"></td><td id="ceNewOut" style="font-family:var(--mono);font-size:14px"></td></tr>
+<tr><td>Exit code</td><td id="ceOldCode"></td><td id="ceNewCode"></td></tr>
+</tbody></table>
+<p id="ceNote"></p>
+</div>
+<script>
+const MAX_MESSAGE = 8000 // docs/api.md and openapi.json ChatRequest.maxLength
+
+async function chat(message, { key, session, fetchImpl, base = 'https://app.meet-cedric.com', maxRetries = 2, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const text = String(message || '').trim()
+  if (!text) throw new Error('message is empty')
+  if (text.length > MAX_MESSAGE) throw new Error(`message is ${text.length} characters; the API takes up to ${MAX_MESSAGE}. Split it, or continue in a session.`)
+  if (!key) throw new Error('no API key (CEDRIC_KEY)')
+  const body = JSON.stringify(session ? { message: text, session } : { message: text })
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetchImpl(`${base}/api/v1/chat`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body,
+    })
+    if (res.status === 429 && attempt < maxRetries) {
+      const wait = Math.min(Number(res.headers.get('Retry-After')) || 60, 120)
+      await sleep(wait * 1000)
+      continue
+    }
+    if (!res.ok) {
+      let err = ''
+      try { err = (await res.json()).error } catch (_) { /* not JSON */ }
+      throw new Error(`HTTP ${res.status}${err ? ': ' + err : ''}`)
+    }
+    const data = await res.json()
+    const outcome = data.outcome || 'answered'
+    return {
+      reply: data.reply,
+      session: data.session,
+      outcome,
+      files: Array.isArray(data.files) ? data.files : [],
+      needsApproval: outcome === 'proposal_created',
+      outOfCredits: outcome === 'budget_blocked',
+      attempts: attempt + 1,
+    }
+  }
+}
+
+// 0 = answered, 3 = waiting for a person in Action Centre, 4 = out of credits, 5 = unknown outcome.
+function exitCodeFor(r) {
+  if (r.outcome === 'answered') return 0
+  if (r.needsApproval) return 3
+  if (r.outOfCredits) return 4
+  return 5
+}
+
+(function(){
+  var S={
+    answered:[{body:{reply:'Here is the weekly summary.',session:'abc123',outcome:'answered'}}],
+    proposal:[{body:{reply:'I drafted the recap email to Steiner AG. It is in your Action Centre.',session:'abc123',outcome:'proposal_created'}}],
+    budget:[{body:{reply:'This workspace is out of credits.',session:'abc123',outcome:'budget_blocked'}}],
+    ratelimit:[{status:429,headers:{'Retry-After':'60'},body:{error:'rate limited: at most 30 requests per minute per key'}},{body:{reply:'Here is the weekly summary.',session:'abc123',outcome:'answered'}}],
+    long:[{status:400,body:{error:'message is too long'}}]
+  };
+  var NOTE={
+    answered:'Both agree.',
+    proposal:'The example exits 0, so a cron job reports success while the email waits for a person. chat() returns needsApproval and exit 3.',
+    budget:'The example exits 0 on an out-of-credits turn. chat() returns outOfCredits and exit 4.',
+    ratelimit:'The example throws on the first 429. chat() waits the Retry-After (shown here without the real wait) and gets the answer.',
+    long:'The example sends it and gets a 400. chat() stops before the request and says why.'
+  };
+  function fake(list){ var q=list.slice(); return async function(){ var r=q.shift(); return {status:r.status||200, ok:(r.status||200)<300, headers:{get:function(h){return (r.headers||{})[h];}}, json:async function(){return r.body;}}; }; }
+  async function run(c){
+    var msg=c==='long'?new Array(8002).join('a'):'Email the client the recap';
+    var first=S[c][0];
+    if((first.status||200)>=300){ document.getElementById('ceOldOut').textContent='Error: '+first.status+' '+JSON.stringify(first.body); document.getElementById('ceOldCode').textContent='1 (crash)'; }
+    else { document.getElementById('ceOldOut').textContent=first.body.reply+' (session: '+first.body.session+')'; document.getElementById('ceOldCode').textContent='0'; }
+    try{
+      var r=await chat(msg,{key:'cedric_sk_demo',fetchImpl:fake(S[c]),sleep:async function(){}});
+      document.getElementById('ceNewOut').textContent=r.reply+' | outcome: '+r.outcome+(r.needsApproval?' | waiting in Action Centre':'')+(r.outOfCredits?' | out of credits':'')+' | attempts: '+r.attempts;
+      document.getElementById('ceNewCode').textContent=String(exitCodeFor(r));
+    }catch(e){
+      document.getElementById('ceNewOut').textContent='Stopped: '+e.message;
+      document.getElementById('ceNewCode').textContent='1, with the reason';
+    }
+    document.getElementById('ceNote').textContent=NOTE[c];
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#ce button[data-c]'),function(b){ b.addEventListener('click',function(){ run(b.getAttribute('data-c')); }); });
+  run('proposal');
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer, agents and MCP · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai who builds agents that wait for a person before they act.</p><div class="cards"><div class="card"><h3>Agents that act, with approvals</h3><p>Human Graph connects speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions, with approvals.</p></div><div class="card"><h3>Voice for meetings and calls</h3><p>I built local voice prototypes on streaming Whisper, Qwen and Kokoro with interruption handling, turn detection and conversational memory: useful ground for Cedric&#x27;s calls and voice discussions.</p></div><div class="card"><h3>Product code across the stack</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native with photo-quality gates and structured response validation, for multiple US clients.</p></div><div class="card"><h3>The MCP clients you document</h3><p>I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex daily, the same clients your README sets Cedric up in.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want outcome-aware examples in cedric-mcp this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer, agents and MCP%20at%20Cedric">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Cedric_AI_Engineer_Agents_and_MCP.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Cedric. Colours and type follow <a href="https://meet-cedric.com/" rel="noopener nofollow">Cedric’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
