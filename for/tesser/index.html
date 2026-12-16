@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Tesser manifest checker that reports every problem at once · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Port 6000 loads without a [health] path. The fix, and a working demo for the Engineer, CLI and developer tooling role at Tesser. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Port 6000 loads without a [health] path.">
+<meta property="og:description" content="Port 6000 loads without a [health] path. The fix, and a working demo for the Engineer, CLI and developer tooling role at Tesser. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#000000;--surface:#1f201c;--text:#f0f1e9;--muted:#a0a196;--line:#30312b;--primary:#fbffc9;--onPrimary:#000000;--accent:#f0f1e9;--radius:0px;--display:'Manrope';--body:'Manrope';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/tesser/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/tesser/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Tesser manifest checker that reports every problem at once · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Port 6000 loads without a [health] path. The fix, and a working demo for the Engineer, CLI and developer tooling role at Tesser. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Tesser</span><span>Engineer, CLI and developer tooling · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A manifest with a [health] path fails to load when its first port is one browsers refuse to open, such as 6000 or 6666.”<cite>— <a href="https://tesser.sh/docs/changelog.md" rel="noopener nofollow" target="_blank">Tesser changelog, v1.6.0 (December 14, 2026), read 16 Dec 2026</a></cite></blockquote>
+<h1>Port 6000 loads without a [health] path.</h1>
+<p class="lede">On 16 Dec 2026 I read Tesser&#x27;s changelog, manifest reference and CLI reference. v1.6.0 refuses a browser-blocked first port, but by its own wording only when the manifest has a [health] path, and the Rules section it links to does not mention the check yet. The daemon also forwards [deps] ports to the laptop for the browser. Below: a tested checker for .agents/skills/tesser that applies the documented rules to every manifest at once, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the manifest checker</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · changelog v1.6.0 (14 Dec)</div><div>&quot;A manifest with a [health] path fails to load when its first port is one browsers refuse to open, such as 6000 or 6666 ... See Rules.&quot;</div><a href="https://tesser.sh/docs/changelog.md" rel="noopener nofollow" target="_blank">https://tesser.sh/docs/changelog.md</a></li><li><div class="meta">16 Dec 2026 · manifest reference, Rules</div><div>Lists binding, sh -e, health paths, ports vs [deps], reserved 14651-14655 and on-demand ports. No line about ports browsers refuse; `tesser help manifest` in the CLI reference has none either.</div><a href="https://tesser.sh/docs/manifest.md" rel="noopener nofollow" target="_blank">https://tesser.sh/docs/manifest.md</a></li><li><div class="meta">16 Dec 2026 · configuration, ports on the laptop</div><div>&quot;Every [deps] port of your boxes, so the browser and laptop tools reach what the focused box reaches.&quot;</div><a href="https://tesser.sh/docs/config.md" rel="noopener nofollow" target="_blank">https://tesser.sh/docs/config.md</a></li><li><div class="meta">16 Dec 2026 · Fetch spec, bad ports</div><div>The list browsers block: 6000 (x11), 6566, 6665-6669, 6679, 6697, 10080 and lower service ports. My checker uses this exact list.</div><a href="https://fetch.spec.whatwg.org/#bad-port" rel="noopener nofollow" target="_blank">https://fetch.spec.whatwg.org/#bad-port</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One port check, three places a port reaches the browser.</h2><p>Tesser 1.6.0 catches the case that hurts most: a service whose primary port the browser will never open. From the changelog&#x27;s wording, the check runs when the manifest has a [health] path and looks at the first port. Without a [health] block, the manifest reference says Tesser counts the service healthy once its ports accept a connection, so a dev server pinned to 6000 can come up healthy while localhost:6000 stays blank in Chrome.</p><p>The same list matters for [deps]: a frontend whose page calls localhost:6666 through a dependency port gets a blocked request, not a Tesser error. And `tesser service ls` fails on the first bad manifest, so a repo with several services finds its mistakes one at a time.</p><p>I have not installed the CLI or run a box; everything about Tesser&#x27;s behaviour here comes from its changelog, manifest reference and CLI reference, read on 16 Dec 2026.</p><div class="tablewrap"><table><thead><tr><th scope="col">Where the port is</th><th scope="col">Example</th><th scope="col">Caught by Tesser 1.6.0 (per changelog)?</th></tr></thead><tbody><tr><td>First port, [health] path set</td><td>ports = [6000], path = &quot;/&quot;</td><td>Yes, manifest fails to load</td></tr><tr><td>First port, no [health]</td><td>ports = [6000]</td><td>Not mentioned</td></tr><tr><td>Second declared port</td><td>ports = [3000, 6667]</td><td>Not mentioned</td></tr><tr><td>[deps] port the page calls</td><td>6666 = &quot;api&quot;</td><td>Not mentioned</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Check every manifest before a box starts.</h2><p>tesser_lint.py reads every .agents/skills/tesser/*.toml and *.snapshot.toml with Python&#x27;s tomllib and reports all problems with the file name: missing ports or run.dev, a size outside small to xlarge, a health.timeout that isn&#x27;t like 90s, a port in both ports and [deps], reserved ports 14651-14655, a from_snapshot with no snapshot file, keys a snapshot file may not have, misspelt tables, and every browser-blocked port in ports or [deps].</p><p>It passes the manifest reference&#x27;s own minimal and all-fields examples unchanged. It could run in CI or a pre-commit hook, or the same rules could sit inside `tesser service ls`. 20 tests, standard library only.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check every Tesser manifest in a repo against the documented rules, and report all problems at once.
+
+  python3 tesser_lint.py [repo_root]        # exit 1 if any error
+
+`tesser service ls` parses the manifests and &quot;fails on the first bad one&quot; (CLI reference). This reads every
+.agents/skills/tesser/*.toml and *.snapshot.toml, applies the rules from tesser.sh/docs/manifest.md, the
+CLI reference and the v1.6.0 changelog (14 Dec 2026), and lists every problem with its file.
+
+One rule is wider than Tesser&#x27;s own check: browsers refuse the &quot;bad ports&quot; of the Fetch spec (6000, 6665-6669,
+...). Tesser 1.6.0 rejects such a port when it is the first port of a manifest with a [health] path. Here every
+declared port and every [deps] port is checked, because the daemon forwards both to the laptop for the browser.
+Standard library only (Python 3.11+ for tomllib).
+&quot;&quot;&quot;
+import pathlib, re, sys, tomllib
+
+SIZES = {&quot;small&quot;, &quot;standard&quot;, &quot;large&quot;, &quot;xlarge&quot;}
+RESERVED = range(14651, 14656)
+# https://fetch.spec.whatwg.org/#bad-port (read 16 Dec 2026)
+BAD_PORTS = {0, 1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95, 101, 102, 103,
+             104, 109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161, 179, 389, 427, 465, 512, 513, 514,
+             515, 526, 530, 531, 532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723,
+             2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080}
+TOP = {&quot;root&quot;, &quot;ports&quot;, &quot;size&quot;, &quot;box_address&quot;, &quot;apt&quot;, &quot;from_snapshot&quot;, &quot;run&quot;, &quot;health&quot;, &quot;deps&quot;, &quot;env&quot;}
+TABLE_KEYS = {&quot;run&quot;: {&quot;setup&quot;, &quot;dev&quot;}, &quot;health&quot;: {&quot;path&quot;, &quot;timeout&quot;}, &quot;env&quot;: {&quot;files&quot;, &quot;load&quot;, &quot;required&quot;}}
+DURATION = re.compile(r&quot;^\d+(s|m|h)$&quot;)
+DEP = re.compile(r&quot;^[A-Za-z0-9][A-Za-z0-9_-]*(:\d{1,5})?$&quot;)
+
+
+def port_ok(p):
+    return isinstance(p, int) and not isinstance(p, bool) and 1 &lt;= p &lt;= 65535
+
+
+def check_manifest(name, m, snapshots):
+    out = []  # (level, message)
+    E = lambda msg: out.append((&quot;error&quot;, msg))
+    W = lambda msg: out.append((&quot;warn&quot;, msg))
+    for k in m:
+        if k not in TOP:
+            W(f&quot;unknown key &#x27;{k}&#x27; (known: {&#x27;, &#x27;.join(sorted(TOP))})&quot;)
+    for t, keys in TABLE_KEYS.items():
+        if isinstance(m.get(t), dict):
+            for k in m[t]:
+                if k not in keys:
+                    W(f&quot;unknown key &#x27;{t}.{k}&#x27;&quot;)
+    ports = m.get(&quot;ports&quot;)
+    if not isinstance(ports, list) or not ports:
+        E(&quot;ports is required: a list such as [3000]&quot;)
+        ports = []
+    for p in ports:
+        if not port_ok(p):
+            E(f&quot;port {p!r} is not a number from 1 to 65535&quot;)
+    ports = [p for p in ports if port_ok(p)]
+    if len(set(ports)) != len(ports):
+        E(&quot;a port is listed twice in ports&quot;)
+    run = m.get(&quot;run&quot;)
+    if not isinstance(run, dict) or not run.get(&quot;dev&quot;):
+        E(&quot;[run] dev is required: the command that starts the server&quot;)
+    if &quot;size&quot; in m and m[&quot;size&quot;] not in SIZES:
+        E(f&quot;size &#x27;{m[&#x27;size&#x27;]}&#x27; must be one of small, standard, large, xlarge&quot;)
+    health = m.get(&quot;health&quot;) if isinstance(m.get(&quot;health&quot;), dict) else {}
+    if &quot;timeout&quot; in health and not DURATION.match(str(health[&quot;timeout&quot;])):
+        E(f&quot;health.timeout &#x27;{health[&#x27;timeout&#x27;]}&#x27; should look like \&quot;90s\&quot; or \&quot;2m\&quot;&quot;)
+    if &quot;path&quot; in health and not str(health[&quot;path&quot;]).startswith(&quot;/&quot;):
+        E(f&quot;health.path &#x27;{health[&#x27;path&#x27;]}&#x27; should start with /&quot;)
+    deps = m.get(&quot;deps&quot;) if isinstance(m.get(&quot;deps&quot;), dict) else {}
+    dep_ports = []
+    for k, v in deps.items():
+        if not k.isdigit() or not port_ok(int(k)):
+            E(f&quot;[deps] key &#x27;{k}&#x27; must be a local port number&quot;)
+            continue
+        dep_ports.append(int(k))
+        if not isinstance(v, str) or not DEP.match(v):
+            E(f&quot;[deps] {k} = {v!r} must be \&quot;service\&quot; or \&quot;service:port\&quot;&quot;)
+        if int(k) in ports:
+            E(f&quot;port {k} is in both ports and [deps]&quot;)
+    for p in ports + dep_ports:
+        if p in RESERVED:
+            E(f&quot;port {p} is reserved for Tesser (14651-14655)&quot;)
+    for i, p in enumerate(ports):
+        if p in BAD_PORTS:
+            where = &quot;primary port&quot; if i == 0 else &quot;port&quot;
+            if i == 0 and health.get(&quot;path&quot;):
+                E(f&quot;{where} {p} is one browsers refuse to open; Tesser 1.6.0 refuses to load this manifest&quot;)
+            else:
+                W(f&quot;{where} {p} is one browsers refuse to open (ERR_UNSAFE_PORT), so localhost:{p} won&#x27;t load in a browser&quot;)
+        elif 0 &lt; p &lt; 1024:
+            W(f&quot;port {p} is below 1024; `tesser dev` stops if your user can&#x27;t bind it on localhost&quot;)
+    for p in dep_ports:
+        if p in BAD_PORTS:
+            W(f&quot;[deps] port {p} is one browsers refuse; a page calling localhost:{p} will fail&quot;)
+    snap = m.get(&quot;from_snapshot&quot;, None)
+    if snap not in (None, False) and f&quot;{snap}&quot; not in snapshots:
+        E(f&quot;from_snapshot = &#x27;{snap}&#x27; but there is no {snap}.snapshot.toml&quot;)
+    if snap is True:
+        E(&quot;from_snapshot must be a snapshot name or false&quot;)
+    env = m.get(&quot;env&quot;) if isinstance(m.get(&quot;env&quot;), dict) else {}
+    for k in (&quot;files&quot;, &quot;load&quot;, &quot;required&quot;):
+        if k in env and not (isinstance(env[k], list) and all(isinstance(x, str) for x in env[k])):
+            E(f&quot;env.{k} must be a list of strings&quot;)
+    for x in env.get(&quot;required&quot;, []) if isinstance(env.get(&quot;required&quot;), list) else []:
+        if isinstance(x, str) and &quot;=&quot; in x:
+            E(f&quot;env.required holds names only, not values: &#x27;{x}&#x27;&quot;)
+    return out
+
+
+def check_snapshot(s):
+    out = []
+    for k in s:
+        if k not in {&quot;root&quot;, &quot;setup&quot;, &quot;env&quot;}:
+            out.append((&quot;error&quot;, f&quot;&#x27;{k}&#x27; is not allowed in a snapshot file (only root, setup, [env])&quot;))
+    if not s.get(&quot;setup&quot;):
+        out.append((&quot;error&quot;, &quot;setup is required in a snapshot file&quot;))
+    env = s.get(&quot;env&quot;, {})
+    if isinstance(env, dict):
+        for k, v in env.items():
+            if k == &quot;load&quot;:
+                if not (isinstance(v, list) and all(isinstance(x, str) for x in v)):
+                    out.append((&quot;error&quot;, &quot;env.load must be a list of strings&quot;))
+            elif not isinstance(v, str):
+                out.append((&quot;error&quot;, f&quot;[env] {k} must be a string, such as \&quot;{v}\&quot;&quot;))
+    return out
+
+
+def lint(repo):
+    d = pathlib.Path(repo) / &quot;.agents/skills/tesser&quot;
+    results = {}
+    if not d.is_dir():
+        return {str(d): [(&quot;error&quot;, &quot;no .agents/skills/tesser directory&quot;)]}
+    snaps = {p.name[: -len(&quot;.snapshot.toml&quot;)] for p in d.glob(&quot;*.snapshot.toml&quot;)}
+    for p in sorted(d.glob(&quot;*.toml&quot;)):
+        try:
+            data = tomllib.loads(p.read_text())
+        except tomllib.TOMLDecodeError as e:
+            results[p.name] = [(&quot;error&quot;, f&quot;not valid TOML: {e}&quot;)]
+            continue
+        if p.name.endswith(&quot;.snapshot.toml&quot;):
+            results[p.name] = check_snapshot(data)
+        else:
+            results[p.name] = check_manifest(p.stem, data, snaps)
+    return results
+
+
+def main(argv):
+    res = lint(argv[1] if len(argv) &gt; 1 else &quot;.&quot;)
+    errors = 0
+    for f, items in res.items():
+        for level, msg in items:
+            errors += level == &quot;error&quot;
+            print(f&quot;{f}: {level}: {msg}&quot;)
+    print(f&quot;{len(res)} file(s), {errors} error(s), {sum(len(v) for v in res.values()) - errors} warning(s)&quot;)
+    return 1 if errors else 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS the docs&#x27; all-fields example has no errors
+PASS the docs&#x27; snapshot example has no errors
+PASS the docs&#x27; minimal example is clean
+PASS primary port 6000 with a health path is an error (what 1.6.0 refuses)  ([&#x27;error: primary port 6000 is one browsers refuse to open; Tesser 1.6.0 refuses to load this manifest&#x27;])
+PASS primary port 6000 without a health path is still flagged  ([&quot;warn: primary port 6000 is one browsers refuse to open (ERR_UNSAFE_PORT), so localhost:6000 won&#x27;t load in a browser&quot;])
+PASS a second declared port 6667 is flagged
+PASS a [deps] port 6000 is flagged
+PASS a port in both ports and [deps] is an error
+PASS ports 14651-14655 are reserved
+PASS a port below 1024 is a warning
+PASS bad size and bad timeout are both reported  ([&quot;error: size &#x27;huge&#x27; must be one of small, standard, large, xlarge&quot;, &#x27;error: health.timeout \&#x27;90\&#x27; should look like &quot;90s&quot; or &quot;2m&quot;&#x27;])
+PASS run.dev is required
+PASS ports is required
+PASS from_snapshot must name an existing snapshot file
+PASS a misspelt table is a warning
+PASS snapshot: only root/setup/[env], and [env] values are strings  ([&quot;error: &#x27;ports&#x27; is not allowed in a snapshot file (only root, setup, [env])&quot;, &#x27;error: [env] PORT must be a string, such as &quot;3000&quot;&#x27;])
+PASS env.required holds names, not values
+PASS every bad file is reported, not just the first  (3 problems in 3 files)
+web.toml: error: ports is required: a list such as [3000]
+1 file(s), 1 error(s), 0 warning(s)
+PASS exit code 1 when there is an error
+2 file(s), 0 error(s), 0 warning(s)
+PASS exit code 0 on the docs&#x27; examples
+pass 20, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 tesser_lint.py .          # in a repo with .agents/skills/tesser/
+python3 test_tesser_lint.py         # pass 20, fail 0
+node demo_test.js                   # the page demo: pass 5, fail 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a manifest, get the whole list.</h2><p>Runs in your browser, nothing is sent anywhere. Pick an example or paste your own service TOML; the same rules as the script run on it.</p><div class="demo"><div id="tl">
+<p><b>Paste a manifest, see every problem.</b> Runs in your browser; nothing is sent anywhere. It applies the same rules as <code>tesser_lint.py</code> to one <code>.agents/skills/tesser/&lt;service&gt;.toml</code> (a small TOML subset: keys, strings, numbers, booleans, arrays, tables).</p>
+<p style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" data-ex="docs">Docs example</button>
+<button type="button" data-ex="x11">Port 6000, no [health]</button>
+<button type="button" data-ex="deps">Frontend with a [deps] port</button>
+<button type="button" data-ex="many">Several mistakes</button>
+</p>
+<textarea id="tl-in" rows="14" spellcheck="false" style="font-family:var(--mono);font-size:14px" aria-label="Manifest TOML"></textarea>
+<p><button type="button" id="tl-go">Check manifest</button></p>
+<div id="tl-out" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+var EX={
+docs:'ports = [3000]\n\n[run]\nsetup = "pnpm install"\ndev   = "pnpm dev"\n',
+x11:'# a dev server pinned to 6000; no health path, so Tesser 1.6.0 loads it\nports = [6000]\n\n[run]\nsetup = "pnpm install"\ndev   = "pnpm dev --port 6000"\n',
+deps:'ports = [3000]\n\n[run]\ndev = "pnpm dev"\n\n[deps]\n6666 = "api"   # the page fetches localhost:6666\n',
+many:'ports = [3000, 5001, 14653]\nsize = "huge"\nfrom_snapshot = "base"\n\n[run]\nsetup = "pnpm install"\n\n[healthcheck]\npath = "/healthz"\n\n[deps]\n5001 = "worker"\n\n[env]\nrequired = ["DATABASE_URL=postgres://localhost"]\n'};
+var BAD=[0,1,7,9,11,13,15,17,19,20,21,22,23,25,37,42,43,53,69,77,79,87,95,101,102,103,104,109,110,111,113,115,117,119,123,135,137,139,143,161,179,389,427,465,512,513,514,515,526,530,531,532,540,548,554,556,563,587,601,636,989,990,993,995,1719,1720,1723,2049,3659,4045,4190,5060,5061,6000,6566,6665,6666,6667,6668,6669,6679,6697,10080];
+var TOP=['root','ports','size','box_address','apt','from_snapshot','run','health','deps','env'];
+var TK={run:['setup','dev'],health:['path','timeout'],env:['files','load','required']};
+function val(s){s=s.trim();
+ if(/^".*"$/.test(s))return s.slice(1,-1);
+ if(s==='true')return true; if(s==='false')return false;
+ if(/^-?\d+$/.test(s))return parseInt(s,10);
+ if(/^\[.*\]$/.test(s)){var b=s.slice(1,-1).trim(); if(!b)return []; return b.split(',').filter(function(x){return x.trim()}).map(val);}
+ throw new Error('cannot read value '+s);}
+function strip(l){var q=false;for(var i=0;i<l.length;i++){if(l[i]=='"')q=!q;if(l[i]=='#'&&!q)return l.slice(0,i);}return l;}
+function parse(t){var o={},cur=o,lines=t.split('\n'),buf='';
+ for(var i=0;i<lines.length;i++){var l=strip(lines[i]).trim(); if(!l)continue;
+  if(buf){buf+=' '+l; if(buf.split('[').length!==buf.split(']').length)continue; l=buf; buf='';}
+  var tm=l.match(/^\[([A-Za-z0-9_.-]+)\]$/); if(tm){cur=o[tm[1]]={};continue;}
+  var kv=l.match(/^("?[A-Za-z0-9_.-]+"?)\s*=\s*(.+)$/); if(!kv)throw new Error('line '+(i+1)+': '+l);
+  if(kv[2].trim()[0]=='['&&kv[2].split('[').length!==kv[2].split(']').length){buf=l;continue;}
+  cur[kv[1].replace(/"/g,'')]=val(kv[2]);}
+ if(buf)throw new Error('unclosed array');
+ return o;}
+function lint(m){var out=[];function E(x){out.push(['error',x])}function W(x){out.push(['warn',x])}
+ Object.keys(m).forEach(function(k){if(TOP.indexOf(k)<0)W("unknown key '"+k+"'")});
+ Object.keys(TK).forEach(function(t){if(m[t]&&typeof m[t]=='object')Object.keys(m[t]).forEach(function(k){if(TK[t].indexOf(k)<0)W("unknown key '"+t+'.'+k+"'")})});
+ var ports=Array.isArray(m.ports)?m.ports:null; if(!ports||!ports.length){E('ports is required: a list such as [3000]');ports=[];}
+ ports=ports.filter(function(p){var ok=Number.isInteger(p)&&p>=1&&p<=65535;if(!ok)E('port '+p+' is not a number from 1 to 65535');return ok});
+ if(!m.run||!m.run.dev)E('[run] dev is required: the command that starts the server');
+ if('size' in m&&['small','standard','large','xlarge'].indexOf(m.size)<0)E("size '"+m.size+"' must be one of small, standard, large, xlarge");
+ var h=(m.health&&typeof m.health=='object')?m.health:{};
+ if('timeout' in h&&!/^\d+(s|m|h)$/.test(String(h.timeout)))E("health.timeout '"+h.timeout+"' should look like \"90s\" or \"2m\"");
+ var deps=(m.deps&&typeof m.deps=='object')?m.deps:{},dp=[];
+ Object.keys(deps).forEach(function(k){if(!/^\d+$/.test(k)){E("[deps] key '"+k+"' must be a local port number");return}var p=+k;dp.push(p);
+  if(typeof deps[k]!='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]*(:\d{1,5})?$/.test(deps[k]))E('[deps] '+k+' must be "service" or "service:port"');
+  if(ports.indexOf(p)>=0)E('port '+k+' is in both ports and [deps]')});
+ ports.concat(dp).forEach(function(p){if(p>=14651&&p<=14655)E('port '+p+' is reserved for Tesser (14651-14655)')});
+ ports.forEach(function(p,i){var w=i?'port':'primary port';
+  if(BAD.indexOf(p)>=0){if(!i&&h.path)E(w+' '+p+' is one browsers refuse to open; Tesser 1.6.0 refuses to load this manifest');else W(w+' '+p+' is one browsers refuse to open (ERR_UNSAFE_PORT), so localhost:'+p+" won't load in a browser");}
+  else if(p<1024)W('port '+p+" is below 1024; `tesser dev` stops if your user can't bind it on localhost")});
+ dp.forEach(function(p){if(BAD.indexOf(p)>=0)W('[deps] port '+p+' is one browsers refuse; a page calling localhost:'+p+' will fail')});
+ if(typeof m.from_snapshot=='string')W("from_snapshot = '"+m.from_snapshot+"': check that "+m.from_snapshot+'.snapshot.toml exists (the script checks it)');
+ var env=(m.env&&typeof m.env=='object')?m.env:{};
+ (Array.isArray(env.required)?env.required:[]).forEach(function(x){if(String(x).indexOf('=')>=0)E("env.required holds names only, not values: '"+x+"'")});
+ return out;}
+var inp=document.getElementById('tl-in'),out=document.getElementById('tl-out');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var r;try{r=lint(parse(inp.value))}catch(e){out.innerHTML='<p><b>error:</b> not valid TOML here: '+esc(e.message)+'</p>';return}
+ var n=r.filter(function(x){return x[0]=='error'}).length;
+ out.innerHTML=r.length?('<ul>'+r.map(function(x){return '<li><b>'+x[0]+'</b>: '+esc(x[1])+'</li>'}).join('')+'</ul><p>'+n+' error(s), '+(r.length-n)+' warning(s). <code>tesser service ls</code> would stop at the first bad manifest.</p>'):'<p class="pass">No problems found.</p>';}
+document.querySelectorAll('#tl [data-ex]').forEach(function(b){b.addEventListener('click',function(){inp.value=EX[b.getAttribute('data-ex')];run()})});
+document.getElementById('tl-go').addEventListener('click',run);
+inp.value=EX.x11;run();
+window.__tl={parse:parse,lint:lint,EX:EX};
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, CLI and developer tooling · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Validators next to generators</h3><p>My NMIMS exam timetable generator pairs a CP-SAT solver with an independent validator, so every schedule it makes is checked by separate code before export.</p></div><div class="card"><h3>The stack your boxes run</h3><p>I build with Python, TypeScript, Node.js, Next.js, FastAPI, PostgreSQL and Docker, and I have deployed and run services on cloud and in containers.</p></div><div class="card"><h3>Coding agents every day</h3><p>I use Claude Code, Cursor, GitHub Copilot and Codex daily, the same agents Tesser installs a skill for, so I know where they trip on ports and env files.</p></div><div class="card"><h3>Agents that act, observably</h3><p>Human Graph, my voice-agent project, turns spoken requests into structured, observable agent actions across browser and file workflows with Playwright.</p></div><div class="card"><h3>Full-stack client work</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native with photo-quality gates and structured response validation.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the whole port list checked when a manifest loads?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits the team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, CLI and developer tooling%20at%20Tesser">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Tesser_Engineer_CLI_and_Developer_Tooling.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Tesser. Colours and type follow <a href="https://tesser.sh/assets/styles-rgrFgXEi.css" rel="noopener nofollow">Tesser’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
