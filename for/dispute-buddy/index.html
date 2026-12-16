@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finding one event in years of messages · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Ctrl-F finds &quot;broke his leg&quot; only if someone typed exactly that. The fix, and a working demo for the AI Engineer, message analysis role at Dispute Buddy. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Ctrl-F finds &quot;broke his leg&quot; only if someone typed exactly that.">
+<meta property="og:description" content="Ctrl-F finds &quot;broke his leg&quot; only if someone typed exactly that. The fix, and a working demo for the AI Engineer, message analysis role at Dispute Buddy. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FFFFFF;--surface:#F5F3FF;--text:#2B2B2B;--muted:#333442;--line:#EAE7FF;--primary:#5C2DCB;--onPrimary:#FFFFFF;--accent:#1B104A;--radius:10px;--display:'Domine';--body:'Inter';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/dispute-buddy/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/dispute-buddy/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Finding one event in years of messages · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Ctrl-F finds &quot;broke his leg&quot; only if someone typed exactly that. The fix, and a working demo for the AI Engineer, message analysis role at Dispute Buddy. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Dispute Buddy</span><span>AI Engineer, message analysis · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Download and save your Dispute Buddy report to your computer. Open the PDF in your usual program. Hit ctrl-f on your keyboard.”<cite>— <a href="https://www.disputebuddy.co/" rel="noopener nofollow" target="_blank">Dispute Buddy FAQ, &quot;Can I search for keywords or themes in Dispute Buddy&#x27;s report?&quot;, read 16 Dec 2026</a></cite></blockquote>
+<h1>Ctrl-F finds &quot;broke his leg&quot; only if someone typed exactly that.</h1>
+<p class="lede">On 16 Dec 2026 I read the FAQ on disputebuddy.co. Dispute Buddy finds patterns of behaviour across years of messages, and for a specific event (your examples: when a child broke their leg, an argument about an engagement ring, swimming lessons) it says to open the report PDF and press Ctrl-F. Ctrl-F only matches exact characters, and people under stress text in shorthand: &quot;swim lessons 2moro&quot;, &quot;which hospitol?&quot;, &quot;we r at the ER&quot;. Below: a tested event search that runs on the user&#x27;s own computer, the same place your app already reads messages, and a demo on ten fictional messages.</p>
+<div class="btns"><a class="btn" href="#demo">Try a search</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · FAQ: Can I search for keywords or themes?</div><div>For specific events (&quot;When your child broke their leg&quot;, &quot;An argument about an engagement ring&quot;, &quot;When the children went to swimming lessons&quot;): download the report, open the PDF, hit Ctrl-F.</div><a href="https://www.disputebuddy.co/" rel="noopener nofollow" target="_blank">https://www.disputebuddy.co/</a></li><li><div class="meta">16 Dec 2026 · FAQ: What can our team see?</div><div>&quot;Your emails are read on your computer.&quot; Imported co-parenting app PDFs &quot;are read on this computer&quot;; only a Behaviour Analysis sends selected messages to your systems in Australia.</div><a href="https://www.disputebuddy.co/" rel="noopener nofollow" target="_blank">https://www.disputebuddy.co/</a></li><li><div class="meta">16 Dec 2026 · FAQ: co-parenting app imports</div><div>OurFamilyWizard, AppClose and TalkingParents PDFs can be combined with iPhone messages; &quot;Overlapping messages are kept once.&quot;</div><a href="https://www.disputebuddy.co/" rel="noopener nofollow" target="_blank">https://www.disputebuddy.co/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Exact-match search misses how people text.</h2><p>The pattern analysis answers &quot;what kind of behaviour is this&quot;. Lawyers also ask &quot;show me the messages from the night of the accident&quot;, and today the user is told to find those by hand in a long PDF. Ctrl-F needs the exact word the other person used, in the exact spelling, and has no date range.</p><p>I ran both on ten fictional co-parenting messages written for this page (no real data). The table shows what each returns.</p><div class="tablewrap"><table><thead><tr><th scope="col">Search</th><th scope="col">Ctrl-F in the PDF</th><th scope="col">findEvents()</th></tr></thead><tbody><tr><td>when he broke his leg</td><td>nothing</td><td>&quot;We r at the ER ... ankle is fractured&quot;, &quot;Cast on for 6 wks&quot;</td></tr><tr><td>swimming lessons</td><td>nothing</td><td>&quot;Swim lessons moved&quot;, &quot;missed swimming&quot;, &quot;Pool closed 2moro, no lessons&quot;</td></tr><tr><td>hospital</td><td>nothing</td><td>&quot;We r at the ER&quot;, &quot;Which hospitol?&quot;, &quot;Dr appt for her knee&quot;</td></tr><tr><td>engagement ring</td><td>the one message</td><td>the same message</td></tr><tr><td>swimming, only 2024</td><td>no date filter</td><td>&quot;Pool closed 2moro&quot;</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Search the messages, not the characters.</h2><p>find_events.js has findEvents(messages, query, {from, to}). It expands texting shorthand (2moro, u, r, appt, sch), matches word forms (broke / broken / break), allows one-letter typos on longer words, widens a few event words to related ones (leg: ankle, cast, crutches, X-ray; hospital: ER, emergency, doctor), drops filler words, and filters by date. Results come back oldest first, ready to drop into the report as a timeline.</p><p>It runs locally with no network, so it fits your promise that messages are read on the user&#x27;s computer. The related-word list is a starting point that would grow from real queries (with consent). 15 tests in Node 22, on fictional messages.</p>
+<pre><code>// Find events in years of messages, the way people actually wrote them.
+//
+// disputebuddy.co FAQ &quot;Can I search for keywords or themes in Dispute Buddy&#x27;s report?&quot;
+// (read 16 Dec 2026): to find a specific event (&quot;When your child broke their leg&quot;,
+// &quot;When the children went to swimming lessons&quot;), download the report PDF, open it and
+// press Ctrl-F. Ctrl-F matches exact characters only, so it misses texting spellings
+// (&quot;swim lessons 2moro&quot;), typos (&quot;hospitol&quot;), other word forms (&quot;broken&quot; vs &quot;broke&quot;),
+// related words (&quot;ER&quot;, &quot;cast&quot;, &quot;X-ray&quot;), and it cannot limit to a date range.
+//
+// findEvents() runs on the user&#x27;s own computer over the parsed messages (no network),
+// normalises texting shorthand, matches word stems and near-spellings, expands a small
+// list of related words, filters by date, and returns the matching messages in order.
+// No dependencies; Node and the browser.
+
+const SHORTHAND = { &#x27;2moro&#x27;: &#x27;tomorrow&#x27;, &#x27;2morrow&#x27;: &#x27;tomorrow&#x27;, tmrw: &#x27;tomorrow&#x27;, tmr: &#x27;tomorrow&#x27;, &#x27;2day&#x27;: &#x27;today&#x27;, &#x27;2nite&#x27;: &#x27;tonight&#x27;,
+  tonite: &#x27;tonight&#x27;, u: &#x27;you&#x27;, ur: &#x27;your&#x27;, r: &#x27;are&#x27;, pls: &#x27;please&#x27;, plz: &#x27;please&#x27;, thx: &#x27;thanks&#x27;, bc: &#x27;because&#x27;, cuz: &#x27;because&#x27;,
+  b4: &#x27;before&#x27;, l8r: &#x27;later&#x27;, msg: &#x27;message&#x27;, appt: &#x27;appointment&#x27;, hosp: &#x27;hospital&#x27;, dr: &#x27;doctor&#x27;, drs: &#x27;doctors&#x27;, ped: &#x27;paediatrician&#x27;,
+  sch: &#x27;school&#x27;, hw: &#x27;homework&#x27;, bday: &#x27;birthday&#x27;, wk: &#x27;week&#x27;, wknd: &#x27;weekend&#x27;, mins: &#x27;minutes&#x27;, hr: &#x27;hour&#x27;, hrs: &#x27;hours&#x27;, xmas: &#x27;christmas&#x27; }
+const RELATED = {
+  leg: [&#x27;leg&#x27;, &#x27;ankle&#x27;, &#x27;knee&#x27;, &#x27;cast&#x27;, &#x27;crutches&#x27;, &#x27;fracture&#x27;, &#x27;xray&#x27;, &#x27;x-ray&#x27;],
+  broke: [&#x27;broke&#x27;, &#x27;break&#x27;, &#x27;broken&#x27;, &#x27;fracture&#x27;, &#x27;fractured&#x27;, &#x27;cast&#x27;],
+  hospital: [&#x27;hospital&#x27;, &#x27;er&#x27;, &#x27;emergency&#x27;, &#x27;a&amp;e&#x27;, &#x27;ed&#x27;, &#x27;urgent care&#x27;, &#x27;doctor&#x27;, &#x27;clinic&#x27;],
+  swimming: [&#x27;swimming&#x27;, &#x27;swim&#x27;, &#x27;pool&#x27;, &#x27;lessons&#x27;],
+  ring: [&#x27;ring&#x27;, &#x27;engagement&#x27;],
+  school: [&#x27;school&#x27;, &#x27;teacher&#x27;, &#x27;class&#x27;, &#x27;pickup&#x27;, &#x27;pick-up&#x27;, &#x27;dropoff&#x27;, &#x27;drop-off&#x27;],
+  money: [&#x27;money&#x27;, &#x27;pay&#x27;, &#x27;paid&#x27;, &#x27;payment&#x27;, &#x27;transfer&#x27;, &#x27;bank&#x27;, &#x27;cash&#x27;, &#x27;support&#x27;, &#x27;maintenance&#x27;, &#x27;$&#x27;],
+}
+const STOP = new Set([&#x27;the&#x27;, &#x27;a&#x27;, &#x27;an&#x27;, &#x27;when&#x27;, &#x27;he&#x27;, &#x27;she&#x27;, &#x27;him&#x27;, &#x27;his&#x27;, &#x27;hers&#x27;, &#x27;they&#x27;, &#x27;them&#x27;, &#x27;we&#x27;, &#x27;i&#x27;, &#x27;me&#x27;, &#x27;for&#x27;, &#x27;was&#x27;, &#x27;is&#x27;, &#x27;did&#x27;, &#x27;my&#x27;, &#x27;our&#x27;, &#x27;their&#x27;, &#x27;his&#x27;, &#x27;her&#x27;, &#x27;to&#x27;, &#x27;of&#x27;, &#x27;and&#x27;, &#x27;or&#x27;, &#x27;in&#x27;, &#x27;on&#x27;, &#x27;at&#x27;, &#x27;went&#x27;, &#x27;about&#x27;, &#x27;with&#x27;, &#x27;child&#x27;, &#x27;children&#x27;, &#x27;kids&#x27;, &#x27;kid&#x27;])
+
+function words(text) {
+  return String(text).toLowerCase().replace(/[’&#x27;]/g, &#x27;&#x27;).split(/[^a-z0-9&amp;$-]+/).filter(Boolean).map((w) =&gt; SHORTHAND[w] || w)
+}
+function stem(w) {
+  return w.replace(/(ings?|ed|es|s|ly)$/, &#x27;&#x27;).replace(/(.)\1$/, &#x27;$1&#x27;)
+}
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) &gt; 2) return 9
+  const d = Array.from({ length: a.length + 1 }, (_, i) =&gt; [i])
+  for (let j = 1; j &lt;= b.length; j++) d[0][j] = j
+  for (let i = 1; i &lt;= a.length; i++) for (let j = 1; j &lt;= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+  return d[a.length][b.length]
+}
+function termMatches(term, w) {
+  if (w === term || stem(w) === stem(term)) return true
+  return term.length &gt;= 6 &amp;&amp; lev(w, term) &lt;= 1 + (term.length &gt;= 9 ? 1 : 0)
+}
+
+// query: &quot;when our son broke his leg&quot;; options: { from: &#x27;2023-01-01&#x27;, to: &#x27;2023-12-31&#x27;, related: true }
+function findEvents(messages, query, opts = {}) {
+  const related = opts.related !== false
+  const groups = words(query).filter((w) =&gt; !STOP.has(w)).map((w) =&gt; {
+    const key = Object.keys(RELATED).find((k) =&gt; stem(k) === stem(w) || RELATED[k].includes(w))
+    return related &amp;&amp; key ? RELATED[key] : [w]
+  })
+  if (!groups.length) return []
+  const from = opts.from ? Date.parse(opts.from) : -Infinity
+  const to = opts.to ? Date.parse(opts.to) + 86399999 : Infinity
+  const out = []
+  for (const m of messages) {
+    const t = Date.parse(m.time)
+    if (!(t &gt;= from &amp;&amp; t &lt;= to)) continue
+    const ws = words(m.text)
+    const text = &#x27; &#x27; + ws.join(&#x27; &#x27;) + &#x27; &#x27;
+    const hits = groups.filter((g) =&gt; g.some((term) =&gt; (term.includes(&#x27; &#x27;) ? text.includes(&#x27; &#x27; + term + &#x27; &#x27;) : ws.some((w) =&gt; termMatches(term, w)))))
+    // every query idea must appear, or (for long queries) all but one
+    if (hits.length &gt;= Math.max(1, groups.length - (groups.length &gt;= 3 ? 1 : 0))) out.push({ ...m, score: hits.length / groups.length })
+  }
+  return out.sort((a, b) =&gt; Date.parse(a.time) - Date.parse(b.time))
+}
+
+// What Ctrl-F in a PDF does: exact, case-insensitive substring.
+function ctrlF(messages, phrase) {
+  const p = String(phrase).toLowerCase()
+  return messages.filter((m) =&gt; m.text.toLowerCase().includes(p))
+}
+
+if (typeof module !== &#x27;undefined&#x27;) module.exports = { findEvents, ctrlF, words, stem }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS Ctrl-F &quot;broke his leg&quot; finds nothing in the sample
+PASS findEvents &quot;when he broke his leg&quot; finds the ER night and the cast
+PASS Ctrl-F &quot;swimming lessons&quot; finds nothing; findEvents finds swim lessons and pool lessons
+PASS typo &quot;hospitol&quot; is found by searching &quot;hospital&quot;
+PASS Ctrl-F &quot;hospital&quot; misses the typo
+PASS texting shorthand is normalised: 2moro -&gt; tomorrow, u -&gt; you
+PASS date range limits results
+PASS the end date includes that whole day
+PASS related words can be turned off for an exact search
+PASS engagement ring is found
+PASS money for school is found
+PASS results come back oldest first
+PASS a query of only filler words returns nothing, not everything
+PASS unrelated query returns nothing
+PASS short words are not fuzzy-matched (no false &quot;leg&quot; hits from &quot;lessons&quot;)
+
+pass 15, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_find_events.js
+# pass 15, fail 0
+# in the app:  findEvents(parsedMessages, &#x27;when he broke his leg&#x27;, { from: &#x27;2023-01-01&#x27; })</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Type an event, compare the two searches.</h2><p>Runs in your browser on ten fictional messages written for this page. Nothing is sent anywhere.</p><div class="demo"><div id="db">
+<p><b>Search ten fictional messages</b> the way the FAQ suggests (Ctrl-F) and with findEvents(). Everything runs in this page; nothing is sent.</p>
+<p><label for="dbQ">What happened?</label><input id="dbQ" value="when he broke his leg" autocomplete="off"></p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" data-q="when he broke his leg">Broke his leg</button>
+<button type="button" data-q="swimming lessons">Swimming lessons</button>
+<button type="button" data-q="hospital">Hospital</button>
+<button type="button" data-q="engagement ring">Engagement ring</button>
+</p>
+<p><label><input type="checkbox" id="db23" style="width:auto"> Only 2023</label></p>
+<table><thead><tr><th>Ctrl-F in the PDF</th><th>findEvents()</th></tr></thead><tbody><tr><td id="dbOld" style="vertical-align:top"></td><td id="dbNew" style="vertical-align:top"></td></tr></tbody></table>
+</div>
+<script>
+const MESSAGES = [
+  { time: '2023-03-02T08:10:00', from: 'Sam', text: 'Swim lessons moved to Thursdays at 4, can u do pickup?' },
+  { time: '2023-03-09T16:45:00', from: 'Alex', text: 'Running late, she missed swimming today' },
+  { time: '2023-05-14T19:02:00', from: 'Sam', text: 'We r at the ER. He fell off the trampoline, they think the ankle is fractured' },
+  { time: '2023-05-14T21:30:00', from: 'Alex', text: 'Which hospitol? On my way' },
+  { time: '2023-05-15T09:12:00', from: 'Sam', text: 'Cast on for 6 wks. No sport, crutches at sch' },
+  { time: '2023-06-01T07:55:00', from: 'Alex', text: 'Pls send the xray letter for school' },
+  { time: '2023-08-20T12:00:00', from: 'Sam', text: 'The engagement ring is not yours to keep' },
+  { time: '2023-09-04T18:20:00', from: 'Alex', text: 'Transferred the money for school shoes' },
+  { time: '2024-01-10T08:00:00', from: 'Sam', text: 'Pool closed 2moro, no lessons' },
+  { time: '2024-02-11T17:40:00', from: 'Alex', text: 'Dr appt for her knee on Monday' },
+]
+const SHORTHAND = { '2moro': 'tomorrow', '2morrow': 'tomorrow', tmrw: 'tomorrow', tmr: 'tomorrow', '2day': 'today', '2nite': 'tonight',
+  tonite: 'tonight', u: 'you', ur: 'your', r: 'are', pls: 'please', plz: 'please', thx: 'thanks', bc: 'because', cuz: 'because',
+  b4: 'before', l8r: 'later', msg: 'message', appt: 'appointment', hosp: 'hospital', dr: 'doctor', drs: 'doctors', ped: 'paediatrician',
+  sch: 'school', hw: 'homework', bday: 'birthday', wk: 'week', wknd: 'weekend', mins: 'minutes', hr: 'hour', hrs: 'hours', xmas: 'christmas' }
+const RELATED = {
+  leg: ['leg', 'ankle', 'knee', 'cast', 'crutches', 'fracture', 'xray', 'x-ray'],
+  broke: ['broke', 'break', 'broken', 'fracture', 'fractured', 'cast'],
+  hospital: ['hospital', 'er', 'emergency', 'a&e', 'ed', 'urgent care', 'doctor', 'clinic'],
+  swimming: ['swimming', 'swim', 'pool', 'lessons'],
+  ring: ['ring', 'engagement'],
+  school: ['school', 'teacher', 'class', 'pickup', 'pick-up', 'dropoff', 'drop-off'],
+  money: ['money', 'pay', 'paid', 'payment', 'transfer', 'bank', 'cash', 'support', 'maintenance', '$'],
+}
+const STOP = new Set(['the', 'a', 'an', 'when', 'he', 'she', 'him', 'his', 'hers', 'they', 'them', 'we', 'i', 'me', 'for', 'was', 'is', 'did', 'my', 'our', 'their', 'his', 'her', 'to', 'of', 'and', 'or', 'in', 'on', 'at', 'went', 'about', 'with', 'child', 'children', 'kids', 'kid'])
+
+function words(text) {
+  return String(text).toLowerCase().replace(/[’']/g, '').split(/[^a-z0-9&$-]+/).filter(Boolean).map((w) => SHORTHAND[w] || w)
+}
+function stem(w) {
+  return w.replace(/(ings?|ed|es|s|ly)$/, '').replace(/(.)\1$/, '$1')
+}
+function lev(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i])
+  for (let j = 1; j <= b.length; j++) d[0][j] = j
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+  return d[a.length][b.length]
+}
+function termMatches(term, w) {
+  if (w === term || stem(w) === stem(term)) return true
+  return term.length >= 6 && lev(w, term) <= 1 + (term.length >= 9 ? 1 : 0)
+}
+
+// query: "when our son broke his leg"; options: { from: '2023-01-01', to: '2023-12-31', related: true }
+function findEvents(messages, query, opts = {}) {
+  const related = opts.related !== false
+  const groups = words(query).filter((w) => !STOP.has(w)).map((w) => {
+    const key = Object.keys(RELATED).find((k) => stem(k) === stem(w) || RELATED[k].includes(w))
+    return related && key ? RELATED[key] : [w]
+  })
+  if (!groups.length) return []
+  const from = opts.from ? Date.parse(opts.from) : -Infinity
+  const to = opts.to ? Date.parse(opts.to) + 86399999 : Infinity
+  const out = []
+  for (const m of messages) {
+    const t = Date.parse(m.time)
+    if (!(t >= from && t <= to)) continue
+    const ws = words(m.text)
+    const text = ' ' + ws.join(' ') + ' '
+    const hits = groups.filter((g) => g.some((term) => (term.includes(' ') ? text.includes(' ' + term + ' ') : ws.some((w) => termMatches(term, w)))))
+    // every query idea must appear, or (for long queries) all but one
+    if (hits.length >= Math.max(1, groups.length - (groups.length >= 3 ? 1 : 0))) out.push({ ...m, score: hits.length / groups.length })
+  }
+  return out.sort((a, b) => Date.parse(a.time) - Date.parse(b.time))
+}
+
+// What Ctrl-F in a PDF does: exact, case-insensitive substring.
+function ctrlF(messages, phrase) {
+  const p = String(phrase).toLowerCase()
+  return messages.filter((m) => m.text.toLowerCase().includes(p))
+}
+
+function ctrlF(messages, phrase){ var p=String(phrase).toLowerCase(); return messages.filter(function(m){ return m.text.toLowerCase().indexOf(p)>=0; }); }
+(function(){
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+  function list(r){ return r.length ? r.map(function(m){ return '<div style="margin-bottom:8px"><span style="font-family:var(--mono);font-size:13px">'+m.time.slice(0,10)+' '+esc(m.from)+'</span><br>'+esc(m.text)+'</div>'; }).join('') : '<i>No matches</i>'; }
+  function run(){
+    var q=document.getElementById('dbQ').value, only=document.getElementById('db23').checked;
+    var old=ctrlF(MESSAGES,q); if(only) old=old.filter(function(m){return m.time.slice(0,4)==='2023';});
+    var r=findEvents(MESSAGES,q,only?{from:'2023-01-01',to:'2023-12-31'}:{});
+    document.getElementById('dbOld').innerHTML=list(old);
+    document.getElementById('dbNew').innerHTML=list(r);
+  }
+  document.getElementById('dbQ').addEventListener('input',run);
+  document.getElementById('db23').addEventListener('input',run);
+  Array.prototype.forEach.call(document.querySelectorAll('#db button[data-q]'),function(b){ b.addEventListener('click',function(){ document.getElementById('dbQ').value=b.getAttribute('data-q'); run(); }); });
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer, message analysis · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI engineer in Mumbai who builds document and language tools that run on the user&#x27;s own machine.</p><div class="cards"><div class="card"><h3>Documents into evidence</h3><p>NyayaLens AI and Metrology is my OCR and document-AI project on PaddleOCR, Tesseract, OpenCV and FastAPI.</p></div><div class="card"><h3>On-device by default</h3><p>Soul Yatri Voice is my on-device speech-to-speech system on Apple Silicon (MLX) for English, Hindi and Gujarati: the model runs on the machine itself.</p></div><div class="card"><h3>Careful with sensitive conversations</h3><p>As Co-Founder and CFO of Soul Yatri, an AI mental-health and wellness platform, I help build a product for people at difficult moments.</p></div><div class="card"><h3>Desktop and mobile apps</h3><p>Python, TypeScript and JavaScript; FastAPI, React, Next.js, Node.js and Expo / React Native; PostgreSQL, Git and Docker.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Codex daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want event search inside the app, before the PDF?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer, message analysis%20at%20Dispute Buddy">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Dispute_Buddy_AI_Engineer_Message_Analysis.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Dispute Buddy. Colours and type follow <a href="https://www.disputebuddy.co/" rel="noopener nofollow">Dispute Buddy’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
