@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a StemJSON failure chain sees for HTTP 429 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A 429 has no code in StemJSON v1.2. The fix, and a working demo for the Engineer, runtimes and AI tooling role at StemJSON. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="A 429 has no code in StemJSON v1.2.">
+<meta property="og:description" content="A 429 has no code in StemJSON v1.2. The fix, and a working demo for the Engineer, runtimes and AI tooling role at StemJSON. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0a0a0b;--surface:#131316;--text:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--primary:#818cf8;--onPrimary:#0a0a0b;--accent:#a5b4fc;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/stemjson/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/stemjson/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What a StemJSON failure chain sees for HTTP 429 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A 429 has no code in StemJSON v1.2. The fix, and a working demo for the Engineer, runtimes and AI tooling role at StemJSON. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → StemJSON</span><span>Engineer, runtimes and AI tooling · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Retries on: serviceUnavailable, internalServer, noConnection, timeout.”<cite>— <a href="https://stemjson.com/spec/v1-2/dependencies/" rel="noopener nofollow" target="_blank">StemJSON spec v1.2, §5 Dependencies, retrier, read 16 Dec 2026</a></cite></blockquote>
+<h1>A 429 has no code in StemJSON v1.2.</h1>
+<p class="lede">On 16 Dec 2026 I read the StemJSON v1.2 spec pages on actions, dependencies and error codes. §16.1 maps seven HTTP statuses to named codes: 400, 401, 403, 404, 409, 500 and 503. A 429 from a rate-limited API, or a 502 or 504 from a gateway, has no row, so the spec doesn&#x27;t say what @{actionId.code} holds or whether the retrier tries again. §10.13 also types that code as an Int, while §16.1 gives names. Below: the table as tested code, a proposal for the missing rows, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Pick a status</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · §16.1 Error Code Reference</div><div>26 named codes (General 7, Network 10, Storage 5, Security 4). Network rows with an HTTP status: 400 badRequest, 401 notAuthenticated, 403 notAuthorized, 404 notFound, 409 conflict, 500 internalServer, 503 serviceUnavailable.</div><a href="https://stemjson.com/spec/v1-2/error-codes/" rel="noopener nofollow" target="_blank">https://stemjson.com/spec/v1-2/error-codes/</a></li><li><div class="meta">16 Dec 2026 · §5 retrier</div><div>&quot;retrier.maxRetries ... Default: 3 ... Retries on: serviceUnavailable, internalServer, noConnection, timeout.&quot; The example next to it sets a bearer token from openai_token.</div><a href="https://stemjson.com/spec/v1-2/dependencies/" rel="noopener nofollow" target="_blank">https://stemjson.com/spec/v1-2/dependencies/</a></li><li><div class="meta">16 Dec 2026 · §10.13 Result Envelopes</div><div>&quot;@{actionId.code} | Int | Structured error code. See §16.1 for the full table.&quot; §16.1 lists names, no integers.</div><a href="https://stemjson.com/spec/v1-2/actions/" rel="noopener nofollow" target="_blank">https://stemjson.com/spec/v1-2/actions/</a></li><li><div class="meta">16 Dec 2026 · ai action</div><div>&quot;Bring-your-own provider (remote repository). The action POSTs body to the provider repo&quot;: the call that most often meets a 429.</div><a href="https://stemjson.com/spec/v1-2/actions/" rel="noopener nofollow" target="_blank">https://stemjson.com/spec/v1-2/actions/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Seven statuses mapped. The busy ones are not.</h2><p>A module written by an AI agent handles failure in output.failure, reading @{actionId.code}. For the seven mapped statuses that works: a 503 becomes serviceUnavailable and the retrier tries it again three times. A rate-limited provider answers 429, often with a Retry-After header, and a proxy in front of an API answers 502 or 504. None of those has a code in §16.1, none is in the retrier&#x27;s list, and Retry-After isn&#x27;t mentioned.</p><p>The type is the second gap. §10.13 says the code is an Int; §16.1 gives names like notFound with no numbers, so an author can&#x27;t write a condition on it without guessing which form a runtime returns.</p><p>I read the spec only; I did not run the Swift, Kotlin or web runtime, so what a runtime returns today for a 429 is the question, not a claim.</p><div class="tablewrap"><table><thead><tr><th scope="col">HTTP status</th><th scope="col">§16.1 code (v1.2)</th><th scope="col">In the retrier&#x27;s list?</th><th scope="col">Proposal</th></tr></thead><tbody><tr><td>429 Too Many Requests</td><td>(none)</td><td>No</td><td>rateLimited, retried after Retry-After</td></tr><tr><td>502 Bad Gateway</td><td>(none)</td><td>No</td><td>badGateway, retried</td></tr><tr><td>504 Gateway Timeout</td><td>(none)</td><td>No</td><td>timeout (exists, retried)</td></tr><tr><td>408 Request Timeout</td><td>(none)</td><td>No</td><td>timeout</td></tr><tr><td>413 / 422</td><td>(none)</td><td>No</td><td>badRequest</td></tr><tr><td>503 Service Unavailable</td><td>serviceUnavailable</td><td>Yes</td><td>unchanged</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">The table as code, with the gaps marked.</h2><p>stem_errors.py reads the saved §16.1 page and the retrier line from §5, so it follows the spec text rather than my copy of it. resolve(status) returns the code a failure chain would see, whether the retrier retries it, and the spec&#x27;s own description; audit() lists the common statuses with no code and the Int-versus-name mismatch.</p><p>The proposal is kept apart: three rows (rateLimited for 429, badGateway for 502, 504 and 408 to the existing timeout, 413 and 422 to badRequest), rateLimited added to the retrier with a wait taken from Retry-After, and nothing the spec already maps is changed. 18 tests; the demo&#x27;s JavaScript matches the Python on all 26 cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;What a StemJSON failure chain sees for an HTTP status, by the v1.2 spec, and where the spec is silent.
+
+  python3 stem_errors.py 429        # -&gt; spec code (or none), whether the retrier retries it, and a proposal
+
+Sources (read 16 Dec 2026, saved next to this file):
+  §16.1 Error Code Reference  stemjson.com/spec/v1-2/error-codes/   named codes; Network rows map HTTP 400-503
+  §5.4 retrier                stemjson.com/spec/v1-2/dependencies/  &quot;Retries on: serviceUnavailable, internalServer,
+                                                                     noConnection, timeout.&quot;
+  §10.13 failure envelope     stemjson.com/spec/v1-2/actions/       &quot;@{actionId.code} | Int | Structured error code.
+                                                                     See §16.1&quot;
+The table is read from the saved §16.1 page, so the code follows the spec text. PROPOSED is my suggestion and is
+kept apart from it. Standard library only.
+&quot;&quot;&quot;
+import pathlib, re, sys
+
+HERE = pathlib.Path(__file__).parent
+ROW = re.compile(r&quot;^(General|Network|Storage|Security) \| (\w+) \| (.+?) \|\s*$&quot;, re.M)
+HTTP = re.compile(r&quot;HTTP (\d{3})&quot;)
+RETRY_LINE = re.compile(r&quot;Retries on: ([a-zA-Z, ]+)\.&quot;)
+# Statuses a remote repository or an `ai` action&#x27;s provider commonly returns (RFC 9110 / RFC 6585).
+COMMON = {408: &quot;Request Timeout&quot;, 413: &quot;Content Too Large&quot;, 422: &quot;Unprocessable Content&quot;,
+          429: &quot;Too Many Requests&quot;, 502: &quot;Bad Gateway&quot;, 504: &quot;Gateway Timeout&quot;}
+PROPOSED = {408: &quot;timeout&quot;, 413: &quot;badRequest&quot;, 422: &quot;badRequest&quot;,
+            429: &quot;rateLimited&quot;, 502: &quot;badGateway&quot;, 504: &quot;timeout&quot;}
+PROPOSED_RETRY = {&quot;rateLimited&quot;, &quot;badGateway&quot;}  # added to the retrier; rateLimited waits Retry-After first
+
+
+def load(page=None):
+    text = (page or (HERE / &quot;spec-error-codes-2026-12-16.txt&quot;)).read_text(encoding=&quot;utf-8&quot;)
+    codes = {}
+    for cat, code, desc in ROW.findall(text):
+        m = HTTP.search(desc)
+        codes[code] = {&quot;category&quot;: cat, &quot;http&quot;: int(m.group(1)) if m else None, &quot;description&quot;: desc.strip()}
+    return codes
+
+
+def load_retry(page=None):
+    text = (page or (HERE / &quot;spec-dependencies-2026-12-16.txt&quot;)).read_text(encoding=&quot;utf-8&quot;)
+    m = RETRY_LINE.search(text)
+    return [x.strip() for x in m.group(1).split(&quot;,&quot;)] if m else []
+
+
+def by_status(codes):
+    return {v[&quot;http&quot;]: k for k, v in codes.items() if v[&quot;http&quot;]}
+
+
+def resolve(status, codes=None, retry_on=None, proposed=False, retry_after=None):
+    &quot;&quot;&quot;-&gt; dict(code, in_spec, retried, wait, note) for one HTTP status from a remote repository.&quot;&quot;&quot;
+    codes = codes or load()
+    retry_on = retry_on if retry_on is not None else load_retry()
+    spec = by_status(codes).get(status)
+    if spec:
+        return {&quot;code&quot;: spec, &quot;in_spec&quot;: True, &quot;retried&quot;: spec in retry_on, &quot;wait&quot;: 0,
+                &quot;note&quot;: codes[spec][&quot;description&quot;]}
+    if not proposed:
+        return {&quot;code&quot;: None, &quot;in_spec&quot;: False, &quot;retried&quot;: False, &quot;wait&quot;: 0,
+                &quot;note&quot;: f&quot;§16.1 has no code for HTTP {status}; the spec does not say what @{{actionId.code}} holds.&quot;}
+    p = PROPOSED.get(status)
+    if p is None:
+        return {&quot;code&quot;: &quot;unknown&quot;, &quot;in_spec&quot;: True, &quot;retried&quot;: False, &quot;wait&quot;: 0, &quot;note&quot;: &quot;Falls back to unknown.&quot;}
+    retried = p in retry_on or p in PROPOSED_RETRY
+    wait = (retry_after if retry_after is not None else 0) if p == &quot;rateLimited&quot; else 0
+    return {&quot;code&quot;: p, &quot;in_spec&quot;: p in codes, &quot;retried&quot;: retried, &quot;wait&quot;: wait,
+            &quot;note&quot;: &quot;Proposed: &quot; + (&quot;a new code&quot; if p not in codes else f&quot;maps to the existing {p}&quot;)}
+
+
+def audit(codes=None, retry_on=None):
+    codes = codes or load()
+    retry_on = retry_on if retry_on is not None else load_retry()
+    out = []
+    mapped = by_status(codes)
+    for st, name in sorted(COMMON.items()):
+        if st not in mapped:
+            out.append(f&quot;HTTP {st} {name}: no §16.1 code&quot;)
+    for c in retry_on:
+        if c not in codes:
+            out.append(f&quot;retrier names &#x27;{c}&#x27;, which §16.1 does not define&quot;)
+    out.append(f&quot;§10.13 types @{{actionId.code}} as Int; §16.1 defines {len(codes)} named codes and no integer values&quot;)
+    return out
+
+
+def main(argv):
+    codes, retry_on = load(), load_retry()
+    if len(argv) &gt; 1:
+        st = int(argv[1])
+        for label, prop in ((&quot;spec v1.2&quot;, False), (&quot;proposal&quot;, True)):
+            r = resolve(st, codes, retry_on, proposed=prop, retry_after=2)
+            print(f&quot;{label:9}  code={r[&#x27;code&#x27;]}  retried={r[&#x27;retried&#x27;]}  wait={r[&#x27;wait&#x27;]}s  {r[&#x27;note&#x27;]}&quot;)
+        return 0
+    for line in audit(codes, retry_on):
+        print(line)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS §16.1 parses into 26 named codes  ({&#x27;General&#x27;: 7, &#x27;Network&#x27;: 10, &#x27;Storage&#x27;: 5, &#x27;Security&#x27;: 4})
+PASS Network rows map exactly HTTP 400 401 403 404 409 500 503
+PASS retrier retries serviceUnavailable, internalServer, noConnection, timeout
+PASS every retried code is defined in §16.1
+PASS §10.13 types @{actionId.code} as Int
+PASS §16.1 gives no integer values
+PASS 503 -&gt; serviceUnavailable, retried
+PASS 404 -&gt; notFound, not retried
+PASS spec: HTTP 408 has no code and is not retried
+PASS spec: HTTP 429 has no code and is not retried
+PASS spec: HTTP 502 has no code and is not retried
+PASS spec: HTTP 504 has no code and is not retried
+PASS audit lists 6 common statuses without a code plus the Int/name mismatch  (7 lines)
+PASS proposal: 429 -&gt; rateLimited, retried after Retry-After
+PASS proposal: 504 reuses the existing timeout code (already retried)
+PASS proposal: 413 maps to badRequest and is not retried
+PASS proposal never changes a status the spec already maps
+PASS proposal keys are all statuses the spec leaves out
+pass 18, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 stem_errors.py          # the audit: 6 statuses without a code + the Int/name mismatch
+python3 stem_errors.py 429      # spec vs proposal for one status
+python3 test_stem_errors.py     # pass 18, fail 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Spec on the left, proposal on the right.</h2><p>Runs in your browser, nothing is sent anywhere. Click a status; change Retry-After to see the wait.</p><div class="demo"><div id="se">
+<p><b>What does the failure chain see?</b> Pick the status a remote repository (or an <code>ai</code> action's provider) answered with. Left: what StemJSON v1.2 defines, from §16.1 and the retrier in §5.4, as read on 16 Dec 2026. Right: my proposal. Runs in your browser; nothing is sent anywhere.</p>
+<p style="display:flex;gap:8px;flex-wrap:wrap" id="se-btns"></p>
+<label>Retry-After header (seconds, for 429)<input id="se-ra" type="number" min="0" value="2" style="max-width:120px"></label>
+<div class="cards" style="margin-top:16px">
+<div class="card"><h3>Spec v1.2</h3><div id="se-spec" aria-live="polite"></div></div>
+<div class="card"><h3>With the proposal</h3><div id="se-prop" aria-live="polite"></div></div>
+</div>
+</div>
+<script>
+(function(){
+var C={"unknown": {"category": "General", "http": null, "description": "Unclassified error."}, "cancelled": {"category": "General", "http": null, "description": "Operation was cancelled."}, "timeout": {"category": "General", "http": null, "description": "Operation timed out."}, "decodingFailed": {"category": "General", "http": null, "description": "Response could not be decoded."}, "encodingFailed": {"category": "General", "http": null, "description": "Request body could not be encoded."}, "missingData": {"category": "General", "http": null, "description": "Expected data was absent in the response."}, "dependencyNotRegistered": {"category": "General", "http": null, "description": "A referenced dependency id was not found in the registry."}, "invalidResponse": {"category": "Network", "http": null, "description": "Server returned an unrecognizable response."}, "noConnection": {"category": "Network", "http": null, "description": "No network connectivity."}, "invalidURL": {"category": "Network", "http": null, "description": "The endpoint URL is malformed."}, "badRequest": {"category": "Network", "http": 400, "description": "HTTP 400 — request was rejected by the server."}, "notAuthenticated": {"category": "Network", "http": 401, "description": "HTTP 401 — authentication required."}, "notAuthorized": {"category": "Network", "http": 403, "description": "HTTP 403 — access denied."}, "notFound": {"category": "Network", "http": 404, "description": "HTTP 404 — resource not found."}, "conflict": {"category": "Network", "http": 409, "description": "HTTP 409 — resource conflict."}, "internalServer": {"category": "Network", "http": 500, "description": "HTTP 500 — server-side error."}, "serviceUnavailable": {"category": "Network", "http": 503, "description": "HTTP 503 — server temporarily unavailable."}, "documentExists": {"category": "Storage", "http": null, "description": "Document already exists (local repo)."}, "documentNotFound": {"category": "Storage", "http": null, "description": "Document not found (local repo)."}, "noDocumentId": {"category": "Storage", "http": null, "description": "Operation requires a document id but none was provided."}, "savingFailed": {"category": "Storage", "http": null, "description": "Could not persist the document."}, "deletionFailed": {"category": "Storage", "http": null, "description": "Could not delete the document."}, "keychainAccess": {"category": "Security", "http": null, "description": "Keychain access error (secured repo)."}, "itemNotFound": {"category": "Security", "http": null, "description": "Key not found in keychain."}, "userCanceledAuth": {"category": "Security", "http": null, "description": "User canceled biometric / passcode authentication."}, "enclaveLocked": {"category": "Security", "http": null, "description": "Secure enclave is locked."}},R=["serviceUnavailable", "internalServer", "noConnection", "timeout"],P={"408": "timeout", "413": "badRequest", "422": "badRequest", "429": "rateLimited", "502": "badGateway", "504": "timeout"},PR=["badGateway", "rateLimited"],ST=[400,401,403,404,408,409,413,422,429,500,502,503,504],cur=429;
+function bySt(s){for(var k in C)if(C[k].http===s)return k;return null}
+function resolve(s,prop,ra){var c=bySt(s);
+ if(c)return{code:c,inSpec:true,retried:R.indexOf(c)>=0,wait:0,note:C[c].description};
+ if(!prop)return{code:null,inSpec:false,retried:false,wait:0,note:'\u00a716.1 has no code for HTTP '+s+'; the spec does not say what @{actionId.code} holds.'};
+ var p=P[s];if(!p)return{code:'unknown',inSpec:true,retried:false,wait:0,note:'Falls back to unknown.'};
+ return{code:p,inSpec:p in C,retried:R.indexOf(p)>=0||PR.indexOf(p)>=0,wait:p==='rateLimited'?(ra||0):0,note:'Proposed: '+(p in C?'maps to the existing '+p:'a new code')};}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function box(r){return '<p><code>@{fetch.code}</code> = <b>'+(r.code?esc(r.code):'(not defined)')+'</b></p><p>Retried by the retrier: <b>'+(r.retried?'yes':'no')+'</b>'+(r.wait?', after '+r.wait+' s':'')+'</p><p style="color:var(--muted)">'+esc(r.note)+'</p>'}
+function run(){var ra=+document.getElementById('se-ra').value||0;
+ document.getElementById('se-spec').innerHTML=box(resolve(cur,false,ra));document.getElementById('se-prop').innerHTML=box(resolve(cur,true,ra));
+ Array.prototype.forEach.call(document.querySelectorAll('#se-btns button'),function(b){b.setAttribute('aria-pressed',+b.textContent===cur)});}
+var bt=document.getElementById('se-btns');
+ST.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s;b.addEventListener('click',function(){cur=s;run()});bt.appendChild(b)});
+document.getElementById('se-ra').addEventListener('input',run);run();
+window.__se={resolve:resolve};
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, runtimes and AI tooling · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai who builds mobile apps too.</p><div class="cards"><div class="card"><h3>Mobile with Expo / React Native</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native, with photo-quality gates and structured response validation.</p></div><div class="card"><h3>Checking what a model wrote</h3><p>Structured response validation is the same job as a StemJSON runtime checking an AI-written module before it renders: decide what is valid, say exactly what failed.</p></div><div class="card"><h3>Rules turned into checked code</h3><p>My NMIMS exam timetable generator encodes scheduling rules for a CP-SAT solver and pairs it with an independent validator, with Excel, PDF and CSV exports.</p></div><div class="card"><h3>Agents that act</h3><p>Human Graph, my voice-agent project, turns spoken requests into structured, observable agent actions; I use Claude Code, Cursor, GitHub Copilot and Codex daily.</p></div><div class="card"><h3>On-device AI</h3><p>Soul Yatri Voice runs speech-to-speech on Apple Silicon with MLX, offline, in English, Hindi and Gujarati: the same offline-first constraint your runtimes work under.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the error table filled in and tested across the runtimes?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits StemJSON.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, runtimes and AI tooling%20at%20StemJSON">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_StemJSON_Engineer_Runtimes_and_AI_Tooling.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with StemJSON. Colours and type follow <a href="https://stemjson.com/_astro/index.BqI9TY0-.css" rel="noopener nofollow">StemJSON’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
