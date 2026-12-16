@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>synscribe.com/llms-full.txt has no code fences · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your own llms.txt linter fails your llms-full.txt. The fix, and a working demo for the Founding Engineer role at Synscribe. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F1EEE9">
+<meta property="og:title" content="Your own llms.txt linter fails your llms-full.txt.">
+<meta property="og:description" content="Your own llms.txt linter fails your llms-full.txt. The fix, and a working demo for the Founding Engineer role at Synscribe. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#F1EEE9;--surface:#F8F6F3;--text:#1A1C1E;--muted:#5E5A55;--line:#E9E5DF;--primary:#41603A;--onPrimary:#FFFFFF;--accent:#AA683C;--radius:10px;--display:'Instrument Sans';--body:'Instrument Sans';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/synscribe/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/synscribe/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="synscribe.com/llms-full.txt has no code fences · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your own llms.txt linter fails your llms-full.txt. The fix, and a working demo for the Founding Engineer role at Synscribe. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Synscribe</span><span>Founding Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Render MDX to plain markdown (strip imports and JSX), concatenate for -full, lint, deploy.”<cite>— <a href="https://www.synscribe.com/agentic-discovery/llms-txt" rel="noopener nofollow" target="_blank">Synscribe, The llms.txt play, read 16 Dec 2026</a></cite></blockquote>
+<h1>Your own llms.txt linter fails your llms-full.txt.</h1>
+<p class="lede">On 16 Dec 2026 I downloaded synscribe.com/llms-full.txt (6,062,030 bytes) and ran the CI checks from your llms.txt play against it. The file has no ``` code fences anywhere. Code from blog posts is inlined as plain lines, so rule 4 (grep -E &quot;^import .+ from&quot;) flags 28 lines, every one of them a React or Next.js example. &quot;&lt;&quot; is left as &amp;#x3C; 322 times and &quot;&amp;&quot; as &amp;#x26; 507 times, and comments inside code, such as &quot;# Disallow API routes&quot; from a robots.txt example, turn into top-level &quot;# &quot; headings. The blog pages themselves render the same code correctly in &lt;pre&gt; blocks. Below: a tested converter that keeps the fences, a fence-aware linter, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the converter</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · /llms-full.txt</div><div>6,062,030 bytes, text/plain. 0 lines start with ```. 28 lines match ^import .+ from (first at line 15963, &quot;import { RevenueChartSkeleton } from &#x27;@/app/ui/skeletons&#x27;;&quot;). 322 &amp;#x3C; and 507 &amp;#x26; entities.</div><a href="https://www.synscribe.com/llms-full.txt" rel="noopener nofollow" target="_blank">https://www.synscribe.com/llms-full.txt</a></li><li><div class="meta">16 Dec 2026 · your linter rules</div><div>&quot;The CI linter&quot;: rule 4, MDX leak scan: grep -E &quot;^import .+ from&quot; llms-full.txt returns nothing; rule 6, llms-small.txt at most 100KB. /llms-small.txt returns 404.</div><a href="https://www.synscribe.com/agentic-discovery/llms-txt" rel="noopener nofollow" target="_blank">https://www.synscribe.com/agentic-discovery/llms-txt</a></li><li><div class="meta">16 Dec 2026 · the source post</div><div>The Suspense example is a &lt;pre&gt;&lt;code class=&quot;language-javascript&quot;&gt; block on the page; in llms-full.txt it is unfenced, with &amp;#x3C;Suspense fallback={&amp;#x3C;RevenueChartSkeleton /&gt;}&gt;.</div><a href="https://www.synscribe.com/blog/progressive-enhancement-nextjs-streaming" rel="noopener nofollow" target="_blank">https://www.synscribe.com/blog/progressive-enhancement-nextjs-streaming</a></li><li><div class="meta">16 Dec 2026 · another post</div><div>&quot;null instead of an object of nulls&quot; with null as inline code on the page reads &quot;- null** instead of an object of nulls.**&quot; in llms-full.txt; the route-tracker example loses its fence too.</div><a href="https://www.synscribe.com/blog/utm-parameters-nextjs" rel="noopener nofollow" target="_blank">https://www.synscribe.com/blog/utm-parameters-nextjs</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The code is on the page. The fences are not in the file.</h2><p>The rest of the agent-facing setup is careful. All 473 links in /llms.txt return 200, it has one H1, a blockquote and well-formed link lines, robots.txt allows GPTBot, ClaudeBot, PerplexityBot and Google-Extended by name, and the 42 playbook pages serve real text/markdown at {url}.md.</p><p>The weak spot is the step that builds llms-full.txt from blog posts. The &lt;pre&gt; and &lt;code&gt; tags are dropped without fences being added, and in some posts &quot;&lt;&quot; comes through as &amp;#x3C; while in others it is decoded. An agent reading the file cannot tell where a code example starts, and your own rule 4 would fail the build.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check from your llms.txt play</th><th scope="col">synscribe.com today</th><th scope="col">With htmlToMarkdown()</th></tr></thead><tbody><tr><td>Rule 4: no ^import ... from lines</td><td>28 lines, all code examples</td><td>0 outside fences</td></tr><tr><td>Code blocks fenced</td><td>0 fences in 6 MB</td><td>one fence per &lt;pre&gt;, language kept</td></tr><tr><td>Entities decoded</td><td>322 &amp;#x3C;, 507 &amp;#x26;</td><td>decoded</td></tr><tr><td>Code comments as # headings</td><td>&quot;# Disallow API routes...&quot;, &quot;# Create checkout request&quot; and more</td><td>stay inside the fence</td></tr><tr><td>Inline code</td><td>null** instead of...**</td><td>`null`** instead of...**</td></tr><tr><td>Rule 1/6: llms-small.txt</td><td>404</td><td>not built here; the linter is ready for it</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Fence the code before you concatenate.</h2><p>llmsfull.js has two functions with no dependencies. htmlToMarkdown() pulls every &lt;pre&gt; block out first, fences it (with a longer fence if the code itself contains ```), keeps the language from class=&quot;language-x&quot;, decodes named, decimal and hex entities, keeps inline code in backticks, then converts headings, lists, links and emphasis.</p><p>lintFull() walks the file once and counts problems only outside fences: import lines, leftover entities, stray &quot;# &quot; lines and unclosed fences. Run it in CI next to rule 4. 22 tests in Node 22 use passages copied from your live pages and from llms-full.txt.</p>
+<pre><code>// Keep code blocks intact when blog HTML goes into llms-full.txt, and lint the result.
+//
+// synscribe.com/llms-full.txt (6,062,030 bytes, read 16 Dec 2026) has no ``` fences at all.
+// Blog posts&#x27; &lt;pre&gt;&lt;code&gt; blocks arrive as plain lines, &quot;&lt;&quot; stays as &amp;#x3C; (322 times) and
+// &quot;&amp;&quot; as &amp;#x26; (507 times), and shell or Python comments inside code (&quot;# Usage&quot;) become
+// top-level &quot;# &quot; headings. The MDX leak check on /agentic-discovery/llms-txt
+// (grep -E &quot;^import .+ from&quot; llms-full.txt) flags 28 lines, all of them unfenced code examples.
+//
+//   htmlToMarkdown(html)   -&gt; markdown with fenced code, decoded entities, inline `code`
+//   lintFull(text)         -&gt; problems, counted outside code fences only
+// Same file runs in the browser (demo) and in Node (tests).
+
+const ENTITIES = { amp: &#x27;&amp;&#x27;, lt: &#x27;&lt;&#x27;, gt: &#x27;&gt;&#x27;, quot: &#x27;&quot;&#x27;, apos: &quot;&#x27;&quot;, nbsp: &#x27; &#x27;, &#x27;#39&#x27;: &quot;&#x27;&quot; }
+
+function decode(s) {
+  return String(s)
+    .replace(/&amp;#x([0-9a-f]+);/gi, (_, h) =&gt; String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&amp;#(\d+);/g, (_, d) =&gt; String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&amp;([a-z]+|#39);/gi, (m, n) =&gt; (n.toLowerCase() in ENTITIES ? ENTITIES[n.toLowerCase()] : m))
+}
+
+function stripTags(s) { return String(s).replace(/&lt;[^&gt;]+&gt;/g, &#x27;&#x27;) }
+
+// Pick a fence longer than any backtick run inside the code.
+function fenceFor(code) {
+  const runs = code.match(/`+/g) || []
+  const longest = runs.reduce((n, r) =&gt; Math.max(n, r.length), 0)
+  return &#x27;`&#x27;.repeat(Math.max(3, longest + 1))
+}
+
+function htmlToMarkdown(html) {
+  const blocks = []
+  let s = String(html)
+  // 1. Pull &lt;pre&gt; blocks out first so nothing below touches their contents.
+  s = s.replace(/&lt;pre[^&gt;]*&gt;([\s\S]*?)&lt;\/pre&gt;/gi, (_, inner) =&gt; {
+    const lang = (inner.match(/class=&quot;[^&quot;]*language-([\w+-]+)/i) || [])[1] || &#x27;&#x27;
+    const code = decode(stripTags(inner)).replace(/\n+$/, &#x27;&#x27;)
+    const f = fenceFor(code)
+    blocks.push(`${f}${lang}\n${code}\n${f}`)
+    return `\n\n\u0000${blocks.length - 1}\u0000\n\n`
+  })
+  // 2. Inline code keeps its backticks (so `null` does not turn into stray bold markers).
+  s = s.replace(/&lt;code[^&gt;]*&gt;([\s\S]*?)&lt;\/code&gt;/gi, (_, c) =&gt; {
+    const t = decode(stripTags(c))
+    const tick = t.includes(&#x27;`&#x27;) ? &#x27;``&#x27; : &#x27;`&#x27;
+    return `${tick}${t}${tick}`
+  })
+  // 3. Light block structure.
+  s = s.replace(/&lt;h([1-6])[^&gt;]*&gt;([\s\S]*?)&lt;\/h\1&gt;/gi, (_, n, t) =&gt; `\n\n${&#x27;#&#x27;.repeat(Number(n))} ${stripTags(t).trim()}\n\n`)
+  s = s.replace(/&lt;li[^&gt;]*&gt;([\s\S]*?)&lt;\/li&gt;/gi, (_, t) =&gt; `\n- ${t.trim()}`)
+  s = s.replace(/&lt;a [^&gt;]*href=&quot;([^&quot;]+)&quot;[^&gt;]*&gt;([\s\S]*?)&lt;\/a&gt;/gi, (_, h, t) =&gt; `[${stripTags(t)}](${h})`)
+  s = s.replace(/&lt;(strong|b)&gt;([\s\S]*?)&lt;\/\1&gt;/gi, &#x27;**$2**&#x27;).replace(/&lt;(em|i)&gt;([\s\S]*?)&lt;\/\1&gt;/gi, &#x27;*$2*&#x27;)
+  s = s.replace(/&lt;br\s*\/?&gt;/gi, &#x27;\n&#x27;).replace(/&lt;\/(p|div|ul|ol|blockquote)&gt;/gi, &#x27;\n\n&#x27;)
+  s = decode(stripTags(s))
+  s = s.replace(/[ \t]+\n/g, &#x27;\n&#x27;).replace(/\n{3,}/g, &#x27;\n\n&#x27;).trim()
+  // 4. Put the code blocks back, untouched.
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) =&gt; blocks[Number(i)]) + &#x27;\n&#x27;
+}
+
+// Walk the text once, tracking ``` / ~~~ fences, and count problems outside them.
+function lintFull(text, opts = {}) {
+  const sectionHeadings = opts.sectionHeadings || null   // e.g. [&#x27;Synscribe — full site content&#x27;, &#x27;Blog posts&#x27;]
+  const lines = String(text).split(&#x27;\n&#x27;)
+  let fence = null, fences = 0
+  const out = { mdxImports: [], entities: 0, entityLines: [], h1: [], unclosedFence: false, fences: 0 }
+  lines.forEach((line, i) =&gt; {
+    const m = line.match(/^\s*(`{3,}|~{3,})/)
+    if (m) {
+      if (!fence) { fence = m[1]; fences++ } else if (m[1][0] === fence[0] &amp;&amp; m[1].length &gt;= fence.length) fence = null
+      return
+    }
+    if (fence) return
+    if (/^import .+ from/.test(line)) out.mdxImports.push(i + 1)
+    const ents = line.match(/&amp;(#x[0-9a-f]+|#\d+|[a-z]+);/gi)
+    if (ents) { out.entities += ents.length; if (out.entityLines.length &lt; 50) out.entityLines.push(i + 1) }
+    if (/^# /.test(line)) out.h1.push({ line: i + 1, text: line.slice(2) })
+  })
+  out.unclosedFence = fence !== null
+  out.fences = fences
+  const strayH1 = sectionHeadings ? out.h1.filter(h =&gt; !sectionHeadings.includes(h.text)) : []
+  const problems = []
+  if (out.mdxImports.length) problems.push(`${out.mdxImports.length} &quot;import ... from&quot; lines outside code fences (first at line ${out.mdxImports[0]})`)
+  if (out.entities) problems.push(`${out.entities} undecoded HTML entities outside code fences`)
+  if (strayH1.length) problems.push(`${strayH1.length} &quot;# &quot; lines that are not section headings (first: &quot;${strayH1[0].text}&quot;)`)
+  if (out.unclosedFence) problems.push(&#x27;a code fence is never closed&#x27;)
+  return { ok: problems.length === 0, problems, ...out, strayH1 }
+}
+
+// What the live llms-full.txt does with a &lt;pre&gt; block today, for side-by-side comparison:
+// tags dropped, entities for &lt; and &amp; left in, no fence.
+function currentFlatten(html) {
+  return String(html)
+    .replace(/&lt;pre[^&gt;]*&gt;([\s\S]*?)&lt;\/pre&gt;/gi, (_, c) =&gt; &#x27;\n&#x27; + stripTags(c).replace(/&amp;lt;/g, &#x27;&amp;#x3C;&#x27;).replace(/&amp;amp;/g, &#x27;&amp;#x26;&#x27;) + &#x27;\n&#x27;)
+    .replace(/&lt;code[^&gt;]*&gt;([\s\S]*?)&lt;\/code&gt;/gi, (_, c) =&gt; stripTags(c))
+    .replace(/&lt;li[^&gt;]*&gt;/gi, &#x27;\n- &#x27;).replace(/&lt;\/(p|li|ul|ol|h\d)&gt;/gi, &#x27;\n&#x27;)
+    .replace(/&lt;h([1-6])[^&gt;]*&gt;/gi, (_, n) =&gt; &#x27;\n&#x27; + &#x27;#&#x27;.repeat(Number(n)) + &#x27; &#x27;)
+    .replace(/&lt;[^&gt;]+&gt;/g, &#x27;&#x27;).replace(/&amp;lt;/g, &#x27;&amp;#x3C;&#x27;).replace(/&amp;amp;/g, &#x27;&amp;#x26;&#x27;)
+    .replace(/&amp;#x27;/g, &quot;&#x27;&quot;).replace(/&amp;quot;/g, &#x27;&quot;&#x27;).replace(/&amp;gt;/g, &#x27;&gt;&#x27;)
+    .replace(/\n{3,}/g, &#x27;\n\n&#x27;).trim() + &#x27;\n&#x27;
+}
+
+if (typeof module !== &#x27;undefined&#x27;) module.exports = { htmlToMarkdown, lintFull, currentFlatten, decode }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS live excerpt (progressive-enhancement): unfenced imports flagged  2 lines
+PASS live excerpt (progressive-enhancement): &amp;#x3C; / &amp;#x26; flagged  6 entities
+PASS live excerpt (utm-parameters): unfenced imports flagged  3 lines
+PASS live excerpts contain no code fence
+PASS progressive-enhancement code is fenced with its language
+PASS progressive-enhancement: no imports outside fences
+PASS progressive-enhancement: JSX is real &lt; &gt;, not entities
+PASS progressive-enhancement: quotes decoded
+PASS utm-parameters: heading kept as ##
+PASS utm-parameters: inline code keeps backticks
+PASS utm-parameters: code fenced and closed
+PASS utm-parameters: lint ok
+PASS flattened: robots comment becomes a top-level # line
+PASS fixed: comment stays in the fence
+PASS inline code before bold stays readable
+PASS code containing ``` gets a longer fence
+PASS numeric and hex entities decode
+PASS unknown named entity left alone
+PASS unclosed fence reported
+PASS imports inside a fence are fine
+PASS section headings allowed when listed
+PASS empty input
+
+pass 22, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_llmsfull.js
+# pass 22, fail 0
+# on the live file (16 Dec 2026): lintFull(text) -&gt; 28 imports outside fences, 829 entities, 0 fences</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a post, compare both outputs.</h2><p>Runs in your browser. Nothing is sent anywhere: the left side mimics what llms-full.txt shows today, the right side is htmlToMarkdown(), each with lintFull().</p><div class="demo"><div id="sy">
+<p><label for="syIn"><b>Blog HTML</b>: paste any post body, or pick a passage from synscribe.com. Everything runs in this page.</label></p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px">
+<button type="button" data-k="pe">Streaming post: Suspense example</button>
+<button type="button" data-k="utm">UTM post: route tracker</button>
+<button type="button" data-k="robots">robots.txt comment</button>
+<button type="button" data-k="nul">inline code + bold</button>
+</p>
+<textarea id="syIn" rows="8" style="width:100%;font-family:var(--mono);font-size:12px"></textarea>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px">
+<div><p><b>Like llms-full.txt today</b></p><pre id="syOld" style="white-space:pre-wrap;max-height:320px;overflow:auto;font-size:12px"></pre><p id="syOldLint"></p></div>
+<div><p><b>htmlToMarkdown()</b></p><pre id="syNew" style="white-space:pre-wrap;max-height:320px;overflow:auto;font-size:12px"></pre><p id="syNewLint"></p></div>
+</div>
+</div>
+<script>
+// Keep code blocks intact when blog HTML goes into llms-full.txt, and lint the result.
+//
+// synscribe.com/llms-full.txt (6,062,030 bytes, read 16 Dec 2026) has no ``` fences at all.
+// Blog posts' <pre><code> blocks arrive as plain lines, "<" stays as &#x3C; (322 times) and
+// "&" as &#x26; (507 times), and shell or Python comments inside code ("# Usage") become
+// top-level "# " headings. The MDX leak check on /agentic-discovery/llms-txt
+// (grep -E "^import .+ from" llms-full.txt) flags 28 lines, all of them unfenced code examples.
+//
+//   htmlToMarkdown(html)   -> markdown with fenced code, decoded entities, inline `code`
+//   lintFull(text)         -> problems, counted outside code fences only
+// Same file runs in the browser (demo) and in Node (tests).
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" }
+
+function decode(s) {
+  return String(s)
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&([a-z]+|#39);/gi, (m, n) => (n.toLowerCase() in ENTITIES ? ENTITIES[n.toLowerCase()] : m))
+}
+
+function stripTags(s) { return String(s).replace(/<[^>]+>/g, '') }
+
+// Pick a fence longer than any backtick run inside the code.
+function fenceFor(code) {
+  const runs = code.match(/`+/g) || []
+  const longest = runs.reduce((n, r) => Math.max(n, r.length), 0)
+  return '`'.repeat(Math.max(3, longest + 1))
+}
+
+function htmlToMarkdown(html) {
+  const blocks = []
+  let s = String(html)
+  // 1. Pull <pre> blocks out first so nothing below touches their contents.
+  s = s.replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (_, inner) => {
+    const lang = (inner.match(/class="[^"]*language-([\w+-]+)/i) || [])[1] || ''
+    const code = decode(stripTags(inner)).replace(/\n+$/, '')
+    const f = fenceFor(code)
+    blocks.push(`${f}${lang}\n${code}\n${f}`)
+    return `\n\n\u0000${blocks.length - 1}\u0000\n\n`
+  })
+  // 2. Inline code keeps its backticks (so `null` does not turn into stray bold markers).
+  s = s.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, (_, c) => {
+    const t = decode(stripTags(c))
+    const tick = t.includes('`') ? '``' : '`'
+    return `${tick}${t}${tick}`
+  })
+  // 3. Light block structure.
+  s = s.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, n, t) => `\n\n${'#'.repeat(Number(n))} ${stripTags(t).trim()}\n\n`)
+  s = s.replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, t) => `\n- ${t.trim()}`)
+  s = s.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, h, t) => `[${stripTags(t)}](${h})`)
+  s = s.replace(/<(strong|b)>([\s\S]*?)<\/\1>/gi, '**$2**').replace(/<(em|i)>([\s\S]*?)<\/\1>/gi, '*$2*')
+  s = s.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|ul|ol|blockquote)>/gi, '\n\n')
+  s = decode(stripTags(s))
+  s = s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
+  // 4. Put the code blocks back, untouched.
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => blocks[Number(i)]) + '\n'
+}
+
+// Walk the text once, tracking ``` / ~~~ fences, and count problems outside them.
+function lintFull(text, opts = {}) {
+  const sectionHeadings = opts.sectionHeadings || null   // e.g. ['Synscribe — full site content', 'Blog posts']
+  const lines = String(text).split('\n')
+  let fence = null, fences = 0
+  const out = { mdxImports: [], entities: 0, entityLines: [], h1: [], unclosedFence: false, fences: 0 }
+  lines.forEach((line, i) => {
+    const m = line.match(/^\s*(`{3,}|~{3,})/)
+    if (m) {
+      if (!fence) { fence = m[1]; fences++ } else if (m[1][0] === fence[0] && m[1].length >= fence.length) fence = null
+      return
+    }
+    if (fence) return
+    if (/^import .+ from/.test(line)) out.mdxImports.push(i + 1)
+    const ents = line.match(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi)
+    if (ents) { out.entities += ents.length; if (out.entityLines.length < 50) out.entityLines.push(i + 1) }
+    if (/^# /.test(line)) out.h1.push({ line: i + 1, text: line.slice(2) })
+  })
+  out.unclosedFence = fence !== null
+  out.fences = fences
+  const strayH1 = sectionHeadings ? out.h1.filter(h => !sectionHeadings.includes(h.text)) : []
+  const problems = []
+  if (out.mdxImports.length) problems.push(`${out.mdxImports.length} "import ... from" lines outside code fences (first at line ${out.mdxImports[0]})`)
+  if (out.entities) problems.push(`${out.entities} undecoded HTML entities outside code fences`)
+  if (strayH1.length) problems.push(`${strayH1.length} "# " lines that are not section headings (first: "${strayH1[0].text}")`)
+  if (out.unclosedFence) problems.push('a code fence is never closed')
+  return { ok: problems.length === 0, problems, ...out, strayH1 }
+}
+
+// What the live llms-full.txt does with a <pre> block today, for side-by-side comparison:
+// tags dropped, entities for < and & left in, no fence.
+function currentFlatten(html) {
+  return String(html)
+    .replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (_, c) => '\n' + stripTags(c).replace(/&lt;/g, '&#x3C;').replace(/&amp;/g, '&#x26;') + '\n')
+    .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, (_, c) => stripTags(c))
+    .replace(/<li[^>]*>/gi, '\n- ').replace(/<\/(p|li|ul|ol|h\d)>/gi, '\n')
+    .replace(/<h([1-6])[^>]*>/gi, (_, n) => '\n' + '#'.repeat(Number(n)) + ' ')
+    .replace(/<[^>]+>/g, '').replace(/&lt;/g, '&#x3C;').replace(/&amp;/g, '&#x26;')
+    .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&gt;/g, '>')
+    .replace(/\n{3,}/g, '\n\n').trim() + '\n'
+}
+
+if (typeof module !== 'undefined') module.exports = { htmlToMarkdown, lintFull, currentFlatten, decode }
+
+;(function(){
+  var EX={pe:"<pre><code class=\"language-javascript\">import { Suspense } from &#x27;react&#x27;;\nimport { RevenueChartSkeleton } from &#x27;@/app/ui/skeletons&#x27;;\nimport RevenueChart from &#x27;@/app/ui/dashboard/revenue-chart&#x27;;\n\nexport default function Page() {\n  return (\n    //...\n    &lt;Suspense fallback={&lt;RevenueChartSkeleton /&gt;}&gt;\n      &lt;RevenueChart /&gt;\n    &lt;/Suspense&gt;\n    //...\n  );\n}\n<\/code><\/pre>",utm:"<h2 id=\"step-2-hook-into-nextjs-route-changes\">Step 2: Hook Into Next.js Route Changes<\/h2><p>Middleware only runs on server requests \u2014 not on client-side navigations in the App Router. To track every SPA route change, you need to hook into <code>pathname<\/code> and <code>searchParams<\/code> from <code>next/navigation<\/code>, which update on every client-side transition.<\/p><pre><code>// src/contexts/visitor-context-tracker.tsx\n&quot;use client&quot;;\n\nimport { usePathname, useSearchParams } from &quot;next/navigation&quot;;\nimport { Suspense, useEffect } from &quot;react&quot;;\nimport { recordPageview } from &quot;@/contexts/visitor-context&quot;;\n\nfunction VisitorContextTrackerInner() {\n  const pathname = usePathname();\n  const searchParams = useSearchParams();\n\n  useEffect(() =&gt; {\n    if (!pathname) return;\n    let url = window.location.origin + pathname;\n    const qs = searchParams.toString();\n    if (qs) url = url + &quot;?&quot; + qs;\n    recordPageview(url);\n  }, [pathname, searchParams]);\n\n  return null;\n}\n\nexport function VisitorContextTracker() {\n  return (\n    &lt;Suspense fallback={null}&gt;\n      &lt;VisitorContextTrackerInner /&gt;\n    &lt;/Suspense&gt;\n  );\n}\n<\/code><\/pre>",robots:"<p>Add this to robots.txt:<\/p><pre><code class=\"language-txt\"># Disallow API routes as they don't serve crawlable content\nUser-agent: *\nDisallow: /api/\n<\/code><\/pre>",nul:"<ul><li><p><code>null<\/code><strong> instead of an object of nulls.<\/strong> When no UTM keys are present, firstUtm is stored as null.<\/p><\/li><\/ul>"};
+  var inp=document.getElementById('syIn');
+  function show(id,txt){
+    var r=lintFull(txt);
+    document.getElementById(id).textContent=txt;
+    var p=r.problems.slice(); if(r.h1.length) p.push(r.h1.length+' line(s) start with "# " outside a fence');
+    document.getElementById(id+'Lint').textContent=p.length?'Lint: '+p.join('; '):'Lint: clean (fences: '+r.fences+')';
+  }
+  function run(){ show('syOld',currentFlatten(inp.value)); show('syNew',htmlToMarkdown(inp.value)); }
+  inp.addEventListener('input',run);
+  Array.prototype.forEach.call(document.querySelectorAll('#sy button[data-k]'),function(b){
+    b.addEventListener('click',function(){inp.value=EX[b.getAttribute('data-k')];run();});
+  });
+  inp.value=EX.pe; run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Founding Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Next.js and FastAPI in production</h3><p>At Taiuo Tech I built skin-analysis workflows for US clients across FastAPI, Next.js and Expo / React Native, with structured response validation: the stack your CMS and landing-page tools run on.</p></div><div class="card"><h3>Agents that use the web</h3><p>Human Graph connects LLM planning to browser and file workflows through Playwright, with approvals, so spoken or typed requests become observable agent actions.</p></div><div class="card"><h3>Text pipelines that must be exact</h3><p>NyayaLens AI uses PaddleOCR, Tesseract, OpenCV and FastAPI to turn documents into clean text, the same care llms-full.txt needs.</p></div><div class="card"><h3>Growth, not only code</h3><p>I ran UGC marketing, social media and community for Curry, and marketing strategy and social media at Go Shoonya, so SEO and GEO work is familiar ground.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Codex daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want fenced code in llms-full.txt and a lint step in CI this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Founding Engineer%20at%20Synscribe">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Synscribe_Founding_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Synscribe. Colours and type follow <a href="https://www.synscribe.com/" rel="noopener nofollow">Synscribe’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
