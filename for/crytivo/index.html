@@ -225,7 +225,7 @@ pass 21, fail 0</code></pre>
 #   tHTlUMvfFqU: YouTube lists the audio language as &#x27;te&#x27;, not &#x27;en&#x27;: set it on upload
 python3 shortcheck.py measure exports/*.mp4   # before upload</code></pre></section>
 <section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Your Shorts, bar by bar, and caption cards from a voiceover.</h2><p>Runs in your browser with the 16 Dec measurements embedded. Nothing is fetched and none of your videos are copied here.</p><div class="demo"><div id="cy">
-<p><b>1. Loudness of your last 40 Shorts</b> (1 Sep to 29 Nov 2026, measured 16 Dec from the audio YouTube serves). Each bar is one Short; the line is the channel median. Bars outside the band get flagged.</p>
+<p><b>1. Loudness of your last 40 Shorts</b> (1 Sep to 29 Nov 2026, measured 16 Dec from the audio YouTube serves). Each bar is one Short, oldest on the left, taller is louder. Dark bars are more than the set distance from the channel median.</p>
 <label for="cyTol">Flag Shorts more than <b id="cyTolV">4</b> LU from the median</label>
 <input id="cyTol" type="range" min="2" max="8" step="0.5" value="4">
 <div id="cyBars" style="display:flex;align-items:flex-end;gap:3px;height:150px;margin:12px 0;border-bottom:1px solid var(--line)" aria-label="loudness per Short"></div>
