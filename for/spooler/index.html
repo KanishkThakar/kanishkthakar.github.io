@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spooler&#x27;s retry rules as one Python function · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Recover is on the list, but has no retry rule. The fix, and a working demo for the Engineer, client libraries (Python and TypeScript) role at Spooler. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0e12">
+<meta property="og:title" content="Recover is on the list, but has no retry rule.">
+<meta property="og:description" content="Recover is on the list, but has no retry rule. The fix, and a working demo for the Engineer, client libraries (Python and TypeScript) role at Spooler. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0c0e12;--surface:#12151b;--text:#dedfe1;--muted:#9ea1a9;--line:#333b4c;--primary:#f3ff4c;--onPrimary:#0c0e12;--accent:#3d83ff;--radius:0px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/spooler/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/spooler/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Spooler&#x27;s retry rules as one Python function · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Recover is on the list, but has no retry rule. The fix, and a working demo for the Engineer, client libraries (Python and TypeScript) role at Spooler. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Spooler</span><span>Engineer, client libraries (Python and TypeScript) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Every operation that changes state – a send, an ack-and-send, a receive, a renew, the settles, a recover, a discard, and a queue create, update or delete – answers in two classes”<cite>— <a href="https://docs.spooler.sh/errors" rel="noopener nofollow" target="_blank">Spooler docs, Errors, &quot;Retrying a change&quot;, read 16 Dec 2026</a></cite></blockquote>
+<h1>Recover is on the list, but has no retry rule.</h1>
+<p class="lede">On 16 Dec 2026 I read Spooler&#x27;s error page, delivery page and OpenAPI spec. The error page sorts every failure into &quot;changed nothing&quot; and &quot;may have changed&quot;, then says what a retry does for each operation that changes state. Recover is named in that list and is the one operation without its own rule. The only client library is Go, so a Python or Node worker has to turn the page into code by hand. Below: that code in Python, tested against the page itself, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Ask whether a retry is safe</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · errors page, Retrying a change</div><div>Rules for send, ack-and-send or a settle, receive, renew, create, update and delete. Recover is in the opening list and in no rule.</div><a href="https://docs.spooler.sh/errors" rel="noopener nofollow" target="_blank">https://docs.spooler.sh/errors</a></li><li><div class="meta">16 Dec 2026 · delivery page, handles</div><div>&quot;failed → delayed or visible | recover&quot; invalidates the handle, and a stale handle answers 410. So a retried recover that had committed would, by these rules, answer 410, which also means someone else recovered it, discarded it, or it expired.</div><a href="https://docs.spooler.sh/delivery" rel="noopener nofollow" target="_blank">https://docs.spooler.sh/delivery</a></li><li><div class="meta">16 Dec 2026 · openapi.json</div><div>18 operations; every /operations/ link in the docs resolves, and the 23 error kinds on the page match the spec. recoverFailure lists 204, 400-410, 429, 500, 503.</div><a href="https://docs.spooler.sh/openapi.json" rel="noopener nofollow" target="_blank">https://docs.spooler.sh/openapi.json</a></li><li><div class="meta">16 Dec 2026 · github.com/spoolersh</div><div>spooler-go, spooler-cli (Go) and ai (shell), last pushed 13 Nov 2026; pagedog (Go). No Python or TypeScript client.</div><a href="https://github.com/spoolersh" rel="noopener nofollow" target="_blank">https://github.com/spoolersh</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A careful page, one missing line.</h2><p>Spooler&#x27;s error docs are unusually exact: every kind has a status, a retry answer and fixed details, and every failure is either &quot;changed nothing&quot; (4xx, 503, 507) or &quot;may have changed&quot; (500, 502, 504, no response). The second class gets a rule per operation, because a retried send can append twice and a retried receive is a second receive.</p><p>Recover is the gap. By the handle rules, a recover that committed moves the message on, so the retry answers 410 stale_token: the same answer as another worker recovering or discarding it first. Is a 410 after a retried recover meant to be read like a settle&#x27;s 410, or should a client list the message again?</p><p>Everything here comes from the docs and the spec as published; I did not run memspoolerd or call the hosted API.</p><div class="tablewrap"><table><thead><tr><th scope="col">Operation after a 500/502/504</th><th scope="col">What the page says a retry does</th><th scope="col">Safe to repeat?</th></tr></thead><tbody><tr><td>send</td><td>can append twice; safe with the same dedup key inside the window</td><td>Only with dedup</td></tr><tr><td>ack, nack, release, fail, discard, ack-and-send</td><td>a committed settle answers 410 and changes nothing</td><td>Yes</td></tr><tr><td>receive</td><td>a second receive; the first stays leased until timeout</td><td>No</td></tr><tr><td>create / update / delete</td><td>queue_exists; with uid a retry cannot reach a newer queue</td><td>Yes, delete/update with uid</td></tr><tr><td>recover</td><td>(no rule)</td><td>Not stated</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">The page as a function a worker can call.</h2><p>spooler_retry.py has one function, decide(op, status, kind, dedup_key=, uid=, retry_after=), that answers two questions for any response: did this attempt change anything (nothing, maybe, yes), and what to do next (retry the same call, stop, do something else first, or don&#x27;t repeat it because it could happen twice), with the page&#x27;s reason.</p><p>The tests read the saved error page and fail if a kind is added, removed or changes status, so the code can&#x27;t drift from the docs unnoticed. The same table would sit under a Python client&#x27;s retry loop; a TypeScript port is the demo below. 25 tests, and the JavaScript matches the Python on 2,952 combinations.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Spooler&#x27;s retry rules (docs.spooler.sh/errors, read 16 Dec 2026) as one Python function.
+
+  from spooler_retry import decide
+  decide(&quot;send&quot;, 500, &quot;operation_unconfirmed&quot;, dedup_key=True)
+  -&gt; Decision(changed=&#x27;maybe&#x27;, retry=&#x27;yes&#x27;, why=&#x27;...&#x27;)
+
+Spooler&#x27;s only client library is Go (spoolersh/spooler-go). A Python or Node worker has to turn the error page,
+23 kinds and two retry classes, into code by hand. This is that code, kept to what the page says:
+
+  changed  &#x27;nothing&#x27; | &#x27;maybe&#x27; | &#x27;yes&#x27;     did this attempt change state on the server?
+  retry    &#x27;yes&#x27;      repeat the same call (after `wait` seconds when the server gave Retry-After)
+           &#x27;no&#x27;       a verdict: fix the request or handle the outcome
+           &#x27;other&#x27;    do something else first: receive again, list again, pay, make room, wait for a delete
+           &#x27;unsafe&#x27;   repeating the same call could do the change twice; see `why`
+Standard library only.
+&quot;&quot;&quot;
+from dataclasses import dataclass
+
+READS = {&quot;spool&quot;, &quot;spoolQueue&quot;, &quot;spoolQueues&quot;, &quot;queueMessages&quot;, &quot;inspectMessage&quot;}
+SETTLES = {&quot;ackMessage&quot;, &quot;nackMessage&quot;, &quot;releaseMessage&quot;, &quot;failMessage&quot;, &quot;discardMessage&quot;, &quot;ackAndSend&quot;}
+CHANGES = SETTLES | {&quot;sendMessage&quot;, &quot;recvMessage&quot;, &quot;renewLease&quot;, &quot;recoverFailure&quot;, &quot;createQueue&quot;, &quot;updateQueue&quot;, &quot;deleteQueue&quot;}
+LEASE_OPS = {&quot;ackMessage&quot;, &quot;nackMessage&quot;, &quot;releaseMessage&quot;, &quot;failMessage&quot;, &quot;renewLease&quot;, &quot;ackAndSend&quot;}
+HANDLE_OPS = {&quot;inspectMessage&quot;, &quot;recoverFailure&quot;}
+ALIASES = {&quot;send&quot;: &quot;sendMessage&quot;, &quot;recv&quot;: &quot;recvMessage&quot;, &quot;receive&quot;: &quot;recvMessage&quot;, &quot;ack&quot;: &quot;ackMessage&quot;,
+           &quot;nack&quot;: &quot;nackMessage&quot;, &quot;release&quot;: &quot;releaseMessage&quot;, &quot;fail&quot;: &quot;failMessage&quot;, &quot;discard&quot;: &quot;discardMessage&quot;,
+           &quot;renew&quot;: &quot;renewLease&quot;, &quot;recover&quot;: &quot;recoverFailure&quot;, &quot;inspect&quot;: &quot;inspectMessage&quot;, &quot;create&quot;: &quot;createQueue&quot;,
+           &quot;update&quot;: &quot;updateQueue&quot;, &quot;delete&quot;: &quot;deleteQueue&quot;, &quot;list&quot;: &quot;queueMessages&quot;}
+
+# kind -&gt; (status, retry, advice) straight from the Kinds table
+KINDS = {
+    &quot;invalid_token&quot;: (400, &quot;no&quot;, &quot;The token is malformed: a bug or tampering.&quot;),
+    &quot;dedup_disabled&quot;: (400, &quot;no&quot;, &quot;Set dedupWindowSeconds on the queue or drop the dedup key.&quot;),
+    &quot;unknown_header&quot;: (400, &quot;no&quot;, &quot;Remove the Spooler-* header this operation does not define.&quot;),
+    &quot;unauthenticated&quot;: (401, &quot;no&quot;, &quot;Fix the API key.&quot;),
+    &quot;account_suspended&quot;: (402, &quot;other&quot;, &quot;Retry after settling the unpaid balance.&quot;),
+    &quot;account_blocked&quot;: (403, &quot;no&quot;, &quot;Abuse hold: contact support; paying does not lift it.&quot;),
+    &quot;retention_limit&quot;: (403, &quot;no&quot;, &quot;Ask for a retention within details.maxSeconds.&quot;),
+    &quot;queue_limit&quot;: (403, &quot;no&quot;, &quot;Delete unused queues (details.max).&quot;),
+    &quot;queue_not_found&quot;: (404, &quot;no&quot;, &quot;A verdict, not lag.&quot;),
+    &quot;spool_not_found&quot;: (404, &quot;no&quot;, &quot;A verdict; a spool just created is visible within seconds.&quot;),
+    &quot;queue_exists&quot;: (409, &quot;no&quot;, &quot;The queue already exists.&quot;),
+    &quot;queue_creating&quot;: (409, &quot;yes&quot;, &quot;Another create has not completed; the retry answers queue_exists or creates it.&quot;),
+    &quot;queue_deleting&quot;: (409, &quot;no&quot;, &quot;The queue is being deleted.&quot;),
+    &quot;queue_busy&quot;: (409, &quot;yes&quot;, &quot;Another update or delete has not completed.&quot;),
+    &quot;not_failed&quot;: (409, &quot;no&quot;, &quot;Recover was given a current handle to a message that is not failed.&quot;),
+    &quot;dedup_in_flight&quot;: (409, &quot;yes&quot;, &quot;Retry after the send with the same key settles.&quot;),
+    &quot;dedup_claimed&quot;: (409, &quot;no&quot;, &quot;Another message holds the key; nothing was acked. Ack explicitly if folding in was meant.&quot;),
+    &quot;stale_token&quot;: (410, &quot;other&quot;, &quot;The lease or handle no longer names anything.&quot;),
+    &quot;queue_replaced&quot;: (412, &quot;no&quot;, &quot;Read the queue again for its current uid. Nothing was changed.&quot;),
+    &quot;payload_too_large&quot;: (413, &quot;no&quot;, &quot;The message is over the plan&#x27;s size limit; the connection is closed.&quot;),
+    &quot;rate_limited&quot;: (429, &quot;yes&quot;, &quot;Wait Retry-After seconds.&quot;),
+    &quot;operation_unconfirmed&quot;: (500, None, &quot;The write was accepted; its durability is unknown.&quot;),
+    &quot;spool_full&quot;: (507, &quot;other&quot;, &quot;Retry after making room (details.limit, details.max).&quot;),
+}
+
+
+@dataclass
+class Decision:
+    changed: str
+    retry: str
+    why: str
+    wait: int = 0
+
+
+def _op(op):
+    op = ALIASES.get(op, op)
+    if op not in READS | CHANGES:
+        raise ValueError(f&quot;unknown operation {op!r}&quot;)
+    return op
+
+
+def decide(op, status, kind=None, *, dedup_key=False, uid=False, retry_after=0):
+    &quot;&quot;&quot;status None means no response at all (dropped connection or client timeout).&quot;&quot;&quot;
+    op = _op(op)
+    if status is not None and 200 &lt;= status &lt; 300:
+        return Decision(&quot;yes&quot; if op in CHANGES else &quot;nothing&quot;, &quot;no&quot;, &quot;Done.&quot;)
+    if kind is not None and kind not in KINDS:
+        raise ValueError(f&quot;unknown kind {kind!r}&quot;)
+    if kind is not None and status is not None and KINDS[kind][0] != status:
+        raise ValueError(f&quot;{kind} comes with {KINDS[kind][0]}, not {status}&quot;)
+
+    # Class 1: changed nothing (every 4xx, 503, 507).
+    if status is not None and (400 &lt;= status &lt; 500 or status in (503, 507)):
+        if kind is None:
+            if status == 503:
+                return Decision(&quot;nothing&quot;, &quot;yes&quot;, &quot;The spool is momentarily unavailable: retry.&quot;)
+            if status == 429:
+                return Decision(&quot;nothing&quot;, &quot;yes&quot;, &quot;Rate limited.&quot;, retry_after)
+            return Decision(&quot;nothing&quot;, &quot;no&quot;, f&quot;HTTP {status} means what HTTP says.&quot;)
+        _, retry, why = KINDS[kind]
+        if kind == &quot;rate_limited&quot;:
+            return Decision(&quot;nothing&quot;, &quot;yes&quot;, why, retry_after)
+        if kind == &quot;queue_deleting&quot;:
+            if op == &quot;createQueue&quot;:
+                return Decision(&quot;nothing&quot;, &quot;other&quot;, &quot;Retry the create once the deletion completes.&quot;)
+            return Decision(&quot;nothing&quot;, &quot;no&quot;, why)
+        if kind == &quot;stale_token&quot;:
+            if op in HANDLE_OPS:
+                return Decision(&quot;nothing&quot;, &quot;other&quot;, &quot;The handle moved on: list again for a fresh handle.&quot;)
+            if op == &quot;discardMessage&quot;:
+                return Decision(&quot;nothing&quot;, &quot;other&quot;, &quot;With a handle: list again for a fresh one. With a lease: receive again.&quot;)
+            return Decision(&quot;nothing&quot;, &quot;other&quot;, &quot;The lease is gone: receive again.&quot;)
+        return Decision(&quot;nothing&quot;, retry, why)
+
+    # Read operations change nothing, whatever went wrong.
+    if op in READS:
+        return Decision(&quot;nothing&quot;, &quot;yes&quot;, &quot;A read changes nothing; safe to retry.&quot;)
+
+    # Class 2: may have changed (any 500, 502, 504, or no response).
+    if op == &quot;sendMessage&quot;:
+        if dedup_key:
+            return Decision(&quot;maybe&quot;, &quot;yes&quot;, &quot;Safe only with the same dedup key, within the window, with the window unchanged.&quot;)
+        return Decision(&quot;maybe&quot;, &quot;unsafe&quot;, &quot;A retry can append the message twice: no dedup window and key.&quot;)
+    if op in SETTLES:
+        return Decision(&quot;maybe&quot;, &quot;yes&quot;, &quot;A settle that committed answers 410 on the retry and changes nothing; &quot;
+                                        &quot;a 410 does not prove the first attempt succeeded.&quot;)
+    if op == &quot;recvMessage&quot;:
+        return Decision(&quot;maybe&quot;, &quot;unsafe&quot;, &quot;A retry is a second receive; the first delivery stays leased until it times out.&quot;)
+    if op == &quot;renewLease&quot;:
+        return Decision(&quot;maybe&quot;, &quot;yes&quot;, &quot;Renews from the moment of the retry; repeating is safe.&quot;)
+    if op == &quot;createQueue&quot;:
+        return Decision(&quot;maybe&quot;, &quot;yes&quot;, &quot;If the first create committed, the retry answers 409 queue_exists.&quot;)
+    if op in (&quot;updateQueue&quot;, &quot;deleteQueue&quot;):
+        if uid:
+            return Decision(&quot;maybe&quot;, &quot;yes&quot;, &quot;With the uid a retry cannot reach a queue created under the name since.&quot;)
+        verb = &quot;applies the settings to&quot; if op == &quot;updateQueue&quot; else &quot;deletes&quot;
+        return Decision(&quot;maybe&quot;, &quot;unsafe&quot;, f&quot;Without the uid a retry {verb} whatever queue has the name now.&quot;)
+    # recoverFailure: the error page lists it as a change but gives no retry rule for it.
+    return Decision(&quot;maybe&quot;, &quot;other&quot;, &quot;The page gives no retry rule for recover: list the message again first.&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS the Kinds table on the saved page has 23 kinds  (23)
+PASS every kind on the page is in KINDS with the same status
+PASS no kind in KINDS that the page lacks
+PASS every operation the page links is known
+PASS 4xx changes nothing and is a verdict
+PASS transient 409s retry: queue_creating, queue_busy, dedup_in_flight
+PASS 429 waits Retry-After
+PASS 503 without a kind: retry
+PASS 507 spool_full: changed nothing, retry after making room
+PASS 402 account_suspended: after paying
+PASS queue_deleting: a create waits, anything else is a verdict
+PASS stale lease: receive again
+PASS stale handle: list again
+PASS send after 500 without dedup: unsafe (can append twice)
+PASS send after no response with a dedup key: retry
+PASS operation_unconfirmed is class 2
+PASS settles after 502/504: retry is safe
+PASS receive after a dropped connection: a retry is a second receive
+PASS renew after 500: safe
+PASS create after 504: safe, answers queue_exists
+PASS update/delete after 500: safe only with uid
+PASS reads are always safe to retry
+PASS 2xx on a change: done
+PASS a kind with the wrong status is refused
+PASS an unknown operation is refused
+pass 25, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_spooler_retry.py        # pass 25, fail 0 (reads errors-2026-12-16.md)
+node demo_test.js cases.json         # JS decide() == Python decide() on 2952 cases</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick a call and a response.</h2><p>Runs in your browser, nothing is sent anywhere. Choose the operation, what came back and the kind; the answer and the reason update.</p><div class="demo"><div id="sr">
+<p><b>Will a retry repeat the change?</b> Pick what you called and what came back. The answer follows docs.spooler.sh/errors as read on 16 Dec 2026, the same rules as <code>spooler_retry.py</code>. Runs in your browser; nothing is sent anywhere.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<label>Operation<select id="sr-op"><option>ackAndSend</option><option>ackMessage</option><option>createQueue</option><option>deleteQueue</option><option>discardMessage</option><option>failMessage</option><option>nackMessage</option><option>recoverFailure</option><option>recvMessage</option><option>releaseMessage</option><option>renewLease</option><option selected>sendMessage</option><option>updateQueue</option><option>inspectMessage</option><option>queueMessages</option><option>spool</option><option>spoolQueue</option><option>spoolQueues</option></select></label>
+<label>Response<select id="sr-st"><option value="200">2xx</option><option value="none">no response (dropped, timeout)</option><option value="500" selected>500</option><option value="502">502</option><option value="504">504</option><option value="503">503</option><option value="400">400</option><option value="401">401</option><option value="402">402</option><option value="403">403</option><option value="404">404</option><option value="409">409</option><option value="410">410</option><option value="412">412</option><option value="413">413</option><option value="429">429</option><option value="507">507</option></select></label>
+<label>Kind<select id="sr-kind"></select></label>
+</div>
+<p><label style="display:inline-flex;gap:6px;align-items:center;width:auto"><input type="checkbox" id="sr-dedup" style="width:auto"> send carried a dedup key (queue has a window)</label>
+&nbsp; <label style="display:inline-flex;gap:6px;align-items:center;width:auto"><input type="checkbox" id="sr-uid" style="width:auto"> update/delete gave the queue's uid</label></p>
+<div id="sr-out" aria-live="polite" style="font-size:1.05rem"></div>
+</div>
+<script>
+(function(){
+var K={"invalid_token": [400, "no", "The token is malformed: a bug or tampering."], "dedup_disabled": [400, "no", "Set dedupWindowSeconds on the queue or drop the dedup key."], "unknown_header": [400, "no", "Remove the Spooler-* header this operation does not define."], "unauthenticated": [401, "no", "Fix the API key."], "account_suspended": [402, "other", "Retry after settling the unpaid balance."], "account_blocked": [403, "no", "Abuse hold: contact support; paying does not lift it."], "retention_limit": [403, "no", "Ask for a retention within details.maxSeconds."], "queue_limit": [403, "no", "Delete unused queues (details.max)."], "queue_not_found": [404, "no", "A verdict, not lag."], "spool_not_found": [404, "no", "A verdict; a spool just created is visible within seconds."], "queue_exists": [409, "no", "The queue already exists."], "queue_creating": [409, "yes", "Another create has not completed; the retry answers queue_exists or creates it."], "queue_deleting": [409, "no", "The queue is being deleted."], "queue_busy": [409, "yes", "Another update or delete has not completed."], "not_failed": [409, "no", "Recover was given a current handle to a message that is not failed."], "dedup_in_flight": [409, "yes", "Retry after the send with the same key settles."], "dedup_claimed": [409, "no", "Another message holds the key; nothing was acked. Ack explicitly if folding in was meant."], "stale_token": [410, "other", "The lease or handle no longer names anything."], "queue_replaced": [412, "no", "Read the queue again for its current uid. Nothing was changed."], "payload_too_large": [413, "no", "The message is over the plan's size limit; the connection is closed."], "rate_limited": [429, "yes", "Wait Retry-After seconds."], "operation_unconfirmed": [500, null, "The write was accepted; its durability is unknown."], "spool_full": [507, "other", "Retry after making room (details.limit, details.max)."]},READS=["inspectMessage", "queueMessages", "spool", "spoolQueue", "spoolQueues"],SETTLES=["ackMessage","nackMessage","releaseMessage","failMessage","discardMessage","ackAndSend"],HANDLE=["inspectMessage","recoverFailure"];
+function has(a,x){return a.indexOf(x)>=0}
+function D(c,r,w,t){return {changed:c,retry:r,why:w,wait:t||0}}
+function decide(op,st,kind,o){o=o||{};
+ if(st!==null&&st>=200&&st<300)return D(has(READS,op)?'nothing':'yes','no','Done.');
+ if(st!==null&&(st>=400&&st<500||st===503||st===507)){
+  if(!kind){if(st===503)return D('nothing','yes','The spool is momentarily unavailable: retry.');if(st===429)return D('nothing','yes','Rate limited.',o.retryAfter);return D('nothing','no','HTTP '+st+' means what HTTP says.');}
+  var k=K[kind];
+  if(kind==='rate_limited')return D('nothing','yes',k[2],o.retryAfter);
+  if(kind==='queue_deleting')return op==='createQueue'?D('nothing','other','Retry the create once the deletion completes.'):D('nothing','no',k[2]);
+  if(kind==='stale_token'){if(has(HANDLE,op))return D('nothing','other','The handle moved on: list again for a fresh handle.');if(op==='discardMessage')return D('nothing','other','With a handle: list again for a fresh one. With a lease: receive again.');return D('nothing','other','The lease is gone: receive again.');}
+  return D('nothing',k[1],k[2]);}
+ if(has(READS,op))return D('nothing','yes','A read changes nothing; safe to retry.');
+ if(op==='sendMessage')return o.dedup?D('maybe','yes','Safe only with the same dedup key, within the window, with the window unchanged.'):D('maybe','unsafe','A retry can append the message twice: no dedup window and key.');
+ if(has(SETTLES,op))return D('maybe','yes','A settle that committed answers 410 on the retry and changes nothing; a 410 does not prove the first attempt succeeded.');
+ if(op==='recvMessage')return D('maybe','unsafe','A retry is a second receive; the first delivery stays leased until it times out.');
+ if(op==='renewLease')return D('maybe','yes','Renews from the moment of the retry; repeating is safe.');
+ if(op==='createQueue')return D('maybe','yes','If the first create committed, the retry answers 409 queue_exists.');
+ if(op==='updateQueue'||op==='deleteQueue'){if(o.uid)return D('maybe','yes','With the uid a retry cannot reach a queue created under the name since.');return D('maybe','unsafe','Without the uid a retry '+(op==='updateQueue'?'applies the settings to':'deletes')+' whatever queue has the name now.');}
+ return D('maybe','other','The page gives no retry rule for recover: list the message again first.');}
+var $=function(i){return document.getElementById(i)};
+var LABEL={yes:'Retry the same call',no:'Do not retry: it is a verdict',other:'Do something else first',unsafe:'Retrying could do it twice'};
+function kinds(){var st=$('sr-st').value,h='<option value="">(none)</option>';Object.keys(K).forEach(function(k){if(String(K[k][0])===st)h+='<option>'+k+'</option>'});$('sr-kind').innerHTML=h;}
+function run(){var st=$('sr-st').value,s=st==='none'?null:+st,r=decide($('sr-op').value,s,$('sr-kind').value||null,{dedup:$('sr-dedup').checked,uid:$('sr-uid').checked,retryAfter:1});
+ $('sr-out').innerHTML='<p><b>'+LABEL[r.retry]+'.</b> Changed on the server: <b>'+r.changed+'</b>.</p><p>'+r.why.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+'</p>';}
+$('sr-st').addEventListener('change',function(){kinds();run()});['sr-op','sr-kind','sr-dedup','sr-uid'].forEach(function(i){$(i).addEventListener('change',run)});
+kinds();run();
+window.__sr={decide:decide,K:K};
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, client libraries (Python and TypeScript) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Python and TypeScript every day</h3><p>I write Python, TypeScript and JavaScript, and build services with FastAPI, Flask, Node.js and PostgreSQL, the stacks where the next Spooler clients would live.</p></div><div class="card"><h3>Services on cloud and in containers</h3><p>I have deployed and run services on cloud and in containers with Docker, and built AI pipelines during my software internship at Wavenet Technologies.</p></div><div class="card"><h3>Rules turned into checked code</h3><p>My NMIMS exam timetable generator encodes scheduling rules for a CP-SAT solver and pairs it with an independent validator, the same shape as encoding a retry table and testing it against the source.</p></div><div class="card"><h3>Streaming and interruption</h3><p>My voice prototypes stream audio through Whisper, Qwen and Kokoro with interruption handling and turn detection: work that is mostly about what happens when a step is cut off halfway.</p></div><div class="card"><h3>Agents and tooling</h3><p>I use Claude Code, Cursor, GitHub Copilot and Codex daily, and built Human Graph, which turns spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Remote from Mumbai</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want a Python and a TypeScript client built on the same rules as spooler-go?</h2><p>Full-time, part-time, internship or a paid trial, whichever suits Spooler.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, client libraries (Python and TypeScript)%20at%20Spooler">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Spooler_Engineer_Client_Libraries_Python_and_TypeScript.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with Spooler. Colours and type follow <a href="https://spooler.sh/assets/main-N9Uo498y.css" rel="noopener nofollow">Spooler’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
