@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentCollect&#x27;s DSO calculator reads 500k as $500 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your DSO calculator reads &quot;2M&quot; as two dollars. The fix, and a working demo for the ML Engineer, NLP &amp; Voice role at AgentCollect. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAFBFF">
+<meta property="og:title" content="Your DSO calculator reads &quot;2M&quot; as two dollars.">
+<meta property="og:description" content="Your DSO calculator reads &quot;2M&quot; as two dollars. The fix, and a working demo for the ML Engineer, NLP &amp; Voice role at AgentCollect. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FAFBFF;--surface:#FFFFFF;--text:#0B1B3D;--muted:#64748B;--line:#E8ECF2;--primary:#4F46E5;--onPrimary:#FFFFFF;--accent:#4338CA;--radius:14px;--display:'Plus Jakarta Sans';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/agentcollect/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/agentcollect/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AgentCollect&#x27;s DSO calculator reads 500k as $500 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your DSO calculator reads &quot;2M&quot; as two dollars. The fix, and a working demo for the ML Engineer, NLP &amp; Voice role at AgentCollect. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → AgentCollect</span><span>ML Engineer, NLP &amp; Voice · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Design and optimize our AI voice agents. Prompt engineering, conversation design, TTS/STT pipelines, and real-time negotiation logic.”<cite>— <a href="https://www.agentcollect.com/careers" rel="noopener nofollow" target="_blank">AgentCollect careers, ML Engineer, NLP &amp; Voice, read 16 Dec 2026</a></cite></blockquote>
+<h1>Your DSO calculator reads &quot;2M&quot; as two dollars.</h1>
+<p class="lede">On 16 Dec 2026 I ran the free DSO calculator on agentcollect.com in a browser. It reads each amount with parseFloat(s.replace(/[^0-9.]/g, &#x27;&#x27;)), so every letter is dropped: &quot;500k&quot; becomes $500, &quot;1.2M&quot; becomes $1.20, and &quot;1.200.000&quot; becomes $1.20. With $250,000 of receivables and credit sales typed as &quot;2M&quot; over 365 days, it shows a DSO of 45,625,000 days. A finance lead who types the way they talk gets a wrong number on the page meant to start a sales conversation. The same problem sits inside a collections voice agent: amounts arrive as &quot;twelve hundred dollars&quot; or &quot;1.2k&quot;. Below: a tested amount reader for both, and a demo.</p>
+<div class="btns"><a class="btn" href="#demo">Try the amount reader</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 16 Dec 2026</p><ul class="evidence"><li><div class="meta">16 Dec 2026 · DSO calculator, run in a browser</div><div>AR 250,000, credit sales &quot;2M&quot;, 365 days: DSO 45625000, &quot;At Risk&quot;, &quot;you&#x27;d free up $0 in cash&quot;. AR &quot;500k&quot;, sales 2,000,000, 90 days: DSO 0, &quot;Excellent&quot;, &quot;You have $500 tied up in receivables&quot;.</div><a href="https://www.agentcollect.com/tools/dso-calculator" rel="noopener nofollow" target="_blank">https://www.agentcollect.com/tools/dso-calculator</a></li><li><div class="meta">16 Dec 2026 · calculator script on that page</div><div>function parseCurrency(s) { return parseFloat(s.replace(/[^0-9.]/g, &#x27;&#x27;)) || 0; } is used for both inputs; the inputs are free text with placeholders 500,000 and 2,000,000.</div><a href="https://www.agentcollect.com/tools/dso-calculator" rel="noopener nofollow" target="_blank">https://www.agentcollect.com/tools/dso-calculator</a></li><li><div class="meta">16 Dec 2026 · careers page</div><div>ML Engineer, NLP &amp; Voice, San Francisco / Remote: TTS/STT pipelines and real-time negotiation logic.</div><a href="https://www.agentcollect.com/careers" rel="noopener nofollow" target="_blank">https://www.agentcollect.com/careers</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Letters are dropped, so the scale is lost.</h2><p>The calculator itself is right: DSO is receivables over credit sales times the days in the period, and the 10-day cash figure is daily sales times ten, which matches the worked example in your FAQ. The weak spot is reading the inputs. Free-text fields invite &quot;500k&quot; and &quot;2M&quot;, and the parser keeps only digits and dots, so the result can be off by a factor of a thousand or a million while still showing a confident badge.</p><p>These are the results I saw in the browser on 16 Dec 2026, next to what the inputs meant.</p><div class="tablewrap"><table><thead><tr><th scope="col">Typed</th><th scope="col">Live calculator</th><th scope="col">Meant</th></tr></thead><tbody><tr><td>AR 250,000, sales 2M, 365 days</td><td>45,625,000 days, At Risk, frees $0</td><td>45.6 days</td></tr><tr><td>AR 500k, sales 2,000,000, 90 days</td><td>0 days, Excellent, $500 in receivables</td><td>22.5 days</td></tr><tr><td>AR 1.2M, sales 8,000,000, 90 days</td><td>0 days, Excellent, $1 in receivables</td><td>13.5 days</td></tr><tr><td>AR 1.200.000, sales 8.000.000, 90 days</td><td>13.5 days, but &quot;$1 tied up&quot; and &quot;free up $1&quot;</td><td>13.5 days, $888,889 freed</td></tr><tr><td>AR 500,000, sales 2,000,000, 90 days</td><td>22.5 days, Excellent</td><td>22.5 days</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Read amounts the way people write and say them.</h2><p>amount.js has parseAmount(), which reads digit groups with commas, dots or spaces, k / M / B suffixes, and spoken amounts the way a speech-to-text transcript writes them (&quot;twelve hundred dollars&quot;, &quot;two point five million&quot;). It returns a value or a reason, never a silent guess. dso() uses it, rejects zero sales instead of dividing by zero, and flags receivables above five periods of sales as a likely units slip.</p><p>It drops into the calculator in place of parseCurrency(), and the same reader fits the voice agent&#x27;s payment-plan step, where an amount the debtor says has to become a number before a plan is offered. 34 tests in Node 22.</p>
+<pre><code>// Dollar amounts the way people type them and the way a voice agent hears them.
+//
+// agentcollect.com/tools/dso-calculator (checked 16 Dec 2026) parses inputs with
+//     parseFloat(s.replace(/[^0-9.]/g, &#x27;&#x27;)) || 0
+// so &quot;500k&quot; becomes $500, &quot;1.2M&quot; becomes $1.20, &quot;2M&quot; becomes $2, and &quot;1.200.000&quot; becomes $1.20.
+// With AR 250,000 and credit sales &quot;2M&quot; over 365 days it reports a DSO of 45,625,000 days.
+//
+// parseAmount() reads digits with separators (1,200,000 / 1.200.000 / 1 200 000), k / M / B
+// suffixes, and spoken amounts as a speech-to-text transcript writes them
+// (&quot;twelve hundred dollars&quot;, &quot;two point five million&quot;, &quot;fifty thousand&quot;). It returns the value
+// or a reason, never a silent guess. dso() adds a units check before showing a number.
+// No dependencies; works in Node and the browser.
+
+const SMALL = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18,
+  nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, a: 1 }
+const SCALE = { thousand: 1e3, million: 1e6, billion: 1e9, k: 1e3, m: 1e6, mm: 1e6, mn: 1e6, b: 1e9, bn: 1e9 }
+
+function digitsToNumber(s) {
+  // s has only digits, &#x27;,&#x27;, &#x27;.&#x27;, and spaces between digit groups
+  s = s.replace(/(\d) (?=\d{3}\b)/g, &#x27;$1&#x27;)
+  const commas = (s.match(/,/g) || []).length, dots = (s.match(/\./g) || []).length
+  if (commas &amp;&amp; dots) {
+    const dec = s.lastIndexOf(&#x27;,&#x27;) &gt; s.lastIndexOf(&#x27;.&#x27;) ? &#x27;,&#x27; : &#x27;.&#x27;
+    const thou = dec === &#x27;,&#x27; ? &#x27;.&#x27; : &#x27;,&#x27;
+    s = s.split(thou).join(&#x27;&#x27;).replace(dec, &#x27;.&#x27;)
+  } else if (commas &gt; 1 || dots &gt; 1) {
+    const sep = commas &gt; 1 ? &#x27;,&#x27; : &#x27;.&#x27;
+    if (!s.split(sep).slice(1).every((g) =&gt; g.length === 3)) return NaN
+    s = s.split(sep).join(&#x27;&#x27;)
+  } else if (commas === 1) {
+    s = /,\d{3}$/.test(s) ? s.replace(&#x27;,&#x27;, &#x27;&#x27;) : s.replace(&#x27;,&#x27;, &#x27;.&#x27;) // 1,200 vs 2,5
+  }
+  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN
+}
+
+function wordsToNumber(words) {
+  let total = 0, cur = 0, seen = false, frac = null
+  for (let i = 0; i &lt; words.length; i++) {
+    const w = words[i]
+    if (w === &#x27;and&#x27;) continue
+    if (w === &#x27;point&#x27;) { // &quot;two point five million&quot;
+      const d = words[i + 1] in SMALL ? SMALL[words[i + 1]] : NaN
+      if (!(d &gt;= 0 &amp;&amp; d &lt;= 9)) return NaN
+      frac = d / 10; i++; continue
+    }
+    if (w in SMALL) { cur += SMALL[w]; seen = true; continue }
+    if (/^\d+(\.\d+)?$/.test(w)) { cur += Number(w); seen = true; continue }
+    if (w === &#x27;hundred&#x27;) { cur = (cur || 1) * 100; seen = true; continue }
+    if (w in SCALE) { total += (cur + (frac || 0) || 1) * SCALE[w]; cur = 0; frac = null; seen = true; continue }
+    return NaN
+  }
+  return seen ? total + cur + (frac || 0) : NaN
+}
+
+function parseAmount(input) {
+  let s = String(input == null ? &#x27;&#x27; : input).toLowerCase().trim()
+  if (!s) return { ok: false, reason: &#x27;Enter an amount.&#x27; }
+  if (/^-|\(.*\)$/.test(s)) return { ok: false, reason: &#x27;Enter a positive amount.&#x27; }
+  s = s.replace(/us\$|\$|usd|dollars?|bucks/g, &#x27; &#x27;).replace(/-/g, &#x27; &#x27;).replace(/\s+/g, &#x27; &#x27;).trim()
+  let m = s.match(/^(\d[\d,. ]*?)\s*(k|m|mm|mn|b|bn|thousand|million|billion)?$/)
+  let value
+  if (m) {
+    value = digitsToNumber(m[1].trim())
+    if (m[2]) value *= SCALE[m[2]]
+  } else {
+    value = wordsToNumber(s.split(&#x27; &#x27;))
+  }
+  if (!Number.isFinite(value)) return { ok: false, reason: `Could not read &quot;${input}&quot; as an amount.` }
+  return { ok: true, value: Math.round(value * 100) / 100 }
+}
+
+// What the live calculator does today, for comparison.
+function liveParse(s) {
+  return parseFloat(String(s).replace(/[^0-9.]/g, &#x27;&#x27;)) || 0
+}
+
+function dso(arText, salesText, days) {
+  const ar = parseAmount(arText), sales = parseAmount(salesText)
+  if (!ar.ok) return { ok: false, reason: &#x27;Accounts receivable: &#x27; + ar.reason }
+  if (!sales.ok) return { ok: false, reason: &#x27;Credit sales: &#x27; + sales.reason }
+  if (!sales.value) return { ok: false, reason: &#x27;Credit sales must be more than 0.&#x27; }
+  const value = Math.round((ar.value / sales.value) * days * 10) / 10
+  // AR larger than 5 periods of sales is almost always a units slip (thousands vs millions).
+  const check = ar.value &gt; 5 * sales.value ? &#x27;Receivables are more than five periods of sales. Check the units.&#x27; : &#x27;&#x27;
+  return { ok: true, ar: ar.value, sales: sales.value, dso: value, freedBy10Days: Math.round((sales.value / days) * 10), check }
+}
+
+if (typeof module !== &#x27;undefined&#x27;) module.exports = { parseAmount, liveParse, dso }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS reads &quot;500,000&quot; as 500000
+PASS reads &quot;$500,000.00&quot; as 500000
+PASS reads &quot;500000&quot; as 500000
+PASS reads &quot;500k&quot; as 500000
+PASS reads &quot;500 K&quot; as 500000
+PASS reads &quot;1.2M&quot; as 1200000
+PASS reads &quot;$2M&quot; as 2000000
+PASS reads &quot;2mm&quot; as 2000000
+PASS reads &quot;1.5 million&quot; as 1500000
+PASS reads &quot;3bn&quot; as 3000000000
+PASS reads &quot;1.200.000&quot; as 1200000
+PASS reads &quot;1.200.000,50&quot; as 1200000.5
+PASS reads &quot;1 200 000&quot; as 1200000
+PASS reads &quot;2,5&quot; as 2.5
+PASS reads &quot;1,200&quot; as 1200
+PASS reads &quot;twelve hundred dollars&quot; as 1200
+PASS reads &quot;fifty thousand&quot; as 50000
+PASS reads &quot;two point five million&quot; as 2500000
+PASS reads &quot;one thousand two hundred and fifty&quot; as 1250
+PASS reads &quot;a hundred and twenty bucks&quot; as 120
+PASS reads &quot;USD 75,000&quot; as 75000
+PASS live check reads &quot;500k&quot; as 500 (what the page does today)
+PASS live check reads &quot;1.2M&quot; as 1.2
+PASS live check reads &quot;1.200.000&quot; as 1.2
+PASS rejects text it cannot read
+PASS rejects empty input
+PASS rejects negative amounts
+PASS rejects a bad thousands group 1.20.000
+PASS DSO: 500,000 AR on 2,000,000 per quarter is 22.5 days
+PASS DSO: &quot;500k&quot; gives the same 22.5 days (today: 0 days, Excellent)
+PASS DSO: AR 250,000 and sales &quot;2M&quot; over 365 days is 45.6 days (today: 45,625,000)
+PASS DSO: 10 days faster frees daily sales x 10
+PASS DSO: units slip is flagged, not shown as fact
+PASS DSO: zero sales is an error, not Infinity
+
+pass 34, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_amount.js
+# pass 34, fail 0
+# on the page:  var ar = parseAmount(document.getElementById(&#x27;ar-input&#x27;).value)</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Type an amount, see both readers.</h2><p>Runs in your browser. Nothing is sent anywhere: the live parser and amount.js run side by side.</p><div class="demo"><div id="ac">
+<p><b>DSO calculator</b>: type amounts the way people do. Nothing is sent anywhere; both checks run in this page.</p>
+<p style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+<label>Total accounts receivable<input id="acAr" value="250,000" autocomplete="off"></label>
+<label>Total credit sales (period)<input id="acSales" value="2M" autocomplete="off"></label>
+<label>Days in period<select id="acDays"><option value="30">30</option><option value="60">60</option><option value="90">90</option><option value="180">180</option><option value="365" selected>365</option></select></label>
+</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" data-v="250,000|2M|365">Sales typed as 2M</button>
+<button type="button" data-v="500k|2,000,000|90">AR typed as 500k</button>
+<button type="button" data-v="1.200.000|8.000.000|90">European separators</button>
+<button type="button" data-v="500,000|2,000,000|90">Plain numbers</button>
+</p>
+<table><thead><tr><th></th><th>Live calculator today</th><th>amount.js</th></tr></thead><tbody>
+<tr><td>Receivables read as</td><td id="acArNow"></td><td id="acArNew"></td></tr>
+<tr><td>Credit sales read as</td><td id="acSNow"></td><td id="acSNew"></td></tr>
+<tr><td>DSO</td><td id="acDNow"></td><td id="acDNew"></td></tr>
+</tbody></table>
+<p id="acCheck" style="font-family:var(--mono);font-size:14px"></p>
+<p style="margin-top:20px"><label for="acSpoken"><b>Heard on a call</b>: an amount as a speech-to-text transcript writes it</label></p>
+<input id="acSpoken" value="twelve hundred dollars" autocomplete="off">
+<p id="acSpokenOut" style="font-family:var(--mono)"></p>
+</div>
+<script>
+const SMALL = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18,
+  nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, a: 1 }
+const SCALE = { thousand: 1e3, million: 1e6, billion: 1e9, k: 1e3, m: 1e6, mm: 1e6, mn: 1e6, b: 1e9, bn: 1e9 }
+
+function digitsToNumber(s) {
+  // s has only digits, ',', '.', and spaces between digit groups
+  s = s.replace(/(\d) (?=\d{3}\b)/g, '$1')
+  const commas = (s.match(/,/g) || []).length, dots = (s.match(/\./g) || []).length
+  if (commas && dots) {
+    const dec = s.lastIndexOf(',') > s.lastIndexOf('.') ? ',' : '.'
+    const thou = dec === ',' ? '.' : ','
+    s = s.split(thou).join('').replace(dec, '.')
+  } else if (commas > 1 || dots > 1) {
+    const sep = commas > 1 ? ',' : '.'
+    if (!s.split(sep).slice(1).every((g) => g.length === 3)) return NaN
+    s = s.split(sep).join('')
+  } else if (commas === 1) {
+    s = /,\d{3}$/.test(s) ? s.replace(',', '') : s.replace(',', '.') // 1,200 vs 2,5
+  }
+  return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN
+}
+
+function wordsToNumber(words) {
+  let total = 0, cur = 0, seen = false, frac = null
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i]
+    if (w === 'and') continue
+    if (w === 'point') { // "two point five million"
+      const d = words[i + 1] in SMALL ? SMALL[words[i + 1]] : NaN
+      if (!(d >= 0 && d <= 9)) return NaN
+      frac = d / 10; i++; continue
+    }
+    if (w in SMALL) { cur += SMALL[w]; seen = true; continue }
+    if (/^\d+(\.\d+)?$/.test(w)) { cur += Number(w); seen = true; continue }
+    if (w === 'hundred') { cur = (cur || 1) * 100; seen = true; continue }
+    if (w in SCALE) { total += (cur + (frac || 0) || 1) * SCALE[w]; cur = 0; frac = null; seen = true; continue }
+    return NaN
+  }
+  return seen ? total + cur + (frac || 0) : NaN
+}
+
+function parseAmount(input) {
+  let s = String(input == null ? '' : input).toLowerCase().trim()
+  if (!s) return { ok: false, reason: 'Enter an amount.' }
+  if (/^-|\(.*\)$/.test(s)) return { ok: false, reason: 'Enter a positive amount.' }
+  s = s.replace(/us\$|\$|usd|dollars?|bucks/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim()
+  let m = s.match(/^(\d[\d,. ]*?)\s*(k|m|mm|mn|b|bn|thousand|million|billion)?$/)
+  let value
+  if (m) {
+    value = digitsToNumber(m[1].trim())
+    if (m[2]) value *= SCALE[m[2]]
+  } else {
+    value = wordsToNumber(s.split(' '))
+  }
+  if (!Number.isFinite(value)) return { ok: false, reason: `Could not read "${input}" as an amount.` }
+  return { ok: true, value: Math.round(value * 100) / 100 }
+}
+
+// What the live calculator does today, for comparison.
+function liveParse(s) {
+  return parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0
+}
+
+function dso(arText, salesText, days) {
+  const ar = parseAmount(arText), sales = parseAmount(salesText)
+  if (!ar.ok) return { ok: false, reason: 'Accounts receivable: ' + ar.reason }
+  if (!sales.ok) return { ok: false, reason: 'Credit sales: ' + sales.reason }
+  if (!sales.value) return { ok: false, reason: 'Credit sales must be more than 0.' }
+  const value = Math.round((ar.value / sales.value) * days * 10) / 10
+  // AR larger than 5 periods of sales is almost always a units slip (thousands vs millions).
+  const check = ar.value > 5 * sales.value ? 'Receivables are more than five periods of sales. Check the units.' : ''
+  return { ok: true, ar: ar.value, sales: sales.value, dso: value, freedBy10Days: Math.round((sales.value / days) * 10), check }
+}
+
+function liveParse(s){ return parseFloat(String(s).replace(/[^0-9.]/g, '')) || 0 }
+(function(){
+  function money(n){ return '$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:2}); }
+  function rating(d){ return d<30?'Excellent':d<45?'Average':d<60?'Watch':'At Risk'; }
+  function run(){
+    var a=document.getElementById('acAr').value, s=document.getElementById('acSales').value, d=parseInt(document.getElementById('acDays').value,10);
+    var la=liveParse(a), ls=liveParse(s);
+    document.getElementById('acArNow').textContent=money(la);
+    document.getElementById('acSNow').textContent=money(ls);
+    document.getElementById('acDNow').textContent=(la&&ls)?(Math.round(la/ls*d*10)/10).toLocaleString('en-US')+' days, '+rating(la/ls*d):'(button shakes)';
+    var pa=parseAmount(a), ps=parseAmount(s), r=dso(a,s,d);
+    document.getElementById('acArNew').textContent=pa.ok?money(pa.value):pa.reason;
+    document.getElementById('acSNew').textContent=ps.ok?money(ps.value):ps.reason;
+    document.getElementById('acDNew').textContent=r.ok?r.dso+' days, '+rating(r.dso):r.reason;
+    document.getElementById('acCheck').textContent=r.ok?(r.check||('10 days faster frees '+money(r.freedBy10Days)+'.')):'';
+  }
+  function spoken(){
+    var r=parseAmount(document.getElementById('acSpoken').value);
+    document.getElementById('acSpokenOut').textContent=r.ok?'Read as '+money(r.value):r.reason;
+  }
+  ['acAr','acSales','acDays'].forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+  document.getElementById('acSpoken').addEventListener('input',spoken);
+  Array.prototype.forEach.call(document.querySelectorAll('#ac button[data-v]'),function(b){
+    b.addEventListener('click',function(){var p=b.getAttribute('data-v').split('|');document.getElementById('acAr').value=p[0];document.getElementById('acSales').value=p[1];document.getElementById('acDays').value=p[2];run();});
+  });
+  run(); spoken();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">ML Engineer, NLP &amp; Voice · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI engineer in Mumbai who builds voice agents end to end.</p><div class="cards"><div class="card"><h3>STT, LLM and TTS in one loop</h3><p>I built local voice prototypes on streaming Whisper, Qwen and Kokoro with interruption handling, turn detection and conversational memory: the pipeline your voice agents run on every call.</p></div><div class="card"><h3>Voices that sound human</h3><p>In the Expressive Multilingual Voice Lab I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps to study expressive, multilingual speech.</p></div><div class="card"><h3>Speech in more than one language</h3><p>Soul Yatri Voice is my on-device speech-to-speech system on Apple Silicon (MLX) for English, Hindi and Gujarati, with automatic language routing.</p></div><div class="card"><h3>Agents that act, with approvals</h3><p>Human Graph connects speech recognition, LLM planning and speech synthesis to browser and file workflows, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Codex daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want parseAmount() in the DSO calculator and the payment-plan step?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ML Engineer, NLP &amp; Voice%20at%20AgentCollect">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_AgentCollect_ML_Engineer_NLP_and_Voice.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 16 Dec 2026. Not affiliated with AgentCollect. Colours and type follow <a href="https://www.agentcollect.com/" rel="noopener nofollow">AgentCollect’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
