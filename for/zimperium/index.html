@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zimperium.com headers: no security.txt, CSP is upgrade-insecure-requests only · a job sample by Kanishk Thakar</title>
+<meta name="description" content="zimperium.com has no security.txt, and its CSP only upgrades requests. The fix, and a working demo for the Jr. QA Automation (API) role at Zimperium. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="zimperium.com has no security.txt, and its CSP only upgrades requests.">
+<meta property="og:description" content="zimperium.com has no security.txt, and its CSP only upgrades requests. The fix, and a working demo for the Jr. QA Automation (API) role at Zimperium. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#eef2f6;--text:#1b265d;--muted:#5a6382;--line:#d9d9d9;--primary:#ff4c15;--onPrimary:#ffffff;--accent:#1b265d;--radius:8px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/zimperium/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/zimperium/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="zimperium.com headers: no security.txt, CSP is upgrade-insecure-requests only · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="zimperium.com has no security.txt, and its CSP only upgrades requests. The fix, and a working demo for the Jr. QA Automation (API) role at Zimperium. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Zimperium</span><span>Jr. QA Automation (API) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We are seeking a QA Automation Engineer with 1-3 years of experience who views security as &quot;understanding how systems truly work.&quot;”<cite>— <a href="https://jobs.lever.co/zimperium/aa5febcf-51f0-40c2-81e3-a86ab39fef82" rel="noopener nofollow" target="_blank">Zimperium, Jr. QA Automation (API) job post, read 18 Dec 2026</a></cite></blockquote>
+<h1>zimperium.com has no security.txt, and its CSP only upgrades requests.</h1>
+<p class="lede">On 18 Dec 2026 I read the response headers of https://zimperium.com/. HSTS is on for a year, which is good. The Content-Security-Policy is only &quot;upgrade-insecure-requests&quot;, there is no X-Content-Type-Options, no X-Frame-Options or frame-ancestors, and no Permissions-Policy. /.well-known/security.txt (RFC 9116) returns 404. None of this is a vulnerability claim; these are the checks an API test suite can run on every deploy. Below: the check as a Python module with 16 passing unittest tests (pytest runs them as is), and a demo that runs the same checks on any headers you paste.</p>
+<div class="btns"><a class="btn" href="#demo">Run the header checks</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · curl -sI https://zimperium.com/</div><div>strict-transport-security: max-age=31536000; content-security-policy: upgrade-insecure-requests; referrer-policy: no-referrer-when-downgrade; server: cloudflare. No x-content-type-options, x-frame-options or permissions-policy.</div><a href="https://zimperium.com/" rel="noopener nofollow" target="_blank">https://zimperium.com/</a></li><li><div class="meta">18 Dec 2026 · /.well-known/security.txt</div><div>www.zimperium.com redirects to zimperium.com, which serves the site&#x27;s &quot;Error 404 | Page not found&quot; page.</div><a href="https://zimperium.com/.well-known/security.txt" rel="noopener nofollow" target="_blank">https://zimperium.com/.well-known/security.txt</a></li><li><div class="meta">18 Dec 2026 · zimperium.com/sitemap.xml</div><div>1,317 URLs; none named for a vulnerability disclosure or security contact page (searched for disclosure, bug bounty, psirt).</div><a href="https://zimperium.com/sitemap.xml" rel="noopener nofollow" target="_blank">https://zimperium.com/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Small header gaps on the marketing site of a security company.</h2><p>The marketing site is a HubSpot page behind Cloudflare, so most of these are one-line settings at the edge. security.txt is the one researchers look for first: it tells them where to report a problem and until when the contact is valid.</p><p>I only sent a handful of ordinary GET and HEAD requests.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">zimperium.com on 18 Dec 2026</th><th scope="col">Suggested</th></tr></thead><tbody><tr><td>Strict-Transport-Security</td><td>max-age=31536000</td><td>add includeSubDomains once subdomains are ready</td></tr><tr><td>Content-Security-Policy</td><td>upgrade-insecure-requests only</td><td>add frame-ancestors &#x27;self&#x27; first, then default-src in report-only</td></tr><tr><td>X-Content-Type-Options</td><td>absent</td><td>nosniff</td></tr><tr><td>Permissions-Policy</td><td>absent</td><td>camera=(), microphone=(), geolocation=()</td></tr><tr><td>/.well-known/security.txt</td><td>404</td><td>Contact + Expires (RFC 9116)</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">A header check that runs as an API test on every deploy.</h2><p>check_headers.py returns graded findings for HSTS, CSP, framing protection, nosniff and Permissions-Policy, and check_security_txt() validates RFC 9116&#x27;s required Contact and Expires fields, including an expired file. Header names are case-insensitive.</p><p>16 tests with unittest, using the exact headers zimperium.com returned on 18 Dec as the fixture. pytest collects them unchanged.</p>
+<pre><code>&quot;&quot;&quot;Response-header and security.txt check for zimperium.com, as an API-level test that can run in CI.
+
+What https://zimperium.com/ returned on 18 Dec 2026 (raw headers saved in z_headers_2026-12-18.txt):
+  strict-transport-security: max-age=31536000
+  content-security-policy: upgrade-insecure-requests
+  referrer-policy: no-referrer-when-downgrade
+  (no x-content-type-options, no x-frame-options or frame-ancestors, no permissions-policy)
+  /.well-known/security.txt -&gt; 404 (RFC 9116)
+&quot;&quot;&quot;
+from datetime import datetime, timezone
+
+
+def _h(headers):
+    return {k.lower(): v.strip() for k, v in headers.items()}
+
+
+def check_headers(headers):
+    h = _h(headers)
+    out = []
+    hsts = h.get(&quot;strict-transport-security&quot;, &quot;&quot;)
+    if not hsts:
+        out.append((&quot;high&quot;, &quot;missing Strict-Transport-Security&quot;))
+    else:
+        parts = {p.strip().split(&quot;=&quot;)[0].lower(): p for p in hsts.split(&quot;;&quot;)}
+        try:
+            age = int(parts.get(&quot;max-age&quot;, &quot;max-age=0&quot;).split(&quot;=&quot;)[1])
+        except ValueError:
+            age = 0
+        if age &lt; 31536000:
+            out.append((&quot;medium&quot;, &quot;HSTS max-age below one year&quot;))
+        if &quot;includesubdomains&quot; not in parts:
+            out.append((&quot;low&quot;, &quot;HSTS without includeSubDomains&quot;))
+    csp = h.get(&quot;content-security-policy&quot;, &quot;&quot;)
+    directives = {d.strip().split(&quot; &quot;)[0].lower() for d in csp.split(&quot;;&quot;) if d.strip()}
+    if not csp:
+        out.append((&quot;medium&quot;, &quot;missing Content-Security-Policy&quot;))
+    elif directives &lt;= {&quot;upgrade-insecure-requests&quot;, &quot;block-all-mixed-content&quot;}:
+        out.append((&quot;medium&quot;, &quot;CSP only upgrades requests; no default-src/script-src&quot;))
+    if &quot;frame-ancestors&quot; not in directives and &quot;x-frame-options&quot; not in h:
+        out.append((&quot;medium&quot;, &quot;no clickjacking protection (frame-ancestors or X-Frame-Options)&quot;))
+    if h.get(&quot;x-content-type-options&quot;, &quot;&quot;).lower() != &quot;nosniff&quot;:
+        out.append((&quot;low&quot;, &quot;missing X-Content-Type-Options: nosniff&quot;))
+    if &quot;permissions-policy&quot; not in h:
+        out.append((&quot;low&quot;, &quot;missing Permissions-Policy&quot;))
+    return out
+
+
+def check_security_txt(status, body=&quot;&quot;, now=None):
+    now = now or datetime.now(timezone.utc)
+    if status != 200:
+        return [(&quot;medium&quot;, f&quot;/.well-known/security.txt returned {status} (RFC 9116)&quot;)]
+    fields = {}
+    for line in body.splitlines():
+        line = line.strip()
+        if line and not line.startswith(&quot;#&quot;) and &quot;:&quot; in line:
+            k, v = line.split(&quot;:&quot;, 1)
+            fields.setdefault(k.strip().lower(), []).append(v.strip())
+    out = []
+    if not fields.get(&quot;contact&quot;):
+        out.append((&quot;medium&quot;, &quot;security.txt has no Contact&quot;))
+    exp = fields.get(&quot;expires&quot;)
+    if not exp:
+        out.append((&quot;medium&quot;, &quot;security.txt has no Expires&quot;))
+    else:
+        try:
+            when = datetime.fromisoformat(exp[0].replace(&quot;Z&quot;, &quot;+00:00&quot;))
+            if when &lt;= now:
+                out.append((&quot;medium&quot;, &quot;security.txt Expires is in the past&quot;))
+        except ValueError:
+            out.append((&quot;medium&quot;, &quot;security.txt Expires is not ISO 8601&quot;))
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">python3 -m unittest -v test_check_headers
+...
+Ran 16 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>curl -s -o /dev/null -w &#x27;%{http_code}&#x27; https://zimperium.com/.well-known/security.txt
+# today: 404   after the fix: 200
+curl -sI https://zimperium.com/ | grep -i x-content-type-options
+# today: nothing   after the fix: nosniff</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">The same checks, on any response you paste.</h2><p>This is the kind of API-level assertion the role describes: request, read what came back, compare it to an expectation, and report clearly. Paste headers from curl -sI, tick whether security.txt exists, and run.</p><div class="demo"><div id="zh">
+<p><label for="zhIn"><b>Response headers</b>, one per line (<code>name: value</code>). Prefilled with what zimperium.com returned on 18 Dec 2026. Paste any site's headers from <code>curl -sI</code>. Nothing is sent anywhere.</label></p>
+<textarea id="zhIn" rows="7" spellcheck="false" style="font-family:var(--mono);font-size:13px">strict-transport-security: max-age=31536000
+content-security-policy: upgrade-insecure-requests
+referrer-policy: no-referrer-when-downgrade
+server: cloudflare</textarea>
+<p style="margin-top:10px"><label><input id="zhTxt" type="checkbox" style="width:auto"> /.well-known/security.txt exists (returns 200)</label></p>
+<button id="zhGo" type="button">Run checks</button>
+<pre id="zhOut" aria-live="polite" style="white-space:pre-wrap"></pre>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function parse(t){var h={};t.split(/\n/).forEach(function(l){var i=l.indexOf(':');if(i>0)h[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim()});return h}
+  function check(h,txt){var o=[];var hs=h['strict-transport-security']||'';
+    if(!hs)o.push(['high','missing Strict-Transport-Security']);else{var m=/max-age=(\d+)/i.exec(hs);if(!m||+m[1]<31536000)o.push(['medium','HSTS max-age below one year']);if(!/includesubdomains/i.test(hs))o.push(['low','HSTS without includeSubDomains'])}
+    var csp=h['content-security-policy']||'',d=csp.split(';').map(function(x){return x.trim().split(' ')[0].toLowerCase()}).filter(Boolean);
+    if(!csp)o.push(['medium','missing Content-Security-Policy']);else if(d.every(function(x){return x==='upgrade-insecure-requests'||x==='block-all-mixed-content'}))o.push(['medium','CSP only upgrades requests; no default-src/script-src']);
+    if(d.indexOf('frame-ancestors')<0&&!h['x-frame-options'])o.push(['medium','no clickjacking protection (frame-ancestors or X-Frame-Options)']);
+    if((h['x-content-type-options']||'').toLowerCase()!=='nosniff')o.push(['low','missing X-Content-Type-Options: nosniff']);
+    if(!h['permissions-policy'])o.push(['low','missing Permissions-Policy']);
+    if(!txt)o.push(['medium','/.well-known/security.txt not found (RFC 9116)']);return o}
+  function run(){var r=check(parse($('zhIn').value),$('zhTxt').checked);
+    $('zhOut').textContent=r.length?r.map(function(x){return ('['+x[0]+']').padEnd(9)+x[1]}).join('\n')+'\n\n'+r.length+' finding(s). In CI this fails the build until each one is fixed or accepted.':'All checks pass.'}
+  $('zhGo').addEventListener('click',run);$('zhTxt').addEventListener('change',run);run();
+})();
+</script>
+</div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Jr. QA Automation (API) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to the job post.</p><div class="cards"><div class="card"><h3>Browser automation</h3><p>Human Graph: voice agents that drive browser and file workflows with Playwright, turning spoken requests into structured, observable actions.</p></div><div class="card"><h3>Independent validators</h3><p>NMIMS Exam Timetable Generator: every generated timetable is checked by a separate validator for cohort conflicts and exam-window rules before export.</p></div><div class="card"><h3>Mobile apps</h3><p>At Taiuo Tech I built skin-analysis workflows across FastAPI, Next.js and Expo / React Native for US clients, with photo-quality gates and structured response validation.</p></div><div class="card"><h3>APIs and evidence</h3><p>NyayaLens AI and Metrology: FastAPI pipelines with OCR and deterministic declaration checks that keep confidence and image-region evidence for human review.</p></div><div class="card"><h3>Tools</h3><p>Python, TypeScript, JavaScript, SQL, Git, Docker; I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work remotely in India, join meetings Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the header check added to your CI, or an API test suite started this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Jr. QA Automation (API)%20at%20Zimperium">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Zimperium_Jr_QA_Automation_API.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Zimperium. Colours and type follow <a href="https://zimperium.com/hubfs/hub_generated/template_assets/1/176818283431/1795196498491/template_main.min.css" rel="noopener nofollow">Zimperium’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
