@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@traceai/vitest-evals filters out gen_ai.provider.name · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The vitest-evals reporter drops the provider vitest-evals writes. The fix, and a working demo for the AI Engineer, evals and tracing SDKs role at Future AGI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070912">
+<meta property="og:title" content="The vitest-evals reporter drops the provider vitest-evals writes.">
+<meta property="og:description" content="The vitest-evals reporter drops the provider vitest-evals writes. The fix, and a working demo for the AI Engineer, evals and tracing SDKs role at Future AGI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#070912;--surface:#0C0F19;--text:#F4F6FA;--muted:#8A90A0;--line:#262B3D;--primary:#EEF1F7;--onPrimary:#070912;--accent:#8FB0FF;--radius:16px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:300;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/future-agi/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/future-agi/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="@traceai/vitest-evals filters out gen_ai.provider.name · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The vitest-evals reporter drops the provider vitest-evals writes. The fix, and a working demo for the AI Engineer, evals and tracing SDKs role at Future AGI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Future AGI</span><span>AI Engineer, evals and tracing SDKs · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Only operation names, coarse kinds, selected GenAI model and usage attributes, numeric scores with safe identifier names (or positional keys for other names), timing, status and trace hierarchy are exported.”<cite>— <a href="https://www.npmjs.com/package/@traceai/vitest-evals" rel="noopener nofollow" target="_blank">@traceai/vitest-evals README, read 18 Dec 2026</a></cite></blockquote>
+<h1>The vitest-evals reporter drops the provider vitest-evals writes.</h1>
+<p class="lede">On 18 Dec 2026 I ran the published @traceai/vitest-evals 0.1.1 reporter on a harness trace with an in-memory exporter. A Claude span and a judge span each carried gen_ai.provider.name, and both arrived without it; reasoning and cache-read token counts were dropped too. vitest-evals 0.17 writes exactly those names (createGenAiUsageAttributes), and they are the current OpenTelemetry GenAI names, but the reporter&#x27;s SAFE_KEYS allow-list still has the older gen_ai.system. So in Observe every span of a mixed-provider eval looks provider-less, except the run-level one. Below: a four-key patch, 9 passing tests and an attribute checker.</p>
+<div class="btns"><a class="btn" href="#demo">Check a span</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · traceAI main, typescript/packages/traceai_vitest_evals/src/index.ts</div><div>SAFE_KEYS = gen_ai.system, gen_ai.operation.name, gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens / output_tokens / total_tokens. The same file sets gen_ai.provider.name from run.usage.provider on the first span only.</div><a href="https://github.com/future-agi/traceAI/blob/main/typescript/packages/traceai_vitest_evals/src/index.ts" rel="noopener nofollow" target="_blank">https://github.com/future-agi/traceAI/blob/main/typescript/packages/traceai_vitest_evals/src/index.ts</a></li><li><div class="meta">18 Dec 2026 · vitest-evals 0.17.0, dist/harness.js</div><div>createGenAiUsageAttributes() writes gen_ai.provider.name, gen_ai.request.model, gen_ai.response.model, gen_ai.usage.input_tokens, output_tokens and reasoning.output_tokens.</div><a href="https://www.npmjs.com/package/vitest-evals" rel="noopener nofollow" target="_blank">https://www.npmjs.com/package/vitest-evals</a></li><li><div class="meta">18 Dec 2026 · Published 0.1.1 reporter, in-memory exporter</div><div>chat claude-sonnet: model and input/output tokens kept, provider anthropic and 640 cache-read tokens dropped. chat gpt-judge: provider openai and 210 reasoning tokens dropped.</div><a href="https://www.npmjs.com/package/@traceai/vitest-evals" rel="noopener nofollow" target="_blank">https://www.npmjs.com/package/@traceai/vitest-evals</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">An allow-list one convention behind its own harness.</h2><p>The reporter&#x27;s privacy design is right: it exports names, models, counts and scores, never prompts or tool arguments. The allow-list was written against the older OpenTelemetry GenAI name gen_ai.system. vitest-evals and the current conventions use gen_ai.provider.name, so a provider set on a span by the harness never leaves the test process, and neither do reasoning or cache token counts, which are plain numbers.</p><p>It matters most for evals that mix providers: an agent on one model and an LLM judge on another look the same in Observe, and reasoning-heavy judges under-report their tokens.</p><div class="tablewrap"><table><thead><tr><th scope="col">Span attribute (written by vitest-evals)</th><th scope="col">0.1.1</th><th scope="col">Patched</th></tr></thead><tbody><tr><td>gen_ai.request.model</td><td>exported</td><td>exported</td></tr><tr><td>gen_ai.usage.input_tokens / output_tokens</td><td>exported</td><td>exported</td></tr><tr><td>gen_ai.provider.name</td><td>dropped</td><td>exported</td></tr><tr><td>gen_ai.usage.reasoning.output_tokens</td><td>dropped</td><td>exported</td></tr><tr><td>gen_ai.usage.cache_read.input_tokens</td><td>dropped</td><td>exported</td></tr><tr><td>gen_ai.input.messages, gen_ai.tool.call.arguments</td><td>dropped</td><td>dropped</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Four names in SAFE_KEYS, same rules for values.</h2><p>The patch adds gen_ai.provider.name, gen_ai.usage.reasoning.output_tokens, gen_ai.usage.cache_read.input_tokens and gen_ai.usage.cache_creation.input_tokens, and keeps gen_ai.system for harnesses that still write it. The value rule is unchanged: a string of at most 256 characters or a finite number, so a provider sent as an object is still refused.</p><p>test_reporter.cjs runs the published reporter and the patched one on the same trace through an in-memory exporter: 9 checks, including that prompts and tool arguments stay dropped and the agent span&#x27;s attributes are unchanged.</p>
+<pre><code>--- a/typescript/packages/traceai_vitest_evals/src/index.ts	2026-12-18 23:48:54
++++ b/typescript/packages/traceai_vitest_evals/src/index.ts	2026-12-18 23:48:54
+@@ -23,6 +23,9 @@
+ const SAFE_KEYS = new Set([
+   &#x27;gen_ai.system&#x27;, &#x27;gen_ai.operation.name&#x27;, &#x27;gen_ai.request.model&#x27;, &#x27;gen_ai.response.model&#x27;,
+   &#x27;gen_ai.usage.input_tokens&#x27;, &#x27;gen_ai.usage.output_tokens&#x27;, &#x27;gen_ai.usage.total_tokens&#x27;,
++  // The names vitest-evals 0.17 writes (createGenAiUsageAttributes) and the current OTel GenAI conventions use.
++  &#x27;gen_ai.provider.name&#x27;, &#x27;gen_ai.usage.reasoning.output_tokens&#x27;,
++  &#x27;gen_ai.usage.cache_read.input_tokens&#x27;, &#x27;gen_ai.usage.cache_creation.input_tokens&#x27;,
+ ]);
+ // The harness&#x27;s own name for a root span that is renamed after its test.
+ const ORIGINAL_NAME = &#x27;vitest.evals.original_name&#x27;;
+</code></pre><p class="kicker">Tests</p><pre><code class="pass"># @traceai/vitest-evals 0.1.1 (npm) vs patched SAFE_KEYS, in-memory exporter, Node 22.23.1, 18 Dec 2026
+PASS 0.1.1 drops gen_ai.provider.name on the Claude span
+PASS 0.1.1 drops gen_ai.provider.name on the judge span
+PASS 0.1.1 drops reasoning and cache-read token counts
+PASS patched keeps each span&#x27;s provider
+PASS patched keeps reasoning and cache-read token counts
+PASS patched still drops prompts and tool arguments
+PASS patched keeps model, token counts and scores as before
+PASS patched changes nothing else on the agent span
+PASS a non-string provider is still refused
+
+pass 9, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>npm i @traceai/vitest-evals@0.1.1
+node test_reporter.cjs   # needs reporter-patched.cjs: 0.1.1 dist with the four keys added
+# pass 9, fail 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Which span attributes reach Observe?</h2><p>Runs in your browser with both allow-lists and the reporter&#x27;s value rule. Nothing is sent anywhere.</p><div class="demo"><div id="fa">
+<p><b>A model span from a vitest-evals harness.</b> Edit the attributes (one <code>key = value</code> per line) and see what each reporter exports to Future AGI.</p>
+<textarea id="faIn" rows="8" aria-label="Span attributes">gen_ai.provider.name = anthropic
+gen_ai.request.model = claude-sonnet
+gen_ai.usage.input_tokens = 812
+gen_ai.usage.output_tokens = 96
+gen_ai.usage.cache_read.input_tokens = 640
+gen_ai.usage.reasoning.output_tokens = 210
+gen_ai.input.messages = [{"role":"user","content":"..."}]
+gen_ai.tool.call.arguments = {"card":"..."}</textarea>
+<table style="margin-top:12px"><thead><tr><th>Attribute</th><th>0.1.1</th><th>patched</th></tr></thead><tbody id="faOut"></tbody></table>
+<p id="faNote"></p>
+</div>
+<script>
+(function(){
+  var V011=["gen_ai.system","gen_ai.operation.name","gen_ai.request.model","gen_ai.response.model","gen_ai.usage.input_tokens","gen_ai.usage.output_tokens","gen_ai.usage.total_tokens"];
+  var ADDED=["gen_ai.provider.name","gen_ai.usage.reasoning.output_tokens","gen_ai.usage.cache_read.input_tokens","gen_ai.usage.cache_creation.input_tokens"];
+  // The reporter's per-span rule: an allowed key, and a string of at most 256 characters or a finite number.
+  function keeps(list,key,value){ return list.indexOf(key)>=0 && ((typeof value==="string"&&value.length<=256)||(typeof value==="number"&&isFinite(value))); }
+  function parse(line){ var i=line.indexOf("="); if(i<0) return null; var k=line.slice(0,i).trim(), v=line.slice(i+1).trim(); return [k, v!==""&&!isNaN(Number(v))?Number(v):v]; }
+  function run(){
+    var out=document.getElementById("faOut"); while(out.firstChild) out.removeChild(out.firstChild);
+    var lost=0;
+    document.getElementById("faIn").value.split("\n").map(parse).filter(Boolean).forEach(function(kv){
+      var a=keeps(V011,kv[0],kv[1]), b=keeps(V011.concat(ADDED),kv[0],kv[1]);
+      if(!a&&b) lost++;
+      var tr=document.createElement("tr");
+      [kv[0], a?"exported":"dropped", b?"exported":"dropped"].forEach(function(t){var td=document.createElement("td"); td.textContent=t; tr.appendChild(td);});
+      out.appendChild(tr);
+    });
+    document.getElementById("faNote").textContent=lost?lost+" attribute(s) vitest-evals writes are lost in 0.1.1. Prompts and tool arguments stay dropped in both.":"Both reporters export the same attributes here.";
+  }
+  document.getElementById("faIn").addEventListener("input",run);
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer, evals and tracing SDKs · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI engineer in Mumbai who builds and evaluates agents.</p><div class="cards"><div class="card"><h3>Evaluation as a habit</h3><p>In my Expressive Multilingual Voice Lab I built checkpoint-resume checks and held-out evaluation with loss, WER, CER and synthesis timing, and used mixed results to choose the base model.</p></div><div class="card"><h3>Agents with observable actions</h3><p>Human Graph turns spoken requests into structured, observable agent actions across browser and file workflows, the kind of traces your Observe product is built to read.</p></div><div class="card"><h3>RAG and agentic workflows</h3><p>I hold the RAG Systems &amp; Agentic Workflows certificate (Board Infinity, Aug 2026) and work in Python and TypeScript every day with Claude Code, Cursor, Copilot and Codex.</p></div><div class="card"><h3>Honest benchmarks</h3><p>My Thermal Comfort Forecasting work benchmarks 11 models against naive controls with chronological evaluation and train-only preprocessing.</p></div><div class="card"><h3>Mumbai, close to your Bengaluru team</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want every provider and token in Observe this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer, evals and tracing SDKs%20at%20Future AGI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Future_AGI_AI_Engineer_Evals_and_Tracing.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Future AGI. Colours and type follow <a href="https://futureagi.com/careers" rel="noopener nofollow">Future AGI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
