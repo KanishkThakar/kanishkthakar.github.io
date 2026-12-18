@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QSwift restores corrupted files without an error · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A one-bit error in a QSwift Turbo file restores the wrong bytes and still exits 0. The fix, and a working demo for the Software Engineer, compression tooling and benchmarks role at Qytte. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080D16">
+<meta property="og:title" content="A one-bit error in a QSwift Turbo file restores the wrong bytes and still exits 0.">
+<meta property="og:description" content="A one-bit error in a QSwift Turbo file restores the wrong bytes and still exits 0. The fix, and a working demo for the Software Engineer, compression tooling and benchmarks role at Qytte. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#080D16;--surface:#121922;--text:#F3F5F8;--muted:#9CA6B1;--line:#262B33;--primary:#19AFFE;--onPrimary:#080D16;--accent:#00BE7D;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/qytte/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/qytte/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QSwift restores corrupted files without an error · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A one-bit error in a QSwift Turbo file restores the wrong bytes and still exits 0. The fix, and a working demo for the Software Engineer, compression tooling and benchmarks role at Qytte. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Qytte</span><span>Software Engineer, compression tooling and benchmarks · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“MIT core release. Exact byte-for-byte restore. Offline-first tools.”<cite>— <a href="https://qytte.com/" rel="noopener nofollow" target="_blank">qytte.com home page, read 18 Dec 2026</a></cite></blockquote>
+<h1>A one-bit error in a QSwift Turbo file restores the wrong bytes and still exits 0.</h1>
+<p class="lede">On 18 Dec 2026 I built QSwift from main (eb9b2cf) on an Apple silicon Mac against libzstd 1.6.0 (your README tests 1.5.7) and flipped single bits in files it had packed. Across about 600 flips per mode, Turbo restored wrong bytes with exit code 0 and the message &quot;restored N B&quot; 268 times on your README, and Maximus 371 times. The cause: Turbo and Maximus write zstd frames without zstd&#x27;s content checksum, and QLz and Flash have no checksum field. Below: a two-line change that makes every Turbo and Maximus flip fail loudly, for 8 to 12 bytes per file, with old and new files still decoding both ways.</p>
+<div class="btns"><a class="btn" href="#demo">Flip a bit</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · QSwift main eb9b2cf, qswift.cpp zc() and zappend()</div><div>Frames are written with ZSTD_compress / ZSTD_compress2 at the given level and no ZSTD_c_checksumFlag, so the frame header has the checksum bit off and the decoder has nothing to check.</div><a href="https://github.com/Qytte/QSwift/blob/main/qswift.cpp" rel="noopener nofollow" target="_blank">https://github.com/Qytte/QSwift/blob/main/qswift.cpp</a></li><li><div class="meta">18 Dec 2026 · flipcheck.py on the QSwift README (7.2 KB) and 400 JSON event lines</div><div>Turbo: 268 of 615 and 87 of 636 single-bit flips restored wrong bytes with exit 0. Maximus: 371 of 618 and 394 of 639. QLz: 562 of 618. Flash: 452 of 615. No crashes.</div><a href="https://github.com/Qytte/QSwift" rel="noopener nofollow" target="_blank">https://github.com/Qytte/QSwift</a></li><li><div class="meta">28 Nov 2026 · QSwift README: what the package promises</div><div>&quot;All outputs are lossless&quot; and &quot;Lossless and independently restorable files: preserve every input byte&quot;. test.py checks 24 clean round-trips; nothing checks a damaged file.</div><a href="https://github.com/Qytte/QSwift#readme" rel="noopener nofollow" target="_blank">https://github.com/Qytte/QSwift#readme</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Clean files restore exactly. Damaged files restore wrong, quietly.</h2><p>QSwift is pitched for backups, archives, queues and cold storage: the places where a flipped bit from a disk, a network copy or a truncated upload actually happens. In those places the useful behaviour is an error. Today the CLI prints &quot;restored 18635 B&quot; and returns 0 for a file whose contents no longer match, so a script that checks the exit code keeps the bad copy.</p><p>Each row is one QSwift mode, one bit flipped at about 200 positions spread across the packed file, three bits per position, then qswift -d. Same binary for packing and restoring.</p><div class="tablewrap"><table><thead><tr><th scope="col">Mode (QSwift README as input)</th><th scope="col">main: wrong bytes, exit 0</th><th scope="col">with checksum.diff</th><th scope="col">bytes added</th></tr></thead><tbody><tr><td>QLz</td><td>562 of 618</td><td>562 of 618 (no change)</td><td>0</td></tr><tr><td>Flash</td><td>452 of 615</td><td>452 of 615 (no change)</td><td>0</td></tr><tr><td>Turbo</td><td>268 of 615</td><td>0 of 615</td><td>8</td></tr><tr><td>Maximus</td><td>371 of 618</td><td>0 of 621</td><td>12</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Turn on zstd&#x27;s checksum. Old files and old binaries keep working.</h2><p>The change sets ZSTD_c_checksumFlag on the two places QSwift writes a zstd frame. zstd then appends 4 bytes of XXH64 per frame, and every zstd decoder, including the one already in QSwift, verifies it without new code on the restore side. It is not a format change: files from the patched build restore with the old binary, and old files restore with the new one. I checked both directions in all four modes.</p><p>On a 21 MB JSON-lines log, Turbo grew by 8 bytes (2,740,837 to 2,740,845) and whole-command time stayed within noise (encode 100.0 vs 101.8 ms, restore 40.1 vs 34.0 ms, best of 5 including file I/O). I have not run your Silesia or ClickBench sets. QLz and Flash need a real format decision (a version byte and a 4-byte CRC32 or XXH32 trailer), so I left them alone and only measured them.</p>
+<pre><code>diff --git a/qswift.cpp b/qswift.cpp
+index ada6563..bf772a2 100644
+--- a/qswift.cpp
++++ b/qswift.cpp
+@@ -61,12 +61,11 @@ template &lt;class F&gt; static auto withPre(F f) { const B* p = g_pre; return [p, f](
+ static B zc(const B&amp; d, int level) {
+   B o(ZSTD_compressBound(d.size()));
+   size_t r;
+-  if (g_pre &amp;&amp; !g_pre-&gt;empty() &amp;&amp; d.size() &gt; SAMPLE) {
+-    ZSTD_CCtx* c = ZSTD_createCCtx();
+-    ZSTD_CCtx_setParameter(c, ZSTD_c_compressionLevel, level);
+-    ZSTD_CCtx_refPrefix(c, g_pre-&gt;data(), g_pre-&gt;size());
+-    r = ZSTD_compress2(c, o.data(), o.size(), d.data(), d.size()); ZSTD_freeCCtx(c);
+-  } else r = ZSTD_compress(o.data(), o.size(), d.data(), d.size(), level);
++  ZSTD_CCtx* c = ZSTD_createCCtx();
++  ZSTD_CCtx_setParameter(c, ZSTD_c_compressionLevel, level);
++  ZSTD_CCtx_setParameter(c, ZSTD_c_checksumFlag, 1);  // 4-byte XXH64 tail; every zstd decoder verifies it
++  if (g_pre &amp;&amp; !g_pre-&gt;empty() &amp;&amp; d.size() &gt; SAMPLE) ZSTD_CCtx_refPrefix(c, g_pre-&gt;data(), g_pre-&gt;size());
++  r = ZSTD_compress2(c, o.data(), o.size(), d.data(), d.size()); ZSTD_freeCCtx(c);
+   if (ZSTD_isError(r)) throw std::runtime_error(ZSTD_getErrorName(r));
+   o.resize(r);
+   return o;
+@@ -657,7 +656,7 @@ static long long turboZstd(const B&amp; b, B&amp; out) {
+ // Method 6 layout: QSWT 01 06 varint(n) mk ctxMode varint(skn) varint(zs) zstd(skel) varint(nun) zstd(nums).
+ static void putv(B&amp; o, size_t v) { for (;;) { if (v &lt; 128) { o.push_back((uint8_t)v); return; } o.push_back((uint8_t)((v &amp; 127) | 128)); v &gt;&gt;= 7; } }
+ static bool getv(const B&amp; b, size_t&amp; p, size_t&amp; v) { v = 0; int sh = 0; while (p &lt; b.size() &amp;&amp; sh &lt; 63) { uint8_t c = b[p++]; v |= (size_t)(c &amp; 127) &lt;&lt; sh; sh += 7; if (!(c &amp; 128)) return true; } return false; }
+-static void zappend(B&amp; o, const uint8_t* d, size_t n) { size_t h = o.size(); o.resize(h + ZSTD_compressBound(n)); size_t c = ZSTD_compress(o.data() + h, o.size() - h, d, n, 3); if (ZSTD_isError(c)) throw std::runtime_error(&quot;zstd failed&quot;); o.resize(h + c); }
++static void zappend(B&amp; o, const uint8_t* d, size_t n) { size_t h = o.size(); o.resize(h + ZSTD_compressBound(n)); ZSTD_CCtx* x = ZSTD_createCCtx(); ZSTD_CCtx_setParameter(x, ZSTD_c_compressionLevel, 3); ZSTD_CCtx_setParameter(x, ZSTD_c_checksumFlag, 1); size_t c = ZSTD_compress2(x, o.data() + h, o.size() - h, d, n); ZSTD_freeCCtx(x); if (ZSTD_isError(c)) throw std::runtime_error(&quot;zstd failed&quot;); o.resize(h + c); }
+ // Method 5 is written as the bare zstd-3 frame (no QSWT label); older labelled files still decode.
+ static B turboZstdFrame(const B&amp; d) { B o; zappend(o, d.data(), d.size()); return o; }
+ static const size_t AUTO_SAMPLE = 65536, AUTO_MAX_NUM = (size_t)64 &lt;&lt; 20;
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test.py   (repo&#x27;s own test, patched build)
+24 exact four-mode round-trips; 4 proprietary options rejected.
+
+$ QSWIFT_MAIN=... QSWIFT_FIX=... python3 test_checksum.py
+test_checksum_rejects_every_flip_that_changes_output (__main__.Corruption.test_checksum_rejects_every_flip_that_changes_output) ... ok
+test_cost_is_a_few_bytes (__main__.Corruption.test_cost_is_a_few_bytes) ... ok
+test_main_restores_wrong_bytes_with_exit_0 (__main__.Corruption.test_main_restores_wrong_bytes_with_exit_0) ... ok
+test_new_files_decode_with_old_binary_and_back (__main__.Corruption.test_new_files_decode_with_old_binary_and_back) ... ok
+test_qlz_and_flash_unchanged (__main__.Corruption.test_qlz_and_flash_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.749s
+
+OK
+</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>git clone https://github.com/Qytte/QSwift &amp;&amp; cd QSwift &amp;&amp; sh build.sh &amp;&amp; cp qswift /tmp/qswift-main
+git apply checksum.diff &amp;&amp; sh build.sh &amp;&amp; python3 test.py &amp;&amp; cp qswift /tmp/qswift-checksum
+python3 flipcheck.py /tmp/qswift-main /tmp/qswift-main README.md       # Turbo/Maximus: hundreds of wrong restores, exit 0
+python3 flipcheck.py /tmp/qswift-checksum /tmp/qswift-checksum README.md   # Turbo/Maximus: 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Flip a bit and restore it</h2><p>A toy LZ codec in your browser, not QSwift. Nothing is uploaded. In 300 random flips on the sample, 281 restored wrong bytes without a check; the CRC32 caught all 281.</p><div class="demo"><div id="qd">
+<p><b>Flip one bit and restore it.</b> This runs a toy LZ codec in your browser (not QSwift's), with the same choice QSwift makes: restore without a checksum, or check a 4-byte CRC32 of the output first.</p>
+<label for="qdIn">Data to compress</label>
+<textarea id="qdIn" rows="5" spellcheck="false">{"ts":1797000001,"level":"info","route":"/v1/orders","ms":182}
+{"ts":1797000002,"level":"warn","route":"/v1/search","ms":911}
+{"ts":1797000003,"level":"info","route":"/v1/orders","ms":45}
+{"ts":1797000004,"level":"error","route":"/v1/cart","ms":1302}</textarea>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" id="qdEnc">1. Compress</button>
+<button type="button" id="qdFlip">2. Flip a random bit</button>
+<button type="button" id="qdDec">3. Restore</button>
+</p>
+<table><thead><tr><th></th><th>no checksum (QSwift today)</th><th>with checksum (the fix)</th></tr></thead><tbody>
+<tr><td>result</td><td id="qdA"></td><td id="qdB"></td></tr>
+</tbody></table>
+<pre id="qdOut" style="white-space:pre-wrap;max-height:180px"></pre>
+<p id="qdNote"></p>
+</div>
+<script>
+(function(){
+  var enc=null,bad=null,flipped=-1,src=null;
+  function utf8(s){return new TextEncoder().encode(s);}
+  function txt(b){return new TextDecoder("utf-8",{fatal:false}).decode(b);}
+  var T=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  // toy LZ: [0,len,bytes...] literal run, [1,offHi,offLo,len] match (len 4..255)
+  function lz(d){var o=[],lit=[],i=0;
+    function flush(){while(lit.length){var k=lit.splice(0,255);o.push(0,k.length);for(var j=0;j<k.length;j++)o.push(k[j]);}}
+    while(i<d.length){var best=0,off=0;for(var j=Math.max(0,i-65535);j<i;j++){var l=0;while(l<255&&i+l<d.length&&d[j+l]===d[i+l])l++;if(l>best){best=l;off=i-j;}}
+      if(best>=4){flush();o.push(1,off>>8,off&255,best);i+=best;}else{lit.push(d[i]);i++;}}
+    flush();return o;}
+  function unlz(o,n){var d=[],p=0;while(p<o.length&&d.length<n){var t=o[p++];if(t===0){var k=o[p++]||0;for(var j=0;j<k&&p<o.length;j++)d.push(o[p++]);}else{var off=((o[p++]||0)<<8)|(o[p++]||0),l=o[p++]||0,s=d.length-off;for(var j=0;j<l;j++)d.push(s+j>=0&&s+j<d.length?d[s+j]:0);}}return new Uint8Array(d.slice(0,n));}
+  function $(id){return document.getElementById(id);}
+  $("qdEnc").addEventListener("click",function(){src=utf8($("qdIn").value);var body=lz(src);var c=crc(src);
+    enc={n:src.length,body:body,crc:c};bad=body.slice();flipped=-1;
+    $("qdA").textContent=body.length+" B packed from "+src.length+" B";$("qdB").textContent=(body.length+4)+" B (4 B CRC32 added)";$("qdOut").textContent="";$("qdNote").textContent="Packed. Now flip a bit.";});
+  $("qdFlip").addEventListener("click",function(){if(!enc){$("qdNote").textContent="Compress first.";return;}bad=enc.body.slice();flipped=Math.floor(Math.random()*bad.length);var bit=Math.floor(Math.random()*8);bad[flipped]^=(1<<bit);
+    $("qdNote").textContent="Flipped bit "+bit+" of packed byte "+flipped+" of "+bad.length+".";});
+  $("qdDec").addEventListener("click",function(){if(!enc){$("qdNote").textContent="Compress first.";return;}
+    var out=unlz(bad,enc.n),diff=0;for(var i=0;i<enc.n;i++)if(out[i]!==src[i])diff++;
+    $("qdA").textContent="exit 0: restored "+out.length+" B"+(diff?" ("+diff+" bytes differ)":"");
+    $("qdB").textContent=crc(out)===enc.crc?"exit 0: restored "+out.length+" B, checksum OK":"error: checksum mismatch, nothing written";
+    $("qdOut").textContent=txt(out);
+    $("qdNote").textContent=diff?"The left column is what QSwift Turbo and Maximus do today: the file restores with the wrong bytes and the command still reports success.":(flipped<0?"No bit flipped yet: both restore exactly.":"This flip landed somewhere harmless. Try another.");});
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer, compression tooling and benchmarks · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and data engineer in Mumbai. I measure things before I claim them, and I ship what I build.</p><div class="cards"><div class="card"><h3>Benchmarks that hold up</h3><p>Thermal Comfort Forecasting compared 11 models. LeafScope (co-author) reported 99.41% internal accuracy against 17.51% on external data: I care about the number that survives a new dataset.</p></div><div class="card"><h3>Data at volume</h3><p>LeafScope covered 54,305 images across 38 classes; the earnings-adjustment study logged 1,100 evidence entries across five issuers.</p></div><div class="card"><h3>Python, SQL and services</h3><p>Python, TypeScript and SQL; FastAPI, PostgreSQL and Docker. I have deployed and run services on cloud and containers.</p></div><div class="card"><h3>Edge and offline</h3><p>Soul Yatri Voice runs speech-to-speech on device with MLX, in English, Hindi and Gujarati: the same keep-it-local idea as your tools.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want me to do the same for QLz and Flash?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer, compression tooling and benchmarks%20at%20Qytte">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Qytte_Software_Engineer_Compression_Tooling.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Qytte. Colours and type follow <a href="https://qytte.com/assets/styles-CLqcldZ_.css" rel="noopener nofollow">Qytte’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
