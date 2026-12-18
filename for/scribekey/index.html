@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScribeKey docs list SenseVoice; stable does not serve it · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your docs offer Cantonese speakers one model. The stable channel does not have it. The fix, and a working demo for the AI Engineer, on-device speech role at ScribeKey. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3FAFF">
+<meta property="og:title" content="Your docs offer Cantonese speakers one model. The stable channel does not have it.">
+<meta property="og:description" content="Your docs offer Cantonese speakers one model. The stable channel does not have it. The fix, and a working demo for the AI Engineer, on-device speech role at ScribeKey. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#F3FAFF;--surface:#FFFFFF;--text:#121D22;--muted:#52666E;--line:#BAC9D0;--primary:#006781;--onPrimary:#FFFFFF;--accent:#436276;--radius:16px;--display:'Google Sans Flex';--body:'Google Sans Flex';--mono:'Roboto Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/scribekey/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/scribekey/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ScribeKey docs list SenseVoice; stable does not serve it · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your docs offer Cantonese speakers one model. The stable channel does not have it. The fix, and a working demo for the AI Engineer, on-device speech role at ScribeKey. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → ScribeKey</span><span>AI Engineer, on-device speech · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Find a model for your language, then try a short note. Accuracy varies by language and accent.”<cite>— <a href="https://docs.scribekey.app/models" rel="noopener nofollow" target="_blank">ScribeKey docs, Models, read 18 Dec 2026</a></cite></blockquote>
+<h1>Your docs offer Cantonese speakers one model. The stable channel does not have it.</h1>
+<p class="lede">On 18 Dec 2026 I compared docs.scribekey.app/models with the signed channels in scribekey-models. The docs describe 19 speech models and list SenseVoice Small as the only model for Cantonese, and one of two for Chinese, Japanese and Korean. stable.json still points at release 2026.11.1 from 2 Nov; SenseVoice Small arrived on 4 Nov and is only in 2026.11.2 to 2026.12.1, which qa serves. Below: a 60-line standard-library checker with six tests that catches this, a daily CI job for it, and a language picker that shows the gap.</p>
+<div class="btns"><a class="btn" href="#demo">Pick a language</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · docs.scribekey.app/models, By language table</div><div>Cantonese: SenseVoice Small. Chinese, Japanese, Korean: SenseVoice Small, Nemotron 3.5 Multilingual Live. SenseVoice section: Catalogue id sensevoice-small, Download 229 MB.</div><a href="https://docs.scribekey.app/models" rel="noopener nofollow" target="_blank">https://docs.scribekey.app/models</a></li><li><div class="meta">2 Nov 2026 · generated/channels/stable.json</div><div>releaseId 2026.11.1, sequence 9, issuedAt 2026-11-02T14:37:53Z. qa.json: 2026.12.1, sequence 12, 11 Dec. releases/2026.11.1/model_catalog.json has 18 models and no sensevoice-small.</div><a href="https://github.com/scribekey-app/scribekey-models/blob/main/generated/channels/stable.json" rel="noopener nofollow" target="_blank">https://github.com/scribekey-app/scribekey-models/blob/main/generated/channels/stable.json</a></li><li><div class="meta">4 Nov 2026 · bdfc147 feat(speech): add SenseVoice Small</div><div>Present in releases 2026.11.2 through 2026.12.1. scribekey-models health --channel qa on 18 Dec: 102 sources healthy, so the model itself is fine.</div><a href="https://github.com/scribekey-app/scribekey-models/commits/main/catalog/speech.yaml" rel="noopener nofollow" target="_blank">https://github.com/scribekey-app/scribekey-models/commits/main/catalog/speech.yaml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The catalogue is careful. The docs read the newest release, the channel does not.</h2><p>scribekey-models is one of the tidiest release pipelines I have read: signed channel manifests, anti-rollback sequences, provider checksum checks, a daily source-health job on stable. All 285 tests pass and validate and generate --check are clean on main. The gap is between that pipeline and the docs: nothing checks that the models the docs promise are in the release stable serves.</p><p>I do not have the app, so I cannot see which channel a Play Store install reads. Your operator guide treats stable as the published one (source-health checks it daily), so a Cantonese speaker on that channel is told to download a model that is not in their catalogue. If the stable promotion is held on purpose, the docs are the thing to change.</p><div class="tablewrap"><table><thead><tr><th scope="col">Language (docs table)</th><th scope="col">Models the docs list</th><th scope="col">Missing from stable 2026.11.1</th></tr></thead><tbody><tr><td>Cantonese</td><td>SenseVoice Small</td><td>all of them</td></tr><tr><td>Chinese</td><td>SenseVoice Small, Nemotron 3.5 Multilingual Live</td><td>SenseVoice Small</td></tr><tr><td>Japanese</td><td>SenseVoice Small, Nemotron 3.5 Multilingual Live</td><td>SenseVoice Small</td></tr><tr><td>Korean</td><td>SenseVoice Small, Nemotron 3.5 Multilingual Live</td><td>SenseVoice Small</td></tr><tr><td>English</td><td>12 models</td><td>SenseVoice Small</td></tr><tr><td>29 other languages</td><td>as listed</td><td>none</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Check the docs against stable.json every day.</h2><p>docs_drift.py reads a saved copy of the Models page, the release stable points at, and the newest release for display names. It reports any speech model the docs describe that the stable release lacks, and any language whose row names only such models. It uses the standard library only and exits 1 on drift, so it drops into the same Actions setup as source-health.</p><p>Run on 18 Dec against 2026.11.1 it exits 1 and names SenseVoice Small and Cantonese; against 2026.12.1 it exits 0. The immediate fix is either promoting 2026.12.1 to stable or marking SenseVoice as qa-only in the docs; the job keeps the two in step after that.</p>
+<pre><code># .github/workflows/docs-drift.yml in scribekey-models (or the docs repo): fail when the
+# published docs describe a speech model the stable channel does not serve.
+name: docs-drift
+on:
+  schedule: [{cron: &quot;0 22 * * *&quot;}]     # daily, next to source-health
+  workflow_dispatch:
+jobs:
+  docs-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sfL https://docs.scribekey.app/models -o docs-models.html
+      - run: |
+          rel=$(python3 -c &quot;import json;print(json.load(open(&#x27;generated/channels/stable.json&#x27;))[&#x27;releaseId&#x27;])&quot;)
+          new=$(python3 -c &quot;import json;print(json.load(open(&#x27;generated/channels/qa.json&#x27;))[&#x27;releaseId&#x27;])&quot;)
+          python3 tools/docs_drift.py docs-models.html generated/releases/$rel/model_catalog.json generated/releases/$new/model_catalog.json
+
+&quot;&quot;&quot;Check docs.scribekey.app/models against the release a channel serves.
+
+  python3 docs_drift.py DOCS_HTML RELEASE_MODEL_CATALOG_JSON NEWER_MODEL_CATALOG_JSON
+
+DOCS_HTML is a saved copy of https://docs.scribekey.app/models. The newer catalogue (for example the qa
+release) only supplies display names for models the channel&#x27;s release does not have yet.
+Reports the speech models the docs describe that the release does not contain, and the languages whose
+row in the docs&#x27; &quot;By language&quot; table names only such models. Standard library only.
+Exit 1 if the docs describe a speech model the release does not have.
+&quot;&quot;&quot;
+import html, json, re, sys
+
+
+def text(doc_html):
+    t = re.sub(r&quot;&lt;script.*?&lt;/script&gt;|&lt;style.*?&lt;/style&gt;&quot;, &quot;&quot;, doc_html, flags=re.S)
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, html.unescape(re.sub(r&quot;&lt;[^&gt;]+&gt;&quot;, &quot; &quot;, t)))
+
+
+def docs_ids(t, known):
+    &quot;&quot;&quot;Catalogue ids printed in the docs that are speech models in any catalogue we were given.&quot;&quot;&quot;
+    return sorted({i for i in re.findall(r&quot;Catalogue id: ([a-z0-9.\-]+)&quot;, t) if i in known})
+
+
+def by_language(t, names):
+    &quot;&quot;&quot;language -&gt; [display names] from the &#x27;By language&#x27; table (rows: Language Name, Name, ...).&quot;&quot;&quot;
+    seg = t.split(&quot;Language Models&quot;, 1)[1].split(&quot; Copy Anchor Link&quot;, 1)[0]
+    seg = seg.rsplit(&quot; &quot;, 1)[0]  # drop the next heading&#x27;s first word
+    alt = &quot;|&quot;.join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+    rows, lang, pos = {}, None, 0
+    for m in re.finditer(alt, seg):
+        gap = seg[pos:m.start()].strip()
+        if gap and gap != &quot;,&quot;:
+            lang = gap.rstrip(&quot;,&quot;).strip()
+            rows[lang] = []
+        if lang:
+            rows[lang].append(m.group(0))
+        pos = m.end()
+    return rows
+
+
+def check(doc_html, release, newer):
+    t = text(doc_html)
+    rel = {m[&quot;id&quot;]: m for m in release[&quot;models&quot;]}
+    names = {m[&quot;id&quot;]: m[&quot;displayName&quot;] for m in newer[&quot;models&quot;] + release[&quot;models&quot;]}
+    ids = docs_ids(t, names)
+    missing = [i for i in ids if i not in rel]
+    gone = {names[i] for i in missing}
+    table = by_language(t, set(names.values()))
+    stranded = sorted(l for l, ns in table.items() if ns and all(n in gone for n in ns))
+    partly = sorted(l for l, ns in table.items() if any(n in gone for n in ns) and l not in stranded)
+    return {&quot;docs_models&quot;: len(ids), &quot;release_models&quot;: len(rel), &quot;missing&quot;: missing,
+            &quot;missing_names&quot;: sorted(gone), &quot;only_missing_models&quot;: stranded, &quot;loses_a_model&quot;: partly,
+            &quot;table_rows&quot;: len(table)}
+
+
+if __name__ == &quot;__main__&quot;:
+    r = check(open(sys.argv[1], encoding=&quot;utf-8&quot;).read(), json.load(open(sys.argv[2])), json.load(open(sys.argv[3])))
+    print(f&quot;docs describe {r[&#x27;docs_models&#x27;]} speech models; this release has {r[&#x27;release_models&#x27;]}; &#x27;By language&#x27; rows: {r[&#x27;table_rows&#x27;]}&quot;)
+    print(&quot;described in the docs, not in this release:&quot;, &quot;, &quot;.join(f&quot;{i} ({n})&quot; for i, n in zip(r[&quot;missing&quot;], r[&quot;missing_names&quot;])) or &quot;none&quot;)
+    print(&quot;languages whose docs row names only those models:&quot;, &quot;, &quot;.join(r[&quot;only_missing_models&quot;]) or &quot;none&quot;)
+    print(&quot;languages that lose one of their listed models:&quot;, &quot;, &quot;.join(r[&quot;loses_a_model&quot;]) or &quot;none&quot;)
+    sys.exit(1 if r[&quot;missing&quot;] else 0)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">18 Dec 2026, Python 3.15
+$ python3 test_docs_drift.py
+test_cleanup_model_ids_are_ignored (__main__.DocsDrift.test_cleanup_model_ids_are_ignored) ... ok
+test_cli_exit_code (__main__.DocsDrift.test_cli_exit_code) ... ok
+test_finds_the_model_the_release_lacks (__main__.DocsDrift.test_finds_the_model_the_release_lacks) ... ok
+test_language_with_only_that_model_is_stranded (__main__.DocsDrift.test_language_with_only_that_model_is_stranded) ... ok
+test_newer_release_is_clean (__main__.DocsDrift.test_newer_release_is_clean) ... ok
+test_table_rows_split_on_model_names_not_commas (__main__.DocsDrift.test_table_rows_split_on_model_names_not_commas) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK
+
+docs.scribekey.app/models saved 18 Dec 2026; scribekey-app/scribekey-models main 5bad0f4 (17 Dec): stable.json -&gt; 2026.11.1 (seq 9, issued 2026-11-02T14:37:53Z), qa.json -&gt; 2026.12.1 (seq 12, issued 2026-12-11T04:07:54Z); sensevoice-small added in bdfc147 (4 Nov), present in releases 2026.11.2 .. 2026.12.1
+
+$ python3 docs_drift.py docs-models.html releases/2026.11.1/model_catalog.json releases/2026.12.1/model_catalog.json
+docs describe 19 speech models; this release has 18; &#x27;By language&#x27; rows: 34
+described in the docs, not in this release: sensevoice-small (SenseVoice Small)
+languages whose docs row names only those models: Cantonese
+languages that lose one of their listed models: Chinese, English, Japanese, Korean
+exit 1
+
+$ python3 docs_drift.py docs-models.html releases/2026.12.1/model_catalog.json releases/2026.12.1/model_catalog.json
+docs describe 19 speech models; this release has 19; &#x27;By language&#x27; rows: 34
+described in the docs, not in this release: none
+languages whose docs row names only those models: none
+languages that lose one of their listed models: none
+exit 0
+
+$ scribekey-models health --channel qa
+Checked 102 sources for qa/2026.12.1; provider checksum metadata verified for 73.
+All configured model sources are healthy
+</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>git clone https://github.com/scribekey-app/scribekey-models &amp;&amp; cd scribekey-models
+curl -sL https://docs.scribekey.app/models -o docs-models.html
+python3 docs_drift.py docs-models.html generated/releases/2026.11.1/model_catalog.json generated/releases/2026.12.1/model_catalog.json   # exit 1: sensevoice-small, Cantonese
+python3 test_docs_drift.py</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Which models can each language get on stable?</h2><p>Runs in your browser on the docs table and the two release catalogues as published on 18 Dec 2026. Nothing is downloaded.</p><div class="demo"><div id="sk">
+<p><b>Pick a language.</b> The left column is what docs.scribekey.app/models lists for it today. The right columns say whether each model is in the release your stable channel points at (2026.11.1, 2 Nov) and the qa release (2026.12.1, 11 Dec).</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center">
+<label for="skLang">Language</label>
+<select id="skLang" aria-label="Language"></select>
+<button type="button" id="skAll">Show every language that loses a model on stable</button>
+</p>
+<table><thead><tr><th>Docs list</th><th>stable 2026.11.1</th><th>qa 2026.12.1</th></tr></thead><tbody id="skRows"></tbody></table>
+<p id="skNote"></p>
+</div>
+<script>
+(function(){
+  var D={"Arabic":[["Nemotron 3.5 Multilingual Live",true]],"Bulgarian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Cantonese":[["SenseVoice Small",false]],"Chinese":[["SenseVoice Small",false],["Nemotron 3.5 Multilingual Live",true]],"Croatian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Czech":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Danish":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Dutch":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"English":[["Moonshine Tiny",true],["Moonshine Base",true],["Distil-Whisper Small",true],["Parakeet Compact",true],["Canary Multilingual",true],["SenseVoice Small",false],["Parakeet Multilingual",true],["Parakeet Ultra",true],["Parakeet English",true],["Nemotron English Live",true],["Nemotron 3.5 Multilingual Live",true],["Zipformer English Live",true]],"Estonian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Finnish":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"French":[["Canary Multilingual",true],["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"German":[["Canary Multilingual",true],["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Greek":[["Parakeet Multilingual",true],["Parakeet Ultra",true]],"Hindi":[["Nemotron 3.5 Multilingual Live",true]],"Hungarian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Italian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Japanese":[["SenseVoice Small",false],["Nemotron 3.5 Multilingual Live",true]],"Korean":[["SenseVoice Small",false],["Nemotron 3.5 Multilingual Live",true]],"Latvian":[["Parakeet Multilingual",true],["Parakeet Ultra",true]],"Lithuanian":[["Parakeet Multilingual",true],["Parakeet Ultra",true]],"Maltese":[["Parakeet Multilingual",true],["Parakeet Ultra",true]],"Norwegian Bokmål":[["Nemotron 3.5 Multilingual Live",true]],"Polish":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Portuguese":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Romanian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Russian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Slovak":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Slovenian":[["Parakeet Multilingual",true],["Parakeet Ultra",true]],"Spanish":[["Canary Multilingual",true],["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Swedish":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Turkish":[["Nemotron 3.5 Multilingual Live",true]],"Ukrainian":[["Parakeet Multilingual",true],["Parakeet Ultra",true],["Nemotron 3.5 Multilingual Live",true]],"Vietnamese":[["Nemotron 3.5 Multilingual Live",true]]};
+  var sel=document.getElementById("skLang"),rows=document.getElementById("skRows"),note=document.getElementById("skNote");
+  Object.keys(D).forEach(function(l){var o=document.createElement("option");o.textContent=l;if(l==="Cantonese")o.selected=true;sel.appendChild(o);});
+  function cell(tr,t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td);}
+  function show(l){rows.replaceChildren();var have=0;D[l].forEach(function(m){var tr=document.createElement("tr");cell(tr,m[0]);cell(tr,m[1]?"in the release":"not in the release");cell(tr,"in the release");if(m[1])have++;rows.appendChild(tr);});
+    note.textContent=have===0?l+": every model the docs list is missing from the stable release. If the app reads stable, a "+l+" speaker finds no model to download.":have<D[l].length?l+": "+(D[l].length-have)+" of "+D[l].length+" listed models are not on stable yet.":l+": everything the docs list is on stable.";}
+  sel.addEventListener("change",function(){show(sel.value);});
+  document.getElementById("skAll").addEventListener("click",function(){rows.replaceChildren();var hit=[];Object.keys(D).forEach(function(l){var miss=D[l].filter(function(m){return !m[1];});if(miss.length){hit.push(l);var tr=document.createElement("tr");cell(tr,l+": "+miss.map(function(m){return m[0];}).join(", "));cell(tr,miss.length===D[l].length?"no model left":"loses "+miss.length);cell(tr,"all present");rows.appendChild(tr);}});note.textContent=hit.length+" of "+Object.keys(D).length+" languages in the docs table are affected.";});
+  show(sel.value);
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer, on-device speech · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI engineer in Mumbai who builds on-device speech in Hindi, Gujarati and English.</p><div class="cards"><div class="card"><h3>On-device speech</h3><p>Soul Yatri Voice: on-device speech-to-speech with MLX in English, Hindi and Gujarati. Local voice prototypes with streaming Whisper, Qwen and Kokoro, interruption handling and turn detection.</p></div><div class="card"><h3>Model tuning</h3><p>Expressive Multilingual Voice Lab: LoRA / PEFT fine-tuning, a rank-8 adapter trained for 500 optimizer steps.</p></div><div class="card"><h3>Mobile and pipelines</h3><p>Expo / React Native apps with local vision models, photo-quality gates and response validation, built at Taiuo Tech for multiple US clients.</p></div><div class="card"><h3>Evaluation</h3><p>LeafScope (co-author): 99.41% internal accuracy fell to 17.51% on external data. I test the language and accent you did not train on.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Copilot daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want a second pair of hands on the catalogue and the speech side?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer, on-device speech%20at%20ScribeKey">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_ScribeKey_AI_Engineer_On_Device_Speech.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with ScribeKey. Colours and type follow <a href="https://scribekey.app/assets/site.min.css" rel="noopener nofollow">ScribeKey’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
