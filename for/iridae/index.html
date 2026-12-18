@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>grafial 0.2.1 has no wheel for Python 3.14 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="pip install grafial fails on Python 3.14 and 3.15. The fix, and a working demo for the Python and ML Engineer, Grafial role at Iridae. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F6F9">
+<meta property="og:title" content="pip install grafial fails on Python 3.14 and 3.15.">
+<meta property="og:description" content="pip install grafial fails on Python 3.14 and 3.15. The fix, and a working demo for the Python and ML Engineer, Grafial role at Iridae. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#F4F6F9;--surface:#FFFFFF;--text:#172033;--muted:#5C667A;--line:#D5DBE6;--primary:#0A7EA4;--onPrimary:#FFFFFF;--accent:#1A1D22;--radius:6px;--display:'Sora';--body:'Sora';--mono:'IBM Plex Mono';--dw:300;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/iridae/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/iridae/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="grafial 0.2.1 has no wheel for Python 3.14 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="pip install grafial fails on Python 3.14 and 3.15. The fix, and a working demo for the Python and ML Engineer, Grafial role at Iridae. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Iridae</span><span>Python and ML Engineer, Grafial · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Grafial is a declarative language and runtime for reasoning over uncertain graphs. ... pip install grafial”<cite>— <a href="https://github.com/iridae-dev/grafial#readme" rel="noopener nofollow" target="_blank">grafial README, read 18 Dec 2026</a></cite></blockquote>
+<h1>pip install grafial fails on Python 3.14 and 3.15.</h1>
+<p class="lede">On 18 Dec 2026 I installed grafial from PyPI on four Pythons on an Apple silicon Mac. It installs on 3.11 and 3.12. On 3.14 and 3.15 pip finds no wheel, builds the sdist, and the pinned pyo3 0.22.6 stops with &quot;the configured Python interpreter version (3.15) is newer than PyO3&#x27;s maximum supported version (3.13)&quot;. Python 3.14 has been the stable release since October 2025. Main already moved to pyo3 0.29 on 16 Oct, but the last release is 0.2.1 from 21 July. Below: a one-line change to build abi3 wheels, the matrix I ran, and a checker for which wheel pip picks.</p>
+<div class="btns"><a class="btn" href="#demo">Check a Python</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · PyPI files for grafial 0.2.1</div><div>Nine wheels, cp311/cp312/cp313 only, for macOS arm64, manylinux x86_64 and win_amd64, plus grafial-0.2.1.tar.gz. requires_python &quot;&gt;=3.11&quot; with no upper bound.</div><a href="https://pypi.org/project/grafial/0.2.1/#files" rel="noopener nofollow" target="_blank">https://pypi.org/project/grafial/0.2.1/#files</a></li><li><div class="meta">18 Dec 2026 · pip install grafial==0.2.1, Python 3.15.2, pip 26.2.2</div><div>Building wheel for grafial ... pyo3-ffi v0.22.6 build script: newer than PyO3&#x27;s maximum supported version (3.13). Same result on Python 3.14.</div><a href="https://pypi.org/project/grafial/0.2.1/" rel="noopener nofollow" target="_blank">https://pypi.org/project/grafial/0.2.1/</a></li><li><div class="meta">16 Oct 2026 · main: chore(deps): bump pyo3 from 0.22.6 to 0.29.2 (#35)</div><div>Main builds on newer Pythons, but release.yml and the release gate still test python-version [3.11, 3.12, 3.13], and no tag since v0.2.1.</div><a href="https://github.com/iridae-dev/grafial/blob/main/.github/workflows/release.yml" rel="noopener nofollow" target="_blank">https://github.com/iridae-dev/grafial/blob/main/.github/workflows/release.yml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The release stops at 3.13. The Pythons people install do not.</h2><p>The README sends people to pip install grafial. Anyone on a current Python, which is what Homebrew, uv and python.org hand out by default now, gets a Rust build that fails, before they reach the Composer example. The fix on main (pyo3 0.29) never reached PyPI, and a version-specific wheel matrix would hit the same wall again when 3.16 ships.</p><p>I installed the PyPI package and then my abi3 build of main in a fresh venv for each Python, and ran crates/grafial-python/tests each time.</p><div class="tablewrap"><table><thead><tr><th scope="col">Python (macOS arm64)</th><th scope="col">pip install grafial==0.2.1</th><th scope="col">abi3 wheel built from main</th></tr></thead><tbody><tr><td>3.11</td><td>installs</td><td>13 tests pass</td></tr><tr><td>3.12</td><td>installs</td><td>13 tests pass</td></tr><tr><td>3.14</td><td>fails: sdist build, pyo3 0.22.6</td><td>13 tests pass</td></tr><tr><td>3.15</td><td>fails: sdist build, pyo3 0.22.6</td><td>13 tests pass</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Build one abi3 wheel per platform, then cut 0.2.2.</h2><p>pyo3&#x27;s abi3-py311 feature builds against the stable ABI, so one wheel per platform installs on CPython 3.11 and every later version. maturin names it cp311-abi3. I built it from main with maturin 1.16 (maturin build --release -m crates/grafial-python/Cargo.toml --features pyo3/abi3-py311): 7.9 s on top of a warm cache, and the same wheel passed your 13 Python tests on 3.11, 3.12, 3.14 and 3.15.</p><p>wheel_pick.py below is the tag rule pip applies, checked by 11 unit tests against the real 0.2.1 file list. It also shows that Intel Macs and Linux arm64 have never had a wheel, which is a release.yml target, not an abi3 question. I have not measured whether abi3 costs any speed in the engine; the tests only show it works.</p>
+<pre><code># crates/grafial-python/Cargo.toml: one stable-ABI wheel per platform, CPython 3.11 and later
+[dependencies]
+-pyo3 = { workspace = true }
++pyo3 = { workspace = true, features = [&quot;abi3-py311&quot;] }
+
+# crates/grafial-python/pyproject.toml
++    &quot;Programming Language :: Python :: 3.14&quot;,
+
+# .github/workflows/release.yml: build once per platform, install-test on the oldest and newest Python
+-        python-version: [&quot;3.11&quot;, &quot;3.12&quot;, &quot;3.13&quot;]
++        python-version: [&quot;3.11&quot;]          # abi3 wheel, built once
++        test-python: [&quot;3.11&quot;, &quot;3.14&quot;]     # install-test the same wheel on both
+
+# .github/workflows/phase6-release-gate.yml
+-        python-version: [&quot;3.11&quot;, &quot;3.12&quot;, &quot;3.13&quot;]
++        python-version: [&quot;3.11&quot;, &quot;3.12&quot;, &quot;3.13&quot;, &quot;3.14&quot;]
+
+&quot;&quot;&quot;Which grafial wheel does pip pick for a given Python and platform?
+
+grafial 0.2.1 on PyPI (21 Jul 2026) ships version-specific wheels (cp311, cp312, cp313) for
+macOS arm64, Linux x86_64 and Windows x86_64, plus an sdist. requires-python is &quot;&gt;=3.11&quot; with no
+upper bound, so on Python 3.14 or 3.15 pip finds no wheel and builds the sdist, which pins
+pyo3 0.22.6 and stops with &quot;newer than PyO3&#x27;s maximum supported version (3.13)&quot;.
+
+pick() mirrors the part of pip&#x27;s tag matching that decides this: a cpXY-cpXY wheel needs the exact
+version, a cpXY-abi3 wheel works on XY and every later CPython. None means &quot;pip builds the sdist&quot;.
+&quot;&quot;&quot;
+import re
+
+WHEEL = re.compile(r&quot;^(?P&lt;name&gt;[^-]+)-(?P&lt;ver&gt;[^-]+)-(?P&lt;py&gt;cp\d+)-(?P&lt;abi&gt;cp\d+|abi3)-(?P&lt;plat&gt;.+)\.whl$&quot;)
+
+PLATFORMS = {
+    &quot;macos-arm64&quot;: (&quot;macosx_&quot;, (&quot;arm64&quot;, &quot;universal2&quot;)),
+    &quot;macos-x86_64&quot;: (&quot;macosx_&quot;, (&quot;x86_64&quot;, &quot;universal2&quot;)),
+    &quot;linux-x86_64&quot;: (&quot;manylinux&quot;, (&quot;x86_64&quot;,)),
+    &quot;linux-aarch64&quot;: (&quot;manylinux&quot;, (&quot;aarch64&quot;,)),
+    &quot;windows-x86_64&quot;: (&quot;win_amd64&quot;, (&quot;&quot;,)),
+}
+
+RELEASE_0_2_1 = [
+    f&quot;grafial-0.2.1-cp{v}-cp{v}-{p}.whl&quot;
+    for v in (&quot;311&quot;, &quot;312&quot;, &quot;313&quot;)
+    for p in (&quot;macosx_11_0_arm64&quot;, &quot;manylinux_2_17_x86_64.manylinux2014_x86_64&quot;, &quot;win_amd64&quot;)
+]
+ABI3_PROPOSED = [
+    &quot;grafial-0.2.2-cp311-abi3-macosx_11_0_arm64.whl&quot;,
+    &quot;grafial-0.2.2-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl&quot;,
+    &quot;grafial-0.2.2-cp311-abi3-win_amd64.whl&quot;,
+]
+
+
+def _cp(tag):
+    d = tag[2:]
+    return (int(d[0]), int(d[1:]))
+
+
+def platform_ok(plat, platform):
+    prefix, arches = PLATFORMS[platform]
+    for p in plat.split(&quot;.&quot;):
+        if p.startswith(prefix) and any(p.endswith(a) for a in arches):
+            return True
+    return False
+
+
+def python_ok(py, abi, version):
+    if abi == &quot;abi3&quot;:
+        return version &gt;= _cp(py)
+    return version == _cp(py)
+
+
+def pick(version, platform, files):
+    &quot;&quot;&quot;version: (3, 14); platform: a key of PLATFORMS; files: wheel filenames. Returns a filename or None.&quot;&quot;&quot;
+    if platform not in PLATFORMS:
+        raise ValueError(f&quot;unknown platform {platform!r}&quot;)
+    best = None
+    for f in files:
+        m = WHEEL.match(f)
+        if not m or not platform_ok(m[&quot;plat&quot;], platform) or not python_ok(m[&quot;py&quot;], m[&quot;abi&quot;], version):
+            continue
+        # pip prefers the version-specific wheel over abi3 when both fit
+        if best is None or (m[&quot;abi&quot;] != &quot;abi3&quot; and WHEEL.match(best)[&quot;abi&quot;] == &quot;abi3&quot;):
+            best = f
+    return best
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">Python 3.11 | PyPI grafial 0.2.1: installs | abi3 wheel: 13 passed in 0.20s
+Python 3.12 | PyPI grafial 0.2.1: installs | abi3 wheel: 13 passed in 0.19s
+Python 3.14 | PyPI grafial 0.2.1: FAILS | abi3 wheel: 13 passed in 0.15s
+Python 3.15 | PyPI grafial 0.2.1: FAILS | abi3 wheel: 13 passed in 0.15s
+
+python3 test_wheel_pick.py
+Ran 11 tests in 0.000s
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3.14 -m venv v &amp;&amp; v/bin/pip install grafial==0.2.1
+# error: the configured Python interpreter version (3.14) is newer than PyO3&#x27;s maximum supported version (3.13)
+maturin build --release -m crates/grafial-python/Cargo.toml --features pyo3/abi3-py311
+v/bin/pip install target/wheels/grafial-0.2.1-cp311-abi3-macosx_11_0_arm64.whl &amp;&amp; v/bin/python -m pytest -q crates/grafial-python/tests</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Which wheel does pip pick?</h2><p>Runs in your browser on the published file list. Nothing is downloaded.</p><div class="demo"><div id="gw">
+<p><b>Pick a Python and a machine.</b> The page runs the same tag rule pip uses, against the real 0.2.1 file list on PyPI and against the abi3 wheels the fix would publish.</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<select id="gwPy" aria-label="Python version"><option>3.11</option><option>3.12</option><option>3.13</option><option selected>3.14</option><option>3.15</option></select>
+<select id="gwPlat" aria-label="Platform"><option value="macos-arm64">macOS, Apple silicon</option><option value="linux-x86_64">Linux x86_64</option><option value="windows-x86_64">Windows x86_64</option><option value="macos-x86_64">macOS, Intel</option><option value="linux-aarch64">Linux arm64</option></select>
+<button type="button" id="gwGo">pip install grafial</button>
+</p>
+<table><thead><tr><th></th><th>grafial 0.2.1 today</th><th>with abi3 wheels</th></tr></thead><tbody>
+<tr><td>pip gets</td><td id="gwOld" style="font-family:var(--mono);font-size:14px"></td><td id="gwNew" style="font-family:var(--mono);font-size:14px"></td></tr>
+</tbody></table>
+<p id="gwNote"></p>
+</div>
+<script>
+(function(){
+  var WHEEL=/^([^-]+)-([^-]+)-(cp\d+)-(cp\d+|abi3)-(.+)\.whl$/;
+  var PLAT={"macos-arm64":["macosx_",["arm64","universal2"]],"macos-x86_64":["macosx_",["x86_64","universal2"]],"linux-x86_64":["manylinux",["x86_64"]],"linux-aarch64":["manylinux",["aarch64"]],"windows-x86_64":["win_amd64",[""]]};
+  var REL=[],ABI3=["grafial-0.2.2-cp311-abi3-macosx_11_0_arm64.whl","grafial-0.2.2-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","grafial-0.2.2-cp311-abi3-win_amd64.whl"];
+  ["311","312","313"].forEach(function(v){["macosx_11_0_arm64","manylinux_2_17_x86_64.manylinux2014_x86_64","win_amd64"].forEach(function(p){REL.push("grafial-0.2.1-cp"+v+"-cp"+v+"-"+p+".whl");});});
+  function cp(t){var d=t.slice(2);return [+d[0],+d.slice(1)];}
+  function cmp(a,b){return a[0]-b[0]||a[1]-b[1];}
+  function platOk(plat,p){var pr=PLAT[p][0],ar=PLAT[p][1];return plat.split(".").some(function(x){return x.indexOf(pr)===0&&ar.some(function(a){return a===""||x.slice(-a.length)===a;});});}
+  function pick(v,p,files){var best=null;files.forEach(function(f){var m=WHEEL.exec(f);if(!m||!platOk(m[5],p))return;var ok=m[4]==="abi3"?cmp(v,cp(m[3]))>=0:cmp(v,cp(m[3]))===0;if(!ok)return;if(best===null||(m[4]!=="abi3"&&WHEEL.exec(best)[4]==="abi3"))best=f;});return best;}
+  function run(){
+    var v=document.getElementById("gwPy").value.split(".").map(Number),p=document.getElementById("gwPlat").value;
+    var a=pick(v,p,REL),b=pick(v,p,ABI3);
+    document.getElementById("gwOld").textContent=a?a:("no wheel: pip builds the sdist (needs Rust)"+(cmp(v,[3,13])>0?"; pyo3 0.22.6 stops at 3.13, build fails":""));
+    document.getElementById("gwNew").textContent=b?b:"no wheel for this machine yet";
+    var n;
+    if(!a&&b) n="This is the case I hit on 18 Dec 2026: pip falls back to the sdist and the build stops. One abi3 wheel per platform fixes it.";
+    else if(!a&&!b) n="No wheel in either list: this machine needs a new build target in release.yml, not only abi3.";
+    else n="Works today. abi3 keeps it working when the next Python ships.";
+    document.getElementById("gwNote").textContent=n;
+  }
+  document.getElementById("gwGo").addEventListener("click",run);
+  document.getElementById("gwPy").addEventListener("change",run);
+  document.getElementById("gwPlat").addEventListener("change",run);
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Python and ML Engineer, Grafial · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and data engineer in Mumbai who works in Python and ships what he builds.</p><div class="cards"><div class="card"><h3>Python ML and data</h3><p>Python, PyTorch, Hugging Face, ONNX Runtime and OR-Tools; a CP-SAT exam timetable generator with a React front end.</p></div><div class="card"><h3>Forecasting and benchmarks</h3><p>Thermal Comfort Forecasting compared 11 models. LeafScope (co-author) showed 99.41% internal accuracy falling to 17.51% on external data: the kind of gap a causal tool exists for.</p></div><div class="card"><h3>Production pipelines</h3><p>At Taiuo Tech I built skin-analysis workflows on FastAPI, Next.js and Expo / React Native with photo-quality gates and response validation, for multiple US clients.</p></div><div class="card"><h3>Packaging and deploys</h3><p>I have deployed and run services on cloud and containers (Docker), and I use Claude Code, Cursor and Copilot daily.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want grafial 0.2.2 on PyPI for 3.14 this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Python and ML Engineer, Grafial%20at%20Iridae">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Iridae_Python_and_ML_Engineer_Grafial.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Iridae. Colours and type follow <a href="https://iridae.com/" rel="noopener nofollow">Iridae’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
