@@ -63,20 +63,21 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <div class="hero">
 <blockquote>“isAiReferral(request) tells whether a person comes to the request from a link in an AI assistant ... chatgpt.com, chat.openai.com, com.openai.chatgpt (the ChatGPT Android app), claude.ai, perplexity.ai, gemini.google.com, copilot.microsoft.com and meta.ai.”<cite>— <a href="https://github.com/WaniWani-AI/relay#readme" rel="noopener nofollow" target="_blank">@waniwani/relay README, read 18 Dec 2026</a></cite></blockquote>
 <h1>Relay counts ChatGPT&#x27;s Android app. Not Claude&#x27;s, Perplexity&#x27;s or Gemini&#x27;s.</h1>
-<p class="lede">On 18 Dec 2026 I read @waniwani/relay 0.7.8, the middleware that tells your customers how many people AI assistants send them. Its referral list has eight hosts, and one Android app, com.openai.chatgpt, which is the referrer Chrome Custom Tabs give for a link opened from the ChatGPT app. The Claude, Perplexity, Gemini and Copilot apps have their own package ids, and grok.com, chat.mistral.ai and chat.deepseek.com are not on the list, so a person who taps a link in any of them is counted as a plain visitor. Below: the same functions with the missing assistants, 19 passing tests, and a checker.</p>
+<p class="lede">On 18 Dec 2026 I read @waniwani/relay 0.7.8, the middleware that tells your customers how many people AI assistants send them. Its referral list has eight hosts, and one Android app, com.openai.chatgpt, which is the referrer Chrome Custom Tabs give for a link opened from the ChatGPT app. The Claude, Perplexity, Gemini, Grok and DeepSeek apps have their own package ids, and grok.com, chat.mistral.ai and chat.deepseek.com are not on the list, so a person who taps a link in any of them is counted as a plain visitor. Below: the same functions with the missing assistants, 19 passing tests, and a checker.</p>
 <div class="btns"><a class="btn" href="#demo">Check a Referer</a><a class="btn alt" href="#found">See the evidence</a></div>
 </div>
-<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · relay src/logic/referral.ts (last changed 27 Nov 2026, 8e39802)</div><div>AI_ASSISTANT_HOSTS = chatgpt.com, chat.openai.com, com.openai.chatgpt, claude.ai, perplexity.ai, gemini.google.com, copilot.microsoft.com, meta.ai.</div><a href="https://github.com/WaniWani-AI/relay/blob/main/src/logic/referral.ts" rel="noopener nofollow" target="_blank">https://github.com/WaniWani-AI/relay/blob/main/src/logic/referral.ts</a></li><li><div class="meta">18 Dec 2026 · aiAssistantReferer() run with bun on relay main (0.7.8)</div><div>android-app://com.openai.chatgpt/ matches. android-app://com.anthropic.claude/, ai.perplexity.app.android, com.google.android.apps.bard, com.microsoft.copilot, https://grok.com/, https://chat.mistral.ai/, https://chat.deepseek.com/ all return null.</div><a href="https://github.com/WaniWani-AI/relay/blob/main/test/ai-referral.test.ts" rel="noopener nofollow" target="_blank">https://github.com/WaniWani-AI/relay/blob/main/test/ai-referral.test.ts</a></li><li><div class="meta">8 Dec 2026 · Introducing the Agentic Insurance Protocol</div><div>Waniwani helps insurers offer quotes through AI assistants; the AI-referral count is how a customer sees the people those assistants send.</div><a href="https://www.waniwani.ai/blog/agentic-insurance-protocol" rel="noopener nofollow" target="_blank">https://www.waniwani.ai/blog/agentic-insurance-protocol</a></li></ul></section>
-<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Every assistant you sell into, except on Android, is half counted.</h2><p>Relay is careful: it only reads headers, never throws, and keeps a person&#x27;s data out of the event unless an assistant sent them. The referral list is the one place it is narrow. The ChatGPT Android entry shows the team already knows app links arrive as android-app://&lt;package&gt;/. The same logic applies to the other assistants&#x27; apps, and to the web assistants that link out.</p><p>I did not install each app to capture its Referer; the package ids are the Play Store ids, and whether each app opens links in Custom Tabs is worth a quick test on a phone before shipping.</p><div class="tablewrap"><table><thead><tr><th scope="col">Referer</th><th scope="col">relay 0.7.8</th><th scope="col">With the added hosts</th></tr></thead><tbody><tr><td>android-app://com.openai.chatgpt/</td><td>AI referral</td><td>AI referral</td></tr><tr><td>android-app://com.anthropic.claude/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>android-app://ai.perplexity.app.android/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>android-app://com.google.android.apps.bard/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>https://grok.com/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>https://chat.mistral.ai/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>https://chatgpt.com.evil.example/</td><td>not matched</td><td>not matched</td></tr></tbody></table></div></section>
-<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Add the hosts, keep the function.</h2><p>referral.js is relay&#x27;s aiAssistantReferer() and aiAssistantUtmSource() with seven more hosts and app ids, and utm_source names for grok, mistral and deepseek. It also keeps Android package ids out of the utm_source table: in 0.7.8 the spread of AI_ASSISTANT_HOSTS makes utm_source=com.openai.chatgpt map to https://com.openai.chatgpt/.</p><p>The 19 tests check that every 0.7.8 case still behaves the same (lookalike hosts, other schemes, no Referer) and that each added assistant matches. It ports to referral.ts line for line, with a row per host in test/ai-referral.test.ts.</p>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · relay src/logic/referral.ts (last changed 27 Nov 2026, 8e39802)</div><div>AI_ASSISTANT_HOSTS = chatgpt.com, chat.openai.com, com.openai.chatgpt, claude.ai, perplexity.ai, gemini.google.com, copilot.microsoft.com, meta.ai.</div><a href="https://github.com/WaniWani-AI/relay/blob/main/src/logic/referral.ts" rel="noopener nofollow" target="_blank">https://github.com/WaniWani-AI/relay/blob/main/src/logic/referral.ts</a></li><li><div class="meta">18 Dec 2026 · aiAssistantReferer() run with bun on relay main (0.7.8)</div><div>android-app://com.openai.chatgpt/ matches. android-app://com.anthropic.claude/, ai.perplexity.app.android, com.google.android.apps.bard, ai.x.grok, https://grok.com/, https://chat.mistral.ai/, https://chat.deepseek.com/ all return null.</div><a href="https://github.com/WaniWani-AI/relay/blob/main/test/ai-referral.test.ts" rel="noopener nofollow" target="_blank">https://github.com/WaniWani-AI/relay/blob/main/test/ai-referral.test.ts</a></li><li><div class="meta">8 Dec 2026 · Introducing the Agentic Insurance Protocol</div><div>Waniwani helps insurers offer quotes through AI assistants; the AI-referral count is how a customer sees the people those assistants send.</div><a href="https://www.waniwani.ai/blog/agentic-insurance-protocol" rel="noopener nofollow" target="_blank">https://www.waniwani.ai/blog/agentic-insurance-protocol</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Every assistant you sell into, except on Android, is half counted.</h2><p>Relay is careful: it only reads headers, never throws, and keeps a person&#x27;s data out of the event unless an assistant sent them. The referral list is the one place it is narrow. The ChatGPT Android entry shows the team already knows app links arrive as android-app://&lt;package&gt;/. The same logic applies to the other assistants&#x27; apps, and to the web assistants that link out.</p><p>I did not install each app to capture its Referer. The package ids are the Play Store ids (each store page checked on 18 Dec), and whether each app opens links in Custom Tabs is worth a quick test on a phone before shipping.</p><div class="tablewrap"><table><thead><tr><th scope="col">Referer</th><th scope="col">relay 0.7.8</th><th scope="col">With the added hosts</th></tr></thead><tbody><tr><td>android-app://com.openai.chatgpt/</td><td>AI referral</td><td>AI referral</td></tr><tr><td>android-app://com.anthropic.claude/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>android-app://ai.perplexity.app.android/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>android-app://com.google.android.apps.bard/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>https://grok.com/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>https://chat.mistral.ai/</td><td>plain visitor</td><td>AI referral</td></tr><tr><td>https://chatgpt.com.evil.example/</td><td>not matched</td><td>not matched</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Add the hosts, keep the function.</h2><p>referral.js is relay&#x27;s aiAssistantReferer() and aiAssistantUtmSource() with eight more hosts and app ids, and utm_source names for grok, mistral and deepseek. It also keeps Android package ids out of the utm_source table: in 0.7.8 the spread of AI_ASSISTANT_HOSTS makes utm_source=com.openai.chatgpt map to https://com.openai.chatgpt/.</p><p>The 19 tests check that every 0.7.8 case still behaves the same (lookalike hosts, other schemes, no Referer) and that each added assistant matches. It ports to referral.ts line for line, with a row per host in test/ai-referral.test.ts.</p>
 <pre><code>// Drop-in for @waniwani/relay src/logic/referral.ts (0.7.8): the same functions, more assistants.
 //
 // relay 0.7.8 knows one Android app, com.openai.chatgpt. Chrome Custom Tabs report the app that
 // opened a link as Referer android-app://&lt;package&gt;/, which is why that entry exists. The Claude,
-// Perplexity, Gemini and Copilot Android apps have their own package names, and grok.com,
+// Perplexity, Gemini, Grok and DeepSeek Android apps have their own package names, and grok.com,
 // chat.mistral.ai and chat.deepseek.com are web assistants that link out too. Today a person who
 // taps a link in any of them is counted as a plain visitor, not an AI referral.
-// Package names are the Play Store ids. Whether each app sets the referrer was not measured here.
+// Package names are the Play Store ids (each store page checked 18 Dec 2026). Whether each app
+// opens links in Custom Tabs, and so sets the referrer, was not measured here.
 
 const ASSISTANT_HOSTS = [
   // relay 0.7.8
@@ -86,7 +87,7 @@ const ASSISTANT_HOSTS = [
   &quot;grok.com&quot;, &quot;chat.mistral.ai&quot;, &quot;chat.deepseek.com&quot;,
   // added: Android apps (Play Store package ids)
   &quot;com.anthropic.claude&quot;, &quot;ai.perplexity.app.android&quot;, &quot;com.google.android.apps.bard&quot;,
-  &quot;com.microsoft.copilot&quot;, &quot;ai.x.grok&quot;, &quot;com.deepseek.chat&quot;,
+  &quot;ai.x.grok&quot;, &quot;com.deepseek.chat&quot;,
 ];
 
 const REFERER_SCHEMES = new Set([&quot;http:&quot;, &quot;https:&quot;, &quot;android-app:&quot;]);
@@ -127,7 +128,7 @@ PASS utm_source=chatgpt.com still matches
 PASS Claude Android app matches
 PASS Perplexity Android app matches
 PASS Gemini Android app matches
-PASS Copilot Android app matches
+PASS Grok Android app matches
 PASS grok.com matches
 PASS chat.mistral.ai matches
 PASS chat.deepseek.com matches
@@ -162,10 +163,11 @@ bun -e &#x27;import {aiAssistantReferer} from &quot;./src/logic/referral.ts&quot
 //
 // relay 0.7.8 knows one Android app, com.openai.chatgpt. Chrome Custom Tabs report the app that
 // opened a link as Referer android-app://<package>/, which is why that entry exists. The Claude,
-// Perplexity, Gemini and Copilot Android apps have their own package names, and grok.com,
+// Perplexity, Gemini, Grok and DeepSeek Android apps have their own package names, and grok.com,
 // chat.mistral.ai and chat.deepseek.com are web assistants that link out too. Today a person who
 // taps a link in any of them is counted as a plain visitor, not an AI referral.
-// Package names are the Play Store ids. Whether each app sets the referrer was not measured here.
+// Package names are the Play Store ids (each store page checked 18 Dec 2026). Whether each app
+// opens links in Custom Tabs, and so sets the referrer, was not measured here.
 
 const ASSISTANT_HOSTS = [
   // relay 0.7.8
@@ -175,7 +177,7 @@ const ASSISTANT_HOSTS = [
   "grok.com", "chat.mistral.ai", "chat.deepseek.com",
   // added: Android apps (Play Store package ids)
   "com.anthropic.claude", "ai.perplexity.app.android", "com.google.android.apps.bard",
-  "com.microsoft.copilot", "ai.x.grok", "com.deepseek.chat",
+  "ai.x.grok", "com.deepseek.chat",
 ];
 
 const REFERER_SCHEMES = new Set(["http:", "https:", "android-app:"]);
