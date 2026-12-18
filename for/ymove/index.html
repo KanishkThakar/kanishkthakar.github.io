@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ymove&#x27;s SDK and OpenAPI spec disagree on the search parameter · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your SDK searches foods with q. Your spec requires query. The fix, and a working demo for the TypeScript SDK and API Engineer role at Your Move (ymove). Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBFAF8">
+<meta property="og:title" content="Your SDK searches foods with q. Your spec requires query.">
+<meta property="og:description" content="Your SDK searches foods with q. Your spec requires query. The fix, and a working demo for the TypeScript SDK and API Engineer role at Your Move (ymove). Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FBFAF8;--surface:#F6F5F3;--text:#0E0E10;--muted:#6E6E70;--line:#E5E7EB;--primary:#4F46E5;--onPrimary:#FFFFFF;--accent:#0E0E10;--radius:6px;--display:'Archivo';--body:'Archivo';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ymove/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ymove/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ymove&#x27;s SDK and OpenAPI spec disagree on the search parameter · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your SDK searches foods with q. Your spec requires query. The fix, and a working demo for the TypeScript SDK and API Engineer role at Your Move (ymove). Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Your Move (ymove)</span><span>TypeScript SDK and API Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Every exercise ships with an HD video (HLS + MP4), thumbnails, step-by-step instructions and primary and secondary muscle data, across 15 muscle groups and 37 equipment types.”<cite>— <a href="https://github.com/ymove-app/exercise-api#readme" rel="noopener nofollow" target="_blank">ymove-app/exercise-api README, read 18 Dec 2026</a></cite></blockquote>
+<h1>Your SDK searches foods with q. Your spec requires query.</h1>
+<p class="lede">On 18 Dec 2026 I compared ymove-exercise-api 1.2.0 on npm with your OpenAPI spec 2.5.0. The spec documents GET /foods with query (required) and GET /recipes/search with query. The SDK&#x27;s SearchFoodsParams and SearchRecipesParams send q instead, plus category and difficulty, which the spec does not list, and they have no way to pass source, usdaOnly, country or per. Your own pages split the same way: the docs show /foods?query=chicken+breast, the Nutrition API page shows /foods?q=rice. I could not test the live API without a key, so below is a fix that follows the spec, keeps q as an alias, 13 passing tests and a URL checker.</p>
+<div class="btns"><a class="btn" href="#demo">Check a search URL</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · exercise-api.ymove.app/api/v2/openapi.json (2.5.0)</div><div>GET /foods: query (required), source, usdaOnly, country, per, page, pageSize. GET /recipes/search: query, diet, cuisine, mealType, maxCalories, minProtein, page, pageSize.</div><a href="https://exercise-api.ymove.app/api/v2/openapi.json" rel="noopener nofollow" target="_blank">https://exercise-api.ymove.app/api/v2/openapi.json</a></li><li><div class="meta">18 Dec 2026 · ymove-exercise-api 1.2.0 on npm (27 Oct 2026), dist/index.d.ts</div><div>SearchFoodsParams { q, category, page, pageSize }; SearchRecipesParams { q, mealType, diet, cuisine, maxCalories, minProtein, difficulty, page, pageSize }.</div><a href="https://www.npmjs.com/package/ymove-exercise-api" rel="noopener nofollow" target="_blank">https://www.npmjs.com/package/ymove-exercise-api</a></li><li><div class="meta">18 Dec 2026 · Your docs vs your Nutrition API page</div><div>ymove.app/exercise-api/docs: /foods?query=chicken+breast. ymove.app/nutrition-api: /foods?q=chicken+breast and /foods?q=rice.</div><a href="https://ymove.app/nutrition-api" rel="noopener nofollow" target="_blank">https://ymove.app/nutrition-api</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two names for one parameter, and the SDK picked the other one.</h2><p>The exercise side of the SDK matches the spec closely. The nutrition and recipe side drifted: q where the spec says query, a category filter the spec does not have, and none of the newer food filters (source, usdaOnly, country, per). If the API follows its spec, ymove.foods.search({ q: &quot;greek yogurt&quot; }) is a call without its required search term; if the API also accepts q, the spec and docs are wrong about it. Either way a developer reading one page and coding against the other gets a surprise.</p><p>What I could not check: the live response to /foods?q=, because that needs an API key and I did not create an account. The table below is what each of your own sources says.</p><div class="tablewrap"><table><thead><tr><th scope="col">Source</th><th scope="col">Food search parameter</th><th scope="col">Recipe search parameter</th></tr></thead><tbody><tr><td>OpenAPI spec 2.5.0</td><td>query (required)</td><td>query</td></tr><tr><td>Docs (ymove.app/exercise-api/docs)</td><td>query</td><td>not shown</td></tr><tr><td>Recipe API page</td><td>not shown</td><td>query</td></tr><tr><td>Nutrition API page</td><td>q</td><td>not shown</td></tr><tr><td>SDK 1.2.0 (npm)</td><td>q</td><td>q</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Send what the spec documents, keep q as an alias.</h2><p>searchUrl() is the SDK&#x27;s own toQuery() with a small layer in front: q becomes query (an explicit query wins), names the spec does not list are dropped and reported, and /foods without a search term fails in the SDK with a clear message instead of a round trip. The new food filters (source, usdaOnly, country, per) pass straight through. Existing code that calls search({ q }) keeps working.</p><p>The 13 tests pin the 1.2.0 URLs and check every fixed URL against the spec&#x27;s parameter lists. In the SDK it is a change to SearchFoodsParams, SearchRecipesParams and the two search() methods, plus the same mapping in mcp.ts.</p>
+<pre><code>// ymove-exercise-api 1.2.0: the URL foods.search() and recipes.search() build, and the same calls with
+// the parameter names the API&#x27;s own OpenAPI spec (2.5.0) documents.
+//
+// Spec (exercise-api.ymove.app/api/v2/openapi.json, read 18 Dec 2026):
+//   GET /foods           query (required), source, usdaOnly, country, per, page, pageSize
+//   GET /recipes/search  query, diet, cuisine, mealType, maxCalories, minProtein, page, pageSize
+// SDK 1.2.0 (npm, 27 Oct 2026): SearchFoodsParams { q, category, page, pageSize },
+//   SearchRecipesParams { q, mealType, diet, cuisine, maxCalories, minProtein, difficulty, page, pageSize }.
+// So ymove.foods.search({ q: &quot;greek yogurt&quot; }) sends /foods?q=greek%20yogurt, with no `query` at all.
+// searchUrl() keeps `q` working as an alias, sends `query`, and drops names the spec does not list.
+
+const SPEC = {
+  &quot;/foods&quot;: { required: [&quot;query&quot;], allowed: [&quot;query&quot;, &quot;source&quot;, &quot;usdaOnly&quot;, &quot;country&quot;, &quot;per&quot;, &quot;page&quot;, &quot;pageSize&quot;] },
+  &quot;/recipes/search&quot;: { required: [], allowed: [&quot;query&quot;, &quot;diet&quot;, &quot;cuisine&quot;, &quot;mealType&quot;, &quot;maxCalories&quot;, &quot;minProtein&quot;, &quot;page&quot;, &quot;pageSize&quot;] },
+};
+
+// The SDK&#x27;s own helper, unchanged.
+function toQuery(params) {
+  if (!params) return &quot;&quot;;
+  const entries = Object.entries(params).filter(([, v]) =&gt; v !== undefined &amp;&amp; v !== null);
+  if (entries.length === 0) return &quot;&quot;;
+  return &quot;?&quot; + entries.map(([k, v]) =&gt; `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join(&quot;&amp;&quot;);
+}
+
+function searchUrl120(path, params) { return path + toQuery(params); }
+
+function searchUrl(path, params = {}) {
+  const spec = SPEC[path];
+  const p = { ...params };
+  if (p.q !== undefined &amp;&amp; p.query === undefined) p.query = p.q;
+  delete p.q;
+  const dropped = Object.keys(p).filter((k) =&gt; !spec.allowed.includes(k) &amp;&amp; p[k] !== undefined);
+  for (const k of dropped) delete p[k];
+  const missing = spec.required.filter((k) =&gt; p[k] === undefined || p[k] === null || p[k] === &quot;&quot;);
+  if (missing.length) throw new Error(`${path} needs ${missing.join(&quot;, &quot;)}`);
+  const ordered = Object.fromEntries(spec.allowed.filter((k) =&gt; p[k] !== undefined).map((k) =&gt; [k, p[k]]));
+  return { url: path + toQuery(ordered), dropped };
+}
+
+// What the spec says about a URL: which required names are missing and which names it does not know.
+function checkAgainstSpec(url) {
+  const u = new URL(url, &quot;https://exercise-api.ymove.app&quot;);
+  const spec = SPEC[u.pathname];
+  const names = [...u.searchParams.keys()];
+  return { missing: spec.required.filter((k) =&gt; !u.searchParams.has(k)), unknown: names.filter((k) =&gt; !spec.allowed.includes(k)) };
+}
+
+if (typeof module !== &quot;undefined&quot;) module.exports = { searchUrl, searchUrl120, checkAgainstSpec, toQuery, SPEC };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS 1.2.0: foods.search({q}) sends q, not query
+PASS 1.2.0: that URL is missing the spec&#x27;s required query
+PASS 1.2.0: recipes.search({q}) sends q
+PASS 1.2.0: category and difficulty are not in the spec
+PASS fixed: q becomes query
+PASS fixed: query passes through
+PASS fixed: query wins over q when both are given
+PASS fixed: spec filters reach the API (country, per, usdaOnly)
+PASS fixed: unknown names are dropped and reported
+PASS fixed: /foods without a search term fails in the SDK, before a request
+PASS fixed: recipes keep their filters
+PASS fixed: recipes allow no search term
+PASS fixed URLs match the spec
+
+pass 13, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_search_params.js
+# pass 13, fail 0
+curl -s https://exercise-api.ymove.app/api/v2/openapi.json | jq &#x27;.paths[&quot;/foods&quot;].get.parameters[] | {name, required}&#x27;
+# query is required; the SDK sends q</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Does this search call match your spec?</h2><p>Runs in your browser with both URL builders and the spec&#x27;s parameter lists. Nothing is sent anywhere.</p><div class="demo"><div id="ym">
+<p><b>Build a search call</b> the way an SDK user writes it, and check the URL against your OpenAPI spec.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0">
+<label>Method<select id="ymPath"><option value="/foods">ymove.foods.search</option><option value="/recipes/search">ymove.recipes.search</option></select></label>
+<label>q (search term)<input id="ymQ" value="greek yogurt"></label>
+<label>Extra filter name<input id="ymK" value="category"></label>
+<label>Extra filter value<input id="ymV" value="dairy"></label>
+</div>
+<table style="margin-top:12px"><thead><tr><th></th><th>SDK 1.2.0</th><th>with searchUrl()</th></tr></thead><tbody>
+<tr><td>URL</td><td id="ymA" style="word-break:break-all"></td><td id="ymB" style="word-break:break-all"></td></tr>
+<tr><td>Spec check</td><td id="ymA2"></td><td id="ymB2"></td></tr>
+</tbody></table>
+<p id="ymNote"></p>
+</div>
+<script>
+// ymove-exercise-api 1.2.0: the URL foods.search() and recipes.search() build, and the same calls with
+// the parameter names the API's own OpenAPI spec (2.5.0) documents.
+//
+// Spec (exercise-api.ymove.app/api/v2/openapi.json, read 18 Dec 2026):
+//   GET /foods           query (required), source, usdaOnly, country, per, page, pageSize
+//   GET /recipes/search  query, diet, cuisine, mealType, maxCalories, minProtein, page, pageSize
+// SDK 1.2.0 (npm, 27 Oct 2026): SearchFoodsParams { q, category, page, pageSize },
+//   SearchRecipesParams { q, mealType, diet, cuisine, maxCalories, minProtein, difficulty, page, pageSize }.
+// So ymove.foods.search({ q: "greek yogurt" }) sends /foods?q=greek%20yogurt, with no `query` at all.
+// searchUrl() keeps `q` working as an alias, sends `query`, and drops names the spec does not list.
+
+const SPEC = {
+  "/foods": { required: ["query"], allowed: ["query", "source", "usdaOnly", "country", "per", "page", "pageSize"] },
+  "/recipes/search": { required: [], allowed: ["query", "diet", "cuisine", "mealType", "maxCalories", "minProtein", "page", "pageSize"] },
+};
+
+// The SDK's own helper, unchanged.
+function toQuery(params) {
+  if (!params) return "";
+  const entries = Object.entries(params).filter(([, v]) => v !== undefined && v !== null);
+  if (entries.length === 0) return "";
+  return "?" + entries.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join("&");
+}
+
+function searchUrl120(path, params) { return path + toQuery(params); }
+
+function searchUrl(path, params = {}) {
+  const spec = SPEC[path];
+  const p = { ...params };
+  if (p.q !== undefined && p.query === undefined) p.query = p.q;
+  delete p.q;
+  const dropped = Object.keys(p).filter((k) => !spec.allowed.includes(k) && p[k] !== undefined);
+  for (const k of dropped) delete p[k];
+  const missing = spec.required.filter((k) => p[k] === undefined || p[k] === null || p[k] === "");
+  if (missing.length) throw new Error(`${path} needs ${missing.join(", ")}`);
+  const ordered = Object.fromEntries(spec.allowed.filter((k) => p[k] !== undefined).map((k) => [k, p[k]]));
+  return { url: path + toQuery(ordered), dropped };
+}
+
+// What the spec says about a URL: which required names are missing and which names it does not know.
+function checkAgainstSpec(url) {
+  const u = new URL(url, "https://exercise-api.ymove.app");
+  const spec = SPEC[u.pathname];
+  const names = [...u.searchParams.keys()];
+  return { missing: spec.required.filter((k) => !u.searchParams.has(k)), unknown: names.filter((k) => !spec.allowed.includes(k)) };
+}
+
+
+(function(){
+  function v(id){return document.getElementById(id).value;}
+  function describe(r){ var s=[]; if(r.missing.length) s.push("missing required: "+r.missing.join(", ")); if(r.unknown.length) s.push("not in the spec: "+r.unknown.join(", ")); return s.length?s.join("; "):"matches the spec"; }
+  function run(){
+    var path=v("ymPath"), params={};
+    if(v("ymQ")!=="") params.q=v("ymQ");
+    if(v("ymK")!=="") params[v("ymK")]=v("ymV");
+    var a=searchUrl120(path,params);
+    document.getElementById("ymA").textContent=a;
+    document.getElementById("ymA2").textContent=describe(checkAgainstSpec(a));
+    try { var b=searchUrl(path,params); document.getElementById("ymB").textContent=b.url; document.getElementById("ymB2").textContent=describe(checkAgainstSpec(b.url))+(b.dropped.length?" (dropped "+b.dropped.join(", ")+")":""); }
+    catch(e){ document.getElementById("ymB").textContent="not sent"; document.getElementById("ymB2").textContent=e.message; }
+    document.getElementById("ymNote").textContent=path==="/foods"&&params.q?"Your spec marks query as required for GET /foods; 1.2.0 never sends it.":"";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#ym input,#ym select"),function(i){i.addEventListener("input",run);i.addEventListener("change",run);});
+  run();
+})();
+</script>
+
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">TypeScript SDK and API Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>TypeScript SDKs and MCP</h3><p>TypeScript and Python are my working languages, and I use Claude Code, Cursor, Copilot and Codex every day, the same clients your MCP server and SDK target.</p></div><div class="card"><h3>Apps that consume APIs like yours</h3><p>At Taiuo Tech I built Next.js, FastAPI and Expo / React Native workflows for multiple US clients, the white-label app side of what your App Builder sells.</p></div><div class="card"><h3>Vision for posture analysis</h3><p>Taiuo&#x27;s skin-analysis workflows used local vision models with photo-quality gates and structured response validation, close to what your posture endpoint does.</p></div><div class="card"><h3>Checks against the source of truth</h3><p>My exam timetable generator pairs every schedule with an independent validator. Testing an SDK against its own OpenAPI spec is the same idea.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the SDK and the spec to agree this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TypeScript SDK and API Engineer%20at%20Your Move (ymove)">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_ymove_TypeScript_SDK_and_API_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Your Move (ymove). Colours and type follow <a href="https://ymove.app/exercise-api" rel="noopener nofollow">Your Move (ymove)’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
