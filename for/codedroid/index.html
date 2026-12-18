@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>codedroid-mcp&#x27;s setup test reads the real /Applications · a job sample by Kanishk Thakar</title>
+<meta name="description" content="npm test fails on a Mac that has Antigravity installed. The fix, and a working demo for the Engineer, MCP server and Android agents role at CodeDroid. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAFBF8">
+<meta property="og:title" content="npm test fails on a Mac that has Antigravity installed.">
+<meta property="og:description" content="npm test fails on a Mac that has Antigravity installed. The fix, and a working demo for the Engineer, MCP server and Android agents role at CodeDroid. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Host+Grotesk:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FAFBF8;--surface:#EDF2EC;--text:#1D2B23;--muted:#59665E;--line:#DFE5DE;--primary:#176341;--onPrimary:#FFFFFF;--accent:#6FD39F;--radius:8px;--display:'Newsreader';--body:'Host Grotesk';--mono:'Geist Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/codedroid/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/codedroid/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="codedroid-mcp&#x27;s setup test reads the real /Applications · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="npm test fails on a Mac that has Antigravity installed. The fix, and a working demo for the Engineer, MCP server and Android agents role at CodeDroid. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → CodeDroid</span><span>Engineer, MCP server and Android agents · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“CodeDroid is a small team with roots at Google, rethinking how Android software gets built in the age of AI. We&#x27;re always looking for exceptional people to join us.”<cite>— <a href="https://codedroid.com/careers" rel="noopener nofollow" target="_blank">CodeDroid careers page, read 18 Dec 2026</a></cite></blockquote>
+<h1>npm test fails on a Mac that has Antigravity installed.</h1>
+<p class="lede">On 18 Dec 2026 I cloned codedroid-mcp at fd6d259 (0.1.58) and ran npm test on a Mac. 45 of 46 test files pass; test/setup.test.mjs stops at &quot;only the installed ones&quot; because it finds antigravity next to vscode and claude-desktop. The test builds a fake home, but antigravity().installed() also checks the absolute path /Applications/Antigravity.app, so the developer&#x27;s own Mac leaks in. CI runs on ubuntu-latest, so it never shows there, and AGENTS.md asks every change to end with npm test. Below: a small patch (16 lines added) that passes the Applications folder in, the full suite green, and a toggle that shows what the test sees.</p>
+<div class="btns"><a class="btn" href="#demo">See what the test sees</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · node test/setup.test.mjs on main fd6d259, macOS, Node 22.23.1</div><div>AssertionError: only the installed ones. actual [&#x27;antigravity&#x27;,&#x27;vscode&#x27;,&#x27;claude-desktop&#x27;], expected [&#x27;vscode&#x27;,&#x27;claude-desktop&#x27;] (test/setup.test.mjs:129).</div><a href="https://github.com/codedroid-ai/codedroid-mcp/blob/main/test/setup.test.mjs" rel="noopener nofollow" target="_blank">https://github.com/codedroid-ai/codedroid-mcp/blob/main/test/setup.test.mjs</a></li><li><div class="meta">18 Dec 2026 · src/setup.js antigravity(), added in 0.1.15 (7be84af, 11 Nov 2026)</div><div>apps = [~/.gemini/antigravity, &quot;/Applications/Antigravity.app&quot;, ~/Applications/Antigravity.app]: the middle path ignores the home the test passes.</div><a href="https://github.com/codedroid-ai/codedroid-mcp/blob/main/src/setup.js" rel="noopener nofollow" target="_blank">https://github.com/codedroid-ai/codedroid-mcp/blob/main/src/setup.js</a></li><li><div class="meta">18 Dec 2026 · .github/workflows: every job runs-on ubuntu-latest</div><div>The darwin branch of the check is only exercised on a developer&#x27;s Mac.</div><a href="https://github.com/codedroid-ai/codedroid-mcp/tree/main/.github/workflows" rel="noopener nofollow" target="_blank">https://github.com/codedroid-ai/codedroid-mcp/tree/main/.github/workflows</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The fake home is fake everywhere except /Applications.</h2><p>setup.test.mjs is careful: every client gets a temporary home, a fake run() and a platform, so a test machine&#x27;s real configs never count. The Antigravity check is the one place an absolute path slipped through. On Linux CI the darwin paths are never looked at, so the suite is green there; on a Mac where Antigravity is installed system-wide, pickClients() returns three clients and the file throws before its later checks run.</p><p>It is a test bug, not a product bug: on a real Mac, finding /Applications/Antigravity.app is exactly right. The fix keeps that default and lets the test say which folder counts.</p><div class="tablewrap"><table><thead><tr><th scope="col">Machine</th><th scope="col">0.1.58 npm test</th><th scope="col">With the patch</th></tr></thead><tbody><tr><td>Linux CI (ubuntu-latest)</td><td>pass</td><td>pass</td></tr><tr><td>Mac without Antigravity</td><td>pass</td><td>pass</td></tr><tr><td>Mac with /Applications/Antigravity.app</td><td>setup.test.mjs fails at line 129</td><td>pass</td></tr><tr><td>Real setup on a Mac with Antigravity</td><td>finds Antigravity</td><td>finds Antigravity</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Pass the Applications folder in, default unchanged.</h2><p>clients() and antigravity() take an applications option that defaults to &quot;/Applications&quot;, so the CLI behaves exactly as before. The two darwin calls in setup.test.mjs pass a temporary folder, and a new block checks both sides: no Antigravity.app there means not installed, creating one there means installed.</p><p>With the patch the whole suite passes on the same Mac: 46 test files, exit 0. The patch is applications-folder.patch in the sample folder, ready for a PR.</p>
+<pre><code>diff --git a/src/setup.js b/src/setup.js
+index 2d231c2..e47f575 100644
+--- a/src/setup.js
++++ b/src/setup.js
+@@ -77,7 +77,9 @@ function zedDir({ home, platform, appData }) {
+ }
+ 
+ /** Every supported client: an id for --client, a name, whether it is installed, and its setup. */
+-export function clients({ home = os.homedir(), platform = process.platform, env = process.env, run = runCli } = {}) {
++// [applications] is the system-wide Applications folder; tests pass a temporary one so the machine&#x27;s own
++// /Applications (a developer&#x27;s Mac with Antigravity installed) cannot change what they see.
++export function clients({ home = os.homedir(), platform = process.platform, env = process.env, run = runCli, applications = &quot;/Applications&quot; } = {}) {
+   const appData = appDataDir({ home, platform, env });
+   const onPath = (command) =&gt; () =&gt; run(command, [&quot;--version&quot;]).ok;
+   return [
+@@ -96,7 +98,7 @@ export function clients({ home = os.homedir(), platform = process.platform, env
+       setup: () =&gt; setupCodex(run, env.CODEX_HOME ?? path.join(home, &quot;.codex&quot;)),
+       check: () =&gt; checkCodex(env.CODEX_HOME ?? path.join(home, &quot;.codex&quot;)),
+     },
+-    antigravity({ home, platform, env }),
++    antigravity({ home, platform, env, applications }),
+     jsonClient(&quot;cursor&quot;, &quot;Cursor&quot;, path.join(home, &quot;.cursor&quot;), &quot;mcp.json&quot;, &quot;mcpServers&quot;, SERVER),
+     jsonClient(&quot;vscode&quot;, &quot;VS Code&quot;, path.join(appData, &quot;Code&quot;, &quot;User&quot;), &quot;mcp.json&quot;, &quot;servers&quot;, { type: &quot;stdio&quot;, ...SERVER }),
+     jsonClient(&quot;claude-desktop&quot;, &quot;Claude Desktop&quot;, path.join(appData, &quot;Claude&quot;), &quot;claude_desktop_config.json&quot;, &quot;mcpServers&quot;, SERVER),
+@@ -220,13 +222,13 @@ function setupCodex(run, codexHome) {
+  * page lists it with its skills and MCP server. The MCP config entry earlier releases added instead
+  * is removed, so the tools are not registered twice; some other codedroid server there is left alone.
+  */
+-function antigravity({ home, platform, env }) {
++function antigravity({ home, platform, env, applications = &quot;/Applications&quot; }) {
+   const configDir = path.join(home, &quot;.gemini&quot;, &quot;config&quot;);
+   const configPath = path.join(configDir, &quot;mcp_config.json&quot;);
+   const pluginDir = path.join(configDir, &quot;plugins&quot;, &quot;codedroid&quot;);
+   const apps = [
+     path.join(home, &quot;.gemini&quot;, &quot;antigravity&quot;),
+-    ...(platform === &quot;darwin&quot; ? [&quot;/Applications/Antigravity.app&quot;, path.join(home, &quot;Applications&quot;, &quot;Antigravity.app&quot;)] : []),
++    ...(platform === &quot;darwin&quot; ? [path.join(applications, &quot;Antigravity.app&quot;), path.join(home, &quot;Applications&quot;, &quot;Antigravity.app&quot;)] : []),
+     ...(platform === &quot;win32&quot; ? [path.join(env.LOCALAPPDATA ?? path.join(home, &quot;AppData&quot;, &quot;Local&quot;), &quot;Programs&quot;, &quot;Antigravity&quot;)] : []),
+   ];
+   return {
+diff --git a/test/setup.test.mjs b/test/setup.test.mjs
+index 7fa49fc..6e518e6 100644
+--- a/test/setup.test.mjs
++++ b/test/setup.test.mjs
+@@ -121,7 +121,7 @@ try {
+     const home = newHome();
+     const { run } = fakeRun();
+     const byId = (all) =&gt; Object.fromEntries(all.map((c) =&gt; [c.id, c]));
+-    const mac = byId(clients({ home, platform: &quot;darwin&quot;, env: {}, run }));
++    const mac = byId(clients({ home, platform: &quot;darwin&quot;, env: {}, run, applications: path.join(home, &quot;SystemApplications&quot;) }));
+     for (const id of [&quot;cursor&quot;, &quot;vscode&quot;, &quot;claude-desktop&quot;, &quot;windsurf&quot;, &quot;zed&quot;]) assert.equal(mac[id].installed(), false, `${id}: not installed yet`);
+     const support = path.join(home, &quot;Library&quot;, &quot;Application Support&quot;);
+     fs.mkdirSync(path.join(support, &quot;Code&quot;, &quot;User&quot;), { recursive: true });
+@@ -259,7 +259,15 @@ try {
+ 
+     const mac = newHome();
+     fs.mkdirSync(path.join(mac, &quot;Applications&quot;, &quot;Antigravity.app&quot;), { recursive: true });
+-    assert.equal(clients({ home: mac, platform: &quot;darwin&quot;, env: {}, run: fakeRun().run }).find((c) =&gt; c.id === &quot;antigravity&quot;).installed(), true, &quot;the app in ~/Applications&quot;);
++    assert.equal(clients({ home: mac, platform: &quot;darwin&quot;, env: {}, run: fakeRun().run, applications: path.join(mac, &quot;SystemApplications&quot;) }).find((c) =&gt; c.id === &quot;antigravity&quot;).installed(), true, &quot;the app in ~/Applications&quot;);
++    {
++      const sys = newHome();
++      const apps = path.join(sys, &quot;SystemApplications&quot;);
++      const pick = () =&gt; clients({ home: newHome(), platform: &quot;darwin&quot;, env: {}, run: fakeRun().run, applications: apps }).find((c) =&gt; c.id === &quot;antigravity&quot;).installed();
++      assert.equal(pick(), false, &quot;no Antigravity in the given Applications folder&quot;);
++      fs.mkdirSync(path.join(apps, &quot;Antigravity.app&quot;), { recursive: true });
++      assert.equal(pick(), true, &quot;the app in the system Applications folder&quot;);
++    }
+   }
+ 
+   // ── Claude Code: auto-update for the marketplace, which Claude leaves off for one that is not Anthropic&#x27;s ──
+</code></pre><p class="kicker">Tests</p><pre><code class="pass"># codedroid-mcp main fd6d259 (0.1.58), macOS with /Applications/Antigravity.app, Node 22.23.1, 18 Dec 2026
+## before: node test/setup.test.mjs
+AssertionError [ERR_ASSERTION]: only the installed ones
++ actual - expected
+
+  [
++   &#x27;antigravity&#x27;,
+    &#x27;vscode&#x27;,
+    &#x27;claude-desktop&#x27;
+  ]
+exit 1 (npm test stops here)
+
+## after applications-folder.patch: npm test
+adb-tool.test.mjs: ALL PASS
+claude-plugin.test.mjs: ALL PASS
+cli.test.mjs: ALL PASS
+client-meta.test.mjs: ALL PASS
+daemon-startup.test.mjs: ALL PASS
+daemon.test.mjs: ALL PASS
+doctor.test.mjs: ALL PASS
+e2e-skill-formats.test.mjs: ALL PASS
+flow.test.mjs: ALL PASS
+host.test.mjs: ALL PASS
+install-tool.test.mjs: ALL PASS
+leases.test.mjs: ALL PASS
+multi-phone.test.mjs: ALL PASS
+no-replay.test.mjs: ALL PASS
+package.test.mjs: ALL PASS
+relay-transport.test.mjs: ALL PASS
+scrcpy-stream.test.mjs: ALL PASS
+screen-text.test.mjs: ALL PASS
+screencast.test.mjs: ALL PASS
+session-tools.test.mjs: ALL PASS
+setup-cli.test.mjs: ALL PASS
+setup.test.mjs: ALL PASS
+shim.test.mjs: ALL PASS
+skill.test.mjs: ALL PASS
+stale-link.test.mjs: ALL PASS
+terminal.test.mjs: ALL PASS
+tools-doc: 35 tools documented and covered
+update-check.test.mjs: ALL PASS
+viewer.test.mjs: ALL PASS
+exit 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>git clone https://github.com/codedroid-ai/codedroid-mcp &amp;&amp; cd codedroid-mcp &amp;&amp; npm ci
+node test/setup.test.mjs   # on a Mac with /Applications/Antigravity.app: AssertionError, exit 1
+git apply applications-folder.patch &amp;&amp; npm test   # exit 0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">What does the setup test see on this machine?</h2><p>Runs in your browser; it mirrors the installed() check for macOS. Nothing is sent anywhere.</p><div class="demo"><div id="cd">
+<p><b>What does setup.test.mjs see?</b> Tick what exists. The test builds a fake home with VS Code and Claude Desktop, then expects exactly those two clients.</p>
+<p><label><input type="checkbox" id="cdSys" checked style="width:auto"> This Mac has <code>/Applications/Antigravity.app</code> (outside the fake home)</label></p>
+<p><label><input type="checkbox" id="cdHome" style="width:auto"> The fake home has <code>~/Applications/Antigravity.app</code></label></p>
+<p><label><input type="checkbox" id="cdGem" style="width:auto"> The fake home has <code>~/.gemini/antigravity</code></label></p>
+<table style="margin-top:12px"><thead><tr><th></th><th>0.1.58</th><th>with the patch</th></tr></thead><tbody>
+<tr><td>clients picked</td><td id="cdA"></td><td id="cdB"></td></tr>
+<tr><td>"only the installed ones"</td><td id="cdA2"></td><td id="cdB2"></td></tr>
+</tbody></table>
+<p id="cdNote"></p>
+</div>
+<script>
+(function(){
+  // Mirrors antigravity().installed() in src/setup.js for platform "darwin".
+  function antigravityInstalled(fs, applicationsIsFake){
+    var sys = applicationsIsFake ? false : fs.sys;   // patched: the test passes a temporary Applications folder
+    return fs.gem || sys || fs.home;
+  }
+  function picked(fs, patched){
+    var ids=[]; if (antigravityInstalled(fs, patched)) ids.push("antigravity");
+    ids.push("vscode","claude-desktop"); return ids;
+  }
+  function run(){
+    var fs={sys:document.getElementById("cdSys").checked, home:document.getElementById("cdHome").checked, gem:document.getElementById("cdGem").checked};
+    var a=picked(fs,false), b=picked(fs,true), want=(fs.home||fs.gem)?null:"vscode,claude-desktop";
+    document.getElementById("cdA").textContent=a.join(", ");
+    document.getElementById("cdB").textContent=b.join(", ");
+    function verdict(x){ if(!want) return "(the test does not create these; n/a)"; return x.join(",")===want?"pass":"FAIL: npm test stops"; }
+    document.getElementById("cdA2").textContent=verdict(a);
+    document.getElementById("cdB2").textContent=verdict(b);
+    document.getElementById("cdNote").textContent=(fs.sys&&!fs.home&&!fs.gem)?"The real /Applications leaks into the fake home in 0.1.58. CI runs on ubuntu-latest, so it never sees this.":"";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#cd input"),function(i){i.addEventListener("change",run);});
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, MCP server and Android agents · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI and full-stack engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Agents that act on real devices</h3><p>Human Graph connects local speech recognition and LLM planning to browser and file workflows with Playwright, turning spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Android, from the app side</h3><p>At Taiuo Tech I built Expo / React Native, Next.js and FastAPI workflows for multiple US clients, so I know the phone end of what your MCP server drives.</p></div><div class="card"><h3>Node and TypeScript daily</h3><p>Python, TypeScript, JavaScript and Node.js are my working languages, and I use Claude Code, Cursor, Copilot and Codex every day, the clients your setup command configures.</p></div><div class="card"><h3>Validators next to generators</h3><p>My exam timetable generator pairs every schedule with an independent validator. Tests that cannot be fooled by the machine they run on are the same habit.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want npm test green on every Mac this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, MCP server and Android agents%20at%20CodeDroid">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_CodeDroid_Engineer_MCP_and_Android_Agents.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with CodeDroid. Colours and type follow <a href="https://codedroid.com/careers" rel="noopener nofollow">CodeDroid’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
