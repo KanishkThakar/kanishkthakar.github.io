@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief-to-creator matcher and Reel hook checker for Finnet Media, 18 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="What I have built, plus one tool built for Finnet. The fix, and a working demo for the AI Builder role at Finnet Media. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="What I have built, plus one tool built for Finnet.">
+<meta property="og:description" content="What I have built, plus one tool built for Finnet. The fix, and a working demo for the AI Builder role at Finnet Media. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#b5b5b5;--line:#2b2b2b;--primary:#ff6421;--onPrimary:#000000;--accent:#1fd98a;--radius:0px;--display:'Unbounded';--body:'IBM Plex Mono';--mono:'IBM Plex Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/finnet-media/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/finnet-media/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brief-to-creator matcher and Reel hook checker for Finnet Media, 18 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="What I have built, plus one tool built for Finnet. The fix, and a working demo for the AI Builder role at Finnet Media. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Finnet Media</span><span>AI Builder · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Hiring under 25 AI obsessed tech builders. 6-10 lakhs/year, in mumbai role only. Mail ayush@finnetmedia.com with what you have built for yourself/others.”<cite>— <a href="https://www.instagram.com/ayushshukl.a/" rel="noopener nofollow" target="_blank">Ayush Shukla, founder of Finnet Media, Instagram reel, 18 Dec 2026</a></cite></blockquote>
+<h1>What I have built, plus one tool built for Finnet.</h1>
+<p class="lede">Finnet says it is &quot;empowering creators, enabling brands&quot;, with 300+ brand partnerships and 1000+ creators (finnetmedia.com, 18 Dec 2026). Matching the right creators to a brief and getting the first line of a Reel right happen on every campaign, so I built a small tool for both: it reads a plain-English brief, ranks a roster on niche, language, city, engagement and fee, and explains every score. 18 passing tests. I also checked your site: one real issue, the homepage showreel video returns HTTP 402.</p>
+<div class="btns"><a class="btn" href="#demo">Try the matcher</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · Ayush Shukla&#x27;s hiring reel (@ayushshukl.a)</div><div>Under-25 AI tech builders, 6-10 lakhs/year, Mumbai only; mail ayush@finnetmedia.com with what you have built.</div><a href="https://www.instagram.com/ayushshukl.a/" rel="noopener nofollow" target="_blank">https://www.instagram.com/ayushshukl.a/</a></li><li><div class="meta">18 Dec 2026, 05:44 UTC · Homepage hero showreel</div><div>The autoplay video in the 820px hero block loads https://temp-file.vercel.app/Finnet%20Showreel-2.mp4, which returns HTTP 402 &quot;Payment required, DEPLOYMENT_DISABLED&quot;. The block shows no video. The PLAY VIDEO popup (a YouTube embed) still loads.</div><a href="https://temp-file.vercel.app/Finnet%20Showreel-2.mp4" rel="noopener nofollow" target="_blank">https://temp-file.vercel.app/Finnet%20Showreel-2.mp4</a></li><li><div class="meta">18 Dec 2026 · finnetmedia.com sitemap and images</div><div>All 52 sitemap URLs return 200. All 88 homepage images use alt=&quot;&quot;, including the header logo; fine for decorative icons, but the logo link has no text name for screen readers.</div><a href="https://finnetmedia.com/sitemap.xml" rel="noopener nofollow" target="_blank">https://finnetmedia.com/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two jobs an agency repeats on every campaign.</h2><p>Shortlisting creators: a brand sends a brief (category, language, city, budget, number of creators) and someone filters a roster by hand. The useful part is not only the ranking but the reason, so an account manager can defend the shortlist to the brand.</p><p>Checking the hook: most Reels are decided in the first line. A short checklist catches the common misses before a creator posts. It is a checklist, not a trained model, and says so.</p><div class="tablewrap"><table><thead><tr><th scope="col">Brief or caption</th><th scope="col">What the tool does</th></tr></thead><tbody><tr><td>&quot;Hinglish Reels, Mumbai, budget 1.5 lakh for 3 creators&quot;</td><td>reads language hindi, city mumbai, INR 1,50,000, 3 creators</td></tr><tr><td>Creator&#x27;s fee above budget per creator</td><td>kept in the list, marked &quot;fee over budget by N%&quot;</td></tr><tr><td>Brief with no niche, language or city</td><td>neutral scores, no crash</td></tr><tr><td>&quot;Hi guys, welcome back...&quot;</td><td>fails greeting and length checks, low score</td></tr><tr><td>&quot;Stop paying 3 hidden fees on your credit card?&quot;</td><td>passes question, number, you, CTA and hashtag checks</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">creator_match.js: explainable matching and a hook checklist.</h2><p>parseBrief() pulls niche, language, city, budget (lakh, k, commas, rupee sign) and creator count out of plain text. scoreCreator() gives up to 40 points for niche, 20 language, 10 city, 20 engagement rate (likes plus comments over followers, full marks at 6%) and 10 fee fit, and returns the reasons. scoreHook() runs seven named checks on the caption.</p><p>With real data, the roster comes from Finnet&#x27;s creator sheet or CRM, and an LLM can draft the brief fields while these rules keep the shortlist explainable. 18 tests in Node 22.</p>
+<pre><code>// Brief-to-creator matcher and Reel hook checker for a creator-economy agency.
+// parseBrief() reads a plain-English brand brief; rankCreators() scores a roster against it
+// (niche, language, city, engagement rate, fee vs budget) and says why; scoreHook() checks a
+// Reel&#x27;s opening line and caption against a short, explainable checklist. No network, no model.
+&#x27;use strict&#x27;;
+
+const NICHES = {
+  finance: [&#x27;finance&#x27;, &#x27;money&#x27;, &#x27;invest&#x27;, &#x27;stock&#x27;, &#x27;mutual fund&#x27;, &#x27;sip&#x27;, &#x27;credit card&#x27;, &#x27;fintech&#x27;, &#x27;tax&#x27;],
+  beauty: [&#x27;beauty&#x27;, &#x27;skincare&#x27;, &#x27;makeup&#x27;, &#x27;serum&#x27;, &#x27;haircare&#x27;, &#x27;cosmetic&#x27;],
+  food: [&#x27;food&#x27;, &#x27;recipe&#x27;, &#x27;snack&#x27;, &#x27;restaurant&#x27;, &#x27;cafe&#x27;, &#x27;cooking&#x27;, &#x27;beverage&#x27;],
+  tech: [&#x27;tech&#x27;, &#x27;gadget&#x27;, &#x27;phone&#x27;, &#x27;laptop&#x27;, &#x27;app&#x27;, &#x27;ai&#x27;, &#x27;software&#x27;],
+  fitness: [&#x27;fitness&#x27;, &#x27;gym&#x27;, &#x27;workout&#x27;, &#x27;protein&#x27;, &#x27;yoga&#x27;, &#x27;health&#x27;],
+  travel: [&#x27;travel&#x27;, &#x27;hotel&#x27;, &#x27;trip&#x27;, &#x27;flight&#x27;, &#x27;tourism&#x27;],
+  fashion: [&#x27;fashion&#x27;, &#x27;clothing&#x27;, &#x27;apparel&#x27;, &#x27;sneaker&#x27;, &#x27;ethnic wear&#x27;, &#x27;streetwear&#x27;],
+  comedy: [&#x27;comedy&#x27;, &#x27;funny&#x27;, &#x27;sketch&#x27;, &#x27;meme&#x27;, &#x27;relatable&#x27;],
+};
+const LANGS = [&#x27;english&#x27;, &#x27;hindi&#x27;, &#x27;hinglish&#x27;, &#x27;marathi&#x27;, &#x27;gujarati&#x27;, &#x27;tamil&#x27;, &#x27;telugu&#x27;, &#x27;bengali&#x27;];
+const CITIES = [&#x27;mumbai&#x27;, &#x27;delhi&#x27;, &#x27;bengaluru&#x27;, &#x27;bangalore&#x27;, &#x27;pune&#x27;, &#x27;hyderabad&#x27;, &#x27;chennai&#x27;, &#x27;kolkata&#x27;, &#x27;ahmedabad&#x27;];
+
+const has = (text, word) =&gt; new RegExp(&#x27;(^|[^a-z])&#x27; + word.replace(/ /g, &#x27;\\s+&#x27;) + &#x27;($|[^a-z])&#x27;).test(text);
+
+function parseMoney(text) {
+  const m = text.match(/(?:₹|rs\.?|inr)?\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(lakh|lac|l\b|k\b|cr|crore)?/i);
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(/,/g, &#x27;&#x27;));
+  const unit = (m[2] || &#x27;&#x27;).toLowerCase();
+  if (unit === &#x27;lakh&#x27; || unit === &#x27;lac&#x27; || unit === &#x27;l&#x27;) return n * 1e5;
+  if (unit === &#x27;cr&#x27; || unit === &#x27;crore&#x27;) return n * 1e7;
+  if (unit === &#x27;k&#x27;) return n * 1e3;
+  return n;
+}
+
+function parseBrief(raw) {
+  const text = String(raw || &#x27;&#x27;).toLowerCase();
+  const niches = Object.keys(NICHES).filter(k =&gt; NICHES[k].some(w =&gt; has(text, w)));
+  const languages = LANGS.filter(l =&gt; has(text, l)).map(l =&gt; (l === &#x27;hinglish&#x27; ? &#x27;hindi&#x27; : l));
+  const city = CITIES.find(c =&gt; has(text, c)) || null;
+  const budgetMatch = text.match(/budget[^0-9₹]{0,20}((?:₹|rs\.?|inr)?\s*[0-9][0-9,.]*\s*(?:lakh|lac|l\b|k\b|cr|crore)?)/i);
+  const budget = budgetMatch ? parseMoney(budgetMatch[1]) : null;
+  const countMatch = text.match(/([0-9]{1,3})\s*creators?/);
+  const count = countMatch ? Math.max(1, parseInt(countMatch[1], 10)) : 3;
+  return { niches, languages: [...new Set(languages)], city: city === &#x27;bangalore&#x27; ? &#x27;bengaluru&#x27; : city, budget, count };
+}
+
+function engagementRate(c) {
+  if (!c.followers || c.followers &lt;= 0) return 0;
+  return (c.avgLikes + c.avgComments) / c.followers;
+}
+
+function scoreCreator(brief, c) {
+  const reasons = [];
+  let score = 0;
+  const overlap = brief.niches.filter(n =&gt; c.niches.includes(n));
+  if (brief.niches.length === 0) score += 20;
+  else if (overlap.length) { score += 40 * overlap.length / brief.niches.length; reasons.push(&#x27;niche: &#x27; + overlap.join(&#x27;, &#x27;)); }
+  else reasons.push(&#x27;niche does not match&#x27;);
+  const langs = brief.languages.filter(l =&gt; c.languages.includes(l));
+  if (brief.languages.length === 0) score += 10;
+  else if (langs.length) { score += 20; reasons.push(&#x27;speaks &#x27; + langs.join(&#x27;, &#x27;)); }
+  else reasons.push(&#x27;language does not match&#x27;);
+  if (brief.city) {
+    if (c.city === brief.city) { score += 10; reasons.push(&#x27;based in &#x27; + c.city); }
+  } else score += 5;
+  const er = engagementRate(c);
+  score += 20 * Math.min(er / 0.06, 1);
+  reasons.push(&#x27;engagement &#x27; + (er * 100).toFixed(1) + &#x27;%&#x27;);
+  if (brief.budget) {
+    const per = brief.budget / brief.count;
+    if (c.fee &lt;= per) { score += 10; reasons.push(&#x27;fee within budget&#x27;); }
+    else reasons.push(&#x27;fee over budget by &#x27; + Math.round((c.fee / per - 1) * 100) + &#x27;%&#x27;);
+  } else score += 5;
+  return { handle: c.handle, score: Math.round(score), er, reasons };
+}
+
+function rankCreators(brief, roster, k) {
+  return roster
+    .map(c =&gt; scoreCreator(brief, c))
+    .sort((a, b) =&gt; b.score - a.score || b.er - a.er || a.handle.localeCompare(b.handle))
+    .slice(0, k == null ? brief.count : k);
+}
+
+const WEAK_OPENERS = [/^hi\b/, /^hello\b/, /^hey guys\b/, /^in this video\b/, /^welcome\b/, /^so\b/];
+const HOOK_WORDS = [&#x27;nobody&#x27;, &#x27;stop&#x27;, &#x27;mistake&#x27;, &#x27;secret&#x27;, &#x27;why&#x27;, &#x27;how&#x27;, &#x27;never&#x27;, &#x27;before you&#x27;, &#x27;this is&#x27;, &#x27;wait&#x27;];
+const CTA = [&#x27;save&#x27;, &#x27;share&#x27;, &#x27;comment&#x27;, &#x27;follow&#x27;, &#x27;link in bio&#x27;, &#x27;dm&#x27;];
+
+function scoreHook(caption) {
+  const text = String(caption || &#x27;&#x27;).trim();
+  const first = (text.split(/\n|(?&lt;=[.!?])\s/)[0] || &#x27;&#x27;).trim();
+  const f = first.toLowerCase();
+  const words = first ? first.split(/\s+/).length : 0;
+  const checks = [
+    [&#x27;First line is 12 words or fewer&#x27;, words &gt; 0 &amp;&amp; words &lt;= 12, 25],
+    [&#x27;Does not open with a greeting or &quot;in this video&quot;&#x27;, words &gt; 0 &amp;&amp; !WEAK_OPENERS.some(r =&gt; r.test(f)), 20],
+    [&#x27;Opens a question or curiosity gap&#x27;, /\?/.test(first) || HOOK_WORDS.some(w =&gt; has(f, w)), 20],
+    [&#x27;Speaks to the viewer (you / aap / tum)&#x27;, /\b(you|your|aap|aapka|tum|tera)\b/.test(f), 10],
+    [&#x27;Has a specific number&#x27;, /[0-9]/.test(first), 10],
+    [&#x27;Ends with one call to action&#x27;, CTA.some(w =&gt; has(text.toLowerCase(), w)), 10],
+    [&#x27;3 to 5 hashtags&#x27;, (n =&gt; n &gt;= 3 &amp;&amp; n &lt;= 5)((text.match(/#[\p{L}0-9_]+/gu) || []).length), 5],
+  ];
+  const score = checks.reduce((s, [, ok, w]) =&gt; s + (ok ? w : 0), 0);
+  return { score, firstLine: first, checks: checks.map(([label, ok]) =&gt; ({ label, ok })) };
+}
+
+module.exports = { parseBrief, parseMoney, engagementRate, scoreCreator, rankCreators, scoreHook };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">node test_creator_match.js
+ok 1 - money: lakh
+...
+ok 9 - finance brief ranks the Mumbai Hindi finance creator first
+ok 10 - a big creator over budget is marked, not hidden
+...
+ok 18 - hook: too many hashtags
+
+18 passing</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;const m=require(&#x27;./creator_match&#x27;);console.log(m.parseBrief(&#x27;Hinglish, Mumbai, budget 1.5 lakh for 3 creators&#x27;))&quot;
+# { niches: [], languages: [ &#x27;hindi&#x27; ], city: &#x27;mumbai&#x27;, budget: 150000, count: 3 }</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Match creators to a brief, then check the hook.</h2><p>Edit the brief (try &quot;food reels in Marathi, Mumbai, budget 60k for 2 creators&quot;) and press Match creators. Then press Try a stronger hook to see the score change.</p><div class="demo"><div id="fm">
+<p>Paste a brand brief in plain English. The matcher reads niche, language, city, budget and number of creators, then ranks a made-up roster of 8 creators and says why each one ranks where it does. Below it, check a Reel's opening line and caption. Sample data only; nothing is sent anywhere.</p>
+<label for="fmBrief"><strong>Brand brief</strong></label>
+<textarea id="fmBrief" rows="3">Credit card launch for young professionals. Hinglish Reels, Mumbai creators preferred. Budget 1.5 lakh for 3 creators.</textarea>
+<p style="margin-top:10px"><button id="fmGo" type="button">Match creators</button></p>
+<p id="fmParsed" style="font-family:var(--mono);font-size:14px;color:var(--muted)"></p>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Creator</th><th>Score</th><th>Why</th></tr></thead><tbody id="fmRows"></tbody></table></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<label for="fmCap"><strong>Reel caption (first line is the hook)</strong></label>
+<textarea id="fmCap" rows="3">Hi guys, welcome back! Today I will talk about credit cards</textarea>
+<p style="margin-top:10px"><button id="fmHook" type="button">Check hook</button> <button id="fmBetter" type="button">Try a stronger hook</button></p>
+<p id="fmScore" style="font-family:var(--mono)"></p>
+<ul id="fmChecks" style="padding-left:0;list-style:none"></ul>
+<script>
+(function(){
+// Brief-to-creator matcher and Reel hook checker for a creator-economy agency.
+// parseBrief() reads a plain-English brand brief; rankCreators() scores a roster against it
+// (niche, language, city, engagement rate, fee vs budget) and says why; scoreHook() checks a
+// Reel's opening line and caption against a short, explainable checklist. No network, no model.
+
+const NICHES = {
+  finance: ['finance', 'money', 'invest', 'stock', 'mutual fund', 'sip', 'credit card', 'fintech', 'tax'],
+  beauty: ['beauty', 'skincare', 'makeup', 'serum', 'haircare', 'cosmetic'],
+  food: ['food', 'recipe', 'snack', 'restaurant', 'cafe', 'cooking', 'beverage'],
+  tech: ['tech', 'gadget', 'phone', 'laptop', 'app', 'ai', 'software'],
+  fitness: ['fitness', 'gym', 'workout', 'protein', 'yoga', 'health'],
+  travel: ['travel', 'hotel', 'trip', 'flight', 'tourism'],
+  fashion: ['fashion', 'clothing', 'apparel', 'sneaker', 'ethnic wear', 'streetwear'],
+  comedy: ['comedy', 'funny', 'sketch', 'meme', 'relatable'],
+};
+const LANGS = ['english', 'hindi', 'hinglish', 'marathi', 'gujarati', 'tamil', 'telugu', 'bengali'];
+const CITIES = ['mumbai', 'delhi', 'bengaluru', 'bangalore', 'pune', 'hyderabad', 'chennai', 'kolkata', 'ahmedabad'];
+
+const has = (text, word) => new RegExp('(^|[^a-z])' + word.replace(/ /g, '\\s+') + '($|[^a-z])').test(text);
+
+function parseMoney(text) {
+  const m = text.match(/(?:₹|rs\.?|inr)?\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*(lakh|lac|l\b|k\b|cr|crore)?/i);
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(/,/g, ''));
+  const unit = (m[2] || '').toLowerCase();
+  if (unit === 'lakh' || unit === 'lac' || unit === 'l') return n * 1e5;
+  if (unit === 'cr' || unit === 'crore') return n * 1e7;
+  if (unit === 'k') return n * 1e3;
+  return n;
+}
+
+function parseBrief(raw) {
+  const text = String(raw || '').toLowerCase();
+  const niches = Object.keys(NICHES).filter(k => NICHES[k].some(w => has(text, w)));
+  const languages = LANGS.filter(l => has(text, l)).map(l => (l === 'hinglish' ? 'hindi' : l));
+  const city = CITIES.find(c => has(text, c)) || null;
+  const budgetMatch = text.match(/budget[^0-9₹]{0,20}((?:₹|rs\.?|inr)?\s*[0-9][0-9,.]*\s*(?:lakh|lac|l\b|k\b|cr|crore)?)/i);
+  const budget = budgetMatch ? parseMoney(budgetMatch[1]) : null;
+  const countMatch = text.match(/([0-9]{1,3})\s*creators?/);
+  const count = countMatch ? Math.max(1, parseInt(countMatch[1], 10)) : 3;
+  return { niches, languages: [...new Set(languages)], city: city === 'bangalore' ? 'bengaluru' : city, budget, count };
+}
+
+function engagementRate(c) {
+  if (!c.followers || c.followers <= 0) return 0;
+  return (c.avgLikes + c.avgComments) / c.followers;
+}
+
+function scoreCreator(brief, c) {
+  const reasons = [];
+  let score = 0;
+  const overlap = brief.niches.filter(n => c.niches.includes(n));
+  if (brief.niches.length === 0) score += 20;
+  else if (overlap.length) { score += 40 * overlap.length / brief.niches.length; reasons.push('niche: ' + overlap.join(', ')); }
+  else reasons.push('niche does not match');
+  const langs = brief.languages.filter(l => c.languages.includes(l));
+  if (brief.languages.length === 0) score += 10;
+  else if (langs.length) { score += 20; reasons.push('speaks ' + langs.join(', ')); }
+  else reasons.push('language does not match');
+  if (brief.city) {
+    if (c.city === brief.city) { score += 10; reasons.push('based in ' + c.city); }
+  } else score += 5;
+  const er = engagementRate(c);
+  score += 20 * Math.min(er / 0.06, 1);
+  reasons.push('engagement ' + (er * 100).toFixed(1) + '%');
+  if (brief.budget) {
+    const per = brief.budget / brief.count;
+    if (c.fee <= per) { score += 10; reasons.push('fee within budget'); }
+    else reasons.push('fee over budget by ' + Math.round((c.fee / per - 1) * 100) + '%');
+  } else score += 5;
+  return { handle: c.handle, score: Math.round(score), er, reasons };
+}
+
+function rankCreators(brief, roster, k) {
+  return roster
+    .map(c => scoreCreator(brief, c))
+    .sort((a, b) => b.score - a.score || b.er - a.er || a.handle.localeCompare(b.handle))
+    .slice(0, k == null ? brief.count : k);
+}
+
+const WEAK_OPENERS = [/^hi\b/, /^hello\b/, /^hey guys\b/, /^in this video\b/, /^welcome\b/, /^so\b/];
+const HOOK_WORDS = ['nobody', 'stop', 'mistake', 'secret', 'why', 'how', 'never', 'before you', 'this is', 'wait'];
+const CTA = ['save', 'share', 'comment', 'follow', 'link in bio', 'dm'];
+
+function scoreHook(caption) {
+  const text = String(caption || '').trim();
+  const first = (text.split(/\n|(?<=[.!?])\s/)[0] || '').trim();
+  const f = first.toLowerCase();
+  const words = first ? first.split(/\s+/).length : 0;
+  const checks = [
+    ['First line is 12 words or fewer', words > 0 && words <= 12, 25],
+    ['Does not open with a greeting or "in this video"', words > 0 && !WEAK_OPENERS.some(r => r.test(f)), 20],
+    ['Opens a question or curiosity gap', /\?/.test(first) || HOOK_WORDS.some(w => has(f, w)), 20],
+    ['Speaks to the viewer (you / aap / tum)', /\b(you|your|aap|aapka|tum|tera)\b/.test(f), 10],
+    ['Has a specific number', /[0-9]/.test(first), 10],
+    ['Ends with one call to action', CTA.some(w => has(text.toLowerCase(), w)), 10],
+    ['3 to 5 hashtags', (n => n >= 3 && n <= 5)((text.match(/#[\p{L}0-9_]+/gu) || []).length), 5],
+  ];
+  const score = checks.reduce((s, [, ok, w]) => s + (ok ? w : 0), 0);
+  return { score, firstLine: first, checks: checks.map(([label, ok]) => ({ label, ok })) };
+}
+
+
+var roster=[
+{handle:'@paisa.with.priya',niches:['finance'],languages:['hindi','english'],city:'mumbai',followers:180000,avgLikes:9000,avgComments:600,fee:45000},
+{handle:'@glowwithneha',niches:['beauty','fashion'],languages:['english'],city:'delhi',followers:420000,avgLikes:8000,avgComments:300,fee:90000},
+{handle:'@mumbaimunchies',niches:['food'],languages:['hindi','marathi'],city:'mumbai',followers:95000,avgLikes:7000,avgComments:400,fee:25000},
+{handle:'@stocks.simplified',niches:['finance','tech'],languages:['english'],city:'bengaluru',followers:650000,avgLikes:12000,avgComments:900,fee:150000},
+{handle:'@gujju.money',niches:['finance','comedy'],languages:['gujarati','hindi'],city:'ahmedabad',followers:60000,avgLikes:5200,avgComments:500,fee:18000},
+{handle:'@gadgetguru.in',niches:['tech'],languages:['hindi','english'],city:'delhi',followers:310000,avgLikes:11000,avgComments:700,fee:70000},
+{handle:'@fitwithkabir',niches:['fitness'],languages:['english','hindi'],city:'mumbai',followers:220000,avgLikes:6000,avgComments:250,fee:50000},
+{handle:'@bandra.reels',niches:['comedy','food'],languages:['hindi','english'],city:'mumbai',followers:140000,avgLikes:12500,avgComments:900,fee:40000}];
+function el(t,txt){var e=document.createElement(t);if(txt!=null)e.textContent=txt;return e}
+function match(){var b=parseBrief(document.getElementById('fmBrief').value);
+ document.getElementById('fmParsed').textContent='Read: niches '+(b.niches.join(', ')||'any')+' | languages '+(b.languages.join(', ')||'any')+' | city '+(b.city||'any')+' | budget '+(b.budget?'INR '+b.budget.toLocaleString('en-IN'):'not given')+' | '+b.count+' creators';
+ var body=document.getElementById('fmRows');body.innerHTML='';
+ rankCreators(b,roster,Math.min(b.count,8)).forEach(function(r,i){var tr=el('tr');tr.appendChild(el('td',String(i+1)));tr.appendChild(el('td',r.handle));tr.appendChild(el('td',String(r.score)));tr.appendChild(el('td',r.reasons.join('; ')));body.appendChild(tr)})}
+function hook(){var h=scoreHook(document.getElementById('fmCap').value);
+ document.getElementById('fmScore').textContent='Hook score: '+h.score+' / 100   First line: "'+h.firstLine+'"';
+ var ul=document.getElementById('fmChecks');ul.innerHTML='';h.checks.forEach(function(c){ul.appendChild(el('li',(c.ok?'[pass] ':'[miss] ')+c.label))})}
+document.getElementById('fmGo').addEventListener('click',match);
+document.getElementById('fmHook').addEventListener('click',hook);
+document.getElementById('fmBetter').addEventListener('click',function(){document.getElementById('fmCap').value='Stop paying 3 hidden fees on your credit card?\nHere is how to check in 30 seconds. Save this. #creditcard #moneytips #finance';hook()});
+match();hook();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Builder · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI builder in Mumbai. You asked for what I have built for myself and others; each card is from my own work.</p><div class="cards"><div class="card"><h3>Voice AI in Indian languages</h3><p>Soul Yatri Voice: on-device speech-to-speech in English, Hindi and Gujarati on MLX, with streaming Whisper / Qwen / Kokoro, interruption handling, turn detection and memory. I co-founded Soul Yatri.</p></div><div class="card"><h3>Agents with approvals</h3><p>Human Graph: voice agents that drive browser and file workflows with Ollama and Playwright, and stop for a human approval before acting.</p></div><div class="card"><h3>OCR and vision</h3><p>NyayaLens AI and Metrology: document OCR and measurement with PaddleOCR, Tesseract, OpenCV and FastAPI.</p></div><div class="card"><h3>Already in the creator business</h3><p>I work at Yatri Media, a UGC, AI UGC and video editing agency: 20 to 50 versions per ad, test hooks, keep winners. I edit in Premiere Pro, DaVinci Resolve, After Effects and CapCut.</p></div><div class="card"><h3>Built for clients</h3><p>At Taiuo Tech I built AI product workflows for US clients on FastAPI, Next.js and Expo / React Native. I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day.</p></div><div class="card"><h3>Mumbai, start now</h3><p>I live in Mumbai and study B.Tech Data Science at NMIMS MPSTME. I speak English, Hindi and Gujarati and can join immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this matcher running on Finnet&#x27;s real roster, as a paid trial?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Builder%20at%20Finnet Media">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Finnet_Media_AI_Builder.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Finnet Media. Colours and type follow <a href="https://finnetmedia.com/" rel="noopener nofollow">Finnet Media’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
