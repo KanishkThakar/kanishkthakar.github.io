@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@mantawise/voice-ai crashes on non-Latin passenger names · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The kiosk crashes for Łukasz, Ayşe and Đorđe. The fix, and a working demo for the Voice AI Engineer role at Mantawise. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0D14">
+<meta property="og:title" content="The kiosk crashes for Łukasz, Ayşe and Đorđe.">
+<meta property="og:description" content="The kiosk crashes for Łukasz, Ayşe and Đorđe. The fix, and a working demo for the Voice AI Engineer role at Mantawise. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0B0D14;--surface:#11141D;--text:#F4F6F9;--muted:#AAB2BF;--line:#1D2230;--primary:#15E0A6;--onPrimary:#04130D;--accent:#11B888;--radius:14px;--display:'Space Grotesk';--body:'Manrope';--mono:'JetBrains Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/mantawise/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/mantawise/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="@mantawise/voice-ai crashes on non-Latin passenger names · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The kiosk crashes for Łukasz, Ayşe and Đorđe. The fix, and a working demo for the Voice AI Engineer role at Mantawise. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Mantawise</span><span>Voice AI Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“The agent will proactively use this information — greeting the passenger by name and being aware of their needs before they say anything.”<cite>— <a href="https://github.com/Mantawise/voice-ai-docs#readme" rel="noopener nofollow" target="_blank">@mantawise/voice-ai integration guide, read 18 Dec 2026</a></cite></blockquote>
+<h1>The kiosk crashes for Łukasz, Ayşe and Đorđe.</h1>
+<p class="lede">On 18 Dec 2026 I installed @mantawise/voice-ai 0.2.1 from npm and rendered &lt;VoiceAI&gt; with a passenger_name. Maria Santos and José Müller render. Łukasz Kowalski and Ayşe Yılmaz throw InvalidCharacterError, because the SDK encodes the context with btoa(JSON.stringify(context)) and btoa only accepts characters up to U+00FF. The throw happens inside useMemo, so the iframe never appears. Polish, Turkish, Czech, Serbian, Greek, Chinese and Hindi names all hit it. Below: a one-function fix that needs no change to the hosted app, 17 passing tests, and a checker.</p>
+<div class="btns"><a class="btn" href="#demo">Try a passenger name</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · @mantawise/voice-ai 0.2.1 (npm, published by yvar@mantawise.ai)</div><div>dist/index.mjs: p.set(&quot;context&quot;, btoa(JSON.stringify(props.context))); the same for postCall.</div><a href="https://www.npmjs.com/package/@mantawise/voice-ai" rel="noopener nofollow" target="_blank">https://www.npmjs.com/package/@mantawise/voice-ai</a></li><li><div class="meta">18 Dec 2026 · renderToString(&lt;VoiceAI context={{ passenger_name }} /&gt;), React 19, Node 22</div><div>Maria Santos: renders. José Müller: renders. Łukasz Kowalski: InvalidCharacterError. Ayşe Yılmaz: InvalidCharacterError.</div><a href="https://github.com/Mantawise/voice-ai-docs#readme" rel="noopener nofollow" target="_blank">https://github.com/Mantawise/voice-ai-docs#readme</a></li><li><div class="meta">18 Dec 2026 · Hosted app bundle (voice-ai-pi-fawn.vercel.app)</div><div>Reads it back with context: d ? JSON.parse(atob(d)) : void 0, so an ASCII-only encoding of the same JSON decodes to the original text.</div><a href="https://voice-ai-pi-fawn.vercel.app/" rel="noopener nofollow" target="_blank">https://voice-ai-pi-fawn.vercel.app/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">btoa is Latin-1 only, and names are not.</h2><p>The integration guide&#x27;s pre-check-in example passes passenger_name: user.name straight from the user&#x27;s account, and the agent greets the passenger by it. For a name inside Latin-1 that works, which is why José Müller passes a quick test. One character outside it (ł, ş, ğ, đ, ć, any Greek, Cyrillic, CJK or Devanagari letter) and btoa throws during render.</p><p>At an airport kiosk that is not an edge case: any international airport sees these names every hour, and the error leaves a blank screen instead of the agent.</p><div class="tablewrap"><table><thead><tr><th scope="col">passenger_name</th><th scope="col">0.2.1</th><th scope="col">With asciiJson()</th></tr></thead><tbody><tr><td>Maria Santos</td><td>renders</td><td>renders, same URL</td></tr><tr><td>José Müller</td><td>renders</td><td>renders, same text decoded</td></tr><tr><td>Łukasz Kowalski</td><td>InvalidCharacterError</td><td>renders, greets Łukasz Kowalski</td></tr><tr><td>Ayşe Yılmaz</td><td>InvalidCharacterError</td><td>renders, greets Ayşe Yılmaz</td></tr><tr><td>अनन्या शर्मा</td><td>InvalidCharacterError</td><td>renders, greets अनन्या शर्मा</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Escape to ASCII before btoa. The app does not change.</h2><p>asciiJson() is JSON.stringify followed by writing every non-ASCII character as a \uXXXX escape. The string btoa receives is pure ASCII, and the app&#x27;s existing JSON.parse(atob(value)) turns the escapes back into the original letters. For ASCII-only context the URL is byte-for-byte the same as 0.2.1, so existing kiosks see no difference.</p><p>The 17 tests run the app&#x27;s own decoder on the URL: three names that crash 0.2.1, eight scripts (Polish, Turkish, Serbian, Romanian, Greek, Chinese, Hindi, an emoji) that round-trip with the fix, the identical-URL check, and postCall. It is a two-line change in src/build-url.ts.</p>
+<pre><code>// @mantawise/voice-ai buildIframeUrl(): 0.2.1 as published, and the same function with one change.
+//
+// 0.2.1 encodes the passenger context with btoa(JSON.stringify(context)). btoa only takes characters
+// up to U+00FF, so a passenger_name such as &quot;Łukasz Kowalski&quot;, &quot;Ayşe Yılmaz&quot; or &quot;Đorđe Petrović&quot; makes
+// it throw InvalidCharacterError inside the component&#x27;s useMemo, and the kiosk never renders.
+// The hosted app decodes with JSON.parse(atob(value)) (read from its bundle, 18 Dec 2026).
+// asciiJson() writes every non-ASCII character as a JSON \uXXXX escape. The string btoa sees is then
+// pure ASCII, and JSON.parse(atob(value)) on the app side returns the original text unchanged, so the
+// fix needs no change to the app. For ASCII-only context the URL is byte-for-byte the same as 0.2.1.
+
+const DEFAULT_APP_URL = &quot;https://voice-ai-pi-fawn.vercel.app&quot;;
+
+function asciiJson(value) {
+  return JSON.stringify(value).replace(/[\u007f-￿]/g, (c) =&gt; &quot;\\u&quot; + c.charCodeAt(0).toString(16).padStart(4, &quot;0&quot;));
+}
+
+function makeBuilder(encode) {
+  return function buildIframeUrl(props) {
+    const base = (props.appUrl ?? DEFAULT_APP_URL).replace(/\/$/, &quot;&quot;);
+    const p = new URLSearchParams();
+    if (props.apiKey) p.set(&quot;apiKey&quot;, props.apiKey);
+    if (props.locationCode) p.set(&quot;locationCode&quot;, props.locationCode);
+    if (props.deviceId) p.set(&quot;deviceId&quot;, props.deviceId);
+    if (props.mode) p.set(&quot;mode&quot;, props.mode);
+    if (props.avatar !== undefined) p.set(&quot;avatar&quot;, String(props.avatar));
+    if (props.primaryColor) p.set(&quot;primaryColor&quot;, props.primaryColor);
+    if (props.backgroundColor) p.set(&quot;backgroundColor&quot;, props.backgroundColor);
+    if (props.logoUrl) p.set(&quot;logoUrl&quot;, props.logoUrl);
+    if (props.brandName) p.set(&quot;brandName&quot;, props.brandName);
+    if (props.context &amp;&amp; Object.keys(props.context).length &gt; 0) p.set(&quot;context&quot;, btoa(encode(props.context)));
+    if (props.postCall !== undefined) p.set(&quot;postCall&quot;, btoa(encode(props.postCall)));
+    if (props.enabledWarnings &amp;&amp; props.enabledWarnings.length &gt; 0) p.set(&quot;enabledWarnings&quot;, JSON.stringify(props.enabledWarnings));
+    return `${base}?${p.toString()}`;
+  };
+}
+
+const buildIframeUrl021 = makeBuilder(JSON.stringify);
+const buildIframeUrl = makeBuilder(asciiJson);
+
+// What the hosted app does with the context parameter.
+function appReadsContext(url) {
+  const v = new URL(url).searchParams.get(&quot;context&quot;);
+  return v ? JSON.parse(atob(v)) : undefined;
+}
+
+if (typeof module !== &quot;undefined&quot;) module.exports = { buildIframeUrl, buildIframeUrl021, asciiJson, appReadsContext };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">PASS 0.2.1: ASCII name works
+PASS 0.2.1: Latin-1 name works (José Müller)
+PASS 0.2.1: throws on Łukasz Kowalski
+PASS 0.2.1: throws on Ayşe Yılmaz
+PASS 0.2.1: throws on Đorđe Petrović
+PASS fixed: the app reads back Łukasz Kowalski
+PASS fixed: the app reads back Ayşe Yılmaz
+PASS fixed: the app reads back Đorđe Petrović
+PASS fixed: the app reads back Ștefan Popescu
+PASS fixed: the app reads back Μαρία Παπαδοπούλου
+PASS fixed: the app reads back 王伟
+PASS fixed: the app reads back अनन्या शर्मा
+PASS fixed: the app reads back Zoë 😀
+PASS fixed: ASCII context gives the identical URL
+PASS fixed: Latin-1 context still decodes the same
+PASS fixed: non-ASCII postCall transcript URL survives
+PASS asciiJson output is pure ASCII
+
+pass 17, fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_build_url.js
+# pass 17, fail 0
+npm i react react-dom @mantawise/voice-ai@0.2.1
+# renderToString(&lt;VoiceAI apiKey=&quot;x&quot; context={{ passenger_name: &quot;Łukasz Kowalski&quot; }} /&gt;)
+# InvalidCharacterError: Invalid character</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Will the kiosk greet this passenger?</h2><p>Runs in your browser with both versions of buildIframeUrl and the app&#x27;s decoder. Nothing is sent anywhere.</p><div class="demo"><div id="mw">
+<p><b>Type a passenger name</b> (or pick one). Each column builds the kiosk URL the way that version does, then reads it back the way the hosted app does: <code>JSON.parse(atob(context))</code>.</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<button type="button" data-n="Maria Santos">Maria Santos</button>
+<button type="button" data-n="José Müller">José Müller</button>
+<button type="button" data-n="Łukasz Kowalski">Łukasz Kowalski</button>
+<button type="button" data-n="Ayşe Yılmaz">Ayşe Yılmaz</button>
+<button type="button" data-n="Đorđe Petrović">Đorđe Petrović</button>
+<button type="button" data-n="अनन्या शर्मा">अनन्या शर्मा</button>
+</p>
+<input id="mwIn" aria-label="Passenger name" value="Łukasz Kowalski">
+<table style="margin-top:12px"><thead><tr><th></th><th>0.2.1</th><th>with asciiJson()</th></tr></thead><tbody>
+<tr><td>Kiosk</td><td id="mwA"></td><td id="mwB"></td></tr>
+<tr><td>Agent greets</td><td id="mwA2"></td><td id="mwB2"></td></tr>
+</tbody></table>
+<p id="mwNote"></p>
+</div>
+<script>
+// @mantawise/voice-ai buildIframeUrl(): 0.2.1 as published, and the same function with one change.
+//
+// 0.2.1 encodes the passenger context with btoa(JSON.stringify(context)). btoa only takes characters
+// up to U+00FF, so a passenger_name such as "Łukasz Kowalski", "Ayşe Yılmaz" or "Đorđe Petrović" makes
+// it throw InvalidCharacterError inside the component's useMemo, and the kiosk never renders.
+// The hosted app decodes with JSON.parse(atob(value)) (read from its bundle, 18 Dec 2026).
+// asciiJson() writes every non-ASCII character as a JSON \uXXXX escape. The string btoa sees is then
+// pure ASCII, and JSON.parse(atob(value)) on the app side returns the original text unchanged, so the
+// fix needs no change to the app. For ASCII-only context the URL is byte-for-byte the same as 0.2.1.
+
+const DEFAULT_APP_URL = "https://voice-ai-pi-fawn.vercel.app";
+
+function asciiJson(value) {
+  return JSON.stringify(value).replace(/[\u007f-￿]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+}
+
+function makeBuilder(encode) {
+  return function buildIframeUrl(props) {
+    const base = (props.appUrl ?? DEFAULT_APP_URL).replace(/\/$/, "");
+    const p = new URLSearchParams();
+    if (props.apiKey) p.set("apiKey", props.apiKey);
+    if (props.locationCode) p.set("locationCode", props.locationCode);
+    if (props.deviceId) p.set("deviceId", props.deviceId);
+    if (props.mode) p.set("mode", props.mode);
+    if (props.avatar !== undefined) p.set("avatar", String(props.avatar));
+    if (props.primaryColor) p.set("primaryColor", props.primaryColor);
+    if (props.backgroundColor) p.set("backgroundColor", props.backgroundColor);
+    if (props.logoUrl) p.set("logoUrl", props.logoUrl);
+    if (props.brandName) p.set("brandName", props.brandName);
+    if (props.context && Object.keys(props.context).length > 0) p.set("context", btoa(encode(props.context)));
+    if (props.postCall !== undefined) p.set("postCall", btoa(encode(props.postCall)));
+    if (props.enabledWarnings && props.enabledWarnings.length > 0) p.set("enabledWarnings", JSON.stringify(props.enabledWarnings));
+    return `${base}?${p.toString()}`;
+  };
+}
+
+const buildIframeUrl021 = makeBuilder(JSON.stringify);
+const buildIframeUrl = makeBuilder(asciiJson);
+
+// What the hosted app does with the context parameter.
+function appReadsContext(url) {
+  const v = new URL(url).searchParams.get("context");
+  return v ? JSON.parse(atob(v)) : undefined;
+}
+
+
+(function(){
+  var inp=document.getElementById("mwIn");
+  function attempt(build){
+    try { var url=build({apiKey:"demo",locationCode:"AMS",mode:"kiosk",context:{passenger_name:inp.value,passenger_ssr:"WCHR"}}); return {ok:true,name:appReadsContext(url).passenger_name}; }
+    catch(e){ return {ok:false,err:e.name||"Error"}; }
+  }
+  function run(){
+    var a=attempt(buildIframeUrl021), b=attempt(buildIframeUrl);
+    document.getElementById("mwA").textContent=a.ok?"renders":"crashes: "+a.err;
+    document.getElementById("mwB").textContent=b.ok?"renders":"crashes: "+b.err;
+    document.getElementById("mwA2").textContent=a.ok?a.name:"-";
+    document.getElementById("mwB2").textContent=b.ok?b.name:"-";
+    document.getElementById("mwNote").textContent=(!a.ok&&b.ok)?"0.2.1 throws inside useMemo, so the iframe never appears for this passenger.":(a.ok?"Both versions build the same URL for this name.":"");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#mw button[data-n]"),function(b){b.addEventListener("click",function(){inp.value=b.getAttribute("data-n");run();});});
+  inp.addEventListener("input",run);
+  run();
+})();
+</script>
+
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Voice AI Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI engineer in Mumbai who builds voice agents.</p><div class="cards"><div class="card"><h3>Voice agents, end to end</h3><p>At Soul Yatri I built local voice prototypes with streaming Whisper / Qwen / Kokoro pipelines and multilingual speech-to-speech, with interruption handling, turn detection and conversational memory.</p></div><div class="card"><h3>Multilingual by default</h3><p>Soul Yatri Voice is an on-device speech-to-speech system that holds English, Hindi and Gujarati conversations with automatic language routing. Names outside Latin-1 are my normal test case.</p></div><div class="card"><h3>Speech models, evaluated</h3><p>In my Expressive Multilingual Voice Lab I ran 500 optimizer steps of Hindi speech adaptation (LoRA / PEFT) and evaluated with WER, CER and synthesis timing.</p></div><div class="card"><h3>React and TypeScript for the embed</h3><p>Python, TypeScript, React, Next.js and Expo / React Native; at Taiuo Tech I shipped web and mobile apps for multiple US clients, the kind of host apps your SDK lives in.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours (Rotterdam is 4.5 hours behind me), and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want every passenger greeted by name this week?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Voice AI Engineer%20at%20Mantawise">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Mantawise_Voice_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Mantawise. Colours and type follow <a href="https://mantawise.ai/about" rel="noopener nofollow">Mantawise’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
