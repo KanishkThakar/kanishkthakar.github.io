@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUAC&#x27;s test suite fails on Node 22 LTS · a job sample by Kanishk Thakar</title>
+<meta name="description" content="npm test in QUAC fails on Node 22 by one bit of Math.pow. The fix, and a working demo for the Software Engineer, QUAC and Groundwork role at Vectoria. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="npm test in QUAC fails on Node 22 by one bit of Math.pow.">
+<meta property="og:description" content="npm test in QUAC fails on Node 22 by one bit of Math.pow. The fix, and a working demo for the Software Engineer, QUAC and Groundwork role at Vectoria. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FFFFFF;--surface:#F5F6F7;--text:#06202B;--muted:#4C5E66;--line:#DCE0E1;--primary:#06202B;--onPrimary:#FFFFFF;--accent:#077A7D;--radius:12px;--display:'Fraunces';--body:'Outfit';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/vectoria/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/vectoria/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QUAC&#x27;s test suite fails on Node 22 LTS · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="npm test in QUAC fails on Node 22 by one bit of Math.pow. The fix, and a working demo for the Software Engineer, QUAC and Groundwork role at Vectoria. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Vectoria</span><span>Software Engineer, QUAC and Groundwork · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Every field is optional, so an app reads the ones it knows and skips the rest.”<cite>— <a href="https://vectoria.com.au/" rel="noopener nofollow" target="_blank">vectoria.com.au, QUAC section, read 18 Dec 2026</a></cite></blockquote>
+<h1>npm test in QUAC fails on Node 22 by one bit of Math.pow.</h1>
+<p class="lede">On 18 Dec 2026 I cloned vectoriahq/quac (main, 16 Dec) and ran npm test on an Apple silicon Mac. On Node 26 all 1,584 tests pass. On Node 22.23.1, still a supported LTS, one fails: the answers file that the Python port reads expects scale_exponential(0.25, 0, 1, 100, 200, 0.5) = 131.8207169492571 and gets 131.82071694925708, because V8 12.4&#x27;s Math.pow(0.5, 0.25) is one bit away from V8 14&#x27;s and from Python&#x27;s. CI is green only because .nvmrc pins Node 24. Below: a five-line change to the test that saves 15 significant digits, the runs on both Nodes, and a calculator.</p>
+<div class="btns"><a class="btn" href="#demo">Evaluate a scale</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 18 Dec 2026</p><ul class="evidence"><li><div class="meta">18 Dec 2026 · npm test, Node 22.23.1 (V8 12.4), quac main 96116d2</div><div>1 failed | 1583 passed. expressionAnswers.test.ts &gt; qgisExpression &gt; saves its answers: snapshot mismatch, &quot;value&quot;: 131.8207169492571 expected, 131.82071694925708 received.</div><a href="https://github.com/vectoriahq/quac/blob/main/packages/quac/src/tests/expressionAnswers.test.ts" rel="noopener nofollow" target="_blank">https://github.com/vectoriahq/quac/blob/main/packages/quac/src/tests/expressionAnswers.test.ts</a></li><li><div class="meta">18 Dec 2026 · Math.pow(0.5, 0.25) on three runtimes</div><div>Node 22.23.1: 0.8408964152537146. Node 26.8.1: 0.8408964152537145. Python 3.15: 0.8408964152537145.</div><a href="https://github.com/vectoriahq/quac/blob/main/packages/quac/src/parse/qgisExpression.ts" rel="noopener nofollow" target="_blank">https://github.com/vectoriahq/quac/blob/main/packages/quac/src/parse/qgisExpression.ts</a></li><li><div class="meta">8 Nov 2026 · .nvmrc: 24.22.1; packages/quac/package.json has no engines field</div><div>CI and npm-publish use .nvmrc, so the snapshot only matches the V8 that Node 24 ships. The Python port already compares these values with math.isclose(rel_tol=1e-12).</div><a href="https://github.com/vectoriahq/quac/blob/main/.nvmrc" rel="noopener nofollow" target="_blank">https://github.com/vectoriahq/quac/blob/main/.nvmrc</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The QGIS answers are right. The test is asking for 17 digits.</h2><p>QUAC&#x27;s answers files are a good idea: the JavaScript writes its outputs once and the Python port in quac-qgis-server must match them, so the two readers cannot drift. The Python side already allows for floating point with rel_tol=1e-12. The JavaScript side snapshots the full 17-digit double, so the file it writes depends on which V8 computed Math.pow, and a contributor on Node 22 sees a red suite on a clean checkout.</p><p>Nothing a map shows changes: the difference is in the 17th significant digit. It is a test that fails for the wrong reason, which is the kind that teaches people to ignore red.</p><div class="tablewrap"><table><thead><tr><th scope="col">Run (macOS arm64, 18 Dec)</th><th scope="col">main</th><th scope="col">with the change</th></tr></thead><tbody><tr><td>npm test, Node 22.23.1</td><td>1 failed, 1,583 passed</td><td>1,584 passed</td></tr><tr><td>npm test, Node 26.8.1</td><td>1,584 passed</td><td>1,584 passed</td></tr><tr><td>npm run test:server (Python port, 481 tests)</td><td>passes</td><td>passes, reading the new file</td></tr><tr><td>answers/qgisExpression.json from Node 22 vs Node 26</td><td>differs</td><td>byte-identical</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Save the scale answers at 15 significant digits.</h2><p>scaleAnswers() now passes each value through Number(value.toPrecision(15)) before it is saved. That is three orders of magnitude tighter than the Python port&#x27;s 1e-12 tolerance, so the cross-check keeps its teeth, and it absorbs a last-bit difference in Math.pow. I regenerated the answers file with vitest -u on both Nodes and got the same bytes; 20 of the saved scale values change in their 16th or 17th digit.</p><p>evaluateScale itself is unchanged: it matches QGIS&#x27;s formulas, and a browser computes whatever its engine&#x27;s Math.pow gives. Adding &quot;engines&quot;: {&quot;node&quot;: &quot;&gt;=24&quot;} is the other option if Node 22 is not meant to be supported; this way keeps it working.</p>
+<pre><code>diff --git a/packages/quac/src/tests/expressionAnswers.test.ts b/packages/quac/src/tests/expressionAnswers.test.ts
+index ae5de15..a96f6a5 100644
+--- a/packages/quac/src/tests/expressionAnswers.test.ts
++++ b/packages/quac/src/tests/expressionAnswers.test.ts
+@@ -497,7 +497,11 @@ describe(&#x27;qgisExpression&#x27;, () =&gt; {
+       [&#x27;scale_exponential&#x27;, 5, 0, 10, 0, 1, 0], [&#x27;scale_exponential&#x27;, 5, 0, 10, 0, 1], [&#x27;scale_exponential&#x27;, 500, 0, 1000, 0, 1, 1e300], [&#x27;scale_polynomial&#x27;, 5, 0, 1e-300, 0, 1e300, 300],
+       [&#x27;scale_polynomial&#x27;, 5, 10, 0, 0, 1, 2], [&#x27;scale_exponential&#x27;, 0.25, 0, 1, 100, 200, 0.5]
+     )
+-    return cases.map((args) =&gt; ({ args: args.map((arg) =&gt; (typeof arg === &#x27;number&#x27; &amp;&amp; Number.isNaN(arg) ? &#x27;NaN&#x27; : arg ?? null)), value: evaluateScale(...args) }))
++    // Math.pow differs in the last bit between V8 versions (Node 22 and 24 give 131.82071694925708 and
++    // 131.8207169492571 for the last case), so save 15 significant digits: the same file on every Node,
++    // and well inside the Python port&#x27;s rel_tol of 1e-12.
++    const stable = (value: number | null) =&gt; (value === null ? null : Number(value.toPrecision(15)))
++    return cases.map((args) =&gt; ({ args: args.map((arg) =&gt; (typeof arg === &#x27;number&#x27; &amp;&amp; Number.isNaN(arg) ? &#x27;NaN&#x27; : arg ?? null)), value: stable(evaluateScale(...args)) }))
+   }
+ 
+   it(&#x27;saves its answers&#x27;, async () =&gt; {
+
+# and the answers file it saves (20 scale values change in the 16th-17th digit), first lines:
+diff --git a/packages/quac/src/tests/answers/qgisExpression.json b/packages/quac/src/tests/answers/qgisExpression.json
+index 400608e..2975ca4 100644
+--- a/packages/quac/src/tests/answers/qgisExpression.json
++++ b/packages/quac/src/tests/answers/qgisExpression.json
+@@ -27611,7 +27611,7 @@
+         10,
+         0.5
+       ],
+-      &quot;value&quot;: 1.284604989415154
++      &quot;value&quot;: 1.28460498941515
+     },
+     {
+       &quot;args&quot;: [
+@@ -27623,7 +27623,7 @@
+         10,
+         0.5
+       ],
+-      &quot;value&quot;: 3.636038969321072
++      &quot;value&quot;: 3.63603896932107
+     },
+     {
+       &quot;args&quot;: [
+@@ -27635,7 +27635,7 @@
+         10,</code></pre><p class="kicker">Tests</p><pre><code class="pass">Same, on main without the change
+
+$ node v22.23.1: npm test
+     × saves its answers 171ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  Snapshots  1 failed
+ Test Files  1 failed | 73 passed (74)
+      Tests  1 failed | 1583 passed (1584)
+
+$ node v26.8.1: npm test
+ Test Files  74 passed (74)
+      Tests  1584 passed (1584)
+
+
+vectoriahq/quac main 96116d2 (16 Dec 2026), with test-stable-scales.diff; 18 Dec 2026, macOS arm64
+
+$ node v22.23.1: npm test
+ Test Files  74 passed (74)
+      Tests  1584 passed (1584)
+
+
+$ node v26.8.1: npm test
+ Test Files  74 passed (74)
+      Tests  1584 passed (1584)
+
+$ npm run test:server   (Python port reads the same answers file)
+Ran 481 tests in 1.273s
+OK
+answers/qgisExpression.json regenerated with -u on Node 22.23.1 and on Node 26.8.1 after the change: cmp says identical.
+
+v22.23.1 (V8 12.4.254.21-node.56): Math.pow(0.5, 0.25) = 0.8408964152537146, scale_exponential(0.25, 0, 1, 100, 200, 0.5) = 131.82071694925708
+v26.8.1 (V8 14.6.202.34-node.28): Math.pow(0.5, 0.25) = 0.8408964152537145, scale_exponential(0.25, 0, 1, 100, 200, 0.5) = 131.8207169492571
+Python 3.15.2 (QGIS-side port): 0.5**0.25 = 0.8408964152537145, value = 131.8207169492571
+</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>git clone https://github.com/vectoriahq/quac &amp;&amp; cd quac &amp;&amp; npm ci
+nvm use 22 &amp;&amp; npm test        # 1 failed: saves its answers, 131.82071694925708
+git apply test-stable-scales.diff
+nvm use 22 &amp;&amp; npm test &amp;&amp; nvm use 24 &amp;&amp; npm test &amp;&amp; npm run test:server</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Evaluate a QGIS scale function</h2><p>The same formula as QUAC&#x27;s evaluateScale, running in your browser. Nothing is sent anywhere.</p><div class="demo"><div id="qs">
+<p><b>Same expression, two Node versions.</b> Pick a QGIS scale function and its arguments. The page computes it the way QUAC's evaluateScale does, then shows the value your answers file saves today and the value it saves with the fix (15 significant digits).</p>
+<p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+<select id="qsFn" aria-label="Function"><option>scale_exponential</option><option>scale_polynomial</option><option>scale_linear</option></select>
+<input id="qsArgs" aria-label="value, domain min, domain max, range min, range max, exponent" value="0.25, 0, 1, 100, 200, 0.5" style="max-width:320px">
+<button type="button" id="qsGo">Evaluate</button>
+</p>
+<table><tbody>
+<tr><th>This browser computes</th><td id="qsRaw" style="font-family:var(--mono)"></td></tr>
+<tr><th>Node 22.23.1 computed (18 Dec)</th><td style="font-family:var(--mono)">131.82071694925708 for the default case</td></tr>
+<tr><th>Node 26.8.1 and Python computed</th><td style="font-family:var(--mono)">131.8207169492571 for the default case</td></tr>
+<tr><th>Saved with the fix</th><td id="qsFix" style="font-family:var(--mono)"></td></tr>
+</tbody></table>
+<p id="qsNote"></p>
+</div>
+<script>
+(function(){
+  function evaluateScale(name,value,dMin,dMax,rMin,rMax,exponent){
+    if([value,dMin,dMax,rMin,rMax].some(function(v){return v===null||Number.isNaN(v);}))return null;
+    if(name!=="scale_linear"&&(exponent===null||exponent===undefined||Number.isNaN(exponent)||exponent<=0))return null;
+    if(dMin>=dMax)return null; if(value>=dMax)return rMax; if(value<=dMin)return rMin;
+    var s;
+    if(name==="scale_linear"){var m=(rMax-rMin)/(dMax-dMin);s=m*value+(rMin-dMin*m);}
+    else if(name==="scale_polynomial"){s=((rMax-rMin)/Math.pow(dMax-dMin,exponent))*Math.pow(value-dMin,exponent)+rMin;}
+    else{var r=(Math.pow(exponent,value-dMin)-1)/(Math.pow(exponent,dMax-dMin)-1);s=(rMax-rMin)*r+rMin;}
+    return Number.isFinite(s)?s:null;}
+  function stable(v){return v===null?null:Number(v.toPrecision(15));}
+  function run(){
+    var a=document.getElementById("qsArgs").value.split(",").map(function(x){x=x.trim();return x===""||x==="null"?null:Number(x);});
+    var v=evaluateScale(document.getElementById("qsFn").value,a[0],a[1],a[2],a[3],a[4],a.length>5?a[5]:null);
+    document.getElementById("qsRaw").textContent=String(v);
+    document.getElementById("qsFix").textContent=String(stable(v));
+    document.getElementById("qsNote").textContent=v===null?"QGIS gives no value for these arguments, and neither does QUAC.":"The saved value no longer depends on which JavaScript engine ran the test: with the fix the answers file came out byte-identical on Node 22.23.1 and 26.8.1, and the Python port still checks to 12 digits.";}
+  document.getElementById("qsGo").addEventListener("click",run);
+  document.getElementById("qsFn").addEventListener("change",run);
+  run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer, QUAC and Groundwork · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. I work in TypeScript and Python, I run the tests before I trust them, and I ship.</p><div class="cards"><div class="card"><h3>TypeScript and Python</h3><p>TypeScript, React, Next.js and Node.js on the web; Python, FastAPI and PostgreSQL behind it. Both sides of a package like QUAC and its QGIS Server port.</p></div><div class="card"><h3>Forms and field apps</h3><p>At Taiuo Tech I built skin-analysis workflows on FastAPI, Next.js and Expo / React Native, with photo-quality gates and response validation, for multiple US clients.</p></div><div class="card"><h3>Images and geometry</h3><p>NyayaLens AI and Metrology: OpenCV, PaddleOCR and Tesseract pipelines behind FastAPI, measuring from images.</p></div><div class="card"><h3>Constraint solving</h3><p>NMIMS Exam Timetable Generator: OR-Tools CP-SAT with a React front end.</p></div><div class="card"><h3>Remote from Mumbai, start now</h3><p>I can work full-time remotely, join calls Monday to Friday in agreed hours, and start immediately. I use Claude Code, Cursor and Copilot daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want help getting Groundwork to its first organisations?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer, QUAC and Groundwork%20at%20Vectoria">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Vectoria_Software_Engineer_QUAC_and_Groundwork.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 18 Dec 2026. Not affiliated with Vectoria. Colours and type follow <a href="https://vectoria.com.au/" rel="noopener nofollow">Vectoria’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
