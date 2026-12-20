@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>React Native deep links and kickoff times: safe routing, attribution, UK clock change, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Deep-link routing and kickoff-time localisation for a sports-travel app, built for the SDE 2 Mobile role. The fix, and a working demo for the Software Development Engineer 2 - Mobile (React Native) role at DreamSetGo. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131416">
+<meta property="og:title" content="Deep-link routing and kickoff-time localisation for a sports-travel app, built for the SDE 2 Mobile role.">
+<meta property="og:description" content="Deep-link routing and kickoff-time localisation for a sports-travel app, built for the SDE 2 Mobile role. The fix, and a working demo for the Software Development Engineer 2 - Mobile (React Native) role at DreamSetGo. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#131416;--surface:#1c1d21;--text:#e4e7eb;--muted:#9ca3af;--line:#303239;--primary:#a88650;--onPrimary:#131416;--accent:#d1d5db;--radius:10px;--display:'Montserrat';--body:'Inter';--mono:'Roboto Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/dreamsetgo/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/dreamsetgo/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="React Native deep links and kickoff times: safe routing, attribution, UK clock change, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Deep-link routing and kickoff-time localisation for a sports-travel app, built for the SDE 2 Mobile role. The fix, and a working demo for the Software Development Engineer 2 - Mobile (React Native) role at DreamSetGo. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → DreamSetGo</span><span>Software Development Engineer 2 - Mobile (React Native) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Integrate REST APIs, authentication, push notifications, deep linking, and other native mobile capabilities.”<cite>— <a href="https://www.linkedin.com/jobs/view/4499238128/" rel="noopener nofollow" target="_blank">DreamSetGo, SDE 2 - Mobile (React Native) post, read 21 Dec 2026</a></cite></blockquote>
+<h1>Deep-link routing and kickoff-time localisation for a sports-travel app, built for the SDE 2 Mobile role.</h1>
+<p class="lede">DreamSetGo sells hospitality tickets for matches abroad, so two small things decide whether a fan trusts the app: a link from a push or a WhatsApp share has to open the right event, and the kickoff time has to be right in India. A London 15:00 kickoff is 20:30 IST in January but 19:30 IST in April, after the UK clocks change. I built both as a small JavaScript module for React Native and the Next.js site: a deep-link parser that validates event ids, keeps attribution separate and sends private routes to login, and a venue-time converter built on Intl that handles daylight saving. 11 passing tests and a live version below.</p>
+<div class="btns"><a class="btn" href="#demo">Route a link</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · SDE 2 - Mobile (React Native) post</div><div>Mumbai office; 2-4 years; React Native for Android and iOS; deep linking, push, auth; TestFlight, Play Console and OTA updates (EAS Update or CodePush); Claude Code in the daily workflow; React and Next.js a plus.</div><a href="https://www.linkedin.com/jobs/view/4499238128/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4499238128/</a></li><li><div class="meta">21 Dec 2026 · dreamsetgo.com sitemaps</div><div>The sitemap index points to three sitemaps. products-sitemap.xml (372 event and holiday URLs) and category-sitemap.xml (56) carry no lastmod dates, while explore-sitemap.xml has them on 43 of 44, so search engines cannot tell which dated event pages changed.</div><a href="https://www.dreamsetgo.com/products-sitemap.xml" rel="noopener nofollow" target="_blank">https://www.dreamsetgo.com/products-sitemap.xml</a></li><li><div class="meta">21 Dec 2026 · Event page titles</div><div>Separate Donny Osmond dates (e.g. Newcastle on 21 Jan and Cardiff on 1 Feb 2027 on the homepage) share the same page title, &quot;Donny Osmond | DreamSetGo&quot;, so search results cannot tell the dates apart.</div><a href="https://www.dreamsetgo.com/" rel="noopener nofollow" target="_blank">https://www.dreamsetgo.com/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where links and times go wrong in a travel app.</h2><p>A fan taps a link in a WhatsApp group or a push about Manchester City v Tottenham. If the event id is malformed, or the link comes from another domain, the app should land somewhere safe, not crash. Once inside, a kickoff shown an hour off because of the UK clock change costs a fan their match.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the module does</th></tr></thead><tbody><tr><td>Web link with utm_source and seats</td><td>Event screen; seats kept, utm moved to attribution</td></tr><tr><td>dreamsetgo:// link with an upper-case id</td><td>same Event screen, id normalised</td></tr><tr><td>/order/123 from an old email</td><td>Login first, then back to the order</td></tr><tr><td>Malformed event id or another domain</td><td>safe Home fallback with a reason</td></tr><tr><td>London 15:00 on 3 Jan 2027</td><td>20:30 IST</td></tr><tr><td>London 16:30 on 28 Mar 2027 (clock change day)</td><td>15:30 UTC, computed through Intl</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">linking.js: parseLink() and localKickoff().</h2><p>parseLink() accepts the web host and the app scheme, separates tracking parameters, validates UUID event ids and maps routes to screens; in React Navigation this is the linking config&#x27;s getStateFromPath. localKickoff() converts venue-local fixture times to UTC with a two-pass Intl offset (so DST edges are right) and formats them for the user&#x27;s zone.</p><p>Plain JavaScript (works in React Native with Hermes Intl and in Next.js), 11 node:test cases.</p>
+<pre><code>// Deep links and kickoff times for a sports-travel app (React Native + web).
+//
+// parseLink(url): turns https://www.dreamsetgo.com/... or dreamsetgo://... links (from push
+//   notifications, WhatsApp shares, ads) into a screen + params, or a safe fallback. It rejects
+//   other hosts, strips tracking params into `attribution`, and validates event ids (UUID v4 shape),
+//   so a malformed push never crashes navigation.
+// localKickoff(isoLocal, venueTz, userTz): converts a venue-local kickoff (as fixtures are
+//   published) to the user&#x27;s zone with Intl, so London 15:00 shows 20:30 IST in winter (GMT)
+//   and 19:30 IST in summer (BST), the bug that sends fans to the stadium an hour wrong.
+&#x27;use strict&#x27;;
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const HOSTS = new Set([&#x27;www.dreamsetgo.com&#x27;, &#x27;dreamsetgo.com&#x27;]);
+const TRACK = /^(utm_[a-z]+|fbclid|gclid|ref)$/;
+
+function parseLink(raw) {
+  let u;
+  try { u = new URL(raw); } catch (e) { return { screen: &#x27;Home&#x27;, params: {}, error: &#x27;not a URL&#x27; }; }
+  let parts;
+  if (u.protocol === &#x27;dreamsetgo:&#x27;) parts = [u.hostname, ...u.pathname.split(&#x27;/&#x27;)].filter(Boolean);
+  else if ((u.protocol === &#x27;https:&#x27; || u.protocol === &#x27;http:&#x27;) &amp;&amp; HOSTS.has(u.hostname)) parts = u.pathname.split(&#x27;/&#x27;).filter(Boolean);
+  else return { screen: &#x27;Home&#x27;, params: {}, error: &#x27;foreign host&#x27; };
+  const attribution = {}, query = {};
+  for (const [k, v] of u.searchParams) (TRACK.test(k) ? attribution : query)[k] = v;
+  const res = (screen, params) =&gt; ({ screen, params, attribution });
+  if (parts.length === 0) return res(&#x27;Home&#x27;, {});
+  if (parts[0] === &#x27;collective&#x27; &amp;&amp; parts[1]) return res(&#x27;Holiday&#x27;, { slug: parts[1] });
+  if ([&#x27;profile&#x27;, &#x27;order&#x27;, &#x27;order-view&#x27;, &#x27;checkout&#x27;].includes(parts[0])) return res(&#x27;Login&#x27;, { next: &#x27;/&#x27; + parts.join(&#x27;/&#x27;) });
+  if (parts.length === 2 &amp;&amp; UUID.test(parts[1])) return res(&#x27;Event&#x27;, { team: parts[0], id: parts[1].toLowerCase(), ...query });
+  if (parts.length === 2) return { ...res(&#x27;Home&#x27;, {}), error: &#x27;bad event id&#x27; };
+  if (parts.length === 1) return res(&#x27;Category&#x27;, { slug: parts[0] });
+  return { ...res(&#x27;Home&#x27;, {}), error: &#x27;unknown route&#x27; };
+}
+
+function zoneOffsetMin(utcMs, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat(&#x27;en-US&#x27;, { timeZone: tz, hourCycle: &#x27;h23&#x27;,
+    year: &#x27;numeric&#x27;, month: &#x27;2-digit&#x27;, day: &#x27;2-digit&#x27;, hour: &#x27;2-digit&#x27;, minute: &#x27;2-digit&#x27; })
+    .formatToParts(new Date(utcMs)).map((x) =&gt; [x.type, x.value]));
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  return Math.round((asUtc - utcMs) / 60000);
+}
+
+function venueToUtc(isoLocal, venueTz) {
+  const [d, t] = isoLocal.split(&#x27;T&#x27;);
+  const [y, mo, da] = d.split(&#x27;-&#x27;).map(Number), [h, mi] = t.split(&#x27;:&#x27;).map(Number);
+  const guess = Date.UTC(y, mo - 1, da, h, mi);
+  let utc = guess - zoneOffsetMin(guess, venueTz) * 60000;
+  utc = guess - zoneOffsetMin(utc, venueTz) * 60000; // second pass handles the DST boundary
+  return utc;
+}
+
+function localKickoff(isoLocal, venueTz, userTz = &#x27;Asia/Kolkata&#x27;) {
+  const utc = venueToUtc(isoLocal, venueTz);
+  const fmt = new Intl.DateTimeFormat(&#x27;en-GB&#x27;, { timeZone: userTz, weekday: &#x27;short&#x27;, day: &#x27;2-digit&#x27;, month: &#x27;short&#x27;, hour: &#x27;2-digit&#x27;, minute: &#x27;2-digit&#x27;, hourCycle: &#x27;h23&#x27; });
+  return { utc: new Date(utc).toISOString(), local: fmt.format(new Date(utc)) };
+}
+
+module.exports = { parseLink, localKickoff, venueToUtc };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">ok 1 - web event link
+ok 2 - app scheme event link
+ok 3 - holiday link
+ok 4 - category link
+ok 5 - private route goes to login with next
+ok 6 - bad event id falls back
+ok 7 - foreign host and garbage
+ok 8 - London 15:00 in winter is 20:30 IST
+ok 9 - London 15:00 in summer (BST) is 19:30 IST
+ok 10 - Suzuka 14:00 JST is 10:30 IST
+ok 11 - day the clocks change in UK (28 Mar 2027)
+# tests 11
+# pass 11
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;console.log(require(&#x27;./linking&#x27;).localKickoff(&#x27;2027-04-10T15:00&#x27;,&#x27;Europe/London&#x27;).local)&quot;
+# Sat 10 Apr, 19:30</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Route a link, then check kickoffs.</h2><p>Try the buttons for each kind of link, then switch the time zone to see the fixtures move, including the UK clock change.</p><div class="demo"><div id="dl">
+<p>Paste any link a fan might tap (from a push, a WhatsApp share or an ad) and see where the app would open it. Below, fixtures published in venue time are shown in your chosen time zone, including the UK clock change. Runs in your browser; nothing is sent anywhere. Event ids and fixtures are examples.</p>
+<p><input id="dlIn" style="width:100%;font-family:var(--mono)" value="https://www.dreamsetgo.com/man-united/c64c6205-64fe-4f5d-8de6-21b7d405114b?utm_source=whatsapp&amp;seats=2" aria-label="Deep link"></p>
+<p><button type="button" id="dlGo">Route it</button> <button type="button" data-u="dreamsetgo://everton/BC76493A-A9E6-46E7-97E2-1674FECBBF2B">App scheme</button> <button type="button" data-u="https://dreamsetgo.com/collective/padel-retreat-in-bali">Holiday</button> <button type="button" data-u="https://www.dreamsetgo.com/order/88231">Private order</button> <button type="button" data-u="https://www.dreamsetgo.com/man-united/12345">Bad id</button> <button type="button" data-u="https://evil.example/x">Foreign host</button></p>
+<pre id="dlOut" style="font-family:var(--mono);font-size:13px;white-space:pre-wrap" aria-live="polite"></pre>
+<p><label>Show kickoffs in <select id="dlTz"><option>Asia/Kolkata</option><option>Asia/Dubai</option><option>Europe/London</option><option>America/New_York</option></select></label></p>
+<table style="width:100%"><thead><tr><th>Fixture (example)</th><th>Venue time</th><th>Your time</th></tr></thead><tbody id="dlFx"></tbody></table>
+<script>
+(function(){
+
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const HOSTS = new Set(['www.dreamsetgo.com', 'dreamsetgo.com']);
+const TRACK = /^(utm_[a-z]+|fbclid|gclid|ref)$/;
+
+function parseLink(raw) {
+  let u;
+  try { u = new URL(raw); } catch (e) { return { screen: 'Home', params: {}, error: 'not a URL' }; }
+  let parts;
+  if (u.protocol === 'dreamsetgo:') parts = [u.hostname, ...u.pathname.split('/')].filter(Boolean);
+  else if ((u.protocol === 'https:' || u.protocol === 'http:') && HOSTS.has(u.hostname)) parts = u.pathname.split('/').filter(Boolean);
+  else return { screen: 'Home', params: {}, error: 'foreign host' };
+  const attribution = {}, query = {};
+  for (const [k, v] of u.searchParams) (TRACK.test(k) ? attribution : query)[k] = v;
+  const res = (screen, params) => ({ screen, params, attribution });
+  if (parts.length === 0) return res('Home', {});
+  if (parts[0] === 'collective' && parts[1]) return res('Holiday', { slug: parts[1] });
+  if (['profile', 'order', 'order-view', 'checkout'].includes(parts[0])) return res('Login', { next: '/' + parts.join('/') });
+  if (parts.length === 2 && UUID.test(parts[1])) return res('Event', { team: parts[0], id: parts[1].toLowerCase(), ...query });
+  if (parts.length === 2) return { ...res('Home', {}), error: 'bad event id' };
+  if (parts.length === 1) return res('Category', { slug: parts[0] });
+  return { ...res('Home', {}), error: 'unknown route' };
+}
+
+function zoneOffsetMin(utcMs, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date(utcMs)).map((x) => [x.type, x.value]));
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  return Math.round((asUtc - utcMs) / 60000);
+}
+
+function venueToUtc(isoLocal, venueTz) {
+  const [d, t] = isoLocal.split('T');
+  const [y, mo, da] = d.split('-').map(Number), [h, mi] = t.split(':').map(Number);
+  const guess = Date.UTC(y, mo - 1, da, h, mi);
+  let utc = guess - zoneOffsetMin(guess, venueTz) * 60000;
+  utc = guess - zoneOffsetMin(utc, venueTz) * 60000; // second pass handles the DST boundary
+  return utc;
+}
+
+function localKickoff(isoLocal, venueTz, userTz = 'Asia/Kolkata') {
+  const utc = venueToUtc(isoLocal, venueTz);
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: userTz, weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  return { utc: new Date(utc).toISOString(), local: fmt.format(new Date(utc)) };
+}
+
+
+var FX=[['Manchester City v Tottenham, Manchester','2027-01-03T15:00','Europe/London'],['Arsenal v Brentford, London','2027-01-05T19:45','Europe/London'],['Premier League, day the UK clocks change','2027-03-28T16:30','Europe/London'],['Premier League in April (BST)','2027-04-10T15:00','Europe/London'],['Japanese Grand Prix, Suzuka','2027-04-11T14:00','Asia/Tokyo']];
+function route(u){document.getElementById('dlIn').value=u;document.getElementById('dlOut').textContent=JSON.stringify(parseLink(u),null,1)}
+function fx(){var tz=document.getElementById('dlTz').value,b=document.getElementById('dlFx');b.innerHTML='';FX.forEach(function(f){var tr=document.createElement('tr');[f[0],f[1].replace('T',' ')+' ('+f[2]+')',localKickoff(f[1],f[2],tz).local].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});b.appendChild(tr)})}
+document.getElementById('dlGo').onclick=function(){route(document.getElementById('dlIn').value)};
+document.querySelectorAll('#dl button[data-u]').forEach(function(b){b.onclick=function(){route(b.getAttribute('data-u'))}});
+document.getElementById('dlTz').onchange=fx;route(document.getElementById('dlIn').value);fx();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Development Engineer 2 - Mobile (React Native) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>React Native in production</h3><p>At Taiuo Tech I built client workflows across Expo / React Native, Next.js and FastAPI for US clients, with photo-quality gates and structured response validation.</p></div><div class="card"><h3>On-device and native work</h3><p>Soul Yatri Voice runs speech-to-speech on Apple silicon with MLX, the kind of native-module and performance work a mobile app needs.</p></div><div class="card"><h3>Claude Code daily</h3><p>I use Claude Code, Cursor, Copilot and Codex every day and review and test what they write, as with the module above.</p></div><div class="card"><h3>React and Next.js</h3><p>React front ends over Python services (NMIMS Exam Timetable Generator) and Next.js for client projects.</p></div><div class="card"><h3>Mumbai, ready now</h3><p>I live in Mumbai and can start immediately at your office.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this in your linking config before the next release?</h2><p>I am open to joining your Mumbai team, starting immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Development Engineer 2 - Mobile (React Native)%20at%20DreamSetGo">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_DreamSetGo_SDE_2_Mobile_React_Native.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with DreamSetGo. Colours and type follow <a href="https://www.dreamsetgo.com/" rel="noopener nofollow">DreamSetGo’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
