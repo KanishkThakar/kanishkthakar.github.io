@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead merge for WhatsApp CRM: Indian phone normalisation, cross-source dedupe, opt-in gate, 10 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A lead-intake cleaner for a WhatsApp CRM, built as a small slice of a two-week client project. The fix, and a working demo for the Forward-Deployed Engineer role at Stackbinary. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf8f4">
+<meta property="og:title" content="A lead-intake cleaner for a WhatsApp CRM, built as a small slice of a two-week client project.">
+<meta property="og:description" content="A lead-intake cleaner for a WhatsApp CRM, built as a small slice of a two-week client project. The fix, and a working demo for the Forward-Deployed Engineer role at Stackbinary. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#faf8f4;--surface:#ffffff;--text:#17171a;--muted:#5d5b57;--line:#e4e0d8;--primary:#e0362c;--onPrimary:#ffffff;--accent:#17171a;--radius:12px;--display:'Manrope';--body:'Manrope';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/stackbinary/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/stackbinary/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lead merge for WhatsApp CRM: Indian phone normalisation, cross-source dedupe, opt-in gate, 10 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A lead-intake cleaner for a WhatsApp CRM, built as a small slice of a two-week client project. The fix, and a working demo for the Forward-Deployed Engineer role at Stackbinary. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Stackbinary</span><span>Forward-Deployed Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Forward-deployed engineers at Stackbinary take a client problem from scoping to a running system, usually in about two weeks, and then move to the next one.”<cite>— <a href="https://www.stackbinary.io/careers/forward-deployed-engineer" rel="noopener nofollow" target="_blank">Stackbinary, Forward-Deployed Engineer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>A lead-intake cleaner for a WhatsApp CRM, built as a small slice of a two-week client project.</h1>
+<p class="lede">Your MarTech line includes a WhatsApp CRM (Auspicely), a WhatsApp Business API platform (Autonicate) and an AI calling agent (Oye Hello). All three depend on the same unglamorous first step: the same person arrives from a Meta lead form, a WhatsApp chat and the website, in three phone formats, and only some of them have opted in to WhatsApp. I built that step: normalise Indian mobiles to E.164, merge duplicates across sources, send WhatsApp templates only to opted-in leads and route the rest to a call, with a score you can explain to the client. 10 passing tests, and a live version below. I live in Borivali West, next to Kandivali East.</p>
+<div class="btns"><a class="btn" href="#demo">Merge sample leads</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Forward-Deployed Engineer post</div><div>On site in Kandivali East, Mumbai; one to three years building software that shipped; scope to running system in about two weeks; one-month paid trial at Rs 25,000, then Rs 35,000 base plus variable.</div><a href="https://www.stackbinary.io/careers/forward-deployed-engineer" rel="noopener nofollow" target="_blank">https://www.stackbinary.io/careers/forward-deployed-engineer</a></li><li><div class="meta">21 Dec 2026 · stackbinary.io/martech</div><div>Products listed in the audit form include an AI Calling Agent (Oye Hello), WhatsApp CRM and AI Sales CRM (Auspicely) and a WhatsApp Business API Platform (Autonicate).</div><a href="https://stackbinary.io/martech" rel="noopener nofollow" target="_blank">https://stackbinary.io/martech</a></li><li><div class="meta">21 Dec 2026 · stackbinary.io/sitemap.xml, 125 URLs</div><div>All 125 return 200 with their own titles, descriptions and matching canonicals. 17 have no h1 in the HTML the server sends, including /services, /contact-us and 15 service pages such as /services/custom-software-development and /services/ai-machine-learning-chatbots-nlp-vision.</div><a href="https://stackbinary.io/sitemap.xml" rel="noopener nofollow" target="_blank">https://stackbinary.io/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where lead intake breaks before any AI runs.</h2><p>A calling agent or WhatsApp CRM is only as good as the list it is fed. The same lead in two formats gets two calls; a landline gets a WhatsApp template that never arrives; someone who never opted in gets a business message, which is what WhatsApp&#x27;s policy forbids.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the merge does</th></tr></thead><tbody><tr><td>+91 98200 12345 and 09820012345</td><td>one lead, both sources kept, newest name</td></tr><tr><td>Email-only website lead, later a Meta form with phone + same email</td><td>merged through the email</td></tr><tr><td>022 landline</td><td>rejected, not called or messaged</td></tr><tr><td>Meta form lead with no WhatsApp opt-in</td><td>routed to a call first</td></tr><tr><td>WhatsApp click-to-chat with opt-in</td><td>eligible for a template</td></tr><tr><td>Lead with no valid phone or email</td><td>listed as rejected, not dropped silently</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">lead_merge.py: normalise, merge, gate and score.</h2><p>normalize_phone() accepts the common Indian shapes and refuses anything that is not a 10-digit mobile starting 6 to 9. merge() keys each lead by phone, bridges through email, and keeps first-seen time and every source. route() sends WhatsApp only with an opt-in on record and ranks by points a client can read: source, intent tags and recency.</p><p>Standard-library Python, 10 unittest cases. In a two-week project this is day one or two: the piece every later screen and agent reads from.</p>
+<pre><code>&quot;&quot;&quot;Clean, merge and gate leads from Meta lead forms, WhatsApp click-to-chat and the website before
+they reach a WhatsApp CRM or a calling agent.
+
+- normalize_phone(): Indian mobiles in any common shape (+91 98..., 098..., 91-98..., spaces,
+  dashes) become E.164 (+9198...). Landlines and junk return None instead of a wrong number.
+- merge(): one lead per phone (or per email when there is no phone), keeping the earliest
+  first-seen time, every source, the newest name and the union of tags.
+- WhatsApp gate: a lead is sendable on WhatsApp only with an opt-in record; otherwise it is
+  routed to &quot;call first&quot; so the template message never goes to someone who did not opt in.
+- score(): simple, explainable points (source, recency, intent tags), never a black box.
+&quot;&quot;&quot;
+import re
+from datetime import datetime
+
+MOBILE = re.compile(r&quot;^[6-9]\d{9}$&quot;)
+SOURCE_POINTS = {&quot;meta_form&quot;: 10, &quot;whatsapp&quot;: 25, &quot;website&quot;: 15, &quot;referral&quot;: 30}
+INTENT_POINTS = {&quot;pricing&quot;: 20, &quot;demo&quot;: 25, &quot;callback&quot;: 15}
+
+
+def normalize_phone(raw):
+    if not raw:
+        return None
+    d = re.sub(r&quot;\D&quot;, &quot;&quot;, str(raw))
+    if d.startswith(&quot;0091&quot;):
+        d = d[4:]
+    elif len(d) == 12 and d.startswith(&quot;91&quot;):
+        d = d[2:]
+    elif len(d) == 11 and d.startswith(&quot;0&quot;):
+        d = d[1:]
+    return &quot;+91&quot; + d if MOBILE.match(d) else None
+
+
+def _email(e):
+    e = (e or &quot;&quot;).strip().lower()
+    return e if re.fullmatch(r&quot;[^@\s]+@[^@\s]+\.[a-z]{2,}&quot;, e) else None
+
+
+def merge(leads):
+    out, index, rejected = [], {}, []
+    for i, l in enumerate(leads):
+        phone, email = normalize_phone(l.get(&quot;phone&quot;)), _email(l.get(&quot;email&quot;))
+        if not phone and not email:
+            rejected.append(i)
+            continue
+        key = phone or email
+        alt = email if phone else None
+        hit = index.get(key) or (index.get(alt) if alt else None)
+        seen = datetime.fromisoformat(l[&quot;seen&quot;])
+        if hit is None:
+            hit = {&quot;phone&quot;: phone, &quot;email&quot;: email, &quot;name&quot;: l.get(&quot;name&quot;, &quot;&quot;).strip(), &quot;first_seen&quot;: seen,
+                   &quot;last_seen&quot;: seen, &quot;sources&quot;: set(), &quot;tags&quot;: set(), &quot;opt_in&quot;: False}
+            out.append(hit)
+        hit[&quot;phone&quot;] = hit[&quot;phone&quot;] or phone
+        hit[&quot;email&quot;] = hit[&quot;email&quot;] or email
+        if seen &gt;= hit[&quot;last_seen&quot;] and l.get(&quot;name&quot;):
+            hit[&quot;name&quot;] = l[&quot;name&quot;].strip()
+        hit[&quot;first_seen&quot;] = min(hit[&quot;first_seen&quot;], seen)
+        hit[&quot;last_seen&quot;] = max(hit[&quot;last_seen&quot;], seen)
+        hit[&quot;sources&quot;].add(l.get(&quot;source&quot;, &quot;unknown&quot;))
+        hit[&quot;tags&quot;].update(l.get(&quot;tags&quot;, []))
+        hit[&quot;opt_in&quot;] = hit[&quot;opt_in&quot;] or bool(l.get(&quot;whatsapp_opt_in&quot;))
+        for k in (hit[&quot;phone&quot;], hit[&quot;email&quot;]):
+            if k:
+                index[k] = hit
+    return out, rejected
+
+
+def score(lead, now):
+    pts = sum(SOURCE_POINTS.get(s, 0) for s in lead[&quot;sources&quot;])
+    pts += sum(INTENT_POINTS.get(t, 0) for t in lead[&quot;tags&quot;])
+    age_h = (now - lead[&quot;last_seen&quot;]).total_seconds() / 3600
+    pts += 20 if age_h &lt;= 24 else 10 if age_h &lt;= 72 else 0
+    return pts
+
+
+def route(leads, now):
+    merged, rejected = merge(leads)
+    rows = []
+    for m in merged:
+        channel = &quot;whatsapp&quot; if m[&quot;opt_in&quot;] and m[&quot;phone&quot;] else (&quot;call&quot; if m[&quot;phone&quot;] else &quot;email&quot;)
+        rows.append({&quot;name&quot;: m[&quot;name&quot;], &quot;phone&quot;: m[&quot;phone&quot;], &quot;email&quot;: m[&quot;email&quot;], &quot;sources&quot;: sorted(m[&quot;sources&quot;]),
+                     &quot;score&quot;: score(m, now), &quot;channel&quot;: channel})
+    rows.sort(key=lambda r: (-r[&quot;score&quot;], r[&quot;name&quot;]))
+    return rows, rejected
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_bad_phones (__main__.L.test_bad_phones) ... ok
+test_email_only_routes_to_email (__main__.L.test_email_only_routes_to_email) ... ok
+test_first_seen_kept (__main__.L.test_first_seen_kept) ... ok
+test_merge_same_phone_different_shapes (__main__.L.test_merge_same_phone_different_shapes) ... ok
+test_merge_via_email_bridge (__main__.L.test_merge_via_email_bridge) ... ok
+test_phone_shapes (__main__.L.test_phone_shapes) ... ok
+test_ranking (__main__.L.test_ranking) ... ok
+test_rejected_without_contact (__main__.L.test_rejected_without_contact) ... ok
+test_score_explainable (__main__.L.test_score_explainable) ... ok
+test_whatsapp_needs_opt_in (__main__.L.test_whatsapp_needs_opt_in) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from lead_merge import normalize_phone as n;print(n(&#x27;09820012345&#x27;), n(&#x27;022 2345 6789&#x27;))&quot;
+# +919820012345 None</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Merge and route sample leads.</h2><p>Edit any row (change an opt-in, add a duplicate in a new format, break a phone number) and press Merge.</p><div class="demo"><div id="lm">
+<p>Six made-up leads from a Meta lead form, WhatsApp click-to-chat, the website and a referral (no real people; nothing is sent anywhere). Edit the JSON and press Merge. Riya's two rows are one person in two phone formats, Arjun bridges an email-only lead to a phone, and the office landline is rejected instead of being called.</p>
+<textarea id="lmIn" rows="14" style="width:100%;font-family:var(--mono);font-size:13px" aria-label="Leads JSON">[
+ {
+  "source": "meta_form",
+  "name": "Riya",
+  "phone": "+91 98200 12345",
+  "seen": "2026-12-20T10:00",
+  "tags": [
+   "pricing"
+  ]
+ },
+ {
+  "source": "whatsapp",
+  "name": "Riya Shah",
+  "phone": "09820012345",
+  "whatsapp_opt_in": true,
+  "seen": "2026-12-21T09:00"
+ },
+ {
+  "source": "website",
+  "name": "Arjun",
+  "email": "ARJUN@Example.in",
+  "seen": "2026-12-19T15:00",
+  "tags": [
+   "demo"
+  ]
+ },
+ {
+  "source": "meta_form",
+  "name": "Arjun Mehta",
+  "phone": "91-99300-55511",
+  "email": "arjun@example.in",
+  "seen": "2026-12-21T08:30"
+ },
+ {
+  "source": "website",
+  "name": "Office line",
+  "phone": "022 2345 6789",
+  "seen": "2026-12-21T07:00"
+ },
+ {
+  "source": "referral",
+  "name": "Neha",
+  "phone": "9867012345",
+  "seen": "2026-12-15T11:00",
+  "tags": [
+   "callback"
+  ]
+ }
+]</textarea>
+<p><button id="lmRun" type="button">Merge and route</button></p>
+<div id="lmOut" aria-live="polite"></div>
+<script>
+(function(){
+
+var SRC={meta_form:10,whatsapp:25,website:15,referral:30},INT={pricing:20,demo:25,callback:15};
+function phone(raw){if(!raw)return null;var d=String(raw).replace(/\D/g,'');if(d.indexOf('0091')===0)d=d.slice(4);else if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);else if(d.length===11&&d[0]==='0')d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?'+91'+d:null}
+function mail(e){e=(e||'').trim().toLowerCase();return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)?e:null}
+function merge(leads){var out=[],idx={},rej=[];leads.forEach(function(l,i){var p=phone(l.phone),e=mail(l.email);if(!p&&!e){rej.push(i+1);return}var key=p||e,alt=p?e:null;var h=idx[key]||(alt?idx[alt]:null);var seen=Date.parse(l.seen+'Z');
+if(!h){h={phone:p,email:e,name:(l.name||'').trim(),first:seen,last:seen,sources:{},tags:{},opt:false};out.push(h)}h.phone=h.phone||p;h.email=h.email||e;if(seen>=h.last&&l.name)h.name=l.name.trim();h.first=Math.min(h.first,seen);h.last=Math.max(h.last,seen);h.sources[l.source||'unknown']=1;(l.tags||[]).forEach(function(t){h.tags[t]=1});h.opt=h.opt||!!l.whatsapp_opt_in;[h.phone,h.email].forEach(function(k){if(k)idx[k]=h})});return[out,rej]}
+function route(leads,now){var r=merge(leads),rows=r[0].map(function(m){var pts=0;Object.keys(m.sources).forEach(function(s){pts+=SRC[s]||0});Object.keys(m.tags).forEach(function(t){pts+=INT[t]||0});var age=(now-m.last)/3600000;pts+=age<=24?20:age<=72?10:0;return{name:m.name,phone:m.phone,email:m.email,sources:Object.keys(m.sources).sort(),score:pts,channel:m.opt&&m.phone?'whatsapp':(m.phone?'call':'email')}});rows.sort(function(a,b){return b.score-a.score||(a.name<b.name?-1:1)});return[rows,r[1]]}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var o=document.getElementById('lmOut'),l;try{l=JSON.parse(document.getElementById('lmIn').value)}catch(e){o.textContent='That JSON does not parse: '+e.message;return}
+var r=route(l,Date.parse('2026-12-21T12:00Z'));var h='<table style="width:100%"><thead><tr><th>Lead</th><th>Phone</th><th>Email</th><th>Sources</th><th>Score</th><th>Next step</th></tr></thead><tbody>';
+r[0].forEach(function(x){h+='<tr><td>'+esc(x.name)+'</td><td>'+esc(x.phone||'-')+'</td><td>'+esc(x.email||'-')+'</td><td>'+esc(x.sources.join(', '))+'</td><td>'+x.score+'</td><td>'+(x.channel==='whatsapp'?'WhatsApp template (opted in)':x.channel==='call'?'Call first (no WhatsApp opt-in)':'Email')+'</td></tr>'});
+h+='</tbody></table><p>'+(r[1].length?'Rejected row(s) '+r[1].join(', ')+': no valid Indian mobile or email.':'No rows rejected.')+'</p>';o.innerHTML=h}
+document.getElementById('lmRun').addEventListener('click',run);run();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward-Deployed Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Borivali West, Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Scope to shipped, end to end</h3><p>At Taiuo Tech I built client workflows for multiple US clients across FastAPI, Next.js and Expo / React Native, from requirement to running system.</p></div><div class="card"><h3>Voice and calling agents</h3><p>I built local voice prototypes (streaming Whisper / Qwen / Kokoro, interruption handling, turn detection, memory), the same parts an AI calling agent needs.</p></div><div class="card"><h3>Agents with approvals</h3><p>Human Graph turns spoken requests into observable agent actions in browser and file workflows, with approvals before anything runs.</p></div><div class="card"><h3>Talking to clients</h3><p>Co-Founder and CFO at Soul Yatri and earlier Head of Operations at Go Shoonya: I am used to turning a vague ask into a plan and a demo.</p></div><div class="card"><h3>On site, close by</h3><p>Borivali West to Kandivali East is a short trip. I can start immediately, and I use Claude Code, Cursor, Copilot and Codex daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this wired into Auspicely or Oye Hello during the paid trial month?</h2><p>I am ready for the one-month paid trial and to work from Kandivali East five days a week.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward-Deployed Engineer%20at%20Stackbinary">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Stackbinary_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Stackbinary. Colours and type follow <a href="https://stackbinary.io/martech" rel="noopener nofollow">Stackbinary’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
