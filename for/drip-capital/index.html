@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export invoice advances: buyer limits, tenor, duplicates, FX and concentration, 12 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An invoice advance and risk check for export invoices, built for the SDE I (Full Stack) role. The fix, and a working demo for the Software Development Engineer I (Full Stack) role at Drip Capital. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="An invoice advance and risk check for export invoices, built for the SDE I (Full Stack) role.">
+<meta property="og:description" content="An invoice advance and risk check for export invoices, built for the SDE I (Full Stack) role. The fix, and a working demo for the Software Development Engineer I (Full Stack) role at Drip Capital. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6f8;--text:#0a2e5c;--muted:#6f829a;--line:#eaedf0;--primary:#0a2e5c;--onPrimary:#ffffff;--accent:#26b67a;--radius:8px;--display:'Nunito Sans';--body:'Nunito Sans';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/drip-capital/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/drip-capital/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Export invoice advances: buyer limits, tenor, duplicates, FX and concentration, 12 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An invoice advance and risk check for export invoices, built for the SDE I (Full Stack) role. The fix, and a working demo for the Software Development Engineer I (Full Stack) role at Drip Capital. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Drip Capital</span><span>Software Development Engineer I (Full Stack) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Building risk modules that adapt to individual and market variations”<cite>— <a href="https://dripcapital.hire.trakstar.com/jobs/fk0za2y" rel="noopener nofollow" target="_blank">Drip Capital, SDE I (Full Stack) post, read 21 Dec 2026</a></cite></blockquote>
+<h1>An invoice advance and risk check for export invoices, built for the SDE I (Full Stack) role.</h1>
+<p class="lede">Drip Capital funds export invoices, and the SDE I post asks for risk modules and workflow automation. I built a small, testable version of one: for each invoice it converts to USD, applies an advance rate, caps by what is left on the buyer&#x27;s limit, rejects duplicates, past-due and over-tenor invoices with the reason, and flags buyer concentration. Policy numbers live in config, so credit can change them without a deploy. 12 passing tests and a live version below. I also checked dripcapital.com: the 150 /en-us/tariff/ pages in your sitemap each answer with a 301 that points to a plain http:// address.</p>
+<div class="btns"><a class="btn" href="#demo">Evaluate sample invoices</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · SDE I (Full Stack) post</div><div>Andheri East, Mumbai, work from office; 2-3 years; backend-first full stack; risk modules, workflow automation; Ruby/Java/Python/Go; React or Vue; SQL schema design.</div><a href="https://dripcapital.hire.trakstar.com/jobs/fk0za2y" rel="noopener nofollow" target="_blank">https://dripcapital.hire.trakstar.com/jobs/fk0za2y</a></li><li><div class="meta">21 Dec 2026 · dripcapital.com/sitemap.xml (968 URLs)</div><div>All 150 /en-us/tariff/ URLs (e.g. /en-us/tariff/oil) return 301 with Location http://www.dripcapital.com/en-us/tariff/oil/: a trailing slash and a downgrade from https to http. Crawlers spend a redirect on every tariff page.</div><a href="https://www.dripcapital.com/en-us/tariff/oil" rel="noopener nofollow" target="_blank">https://www.dripcapital.com/en-us/tariff/oil</a></li><li><div class="meta">21 Dec 2026 · Other sitemap entries</div><div>/en-us/resources/blog/small-business-loans returns 404, and entries such as /resources/author/Pushkar Mukewar contain unencoded spaces.</div><a href="https://www.dripcapital.com/sitemap.xml" rel="noopener nofollow" target="_blank">https://www.dripcapital.com/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where an invoice advance goes wrong.</h2><p>The amount advanced is only as safe as the checks around it: the same invoice submitted twice in different casing, a buyer limit consumed by a later shipment before an earlier one, a 151-day tenor slipping past a 120-day policy, or one buyer quietly becoming most of the book.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the check does</th></tr></thead><tbody><tr><td>EUR 10,000 at 1.08, 80% rate</td><td>USD 8,640 advanced</td></tr><tr><td>Second invoice when the buyer limit is nearly used</td><td>capped, with the USD left on the limit</td></tr><tr><td>&quot;inv-7&quot; and &quot; INV-7 &quot; from the same exporter</td><td>second one rejected as duplicate</td></tr><tr><td>Same number from two exporters</td><td>both funded</td></tr><tr><td>Shipped 1 Dec, due 1 May</td><td>rejected: tenor 151 days &gt; 120</td></tr><tr><td>One buyer above 50% of funded amount</td><td>flagged, not rejected</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">invoice_advance.py: advance, cap, reject or flag, each with a reason.</h2><p>evaluate() processes invoices in shipment order, normalises invoice numbers per exporter, converts with the FX table, and writes a status and the reasons for every row. In a Rails or Python service this is one service object behind the underwriting screen, with RULES loaded from the credit policy table.</p><p>Standard-library Python, 12 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Decide how much can be advanced against each export invoice, and say why when the answer is no.
+
+Rules are config (RULES), not constants buried in code, because credit policy changes:
+  - advance = advance_rate x invoice value (in USD), capped by what is left on the buyer&#x27;s limit
+  - reject: duplicate invoice number for the same exporter, invoice already past due, tenor
+    (shipment to due date) above max_tenor_days, buyer without a limit, non-positive amount
+  - flag (not reject): one buyer above max_concentration of the exporter&#x27;s outstanding after funding
+Invoices are processed in shipment-date order so earlier shipments consume the limit first.
+&quot;&quot;&quot;
+from datetime import date
+
+RULES = {&quot;advance_rate&quot;: 0.80, &quot;max_tenor_days&quot;: 120, &quot;max_concentration&quot;: 0.50}
+FX_TO_USD = {&quot;USD&quot;: 1.0, &quot;EUR&quot;: 1.08, &quot;GBP&quot;: 1.27, &quot;AED&quot;: 0.2723}
+
+
+def evaluate(invoices, limits, outstanding, today, rules=RULES, fx=FX_TO_USD):
+    &quot;&quot;&quot;invoices: dicts exporter, number, buyer, amount, currency, shipped (date), due (date).
+    limits: {buyer: USD limit}; outstanding: {buyer: USD already funded}.&quot;&quot;&quot;
+    used = dict(outstanding)
+    seen, rows = set(), []
+    for inv in sorted(invoices, key=lambda i: (i[&quot;shipped&quot;], i[&quot;number&quot;])):
+        key = (inv[&quot;exporter&quot;], inv[&quot;number&quot;].strip().upper())
+        why, adv = [], 0.0
+        rate = fx.get(inv[&quot;currency&quot;])
+        usd = inv[&quot;amount&quot;] * rate if rate else None
+        if key in seen:
+            why.append(&quot;duplicate invoice number&quot;)
+        seen.add(key)
+        if rate is None:
+            why.append(f&quot;no FX rate for {inv[&#x27;currency&#x27;]}&quot;)
+        elif usd &lt;= 0:
+            why.append(&quot;amount must be positive&quot;)
+        if inv[&quot;due&quot;] &lt; today:
+            why.append(&quot;already past due&quot;)
+        tenor = (inv[&quot;due&quot;] - inv[&quot;shipped&quot;]).days
+        if tenor &gt; rules[&quot;max_tenor_days&quot;]:
+            why.append(f&quot;tenor {tenor} days &gt; {rules[&#x27;max_tenor_days&#x27;]}&quot;)
+        limit = limits.get(inv[&quot;buyer&quot;])
+        if limit is None:
+            why.append(&quot;buyer has no limit&quot;)
+        if not why:
+            room = max(0.0, limit - used.get(inv[&quot;buyer&quot;], 0.0))
+            adv = round(min(rules[&quot;advance_rate&quot;] * usd, room), 2)
+            if adv == 0:
+                why.append(&quot;buyer limit used up&quot;)
+            elif adv &lt; rules[&quot;advance_rate&quot;] * usd:
+                why.append(f&quot;capped by buyer limit (USD {room:,.0f} left)&quot;)
+            used[inv[&quot;buyer&quot;]] = used.get(inv[&quot;buyer&quot;], 0.0) + adv
+        rows.append({&quot;number&quot;: inv[&quot;number&quot;], &quot;buyer&quot;: inv[&quot;buyer&quot;], &quot;usd&quot;: round(usd or 0, 2), &quot;advance&quot;: adv,
+                     &quot;status&quot;: &quot;funded&quot; if adv &gt; 0 else &quot;rejected&quot;, &quot;notes&quot;: why})
+    total = sum(used.values())
+    flags = [b for b, v in used.items() if total and v / total &gt; rules[&quot;max_concentration&quot;]]
+    return rows, flags
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_basic_advance (__main__.A.test_basic_advance) ... ok
+test_cap_by_limit (__main__.A.test_cap_by_limit) ... ok
+test_concentration_flag (__main__.A.test_concentration_flag) ... ok
+test_duplicate_number_normalised (__main__.A.test_duplicate_number_normalised) ... ok
+test_fx (__main__.A.test_fx) ... ok
+test_limit_used_up (__main__.A.test_limit_used_up) ... ok
+test_long_tenor (__main__.A.test_long_tenor) ... ok
+test_no_limit (__main__.A.test_no_limit) ... ok
+test_past_due (__main__.A.test_past_due) ... ok
+test_same_number_other_exporter_ok (__main__.A.test_same_number_other_exporter_ok) ... ok
+test_shipment_order_consumes_limit_first (__main__.A.test_shipment_order_consumes_limit_first) ... ok
+test_unknown_currency (__main__.A.test_unknown_currency) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from datetime import date as d;from invoice_advance import evaluate as e;print(e([{&#x27;exporter&#x27;:&#x27;E&#x27;,&#x27;number&#x27;:&#x27;1&#x27;,&#x27;buyer&#x27;:&#x27;B&#x27;,&#x27;amount&#x27;:10000,&#x27;currency&#x27;:&#x27;EUR&#x27;,&#x27;shipped&#x27;:d(2026,12,1),&#x27;due&#x27;:d(2027,2,1)}],{&#x27;B&#x27;:50000},{},d(2026,12,21))[0][0][&#x27;advance&#x27;])&quot;
+# 8640.0</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Evaluate a sample exporter&#x27;s invoices.</h2><p>ST-101 is submitted twice, Gulf Traders has only USD 10,000 of limit left, ST-103 runs past the tenor cap and New Buyer Inc has no limit. Change the rate or the cap and evaluate again.</p><div class="demo"><div id="ia">
+<p>A made-up exporter's invoices on 21 Dec 2026, with made-up buyer limits and FX rates (nothing here is Drip Capital data; nothing is sent anywhere). Change the advance rate, the tenor cap or the JSON and press Evaluate.</p>
+<p><label>Advance rate <input id="iaRate" type="number" value="80" min="1" max="100" style="width:5em">%</label> <label>Max tenor <input id="iaTen" type="number" value="120" style="width:5em"> days</label> <label>Concentration flag above <input id="iaCon" type="number" value="50" style="width:5em">%</label></p>
+<textarea id="iaIn" rows="14" style="width:100%;font-family:var(--mono);font-size:13px" aria-label="Invoices JSON">{
+ "limits": {
+  "Acme GmbH": 60000,
+  "Gulf Traders LLC": 40000,
+  "Bright UK Ltd": 25000
+ },
+ "outstanding": {
+  "Gulf Traders LLC": 30000
+ },
+ "invoices": [
+  {
+   "exporter": "Surat Textiles",
+   "number": "ST-101",
+   "buyer": "Acme GmbH",
+   "amount": 42000,
+   "currency": "EUR",
+   "shipped": "2026-12-02",
+   "due": "2027-02-28"
+  },
+  {
+   "exporter": "Surat Textiles",
+   "number": "st-101 ",
+   "buyer": "Acme GmbH",
+   "amount": 42000,
+   "currency": "EUR",
+   "shipped": "2026-12-03",
+   "due": "2027-02-28"
+  },
+  {
+   "exporter": "Surat Textiles",
+   "number": "ST-102",
+   "buyer": "Gulf Traders LLC",
+   "amount": 60000,
+   "currency": "AED",
+   "shipped": "2026-12-05",
+   "due": "2027-01-30"
+  },
+  {
+   "exporter": "Surat Textiles",
+   "number": "ST-103",
+   "buyer": "Bright UK Ltd",
+   "amount": 9000,
+   "currency": "GBP",
+   "shipped": "2026-11-01",
+   "due": "2027-04-15"
+  },
+  {
+   "exporter": "Surat Textiles",
+   "number": "ST-104",
+   "buyer": "New Buyer Inc",
+   "amount": 15000,
+   "currency": "USD",
+   "shipped": "2026-12-10",
+   "due": "2027-02-10"
+  },
+  {
+   "exporter": "Surat Textiles",
+   "number": "ST-105",
+   "buyer": "Bright UK Ltd",
+   "amount": 12000,
+   "currency": "GBP",
+   "shipped": "2026-12-12",
+   "due": "2027-03-01"
+  }
+ ]
+}</textarea>
+<p><button id="iaRun" type="button">Evaluate</button></p>
+<div id="iaOut" aria-live="polite"></div>
+<script>
+(function(){
+
+var FX={USD:1,EUR:1.08,GBP:1.27,AED:0.2723};
+function days(a,b){return Math.round((Date.parse(a)-Date.parse(b))/864e5)}
+function evaluate(invs,limits,out,today,R){var used=JSON.parse(JSON.stringify(out)),seen={},rows=[];
+invs.slice().sort(function(a,b){return a.shipped<b.shipped?-1:a.shipped>b.shipped?1:(a.number<b.number?-1:1)}).forEach(function(v){var key=v.exporter+'|'+String(v.number).trim().toUpperCase(),why=[],adv=0,rate=FX[v.currency],usd=rate?v.amount*rate:null;
+if(seen[key])why.push('duplicate invoice number');seen[key]=1;if(!rate)why.push('no FX rate for '+v.currency);else if(usd<=0)why.push('amount must be positive');
+if(v.due<today)why.push('already past due');var ten=days(v.due,v.shipped);if(ten>R.max_tenor_days)why.push('tenor '+ten+' days > '+R.max_tenor_days);var lim=limits[v.buyer];if(lim===undefined)why.push('buyer has no limit');
+if(!why.length){var room=Math.max(0,lim-(used[v.buyer]||0));adv=Math.round(Math.min(R.advance_rate*usd,room)*100)/100;if(adv===0)why.push('buyer limit used up');else if(adv<R.advance_rate*usd)why.push('capped by buyer limit (USD '+Math.round(room).toLocaleString('en-US')+' left)');used[v.buyer]=(used[v.buyer]||0)+adv}
+rows.push({number:v.number,buyer:v.buyer,usd:Math.round((usd||0)*100)/100,advance:adv,status:adv>0?'funded':'rejected',notes:why})});
+var tot=0;Object.keys(used).forEach(function(b){tot+=used[b]});var flags=Object.keys(used).filter(function(b){return tot&&used[b]/tot>R.max_concentration});return[rows,flags]}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var o=document.getElementById('iaOut'),d;try{d=JSON.parse(document.getElementById('iaIn').value)}catch(e){o.textContent='That JSON does not parse: '+e.message;return}
+var R={advance_rate:(+document.getElementById('iaRate').value||80)/100,max_tenor_days:+document.getElementById('iaTen').value||120,max_concentration:(+document.getElementById('iaCon').value||50)/100};
+var r=evaluate(d.invoices,d.limits,d.outstanding||{},'2026-12-21',R);var h='<table style="width:100%"><thead><tr><th>Invoice</th><th>Buyer</th><th>USD value</th><th>Advance</th><th>Why</th></tr></thead><tbody>';
+r[0].forEach(function(x){h+='<tr><td>'+esc(x.number)+'</td><td>'+esc(x.buyer)+'</td><td>'+x.usd.toLocaleString('en-US')+'</td><td>'+(x.advance?'USD '+x.advance.toLocaleString('en-US'):'-')+'</td><td>'+esc(x.notes.join('; ')||'ok')+'</td></tr>'});
+h+='</tbody></table><p>'+(r[1].length?'Concentration flag: '+esc(r[1].join(', '))+' above the limit share of outstanding.':'No buyer above the concentration limit.')+'</p>';o.innerHTML=h}
+document.getElementById('iaRun').addEventListener('click',run);run();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Development Engineer I (Full Stack) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai who also runs finance at a startup. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Finance, from the inside</h3><p>Co-Founder and CFO at Soul Yatri; CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts; research on earnings adjustments across five issuers.</p></div><div class="card"><h3>Backend first, frontend too</h3><p>FastAPI and Flask services on PostgreSQL, with React and Next.js front ends; client workflows for multiple US clients at Taiuo Tech.</p></div><div class="card"><h3>Rules that explain themselves</h3><p>NMIMS Exam Timetable Generator: an OR-Tools CP-SAT scheduler with an independent validator, the same habit as the reasons column above.</p></div><div class="card"><h3>Workflow automation</h3><p>Human Graph automates browser and file workflows with approvals; NyayaLens turns documents into structured data with OCR.</p></div><div class="card"><h3>Close by, ready now</h3><p>Borivali West to Andheri East; I can start immediately and use Claude Code, Cursor and Copilot daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this behind the underwriting screen, in Rails or Python?</h2><p>I am open to joining on site in Andheri East, starting immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Development Engineer I (Full Stack)%20at%20Drip Capital">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Drip_Capital_SDE_I_Full_Stack.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Drip Capital. Colours and type follow <a href="https://www.dripcapital.com/en-in/" rel="noopener nofollow">Drip Capital’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
