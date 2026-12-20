@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tender extraction for Indian bids: deadline, EMD, turnover rule, documents, eligibility check, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The deterministic half of a tender agent, built for the AI Full Stack Engineer role. The fix, and a working demo for the AI Full Stack Engineer (RAG, Agents and On-Device AI) role at Arrakis Ventures. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6efe6">
+<meta property="og:title" content="The deterministic half of a tender agent, built for the AI Full Stack Engineer role.">
+<meta property="og:description" content="The deterministic half of a tender agent, built for the AI Full Stack Engineer role. The fix, and a working demo for the AI Full Stack Engineer (RAG, Agents and On-Device AI) role at Arrakis Ventures. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Jost:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f6efe6;--surface:#fffaf4;--text:#0c0805;--muted:#6e6050;--line:#d9cbba;--primary:#e85002;--onPrimary:#ffffff;--accent:#0c0805;--radius:4px;--display:'Archivo';--body:'Jost';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/arrakis-ventures/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/arrakis-ventures/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tender extraction for Indian bids: deadline, EMD, turnover rule, documents, eligibility check, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The deterministic half of a tender agent, built for the AI Full Stack Engineer role. The fix, and a working demo for the AI Full Stack Engineer (RAG, Agents and On-Device AI) role at Arrakis Ventures. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Arrakis Ventures</span><span>AI Full Stack Engineer (RAG, Agents and On-Device AI) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“AI agents that automate operations and tender work: reading tender documents, pulling out requirements and deadlines, drafting responses and tracking submissions.”<cite>— <a href="https://www.linkedin.com/jobs/view/4504340253/" rel="noopener nofollow" target="_blank">Arrakis Ventures, AI Full Stack Engineer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>The deterministic half of a tender agent, built for the AI Full Stack Engineer role.</h1>
+<p class="lede">Your post lists tender agents first among the things to build. An LLM can draft the response, but the deadline, the EMD amount and the turnover threshold decide whether you bid at all, so those should come from rules you can test, with each value pointing back to the sentence it came from. I built that part for common Indian tender wording (&quot;Rs. 2,50,000/-&quot;, &quot;Rs. 5 Crore in the last 3 financial years&quot;, &quot;at least three similar works&quot;) plus an eligibility check against a company profile. 11 passing tests and a live version below. I have also shipped the on-device side your post mentions: Soul Yatri Voice runs speech-to-speech on Apple silicon with MLX in English, Hindi and Gujarati.</p>
+<div class="btns"><a class="btn" href="#demo">Check a sample tender</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · AI Full Stack Engineer post (LinkedIn)</div><div>Mumbai on site; 2-4 years with 1+ on LLM applications; RAG with sources and access rights, tender agents, local models, a small model on the iPhone via llama.cpp, MLX, Core ML or ExecuTorch, Indian-language voice; FastAPI, PostgreSQL, React, React Native.</div><a href="https://www.linkedin.com/jobs/view/4504340253/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4504340253/</a></li><li><div class="meta">21 Dec 2026 · arrakisventures.in</div><div>&quot;We build ventures, engineered to operate, and to endure&quot;; a ten-step idea-to-scale model. The homepage HTML is about 1 MB, and /sitemap.xml and /robots.txt both return 404, so search engines get no map of the site.</div><a href="https://arrakisventures.in/" rel="noopener nofollow" target="_blank">https://arrakisventures.in/</a></li><li><div class="meta">21 Dec 2026 · arrakisventures.com</div><div>The .com version of the name is not yours: it serves a parked-domain redirect to /lander, so anyone guessing the .com lands there.</div><a href="https://www.arrakisventures.com/" rel="noopener nofollow" target="_blank">https://www.arrakisventures.com/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What a tender agent must not get wrong.</h2><p>Tender notices bury the decisions in a few sentences: when bids close, how much EMD to arrange, what turnover and track record qualify. A model that misreads &quot;Rs. 5 Crore&quot; as 5 lakh, or misses &quot;in the last 3 financial years&quot;, sends a team after a bid it cannot win.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the extractor does</th></tr></thead><tbody><tr><td>Rs. 2,50,000/-; Rs 1.5 Crore; INR 75 lakhs</td><td>exact rupees: 250,000; 15,000,000; 7,500,000</td></tr><tr><td>&quot;Rs.&quot; inside a sentence</td><td>not treated as a sentence end</td></tr><tr><td>Deadline with time, and without</td><td>15/01/2027 15:00; a date alone means 23:59</td></tr><tr><td>Average turnover over 3 years, only 2 years of accounts</td><td>flagged as not enough years, not passed</td></tr><tr><td>Required documents list</td><td>each missing document named</td></tr><tr><td>No deadline in the text</td><td>says so instead of guessing</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">tender_extract.py: values with their source sentence, then an eligibility check.</h2><p>extract() splits the notice into sentences, pulls each field with a narrow pattern and stores the sentence it used; check() compares against a company profile and returns pass or fail with a reason. In the agent, the LLM reads what rules cannot (scope, special conditions) and drafts; these fields are filled by code and shown to the person approving the bid.</p><p>Standard-library Python, 11 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Pull the fields a bid team needs out of Indian tender text, and check eligibility.
+
+This is the deterministic half of a tender agent: an LLM can draft the response, but deadlines,
+money and eligibility thresholds should be extracted by rules you can test, and every value keeps
+the sentence it came from so a person can verify it in one click.
+
+Handles the common shapes: &quot;Last date of submission: 15/01/2027 15:00 hrs&quot;, &quot;EMD: Rs. 2,50,000/-&quot;,
+&quot;Rs 1.5 Crore&quot;, &quot;Rs 40 lakh&quot;, &quot;average annual turnover of Rs. 5 Crore in the last 3 financial years&quot;,
+&quot;at least 3 similar works&quot;, and a numbered list of required documents.
+&quot;&quot;&quot;
+import re
+from datetime import datetime
+
+UNIT = {&quot;crore&quot;: 10_000_000, &quot;cr&quot;: 10_000_000, &quot;lakh&quot;: 100_000, &quot;lac&quot;: 100_000, &quot;lakhs&quot;: 100_000}
+MONEY = r&quot;(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?)?&quot;
+
+
+def to_rupees(num, unit):
+    v = float(num.replace(&quot;,&quot;, &quot;&quot;))
+    if unit:
+        v *= UNIT[unit.lower().rstrip(&quot;s&quot;) if unit.lower().rstrip(&quot;s&quot;) in UNIT else unit.lower()]
+    return int(round(v))
+
+
+def sentences(text):
+    return [s.strip() for s in re.split(r&quot;(?&lt;=[.;])\s+(?=[A-Z])|\n+&quot;, text) if s.strip()]
+
+
+def extract(text):
+    out = {&quot;deadline&quot;: None, &quot;emd&quot;: None, &quot;turnover&quot;: None, &quot;similar_works&quot;: None, &quot;documents&quot;: [], &quot;sources&quot;: {}}
+    for s in sentences(text):
+        low = s.lower()
+        if out[&quot;deadline&quot;] is None and re.search(r&quot;last date|due date|bid submission end|closing date&quot;, low):
+            m = re.search(r&quot;(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?:[^\d]+(\d{1,2})[:.](\d{2}))?&quot;, s)
+            if m:
+                d, mo, y, hh, mm = m.groups()
+                out[&quot;deadline&quot;] = datetime(int(y), int(mo), int(d), int(hh or 23), int(mm or 59))
+                out[&quot;sources&quot;][&quot;deadline&quot;] = s
+        if out[&quot;emd&quot;] is None and re.search(r&quot;\bemd\b|earnest money&quot;, low):
+            m = re.search(MONEY, low)
+            if m:
+                out[&quot;emd&quot;] = to_rupees(*m.groups())
+                out[&quot;sources&quot;][&quot;emd&quot;] = s
+        if out[&quot;turnover&quot;] is None and &quot;turnover&quot; in low:
+            m = re.search(MONEY, low)
+            if m:
+                yrs = re.search(r&quot;(?:last|preceding)\s+(\d+)\s+(?:financial\s+)?years&quot;, low)
+                out[&quot;turnover&quot;] = {&quot;min&quot;: to_rupees(*m.groups()), &quot;years&quot;: int(yrs.group(1)) if yrs else None}
+                out[&quot;sources&quot;][&quot;turnover&quot;] = s
+        if out[&quot;similar_works&quot;] is None and re.search(r&quot;similar (works?|projects?|assignments?)&quot;, low):
+            m = re.search(r&quot;(?:at least|minimum(?: of)?)\s+(\d+|one|two|three|four|five)\b&quot;, low)
+            words = {&quot;one&quot;: 1, &quot;two&quot;: 2, &quot;three&quot;: 3, &quot;four&quot;: 4, &quot;five&quot;: 5}
+            if m:
+                n = m.group(1)
+                out[&quot;similar_works&quot;] = int(n) if n.isdigit() else words[n]
+                out[&quot;sources&quot;][&quot;similar_works&quot;] = s
+    block = re.search(r&quot;documents? (?:to be )?(?:submitted|required)[^\n]*\n((?:\s*(?:\d+[.)]|[-•])\s*.+\n?)+)&quot;, text, re.I)
+    if block:
+        out[&quot;documents&quot;] = [re.sub(r&quot;^\s*(?:\d+[.)]|[-•])\s*&quot;, &quot;&quot;, l).strip() for l in block.group(1).splitlines() if l.strip()]
+    return out
+
+
+def check(t, profile, now):
+    &quot;&quot;&quot;profile: {&#x27;turnover&#x27;: [per-year rupees, newest first], &#x27;similar_works&#x27;: n, &#x27;documents&#x27;: [names held]}&quot;&quot;&quot;
+    res = []
+    if t[&quot;deadline&quot;]:
+        left = t[&quot;deadline&quot;] - now
+        res.append((&quot;deadline&quot;, &quot;closed&quot; if left.total_seconds() &lt; 0 else f&quot;{left.days} days left&quot;, left.total_seconds() &gt;= 0))
+    else:
+        res.append((&quot;deadline&quot;, &quot;not found: read the tender&quot;, False))
+    if t[&quot;turnover&quot;]:
+        yrs = t[&quot;turnover&quot;][&quot;years&quot;] or len(profile[&quot;turnover&quot;])
+        hist = profile[&quot;turnover&quot;][:yrs]
+        avg = sum(hist) / len(hist) if hist and len(hist) == yrs else None
+        res.append((&quot;turnover&quot;, &quot;not enough years of accounts&quot; if avg is None else f&quot;average Rs {avg:,.0f} vs Rs {t[&#x27;turnover&#x27;][&#x27;min&#x27;]:,.0f}&quot;,
+                    avg is not None and avg &gt;= t[&quot;turnover&quot;][&quot;min&quot;]))
+    if t[&quot;similar_works&quot;] is not None:
+        ok = profile.get(&quot;similar_works&quot;, 0) &gt;= t[&quot;similar_works&quot;]
+        res.append((&quot;similar works&quot;, f&quot;{profile.get(&#x27;similar_works&#x27;, 0)} of {t[&#x27;similar_works&#x27;]}&quot;, ok))
+    held = {d.lower() for d in profile.get(&quot;documents&quot;, [])}
+    missing = [d for d in t[&quot;documents&quot;] if not any(h in d.lower() for h in held)]
+    res.append((&quot;documents&quot;, &quot;all on file&quot; if not missing else &quot;missing: &quot; + &quot;; &quot;.join(missing), not missing))
+    return res
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_closed_tender (__main__.T.test_closed_tender) ... ok
+test_deadline_without_time_is_end_of_day (__main__.T.test_deadline_without_time_is_end_of_day) ... ok
+test_eligible (__main__.T.test_eligible) ... ok
+test_extract_all (__main__.T.test_extract_all) ... ok
+test_lakh_turnover (__main__.T.test_lakh_turnover) ... ok
+test_missing_documents_named (__main__.T.test_missing_documents_named) ... ok
+test_money_units (__main__.T.test_money_units) ... ok
+test_no_deadline_found (__main__.T.test_no_deadline_found) ... ok
+test_not_enough_years (__main__.T.test_not_enough_years) ... ok
+test_sources_kept (__main__.T.test_sources_kept) ... ok
+test_turnover_short (__main__.T.test_turnover_short) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from tender_extract import extract;print(extract(&#x27;EMD: Rs. 2,50,000/- by BG.&#x27;)[&#x27;emd&#x27;])&quot;
+# 250000</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Check a sample tender.</h2><p>Change the EMD, the turnover rule or the deadline in the text, or the company&#x27;s numbers below it, and press Extract and check.</p><div class="demo"><div id="tx">
+<p>A made-up tender notice in a common Indian format (no real tender; nothing is sent anywhere). Edit it, or the company profile, and press Check. Each extracted value shows the sentence it came from.</p>
+<textarea id="txT" rows="10" style="width:100%;font-family:var(--mono);font-size:13px" aria-label="Tender text">NOTICE INVITING TENDER for Supply and Installation of CCTV at 12 depots.
+Last date of submission of bids: 15/01/2027 15:00 hrs.
+EMD: Rs. 2,50,000/- in the form of a Bank Guarantee.
+The bidder should have an average annual turnover of Rs. 5 Crore in the last 3 financial years.
+The bidder must have completed at least three similar works in the last 5 years.
+Documents to be submitted:
+1. GST registration certificate
+2. PAN card
+3. Audited balance sheets for 3 years
+4. ISO 9001 certificate</textarea>
+<p><label>Turnover, newest year first (Rs crore, comma separated): <input id="txTo" value="6, 5.5, 5.2" style="width:10em"></label> <label>Similar works done: <input id="txSw" type="number" value="4" style="width:4em"></label></p>
+<p><label>Documents on file: <input id="txDo" value="GST, PAN, Audited balance" style="width:100%"></label></p>
+<p><button id="txRun" type="button">Extract and check</button></p>
+<div id="txOut" aria-live="polite"></div>
+<script>
+(function(){
+
+var UNIT={crore:1e7,cr:1e7,lakh:1e5,lac:1e5};
+var MONEY=/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?)?/;
+function rupees(n,u){var v=parseFloat(n.replace(/,/g,''));if(u){u=u.toLowerCase().replace(/s$/,'');v*=UNIT[u]}return Math.round(v)}
+function sentences(t){return t.split(/(?<=[.;])\s+(?=[A-Z])|\n+/).map(function(s){return s.trim()}).filter(Boolean)}
+var WORDS={one:1,two:2,three:3,four:4,five:5};
+function extract(text){var o={deadline:null,emd:null,turnover:null,similar:null,docs:[],src:{}};sentences(text).forEach(function(s){var l=s.toLowerCase(),m;
+if(!o.deadline&&/last date|due date|bid submission end|closing date/.test(l)&&(m=s.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})(?:[^\d]+(\d{1,2})[:.](\d{2}))?/))){o.deadline=new Date(Date.UTC(+m[3],+m[2]-1,+m[1],+(m[4]||23),+(m[5]||59)));o.src.deadline=s}
+if(o.emd===null&&/\bemd\b|earnest money/.test(l)&&(m=l.match(MONEY))){o.emd=rupees(m[1],m[2]);o.src.emd=s}
+if(!o.turnover&&l.indexOf('turnover')>=0&&(m=l.match(MONEY))){var y=l.match(/(?:last|preceding)\s+(\d+)\s+(?:financial\s+)?years/);o.turnover={min:rupees(m[1],m[2]),years:y?+y[1]:null};o.src.turnover=s}
+if(o.similar===null&&/similar (works?|projects?|assignments?)/.test(l)&&(m=l.match(/(?:at least|minimum(?: of)?)\s+(\d+|one|two|three|four|five)\b/))){o.similar=/\d/.test(m[1])?+m[1]:WORDS[m[1]];o.src.similar=s}});
+var b=text.match(/documents? (?:to be )?(?:submitted|required)[^\n]*\n((?:\s*(?:\d+[.)]|[-•])\s*.+\n?)+)/i);if(b)o.docs=b[1].split('\n').filter(function(x){return x.trim()}).map(function(x){return x.replace(/^\s*(?:\d+[.)]|[-•])\s*/,'').trim()});return o}
+function inr(v){return 'Rs '+Math.round(v).toLocaleString('en-IN')}
+function check(t,p,now){var r=[];if(t.deadline){var left=(t.deadline-now)/864e5;r.push(['Deadline',left<0?'closed':Math.floor(left)+' days left',left>=0])}else r.push(['Deadline','not found: read the tender',false]);
+if(t.turnover){var yrs=t.turnover.years||p.turnover.length,h=p.turnover.slice(0,yrs),avg=h.length===yrs&&h.length?h.reduce(function(a,b){return a+b},0)/h.length:null;r.push(['Turnover',avg===null?'not enough years of accounts':'average '+inr(avg)+' vs '+inr(t.turnover.min),avg!==null&&avg>=t.turnover.min])}
+if(t.similar!==null)r.push(['Similar works',(p.similar||0)+' of '+t.similar,(p.similar||0)>=t.similar]);
+var held=(p.docs||[]).map(function(d){return d.toLowerCase()}),miss=t.docs.filter(function(d){return !held.some(function(h){return h&&d.toLowerCase().indexOf(h)>=0})});r.push(['Documents',miss.length?'missing: '+miss.join('; '):'all on file',!miss.length]);return r}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var t=extract(document.getElementById('txT').value);var p={turnover:document.getElementById('txTo').value.split(',').map(function(x){return parseFloat(x)*1e7}).filter(function(x){return x>0}),similar:+document.getElementById('txSw').value,docs:document.getElementById('txDo').value.split(',').map(function(x){return x.trim()}).filter(Boolean)};
+var rows=[['Deadline',t.deadline?t.deadline.toISOString().slice(0,16).replace('T',' '):'-',t.src.deadline],['EMD',t.emd!==null?inr(t.emd):'-',t.src.emd],['Turnover rule',t.turnover?inr(t.turnover.min)+' avg, '+(t.turnover.years||'?')+' yrs':'-',t.src.turnover],['Similar works',t.similar!==null?t.similar:'-',t.src.similar],['Documents',t.docs.length+' listed','']];
+var h='<table style="width:100%"><thead><tr><th>Field</th><th>Value</th><th>From the sentence</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2]||'')+'</td></tr>'}).join('')+'</tbody></table>';
+var c=check(t,p,Date.parse('2026-12-21T10:00Z'));h+='<h3>Eligibility</h3><ul>'+c.map(function(x){return '<li>'+(x[2]?'OK':'NO')+': '+x[0]+': '+esc(x[1])+'</li>'}).join('')+'</ul>';document.getElementById('txOut').innerHTML=h}
+document.getElementById('txRun').addEventListener('click',run);run();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Full Stack Engineer (RAG, Agents and On-Device AI) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>On-device and local models</h3><p>Soul Yatri Voice: on-device speech-to-speech with MLX in English, Hindi and Gujarati; Expressive Multilingual Voice Lab with a rank-8 LoRA adapter.</p></div><div class="card"><h3>Voice in Indian languages</h3><p>Local voice prototypes on streaming Whisper / Qwen / Kokoro with interruption handling, turn detection and memory. I speak Hindi and Gujarati.</p></div><div class="card"><h3>Agents with human approval</h3><p>Human Graph: voice agents on Ollama and Playwright that turn requests into observable actions, with approvals before anything runs.</p></div><div class="card"><h3>Documents to structured data</h3><p>NyayaLens AI and Metrology: PaddleOCR, Tesseract and OpenCV behind FastAPI; certificate in RAG Systems and Agentic Workflows (Board Infinity, 2026).</p></div><div class="card"><h3>Web and mobile</h3><p>FastAPI, Next.js and Expo / React Native for US clients at Taiuo Tech. In Mumbai, available immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this inside the tender agent, with the iPhone model next?</h2><p>I am open to joining on site in Mumbai, starting immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Full Stack Engineer (RAG, Agents and On-Device AI)%20at%20Arrakis Ventures">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Arrakis_Ventures_AI_Full_Stack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Arrakis Ventures. Colours and type follow <a href="https://arrakisventures.in/" rel="noopener nofollow">Arrakis Ventures’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
