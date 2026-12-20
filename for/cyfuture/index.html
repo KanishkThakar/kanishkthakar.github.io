@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU cluster booking: per-hour capacity, clear refusals, reserved-term pricing, 7 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="GPU reservation logic for a cloud console, built for the Full Stack Developer (React &amp; Node.js) role. The fix, and a working demo for the Full Stack Developer (React &amp; Node.js) role at Cyfuture. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="GPU reservation logic for a cloud console, built for the Full Stack Developer (React &amp; Node.js) role.">
+<meta property="og:description" content="GPU reservation logic for a cloud console, built for the Full Stack Developer (React &amp; Node.js) role. The fix, and a working demo for the Full Stack Developer (React &amp; Node.js) role at Cyfuture. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f7fb;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--primary:#0072bc;--onPrimary:#ffffff;--accent:#f58220;--radius:8px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/cyfuture/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/cyfuture/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GPU cluster booking: per-hour capacity, clear refusals, reserved-term pricing, 7 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="GPU reservation logic for a cloud console, built for the Full Stack Developer (React &amp; Node.js) role. The fix, and a working demo for the Full Stack Developer (React &amp; Node.js) role at Cyfuture. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Cyfuture</span><span>Full Stack Developer (React &amp; Node.js) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Develop, maintain, and enhance web applications using React.js (frontend) and Node.js (backend).”<cite>— <a href="https://www.linkedin.com/jobs/view/4496732034/" rel="noopener nofollow" target="_blank">Cyfuture, Full Stack Developer (React &amp; Node.js) post, read 21 Dec 2026</a></cite></blockquote>
+<h1>GPU reservation logic for a cloud console, built for the Full Stack Developer (React &amp; Node.js) role.</h1>
+<p class="lede">Cyfuture sells GPU cloud, so the most common full-stack feature is a booking screen: pick a GPU type, a count and a window, and get either a confirmed reservation or a clear reason it will not fit. I wrote that logic as one JavaScript module the Node API and the React UI can share: it checks capacity hour by hour with half-open intervals, refuses an overflow by naming the first hour that clashes and how many GPUs are free, validates the request, and estimates cost with a reserved-term discount. 7 passing tests and a live timeline below. I also noticed the cyfuture.com homepage has two title tags in its head.</p>
+<div class="btns"><a class="btn" href="#demo">Book GPUs</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Full Stack Developer (React &amp; Node.js) post</div><div>Mumbai; 2 to 3 years; React.js frontend and Node.js backend, REST APIs, MongoDB/MySQL/PostgreSQL; immediate joiners; TypeScript a plus. Listed at INR 45K a month on LinkedIn.</div><a href="https://www.linkedin.com/jobs/view/4496732034/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4496732034/</a></li><li><div class="meta">21 Dec 2026 · cyfuture.com homepage head</div><div>Two title tags: &quot;GPU Cloud, AI Factories and Enterprise AI | Cyfuture&quot; and later a plain &quot;Cyfuture&quot;, with a second charset and viewport meta block, which looks like a second template head included inside the first. The page also has 10 h1 elements.</div><a href="https://cyfuture.com/" rel="noopener nofollow" target="_blank">https://cyfuture.com/</a></li><li><div class="meta">21 Dec 2026 · cyfuture.com description</div><div>&quot;Cyfuture brings GPU cloud, liquid cooled AI data centers, model training, inference and enterprise AI together&quot;; the sitemap lists 500 URLs, including /nvidia-gpu-cloud.html and /gpu-clusters.html.</div><a href="https://cyfuture.com/sitemap.xml" rel="noopener nofollow" target="_blank">https://cyfuture.com/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where a GPU booking screen goes wrong.</h2><p>Capacity bugs show up at the edges: a booking that ends at 14:00 wrongly blocking one that starts at 14:00, two partial bookings that together overflow one hour in the middle, or a refused request that tells the user nothing useful. On paid GPUs, each of those becomes a support ticket.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the module does</th></tr></thead><tbody><tr><td>6 H100 booked 10:00-14:00, request 4 for 13:00-15:00</td><td>refused at 13:00 with 2 GPUs free</td></tr><tr><td>8 H100 until 14:00, another 8 from 14:00</td><td>both accepted: intervals are half-open</td></tr><tr><td>H100 full, L40S request</td><td>accepted: types are independent</td></tr><tr><td>Half-hour start, past date, 9 of 8 GPUs, 170 hours</td><td>each refused with its reason</td></tr><tr><td>Refused request</td><td>bookings unchanged</td></tr><tr><td>72 hours on 1 GPU</td><td>20% reserved discount applied in the estimate</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">reservations.js: reserve() and estimate().</h2><p>usage() builds GPUs-in-use per hour for a type; reserve() validates, walks the requested hours and either appends the booking or returns the first clashing hour and free count; estimate() prices on-demand hours and applies a discount above a threshold. In Node it sits behind a POST /reservations handler inside a transaction; in React the same module previews availability before the user submits.</p><p>Plain JavaScript, 7 node:test cases.</p>
+<pre><code>// GPU reservation logic for a cloud console (Node API + React UI share this module).
+//
+// reserve(state, req): accepts a booking only if, for every hour it covers, the GPUs already booked
+//   plus the new request stay within the cluster&#x27;s capacity; otherwise it returns the first hour
+//   that would overflow and how many GPUs are free then, so the UI can suggest a fix.
+// Hours are half-open [start, end), so a booking ending at 14:00 and one starting at 14:00 do not
+// clash. Requests must be whole hours, in the future, within max_hours, and for a known GPU type.
+// estimate(req, prices): on-demand cost, with a reserved-term discount applied above a threshold.
+&#x27;use strict&#x27;;
+
+const H = 3600 * 1000;
+
+function hourKeys(start, end) {
+  const out = [];
+  for (let t = start; t &lt; end; t += H) out.push(t);
+  return out;
+}
+
+function validate(state, req, now) {
+  const c = state.clusters[req.gpu];
+  if (!c) return &#x27;unknown GPU type &#x27; + req.gpu;
+  if (!Number.isInteger(req.count) || req.count &lt; 1) return &#x27;GPU count must be a whole number of at least 1&#x27;;
+  if (req.count &gt; c.capacity) return `cluster has only ${c.capacity} ${req.gpu}`;
+  const s = Date.parse(req.start), e = Date.parse(req.end);
+  if (isNaN(s) || isNaN(e) || e &lt;= s) return &#x27;end must be after start&#x27;;
+  if (s % H || e % H) return &#x27;bookings start and end on the hour&#x27;;
+  if (s &lt; now) return &#x27;start is in the past&#x27;;
+  if ((e - s) / H &gt; (state.max_hours || 168)) return `longer than ${state.max_hours || 168} hours`;
+  return null;
+}
+
+function usage(state, gpu) {
+  const u = new Map();
+  for (const b of state.bookings) if (b.gpu === gpu)
+    for (const t of hourKeys(Date.parse(b.start), Date.parse(b.end))) u.set(t, (u.get(t) || 0) + b.count);
+  return u;
+}
+
+function reserve(state, req, now = Date.now()) {
+  const err = validate(state, req, now);
+  if (err) return { ok: false, error: err };
+  const cap = state.clusters[req.gpu].capacity, u = usage(state, req.gpu);
+  for (const t of hourKeys(Date.parse(req.start), Date.parse(req.end))) {
+    const used = u.get(t) || 0;
+    if (used + req.count &gt; cap)
+      return { ok: false, error: &#x27;over capacity&#x27;, at: new Date(t).toISOString(), free: cap - used };
+  }
+  const id = &#x27;R&#x27; + (state.bookings.length + 1);
+  state.bookings.push({ id, ...req });
+  return { ok: true, id };
+}
+
+function estimate(req, prices) {
+  const hours = (Date.parse(req.end) - Date.parse(req.start)) / H;
+  const p = prices[req.gpu];
+  const gross = hours * req.count * p.hourly;
+  const disc = hours &gt;= p.reserved_min_hours ? p.reserved_discount : 0;
+  return { hours, gross: Math.round(gross), discount: disc, total: Math.round(gross * (1 - disc)) };
+}
+
+module.exports = { reserve, estimate, usage, hourKeys };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">ok 1 - fits capacity
+ok 2 - over capacity names the hour and free GPUs
+ok 3 - back-to-back bookings do not clash
+ok 4 - types are independent
+ok 5 - validation errors
+ok 6 - rejected request leaves state unchanged
+ok 7 - estimate on-demand and reserved discount
+# tests 7
+# pass 7
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test reservations.test.js 2&gt;&amp;1 | grep &#x27;^# pass&#x27;
+# pass 7</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Book GPUs on a sample cluster.</h2><p>Try 4 x H100 from 13:00 to 16:00 (refused at 13:00), then 2 x H100 for the same window (accepted), then 6 x L40S from 9:00.</p><div class="demo"><div id="gr">
+<p>A made-up 8 x H100 and 16 x L40S cluster on 12 Jan 2027 (UTC), with made-up prices in rupees per GPU-hour; nothing here is Cyfuture data and nothing is sent anywhere. Book a slot: the timeline shows GPUs used per hour, and a booking that would overflow is refused with the first hour that clashes and how many GPUs are free then.</p>
+<p><label>GPU <select id="grG"><option>H100</option><option>L40S</option></select></label> <label>Count <input id="grC" type="number" value="4" min="1" style="width:4em"></label> <label>From <input id="grS" type="number" value="13" min="0" max="23" style="width:4em">:00</label> <label>to <input id="grE" type="number" value="16" min="1" max="24" style="width:4em">:00</label> <button id="grB" type="button">Book</button> <button id="grR" type="button">Reset</button></p>
+<p id="grMsg" aria-live="polite"></p>
+<div id="grT" style="font-family:var(--mono);font-size:12px;overflow-x:auto"></div>
+<script>
+(function(){
+
+
+const H = 3600 * 1000;
+
+function hourKeys(start, end) {
+  const out = [];
+  for (let t = start; t < end; t += H) out.push(t);
+  return out;
+}
+
+function validate(state, req, now) {
+  const c = state.clusters[req.gpu];
+  if (!c) return 'unknown GPU type ' + req.gpu;
+  if (!Number.isInteger(req.count) || req.count < 1) return 'GPU count must be a whole number of at least 1';
+  if (req.count > c.capacity) return `cluster has only ${c.capacity} ${req.gpu}`;
+  const s = Date.parse(req.start), e = Date.parse(req.end);
+  if (isNaN(s) || isNaN(e) || e <= s) return 'end must be after start';
+  if (s % H || e % H) return 'bookings start and end on the hour';
+  if (s < now) return 'start is in the past';
+  if ((e - s) / H > (state.max_hours || 168)) return `longer than ${state.max_hours || 168} hours`;
+  return null;
+}
+
+function usage(state, gpu) {
+  const u = new Map();
+  for (const b of state.bookings) if (b.gpu === gpu)
+    for (const t of hourKeys(Date.parse(b.start), Date.parse(b.end))) u.set(t, (u.get(t) || 0) + b.count);
+  return u;
+}
+
+function reserve(state, req, now = Date.now()) {
+  const err = validate(state, req, now);
+  if (err) return { ok: false, error: err };
+  const cap = state.clusters[req.gpu].capacity, u = usage(state, req.gpu);
+  for (const t of hourKeys(Date.parse(req.start), Date.parse(req.end))) {
+    const used = u.get(t) || 0;
+    if (used + req.count > cap)
+      return { ok: false, error: 'over capacity', at: new Date(t).toISOString(), free: cap - used };
+  }
+  const id = 'R' + (state.bookings.length + 1);
+  state.bookings.push({ id, ...req });
+  return { ok: true, id };
+}
+
+function estimate(req, prices) {
+  const hours = (Date.parse(req.end) - Date.parse(req.start)) / H;
+  const p = prices[req.gpu];
+  const gross = hours * req.count * p.hourly;
+  const disc = hours >= p.reserved_min_hours ? p.reserved_discount : 0;
+  return { hours, gross: Math.round(gross), discount: disc, total: Math.round(gross * (1 - disc)) };
+}
+
+
+var PR={H100:{hourly:250,reserved_min_hours:72,reserved_discount:0.2},L40S:{hourly:90,reserved_min_hours:72,reserved_discount:0.2}};
+var NOW=Date.parse('2027-01-10T00:00:00Z'),st;
+function init(){st={clusters:{H100:{capacity:8},L40S:{capacity:16}},bookings:[],max_hours:168};reserve(st,{gpu:'H100',count:6,start:'2027-01-12T10:00:00Z',end:'2027-01-12T15:00:00Z'},NOW);reserve(st,{gpu:'L40S',count:10,start:'2027-01-12T08:00:00Z',end:'2027-01-12T20:00:00Z'},NOW)}
+function hh(n){return '2027-01-12T'+String(n).padStart(2,'0')+':00:00Z'}
+function draw(){var h='';['H100','L40S'].forEach(function(g){var u=usage(st,g),cap=st.clusters[g].capacity;h+='<div><strong>'+g+'</strong> (capacity '+cap+')</div><div style="display:flex;gap:2px;margin:4px 0 10px">';for(var i=0;i<24;i++){var t=Date.parse(hh(i)),v=u.get(t)||0,p=v/cap;h+='<div title="'+i+':00 '+v+'/'+cap+'" style="width:26px;text-align:center"><div style="height:40px;display:flex;align-items:flex-end;background:var(--surface);border:1px solid var(--line)"><div style="width:100%;height:'+Math.round(p*40)+'px;background:'+(p>=1?'var(--accent)':'var(--primary)')+'"></div></div>'+i+'</div>'}h+='</div>'});document.getElementById('grT').innerHTML=h}
+document.getElementById('grB').onclick=function(){var g=document.getElementById('grG').value,c=+document.getElementById('grC').value,s=+document.getElementById('grS').value,e=+document.getElementById('grE').value;var req={gpu:g,count:c,start:hh(s),end:e===24?'2027-01-13T00:00:00Z':hh(e)};var res=reserve(st,req,NOW),m=document.getElementById('grMsg');
+if(res.ok){var est=estimate(req,PR);m.textContent='Booked '+res.id+': '+c+' x '+g+' for '+est.hours+' h, estimated Rs '+est.total.toLocaleString('en-IN')+(est.discount?' after '+est.discount*100+'% reserved discount':'')}else m.textContent='Refused: '+res.error+(res.at?' at '+res.at.slice(11,16)+' UTC, only '+res.free+' free':'');draw()};
+document.getElementById('grR').onclick=function(){init();document.getElementById('grMsg').textContent='Reset to the two starting bookings.';draw()};
+init();draw();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full Stack Developer (React &amp; Node.js) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>React and Node in production</h3><p>Client workflows across Next.js, React and Expo / React Native for US clients at Taiuo Tech, with REST APIs and structured response validation.</p></div><div class="card"><h3>GPUs and models</h3><p>I run local models (Whisper, Qwen, Kokoro; MLX on-device) and fine-tuned a rank-8 LoRA adapter, so I know what users of a GPU cloud are trying to do.</p></div><div class="card"><h3>APIs and databases</h3><p>FastAPI and Flask services on PostgreSQL; schema and API design for the NMIMS timetable generator and NyayaLens.</p></div><div class="card"><h3>Talking to clients</h3><p>Co-Founder and CFO at Soul Yatri and Head of Operations at Go Shoonya: I am used to explaining technical trade-offs to clients.</p></div><div class="card"><h3>Mumbai, immediate</h3><p>I live in Mumbai and can join immediately, as the post asks.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this behind your GPU booking screen?</h2><p>I am open to joining your Mumbai team immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full Stack Developer (React &amp; Node.js)%20at%20Cyfuture">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Cyfuture_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Cyfuture. Colours and type follow <a href="https://cyfuture.com/" rel="noopener nofollow">Cyfuture’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
