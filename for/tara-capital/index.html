@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low-frequency backtest harness: next-day execution, turnover costs, walk-forward selection, lookahead check, 10 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An honest daily backtester for low-frequency signals, built for the Graduate Quant Developer role. The fix, and a working demo for the Graduate Quant Developer role at Tara Capital Partners. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="An honest daily backtester for low-frequency signals, built for the Graduate Quant Developer role.">
+<meta property="og:description" content="An honest daily backtester for low-frequency signals, built for the Graduate Quant Developer role. The fix, and a working demo for the Graduate Quant Developer role at Tara Capital Partners. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f2f2f2;--text:#2d2d2d;--muted:#666666;--line:#dcdcdc;--primary:#323232;--onPrimary:#ffffff;--accent:#000000;--radius:4px;--display:'Lato';--body:'Lato';--mono:'Source Code Pro';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/tara-capital/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/tara-capital/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Low-frequency backtest harness: next-day execution, turnover costs, walk-forward selection, lookahead check, 10 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An honest daily backtester for low-frequency signals, built for the Graduate Quant Developer role. The fix, and a working demo for the Graduate Quant Developer role at Tara Capital Partners. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Tara Capital Partners</span><span>Graduate Quant Developer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Design, develop, back test, and implement low- frequency asset management strategies and core alpha signals, bringing our trading strategies to the next level.”<cite>— <a href="https://www.linkedin.com/jobs/view/4499116376/" rel="noopener nofollow" target="_blank">Tara Capital Partners, Graduate Quant Developer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>An honest daily backtester for low-frequency signals, built for the Graduate Quant Developer role.</h1>
+<p class="lede">Your post asks for low-frequency strategies and signal evaluation built on a back-testing platform. The first job of any backtester is to not lie: a position decided at today&#x27;s close must earn tomorrow&#x27;s return, costs must be charged on turnover, and a parameter must be scored only on data it was not chosen on. I built that core in plain Python: next-day execution with an explicit lag, turnover-based costs, Sharpe and drawdown, and walk-forward selection. A test shows how a same-day signal turns noise into a Sharpe above 5. 10 passing tests and a live version below.</p>
+<div class="btns"><a class="btn" href="#demo">Run the backtest</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Graduate Quant Developer post (LinkedIn)</div><div>Mumbai; current university students in CS or related fields; alpha signals, back-testing and implementation of low-frequency strategies; Python scientific stack; C++ preferred for performance-critical parts.</div><a href="https://www.linkedin.com/jobs/view/4499116376/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4499116376/</a></li><li><div class="meta">21 Dec 2026 · taracapitalpartners.com</div><div>A Google Sites page: no meta description and no h1 in the HTML, and /sitemap.xml and /robots.txt both return 404, so search results show whatever text Google picks.</div><a href="https://www.taracapitalpartners.com/" rel="noopener nofollow" target="_blank">https://www.taracapitalpartners.com/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where a backtest flatters itself.</h2><p>Most strategies that look good in research die on one of three mistakes: a signal computed with today&#x27;s close and traded at today&#x27;s close, costs ignored on a signal that flips often, or parameters tuned on the same data they are scored on.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the harness does</th></tr></thead><tbody><tr><td>Signal flips to long at close 1</td><td>earns day 1 to 2, not day 0 to 1</td></tr><tr><td>Signal that peeks at today&#x27;s return, lag 0</td><td>Sharpe above 5; with lag 1 it falls to noise</td></tr><tr><td>Same signal at 0 vs 20 bps</td><td>lower total return with costs</td></tr><tr><td>Always long, 10 bps</td><td>one entry cost, then buy and hold</td></tr><tr><td>Walk-forward 250 train / 60 test</td><td>only test windows are scored</td></tr><tr><td>Flat returns</td><td>Sharpe 0, no division error</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">backtest.py: lagged execution, costs, metrics, walk-forward.</h2><p>run() aligns each weight with the next day&#x27;s return through an explicit lag and charges cost on turnover; stats() gives total and annualised return, volatility, Sharpe and max drawdown; walk_forward() picks parameters on each train window and stitches only the test windows. The same structure carries to C++ for the hot loop once a signal is worth productionising.</p><p>Standard-library Python, 10 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;A small, honest daily backtester for low-frequency signals.
+
+Rules that keep a backtest from lying:
+  - the position decided from data up to day t&#x27;s close earns day t+1&#x27;s return (no lookahead);
+    `lag=0` is allowed only to show how much a same-day signal inflates results
+  - costs are charged on turnover: |w_t - w_{t-1}| x cost_bps / 10,000 every rebalance
+  - metrics: total return, annualised return and volatility (252 days), Sharpe (rf = 0),
+    max drawdown, average daily turnover
+  - walk_forward() fits a parameter on a train window and scores it on the next test window only,
+    so the reported number never uses data the parameter was chosen on
+&quot;&quot;&quot;
+import math
+
+
+def returns(prices):
+    return [prices[i] / prices[i - 1] - 1 for i in range(1, len(prices))]
+
+
+def sma_signal(prices, fast, slow):
+    &quot;&quot;&quot;+1 when the fast SMA is above the slow SMA at the close, else 0 (long/flat).&quot;&quot;&quot;
+    sig = [0.0] * len(prices)
+    for t in range(slow - 1, len(prices)):
+        f = sum(prices[t - fast + 1 : t + 1]) / fast
+        s = sum(prices[t - slow + 1 : t + 1]) / slow
+        sig[t] = 1.0 if f &gt; s else 0.0
+    return sig
+
+
+def run(prices, weights, cost_bps=5.0, lag=1):
+    &quot;&quot;&quot;weights[t] is decided at close t. Returns daily net returns aligned to prices[1:].&quot;&quot;&quot;
+    r = returns(prices)
+    net, prev = [], 0.0
+    for i, ri in enumerate(r):  # ri is the return from close i to close i+1
+        w = weights[i + 1 - lag] if 0 &lt;= i + 1 - lag &lt; len(weights) else 0.0
+        cost = abs(w - prev) * cost_bps / 10_000
+        net.append(w * ri - cost)
+        prev = w
+    return net
+
+
+def stats(daily):
+    n = len(daily)
+    if n == 0:
+        return {}
+    eq, peak, mdd = 1.0, 1.0, 0.0
+    for d in daily:
+        eq *= 1 + d
+        peak = max(peak, eq)
+        mdd = min(mdd, eq / peak - 1)
+    mean = sum(daily) / n
+    sd = math.sqrt(sum((d - mean) ** 2 for d in daily) / (n - 1)) if n &gt; 1 else 0.0
+    return {&quot;total&quot;: eq - 1, &quot;ann_ret&quot;: (eq ** (252 / n)) - 1, &quot;ann_vol&quot;: sd * math.sqrt(252),
+            &quot;sharpe&quot;: (mean / sd * math.sqrt(252)) if sd else 0.0, &quot;max_dd&quot;: mdd}
+
+
+def turnover(weights):
+    return sum(abs(weights[i] - weights[i - 1]) for i in range(1, len(weights))) / max(1, len(weights) - 1)
+
+
+def walk_forward(prices, grid, train=250, test=60, cost_bps=5.0):
+    &quot;&quot;&quot;Choose (fast, slow) by train-window Sharpe, apply to the next test window; stitch tests.&quot;&quot;&quot;
+    out, picks, start = [], [], 0
+    while start + train + test &lt;= len(prices):
+        tr = prices[start : start + train]
+        best = max(grid, key=lambda p: stats(run(tr, sma_signal(tr, *p), cost_bps)).get(&quot;sharpe&quot;, -9))
+        window = prices[start : start + train + test]
+        sig = sma_signal(window, *best)
+        daily = run(window, sig, cost_bps)[train - 1 :]
+        out += daily
+        picks.append(best)
+        start += test
+    return out, picks
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_always_long_equals_buy_and_hold_minus_entry_cost (__main__.B.test_always_long_equals_buy_and_hold_minus_entry_cost) ... ok
+test_costs_reduce_return (__main__.B.test_costs_reduce_return) ... ok
+test_lag_one_uses_yesterdays_decision (__main__.B.test_lag_one_uses_yesterdays_decision) ... ok
+test_lag_zero_is_lookahead (__main__.B.test_lag_zero_is_lookahead) ... ok
+test_max_drawdown (__main__.B.test_max_drawdown) ... ok
+test_returns (__main__.B.test_returns) ... ok
+test_sharpe_zero_for_flat (__main__.B.test_sharpe_zero_for_flat) ... ok
+test_sma_warmup_flat (__main__.B.test_sma_warmup_flat) ... ok
+test_turnover (__main__.B.test_turnover) ... ok
+test_walk_forward_only_scores_test_windows (__main__.B.test_walk_forward_only_scores_test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from backtest import run;print([round(x,4) for x in run([100,110,99],[0,1,1],cost_bps=0)])&quot;
+# [0.0, -0.1]</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Backtest an SMA crossover on synthetic prices.</h2><p>Try 5/20 at 0 and 20 bps to see costs bite, then tick the lookahead box and watch the curve and Sharpe jump for the wrong reason.</p><div class="demo"><div id="bt">
+<p>A synthetic daily price series (random walk with drift, generated in your browser from a seed; not market data, nothing is sent anywhere) traded long/flat on an SMA crossover. Change the windows, the cost or the seed; then tick the lookahead box to see how much a same-day signal flatters the numbers.</p>
+<p><label>Fast SMA <input id="btF" type="number" value="10" min="2" max="100" style="width:4em"></label> <label>Slow SMA <input id="btS" type="number" value="50" min="3" max="250" style="width:4em"></label> <label>Cost <input id="btC" type="number" value="5" min="0" max="100" style="width:4em"> bps</label> <label>Seed <input id="btSeed" type="number" value="7" style="width:5em"></label> <label><input id="btLook" type="checkbox"> Trade on today's close (lookahead)</label> <button id="btRun" type="button">Backtest</button></p>
+<canvas id="btCv" width="760" height="220" style="width:100%;max-width:760px;border:1px solid var(--line);border-radius:var(--radius)" aria-label="Equity curves"></canvas>
+<div id="btOut" aria-live="polite"></div>
+<script>
+(function(){
+function rng(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(r){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function prices(seed,n){var r=rng(seed),p=[100];for(var i=1;i<n;i++)p.push(p[i-1]*(1+0.0003+0.01*gauss(r)));return p}
+function sma(p,f,s){var w=new Array(p.length).fill(0);for(var t=s-1;t<p.length;t++){var a=0,b=0;for(var k=t-f+1;k<=t;k++)a+=p[k];for(k=t-s+1;k<=t;k++)b+=p[k];w[t]=a/f>b/s?1:0}return w}
+function run(p,w,bps,lag){var net=[],prev=0;for(var i=0;i<p.length-1;i++){var ri=p[i+1]/p[i]-1,j=i+1-lag,x=(j>=0&&j<w.length)?w[j]:0;net.push(x*ri-Math.abs(x-prev)*bps/1e4);prev=x}return net}
+function stats(d){var eq=1,pk=1,mdd=0,m=0;d.forEach(function(x){eq*=1+x;pk=Math.max(pk,eq);mdd=Math.min(mdd,eq/pk-1);m+=x});m/=d.length;var v=0;d.forEach(function(x){v+=(x-m)*(x-m)});var sd=Math.sqrt(v/(d.length-1));return{total:eq-1,sharpe:sd?m/sd*Math.sqrt(252):0,mdd:mdd}}
+function curve(d){var e=[1];d.forEach(function(x){e.push(e[e.length-1]*(1+x))});return e}
+function pct(x){return (x*100).toFixed(1)+'%'}
+function go(){var f=+document.getElementById('btF').value,s=+document.getElementById('btS').value,c=+document.getElementById('btC').value,sd=+document.getElementById('btSeed').value,look=document.getElementById('btLook').checked;
+if(f>=s){document.getElementById('btOut').textContent='Fast window must be shorter than slow.';return}
+var p=prices(sd,1000),w=sma(p,f,s),strat=run(p,w,c,look?0:1),bh=run(p,new Array(p.length).fill(1),0,1);var a=stats(strat),b=stats(bh);
+var cv=document.getElementById('btCv'),x=cv.getContext('2d'),e1=curve(strat),e2=curve(bh),all=e1.concat(e2),lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);x.clearRect(0,0,cv.width,cv.height);
+[[e2,'#9a9a9a'],[e1,look?'#c0392b':'#2d2d2d']].forEach(function(pair){x.beginPath();x.strokeStyle=pair[1];x.lineWidth=2;pair[0].forEach(function(v,i){var X=i/(pair[0].length-1)*cv.width,Y=cv.height-10-(v-lo)/(hi-lo||1)*(cv.height-20);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke()});
+document.getElementById('btOut').innerHTML='<table style="width:100%"><thead><tr><th></th><th>Total return</th><th>Sharpe</th><th>Max drawdown</th></tr></thead><tbody><tr><td>SMA '+f+'/'+s+(look?' (LOOKAHEAD)':' (trades next day)')+', '+c+' bps</td><td>'+pct(a.total)+'</td><td>'+a.sharpe.toFixed(2)+'</td><td>'+pct(a.mdd)+'</td></tr><tr><td>Buy and hold</td><td>'+pct(b.total)+'</td><td>'+b.sharpe.toFixed(2)+'</td><td>'+pct(b.mdd)+'</td></tr></tbody></table><p>Dark line: strategy; grey: buy and hold.</p>'}
+document.getElementById('btRun').onclick=go;go();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Graduate Quant Developer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student at NMIMS in Mumbai who also runs finance at a startup. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Current university student</h3><p>B.Tech in Data Science at NMIMS MPSTME, Mumbai (2025 to 2028), after a diploma in electrical, electronics and communications engineering.</p></div><div class="card"><h3>Markets and finance</h3><p>CFA Institute Investment Foundations Certificate, Bloomberg Market Concepts; research on earnings adjustments (1,100 evidence entries across five issuers).</p></div><div class="card"><h3>Time series and evaluation</h3><p>Thermal Comfort Forecasting: an 11-model benchmark; LeafScope (co-author): 99.41% internal vs 17.51% external accuracy, the same out-of-sample discipline a backtest needs.</p></div><div class="card"><h3>Python and algorithms</h3><p>OR-Tools CP-SAT scheduler with an independent validator (NMIMS Exam Timetable Generator); Python, NumPy-style analysis and FastAPI services.</p></div><div class="card"><h3>Mumbai, ready now</h3><p>Co-Founder and CFO at Soul Yatri; I can start immediately and work with traders and researchers on site.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this harness under your next signal?</h2><p>I am open to the graduate role or an internship on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Graduate Quant Developer%20at%20Tara Capital Partners">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Tara_Capital_Graduate_Quant_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Tara Capital Partners. Colours and type follow <a href="https://www.taracapitalpartners.com/" rel="noopener nofollow">Tara Capital Partners’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
