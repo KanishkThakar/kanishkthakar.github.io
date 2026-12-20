@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCTV camera health: black, covered, blurred and frozen feeds with debounced alerts, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A camera-health monitor for a CCTV fleet, built for the Software Engineer (Computer Vision) role. The fix, and a working demo for the Software Engineer (Full Stack, Computer Vision) role at Network Techlab. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A camera-health monitor for a CCTV fleet, built for the Software Engineer (Computer Vision) role.">
+<meta property="og:description" content="A camera-health monitor for a CCTV fleet, built for the Software Engineer (Computer Vision) role. The fix, and a working demo for the Software Engineer (Full Stack, Computer Vision) role at Network Techlab. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f0f0f0;--text:#212121;--muted:#575757;--line:#d9dee5;--primary:#1f598e;--onPrimary:#ffffff;--accent:#f9a61a;--radius:6px;--display:'Roboto';--body:'Roboto';--mono:'Roboto Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/network-techlab/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/network-techlab/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CCTV camera health: black, covered, blurred and frozen feeds with debounced alerts, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A camera-health monitor for a CCTV fleet, built for the Software Engineer (Computer Vision) role. The fix, and a working demo for the Software Engineer (Full Stack, Computer Vision) role at Network Techlab. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Network Techlab</span><span>Software Engineer (Full Stack, Computer Vision) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“As a Software Engineer, you will build AI-powered video analytics and monitoring applications, working across frontend, backend, cloud and computer vision, and taking features from first prototype to production.”<cite>— <a href="https://recruitcareers.zappyhire.com/networktechlabs/apply?source=1000&amp;company=1&amp;job=2090" rel="noopener nofollow" target="_blank">Network Techlab, Engineer - Software post, read 21 Dec 2026</a></cite></blockquote>
+<h1>A camera-health monitor for a CCTV fleet, built for the Software Engineer (Computer Vision) role.</h1>
+<p class="lede">Network Techlab installs CCTV and video surveillance for data centres and enterprises, and this role builds AI video analytics on top. Before any detector runs, a monitoring product has to know whether each camera is actually seeing anything: a covered lens, a defocused camera or a frozen RTSP stream all look &quot;online&quot; to the NVR. I built that layer: four image checks (brightness, texture, Laplacian sharpness normalised by contrast, frame difference) and a per-camera state machine that alerts after three bad frames and clears after three good ones. 11 passing tests and a live simulated camera below. I live in Borivali, so Andheri is an easy commute.</p>
+<div class="btns"><a class="btn" href="#demo">Break the camera</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Engineer - Software post (Zappyhire)</div><div>Andheri, Maharashtra; minimum 1 year (LinkedIn copy says 1 to 3 years); Python plus JS/TS; React and REST APIs; OpenCV, image and video processing, PyTorch; RTSP, FFmpeg, YOLO and ONNX as good to have.</div><a href="https://recruitcareers.zappyhire.com/networktechlabs/apply?source=1000&amp;company=1&amp;job=2090" rel="noopener nofollow" target="_blank">https://recruitcareers.zappyhire.com/networktechlabs/apply?source=1000&amp;company=1&amp;job=2090</a></li><li><div class="meta">21 Dec 2026 · netlabindia.com homepage head</div><div>Two meta description tags: the real one, and a second that reads only &quot;GLOBAL&quot;. Generator tags announce WordPress 6.2 and Slider Revolution 5.3.1.5 to anyone viewing the source.</div><a href="https://www.netlabindia.com/" rel="noopener nofollow" target="_blank">https://www.netlabindia.com/</a></li><li><div class="meta">21 Dec 2026 · networktechlab.com</div><div>The domain that matches the company name is not Network Techlab&#x27;s: it serves a parked-domain redirect to /lander. Candidates and customers who type the name land there instead of netlabindia.com.</div><a href="https://www.networktechlab.com/" rel="noopener nofollow" target="_blank">https://www.networktechlab.com/</a></li><li><div class="meta">21 Dec 2026 · CCTV and Video Surveillance Solutions page</div><div>Positions CCTV with DVR/NVR or hybrid storage as an extended security guard for data-centre premises.</div><a href="https://www.netlabindia.com/our-solutions/office-automation/physical-security/video-surveillance-systems/" rel="noopener nofollow" target="_blank">https://www.netlabindia.com/our-solutions/office-automation/physical-security/video-surveillance-systems/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What a surveillance dashboard misses.</h2><p>An NVR reports a camera as online as long as packets arrive. It does not notice that the lens has been taped over, that the image went soft after a technician bumped the housing, or that the stream is replaying one frozen frame. An analytics model on top of that feed reports &quot;no events&quot; with full confidence.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the monitor reports</th></tr></thead><tbody><tr><td>Power cut to the camera (black)</td><td>ALERT black after 3 frames</td></tr><tr><td>Lens covered (flat grey)</td><td>ALERT covered</td></tr><tr><td>Defocused or fogged</td><td>ALERT blurred: sharpness relative to contrast</td></tr><tr><td>Dim but sharp night scene</td><td>still ok: no false blur alarm</td></tr><tr><td>Stream stuck on one frame</td><td>ALERT frozen (first frame is never called frozen)</td></tr><tr><td>One dark frame from a passing truck</td><td>no alert: debounced</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">camera_health.py: four checks and a debounced state machine.</h2><p>stats() computes mean, standard deviation and Laplacian variance; classify() applies black, covered, frozen and blurred in that order; Monitor keeps per-camera state so cameras never affect each other. In production the same maths runs on OpenCV frames sampled from each RTSP stream every few seconds, with alerts going to the monitoring console.</p><p>Standard-library Python, 11 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Camera health checks for a CCTV / NVR fleet: flag feeds that are black, covered, blurred or
+frozen before a guard or an analytics model relies on them.
+
+Frames are 2-D grayscale arrays (lists of rows, 0-255) so this runs anywhere; in production the
+same maths runs on numpy / OpenCV frames sampled from the RTSP stream (one frame every few seconds).
+
+  black    mean brightness below `black_mean`
+  covered  almost no texture: standard deviation below `flat_std` (lens covered or sprayed)
+  blurred  Laplacian variance divided by pixel variance below `blur_ratio` (out of focus, fogged);
+           dividing by contrast keeps a dim but sharp night scene from reading as blurred
+  frozen   mean absolute difference to the previous frame below `frozen_diff` (stream stuck)
+A state only raises an alert after `persist` consecutive frames, and clears after `persist` good
+ones, so a passing truck or one dark frame never pages anyone.
+&quot;&quot;&quot;
+
+RULES = {&quot;black_mean&quot;: 25, &quot;flat_std&quot;: 6, &quot;blur_ratio&quot;: 1.0, &quot;frozen_diff&quot;: 0.5, &quot;persist&quot;: 3}
+
+
+def stats(frame):
+    h, w = len(frame), len(frame[0])
+    n = h * w
+    mean = sum(map(sum, frame)) / n
+    var = sum((p - mean) ** 2 for row in frame for p in row) / n
+    lap = []
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            lap.append(frame[y - 1][x] + frame[y + 1][x] + frame[y][x - 1] + frame[y][x + 1] - 4 * frame[y][x])
+    lm = sum(lap) / len(lap) if lap else 0
+    lap_var = sum((v - lm) ** 2 for v in lap) / len(lap) if lap else 0
+    return mean, var ** 0.5, lap_var
+
+
+def mad(a, b):
+    return sum(abs(p - q) for ra, rb in zip(a, b) for p, q in zip(ra, rb)) / (len(a) * len(a[0]))
+
+
+def classify(frame, prev, rules=RULES):
+    mean, std, lap_var = stats(frame)
+    if mean &lt; rules[&quot;black_mean&quot;]:
+        return &quot;black&quot;
+    if std &lt; rules[&quot;flat_std&quot;]:
+        return &quot;covered&quot;
+    if prev is not None and mad(frame, prev) &lt; rules[&quot;frozen_diff&quot;]:
+        return &quot;frozen&quot;
+    if std &gt; 0 and lap_var / (std * std) &lt; rules[&quot;blur_ratio&quot;]:
+        return &quot;blurred&quot;
+    return &quot;ok&quot;
+
+
+class Monitor:
+    &quot;&quot;&quot;Debounced per-camera state machine: emits (frame_index, camera, &#x27;ALERT&#x27;|&#x27;CLEAR&#x27;, state).&quot;&quot;&quot;
+
+    def __init__(self, rules=RULES):
+        self.rules, self.prev, self.state, self.run = rules, {}, {}, {}
+
+    def feed(self, i, cam, frame):
+        raw = classify(frame, self.prev.get(cam), self.rules)
+        self.prev[cam] = frame
+        cur = self.state.get(cam, &quot;ok&quot;)
+        last, count = self.run.get(cam, (None, 0))
+        count = count + 1 if raw == last else 1
+        self.run[cam] = (raw, count)
+        if raw != cur and count &gt;= self.rules[&quot;persist&quot;]:
+            self.state[cam] = raw
+            if raw == &quot;ok&quot;:
+                return (i, cam, &quot;CLEAR&quot;, cur)
+            return (i, cam, &quot;ALERT&quot;, raw)
+        return None
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_alert_after_persist_and_clear (__main__.C.test_alert_after_persist_and_clear) ... ok
+test_black (__main__.C.test_black) ... ok
+test_blurred (__main__.C.test_blurred) ... ok
+test_cameras_independent (__main__.C.test_cameras_independent) ... ok
+test_covered (__main__.C.test_covered) ... ok
+test_debounce_no_alert_on_single_dark_frame (__main__.C.test_debounce_no_alert_on_single_dark_frame) ... ok
+test_dim_sharp_scene_not_blurred (__main__.C.test_dim_sharp_scene_not_blurred) ... ok
+test_first_frame_never_frozen (__main__.C.test_first_frame_never_frozen) ... ok
+test_frozen (__main__.C.test_frozen) ... ok
+test_ok (__main__.C.test_ok) ... ok
+test_stats_flat (__main__.C.test_stats_flat) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.006s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from camera_health import classify;print(classify([[5]*8]*8,None), classify([[140]*8]*8,None))&quot;
+# black covered</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break a simulated camera.</h2><p>Press a fault button, watch the raw check change at once and the alert follow three frames later; press Normal to clear it. &quot;One dark frame&quot; shows the debounce.</p><div class="demo"><div id="ch">
+<p>A simulated 48 x 36 grayscale camera feed, one frame every 600 ms (synthetic, generated in your browser; nothing is sent anywhere). Break the camera with a button and watch the monitor: it alerts only after 3 bad frames in a row and clears after 3 good ones.</p>
+<canvas id="chCv" width="192" height="144" style="image-rendering:pixelated;border:1px solid var(--line);border-radius:var(--radius)" aria-label="Simulated camera"></canvas>
+<p><button type="button" data-m="ok">Normal</button> <button type="button" data-m="black">Power cut (black)</button> <button type="button" data-m="covered">Cover lens</button> <button type="button" data-m="blurred">Defocus</button> <button type="button" data-m="frozen">Freeze stream</button> <button type="button" data-m="flicker">One dark frame</button></p>
+<p>Raw check on this frame: <strong id="chRaw">-</strong> · Alert state: <strong id="chState">ok</strong></p>
+<ol id="chLog" aria-live="polite" style="font-family:var(--mono);font-size:13px"></ol>
+<script>
+(function(){
+
+var R={black_mean:25,flat_std:6,blur_ratio:1.0,frozen_diff:0.5,persist:3};
+function stats(f){var h=f.length,w=f[0].length,n=h*w,s=0,i,j;for(i=0;i<h;i++)for(j=0;j<w;j++)s+=f[i][j];var m=s/n,v=0;for(i=0;i<h;i++)for(j=0;j<w;j++)v+=(f[i][j]-m)*(f[i][j]-m);var L=[];for(i=1;i<h-1;i++)for(j=1;j<w-1;j++)L.push(f[i-1][j]+f[i+1][j]+f[i][j-1]+f[i][j+1]-4*f[i][j]);var lm=0;L.forEach(function(x){lm+=x});lm/=L.length;var lv=0;L.forEach(function(x){lv+=(x-lm)*(x-lm)});lv/=L.length;return[m,Math.sqrt(v/n),lv]}
+function mad(a,b){var s=0;for(var i=0;i<a.length;i++)for(var j=0;j<a[0].length;j++)s+=Math.abs(a[i][j]-b[i][j]);return s/(a.length*a[0].length)}
+function classify(f,p){var st=stats(f);if(st[0]<R.black_mean)return'black';if(st[1]<R.flat_std)return'covered';if(p&&mad(f,p)<R.frozen_diff)return'frozen';if(st[1]>0&&st[2]/(st[1]*st[1])<R.blur_ratio)return'blurred';return'ok'}
+function Monitor(){this.prev={};this.state={};this.run={}}
+Monitor.prototype.feed=function(i,cam,f){var raw=classify(f,this.prev[cam]);this.prev[cam]=f;var cur=this.state[cam]||'ok';var r=this.run[cam]||[null,0];var c=raw===r[0]?r[1]+1:1;this.run[cam]=[raw,c];if(raw!==cur&&c>=R.persist){this.state[cam]=raw;return raw==='ok'?[i,cam,'CLEAR',cur]:[i,cam,'ALERT',raw]}return null};
+
+var W=48,H=36,mode='ok',t=0,i=0,last=null,mon=new Monitor(),seed=7;
+function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+function scene(){var f=[];for(var y=0;y<H;y++){var r=[];for(var x=0;x<W;x++){var v=110+(((Math.floor((x+t)/6)+Math.floor(y/6))%2)?55:-55)+Math.round(rnd()*20-10);r.push(Math.max(0,Math.min(255,v)))}f.push(r)}return f}
+function blur(f){var o=f.map(function(r){return r.slice()});for(var k=0;k<4;k++){var s=o.map(function(r){return r.slice()});for(var y=1;y<H-1;y++)for(var x=1;x<W-1;x++){var a=0;for(var dy=-1;dy<2;dy++)for(var dx=-1;dx<2;dx++)a+=s[y+dy][x+dx];o[y][x]=a/9}}return o}
+function flat(v){var f=[];for(var y=0;y<H;y++){var r=[];for(var x=0;x<W;x++)r.push(v);f.push(r)}return f}
+var cv=document.getElementById('chCv'),cx=cv.getContext('2d');
+function draw(f){var im=cx.createImageData(W,H);for(var y=0;y<H;y++)for(var x=0;x<W;x++){var p=(y*W+x)*4,v=f[y][x];im.data[p]=im.data[p+1]=im.data[p+2]=v;im.data[p+3]=255}var tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').putImageData(im,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(tmp,0,0,192,144)}
+function tick(){t++;var f;if(mode==='black')f=flat(4);else if(mode==='covered')f=flat(150);else if(mode==='blurred')f=blur(scene());else if(mode==='frozen'&&last)f=last.map(function(r){return r.slice()});else if(mode==='flicker'){f=flat(4);mode='ok'}else f=scene();
+draw(f);document.getElementById('chRaw').textContent=classify(f,last);var e=mon.feed(i++,'gate-cam-1',f);last=f;document.getElementById('chState').textContent=mon.state['gate-cam-1']||'ok';
+if(e){var li=document.createElement('li');li.textContent='frame '+e[0]+': '+e[1]+' '+e[2]+' ('+e[3]+')';document.getElementById('chLog').prepend(li)}}
+document.querySelectorAll('#ch button').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m')})});
+tick();setInterval(tick,600);
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer (Full Stack, Computer Vision) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Borivali West, Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Computer vision in production code</h3><p>NyayaLens AI and Metrology uses PaddleOCR, Tesseract and OpenCV behind FastAPI; Taiuo&#x27;s skin-analysis workflows run local vision models with photo-quality gates.</p></div><div class="card"><h3>Models that fail honestly</h3><p>LeafScope (co-author): 99.41% accuracy on the internal test set but 17.51% on external images, the gap that real camera feeds expose.</p></div><div class="card"><h3>Full stack, prototype to production</h3><p>FastAPI, Next.js and React front ends, PostgreSQL and Docker, for US clients at Taiuo Tech.</p></div><div class="card"><h3>Real-time media</h3><p>Streaming speech pipelines (Whisper / Qwen / Kokoro) with interruption handling and turn detection: latency-bound work like video ingestion.</p></div><div class="card"><h3>Close by, ready now</h3><p>Borivali West to Andheri; I can start immediately and use Claude Code, Cursor and Copilot daily.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this running on real RTSP streams in your monitoring console?</h2><p>I am open to a full-time role on site in Mumbai, starting immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer (Full Stack, Computer Vision)%20at%20Network Techlab">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Network_Techlab_Software_Engineer_Computer_Vision.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Network Techlab. Colours and type follow <a href="https://www.netlabindia.com/" rel="noopener nofollow">Network Techlab’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
