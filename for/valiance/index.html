@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tender bid evaluation: mandatory criteria, technical cut-off, QCBS 70:30, L1 and tie rules, 10 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An auditable bid-evaluation engine (LCBS and QCBS), built for the AI Engineer role on tender evaluation. The fix, and a working demo for the Artificial Intelligence Engineer (Tender Evaluation) role at Valiance Solutions. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="An auditable bid-evaluation engine (LCBS and QCBS), built for the AI Engineer role on tender evaluation.">
+<meta property="og:description" content="An auditable bid-evaluation engine (LCBS and QCBS), built for the AI Engineer role on tender evaluation. The fix, and a working demo for the Artificial Intelligence Engineer (Tender Evaluation) role at Valiance Solutions. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Roboto:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f9ff;--text:#333333;--muted:#505967;--line:#dde3ee;--primary:#4a59a7;--onPrimary:#ffffff;--accent:#313286;--radius:8px;--display:'Poppins';--body:'Roboto';--mono:'Roboto Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/valiance/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/valiance/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tender bid evaluation: mandatory criteria, technical cut-off, QCBS 70:30, L1 and tie rules, 10 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An auditable bid-evaluation engine (LCBS and QCBS), built for the AI Engineer role on tender evaluation. The fix, and a working demo for the Artificial Intelligence Engineer (Tender Evaluation) role at Valiance Solutions. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Valiance Solutions</span><span>Artificial Intelligence Engineer (Tender Evaluation) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We are looking for an AI Engineer to work on an enterprise AI platform that is transforming how public-sector organizations evaluate tenders and procurement documents.”<cite>— <a href="https://www.linkedin.com/jobs/view/4483328404/" rel="noopener nofollow" target="_blank">Valiance Solutions, AI Engineer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>An auditable bid-evaluation engine (LCBS and QCBS), built for the AI Engineer role on tender evaluation.</h1>
+<p class="lede">Valiance&#x27;s platform helps PSUs evaluate tenders with generative and agentic AI. The part a committee signs is arithmetic: who failed a mandatory criterion and why, who fell below the technical cut-off, the financial score against the lowest qualifying price, the combined QCBS score, and how a tie was broken. I built that layer as plain, testable Python so the models can read bid documents and fill the criteria while the ranking stays re-runnable by an auditor. 10 passing tests and a live evaluation below. I also looked at valiancesolutions.com: the homepage HTML is 7.1 MB, and 90% of it is five PNG images inlined as base64.</p>
+<div class="btns"><a class="btn" href="#demo">Evaluate sample bids</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · AI Engineer post (LinkedIn)</div><div>Mumbai; enterprise AI platform for tender and procurement evaluation, already deployed in large PSUs on NVIDIA GPUs with open-source models; generative AI, agentic AI and document intelligence.</div><a href="https://www.linkedin.com/jobs/view/4483328404/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4483328404/</a></li><li><div class="meta">21 Dec 2026 · valiancesolutions.com homepage size</div><div>7,109,780 bytes of HTML. Five 1254 x 1254 PNG images are inlined as base64 in SVG xlink:href attributes, about 6.4 MB of the page (90%), so every visitor downloads them before the page can render, and they cannot be cached separately.</div><a href="https://valiancesolutions.com/" rel="noopener nofollow" target="_blank">https://valiancesolutions.com/</a></li><li><div class="meta">21 Dec 2026 · Tender Evaluation menu link</div><div>/tender-evaluation/ returns 301 to /tender-intelligence/ (&quot;AI Tender Intelligence Platform&quot;), whose HTML is about 4.2 MB.</div><a href="https://valiancesolutions.com/tender-intelligence/" rel="noopener nofollow" target="_blank">https://valiancesolutions.com/tender-intelligence/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where a tender evaluation gets challenged.</h2><p>A losing bidder challenges the process, not the model. The committee has to show which mandatory criterion each rejected bidder failed, that the lowest price used for the financial score came only from technically qualified bidders, and which rule broke a tie.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the engine does</th></tr></thead><tbody><tr><td>EMD not paid</td><td>rejected, with the criterion named</td></tr><tr><td>Cheapest bidder below the technical cut-off</td><td>rejected; the lowest price is taken from qualified bidders only</td></tr><tr><td>Tech 90 at 100 vs tech 75 at 80, weights 70:30</td><td>combined 87.0 vs 82.5</td></tr><tr><td>Same bids at 50:50</td><td>the cheaper bidder wins: weights change the outcome</td></tr><tr><td>Equal price in LCBS</td><td>higher technical score ranks first, and the note says so</td></tr><tr><td>Everyone below the cut-off</td><td>no ranking, all rejections listed</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">bid_eval.py: qualify, rank, explain.</h2><p>qualify() applies pass/fail criteria and keeps the reasons; lcbs() ranks qualified bids by price into L1, L2 and so on; qcbs() applies the technical cut-off, then Sf = 100 x lowest price / price and S = w x St + (1 - w) x Sf, with the tie rule recorded. In the platform, the extraction agents fill each bid&#x27;s criteria with citations, and this module produces the comparative statement the committee signs.</p><p>Standard-library Python, 10 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Evaluate bids the way public-sector tender committees do, with every exclusion explained.
+
+Two methods:
+  LCBS  (least cost): among bidders who pass every mandatory criterion, rank by evaluated price;
+        the lowest is L1.
+  QCBS  (quality and cost): technical scores below `min_tech` are rejected; the financial score is
+        Sf = 100 x lowest qualifying price / bidder price; the combined score is
+        S = tech_weight x St + (1 - tech_weight) x Sf (commonly 70:30). Highest S is H1.
+Ties are broken by the higher technical score, then the lower price, then the earlier submission,
+and the rule used is recorded, because a committee has to write it down.
+Mandatory criteria (EMD paid, turnover, experience, documents) are pass/fail with the reason kept;
+an LLM can read the bid documents and fill `criteria`, but the arithmetic and the ranking stay in
+code that an auditor can re-run.
+&quot;&quot;&quot;
+
+
+def qualify(bids):
+    ok, out = [], []
+    for b in bids:
+        failed = [k for k, v in b.get(&quot;criteria&quot;, {}).items() if v is not True]
+        if failed:
+            out.append({&quot;bidder&quot;: b[&quot;bidder&quot;], &quot;status&quot;: &quot;rejected&quot;, &quot;reason&quot;: &quot;failed: &quot; + &quot;, &quot;.join(sorted(failed))})
+        elif not isinstance(b.get(&quot;price&quot;), (int, float)) or b[&quot;price&quot;] &lt;= 0:
+            out.append({&quot;bidder&quot;: b[&quot;bidder&quot;], &quot;status&quot;: &quot;rejected&quot;, &quot;reason&quot;: &quot;invalid price&quot;})
+        else:
+            ok.append(b)
+    return ok, out
+
+
+def _tiebreak(rows, key):
+    rows.sort(key=lambda r: (-r[key], -r[&quot;tech&quot;], r[&quot;price&quot;], r[&quot;submitted&quot;]))
+    for i in range(1, len(rows)):
+        a, b = rows[i - 1], rows[i]
+        if round(a[key], 4) == round(b[key], 4):
+            b[&quot;tie_note&quot;] = &quot;tie on score; &quot; + (&quot;higher technical score&quot; if a[&quot;tech&quot;] != b[&quot;tech&quot;] else &quot;lower price&quot; if a[&quot;price&quot;] != b[&quot;price&quot;] else &quot;earlier submission&quot;) + &quot; ranked first&quot;
+    for i, r in enumerate(rows):
+        r[&quot;rank&quot;] = i + 1
+    return rows
+
+
+def lcbs(bids):
+    ok, rejected = qualify(bids)
+    rows = [{&quot;bidder&quot;: b[&quot;bidder&quot;], &quot;price&quot;: b[&quot;price&quot;], &quot;tech&quot;: b.get(&quot;tech&quot;, 0), &quot;submitted&quot;: b.get(&quot;submitted&quot;, &quot;&quot;),
+             &quot;neg_price&quot;: -b[&quot;price&quot;], &quot;status&quot;: &quot;qualified&quot;} for b in ok]
+    rows = _tiebreak(rows, &quot;neg_price&quot;)
+    for r in rows:
+        r[&quot;label&quot;] = f&quot;L{r[&#x27;rank&#x27;]}&quot;
+        del r[&quot;neg_price&quot;]
+    return rows, rejected
+
+
+def qcbs(bids, tech_weight=0.7, min_tech=70):
+    ok, rejected = qualify(bids)
+    passed = []
+    for b in ok:
+        if b.get(&quot;tech&quot;, 0) &lt; min_tech:
+            rejected.append({&quot;bidder&quot;: b[&quot;bidder&quot;], &quot;status&quot;: &quot;rejected&quot;, &quot;reason&quot;: f&quot;technical score {b.get(&#x27;tech&#x27;, 0)} below {min_tech}&quot;})
+        else:
+            passed.append(b)
+    if not passed:
+        return [], rejected
+    low = min(b[&quot;price&quot;] for b in passed)
+    rows = []
+    for b in passed:
+        sf = 100 * low / b[&quot;price&quot;]
+        s = tech_weight * b[&quot;tech&quot;] + (1 - tech_weight) * sf
+        rows.append({&quot;bidder&quot;: b[&quot;bidder&quot;], &quot;price&quot;: b[&quot;price&quot;], &quot;tech&quot;: b[&quot;tech&quot;], &quot;fin&quot;: round(sf, 2),
+                     &quot;score&quot;: round(s, 2), &quot;submitted&quot;: b.get(&quot;submitted&quot;, &quot;&quot;), &quot;status&quot;: &quot;qualified&quot;})
+    rows = _tiebreak(rows, &quot;score&quot;)
+    for r in rows:
+        r[&quot;label&quot;] = f&quot;H{r[&#x27;rank&#x27;]}&quot;
+    return rows, rejected
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_all_rejected (__main__.Q.test_all_rejected) ... ok
+test_invalid_price (__main__.Q.test_invalid_price) ... ok
+test_lcbs_l1 (__main__.Q.test_lcbs_l1) ... ok
+test_lcbs_tie_higher_tech (__main__.Q.test_lcbs_tie_higher_tech) ... ok
+test_mandatory_failure_named (__main__.Q.test_mandatory_failure_named) ... ok
+test_missing_criterion_value_fails (__main__.Q.test_missing_criterion_value_fails) ... ok
+test_qcbs_formula (__main__.Q.test_qcbs_formula) ... ok
+test_qcbs_min_tech_excluded_before_lowest_price (__main__.Q.test_qcbs_min_tech_excluded_before_lowest_price) ... ok
+test_tie_earlier_submission (__main__.Q.test_tie_earlier_submission) ... ok
+test_weights_change_winner (__main__.Q.test_weights_change_winner) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from bid_eval import qcbs;r,_=qcbs([{&#x27;bidder&#x27;:&#x27;A&#x27;,&#x27;price&#x27;:100,&#x27;tech&#x27;:90,&#x27;criteria&#x27;:{}},{&#x27;bidder&#x27;:&#x27;B&#x27;,&#x27;price&#x27;:80,&#x27;tech&#x27;:75,&#x27;criteria&#x27;:{}}]);print([(x[&#x27;bidder&#x27;],x[&#x27;score&#x27;]) for x in r])&quot;
+# [(&#x27;A&#x27;, 87.0), (&#x27;B&#x27;, 82.5)]</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Evaluate five sample bids.</h2><p>Nirmal Tech is cheapest but below the technical cut-off, Vardhan fails turnover. Slide the technical weight from 70 to 50 and watch the H1 change; switch to LCBS to see L1.</p><div class="demo"><div id="be">
+<p>Five made-up bids for a made-up PSU tender (prices in crore; no real bidders, nothing is sent anywhere). Switch between least-cost and quality-and-cost selection, move the technical weight or the minimum technical score, and see the ranking and every rejection reason update.</p>
+<p><label><input type="radio" name="beM" value="qcbs" checked> QCBS</label> <label><input type="radio" name="beM" value="lcbs"> LCBS (L1)</label> · <label>Technical weight <input id="beW" type="range" min="50" max="90" step="5" value="70"> <span id="beWv">70</span>%</label> · <label>Minimum technical score <input id="beMin" type="number" value="70" min="0" max="100" style="width:4em"></label></p>
+<textarea id="beIn" rows="10" style="width:100%;font-family:var(--mono);font-size:12px" aria-label="Bids JSON">[
+ {
+  "bidder": "Shakti Infra Pvt Ltd",
+  "price": 4.2,
+  "tech": 86,
+  "submitted": "2027-01-10T10:05",
+  "criteria": {
+   "emd": true,
+   "turnover": true,
+   "experience": true,
+   "gst": true
+  }
+ },
+ {
+  "bidder": "Prakash Systems",
+  "price": 3.65,
+  "tech": 74,
+  "submitted": "2027-01-10T09:40",
+  "criteria": {
+   "emd": true,
+   "turnover": true,
+   "experience": true,
+   "gst": true
+  }
+ },
+ {
+  "bidder": "Nirmal Tech",
+  "price": 3.1,
+  "tech": 64,
+  "submitted": "2027-01-09T17:20",
+  "criteria": {
+   "emd": true,
+   "turnover": true,
+   "experience": true,
+   "gst": true
+  }
+ },
+ {
+  "bidder": "Vardhan Projects",
+  "price": 3.9,
+  "tech": 81,
+  "submitted": "2027-01-10T11:30",
+  "criteria": {
+   "emd": true,
+   "turnover": false,
+   "experience": true,
+   "gst": true
+  }
+ },
+ {
+  "bidder": "Ganga Solutions",
+  "price": 3.95,
+  "tech": 82,
+  "submitted": "2027-01-10T08:55",
+  "criteria": {
+   "emd": true,
+   "turnover": true,
+   "experience": true,
+   "gst": true
+  }
+ }
+]</textarea>
+<p><button id="beRun" type="button">Evaluate bids</button></p>
+<div id="beOut" aria-live="polite"></div>
+<script>
+(function(){
+
+function qualify(B){var ok=[],out=[];B.forEach(function(b){var f=Object.keys(b.criteria||{}).filter(function(k){return b.criteria[k]!==true}).sort();if(f.length)out.push({bidder:b.bidder,reason:'failed: '+f.join(', ')});else if(!(b.price>0))out.push({bidder:b.bidder,reason:'invalid price'});else ok.push(b)});return[ok,out]}
+function tb(rows,key){rows.sort(function(a,b){return (b[key]-a[key])||(b.tech-a.tech)||(a.price-b.price)||(a.submitted<b.submitted?-1:1)});for(var i=1;i<rows.length;i++){var a=rows[i-1],b=rows[i];if(Math.round(a[key]*1e4)===Math.round(b[key]*1e4))b.tie=a.tech!==b.tech?'higher technical score ranked first':a.price!==b.price?'lower price ranked first':'earlier submission ranked first'}rows.forEach(function(r,i){r.rank=i+1});return rows}
+function lcbs(B){var q=qualify(B);var rows=q[0].map(function(b){return{bidder:b.bidder,price:b.price,tech:b.tech,submitted:b.submitted,np:-b.price}});rows=tb(rows,'np');rows.forEach(function(r){r.label='L'+r.rank});return[rows,q[1]]}
+function qcbs(B,w,min){var q=qualify(B),pass=[],rej=q[1];q[0].forEach(function(b){if(b.tech<min)rej.push({bidder:b.bidder,reason:'technical score '+b.tech+' below '+min});else pass.push(b)});if(!pass.length)return[[],rej];var low=Math.min.apply(null,pass.map(function(b){return b.price}));
+var rows=pass.map(function(b){var sf=100*low/b.price;return{bidder:b.bidder,price:b.price,tech:b.tech,fin:Math.round(sf*100)/100,score:Math.round((w*b.tech+(1-w)*sf)*100)/100,submitted:b.submitted}});rows=tb(rows,'score');rows.forEach(function(r){r.label='H'+r.rank});return[rows,rej]}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var o=document.getElementById('beOut'),B;try{B=JSON.parse(document.getElementById('beIn').value)}catch(e){o.textContent='That JSON does not parse: '+e.message;return}
+var m=document.querySelector('input[name=beM]:checked').value,w=+document.getElementById('beW').value/100;document.getElementById('beWv').textContent=Math.round(w*100);
+var r=m==='qcbs'?qcbs(B,w,+document.getElementById('beMin').value):lcbs(B);
+var h='<table style="width:100%"><thead><tr><th>Rank</th><th>Bidder</th><th>Price (cr)</th><th>Technical</th>'+(m==='qcbs'?'<th>Financial</th><th>Combined</th>':'')+'<th>Note</th></tr></thead><tbody>';
+r[0].forEach(function(x){h+='<tr><td>'+x.label+'</td><td>'+esc(x.bidder)+'</td><td>'+x.price+'</td><td>'+x.tech+'</td>'+(m==='qcbs'?'<td>'+x.fin+'</td><td>'+x.score+'</td>':'')+'<td>'+esc(x.tie||'')+'</td></tr>'});
+h+='</tbody></table><p><strong>Rejected:</strong> '+(r[1].length?r[1].map(function(x){return esc(x.bidder+' ('+x.reason+')')}).join('; '):'none')+'</p>';o.innerHTML=h}
+document.getElementById('beRun').onclick=run;document.getElementById('beW').oninput=run;document.getElementById('beMin').onchange=run;document.querySelectorAll('input[name=beM]').forEach(function(x){x.onchange=run});run();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Artificial Intelligence Engineer (Tender Evaluation) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Document intelligence</h3><p>NyayaLens AI and Metrology: PaddleOCR, Tesseract and OpenCV behind FastAPI to pull structured data from documents.</p></div><div class="card"><h3>Open-source models, locally</h3><p>Local Qwen, Whisper and Kokoro voice pipelines and MLX on-device models; Human Graph runs agents on Ollama with approvals before actions.</p></div><div class="card"><h3>Research and evaluation</h3><p>LeafScope (co-author; 99.41% internal vs 17.51% external accuracy) and an 11-model benchmark in Thermal Comfort Forecasting: I measure models on data they have not seen.</p></div><div class="card"><h3>Public sector context</h3><p>AI and Justice online course, University of Oxford; NyayaLens focuses on legal and measurement documents.</p></div><div class="card"><h3>Mumbai, ready now</h3><p>I live in Mumbai and can start immediately at your office.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this as the comparative-statement step behind your extraction agents?</h2><p>I am open to joining your Mumbai team, starting immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Artificial Intelligence Engineer (Tender Evaluation)%20at%20Valiance Solutions">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Valiance_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Valiance Solutions. Colours and type follow <a href="https://valiancesolutions.com/" rel="noopener nofollow">Valiance Solutions’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
