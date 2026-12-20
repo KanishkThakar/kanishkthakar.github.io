@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advisor book scan: idle cash, balance moves, RMDs, tax-loss with a wash-sale guard, 10 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A who-to-call-and-why scanner for an advisor&#x27;s book, built for the Fullstack Engineer role. The fix, and a working demo for the Software Engineer (Fullstack) role at Tandems. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e14">
+<meta property="og:title" content="A who-to-call-and-why scanner for an advisor&#x27;s book, built for the Fullstack Engineer role.">
+<meta property="og:description" content="A who-to-call-and-why scanner for an advisor&#x27;s book, built for the Fullstack Engineer role. The fix, and a working demo for the Software Engineer (Fullstack) role at Tandems. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0a0e14;--surface:#121821;--text:#ced5e0;--muted:#8a94a3;--line:#27303d;--primary:#b8e753;--onPrimary:#0a0e14;--accent:#8299f4;--radius:12px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:500;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/tandems/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/tandems/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Advisor book scan: idle cash, balance moves, RMDs, tax-loss with a wash-sale guard, 10 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A who-to-call-and-why scanner for an advisor&#x27;s book, built for the Fullstack Engineer role. The fix, and a working demo for the Software Engineer (Fullstack) role at Tandems. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Tandems</span><span>Software Engineer (Fullstack) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Watches your book for held-away assets, idle cash, balance changes and life events, then tells you who to contact and why.”<cite>— <a href="https://tandems.ai/hamilton-ai" rel="noopener nofollow" target="_blank">Tandems, Hamilton AI page, read 21 Dec 2026</a></cite></blockquote>
+<h1>A who-to-call-and-why scanner for an advisor&#x27;s book, built for the Fullstack Engineer role.</h1>
+<p class="lede">Hamilton&#x27;s &quot;Spot opportunities&quot; promises to tell an advisor who to contact and why. The &quot;why&quot; is the part a bank&#x27;s compliance team will read, so I built a small, testable version where every reason comes from a rule and a number: idle cash, a large balance move, a required minimum distribution not yet taken, and a tax-loss candidate that skips anything bought in the last 30 days. Python with 10 passing tests, and the same logic live below. I also checked tandems.ai: 12 of the 14 pages in its sitemap share one title and one description.</p>
+<div class="btns"><a class="btn" href="#demo">Scan a sample book</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Software Engineer (Fullstack) job post</div><div>Remote-first, Noida listing; build features end to end from UI to APIs; Python, Java, PHP or TypeScript/React; integrate LLMs into product features; AI-assisted tools such as Cursor, Copilot and Claude Code.</div><a href="https://jobs.lever.co/tandems/c12742d8-053d-4735-b7bd-7d6a5c7dfb80" rel="noopener nofollow" target="_blank">https://jobs.lever.co/tandems/c12742d8-053d-4735-b7bd-7d6a5c7dfb80</a></li><li><div class="meta">21 Dec 2026 · Hamilton launch, 27 Oct 2026</div><div>Hamilton is described as able to handle up to 80% of an advisor&#x27;s daily tasks, with a Model Harness Optimizer across Claude, ChatGPT, Copilot and Gemini.</div><a href="https://tandems.ai/news/tandems-launches-hamilton" rel="noopener nofollow" target="_blank">https://tandems.ai/news/tandems-launches-hamilton</a></li><li><div class="meta">21 Dec 2026 · tandems.ai/sitemap.xml and page heads</div><div>12 of 14 sitemap pages (including /use-cases-banking, /use-cases-wealth, /team and /contact) have the same title &quot;Tandems&quot; and the same meta description. The homepage has 12 h1 elements; 10 pages have none. /thank-you and /landing-page are in the sitemap. Only /hamilton-ai and the launch article have their own titles.</div><a href="https://tandems.ai/sitemap.xml" rel="noopener nofollow" target="_blank">https://tandems.ai/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What an opportunity alert has to get right.</h2><p>An advisor acts on an alert only if the reason is specific and correct, and a bank will ask where each one came from. So the rules are plain and the thresholds are config: an LLM can phrase the outreach, but whether to call should be decided by data the advisor can check.</p><p>These are the cases I tested, on a made-up book.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the scanner does</th></tr></thead><tbody><tr><td>$60k cash in a $200k account</td><td>idle cash, with the share of the account</td></tr><tr><td>Account down 10% from its value 30 days ago</td><td>balance move, direction and size</td></tr><tr><td>Born 1953, traditional IRA, no 2026 distribution yet</td><td>RMD due, the highest weight</td></tr><tr><td>Born 1960</td><td>no RMD alert yet: start age is 75</td></tr><tr><td>Position down $8k but bought 9 days ago</td><td>no tax-loss alert: inside the 30-day wash-sale window</td></tr><tr><td>Nothing unusual</td><td>client not listed at all</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">opportunity_scan.py: ranked contacts with a reason for each.</h2><p>scan() walks each account once, applies four rules, adds rule weights into a score and sorts clients by it. The RMD start age follows the SECURE 2.0 schedule (73 for those born 1951 to 1959, 75 from 1960). Behind an API, this is one endpoint per advisor&#x27;s book; the UI only renders reasons it was given.</p><p>Standard-library Python, 10 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Scan an advisor&#x27;s book and say who to contact and why, with every reason traceable to data.
+
+Rules (thresholds are config, RULES):
+  idle_cash   cash above `cash_pct` of the account and above `cash_min` dollars
+  big_move    account value moved more than `move_pct` over the last `move_days` days
+  rmd_due     client reaches RMD age this year or is past it, holds a traditional IRA and
+              has not taken this year&#x27;s distribution (age 73 if born 1951-1959, 75 if born 1960+)
+  tlh         a position with an unrealized loss above `tlh_min`, skipped when the same
+              ticker was bought in the last 30 days (wash-sale window)
+Each client gets a score (sum of rule weights) and plain-language reasons, sorted high to low.
+&quot;&quot;&quot;
+from datetime import date, timedelta
+
+RULES = {&quot;cash_pct&quot;: 0.10, &quot;cash_min&quot;: 25_000, &quot;move_pct&quot;: 0.08, &quot;move_days&quot;: 30, &quot;tlh_min&quot;: 3_000,
+         &quot;weights&quot;: {&quot;rmd_due&quot;: 5, &quot;big_move&quot;: 3, &quot;tlh&quot;: 2, &quot;idle_cash&quot;: 2}}
+
+
+def rmd_age(birth_year):
+    if birth_year &lt;= 1950:
+        return 72  # already past their start age under earlier rules; treat as due
+    return 73 if birth_year &lt;= 1959 else 75
+
+
+def value_on(history, day):
+    &quot;&quot;&quot;Latest recorded value on or before `day`; history is [(date, value)].&quot;&quot;&quot;
+    past = [v for d, v in sorted(history) if d &lt;= day]
+    return past[-1] if past else None
+
+
+def scan(clients, today, rules=RULES):
+    out = []
+    for c in clients:
+        reasons, score = [], 0
+        for a in c.get(&quot;accounts&quot;, []):
+            total = a[&quot;cash&quot;] + sum(p[&quot;value&quot;] for p in a.get(&quot;positions&quot;, []))
+            if total &gt; 0 and a[&quot;cash&quot;] &gt; rules[&quot;cash_min&quot;] and a[&quot;cash&quot;] / total &gt; rules[&quot;cash_pct&quot;]:
+                reasons.append((&quot;idle_cash&quot;, f&quot;{a[&#x27;id&#x27;]}: ${a[&#x27;cash&#x27;]:,.0f} cash is {a[&#x27;cash&#x27;] / total:.0%} of the account&quot;))
+            then = value_on(a.get(&quot;history&quot;, []), today - timedelta(days=rules[&quot;move_days&quot;]))
+            if then:
+                ch = (total - then) / then
+                if abs(ch) &gt; rules[&quot;move_pct&quot;]:
+                    reasons.append((&quot;big_move&quot;, f&quot;{a[&#x27;id&#x27;]}: value {&#x27;up&#x27; if ch &gt; 0 else &#x27;down&#x27;} {abs(ch):.1%} in {rules[&#x27;move_days&#x27;]} days&quot;))
+            for p in a.get(&quot;positions&quot;, []):
+                loss = p[&quot;cost&quot;] - p[&quot;value&quot;]
+                if loss &gt; rules[&quot;tlh_min&quot;]:
+                    last_buy = p.get(&quot;last_buy&quot;)
+                    if last_buy and (today - last_buy).days &lt;= 30:
+                        continue
+                    reasons.append((&quot;tlh&quot;, f&quot;{a[&#x27;id&#x27;]}: {p[&#x27;ticker&#x27;]} down ${loss:,.0f}, no buy in the last 30 days&quot;))
+            if a.get(&quot;type&quot;) == &quot;traditional_ira&quot;:
+                age_this_year = today.year - c[&quot;birth_year&quot;]
+                if age_this_year &gt;= rmd_age(c[&quot;birth_year&quot;]) and not a.get(&quot;rmd_taken_year&quot;) == today.year:
+                    reasons.append((&quot;rmd_due&quot;, f&quot;{a[&#x27;id&#x27;]}: RMD for {today.year} not taken (turns {age_this_year} this year)&quot;))
+        for kind, _ in reasons:
+            score += rules[&quot;weights&quot;][kind]
+        if reasons:
+            out.append({&quot;client&quot;: c[&quot;name&quot;], &quot;score&quot;: score, &quot;reasons&quot;: [r for _, r in reasons]})
+    return sorted(out, key=lambda r: (-r[&quot;score&quot;], r[&quot;client&quot;]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_big_move_down (__main__.S.test_big_move_down) ... ok
+test_born_1960_not_yet (__main__.S.test_born_1960_not_yet) ... ok
+test_idle_cash (__main__.S.test_idle_cash) ... ok
+test_no_signal_no_row (__main__.S.test_no_signal_no_row) ... ok
+test_ranking (__main__.S.test_ranking) ... ok
+test_rmd_age (__main__.S.test_rmd_age) ... ok
+test_rmd_due_and_taken (__main__.S.test_rmd_due_and_taken) ... ok
+test_small_cash_ignored (__main__.S.test_small_cash_ignored) ... ok
+test_tlh_and_wash_sale (__main__.S.test_tlh_and_wash_sale) ... ok
+test_value_on_latest_before (__main__.S.test_value_on_latest_before) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from opportunity_scan import rmd_age;print(rmd_age(1955), rmd_age(1960))&quot;
+# 73 75</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Scan a sample book.</h2><p>Priya has an RMD outstanding, Tom has idle cash and a balance drop, Mei has one tax-loss candidate and one blocked by the wash-sale window, Dan was born in 1961, Sara has nothing to flag. Change a threshold or a number and scan again.</p><div class="demo"><div id="os">
+<p>A made-up book of five clients on 21 Dec 2026 (no real data; nothing is sent anywhere). Edit the JSON or the thresholds and press Scan. Every reason comes from a rule you can read, not from a model.</p>
+<p><label>Idle cash above <input id="osPct" type="number" value="10" min="1" max="90" style="width:5em">% and <input id="osMin" type="number" value="25000" step="1000" style="width:8em"> dollars</label></p>
+<p><label>Tax-loss threshold <input id="osTlh" type="number" value="3000" step="500" style="width:7em"> dollars</label></p>
+<textarea id="osBook" rows="12" style="width:100%;font-family:var(--mono);font-size:13px" aria-label="Client book JSON">[
+ {
+  "name": "Priya Shah",
+  "birth_year": 1953,
+  "accounts": [
+   {
+    "id": "IRA-1102",
+    "type": "traditional_ira",
+    "cash": 4000,
+    "positions": [
+     {
+      "ticker": "BND",
+      "value": 180000,
+      "cost": 176000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Tom Alvarez",
+  "birth_year": 1978,
+  "accounts": [
+   {
+    "id": "BRK-2231",
+    "cash": 85000,
+    "positions": [
+     {
+      "ticker": "VTI",
+      "value": 210000,
+      "cost": 150000
+     }
+    ],
+    "value30": 288000
+   }
+  ]
+ },
+ {
+  "name": "Mei Lin",
+  "birth_year": 1985,
+  "accounts": [
+   {
+    "id": "BRK-3310",
+    "cash": 2000,
+    "positions": [
+     {
+      "ticker": "ARKK",
+      "value": 12000,
+      "cost": 19500
+     },
+     {
+      "ticker": "TSLA",
+      "value": 8000,
+      "cost": 15000,
+      "last_buy": "2026-12-12"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Dan Okafor",
+  "birth_year": 1961,
+  "accounts": [
+   {
+    "id": "IRA-4410",
+    "type": "traditional_ira",
+    "cash": 1000,
+    "positions": [
+     {
+      "ticker": "QQQ",
+      "value": 91000,
+      "cost": 60000
+     }
+    ],
+    "value30": 101000
+   }
+  ]
+ },
+ {
+  "name": "Sara Novak",
+  "birth_year": 1990,
+  "accounts": [
+   {
+    "id": "BRK-5520",
+    "cash": 3000,
+    "positions": [
+     {
+      "ticker": "VOO",
+      "value": 64000,
+      "cost": 52000
+     }
+    ]
+   }
+  ]
+ }
+]</textarea>
+<p><button id="osRun" type="button">Scan the book</button></p>
+<div id="osOut" aria-live="polite"></div>
+<script>
+(function(){
+
+var RULES={cash_pct:0.10,cash_min:25000,move_pct:0.08,move_days:30,tlh_min:3000,w:{rmd_due:5,big_move:3,tlh:2,idle_cash:2}};
+function rmdAge(y){return y<=1950?72:(y<=1959?73:75)}
+function days(a,b){return Math.round((Date.parse(a)-Date.parse(b))/86400000)}
+function money(x){return '$'+Math.round(x).toLocaleString('en-US')}
+function scan(clients,today,R){R=R||RULES;var out=[];var ty=+today.slice(0,4);
+clients.forEach(function(c){var rs=[];(c.accounts||[]).forEach(function(a){var pos=a.positions||[];var total=a.cash+pos.reduce(function(s,p){return s+p.value},0);
+if(total>0&&a.cash>R.cash_min&&a.cash/total>R.cash_pct)rs.push(['idle_cash',a.id+': '+money(a.cash)+' cash is '+Math.round(a.cash/total*100)+'% of the account']);
+if(a.value30){var ch=(total-a.value30)/a.value30;if(Math.abs(ch)>R.move_pct)rs.push(['big_move',a.id+': value '+(ch>0?'up':'down')+' '+(Math.abs(ch)*100).toFixed(1)+'% in '+R.move_days+' days'])}
+pos.forEach(function(p){var loss=p.cost-p.value;if(loss>R.tlh_min){if(p.last_buy&&days(today,p.last_buy)<=30)return;rs.push(['tlh',a.id+': '+p.ticker+' down '+money(loss)+', no buy in the last 30 days'])}});
+if(a.type==='traditional_ira'){var age=ty-c.birth_year;if(age>=rmdAge(c.birth_year)&&a.rmd_taken_year!==ty)rs.push(['rmd_due',a.id+': RMD for '+ty+' not taken (turns '+age+' this year)'])}});
+if(rs.length)out.push({client:c.name,score:rs.reduce(function(s,r){return s+R.w[r[0]]},0),reasons:rs.map(function(r){return r[1]})})});
+return out.sort(function(a,b){return b.score-a.score||(a.client<b.client?-1:1)})}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var o=document.getElementById('osOut');var b;try{b=JSON.parse(document.getElementById('osBook').value)}catch(e){o.textContent='That JSON does not parse: '+e.message;return}
+var R=JSON.parse(JSON.stringify(RULES));R.cash_pct=(+document.getElementById('osPct').value||10)/100;R.cash_min=+document.getElementById('osMin').value||0;R.tlh_min=+document.getElementById('osTlh').value||0;
+var r=scan(b,'2026-12-21',R);var h='<ol>';r.forEach(function(x){h+='<li><strong>'+esc(x.client)+'</strong> (score '+x.score+')<ul>'+x.reasons.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></li>'});h+='</ol>';o.innerHTML=r.length?h:'<p>Nobody to contact with these thresholds.</p>'}
+document.getElementById('osRun').addEventListener('click',run);run();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer (Fullstack) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai who also runs finance at a startup. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Full stack, UI to API</h3><p>At Taiuo Tech I built client workflows across FastAPI, Next.js and Expo / React Native for US clients; I also ship React front ends over Python services.</p></div><div class="card"><h3>LLMs inside products</h3><p>Taiuo&#x27;s skin-analysis workflows validate structured model responses before anyone sees them; Human Graph turns spoken requests into observable agent actions with approvals.</p></div><div class="card"><h3>Finance, from the inside</h3><p>Co-Founder and CFO at Soul Yatri (finance, operations, business planning); CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts.</p></div><div class="card"><h3>AI-assisted development</h3><p>Claude Code, Cursor, GitHub Copilot and Codex every day, with tests around what they write, as in the module above.</p></div><div class="card"><h3>Remote, ready now</h3><p>Remote from Mumbai, available for meetings on agreed hours, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this behind an API and a Hamilton card, as a paid trial?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer (Fullstack)%20at%20Tandems">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Tandems_Software_Engineer_Fullstack.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Tandems. Colours and type follow <a href="https://tandems.ai/" rel="noopener nofollow">Tandems’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
