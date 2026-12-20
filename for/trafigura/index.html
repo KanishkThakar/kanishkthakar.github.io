@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laytime and demurrage exposure: NOR, turn time, merged stoppages, projected cost, 12 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A demurrage exposure monitor for cargoes at the berth, built for the Associate FDE role. The fix, and a working demo for the Associate Forward Deployed Engineer - India role at Trafigura. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A demurrage exposure monitor for cargoes at the berth, built for the Associate FDE role.">
+<meta property="og:description" content="A demurrage exposure monitor for cargoes at the berth, built for the Associate FDE role. The fix, and a working demo for the Associate Forward Deployed Engineer - India role at Trafigura. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f3fa;--text:#14111f;--muted:#5e5a6e;--line:#e2deec;--primary:#8200de;--onPrimary:#ffffff;--accent:#ff6432;--radius:8px;--display:'Outfit';--body:'Outfit';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/trafigura/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/trafigura/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Laytime and demurrage exposure: NOR, turn time, merged stoppages, projected cost, 12 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A demurrage exposure monitor for cargoes at the berth, built for the Associate FDE role. The fix, and a working demo for the Associate Forward Deployed Engineer - India role at Trafigura. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Trafigura</span><span>Associate Forward Deployed Engineer - India · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“The next, it could be an agentic workflow that helps risk managers investigate exposures, or a tool that helps operations track cargoes and spot problems before they cost money.”<cite>— <a href="https://www.linkedin.com/jobs/view/4502568820/" rel="noopener nofollow" target="_blank">Trafigura, Associate Forward Deployed Engineer - India, read 21 Dec 2026</a></cite></blockquote>
+<h1>A demurrage exposure monitor for cargoes at the berth, built for the Associate FDE role.</h1>
+<p class="lede">The post describes a tool that helps operations track cargoes and spot problems before they cost money. In shipping, one of the clearest of those costs is demurrage: a vessel that overstays its laytime costs a fixed rate per day, and it is usually noticed on the final invoice. I built a small monitor that starts laytime from NOR plus turn time (or the start of operations), removes excepted periods without double-counting overlaps, projects when operations finish at the current rate, and ranks vessels by projected demurrage or despatch. 12 passing tests and a live version below. The charter terms are simplified and stated in the code.</p>
+<div class="btns"><a class="btn" href="#demo">See the exposure table</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Associate Forward Deployed Engineer - India (Workday)</div><div>Mumbai, Traf One BKC office. 0-2 years; Python and SQL; agentic applications with memory, tool use, MCP servers and evaluations; ML where it beats an LLM (forecasting, anomaly detection); Claude Code daily.</div><a href="https://trafigura.wd3.myworkdayjobs.com/TrafiguraCareerSite/job/Mumbai---Traf-One-BKC-Office/Associate-Forward-Deployed-Engineer---India_R-019220" rel="noopener nofollow" target="_blank">https://trafigura.wd3.myworkdayjobs.com/TrafiguraCareerSite/job/Mumbai---Traf-One-BKC-Office/Associate-Forward-Deployed-Engineer---India_R-019220</a></li><li><div class="meta">21 Dec 2026 · Same role on LinkedIn</div><div>Embed with traders, analysts, risk managers, operations and logistics teams; build on Trafigura&#x27;s Intelligence Platform; no commodities background needed.</div><a href="https://www.linkedin.com/jobs/view/4502568820/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4502568820/</a></li><li><div class="meta">21 Dec 2026 · trafigura.com</div><div>&quot;Trafigura is a leading supplier of commodities, founded in 1993.&quot; The sitemap lists 1,302 URLs; a sample of 120 returned 200, with a few long press-release pages taking 6 to 7 seconds on retry.</div><a href="https://www.trafigura.com/" rel="noopener nofollow" target="_blank">https://www.trafigura.com/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where demurrage hides until the invoice.</h2><p>Laytime is counted from the statement of facts: when NOR was tendered, when turn time ended, when it rained or the berth was shifted. Two stoppages that overlap are easy to subtract twice, which understates time used; a falling discharge rate is easy to miss until the vessel is already over.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the monitor does</th></tr></thead><tbody><tr><td>NOR 06:00 + 6 h turn time</td><td>laytime from 12:00</td></tr><tr><td>Operations start before turn time ends</td><td>laytime from the start of operations</td></tr><tr><td>Rain 10:00-16:00 and shifting 14:00-18:00</td><td>8 hours excepted, not 10</td></tr><tr><td>78 h used of 72 h at USD 24,000/day</td><td>USD 6,000 demurrage</td></tr><tr><td>60 h used of 72 h</td><td>USD 6,000 despatch at half rate</td></tr><tr><td>Rate drops to 500 t/h with 30,000 t left</td><td>flagged &#x27;will go on demurrage&#x27; with the projected end</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">laytime.py: counted hours, settlement, projection.</h2><p>merge() collapses overlapping exceptions; counted_hours() subtracts them from the laytime window; settle() returns demurrage or despatch; exposure() projects the end of operations from cargo left and the current rate. On the Intelligence Platform this would read the statement-of-facts feed and post an alert when a vessel crosses into &#x27;will go on demurrage&#x27;, with an agent drafting the note to the charterer.</p><p>Standard-library Python, 12 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Laytime and demurrage exposure for cargoes at the berth: which vessels are about to cost money.
+
+Simplified charter-party terms (all config per voyage):
+  - laytime starts `turn_time_h` hours after Notice of Readiness (NOR) is tendered, or when
+    loading/discharge actually starts, whichever is earlier
+  - excepted periods from the statement of facts (rain, shifting, breakdown on the receiver&#x27;s
+    side) do not count; overlapping exceptions are merged so time is never subtracted twice
+  - demurrage accrues pro rata per hour once used time exceeds allowed laytime; despatch is
+    paid at `despatch_ratio` of the demurrage rate for time saved (often half)
+`exposure()` projects the end of operations from the remaining cargo and the current rate, so the
+operations desk sees the cost before it happens, not on the final invoice.
+&quot;&quot;&quot;
+from datetime import datetime, timedelta
+
+
+def merge(intervals):
+    out = []
+    for s, e in sorted(intervals):
+        if out and s &lt;= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], e))
+        else:
+            out.append((s, e))
+    return out
+
+
+def counted_hours(start, end, excepted):
+    if end &lt;= start:
+        return 0.0
+    total = (end - start).total_seconds()
+    for s, e in merge(excepted):
+        s, e = max(s, start), min(e, end)
+        if e &gt; s:
+            total -= (e - s).total_seconds()
+    return total / 3600
+
+
+def laytime_start(v):
+    nor = v[&quot;nor&quot;] + timedelta(hours=v.get(&quot;turn_time_h&quot;, 6))
+    ops = v.get(&quot;ops_start&quot;)
+    return min(nor, ops) if ops else nor
+
+
+def settle(v, end):
+    &quot;&quot;&quot;Hours used up to `end`, and demurrage (positive) or despatch (negative) in USD.&quot;&quot;&quot;
+    used = counted_hours(laytime_start(v), end, v.get(&quot;excepted&quot;, []))
+    over = used - v[&quot;allowed_h&quot;]
+    rate_h = v[&quot;demurrage_per_day&quot;] / 24
+    money = over * rate_h if over &gt; 0 else over * rate_h * v.get(&quot;despatch_ratio&quot;, 0.5)
+    return round(used, 2), round(money, 2)
+
+
+def exposure(v, now):
+    &quot;&quot;&quot;Project completion from cargo left and current rate; return status and projected cost.&quot;&quot;&quot;
+    left = v[&quot;cargo_t&quot;] - v[&quot;done_t&quot;]
+    if left &lt;= 0:
+        end = v.get(&quot;completed&quot;, now)
+    else:
+        if v[&quot;rate_tph&quot;] &lt;= 0:
+            return {&quot;vessel&quot;: v[&quot;vessel&quot;], &quot;status&quot;: &quot;stopped&quot;, &quot;projected_usd&quot;: None, &quot;eta_done&quot;: None}
+        end = now + timedelta(hours=left / v[&quot;rate_tph&quot;])
+    used, money = settle(v, end)
+    status = &quot;on demurrage&quot; if settle(v, now)[1] &gt; 0 else (&quot;will go on demurrage&quot; if money &gt; 0 else &quot;within laytime&quot;)
+    return {&quot;vessel&quot;: v[&quot;vessel&quot;], &quot;status&quot;: status, &quot;used_h&quot;: used, &quot;allowed_h&quot;: v[&quot;allowed_h&quot;],
+            &quot;projected_usd&quot;: money, &quot;eta_done&quot;: end}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_already_on_demurrage (__main__.L.test_already_on_demurrage) ... ok
+test_counted_with_exception (__main__.L.test_counted_with_exception) ... ok
+test_demurrage (__main__.L.test_demurrage) ... ok
+test_despatch_half_rate (__main__.L.test_despatch_half_rate) ... ok
+test_exception_outside_window_ignored (__main__.L.test_exception_outside_window_ignored) ... ok
+test_merge_overlaps (__main__.L.test_merge_overlaps) ... ok
+test_overlapping_exceptions_not_double_counted (__main__.L.test_overlapping_exceptions_not_double_counted) ... ok
+test_projection_will_go_on_demurrage (__main__.L.test_projection_will_go_on_demurrage) ... ok
+test_projection_within (__main__.L.test_projection_within) ... ok
+test_start_ops_earlier (__main__.L.test_start_ops_earlier) ... ok
+test_start_turn_time (__main__.L.test_start_turn_time) ... ok
+test_stopped (__main__.L.test_stopped) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from datetime import datetime as D;from laytime import settle;print(settle({&#x27;nor&#x27;:D(2026,12,18,6),&#x27;allowed_h&#x27;:72,&#x27;demurrage_per_day&#x27;:24000},D(2026,12,21,18)))&quot;
+# (78.0, 6000.0)</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Projected demurrage for four vessels.</h2><p>Change MV Coral Dawn&#x27;s rate_tph to 2000 and watch it move back within laytime; set a rain stoppage on MT Sea Lark and see the hours drop.</p><div class="demo"><div id="lt">
+<p>Four made-up vessels on 21 Dec 2026 12:00 UTC with simplified charter-party terms (not Trafigura data; nothing is sent anywhere). Each row projects when operations finish at the current rate and what that costs in demurrage, or earns in despatch. Edit the JSON (rates, cargo done, rain stoppages) and press Recalculate.</p>
+<textarea id="ltIn" rows="14" style="width:100%;font-family:var(--mono);font-size:12px" aria-label="Voyages JSON">[
+ {
+  "vessel": "MV Coral Dawn",
+  "port": "Paradip (load)",
+  "nor": "2026-12-18T06:00",
+  "turn_time_h": 6,
+  "allowed_h": 72,
+  "demurrage_per_day": 24000,
+  "cargo_t": 50000,
+  "done_t": 20000,
+  "rate_tph": 500,
+  "excepted": [
+   [
+    "2026-12-19T10:00",
+    "2026-12-19T16:00"
+   ],
+   [
+    "2026-12-19T14:00",
+    "2026-12-19T18:00"
+   ]
+  ]
+ },
+ {
+  "vessel": "MT Sea Lark",
+  "port": "Fujairah (discharge)",
+  "nor": "2026-12-19T22:00",
+  "ops_start": "2026-12-20T02:00",
+  "turn_time_h": 6,
+  "allowed_h": 60,
+  "demurrage_per_day": 30000,
+  "cargo_t": 80000,
+  "done_t": 52000,
+  "rate_tph": 1800,
+  "excepted": []
+ },
+ {
+  "vessel": "MV Iron Gate",
+  "port": "Qingdao (discharge)",
+  "nor": "2026-12-16T08:00",
+  "turn_time_h": 12,
+  "allowed_h": 96,
+  "demurrage_per_day": 18000,
+  "cargo_t": 170000,
+  "done_t": 120000,
+  "rate_tph": 0,
+  "excepted": [
+   [
+    "2026-12-20T00:00",
+    "2026-12-21T12:00"
+   ]
+  ]
+ },
+ {
+  "vessel": "MV North Star",
+  "port": "Rotterdam (discharge)",
+  "nor": "2026-12-17T04:00",
+  "turn_time_h": 6,
+  "allowed_h": 84,
+  "demurrage_per_day": 20000,
+  "cargo_t": 60000,
+  "done_t": 58000,
+  "rate_tph": 900,
+  "excepted": []
+ }
+]</textarea>
+<p><button id="ltRun" type="button">Recalculate</button></p>
+<div id="ltOut" aria-live="polite"></div>
+<script>
+(function(){
+
+function P(s){return Date.parse(s+'Z')}
+function merge(iv){var o=[];iv.slice().sort(function(a,b){return a[0]-b[0]}).forEach(function(x){if(o.length&&x[0]<=o[o.length-1][1])o[o.length-1][1]=Math.max(o[o.length-1][1],x[1]);else o.push([x[0],x[1]])});return o}
+function counted(s,e,ex){if(e<=s)return 0;var t=e-s;merge(ex).forEach(function(x){var a=Math.max(x[0],s),b=Math.min(x[1],e);if(b>a)t-=b-a});return t/36e5}
+function start(v){var nor=P(v.nor)+(v.turn_time_h||6)*36e5;return v.ops_start?Math.min(nor,P(v.ops_start)):nor}
+function settle(v,end){var ex=(v.excepted||[]).map(function(x){return[P(x[0]),P(x[1])]});var used=counted(start(v),end,ex),over=used-v.allowed_h,rh=v.demurrage_per_day/24;var m=over>0?over*rh:over*rh*(v.despatch_ratio||0.5);return[Math.round(used*100)/100,Math.round(m*100)/100]}
+function exposure(v,now){var left=v.cargo_t-v.done_t,end;if(left<=0)end=now;else{if(v.rate_tph<=0)return{vessel:v.vessel,status:'stopped'};end=now+left/v.rate_tph*36e5}var s=settle(v,end),n=settle(v,now);return{vessel:v.vessel,status:n[1]>0?'on demurrage':(s[1]>0?'will go on demurrage':'within laytime'),used:s[0],allowed:v.allowed_h,usd:s[1],end:end}}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var o=document.getElementById('ltOut'),b;try{b=JSON.parse(document.getElementById('ltIn').value)}catch(e){o.textContent='That JSON does not parse: '+e.message;return}
+var now=P('2026-12-21T12:00');var rows=b.map(function(v){var x=exposure(v,now);x.port=v.port;return x}).sort(function(a,b){return (b.usd||0)-(a.usd||0)});
+var h='<table style="width:100%"><thead><tr><th>Vessel</th><th>Port</th><th>Status</th><th>Laytime used / allowed (h)</th><th>Projected</th><th>Ops end (UTC)</th></tr></thead><tbody>';
+rows.forEach(function(x){h+='<tr><td>'+esc(x.vessel)+'</td><td>'+esc(x.port)+'</td><td>'+esc(x.status)+'</td><td>'+(x.used!=null?x.used+' / '+x.allowed:'-')+'</td><td>'+(x.usd==null?'rate is 0: check with the terminal':(x.usd>=0?'demurrage USD ':'despatch USD ')+Math.abs(x.usd).toLocaleString('en-US'))+'</td><td>'+(x.end?new Date(x.end).toISOString().slice(0,16).replace('T',' '):'-')+'</td></tr>'});
+o.innerHTML=h+'</tbody></table>'}
+document.getElementById('ltRun').addEventListener('click',run);run();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Associate Forward Deployed Engineer - India · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai who also runs finance at a startup. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Builds things, end to end</h3><p>Human Graph (voice agents on Ollama and Playwright with approvals), Soul Yatri Voice (on-device speech-to-speech with MLX), NyayaLens (OCR + OpenCV behind FastAPI).</p></div><div class="card"><h3>Agents and evals</h3><p>Agents with tool use and human approval in Human Graph; certificate in RAG Systems and Agentic Workflows; I use Claude Code every day and test what it writes.</p></div><div class="card"><h3>ML where it beats an LLM</h3><p>Thermal Comfort Forecasting (11-model benchmark) and LeafScope (co-author: 99.41% internal vs 17.51% external accuracy), so I check models on data they have not seen.</p></div><div class="card"><h3>Business users and money</h3><p>Co-Founder and CFO at Soul Yatri; earlier Head of Operations at Go Shoonya; CFA Institute Investment Foundations Certificate.</p></div><div class="card"><h3>Mumbai, ready now</h3><p>I live in Mumbai and can start immediately at the BKC office. B.Tech in Data Science at NMIMS (due 2028) after a diploma in electronics engineering.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this on the Intelligence Platform, reading real statements of facts?</h2><p>I am ready to join the Data and AI team in Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Associate Forward Deployed Engineer - India%20at%20Trafigura">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Trafigura_Associate_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Trafigura. Colours and type follow <a href="https://www.trafigura.com/" rel="noopener nofollow">Trafigura’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
