@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile session layer: hashed OTP with lockout, HS256 access tokens, rotating refresh tokens, 12 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="OTP login and refresh-token rotation with reuse detection, built for the Back End Developer role. The fix, and a working demo for the Back End Developer role at AjnaLens. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="OTP login and refresh-token rotation with reuse detection, built for the Back End Developer role.">
+<meta property="og:description" content="OTP login and refresh-token rotation with reuse detection, built for the Back End Developer role. The fix, and a working demo for the Back End Developer role at AjnaLens. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f5;--text:#151515;--muted:#5c5c5c;--line:#cdcdcd;--primary:#151515;--onPrimary:#ffffff;--accent:#6b2fd6;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ajnalens/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ajnalens/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mobile session layer: hashed OTP with lockout, HS256 access tokens, rotating refresh tokens, 12 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="OTP login and refresh-token rotation with reuse detection, built for the Back End Developer role. The fix, and a working demo for the Back End Developer role at AjnaLens. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → AjnaLens</span><span>Back End Developer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Develop and maintain authentication and session management features, including OTP, JWT, and refresh tokens, with guidance from senior engineers.”<cite>— <a href="https://www.linkedin.com/jobs/view/4502133108/" rel="noopener nofollow" target="_blank">AjnaLens, Back End Developer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>OTP login and refresh-token rotation with reuse detection, built for the Back End Developer role.</h1>
+<p class="lede">The post lists login, OTP, JWT and refresh tokens among the top daily tasks. I built the session layer a phone app talks to: OTPs stored only as salted hashes with expiry, lockout and resend limits; short-lived HMAC-signed access tokens; and refresh tokens that rotate on every use, where replaying a spent one revokes the whole session family. The clock is injected, so every rule has a test that runs instantly. 12 passing tests and a live simulation below. I also checked ajnalens.com: three simulator pages reuse the homepage title, and one blog post carries another post&#x27;s title.</p>
+<div class="btns"><a class="btn" href="#demo">Try the session simulation</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Back End Developer post (Thane)</div><div>2+ years; Node.js/TypeScript (Express) or Python (FastAPI); REST APIs, PostgreSQL migrations, OTP, JWT and refresh tokens; API contracts with the Android and iOS teams.</div><a href="https://www.linkedin.com/jobs/view/4502133108/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4502133108/</a></li><li><div class="meta">21 Dec 2026 · ajnalens.com sitemap (77 URLs) titles</div><div>/ajna-vidya/simulators/fire-brigade, /ambulance and /flight all use the homepage title &quot;AjnaLens: India&#x27;s XR OEM for AI Smart Glasses &amp; XR Headsets&quot;. /blogs/your-training-records-are-perfect-your-483-observations-are-not is titled &quot;Your Safety Audit Passed. Three Incidents Later, Nobody Cares.&quot;, another post&#x27;s title.</div><a href="https://www.ajnalens.com/blogs/your-training-records-are-perfect-your-483-observations-are-not" rel="noopener nofollow" target="_blank">https://www.ajnalens.com/blogs/your-training-records-are-perfect-your-483-observations-are-not</a></li><li><div class="meta">21 Dec 2026 · Duplicate post and headings</div><div>/blogs/your-pm-completion-rate-is-93-your-equipment-is-still-failing and the same slug with -1 are both in the sitemap with the same title. Four /usecase/ pages (physical-simulators, vr-training, ai-powered-xr, remote-assistance) have no h1; product pages have five.</div><a href="https://www.ajnalens.com/blogs/your-pm-completion-rate-is-93-your-equipment-is-still-failing-1" rel="noopener nofollow" target="_blank">https://www.ajnalens.com/blogs/your-pm-completion-rate-is-93-your-equipment-is-still-failing-1</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where mobile sessions go wrong.</h2><p>Login bugs on a phone app are rarely in the happy path. They are an OTP kept in plain text in the database, no limit on guesses, a refresh token that never rotates, or a stolen refresh token that keeps working for a month because nobody notices it was used twice.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the service does</th></tr></thead><tbody><tr><td>Five wrong OTPs</td><td>code burned: too many attempts</td></tr><tr><td>OTP after 5 minutes</td><td>code expired</td></tr><tr><td>Resend within 30 seconds</td><td>refused: wait before resending</td></tr><tr><td>Access token after 15 minutes, or with a changed signature</td><td>rejected</td></tr><tr><td>Refresh token used once</td><td>rotated: a new pair, the old one spent</td></tr><tr><td>Spent refresh token replayed</td><td>whole session family revoked; other users&#x27; sessions untouched</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">auth_flow.py: OTP, signed access tokens, rotating refresh tokens.</h2><p>send_otp() and verify_otp() keep only a salted hash and compare in constant time; _jwt() and check_access() sign and verify HS256 tokens with the standard library; rotate() marks each refresh token used and revokes the family on reuse. In FastAPI or Express these are three endpoints and one table each for OTPs and refresh tokens, with the same rules.</p><p>Standard-library Python, 12 unittest cases with an injected clock.</p>
+<pre><code>&quot;&quot;&quot;OTP login plus access/refresh tokens with rotation and reuse detection, the core of a mobile
+app&#x27;s session layer (what the Android and iOS apps call).
+
+OTP:   6 digits, stored only as a salted hash, expires after `otp_ttl` seconds, at most
+       `otp_attempts` wrong tries, then the code is burned; resend is rate-limited.
+Tokens: access tokens are short-lived HMAC-signed JWTs (HS256). Refresh tokens are opaque random
+       strings stored hashed, grouped in a family per login. Each refresh rotates: the old refresh
+       token is marked used and a new one is issued. If a used refresh token is presented again
+       (it was stolen and replayed, or a client bug), the whole family is revoked, so both the
+       thief and the victim must log in again: the standard rotation-with-reuse-detection scheme.
+Clock is injected so every rule is testable without sleeping.
+&quot;&quot;&quot;
+import base64, hashlib, hmac, json, secrets
+
+CFG = {&quot;otp_ttl&quot;: 300, &quot;otp_attempts&quot;: 5, &quot;resend_gap&quot;: 30, &quot;access_ttl&quot;: 900, &quot;refresh_ttl&quot;: 30 * 86400}
+
+
+def _b64(b):
+    return base64.urlsafe_b64encode(b).rstrip(b&quot;=&quot;).decode()
+
+
+def _unb64(s):
+    return base64.urlsafe_b64decode(s + &quot;=&quot; * (-len(s) % 4))
+
+
+def _h(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+
+class Auth:
+    def __init__(self, secret, now, cfg=CFG):
+        self.secret, self.now, self.cfg = secret.encode(), now, cfg
+        self.otps, self.refresh, self.families = {}, {}, {}
+
+    # ---- OTP ----
+    def send_otp(self, phone, code=None):
+        t = self.now()
+        cur = self.otps.get(phone)
+        if cur and t - cur[&quot;sent&quot;] &lt; self.cfg[&quot;resend_gap&quot;]:
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;wait before resending&quot;}
+        code = code or f&quot;{secrets.randbelow(10**6):06d}&quot;
+        salt = secrets.token_hex(8)
+        self.otps[phone] = {&quot;hash&quot;: _h(salt + code), &quot;salt&quot;: salt, &quot;sent&quot;: t, &quot;tries&quot;: 0}
+        return {&quot;ok&quot;: True, &quot;code_for_sms&quot;: code}
+
+    def verify_otp(self, phone, code):
+        o = self.otps.get(phone)
+        if not o:
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;no code sent&quot;}
+        if self.now() - o[&quot;sent&quot;] &gt; self.cfg[&quot;otp_ttl&quot;]:
+            del self.otps[phone]
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;code expired&quot;}
+        if not hmac.compare_digest(o[&quot;hash&quot;], _h(o[&quot;salt&quot;] + code)):
+            o[&quot;tries&quot;] += 1
+            if o[&quot;tries&quot;] &gt;= self.cfg[&quot;otp_attempts&quot;]:
+                del self.otps[phone]
+                return {&quot;ok&quot;: False, &quot;error&quot;: &quot;too many attempts&quot;}
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;wrong code&quot;, &quot;left&quot;: self.cfg[&quot;otp_attempts&quot;] - o[&quot;tries&quot;]}
+        del self.otps[phone]
+        return {&quot;ok&quot;: True, **self._issue(phone, family=secrets.token_hex(8))}
+
+    # ---- tokens ----
+    def _jwt(self, sub):
+        head = _b64(json.dumps({&quot;alg&quot;: &quot;HS256&quot;, &quot;typ&quot;: &quot;JWT&quot;}).encode())
+        body = _b64(json.dumps({&quot;sub&quot;: sub, &quot;exp&quot;: self.now() + self.cfg[&quot;access_ttl&quot;]}).encode())
+        sig = _b64(hmac.new(self.secret, f&quot;{head}.{body}&quot;.encode(), hashlib.sha256).digest())
+        return f&quot;{head}.{body}.{sig}&quot;
+
+    def check_access(self, token):
+        try:
+            head, body, sig = token.split(&quot;.&quot;)
+        except ValueError:
+            return None
+        good = _b64(hmac.new(self.secret, f&quot;{head}.{body}&quot;.encode(), hashlib.sha256).digest())
+        if not hmac.compare_digest(sig, good):
+            return None
+        claims = json.loads(_unb64(body))
+        return claims[&quot;sub&quot;] if claims[&quot;exp&quot;] &gt; self.now() else None
+
+    def _issue(self, sub, family):
+        rt = secrets.token_urlsafe(32)
+        self.refresh[_h(rt)] = {&quot;sub&quot;: sub, &quot;family&quot;: family, &quot;used&quot;: False, &quot;exp&quot;: self.now() + self.cfg[&quot;refresh_ttl&quot;]}
+        self.families.setdefault(family, {&quot;revoked&quot;: False})
+        return {&quot;access&quot;: self._jwt(sub), &quot;refresh&quot;: rt}
+
+    def rotate(self, rt):
+        rec = self.refresh.get(_h(rt))
+        if not rec:
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;unknown token&quot;}
+        fam = self.families[rec[&quot;family&quot;]]
+        if fam[&quot;revoked&quot;]:
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;session revoked&quot;}
+        if rec[&quot;used&quot;]:
+            fam[&quot;revoked&quot;] = True
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;reuse detected: session revoked&quot;}
+        if rec[&quot;exp&quot;] &lt;= self.now():
+            return {&quot;ok&quot;: False, &quot;error&quot;: &quot;refresh expired&quot;}
+        rec[&quot;used&quot;] = True
+        return {&quot;ok&quot;: True, **self._issue(rec[&quot;sub&quot;], rec[&quot;family&quot;])}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_access_expiry (__main__.A.test_access_expiry) ... ok
+test_login_issues_tokens (__main__.A.test_login_issues_tokens) ... ok
+test_other_login_unaffected (__main__.A.test_other_login_unaffected) ... ok
+test_otp_expiry (__main__.A.test_otp_expiry) ... ok
+test_otp_not_stored_in_plain (__main__.A.test_otp_not_stored_in_plain) ... ok
+test_otp_single_use (__main__.A.test_otp_single_use) ... ok
+test_refresh_expiry (__main__.A.test_refresh_expiry) ... ok
+test_resend_gap (__main__.A.test_resend_gap) ... ok
+test_reuse_revokes_family (__main__.A.test_reuse_revokes_family) ... ok
+test_rotate (__main__.A.test_rotate) ... ok
+test_tampered_access (__main__.A.test_tampered_access) ... ok
+test_wrong_then_lockout (__main__.A.test_wrong_then_lockout) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_auth_flow.py 2&gt;&amp;1 | tail -1
+# OK</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Simulate a login, refreshes and a replay attack.</h2><p>Send OTP, type the shown code, Verify, press the refresh button twice, then press the attacker button. Advance the clock to watch the access token and OTP expire.</p><div class="demo"><div id="au">
+<p>A simulated phone app against the session rules in auth_flow.py (runs in your browser; no SMS is sent and nothing leaves the page). Log in with an OTP, refresh a few times, then play the attacker who replays an old refresh token.</p>
+<p><button type="button" id="auSend">Send OTP</button> <input id="auCode" placeholder="6-digit code" style="width:9em;font-family:var(--mono)" aria-label="OTP code"> <button type="button" id="auVerify">Verify</button></p>
+<p><button type="button" id="auRef">App refreshes its token</button> <button type="button" id="auReplay">Attacker replays the previous refresh token</button> <button type="button" id="auClock">Advance clock 5 minutes</button></p>
+<p>Clock: <strong id="auT">0</strong> s · Access token: <strong id="auAcc">none</strong></p>
+<ol id="auLog" style="font-family:var(--mono);font-size:13px" aria-live="polite"></ol>
+<script>
+(function(){
+
+var CFG={otp_ttl:300,otp_attempts:5,resend_gap:30,access_ttl:900,refresh_ttl:2592000};
+var now=0,otp=null,refresh={},families={},log=[],held={access:null,refresh:null,old:null};
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function sendOtp(){if(otp&&now-otp.sent<CFG.resend_gap)return 'wait before resending';var code=String(Math.floor(Math.random()*1e6)).padStart(6,'0');otp={code:code,sent:now,tries:0};return 'SMS would carry '+code+' (shown here only for the demo)'}
+function verify(c){if(!otp)return 'no code sent';if(now-otp.sent>CFG.otp_ttl){otp=null;return 'code expired'}if(c!==otp.code){otp.tries++;if(otp.tries>=CFG.otp_attempts){otp=null;return 'too many attempts'}return 'wrong code ('+(CFG.otp_attempts-otp.tries)+' left)'}otp=null;var fam=rnd(4);families[fam]={revoked:false};issue(fam);return 'logged in: new session family '+fam}
+function issue(fam){var rt=rnd(16);refresh[rt]={fam:fam,used:false,exp:now+CFG.refresh_ttl};held.old=held.refresh;held.refresh=rt;held.access={exp:now+CFG.access_ttl}}
+function rotate(rt){var r=refresh[rt];if(!r)return 'unknown token';var f=families[r.fam];if(f.revoked)return 'session revoked';if(r.used){f.revoked=true;return 'REUSE DETECTED: whole session family revoked'}if(r.exp<=now)return 'refresh expired';r.used=true;issue(r.fam);return 'rotated: old refresh token is now single-use spent'}
+
+function say(m){var li=document.createElement('li');li.textContent='t='+now+'s: '+m;document.getElementById('auLog').prepend(li);document.getElementById('auT').textContent=now;document.getElementById('auAcc').textContent=held.access?(held.access.exp>now?'valid for '+(held.access.exp-now)+' s':'expired'):'none'}
+document.getElementById('auSend').onclick=function(){say(sendOtp())};
+document.getElementById('auVerify').onclick=function(){say(verify(document.getElementById('auCode').value.trim()))};
+document.getElementById('auRef').onclick=function(){say(held.refresh?rotate(held.refresh):'log in first')};
+document.getElementById('auReplay').onclick=function(){say(held.old?'attacker: '+rotate(held.old):'no earlier refresh token yet: refresh once first')};
+document.getElementById('auClock').onclick=function(){now+=300;say('clock moved')};
+say('ready');
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Back End Developer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Python backends with FastAPI</h3><p>FastAPI services for Taiuo Tech&#x27;s client workflows and for NyayaLens; PostgreSQL, Git and Docker.</p></div><div class="card"><h3>APIs for mobile apps</h3><p>At Taiuo Tech I built workflows across FastAPI, Next.js and Expo / React Native, including the API contracts the app called.</p></div><div class="card"><h3>Vision and devices</h3><p>Local vision models with photo-quality gates; NyayaLens with OpenCV; Soul Yatri Voice running on-device with MLX.</p></div><div class="card"><h3>Tests first</h3><p>Every rule above has a test; the NMIMS timetable generator ships with an independent validator for the same reason.</p></div><div class="card"><h3>Close by, ready now</h3><p>Borivali West to Thane; I can start immediately and work with senior engineers on site.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this behind your login API, in FastAPI or Express?</h2><p>I am open to joining on site in Thane, starting immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Back End Developer%20at%20AjnaLens">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_AjnaLens_Back_End_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with AjnaLens. Colours and type follow <a href="https://www.ajnalens.com/" rel="noopener nofollow">AjnaLens’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
