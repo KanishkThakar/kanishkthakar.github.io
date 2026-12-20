@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enterprise agent runner: tool steps, retry with backoff, approval gate for writes, audit log, 8 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An agent runner with retries, human approval before ERP writes and a full audit log, built for the AI Full Stack Developer role. The fix, and a working demo for the AI Full Stack Developer (Remote) role at Oxydata. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="An agent runner with retries, human approval before ERP writes and a full audit log, built for the AI Full Stack Developer role.">
+<meta property="og:description" content="An agent runner with retries, human approval before ERP writes and a full audit log, built for the AI Full Stack Developer role. The fix, and a working demo for the AI Full Stack Developer (Remote) role at Oxydata. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0a0a0a;--surface:#0f0f1a;--text:#e8e8ef;--muted:#9a9ab0;--line:#23233a;--primary:#06b6d4;--onPrimary:#0a0a0a;--accent:#7b6fd4;--radius:12px;--display:'Playfair Display';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/oxydata/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/oxydata/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Enterprise agent runner: tool steps, retry with backoff, approval gate for writes, audit log, 8 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An agent runner with retries, human approval before ERP writes and a full audit log, built for the AI Full Stack Developer role. The fix, and a working demo for the AI Full Stack Developer (Remote) role at Oxydata. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Oxydata</span><span>AI Full Stack Developer (Remote) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build and maintain AI agents using LangGraph or an equivalent agent framework, including tool selection, state and memory management, multi-step orchestration, error recovery, and human approval where required.”<cite>— <a href="https://www.linkedin.com/jobs/view/4501874256/" rel="noopener nofollow" target="_blank">Oxydata, AI Full Stack Developer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>An agent runner with retries, human approval before ERP writes and a full audit log, built for the AI Full Stack Developer role.</h1>
+<p class="lede">Your post asks for agents with error recovery and human approval that integrate with SAP, Workday or Oracle. The risky moment in those workflows is the write: an agent that retries a flaky ERP call without care, or posts an invoice nobody approved, is worse than no agent. I built the runner pattern I would put under a LangGraph graph: tools marked as writes pause for approval, transient errors retry with exponential backoff, hard errors stop before any write, a step limit prevents loops, and every call lands in an audit log. 8 passing tests and a live invoice simulation below. I checked oxydata.ai too: all 57 sitemap pages answer 200 with their own title, description and a single h1, so this page is about the job, not your site.</p>
+<div class="btns"><a class="btn" href="#demo">Run the invoice agent</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · AI Full Stack Developer post (LinkedIn)</div><div>Remote; entry level; React dashboards, FastAPI services, LangGraph agents with human approval, RAG with pgvector, Claude/OpenAI APIs, speech-to-text and text-to-speech, OCR, SAP/Workday/Oracle integrations, LangSmith tracing.</div><a href="https://www.linkedin.com/jobs/view/4501874256/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4501874256/</a></li><li><div class="meta">21 Dec 2026 · oxydata.ai</div><div>&quot;Malaysia&#x27;s GenAI and agentic AI specialist. We build AI copilots, RAG systems, and autonomous agents for enterprise and SME clients. Microsoft Partner, MDEC ICT Status.&quot;</div><a href="https://oxydata.ai/" rel="noopener nofollow" target="_blank">https://oxydata.ai/</a></li><li><div class="meta">21 Dec 2026 · oxydata.ai/sitemap.xml</div><div>57 URLs, all 200 with no redirects, unique titles and descriptions and one h1 each.</div><a href="https://oxydata.ai/sitemap.xml" rel="noopener nofollow" target="_blank">https://oxydata.ai/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where enterprise agents go wrong.</h2><p>Agents rarely fail on the first step. They fail at the ERP: a 503 retried in a tight loop, a validation error ignored so a zero-value invoice gets posted, or a write nobody signed off on. The fix is structural, not a better prompt.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the runner does</th></tr></thead><tbody><tr><td>ERP returns 503 twice</td><td>retries after 0.5 s and 1 s, then posts</td></tr><tr><td>ERP keeps failing</td><td>stops as failed after the retry budget; nothing half-posted</td></tr><tr><td>Amount extracted as 0</td><td>validation error stops the run before the write</td></tr><tr><td>Approver rejects</td><td>run ends as rejected; ERP never called</td></tr><tr><td>A plan longer than max_steps</td><td>stopped, logged</td></tr><tr><td>Any run</td><td>audit log of every ok, retry, approval and error</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">agent_runner.py: the control loop under the agent.</h2><p>Runner.run() walks the plan, asks for approval before write tools, retries TransientError with exponential backoff and stops on anything else, all with an injected sleep so tests are instant. In LangGraph this is an interrupt before write nodes, a retry policy per node and a recursion limit; in LangSmith the audit log becomes the trace.</p><p>Standard-library Python, 8 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;A small agent runner for enterprise workflows: tools, state, retries, a human-approval gate and
+an audit log, the parts that decide whether an agent can be trusted with an ERP.
+
+- A plan is a list of steps; each step calls a registered tool with the current state.
+- Tools marked `writes=True` (posting to SAP/Workday/Oracle, sending mail) pause the run until a
+  person approves; a rejection stops the run with a clear status, never a silent skip.
+- Transient errors (TransientError) are retried with exponential backoff up to `retries`;
+  other errors stop the run and are recorded.
+- A hard `max_steps` guard stops loops; every call, retry, approval and result is logged with
+  the step, so a run can be replayed and explained.
+The sleep function is injected, so tests run instantly. In LangGraph the same ideas map to nodes,
+an interrupt before write nodes, and a retry policy per node.
+&quot;&quot;&quot;
+
+
+class TransientError(Exception):
+    pass
+
+
+class Runner:
+    def __init__(self, tools, approve, sleep=lambda s: None, retries=3, max_steps=20, base_delay=0.5):
+        self.tools, self.approve, self.sleep = tools, approve, sleep
+        self.retries, self.max_steps, self.base = retries, max_steps, base_delay
+        self.log = []
+
+    def run(self, plan, state):
+        for i, step in enumerate(plan):
+            if i &gt;= self.max_steps:
+                self.log.append((i, step, &quot;stopped&quot;, &quot;max_steps reached&quot;))
+                return &quot;stopped&quot;, state
+            fn, writes = self.tools[step]
+            if writes:
+                ok = self.approve(step, dict(state))
+                self.log.append((i, step, &quot;approval&quot;, &quot;approved&quot; if ok else &quot;rejected&quot;))
+                if not ok:
+                    return &quot;rejected&quot;, state
+            for attempt in range(self.retries + 1):
+                try:
+                    out = fn(state)
+                    state = {**state, **(out or {})}
+                    self.log.append((i, step, &quot;ok&quot;, attempt))
+                    break
+                except TransientError as e:
+                    self.log.append((i, step, &quot;retry&quot;, str(e)))
+                    if attempt == self.retries:
+                        return &quot;failed&quot;, state
+                    self.sleep(self.base * 2 ** attempt)
+                except Exception as e:  # noqa: BLE001 - recorded, then stop
+                    self.log.append((i, step, &quot;error&quot;, f&quot;{type(e).__name__}: {e}&quot;))
+                    return &quot;failed&quot;, state
+        return &quot;done&quot;, state
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_approver_sees_state (__main__.R.test_approver_sees_state) ... ok
+test_audit_log_complete (__main__.R.test_audit_log_complete) ... ok
+test_happy_path (__main__.R.test_happy_path) ... ok
+test_hard_error_stops_before_write (__main__.R.test_hard_error_stops_before_write) ... ok
+test_max_steps (__main__.R.test_max_steps) ... ok
+test_rejected_write_does_not_post (__main__.R.test_rejected_write_does_not_post) ... ok
+test_retries_exhausted (__main__.R.test_retries_exhausted) ... ok
+test_retry_then_success_with_backoff (__main__.R.test_retry_then_success_with_backoff) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_agent_runner.py 2&gt;&amp;1 | tail -1
+# OK</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Run a simulated invoice agent.</h2><p>Press Run, approve or reject the ERP post, then set the 503 count above the retry limit, or tick the zero amount, and run again.</p><div class="demo"><div id="ag">
+<p>A simulated invoice agent: OCR, extract fields, validate, then post to the ERP (a write step that waits for a person). Everything runs in your browser with made-up data; nothing is sent anywhere. Set how many times the ERP fails, or make the amount invalid, and run it.</p>
+<p><label>ERP returns 503 this many times: <input id="agF" type="number" value="1" min="0" max="9" style="width:4em"></label> <label>Max retries: <input id="agR" type="number" value="3" min="0" max="5" style="width:4em"></label> <label><input id="agBad" type="checkbox"> Make the extracted amount 0</label></p>
+<p><button id="agRun" type="button">Run the agent</button></p>
+<div id="agGate" hidden><p><strong>Approval needed:</strong> <span id="agWhat"></span></p><p><button id="agYes" type="button">Approve post to ERP</button> <button id="agNo" type="button">Reject</button></p></div>
+<ol id="agLog" style="font-family:var(--mono);font-size:13px" aria-live="polite"></ol>
+<script>
+(function(){
+function Transient(m){this.message=m}
+var flaky,erpCalls,state,log,i,attempt,plan=['ocr','extract','validate','post_erp'];
+var tools={ocr:[function(s){return{text:'INV-7 Acme 1180.00 MYR'}},false],extract:[function(s){var p=s.text.split(' ');return{invoice:p[0],vendor:p[1],amount:document.getElementById('agBad').checked?0:parseFloat(p[2]),currency:p[3]}},false],validate:[function(s){if(!(s.amount>0))throw new Error('ValueError: amount must be positive');return{valid:true}},false],post_erp:[function(s){erpCalls++;if(erpCalls<=flaky)throw new Transient('ERP 503');return{erp_id:'SAP-'+s.invoice}},true]};
+function L(m){var li=document.createElement('li');li.textContent=m;document.getElementById('agLog').appendChild(li)}
+function step(){if(i>=plan.length){L('DONE: '+JSON.stringify(state));return}var name=plan[i],t=tools[name];if(t[1]&&attempt===0&&!state._ok){document.getElementById('agWhat').textContent='post invoice '+state.invoice+' from '+state.vendor+' for '+state.amount+' '+state.currency;document.getElementById('agGate').hidden=false;return}
+try{var out=t[0](state);state=Object.assign({},state,out);L(i+': '+name+' ok'+(attempt?' after '+attempt+' retr'+(attempt>1?'ies':'y'):''));i++;attempt=0;delete state._ok;step()}
+catch(e){if(e instanceof Transient){var max=+document.getElementById('agR').value;L(i+': '+name+' retry ('+e.message+')');if(attempt>=max){L('FAILED: retries exhausted, nothing posted');return}var wait=0.5*Math.pow(2,attempt);attempt++;L('   waiting '+wait+' s (simulated)');setTimeout(step,200)}else{L(i+': '+name+' error: '+e.message);L('FAILED: stopped before any write')}}}
+document.getElementById('agYes').onclick=function(){document.getElementById('agGate').hidden=true;L(i+': approval: approved');state._ok=true;step()};
+document.getElementById('agNo').onclick=function(){document.getElementById('agGate').hidden=true;L(i+': approval: rejected');L('REJECTED: nothing posted')};
+document.getElementById('agRun').onclick=function(){flaky=+document.getElementById('agF').value;erpCalls=0;state={};i=0;attempt=0;document.getElementById('agLog').innerHTML='';document.getElementById('agGate').hidden=true;step()};
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Full Stack Developer (Remote) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Agents with human approval</h3><p>Human Graph: voice agents on Ollama and Playwright that turn requests into observable browser and file actions, with approvals before anything runs.</p></div><div class="card"><h3>Voice and OCR</h3><p>Streaming Whisper / Qwen / Kokoro voice prototypes with interruption handling; NyayaLens with PaddleOCR, Tesseract and OpenCV behind FastAPI.</p></div><div class="card"><h3>React and FastAPI</h3><p>FastAPI, Next.js and React front ends for US clients at Taiuo Tech, with structured validation of model responses.</p></div><div class="card"><h3>RAG</h3><p>Certificate in RAG Systems and Agentic Workflows (Board Infinity, 2026); local and cloud models in my own projects.</p></div><div class="card"><h3>Remote, ready now</h3><p>Remote from Mumbai, available for meetings in agreed hours, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this under a LangGraph agent for one of your clients&#x27; ERPs?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Full Stack Developer (Remote)%20at%20Oxydata">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Oxydata_AI_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Oxydata. Colours and type follow <a href="https://oxydata.ai/" rel="noopener nofollow">Oxydata’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
