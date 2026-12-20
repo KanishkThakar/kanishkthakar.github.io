@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Care-navigation minutes to billable units: overlaps, month edges, initiating visits, 14 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A monthly care-time billing check, built for the Software Engineer role. The fix, and a working demo for the Software Engineer (Remote, India) role at Careway. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f4ef">
+<meta property="og:title" content="A monthly care-time billing check, built for the Software Engineer role.">
+<meta property="og:description" content="A monthly care-time billing check, built for the Software Engineer role. The fix, and a working demo for the Software Engineer (Remote, India) role at Careway. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f2f4ef;--surface:#fffefe;--text:#131612;--muted:#5c605a;--line:#d5dbd0;--primary:#33482c;--onPrimary:#f2f4ef;--accent:#3c1625;--radius:12px;--display:'Source Serif 4';--body:'Be Vietnam Pro';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/careway/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/careway/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Care-navigation minutes to billable units: overlaps, month edges, initiating visits, 14 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A monthly care-time billing check, built for the Software Engineer role. The fix, and a working demo for the Software Engineer (Remote, India) role at Careway. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Careway</span><span>Software Engineer (Remote, India) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Some weeks you&#x27;re deep in the AI side of the product; other weeks you&#x27;re modeling a new part of the patient record or hammering out simplified billing workflows.”<cite>— <a href="https://jobs.ashbyhq.com/careway/f7bc5fce-abe3-490e-ab6b-d3eb1e7be423" rel="noopener nofollow" target="_blank">Careway, Software Engineer (Remote) job post, read 21 Dec 2026</a></cite></blockquote>
+<h1>A monthly care-time billing check, built for the Software Engineer role.</h1>
+<p class="lede">Careway bills Medicare for advocacy through its care management programs (your Medicare coverage page, 21 Dec 2026), and the job post mentions billing workflows inside an AI-native EHR. Time-based navigation codes are counted per patient per calendar month, so the bill is only as good as the time log. I wrote the piece that sits between the two: a small Python module that turns raw advocate minutes into what is billable this month and says why when it is not. It counts overlapping minutes by one advocate once, ignores entries outside the month, holds a month with no initiating visit, and keeps the thresholds in config. 14 passing tests, and a live version below.</p>
+<div class="btns"><a class="btn" href="#demo">Check a time log</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Software Engineer (Remote) job post</div><div>Remote, India, full time. Python and Django backend; AI-native EHR; features from design to production; patient-record modelling and simplified billing workflows.</div><a href="https://jobs.ashbyhq.com/careway/f7bc5fce-abe3-490e-ab6b-d3eb1e7be423" rel="noopener nofollow" target="_blank">https://jobs.ashbyhq.com/careway/f7bc5fce-abe3-490e-ab6b-d3eb1e7be423</a></li><li><div class="meta">21 Dec 2026 · careway.health/medicare-coverage/</div><div>Two different sections (help with transport, food and paperwork; navigation for a serious illness) carry the same heading, &quot;Medicare&#x27;s care management programs&quot;, and both open &quot;Medicare&#x27;s care management programs covers&quot;. It reads as if two program names were swapped for one generic label.</div><a href="https://www.careway.health/medicare-coverage/" rel="noopener nofollow" target="_blank">https://www.careway.health/medicare-coverage/</a></li><li><div class="meta">21 Dec 2026 · careway.health page metadata</div><div>Of the 58 site pages the homepage links to (itself included), the homepage, /privacy/, /terms/ and /hipaa/ have no meta description; the last three share one title, &quot;Legal &amp; Privacy&quot;. /for-providers/, /refer/ and /login use the site-wide default description.</div><a href="https://www.careway.health/" rel="noopener nofollow" target="_blank">https://www.careway.health/</a></li><li><div class="meta">21 Dec 2026 · CMS CY 2024 physician fee schedule summary (MM13452)</div><div>Finalizes coding and payment for Principal Illness Navigation, HCPCS G0023 and G0024, navigation for a serious, high-risk condition.</div><a href="https://www.cms.gov/files/document/mm13452-medicare-physician-fee-schedule-final-rule-summary-cy-2024.pdf" rel="noopener nofollow" target="_blank">https://www.cms.gov/files/document/mm13452-medicare-physician-fee-schedule-final-rule-summary-cy-2024.pdf</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where a monthly time-based bill goes wrong.</h2><p>A navigation code is earned by minutes in one calendar month, per patient and program. Advocates log time in pieces: a call, a fax chase, a form. Most billing mistakes come from the log, not the code table: the same half hour logged twice, a call at 23:30 on the 30th counted in the wrong month, or time billed before the initiating visit.</p><p>These are the cases I tested, on a made-up December log.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the check does</th></tr></thead><tbody><tr><td>Same advocate logs 10:00 to 11:00 and 10:30 to 11:30</td><td>90 minutes, with a note that 30 overlapping minutes were counted once</td></tr><tr><td>Two advocates on the same call</td><td>both count: different staff, real time</td></tr><tr><td>Entry on 30 Nov, report for December</td><td>ignored and counted in &#x27;outside month&#x27;</td></tr><tr><td>No initiating visit on file, or it is after the first logged minute</td><td>minutes shown, nothing billed, reason given</td></tr><tr><td>75 minutes; 125 minutes</td><td>base unit; base plus two add-ons, and how many minutes to the next one</td></tr><tr><td>Unknown program or negative minutes</td><td>row rejected by line number, not silently dropped</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">care_time.py: minutes to billable units, with the reason when it is not billable.</h2><p>month_summary() groups the log by patient and program, merges each advocate&#x27;s intervals so overlaps count once, applies the month window, then maps the total to a base unit and add-ons from a RULES table. Defaults follow the PIN (G0023 / G0024) and CHI (G0019 / G0022) descriptors, 60 minutes and then each further 30; a fee-schedule change is one edit to RULES. In Django this sits behind a model manager or a nightly task that writes a month-end billing row per patient.</p><p>Standard-library Python, 14 unittest cases.</p>
+<pre><code>&quot;&quot;&quot;Monthly time-based billing check for care-navigation programs.
+
+Advocates log minutes per patient; the bill depends on the calendar-month total for each
+patient and program. This module turns a raw time log into what is billable this month and why:
+  - overlapping entries by the same staff member are counted once (no double-counted minutes),
+  - entries outside the month are ignored and reported,
+  - a month is billable only if the patient has an initiating visit on or before the first entry,
+  - base unit at `base` minutes, then one add-on per each further full `addon` minutes.
+Thresholds are config (RULES), so a fee-schedule change is a one-line edit, not a code change.
+Defaults follow the PIN (G0023 / G0024) and CHI (G0019 / G0022) descriptors: 60 minutes per
+calendar month, then each additional 30 minutes.
+&quot;&quot;&quot;
+from collections import defaultdict
+from datetime import datetime, timedelta
+
+RULES = {
+    &quot;PIN&quot;: {&quot;base_code&quot;: &quot;G0023&quot;, &quot;addon_code&quot;: &quot;G0024&quot;, &quot;base&quot;: 60, &quot;addon&quot;: 30},
+    &quot;CHI&quot;: {&quot;base_code&quot;: &quot;G0019&quot;, &quot;addon_code&quot;: &quot;G0022&quot;, &quot;base&quot;: 60, &quot;addon&quot;: 30},
+}
+
+
+def _parse(ts):
+    return datetime.fromisoformat(ts)
+
+
+def merged_minutes(intervals):
+    &quot;&quot;&quot;Total minutes covered by a list of (start, end) datetimes, overlaps counted once.&quot;&quot;&quot;
+    total, cur_s, cur_e = 0, None, None
+    for s, e in sorted(intervals):
+        if cur_e is None or s &gt; cur_e:
+            if cur_e is not None:
+                total += (cur_e - cur_s).total_seconds() / 60
+            cur_s, cur_e = s, e
+        else:
+            cur_e = max(cur_e, e)
+    if cur_e is not None:
+        total += (cur_e - cur_s).total_seconds() / 60
+    return int(total)
+
+
+def units(total, rule):
+    if total &lt; rule[&quot;base&quot;]:
+        return 0, 0, rule[&quot;base&quot;] - total
+    extra = total - rule[&quot;base&quot;]
+    addons = extra // rule[&quot;addon&quot;]
+    return 1, addons, rule[&quot;addon&quot;] - extra % rule[&quot;addon&quot;]
+
+
+def month_summary(entries, month, initiating=None, rules=RULES):
+    &quot;&quot;&quot;entries: dicts with patient, program, staff, start (ISO), minutes. month: &#x27;YYYY-MM&#x27;.
+    initiating: {patient: &#x27;YYYY-MM-DD&#x27;} date of the initiating visit.&quot;&quot;&quot;
+    initiating = initiating or {}
+    y, m = map(int, month.split(&quot;-&quot;))
+    m_start = datetime(y, m, 1)
+    m_end = datetime(y + (m == 12), m % 12 + 1, 1)
+    groups, outside, bad = defaultdict(lambda: defaultdict(list)), 0, []
+    raw = defaultdict(int)
+    for i, e in enumerate(entries):
+        prog = e.get(&quot;program&quot;)
+        mins = e.get(&quot;minutes&quot;)
+        if prog not in rules or not isinstance(mins, int) or mins &lt;= 0:
+            bad.append(i)
+            continue
+        s = _parse(e[&quot;start&quot;])
+        if not (m_start &lt;= s &lt; m_end):
+            outside += 1
+            continue
+        key = (e[&quot;patient&quot;], prog)
+        groups[key][e.get(&quot;staff&quot;, &quot;?&quot;)].append((s, s + timedelta(minutes=mins)))
+        raw[key] += mins
+    rows = []
+    for (patient, prog), by_staff in sorted(groups.items()):
+        rule = rules[prog]
+        total = sum(merged_minutes(iv) for iv in by_staff.values())
+        first = min(s for iv in by_staff.values() for s, _ in iv)
+        flags = []
+        if raw[(patient, prog)] &gt; total:
+            flags.append(f&quot;{raw[(patient, prog)] - total} overlapping min counted once&quot;)
+        iv_date = initiating.get(patient)
+        if not iv_date:
+            flags.append(&quot;no initiating visit on file&quot;)
+        elif datetime.fromisoformat(iv_date) &gt; first:
+            flags.append(&quot;initiating visit is after the first logged minute&quot;)
+        base, addons, to_next = units(total, rule)
+        billable = base and not any(f.startswith((&quot;no initiating&quot;, &quot;initiating&quot;)) for f in flags)
+        codes = ([f&quot;{rule[&#x27;base_code&#x27;]} x1&quot;] + ([f&quot;{rule[&#x27;addon_code&#x27;]} x{addons}&quot;] if addons else [])) if billable else []
+        rows.append({&quot;patient&quot;: patient, &quot;program&quot;: prog, &quot;minutes&quot;: total, &quot;codes&quot;: codes,
+                     &quot;to_next_unit&quot;: to_next, &quot;flags&quot;: flags})
+    return {&quot;month&quot;: month, &quot;rows&quot;: rows, &quot;outside_month&quot;: outside, &quot;rejected&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">test_bad_rows_rejected (__main__.T.test_bad_rows_rejected) ... ok
+test_billable_month (__main__.T.test_billable_month) ... ok
+test_december_rollover (__main__.T.test_december_rollover) ... ok
+test_initiating_visit_after_first_minute (__main__.T.test_initiating_visit_after_first_minute) ... ok
+test_merge_no_overlap (__main__.T.test_merge_no_overlap) ... ok
+test_merge_overlap (__main__.T.test_merge_overlap) ... ok
+test_no_initiating_visit_blocks (__main__.T.test_no_initiating_visit_blocks) ... ok
+test_outside_month_ignored (__main__.T.test_outside_month_ignored) ... ok
+test_overlap_same_staff_counted_once (__main__.T.test_overlap_same_staff_counted_once) ... ok
+test_programs_kept_apart (__main__.T.test_programs_kept_apart) ... ok
+test_two_staff_same_time_both_count (__main__.T.test_two_staff_same_time_both_count) ... ok
+test_units_addons (__main__.T.test_units_addons) ... ok
+test_units_below_base (__main__.T.test_units_below_base) ... ok
+test_units_exact_base (__main__.T.test_units_exact_base) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.000s
+
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;from care_time import month_summary as m;print(m([{&#x27;patient&#x27;:&#x27;p1&#x27;,&#x27;program&#x27;:&#x27;PIN&#x27;,&#x27;staff&#x27;:&#x27;a1&#x27;,&#x27;start&#x27;:&#x27;2026-12-02T10:00&#x27;,&#x27;minutes&#x27;:75}],&#x27;2026-12&#x27;,{&#x27;p1&#x27;:&#x27;2026-11-20&#x27;})[&#x27;rows&#x27;][0][&#x27;codes&#x27;])&quot;
+# [&#x27;G0023 x1&#x27;]</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Check a month of advocate time.</h2><p>The sample has p1 with an overlap, p2 with two advocates on one call, p3 with a November entry and a late initiating visit, and p4 under the threshold. Edit any line or the initiating-visit list and press Check.</p><div class="demo"><div id="ct">
+<p>A sample time log for December 2026 (made-up patients p1 to p4; nothing is sent anywhere). One entry per line: <code>start, patient, program (PIN or CHI), staff, minutes</code>. Edit it, or change who has an initiating visit, and press Check.</p>
+<textarea id="ctLog" rows="10" style="width:100%;font-family:var(--mono);font-size:14px" aria-label="Time log">2026-12-02T10:00, p1, PIN, a1, 40
+2026-12-09T10:00, p1, PIN, a1, 35
+2026-12-16T14:00, p1, PIN, a1, 60
+2026-12-16T14:30, p1, PIN, a1, 45
+2026-12-03T09:00, p2, CHI, a2, 30
+2026-12-03T09:00, p2, CHI, a3, 30
+2026-11-30T16:00, p3, PIN, a1, 50
+2026-12-04T11:00, p3, PIN, a1, 70
+2026-12-05T11:00, p4, PIN, a2, 20</textarea>
+<p><label>Initiating visits on file (patient=date): <input id="ctInit" value="p1=2026-11-20, p2=2026-12-01, p3=2026-12-04" style="width:100%;font-family:var(--mono)"></label></p>
+<p><button id="ctRun" type="button">Check December 2026</button></p>
+<div id="ctOut" aria-live="polite"></div>
+<script>
+(function(){
+var RULES={PIN:{base_code:'G0023',addon_code:'G0024',base:60,addon:30},CHI:{base_code:'G0019',addon_code:'G0022',base:60,addon:30}};
+function merged(iv){iv=iv.slice().sort(function(a,b){return a[0]-b[0]});var t=0,cs=null,ce=null;iv.forEach(function(x){if(ce===null||x[0]>ce){if(ce!==null)t+=(ce-cs)/60000;cs=x[0];ce=x[1]}else{ce=Math.max(ce,x[1])}});if(ce!==null)t+=(ce-cs)/60000;return Math.floor(t)}
+function units(t,r){if(t<r.base)return[0,0,r.base-t];var x=t-r.base;return[1,Math.floor(x/r.addon),r.addon-x%r.addon]}
+function summary(entries,month,init){var p=month.split('-'),y=+p[0],m=+p[1];var ms=Date.UTC(y,m-1,1),me=Date.UTC(m===12?y+1:y,m%12,1);var g={},raw={},out=0,bad=[];
+entries.forEach(function(e,i){var r=RULES[e.program];if(!r||!(e.minutes>0)||e.minutes%1){bad.push(i+1);return}var s=Date.parse(e.start+'Z');if(isNaN(s)){bad.push(i+1);return}if(s<ms||s>=me){out++;return}var k=e.patient+'|'+e.program;g[k]=g[k]||{};(g[k][e.staff]=g[k][e.staff]||[]).push([s,s+e.minutes*60000]);raw[k]=(raw[k]||0)+e.minutes});
+var rows=Object.keys(g).sort().map(function(k){var pp=k.split('|'),r=RULES[pp[1]],tot=0,first=Infinity;Object.keys(g[k]).forEach(function(st){tot+=merged(g[k][st]);g[k][st].forEach(function(x){first=Math.min(first,x[0])})});var fl=[];if(raw[k]>tot)fl.push((raw[k]-tot)+' overlapping min counted once');var iv=init[pp[0]];var block=false;if(!iv){fl.push('no initiating visit on file');block=true}else if(Date.parse(iv+'T00:00Z')>first){fl.push('initiating visit is after the first logged minute');block=true}var u=units(tot,r);var codes=(u[0]&&!block)?[r.base_code+' x1'].concat(u[1]?[r.addon_code+' x'+u[1]]:[]):[];return{patient:pp[0],program:pp[1],minutes:tot,codes:codes,next:u[2],flags:fl}});return{rows:rows,out:out,bad:bad}}
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var entries=document.getElementById('ctLog').value.split('\n').filter(function(l){return l.trim()}).map(function(l){var f=l.split(',').map(function(x){return x.trim()});return{start:f[0],patient:f[1],program:(f[2]||'').toUpperCase(),staff:f[3],minutes:Number(f[4])}});
+var init={};document.getElementById('ctInit').value.split(',').forEach(function(p){var kv=p.split('=');if(kv[1])init[kv[0].trim()]=kv[1].trim()});
+var r=summary(entries,'2026-12',init);var h='<table style="width:100%"><thead><tr><th>Patient</th><th>Program</th><th>Minutes</th><th>Bill this month</th><th>Notes</th></tr></thead><tbody>';
+r.rows.forEach(function(x){h+='<tr><td>'+esc(x.patient)+'</td><td>'+esc(x.program)+'</td><td>'+x.minutes+'</td><td>'+(x.codes.length?esc(x.codes.join(', ')):'nothing yet')+'</td><td>'+esc(x.flags.concat(x.codes.length||x.flags.length?[]:[x.next+' more min to the first unit']).concat(x.codes.length?[x.next+' more min to the next add-on']:[]).join('; '))+'</td></tr>'});
+h+='</tbody></table><p>'+r.out+' entr'+(r.out===1?'y':'ies')+' outside December ignored'+(r.bad.length?'; line(s) '+r.bad.join(', ')+' rejected (unknown program or bad minutes)':'')+'.</p>';document.getElementById('ctOut').innerHTML=h}
+document.getElementById('ctRun').addEventListener('click',run);run();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer (Remote, India) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Python backends that ship</h3><p>FastAPI and Flask services, PostgreSQL and Docker; at Taiuo Tech I built client workflows across FastAPI, Next.js and Expo / React Native for US clients.</p></div><div class="card"><h3>LLM features with guard rails</h3><p>Taiuo&#x27;s skin-analysis workflows use local vision models with photo-quality gates and structured response validation: the model&#x27;s output is checked before anyone sees it.</p></div><div class="card"><h3>Healthcare, from the patient side</h3><p>Co-Founder and CFO of Soul Yatri, an AI mental-health and wellness platform, where I also built local voice prototypes (streaming Whisper / Qwen / Kokoro, turn detection, memory).</p></div><div class="card"><h3>Data modelling and correctness</h3><p>NMIMS Exam Timetable Generator: an OR-Tools CP-SAT scheduler with an independent validator and Excel, PDF and CSV exports, the same habit as the billing check above.</p></div><div class="card"><h3>Building with coding agents</h3><p>I use Claude Code, Cursor, GitHub Copilot and Codex daily, and I read and test what they write. Remote from Mumbai; I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this behind a Django model and a month-end job, as part of the EHR?</h2><p>I am open to a full-time, part-time or internship role, or a paid trial, on your team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer (Remote, India)%20at%20Careway">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Careway_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Careway. Colours and type follow <a href="https://www.careway.health/static/site/css/tokens.css" rel="noopener nofollow">Careway’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
