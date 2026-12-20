@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device protection claims: IMEI Luhn check, coverage window, claim limits, deductibles, 8 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A protection-plan claim eligibility check, built for the Full Stack Engineer role. The fix, and a working demo for the Full Stack Engineer role at Servify. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A protection-plan claim eligibility check, built for the Full Stack Engineer role.">
+<meta property="og:description" content="A protection-plan claim eligibility check, built for the Full Stack Engineer role. The fix, and a working demo for the Full Stack Engineer role at Servify. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f7f8;--text:#1f1f24;--muted:#62636b;--line:#e4e4e8;--primary:#c8102e;--onPrimary:#ffffff;--accent:#259f00;--radius:8px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/servify/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/servify/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Device protection claims: IMEI Luhn check, coverage window, claim limits, deductibles, 8 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A protection-plan claim eligibility check, built for the Full Stack Engineer role. The fix, and a working demo for the Full Stack Engineer role at Servify. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Servify</span><span>Full Stack Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Servify is a global product lifecycle management platform transforming the after-sales service experience.”<cite>— <a href="https://www.linkedin.com/jobs/view/4500106739/" rel="noopener nofollow" target="_blank">Servify, Full Stack Engineer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>A protection-plan claim eligibility check, built for the Full Stack Engineer role.</h1>
+<p class="lede">Servify runs protection plans and claim support for device brands, so a common backend task is deciding whether a claim can be raised before a service request is created. I built that check as a Node module with reasons for every refusal: the IMEI must pass the Luhn check, the incident must fall inside the plan window after any waiting period, the damage type must be covered, the claims-per-year cap applies, the report must be on time, and the deductible depends on which claim of the year this is. 8 passing tests and a live check below. I also noticed servify.tech redirects to https://servify.com:443/ rather than the canonical https://servify.com/.</p>
+<div class="btns"><a class="btn" href="#demo">Check a claim</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Full Stack Engineer post (LinkedIn)</div><div>On site in Andheri East, Mumbai; Node.js (2-3 years) with asynchronous programming; integrating multiple data sources; insurance, SCMS and e-commerce domains preferred; security and compliance checks on deliverables.</div><a href="https://www.linkedin.com/jobs/view/4500106739/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4500106739/</a></li><li><div class="meta">21 Dec 2026 · servify.tech redirect</div><div>https://servify.tech/ returns 301 to https://servify.com:443/, with the default port written out, while the page&#x27;s canonical and og:url are https://servify.com/, so one hop lands on a non-canonical form of the address.</div><a href="https://servify.tech/" rel="noopener nofollow" target="_blank">https://servify.tech/</a></li><li><div class="meta">21 Dec 2026 · servify.com meta description</div><div>The description repeats the hero text: &quot;Zero Worries with Protection Win-win Value with Exchange Exceptional Service &amp; Claim Support That&#x27;s Servify&quot; appears, then nearly the same phrase again, so search snippets read as a loop.</div><a href="https://servify.com/" rel="noopener nofollow" target="_blank">https://servify.com/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where a claim check goes wrong.</h2><p>The costly mistakes are on the edges: a claim raised during the waiting period, a third claim in a plan year when the cap is two, a rejected earlier claim wrongly counted against the customer, or an IMEI with a typo that creates a service request for a device that does not exist.</p><p>These are the cases I tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the check does</th></tr></thead><tbody><tr><td>IMEI with one wrong digit</td><td>refused: not a valid 15-digit IMEI (Luhn)</td></tr><tr><td>Incident 9 days after purchase, 15-day wait</td><td>refused: inside the waiting period</td></tr><tr><td>Third approved claim in the plan year</td><td>refused: limit of 2 reached</td></tr><tr><td>An earlier claim that was rejected</td><td>not counted against the limit</td></tr><tr><td>Second claim of the year</td><td>approved with the higher deductible</td></tr><tr><td>Theft on an accidental-and-liquid plan</td><td>refused: not covered, with the plan named</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">claims.js: luhnOk() and checkClaim().</h2><p>luhnOk() validates the IMEI check digit; checkClaim() computes the coverage window from purchase date, waiting days and term, counts approved claims in the current plan year, and returns every failed rule or the claim number and deductible. In the service it runs before a service request is created, and the same reasons show in the customer app.</p><p>Plain JavaScript (Node), 8 node:test cases.</p>
+<pre><code>// Protection-plan claim eligibility for an after-sales service platform (Node service).
+//
+// checkClaim(claim, plans, history, today) decides, with reasons, whether a device claim can be
+// raised before a service request is created:
+//   - IMEI must be 15 digits and pass the Luhn check (typos and fake numbers stop here)
+//   - the device must be enrolled on the plan, and the incident inside the coverage window
+//     (plan start = purchase date + waiting days; end = start + term months)
+//   - the damage type must be covered by the plan (e.g. accidental damage vs extended warranty)
+//   - claims per plan year are capped; the deductible depends on the claim number in that year
+//   - the claim must be reported within reportWithinDays of the incident
+// All dates are ISO yyyy-mm-dd and compared as UTC days.
+&#x27;use strict&#x27;;
+
+function luhnOk(imei) {
+  if (!/^\d{15}$/.test(imei)) return false;
+  let sum = 0;
+  for (let i = 0; i &lt; 15; i++) {
+    let d = +imei[14 - i];
+    if (i % 2 === 1) { d *= 2; if (d &gt; 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+}
+
+const day = (s) =&gt; Math.floor(Date.parse(s + &#x27;T00:00:00Z&#x27;) / 864e5);
+function addMonths(iso, m) {
+  const d = new Date(iso + &#x27;T00:00:00Z&#x27;); const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, d.getUTCDate()));
+  return t.toISOString().slice(0, 10);
+}
+
+function checkClaim(claim, plans, history, today) {
+  const reasons = [];
+  if (!luhnOk(claim.imei)) return { ok: false, reasons: [&#x27;IMEI is not a valid 15-digit number&#x27;] };
+  const plan = plans[claim.imei];
+  if (!plan) return { ok: false, reasons: [&#x27;device not enrolled on any plan&#x27;] };
+  const start = day(plan.purchase) + (plan.waitingDays || 0);
+  const end = day(addMonths(plan.purchase, plan.termMonths)) + (plan.waitingDays || 0);
+  const inc = day(claim.incident);
+  if (inc &lt; start) reasons.push(&#x27;incident is inside the waiting period&#x27;);
+  if (inc &gt;= end) reasons.push(&#x27;plan expired before the incident&#x27;);
+  if (inc &gt; day(today)) reasons.push(&#x27;incident date is in the future&#x27;);
+  if (!plan.covers.includes(claim.type)) reasons.push(`${claim.type} is not covered by ${plan.name}`);
+  if (day(today) - inc &gt; (plan.reportWithinDays || 30)) reasons.push(`reported after ${plan.reportWithinDays || 30} days`);
+  const yearStart = start + 365 * Math.floor(Math.max(0, inc - start) / 365);
+  const used = history.filter((h) =&gt; h.imei === claim.imei &amp;&amp; h.approved &amp;&amp; day(h.incident) &gt;= yearStart &amp;&amp; day(h.incident) &lt; yearStart + 365).length;
+  if (used &gt;= plan.maxClaimsPerYear) reasons.push(`claim limit of ${plan.maxClaimsPerYear} per plan year reached`);
+  if (reasons.length) return { ok: false, reasons };
+  const deductible = plan.deductibles[Math.min(used, plan.deductibles.length - 1)];
+  return { ok: true, reasons: [], claimNumberInYear: used + 1, deductible };
+}
+
+module.exports = { luhnOk, checkClaim, addMonths };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">ok 1 - Luhn
+ok 2 - addMonths keeps the day
+ok 3 - first claim approved with first deductible
+ok 4 - second claim uses the higher deductible
+ok 5 - limit reached
+ok 6 - rejected history does not count
+ok 7 - waiting period, not covered, late report, expiry, future date
+ok 8 - bad IMEI and unenrolled device
+# tests 8
+# pass 8
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;console.log(require(&#x27;./claims&#x27;).luhnOk(&#x27;490154203237518&#x27;))&quot;
+# true</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Check a claim on a sample plan.</h2><p>Check the sample claim twice, then a third time: the deductible rises and then the limit applies. Change one IMEI digit, pick theft, or set the incident to 2026-06-10.</p><div class="demo"><div id="cl">
+<p>A made-up accidental and liquid damage plan (12 months, 15-day waiting period, 2 claims per plan year, deductibles Rs 999 then Rs 1,999) on a sample device; today is 21 Dec 2026. Change the claim and check it; approved claims are added to the device history so the next one sees the limit. Nothing is sent anywhere.</p>
+<p><label>IMEI <input id="clI" value="490154203237518" style="width:12em;font-family:var(--mono)"></label> <label>Damage <select id="clT"><option>accidental</option><option>liquid</option><option>theft</option><option>battery</option></select></label> <label>Incident date <input id="clD" type="date" value="2026-12-10"></label> <button id="clGo" type="button">Check claim</button> <button id="clR" type="button">Clear history</button></p>
+<p id="clOut" aria-live="polite"></p>
+<p>Approved claims this plan year: <span id="clH">none</span></p>
+<script>
+(function(){
+
+
+function luhnOk(imei) {
+  if (!/^\d{15}$/.test(imei)) return false;
+  let sum = 0;
+  for (let i = 0; i < 15; i++) {
+    let d = +imei[14 - i];
+    if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+}
+
+const day = (s) => Math.floor(Date.parse(s + 'T00:00:00Z') / 864e5);
+function addMonths(iso, m) {
+  const d = new Date(iso + 'T00:00:00Z'); const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + m, d.getUTCDate()));
+  return t.toISOString().slice(0, 10);
+}
+
+function checkClaim(claim, plans, history, today) {
+  const reasons = [];
+  if (!luhnOk(claim.imei)) return { ok: false, reasons: ['IMEI is not a valid 15-digit number'] };
+  const plan = plans[claim.imei];
+  if (!plan) return { ok: false, reasons: ['device not enrolled on any plan'] };
+  const start = day(plan.purchase) + (plan.waitingDays || 0);
+  const end = day(addMonths(plan.purchase, plan.termMonths)) + (plan.waitingDays || 0);
+  const inc = day(claim.incident);
+  if (inc < start) reasons.push('incident is inside the waiting period');
+  if (inc >= end) reasons.push('plan expired before the incident');
+  if (inc > day(today)) reasons.push('incident date is in the future');
+  if (!plan.covers.includes(claim.type)) reasons.push(`${claim.type} is not covered by ${plan.name}`);
+  if (day(today) - inc > (plan.reportWithinDays || 30)) reasons.push(`reported after ${plan.reportWithinDays || 30} days`);
+  const yearStart = start + 365 * Math.floor(Math.max(0, inc - start) / 365);
+  const used = history.filter((h) => h.imei === claim.imei && h.approved && day(h.incident) >= yearStart && day(h.incident) < yearStart + 365).length;
+  if (used >= plan.maxClaimsPerYear) reasons.push(`claim limit of ${plan.maxClaimsPerYear} per plan year reached`);
+  if (reasons.length) return { ok: false, reasons };
+  const deductible = plan.deductibles[Math.min(used, plan.deductibles.length - 1)];
+  return { ok: true, reasons: [], claimNumberInYear: used + 1, deductible };
+}
+
+
+var IMEI='490154203237518',PLANS={};PLANS[IMEI]={name:'Accidental and Liquid Damage, 12 months',purchase:'2026-06-01',waitingDays:15,termMonths:12,covers:['accidental','liquid'],maxClaimsPerYear:2,deductibles:[999,1999],reportWithinDays:30};
+var H=[];
+function show(){document.getElementById('clH').textContent=H.length?H.map(function(h){return h.incident+' ('+h.type+')'}).join(', '):'none'}
+document.getElementById('clGo').onclick=function(){var cl={imei:document.getElementById('clI').value.trim(),type:document.getElementById('clT').value,incident:document.getElementById('clD').value};var r=checkClaim(cl,PLANS,H,'2026-12-21');var o=document.getElementById('clOut');
+if(r.ok){H.push({imei:cl.imei,incident:cl.incident,type:cl.type,approved:true});o.textContent='Approved: claim '+r.claimNumberInYear+' this plan year, deductible Rs '+r.deductible.toLocaleString('en-IN')+'.'}else o.textContent='Not eligible: '+r.reasons.join('; ')+'.';show()};
+document.getElementById('clR').onclick=function(){H=[];show();document.getElementById('clOut').textContent='History cleared.'};show();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full Stack Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software and AI engineer in Mumbai. Each card is from my own work, mapped to your post.</p><div class="cards"><div class="card"><h3>Backend services</h3><p>FastAPI and Flask services and Node.js; REST APIs over PostgreSQL for client projects at Taiuo Tech.</p></div><div class="card"><h3>Validation before action</h3><p>Photo-quality gates and structured response validation in Taiuo&#x27;s workflows; an independent validator in the NMIMS timetable generator.</p></div><div class="card"><h3>Operations and finance</h3><p>Co-Founder and CFO at Soul Yatri and Head of Operations at Go Shoonya; CFA Institute Investment Foundations Certificate.</p></div><div class="card"><h3>Shipping with tests</h3><p>Every rule on this page has a test; I use Claude Code, Cursor and Copilot daily and review what they write.</p></div><div class="card"><h3>Andheri East, ready now</h3><p>I live in Mumbai and can start immediately on site.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this in front of your service request API?</h2><p>I am open to joining your team in Andheri East, starting immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full Stack Engineer%20at%20Servify">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Servify_Full_Stack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Servify. Colours and type follow <a href="https://servify.com/" rel="noopener nofollow">Servify’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
