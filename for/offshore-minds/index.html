@@ -131,7 +131,7 @@ ok 9 - a trailing slash is not a different page
 # fail 0</code></pre>
 <p class="kicker">Check it after deploy</p><pre><code>node scan.mjs
 # 98 pages, 25 with a canonical on another page, 26 with any problem</code></pre></section>
-<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">See one page before and after.</h2><p>Choose a page, then switch the version. In the second version, edit the title or description and the head updates.</p><div class="demo"><div id="om">
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">See one page before and after.</h2><p>Choose a page, then switch the version. In the second version, edit the title or description and the head updates.</p><div class="demo"><div id="om"><style>li,li *{min-width:0;overflow-wrap:anywhere}</style>
 <p>Pick a page and a version. The first version uses the head tags your server sent me on 22 Dec 2026, with scripts removed for this demo. The second is the same file after renderHead(). You can edit the title and description. Nothing is sent anywhere.</p>
 <p><label>Page <select id="omP"></select></label> <label>Version <select id="omV"><option value="now">As served</option><option value="fix">After renderHead()</option></select></label></p>
 <p><label>Title <input id="omT" style="width:100%;box-sizing:border-box"></label></p>
