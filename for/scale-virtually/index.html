@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A timed-out booking checked on the calendar before the agent says booked or tries again, 7 TypeScript tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="That instruction as working code: an AI receptionist&#x27;s booking step, for the Leep AI implementation role. The fix, and a working demo for the AI Implementation &amp; Client Support Specialist role at Scale Virtually (Leep AI). Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="That instruction as working code: an AI receptionist&#x27;s booking step, for the Leep AI implementation role.">
+<meta property="og:description" content="That instruction as working code: an AI receptionist&#x27;s booking step, for the Leep AI implementation role. The fix, and a working demo for the AI Implementation &amp; Client Support Specialist role at Scale Virtually (Leep AI). Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f3ef;--text:#1f2328;--muted:#5e636b;--line:#e2dfd7;--primary:#1f2328;--onPrimary:#ffffff;--accent:#f5a41f;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/scale-virtually/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/scale-virtually/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A timed-out booking checked on the calendar before the agent says booked or tries again, 7 TypeScript tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="That instruction as working code: an AI receptionist&#x27;s booking step, for the Leep AI implementation role. The fix, and a working demo for the AI Implementation &amp; Client Support Specialist role at Scale Virtually (Leep AI). Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Scale Virtually (Leep AI)</span><span>AI Implementation &amp; Client Support Specialist · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Inspect the actual calendar, CRM or other destination before claiming an outcome is complete or retrying an action.”<cite>— <a href="https://apply.workable.com/scale-virtually/j/83333A6DBE/" rel="noopener nofollow" target="_blank">AI Implementation &amp; Client Support Specialist post, read 22 Dec 2026</a></cite></blockquote>
+<h1>That instruction as working code: an AI receptionist&#x27;s booking step, for the Leep AI implementation role.</h1>
+<p class="lede">A booking request can time out after the calendar has already saved it. An agent that trusts the error either tells the caller it failed or books them twice. I built the step your post describes: read the calendar, act on what is there, and hand over to a person with the evidence when it cannot be read.</p>
+<div class="btns"><a class="btn" href="#demo">Break the calendar</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Job post (Workable)</div><div>Remote, India listed. Turn client requirements into setup, test journeys including unavailable appointments and provider failures, check the real destination before claiming success, support clients. Useful tools: Retell, Twilio, Supabase or PostgreSQL, GitHub, Cloudflare, CRM integrations.</div><a href="https://apply.workable.com/scale-virtually/j/83333A6DBE/" rel="noopener nofollow" target="_blank">https://apply.workable.com/scale-virtually/j/83333A6DBE/</a></li><li><div class="meta">22 Dec 2026 · Retell docs: custom functions</div><div>When a custom function times out the agent receives an error and carries on. Automatic retries (max_retry, off by default) repeat the request, so Retell says to turn them on only if the endpoint is safe to call twice. If a caller interrupts, the request still runs to completion.</div><a href="https://docs.retellai.com/build/single-multi-prompt/custom-function" rel="noopener nofollow" target="_blank">https://docs.retellai.com/build/single-multi-prompt/custom-function</a></li><li><div class="meta">22 Dec 2026 · Retell docs: webhooks</div><div>A webhook with no 2xx reply within 10 seconds is retried up to 3 times, so the same event can arrive more than once.</div><a href="https://docs.retellai.com/features/webhook-overview" rel="noopener nofollow" target="_blank">https://docs.retellai.com/features/webhook-overview</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What the timeout hides.</h2><p>Retell passes the agent an error on a timeout. The error says the reply was late. It does not say whether the appointment was saved, and only the calendar can answer that.</p><p>The step stores the call&#x27;s ID on the appointment. If the same request arrives again, from a retry or a second webhook, it finds its own booking and confirms it.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">What the agent does</th></tr></thead><tbody><tr><td>Timeout, booking was saved</td><td>confirms it; one appointment</td></tr><tr><td>Timeout, nothing saved</td><td>tries once more, then confirms from the calendar</td></tr><tr><td>Slot held by someone else</td><td>writes nothing, offers up to three free times</td></tr><tr><td>Same call sent twice</td><td>finds the first booking, books once</td></tr><tr><td>Calendar cannot be read</td><td>writes nothing, hands a person the steps tried</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">booking.ts: bookSafely().</h2><p>bookSafely() works with any calendar that can create and list appointments. It returns confirmed, taken or handoff, with a log of each step that can go into the client&#x27;s record.</p><p>TypeScript, 7 node:test cases against a simulated calendar. One limit: two callers taking the same slot in the same instant still needs a rule in the calendar itself, because this step reads and then writes.</p>
+<pre><code>// Booking step for an AI receptionist: check the calendar before saying &quot;booked&quot; and before retrying.
+//
+// A calendar API that times out may still have saved the appointment. Telling the caller it failed
+// loses the booking; sending it again can book it twice. bookSafely() tries once, and on any
+// unclear result it reads the calendar and acts on what is there:
+//   confirmed  the appointment is on the calendar (only now may the agent say &quot;booked&quot;)
+//   taken      somebody else holds the slot, so the agent offers `alternatives`
+//   handoff    the calendar cannot be read, so a person gets a note with every step tried
+// `ref` identifies the call. It is stored on the appointment, so a repeated request is recognised.
+
+export type Appointment = { ref: string; name: string; start: string };
+export type Calendar = {
+  create(a: Appointment): Promise&lt;void&gt;;
+  list(day: string): Promise&lt;Appointment[]&gt;;
+};
+export type Outcome =
+  | { status: &#x27;confirmed&#x27;; appointment: Appointment; log: string[] }
+  | { status: &#x27;taken&#x27;; alternatives: string[]; log: string[] }
+  | { status: &#x27;handoff&#x27;; note: string; log: string[] };
+
+export async function bookSafely(cal: Calendar, want: Appointment, openSlots: string[], maxTries = 2): Promise&lt;Outcome&gt; {
+  const log: string[] = [];
+  const read = async () =&gt; {
+    try {
+      const day = await cal.list(want.start.slice(0, 10));
+      log.push(`read calendar: ${day.length} appointment(s) that day`);
+      return day;
+    } catch (e) {
+      log.push(`calendar read failed: ${(e as Error).message}`);
+      return null;
+    }
+  };
+  const judge = (day: Appointment[]): Outcome | null =&gt; {
+    const mine = day.find((a) =&gt; a.ref === want.ref);
+    if (mine) return { status: &#x27;confirmed&#x27;, appointment: mine, log };
+    if (day.some((a) =&gt; a.start === want.start)) {
+      const busy = new Set(day.map((a) =&gt; a.start));
+      return { status: &#x27;taken&#x27;, alternatives: openSlots.filter((s) =&gt; s !== want.start &amp;&amp; !busy.has(s)).slice(0, 3), log };
+    }
+    return null;
+  };
+
+  for (let i = 1; i &lt;= maxTries; i++) {
+    const before = await read();
+    if (!before) break; // cannot see the calendar, so do not write to it
+    const known = judge(before);
+    if (known) return known;
+    try {
+      await cal.create(want);
+      log.push(`create, try ${i}: accepted`);
+    } catch (e) {
+      log.push(`create, try ${i}: ${(e as Error).message}`);
+    }
+    const after = await read();
+    if (!after) break;
+    const seen = judge(after);
+    if (seen) return seen;
+  }
+  return { status: &#x27;handoff&#x27;, note: `Not confirmed for ${want.name}, ${want.start}. Check the calendar by hand, then call back.`, log };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (node --test booking.test.ts), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test booking.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break the calendar and listen to the agent.</h2><p>Start with &#x27;times out, but the booking was saved&#x27;, then try the others.</p><div class="demo"><div id="sv">
+<p>Dana calls to book 12 January, 10:00. Choose what the calendar API does, and compare an agent that trusts the API's answer with one that reads the calendar. The calendar is simulated in this page.</p>
+<p><label>The calendar API <select id="svM"><option value="late">times out, but the booking was saved</option><option value="lost">times out, nothing was saved</option><option value="taken">slot already taken by someone else</option><option value="ok">works normally</option><option value="down">cannot be read at all</option></select></label></p>
+<div style="display:flex;flex-wrap:wrap;gap:1em"><div style="flex:1 1 240px;border:1px solid var(--line);border-radius:10px;padding:.8em"><b>Trusts the API answer, retries on error</b><div id="svA"></div></div><div style="flex:1 1 240px;border:1px solid var(--line);border-radius:10px;padding:.8em"><b>Reads the calendar first</b><div id="svB"></div></div></div>
+</div>
+<script>
+(function(){
+const WANT={ref:'call-771',name:'Dana',start:'10:00'},SLOTS=['09:00','10:00','11:00','14:00'];
+function cal(mode){const rows=mode==='taken'?[{ref:'x',name:'Lee',start:'10:00'}]:[];let n=0;return{rows,create(a){n++;const m=n===1?mode:'ok';if(mode==='down'||m==='lost')throw Error('timeout');if(m==='late'){rows.push(a);throw Error('timeout')}rows.push(a)},list(){if(mode==='down')throw Error('503');return rows}}}
+function naive(c){const log=[];let ok=false;for(let i=1;i<=2&&!ok;i++){try{c.create(WANT);log.push('create, try '+i+': accepted');ok=true}catch(e){log.push('create, try '+i+': '+e.message)}}return{say:ok?'"You are booked for 10:00."':'"Sorry, something went wrong."',log}}
+function safe(c){const log=[];const read=()=>{try{const d=c.list();log.push('read calendar: '+d.length+' appointment(s)');return d}catch(e){log.push('calendar read failed: '+e.message);return null}};
+const judge=d=>{const mine=d.find(a=>a.ref===WANT.ref);if(mine)return'"You are booked for 10:00."';if(d.some(a=>a.start===WANT.start)){const b=new Set(d.map(a=>a.start));return'"10:00 is taken. I have '+SLOTS.filter(s=>!b.has(s)).join(', ')+'."'}return null};
+for(let i=1;i<=2;i++){const b=read();if(!b)break;const k=judge(b);if(k)return{say:k,log};try{c.create(WANT);log.push('create, try '+i+': accepted')}catch(e){log.push('create, try '+i+': '+e.message)}const a=read();if(!a)break;const s=judge(a);if(s)return{say:s,log}}
+return{say:'"I will have someone confirm this with you." Note sent to a person.',log}}
+function show(id,c,r){const at=c.rows.filter(a=>a.start==='10:00');const bad=at.length>1;document.getElementById(id).innerHTML='<p>'+r.say+'</p><p>On the calendar at 10:00: <b'+(bad?' style="color:#b42318"':'')+'>'+(at.map(a=>a.name).join(' and ')||'nobody')+(bad?' (double booked)':'')+'</b></p><small>'+r.log.join('<br>')+'</small>'}
+function run(){const m=document.getElementById('svM').value;const a=cal(m),b=cal(m);show('svA',a,naive(a));show('svB',b,safe(b))}
+document.getElementById('svM').addEventListener('change',run);run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Implementation &amp; Client Support Specialist · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who works with clients.</p><div class="cards"><div class="card"><h3>AI agents with approvals</h3><p>Human Graph runs voice agents with Ollama and Playwright, and an action waits for approval before it goes through.</p></div><div class="card"><h3>Voice</h3><p>At Soul Yatri I built local voice prototypes with interruption handling, turn detection and memory, in English, Hindi and Gujarati.</p></div><div class="card"><h3>US client projects</h3><p>At Taiuo Tech I built workflows on FastAPI, Next.js and Expo / React Native for US clients, with response validation.</p></div><div class="card"><h3>Operations</h3><p>I was Head of Operations at Go Shoonya and run finance and operations as co-founder of Soul Yatri, so owners, dates and follow-up are familiar work.</p></div><div class="card"><h3>What I have not used</h3><p>Retell and Twilio in production. I read Retell&#x27;s docs for this page, and I build with FastAPI, Node.js, PostgreSQL and Git.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want me to run your fictional client setup as a first test?</h2><p>Full-time, part-time, or the assessment you describe in the post.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Implementation &amp; Client Support Specialist%20at%20Scale Virtually (Leep AI)">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Scale_Virtually_AI_Implementation_and_Client_Support_Specialist.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Scale Virtually (Leep AI). Colours and type follow <a href="https://apply.workable.com/scale-virtually/" rel="noopener nofollow">Scale Virtually (Leep AI)’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
