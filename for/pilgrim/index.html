@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your association files are empty: Universal Links and App Links, URL-to-screen routing, 6 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Making discoverpilgrim.com links open the Pilgrim app, built for the React Native App Developer role. The fix, and a working demo for the React Native App Developer role at Pilgrim. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Making discoverpilgrim.com links open the Pilgrim app, built for the React Native App Developer role.">
+<meta property="og:description" content="Making discoverpilgrim.com links open the Pilgrim app, built for the React Native App Developer role. The fix, and a working demo for the React Native App Developer role at Pilgrim. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f3ef;--text:#303030;--muted:#6b6b6b;--line:#e3ded6;--primary:#303030;--onPrimary:#ffffff;--accent:#b08a5a;--radius:8px;--display:'Playfair Display';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/pilgrim/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/pilgrim/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Your association files are empty: Universal Links and App Links, URL-to-screen routing, 6 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Making discoverpilgrim.com links open the Pilgrim app, built for the React Native App Developer role. The fix, and a working demo for the React Native App Developer role at Pilgrim. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Pilgrim</span><span>React Native App Developer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Implement push notifications, deep links, and analytics tools.”<cite>— <a href="https://www.linkedin.com/jobs/view/4502889476/" rel="noopener nofollow" target="_blank">Pilgrim, React Native App Developer post, read 22 Dec 2026</a></cite></blockquote>
+<h1>Making discoverpilgrim.com links open the Pilgrim app, built for the React Native App Developer role.</h1>
+<p class="lede">Deep links are in the role, so I checked them first. discoverpilgrim.com serves both association files, but they are empty, so a product link shared on WhatsApp or in an email opens the browser even when the Pilgrim app is installed. I built the routing and the files that fix it.</p>
+<div class="btns"><a class="btn" href="#demo">Route a link</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · React Native App Developer post (LinkedIn)</div><div>Mumbai, full time, 2-5 years. React Native for Android and iOS; REST/GraphQL APIs and SDKs; push notifications, deep links and analytics; Firebase, Crashlytics, Sentry; Play Store and App Store releases; D2C experience preferred.</div><a href="https://www.linkedin.com/jobs/view/4502889476/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4502889476/</a></li><li><div class="meta">22 Dec 2026 · Association files on discoverpilgrim.com</div><div>https://discoverpilgrim.com/.well-known/apple-app-site-association returns {&quot;applinks&quot;:{&quot;apps&quot;:[],&quot;details&quot;:[]}, ...} and /.well-known/assetlinks.json returns [], while the apps exist: com.discoverpilgrim on Google Play and Pilgrim India (id1663450529) on the App Store.</div><a href="https://discoverpilgrim.com/.well-known/apple-app-site-association" rel="noopener nofollow" target="_blank">https://discoverpilgrim.com/.well-known/apple-app-site-association</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why a shared product link opens the browser.</h2><p>iOS opens a link in an app only if the domain&#x27;s apple-app-site-association lists that app&#x27;s ID and paths; Android needs assetlinks.json with the package name and signing certificate fingerprint. Both of Pilgrim&#x27;s files are present but empty, so every /products/ link from WhatsApp, email or Instagram goes to the website, even for people with the app.</p><p>Fixing it is three pieces: the two files (Shopify can serve them through an app proxy or theme route), the associated-domains and intent-filter entries in the app, and a React Navigation linking config that maps the same paths to screens.</p><div class="tablewrap"><table><thead><tr><th scope="col">Link</th><th scope="col">What should happen</th></tr></thead><tbody><tr><td>/products/vitamin-c-serum?utm_source=whatsapp</td><td>Product screen, handle and UTM kept</td></tr><tr><td>/collections/hair-care</td><td>Collection screen</td></tr><tr><td>/blogs/news/...</td><td>not in the app: open the web</td></tr><tr><td>Today&#x27;s AASA file</td><td>applinks.details empty</td></tr><tr><td>Today&#x27;s assetlinks.json</td><td>empty array</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">deeplinks.js: matchUrl(), buildAASA(), buildAssetLinks() and the audits.</h2><p>matchUrl() maps a store URL to a screen with its params (same patterns as the React Navigation linking config); buildAASA() and buildAssetLinks() write the two files from the same route list; auditAASA() and auditAssetLinks() check the live files, and two of the tests run against the copies fetched today.</p><p>Plain JavaScript, 6 node:test cases. The Team ID and SHA-256 fingerprint come from Pilgrim&#x27;s Apple and Play consoles.</p>
+<pre><code>// Deep links for a Shopify D2C store with a React Native app.
+//
+// routes: [{ pattern: &#x27;/products/:handle&#x27;, screen: &#x27;Product&#x27; }, ...] in the order React
+// Navigation&#x27;s linking config would match them.
+// matchUrl(url, routes) -&gt; { screen, params } or null (falls back to the website).
+// buildAASA(appIds, routes) -&gt; the apple-app-site-association JSON for iOS Universal Links.
+// buildAssetLinks(pkg, sha256s) -&gt; assetlinks.json for Android App Links.
+// auditAASA(json, appId) / auditAssetLinks(json, pkg) -&gt; problems that stop links opening the app.
+&#x27;use strict&#x27;;
+
+function toRegex(pattern) {
+  const keys = [];
+  const re = pattern.replace(/\/:([a-zA-Z_]+)/g, (_, k) =&gt; { keys.push(k); return &#x27;/([^/?#]+)&#x27;; }).replace(/\*/g, &#x27;.*&#x27;);
+  return { re: new RegExp(`^${re}/?$`), keys };
+}
+
+function matchUrl(url, routes) {
+  const u = new URL(url);
+  for (const r of routes) {
+    const { re, keys } = toRegex(r.pattern);
+    const m = u.pathname.match(re);
+    if (m) {
+      const params = Object.fromEntries(keys.map((k, i) =&gt; [k, decodeURIComponent(m[i + 1])]));
+      for (const [k, v] of u.searchParams) params[k] = v; // keep utm_* and variant ids
+      return { screen: r.screen, params };
+    }
+  }
+  return null;
+}
+
+function buildAASA(appIds, routes) {
+  const components = routes.map((r) =&gt; ({ &#x27;/&#x27;: r.pattern.replace(/\/:[a-zA-Z_]+/g, &#x27;/*&#x27;) }));
+  return { applinks: { details: [{ appIDs: appIds, components }] }, webcredentials: { apps: appIds } };
+}
+
+function buildAssetLinks(pkg, sha256s) {
+  return [{ relation: [&#x27;delegate_permission/common.handle_all_urls&#x27;], target: { namespace: &#x27;android_app&#x27;, package_name: pkg, sha256_cert_fingerprints: sha256s } }];
+}
+
+function auditAASA(json, appId) {
+  const p = [];
+  const details = json?.applinks?.details || [];
+  if (!details.length) p.push(&#x27;applinks.details is empty: no iOS Universal Links&#x27;);
+  else if (!details.some((d) =&gt; (d.appIDs || [d.appID]).includes(appId))) p.push(`${appId} not listed in applinks`);
+  return p;
+}
+
+function auditAssetLinks(json, pkg) {
+  const p = [];
+  if (!Array.isArray(json) || !json.length) p.push(&#x27;assetlinks.json is empty: no Android App Links&#x27;);
+  else if (!json.some((s) =&gt; s?.target?.package_name === pkg)) p.push(`${pkg} not listed in assetlinks.json`);
+  return p;
+}
+
+module.exports = { matchUrl, buildAASA, buildAssetLinks, auditAASA, auditAssetLinks };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (node --test deeplinks.test.js), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test deeplinks.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Route a Pilgrim link.</h2><p>Try /collections/hair-care, /cart or a /blogs/ link.</p><div class="demo"><div id="pg">
+<p>Paste any discoverpilgrim.com link to see which app screen it should open, and the association files that would make iOS and Android open the app instead of the browser. The "today" files are the ones served on 22 Dec 2026. Nothing is sent anywhere.</p>
+<p><input id="pgU" style="width:100%" value="https://discoverpilgrim.com/products/vitamin-c-serum?utm_source=whatsapp&variant=42"></p>
+<p id="pgM"></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1em">
+<div><b>Today</b><pre id="pgT" style="white-space:pre-wrap;font-size:.8em"></pre></div>
+<div><b>Proposed apple-app-site-association</b><pre id="pgA" style="white-space:pre-wrap;font-size:.8em"></pre></div></div>
+</div>
+<script>
+(function(){
+
+
+function toRegex(pattern) {
+  const keys = [];
+  const re = pattern.replace(/\/:([a-zA-Z_]+)/g, (_, k) => { keys.push(k); return '/([^/?#]+)'; }).replace(/\*/g, '.*');
+  return { re: new RegExp(`^${re}/?$`), keys };
+}
+
+function matchUrl(url, routes) {
+  const u = new URL(url);
+  for (const r of routes) {
+    const { re, keys } = toRegex(r.pattern);
+    const m = u.pathname.match(re);
+    if (m) {
+      const params = Object.fromEntries(keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
+      for (const [k, v] of u.searchParams) params[k] = v; // keep utm_* and variant ids
+      return { screen: r.screen, params };
+    }
+  }
+  return null;
+}
+
+function buildAASA(appIds, routes) {
+  const components = routes.map((r) => ({ '/': r.pattern.replace(/\/:[a-zA-Z_]+/g, '/*') }));
+  return { applinks: { details: [{ appIDs: appIds, components }] }, webcredentials: { apps: appIds } };
+}
+
+function buildAssetLinks(pkg, sha256s) {
+  return [{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: pkg, sha256_cert_fingerprints: sha256s } }];
+}
+
+function auditAASA(json, appId) {
+  const p = [];
+  const details = json?.applinks?.details || [];
+  if (!details.length) p.push('applinks.details is empty: no iOS Universal Links');
+  else if (!details.some((d) => (d.appIDs || [d.appID]).includes(appId))) p.push(`${appId} not listed in applinks`);
+  return p;
+}
+
+function auditAssetLinks(json, pkg) {
+  const p = [];
+  if (!Array.isArray(json) || !json.length) p.push('assetlinks.json is empty: no Android App Links');
+  else if (!json.some((s) => s?.target?.package_name === pkg)) p.push(`${pkg} not listed in assetlinks.json`);
+  return p;
+}
+
+
+
+const ROUTES=[{pattern:'/products/:handle',screen:'Product'},{pattern:'/collections/:handle',screen:'Collection'},{pattern:'/pages/app-homepage',screen:'Home'},{pattern:'/cart',screen:'Cart'}];
+const TODAY_AASA={applinks:{apps:[],details:[]},webcredentials:{apps:[]},appclips:{apps:[]}},TODAY_AL=[];
+const IOS='TEAMID.com.discoverpilgrim',PKG='com.discoverpilgrim';
+document.getElementById('pgT').textContent=JSON.stringify(TODAY_AASA)+'\n'+JSON.stringify(TODAY_AL)+'\n\n'+auditAASA(TODAY_AASA,IOS).concat(auditAssetLinks(TODAY_AL,PKG)).join('\n');
+document.getElementById('pgA').textContent=JSON.stringify(buildAASA([IOS],ROUTES),null,1);
+function run(){let m;try{m=matchUrl(document.getElementById('pgU').value,ROUTES)}catch(e){m='bad'}
+document.getElementById('pgM').innerHTML=m==='bad'?'Not a valid URL.':m?'Opens <b>'+m.screen+'</b> with '+JSON.stringify(m.params):'No app screen: opens the website.'}
+document.getElementById('pgU').addEventListener('input',run);run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">React Native App Developer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Expo / React Native</h3><p>At Taiuo Tech I built skin-analysis workflows on FastAPI, Next.js and Expo / React Native for US clients, with photo-quality gates and response validation.</p></div><div class="card"><h3>TypeScript and APIs</h3><p>I work in Python, TypeScript and JavaScript with React and Next.js, and build the backends my apps call.</p></div><div class="card"><h3>On-device and voice</h3><p>Soul Yatri Voice is on-device speech-to-speech in English, Hindi and Gujarati, built on MLX.</p></div><div class="card"><h3>D2C side</h3><p>As co-founder of Soul Yatri I run growth and social content, so app links that land on the right screen matter to me as a marketer too.</p></div><div class="card"><h3>In Mumbai, ready now</h3><p>I live in Mumbai and can join immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want me to ship the linking config and both files as a trial?</h2><p>Full-time, internship or a paid trial, whichever suits Pilgrim.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=React Native App Developer%20at%20Pilgrim">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Pilgrim_React_Native_App_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Pilgrim. Colours and type follow <a href="https://discoverpilgrim.com/ (#303030, #A9A9A9)" rel="noopener nofollow">Pilgrim’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
