@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e2e replay cache: dates in 23 locales, 7 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A Hindi date on the page makes the replay fail the next day. The fix, and a working demo for the Software Engineer role at e2e. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141414">
+<meta property="og:title" content="A Hindi date on the page makes the replay fail the next day.">
+<meta property="og:description" content="A Hindi date on the page makes the replay fail the next day. The fix, and a working demo for the Software Engineer role at e2e. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#141414;--surface:#1c1c1c;--text:#f7f7f7;--muted:#c8c8c8;--line:#333333;--primary:#1a5fff;--onPrimary:#ffffff;--accent:#8fb0ff;--radius:0px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:500;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/e2e/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/e2e/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="e2e replay cache: dates in 23 locales, 7 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A Hindi date on the page makes the replay fail the next day. The fix, and a working demo for the Software Engineer role at e2e. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → e2e</span><span>Software Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“and the cache that replays verified steps without calling the model.”<cite>— <a href="https://e2e.com/careers/software-engineer" rel="noopener nofollow" target="_blank">e2e, software engineer post, read 22 Dec 2026</a></cite></blockquote>
+<h1>A Hindi date on the page makes the replay fail the next day.</h1>
+<p class="lede">Issue 1817 reports this for Japanese, and open PR 3545 covers Japanese, Chinese, Korean and numeric dates. I ran describeDelta and deltaMismatch from main (7ecfd6d) on 22 Dec 2026 across 23 locales. Dates in Hindi, Marathi, Gujarati, Arabic, Spanish, Polish and others are still saved as anchors. I wrote and tested a small addition that covers them.</p>
+<div class="btns"><a class="btn" href="#demo">Try a language</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Issue 1817, open</div><div>A Japanese date is recorded in endAnchors, so the strict replay fails the next day.</div><a href="https://github.com/e2e-inc/e2e/issues/1817" rel="noopener nofollow" target="_blank">https://github.com/e2e-inc/e2e/issues/1817</a></li><li><div class="meta">22 Dec 2026 · PR 3545, open</div><div>Adds numeric, Japanese, Chinese and Korean patterns. Month names in other languages and non-ASCII digits are not in it.</div><a href="https://github.com/e2e-inc/e2e/pull/3545" rel="noopener nofollow" target="_blank">https://github.com/e2e-inc/e2e/pull/3545</a></li><li><div class="meta">22 Dec 2026 · Your docs in Hindi</div><div>e2e has Hindi documentation, so teams testing Hindi apps are readers you already write for.</div><a href="https://e2e.com/docs/hi" rel="noopener nofollow" target="_blank">https://e2e.com/docs/hi</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What describeDelta saved as an anchor, 23 locales by 4 formats.</h2><p>Each cell is one date or time printed by Intl.DateTimeFormat (long, short, numeric, clock) for the same moment. I ran your source files directly with Node 22, with no browser or model involved. For the second row I applied the patterns from PR 3545 by hand, because the patch did not apply cleanly to main.</p><div class="tablewrap"><table><thead><tr><th scope="col">Code</th><th scope="col">Pinned as an anchor</th><th scope="col">Hindi, replayed the next day</th></tr></thead><tbody><tr><td>main, 7ecfd6d</td><td>68 of 92</td><td>missing &quot;21 दिसंबर 2026&quot;</td></tr><tr><td>main with PR 3545 patterns</td><td>48 of 92</td><td>missing &quot;21 दिसंबर 2026&quot;</td></tr><tr><td>plus localized-dates.ts</td><td>0 of 92</td><td>ok</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">localized-dates.ts: three patterns for VOLATILE_TEXT.</h2><p>Month names come from Intl at load time, so there is no word list to maintain by hand. \p{Nd} reads digits in any script, and letter lookarounds replace \b, which only knows ASCII letters. An abbreviated month also needs a year, so labels like &quot;5 lip&quot; or &quot;1 set&quot; stay stable.</p><p>One known cost: a full month name that is also a word can match, so &quot;3 mars bars&quot; is read as a French date. Your &quot;3月&quot;, version and IP address cases from PR 3545 still stay stable.</p>
+<pre><code>// Dates and clock times as Intl prints them in any locale, for replay anchors that must not pin a day.
+
+const LOCALES = [&#x27;hi&#x27;, &#x27;mr&#x27;, &#x27;gu&#x27;, &#x27;bn&#x27;, &#x27;bn-IN&#x27;, &#x27;ta&#x27;, &#x27;te&#x27;, &#x27;kn&#x27;, &#x27;ml&#x27;, &#x27;pa&#x27;, &#x27;ne&#x27;, &#x27;ur&#x27;, &#x27;ar&#x27;, &#x27;fa&#x27;, &#x27;th&#x27;, &#x27;fr&#x27;, &#x27;es&#x27;, &#x27;pt&#x27;, &#x27;it&#x27;, &#x27;de&#x27;, &#x27;nl&#x27;, &#x27;pl&#x27;, &#x27;ru&#x27;, &#x27;uk&#x27;, &#x27;tr&#x27;, &#x27;id&#x27;, &#x27;vi&#x27;];
+
+function monthNames(style: &#x27;long&#x27; | &#x27;short&#x27;): string {
+  const names = new Set&lt;string&gt;();
+  for (const locale of LOCALES) {
+    const format = new Intl.DateTimeFormat(locale, { day: &#x27;numeric&#x27;, month: style, year: &#x27;numeric&#x27;, timeZone: &#x27;UTC&#x27; });
+    // Every 15 days for two years reaches each month of the Gregorian and the Persian calendar.
+    for (let day = 0; day &lt; 730; day += 15) {
+      const month = format.formatToParts(Date.UTC(2026, 0, 1 + day)).find((part) =&gt; part.type === &#x27;month&#x27;)?.value;
+      if (month !== undefined &amp;&amp; /\p{L}/u.test(month)) names.add(month.replace(/\.$/, &#x27;&#x27;));
+    }
+  }
+  return [...names].sort((a, b) =&gt; b.length - a.length).map((name) =&gt; name.replace(/[.*+?^${}()|[\]\\]/g, &#x27;\\$&amp;&#x27;)).join(&#x27;|&#x27;);
+}
+
+const START = String.raw`(?&lt;![\p{L}\p{M}\p{N}])`;
+const END = String.raw`(?![\p{L}\p{M}\p{N}])`;
+const DAY = String.raw`\p{Nd}{1,2}`;
+const YEAR = String.raw`\p{Nd}{4}`;
+const GAP = String.raw`[\s.,،]*(?:\s(?:de|del|tháng)\s+)?`;
+const LONG = `(?:${monthNames(&#x27;long&#x27;)})`;
+const SHORT = `(?:${monthNames(&#x27;short&#x27;)})`;
+
+/** A full month name beside a day; an abbreviation (&quot;5 lip&quot;, &quot;1 set&quot;) also needs a year, so plain words stay stable. */
+export const LOCALIZED_DATE = new RegExp(
+  [`${START}${DAY}${GAP}${LONG}${END}`, `${START}${DAY}${GAP}${SHORT}${GAP}${YEAR}${END}`, `${START}${YEAR}${GAP}(?:${LONG}|${SHORT})${GAP}${DAY}${END}`, `${START}(?:${LONG}|${SHORT})${GAP}${DAY}${GAP}${YEAR}${END}`].join(&#x27;|&#x27;),
+  &#x27;iu&#x27;,
+);
+
+/** A numeric date in any decimal digits, with the direction marks Arabic puts beside its slashes. */
+export const LOCALIZED_NUMERIC_DATE =
+  /(?&lt;![\p{L}\p{N}.])(?:\p{Nd}{1,2}\u200f?([./-])\p{Nd}{1,2}\u200f?\1\p{Nd}{4}|\p{Nd}{4}([./-])\p{Nd}{1,2}\2\p{Nd}{1,2})(?![\p{L}\p{N}]|\.\p{N})/u;
+
+/** A clock time in any decimal digits. */
+export const LOCALIZED_CLOCK_TIME = /(?&lt;!\p{N})\p{Nd}{1,2}:\p{Nd}{2}(?!\p{N})/u;
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test localized-dates.test.ts
+ok 1 - long dates in 20 locales, every month of 2026
+ok 2 - short dates in 20 locales, every month of 2026
+ok 3 - numeric dates in 20 locales, every month of 2026
+ok 4 - clock times in native digits
+ok 5 - a date inside a sentence
+ok 6 - labels that are not dates stay stable
+ok 7 - a long page of text is checked quickly
+# tests 7
+# pass 7
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;import(&#x27;./localized-dates.ts&#x27;).then(m =&gt; console.log(m.LOCALIZED_DATE.test(&#x27;21 दिसंबर 2026&#x27;)))&quot;
+# true</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Record today, replay tomorrow.</h2><p>Start with Hindi, then try Japanese to see PR 3545 work, and Arabic to see native digits. Type your own label to check that it stays stable.</p><div class="demo"><div id="ld">
+<p>Pick a language. The page shows today's and tomorrow's date as Intl prints them, then asks each set of patterns whether that text may be saved as an anchor. Nothing is sent anywhere.</p>
+<p><label>Language <select id="ldL"></select></label> <label>Format <select id="ldF"><option value="long">long</option><option value="short">short</option><option value="numeric">numeric</option></select></label></p>
+<p><label>Or type any text <input id="ldT" placeholder="ऑर्डर 21 दिसंबर को मिलेगा"></label></p>
+<p style="font-size:20px" id="ldD"></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Patterns</th><th>Saved as an anchor?</th><th>Replay tomorrow</th></tr></thead><tbody id="ldB" aria-live="polite"></tbody></table></div>
+<script>
+(function(){
+// Dates and clock times as Intl prints them in any locale, for replay anchors that must not pin a day.
+
+const LOCALES = ['hi', 'mr', 'gu', 'bn', 'bn-IN', 'ta', 'te', 'kn', 'ml', 'pa', 'ne', 'ur', 'ar', 'fa', 'th', 'fr', 'es', 'pt', 'it', 'de', 'nl', 'pl', 'ru', 'uk', 'tr', 'id', 'vi'];
+
+function monthNames(style                  )         {
+  const names = new Set        ();
+  for (const locale of LOCALES) {
+    const format = new Intl.DateTimeFormat(locale, { day: 'numeric', month: style, year: 'numeric', timeZone: 'UTC' });
+    // Every 15 days for two years reaches each month of the Gregorian and the Persian calendar.
+    for (let day = 0; day < 730; day += 15) {
+      const month = format.formatToParts(Date.UTC(2026, 0, 1 + day)).find((part) => part.type === 'month')?.value;
+      if (month !== undefined && /\p{L}/u.test(month)) names.add(month.replace(/\.$/, ''));
+    }
+  }
+  return [...names].sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+}
+
+const START = String.raw`(?<![\p{L}\p{M}\p{N}])`;
+const END = String.raw`(?![\p{L}\p{M}\p{N}])`;
+const DAY = String.raw`\p{Nd}{1,2}`;
+const YEAR = String.raw`\p{Nd}{4}`;
+const GAP = String.raw`[\s.,،]*(?:\s(?:de|del|tháng)\s+)?`;
+const LONG = `(?:${monthNames('long')})`;
+const SHORT = `(?:${monthNames('short')})`;
+
+/** A full month name beside a day; an abbreviation ("5 lip", "1 set") also needs a year, so plain words stay stable. */
+const LOCALIZED_DATE = new RegExp(
+  [`${START}${DAY}${GAP}${LONG}${END}`, `${START}${DAY}${GAP}${SHORT}${GAP}${YEAR}${END}`, `${START}${YEAR}${GAP}(?:${LONG}|${SHORT})${GAP}${DAY}${END}`, `${START}(?:${LONG}|${SHORT})${GAP}${DAY}${GAP}${YEAR}${END}`].join('|'),
+  'iu',
+);
+
+/** A numeric date in any decimal digits, with the direction marks Arabic puts beside its slashes. */
+const LOCALIZED_NUMERIC_DATE =
+  /(?<![\p{L}\p{N}.])(?:\p{Nd}{1,2}\u200f?([./-])\p{Nd}{1,2}\u200f?\1\p{Nd}{4}|\p{Nd}{4}([./-])\p{Nd}{1,2}\2\p{Nd}{1,2})(?![\p{L}\p{N}]|\.\p{N})/u;
+
+/** A clock time in any decimal digits. */
+const LOCALIZED_CLOCK_TIME = /(?<!\p{N})\p{Nd}{1,2}:\p{Nd}{2}(?!\p{N})/u;
+
+var MON='(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
+function en(day){return [new RegExp('\\b'+MON+'\\s+'+day+'(?:,?\\s+\\d{4})?\\b','i'),new RegExp('\\b'+day+'\\s+'+MON+'(?:,?\\s+\\d{4})?\\b','i'),/\b\d{4}-\d{2}-\d{2}\b/,/\b\d{1,2}:\d{2}(?::\d{2})?(?=\b|[ap]\.?m\b)/i];}
+var MAIN=en('\\d{1,2}(?:st|nd|rd|th)?');
+var PR=en('\\d{1,2}(?:st|nd|rd|th|\\.)?').concat([/(?<!\d\.)(?:\b\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}\b|\b\d{4}\s*[.\/-]\s*\d{1,2}\s*[.\/-]\s*\d{1,2}\b)(?!\.\d)/,/\b(?:\d{4}\s*(?:年|년)\s*)?\d{1,2}\s*(?:月|월)\s*\d{1,2}\s*(?:日|일)/,/\b\d{1,2}\s*(?:時|时|시)\s*\d{1,2}\s*(?:分|분)/]);
+var FIX=PR.concat([LOCALIZED_DATE,LOCALIZED_NUMERIC_DATE,LOCALIZED_CLOCK_TIME]);
+var LANG={'hi-IN':'Hindi','mr-IN':'Marathi','gu-IN':'Gujarati','bn-IN':'Bengali','ta-IN':'Tamil','te-IN':'Telugu','kn-IN':'Kannada','ur-PK':'Urdu','ar-EG':'Arabic','fa-IR':'Persian','th-TH':'Thai','es-ES':'Spanish','pt-BR':'Portuguese','pl-PL':'Polish','ja-JP':'Japanese','en-IN':'English (India)'};
+var $=function(i){return document.getElementById(i)};
+Object.keys(LANG).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=LANG[k];$('ldL').appendChild(o);});
+function print(d){var f=$('ldF').value;var o=f==='numeric'?{day:'2-digit',month:'2-digit',year:'numeric'}:{day:'numeric',month:f,year:'numeric'};return new Intl.DateTimeFormat($('ldL').value,o).format(d);}
+function draw(){
+  var typed=$('ldT').value.trim(),now=new Date(),t=typed||print(now),next=typed?'':print(new Date(now.getTime()+864e5));
+  $('ldD').textContent=typed?'Text: '+t:'Recorded: '+t+'  →  Tomorrow: '+next;
+  $('ldB').replaceChildren();
+  [['main, 21 Dec',MAIN],['with PR 3545',PR],['with localized-dates.ts',FIX]].forEach(function(r){
+    var skip=r[1].some(function(p){return p.test(t)}),tr=document.createElement('tr');
+    [r[0],skip?'No, treated as changing':'Yes, pinned',skip?'Passes':typed?'Fails if the text changes':'Fails: the date moved on'].forEach(function(x){var td=document.createElement('td');td.textContent=x;tr.appendChild(td);});
+    $('ldB').appendChild(tr);});
+}
+['ldL','ldF','ldT'].forEach(function(i){$(i).addEventListener('input',draw)});draw();
+})();
+</script>
+</div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai studying B.Tech Data Science. Each card is my own work, matched to your post.</p><div class="cards"><div class="card"><h3>TypeScript and Node.js</h3><p>TypeScript, Next.js, Node.js and Expo / React Native on client projects at Taiuo Tech, for multiple US clients.</p></div><div class="card"><h3>Agents and Playwright</h3><p>Human Graph: voice agents on local models with Ollama, browser control with Playwright, and an approval step before actions.</p></div><div class="card"><h3>Measuring before shipping</h3><p>LeafScope, a plant-image study I co-wrote: 99.41% on the internal test and 17.51% on outside images. We reported both.</p></div><div class="card"><h3>Many languages</h3><p>Soul Yatri Voice: on-device speech in English, Hindi and Gujarati, with turn detection and interruption handling.</p></div><div class="card"><h3>AI tools, checked</h3><p>I use Claude Code, Cursor and GitHub Copilot daily and verify what they write with tests, as on this page.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this as a pull request?</h2><p>I can turn it into a pull request on top of 3545, and I am open to a paid work trial from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer%20at%20e2e">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_e2e_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with e2e. Colours and type follow <a href="https://e2e.com/" rel="noopener nofollow">e2e’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
