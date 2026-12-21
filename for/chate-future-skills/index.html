@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG triage: what the retriever really returns, evidence recall, chunk dilution and vocabulary gaps, 6 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="My answer to your RAG question, as a tool a learner can run, for the AI Engineer role. The fix, and a working demo for the AI Engineer role at Chate Future Skills. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="My answer to your RAG question, as a tool a learner can run, for the AI Engineer role.">
+<meta property="og:description" content="My answer to your RAG question, as a tool a learner can run, for the AI Engineer role. The fix, and a working demo for the AI Engineer role at Chate Future Skills. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f7fb;--text:#0b1120;--muted:#5b6478;--line:#e3e6ef;--primary:#1a2240;--onPrimary:#f8fafc;--accent:#4f5bd5;--radius:12px;--display:'Sora';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/chate-future-skills/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/chate-future-skills/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RAG triage: what the retriever really returns, evidence recall, chunk dilution and vocabulary gaps, 6 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="My answer to your RAG question, as a tool a learner can run, for the AI Engineer role. The fix, and a working demo for the AI Engineer role at Chate Future Skills. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Chate Future Skills</span><span>AI Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A learner&#x27;s RAG application returns irrelevant responses despite successful document ingestion. How would you investigate and resolve the issue?”<cite>— <a href="https://forms.gle/wbfEXvFjQPLRY7iE7" rel="noopener nofollow" target="_blank">Chate Future Skills, AI Engineer application form, read 21 Dec 2026</a></cite></blockquote>
+<h1>My answer to your RAG question, as a tool a learner can run, for the AI Engineer role.</h1>
+<p class="lede">Your form asks how I would debug a learner&#x27;s RAG app that ingests fine but answers badly. My first step is always the retriever, not the model: does the chunk with the answer come back at all? I built that check as a small lab a learner can run on their own document.</p>
+<div class="btns"><a class="btn" href="#demo">Debug a RAG</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · AI Engineer post (LinkedIn) and application form</div><div>Mumbai, full time, IIP-first. Guide learners on Python, APIs, Git, databases, LLM integration, retrieval and agent workflows; review repositories; build reference implementations, labs and starter repos. The form asks how to debug a RAG app that returns irrelevant answers after successful ingestion.</div><a href="https://www.linkedin.com/jobs/view/4502874418/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4502874418/</a></li><li><div class="meta">21 Dec 2026 · chatefutureskills.com</div><div>sitemap.xml lists three pages: the home page, /ai-essentials and /ai-frontier. None of them mentions an internship, and /iip and /industry-internship-program return 404, although the Industry Internship Program is this role&#x27;s primary focus.</div><a href="https://chatefutureskills.com/sitemap.xml" rel="noopener nofollow" target="_blank">https://chatefutureskills.com/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why &#x27;ingested fine&#x27; still answers badly.</h2><p>Ingestion succeeding only proves the vectors were written. The usual causes are retrieval ones: chunks so large the answer&#x27;s signal is diluted, chunk boundaries that cut the answer in half with no overlap, or a question phrased in words the document never uses. Checking the top-k chunks against the sentence that should come back separates these in a minute.</p><p>The IIP has no page on the site yet; a page with one finished learner project and its repo would make the programme concrete for applicants.</p><div class="tablewrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">What the triage says</th></tr></thead><tbody><tr><td>60-word chunks, 10 overlap</td><td>evidence retrieved at #1: look at the prompt next</td></tr><tr><td>400-word chunks</td><td>chunks dilute scores: try 60 to 120</td></tr><tr><td>88-word chunks, no overlap</td><td>evidence split across chunks: add overlap</td></tr><tr><td>&#x27;money back guarantee&#x27;</td><td>query words not in the document: add synonyms</td></tr><tr><td>Evidence at #3 with top-2</td><td>outside top-k: smaller chunks or hybrid search</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">ragtriage.js: diagnose().</h2><p>diagnose() chunks with overlap, ranks chunks by TF-IDF cosine similarity, checks where the expected evidence lands, and lists query words missing from the document. Swapping TF-IDF for the learner&#x27;s embedding model gives the same checks on their real index.</p><p>Plain JavaScript, 6 node:test cases; written as a lab a learner can run and read.</p>
+<pre><code>// RAG triage for a learner&#x27;s app that &quot;ingests fine but answers irrelevantly&quot;.
+//
+// Most of these failures are retrieval, not generation, so the first step is to look at what the
+// retriever actually returns. diagnose(doc, query, opts) chunks the document (chunkWords, overlap),
+// ranks chunks with TF-IDF cosine similarity, and checks:
+//   - recall: does any of the top-k chunks contain the expected evidence phrase?
+//   - dilution: is the chunk holding the evidence so long that its score is drowned out?
+//   - vocabulary gap: do query terms appear in the document at all (synonyms the index cannot see)?
+// It returns the ranking and a short list of findings, each with the next thing to try.
+&#x27;use strict&#x27;;
+
+const STOP = new Set(&#x27;a an the of to in is are was for on and or with how what why do does i my me it this that by from be as at&#x27;.split(&#x27; &#x27;));
+const words = (s) =&gt; (s.toLowerCase().match(/[a-z0-9]+/g) || []);
+const terms = (s) =&gt; words(s).filter((w) =&gt; !STOP.has(w));
+
+function chunk(doc, size, overlap) {
+  const w = words(doc), out = [], step = Math.max(1, size - overlap);
+  for (let i = 0; i &lt; w.length; i += step) { out.push(w.slice(i, i + size).join(&#x27; &#x27;)); if (i + size &gt;= w.length) break; }
+  return out;
+}
+
+function tfidf(chunks) {
+  const df = new Map(), N = chunks.length;
+  const tfs = chunks.map((c) =&gt; { const m = new Map(); for (const t of terms(c)) m.set(t, (m.get(t) || 0) + 1); for (const t of m.keys()) df.set(t, (df.get(t) || 0) + 1); return m; });
+  const idf = (t) =&gt; Math.log((N + 1) / ((df.get(t) || 0) + 1)) + 1;
+  const vec = (m) =&gt; { const v = new Map(); for (const [t, f] of m) v.set(t, f * idf(t)); return v; };
+  return { vecs: tfs.map(vec), embed: (s) =&gt; { const m = new Map(); for (const t of terms(s)) m.set(t, (m.get(t) || 0) + 1); return vec(m); } };
+}
+
+function cos(a, b) {
+  let d = 0, na = 0, nb = 0;
+  for (const [t, x] of a) { na += x * x; if (b.has(t)) d += x * b.get(t); }
+  for (const x of b.values()) nb += x * x;
+  return na &amp;&amp; nb ? d / Math.sqrt(na * nb) : 0;
+}
+
+function diagnose(doc, query, opts) {
+  const o = { chunkWords: 60, overlap: 10, k: 2, evidence: &#x27;&#x27;, ...opts };
+  const chunks = chunk(doc, o.chunkWords, o.overlap);
+  const { vecs, embed } = tfidf(chunks);
+  const q = embed(query);
+  const ranked = chunks.map((text, i) =&gt; ({ i, text, score: Math.round(cos(q, vecs[i]) * 1000) / 1000 })).sort((a, b) =&gt; b.score - a.score);
+  const findings = [];
+  const ev = words(o.evidence).join(&#x27; &#x27;);
+  const hit = (c) =&gt; ev &amp;&amp; c.text.includes(ev);
+  const pos = ranked.findIndex(hit);
+  if (ev &amp;&amp; pos === -1) findings.push(&#x27;evidence is split across chunks: increase overlap or chunk on headings&#x27;);
+  else if (ev &amp;&amp; pos &gt;= o.k) findings.push(`evidence ranks #${pos + 1}, outside top-${o.k}: smaller chunks or hybrid keyword + vector search`);
+  else if (ev) findings.push(`evidence retrieved at #${pos + 1}: look at the prompt and generation next`);
+  const docTerms = new Set(terms(doc));
+  const missing = [...new Set(terms(query))].filter((t) =&gt; !docTerms.has(t));
+  if (missing.length) findings.push(`query words not in the document: ${missing.join(&#x27;, &#x27;)} (add synonyms or rewrite the query)`);
+  if (o.chunkWords &gt; 150) findings.push(`chunks of ${o.chunkWords} words dilute scores: try 60 to 120`);
+  return { chunks: chunks.length, ranked, findings };
+}
+
+module.exports = { diagnose, chunk, terms };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (node --test ragtriage.test.js), 21 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test ragtriage.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Debug a learner&#x27;s RAG.</h2><p>Set chunk words to 400, or 88 with overlap 0, or ask &#x27;money back guarantee&#x27;.</p><div class="demo"><div id="cf">
+<p>A learner's course FAQ, ingested "successfully". Ask it something, set the chunking, and see what the retriever really returns before blaming the LLM. Nothing is sent anywhere.</p>
+<p><label>Question <input id="cfQ" value="How do I get a refund?" style="width:22em"></label> <label>Evidence that should come back <input id="cfE" value="full refund within 14 days" style="width:16em"></label></p>
+<p><label>Chunk words <input id="cfC" type="number" value="60" style="width:5em"></label> <label>Overlap <input id="cfO" type="number" value="10" style="width:4em"></label> <label>Top-k <input id="cfK" type="number" value="2" style="width:4em"></label></p>
+<div id="cfF"></div><ol id="cfR" style="font-size:.88em"></ol>
+</div>
+<script>
+(function(){
+
+
+const STOP = new Set('a an the of to in is are was for on and or with how what why do does i my me it this that by from be as at'.split(' '));
+const words = (s) => (s.toLowerCase().match(/[a-z0-9]+/g) || []);
+const terms = (s) => words(s).filter((w) => !STOP.has(w));
+
+function chunk(doc, size, overlap) {
+  const w = words(doc), out = [], step = Math.max(1, size - overlap);
+  for (let i = 0; i < w.length; i += step) { out.push(w.slice(i, i + size).join(' ')); if (i + size >= w.length) break; }
+  return out;
+}
+
+function tfidf(chunks) {
+  const df = new Map(), N = chunks.length;
+  const tfs = chunks.map((c) => { const m = new Map(); for (const t of terms(c)) m.set(t, (m.get(t) || 0) + 1); for (const t of m.keys()) df.set(t, (df.get(t) || 0) + 1); return m; });
+  const idf = (t) => Math.log((N + 1) / ((df.get(t) || 0) + 1)) + 1;
+  const vec = (m) => { const v = new Map(); for (const [t, f] of m) v.set(t, f * idf(t)); return v; };
+  return { vecs: tfs.map(vec), embed: (s) => { const m = new Map(); for (const t of terms(s)) m.set(t, (m.get(t) || 0) + 1); return vec(m); } };
+}
+
+function cos(a, b) {
+  let d = 0, na = 0, nb = 0;
+  for (const [t, x] of a) { na += x * x; if (b.has(t)) d += x * b.get(t); }
+  for (const x of b.values()) nb += x * x;
+  return na && nb ? d / Math.sqrt(na * nb) : 0;
+}
+
+function diagnose(doc, query, opts) {
+  const o = { chunkWords: 60, overlap: 10, k: 2, evidence: '', ...opts };
+  const chunks = chunk(doc, o.chunkWords, o.overlap);
+  const { vecs, embed } = tfidf(chunks);
+  const q = embed(query);
+  const ranked = chunks.map((text, i) => ({ i, text, score: Math.round(cos(q, vecs[i]) * 1000) / 1000 })).sort((a, b) => b.score - a.score);
+  const findings = [];
+  const ev = words(o.evidence).join(' ');
+  const hit = (c) => ev && c.text.includes(ev);
+  const pos = ranked.findIndex(hit);
+  if (ev && pos === -1) findings.push('evidence is split across chunks: increase overlap or chunk on headings');
+  else if (ev && pos >= o.k) findings.push(`evidence ranks #${pos + 1}, outside top-${o.k}: smaller chunks or hybrid keyword + vector search`);
+  else if (ev) findings.push(`evidence retrieved at #${pos + 1}: look at the prompt and generation next`);
+  const docTerms = new Set(terms(doc));
+  const missing = [...new Set(terms(query))].filter((t) => !docTerms.has(t));
+  if (missing.length) findings.push(`query words not in the document: ${missing.join(', ')} (add synonyms or rewrite the query)`);
+  if (o.chunkWords > 150) findings.push(`chunks of ${o.chunkWords} words dilute scores: try 60 to 120`);
+  return { chunks: chunks.length, ranked, findings };
+}
+
+
+
+const filler=(n,w)=>Array.from({length:n},(_,i)=>w+(i%7)).join(' ');
+const DOC=[filler(80,'intro'),'Refund policy: learners can request a full refund within 14 days of enrolment by writing to support.',filler(80,'syllabus'),'Certificates are issued after the capstone project is reviewed and approved by a mentor.',filler(80,'faq')].join(' ');
+function run(){const g=id=>document.getElementById(id).value;const r=diagnose(DOC,g('cfQ'),{chunkWords:+g('cfC')||60,overlap:+g('cfO')||0,k:+g('cfK')||2,evidence:g('cfE')});
+document.getElementById('cfF').innerHTML='<p><b>'+r.chunks+' chunks.</b></p><ul>'+r.findings.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+const ev=g('cfE').toLowerCase().match(/[a-z0-9]+/g);const evs=ev?ev.join(' '):'';
+document.getElementById('cfR').innerHTML=r.ranked.slice(0,4).map(c=>'<li><b>'+c.score+'</b> · '+(evs&&c.text.includes(evs)?'<mark>contains evidence</mark> · ':'')+c.text.slice(0,140)+'…</li>').join('')}
+document.getElementById('cf').addEventListener('input',run);run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an AI engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Agents and voice, hands on</h3><p>Human Graph runs voice agents with Ollama and Playwright, with approvals before actions; Soul Yatri Voice is on-device speech-to-speech in English, Hindi and Gujarati.</p></div><div class="card"><h3>RAG and agentic workflows</h3><p>I completed RAG Systems &amp; Agentic Workflows (Board Infinity, Aug 2026) and Prompt Engineering &amp; Programming with OpenAI (Columbia+).</p></div><div class="card"><h3>Client work</h3><p>At Taiuo Tech I built skin-analysis workflows on FastAPI, Next.js and Expo for US clients, with photo-quality gates and response validation.</p></div><div class="card"><h3>Labs with tests</h3><p>Every sample on this site ships with tests, the way a reference implementation for learners should.</p></div><div class="card"><h3>In Mumbai, ready now</h3><p>I live in Mumbai and can join immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this turned into an IIP lab with a starter repo?</h2><p>Full-time, internship or a paid trial, whichever suits CFS.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer%20at%20Chate Future Skills">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Chate_Future_Skills_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with Chate Future Skills. Colours and type follow <a href="https://chatefutureskills.com/assets/styles-DHaHqman.css" rel="noopener nofollow">Chate Future Skills’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
