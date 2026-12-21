@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quick-commerce availability that separates real OOS from failed collection runs, with on-call alerts, 6 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Out of stock, or did the scrape fail? An availability check, built for the Full-Stack &amp; Platform Engineer role. The fix, and a working demo for the Full-Stack &amp; Platform Engineer role at DataFuel. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Out of stock, or did the scrape fail? An availability check, built for the Full-Stack &amp; Platform Engineer role.">
+<meta property="og:description" content="Out of stock, or did the scrape fail? An availability check, built for the Full-Stack &amp; Platform Engineer role. The fix, and a working demo for the Full-Stack &amp; Platform Engineer role at DataFuel. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f8ff;--text:#0f172a;--muted:#5b6475;--line:#e2e8f5;--primary:#287fff;--onPrimary:#ffffff;--accent:#287fff;--radius:12px;--display:'Plus Jakarta Sans';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/datafuel/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/datafuel/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quick-commerce availability that separates real OOS from failed collection runs, with on-call alerts, 6 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Out of stock, or did the scrape fail? An availability check, built for the Full-Stack &amp; Platform Engineer role. The fix, and a working demo for the Full-Stack &amp; Platform Engineer role at DataFuel. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → DataFuel</span><span>Full-Stack &amp; Platform Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Keep our daily catalog and marketplace data collection running and accurate.”<cite>— <a href="https://www.linkedin.com/jobs/view/4502862257/" rel="noopener nofollow" target="_blank">DataFuel, Full-Stack &amp; Platform Engineer post, read 21 Dec 2026</a></cite></blockquote>
+<h1>Out of stock, or did the scrape fail? An availability check, built for the Full-Stack &amp; Platform Engineer role.</h1>
+<p class="lede">When a pincode&#x27;s scrape fails behind a blocked proxy, every SKU there can read as missing, and a brand&#x27;s availability chart drops for a reason that has nothing to do with stock. I wrote the check I would put between the scrapers and the dashboard: failed collection becomes a gap, real out-of-stock is counted, and alerts fire only on two OOS readings in a row.</p>
+<div class="btns"><a class="btn" href="#demo">Break a scrape</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 21 Dec 2026</p><ul class="evidence"><li><div class="meta">21 Dec 2026 · Full-Stack &amp; Platform Engineer post (LinkedIn)</div><div>Lower Parel, in office (hybrid after 3 months), 0-2 years, Rs 8-10 LPA. Production health on AWS and Docker; daily catalog and marketplace collection with Celery, Redis and proxies; PostgreSQL and ClickHouse; FastAPI and React + TypeScript; Claude Code or Cursor daily.</div><a href="https://www.linkedin.com/jobs/view/4502862257/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4502862257/</a></li><li><div class="meta">21 Dec 2026 · datafuel.tech as a crawler sees it</div><div>All 37 URLs in sitemap.xml (including /pricing, /mcp and /amazon-dsp) return the same 9,566-byte app shell with the same title, &#x27;DataFuel — The Growth Platform for Ecommerce &amp; Quick Commerce&#x27;, and about 10 words of text outside scripts. A made-up path returns 200 with the same page, and /llms.txt returns that HTML page. A request sent with Googlebot&#x27;s user-agent got a 403 page; that may be fake-bot protection, so it is worth confirming in Search Console&#x27;s URL inspection.</div><a href="https://datafuel.tech/sitemap.xml" rel="noopener nofollow" target="_blank">https://datafuel.tech/sitemap.xml</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where availability numbers go wrong.</h2><p>A failed collection run and a real stock-out look the same in raw rows: no in-stock reading. If the dashboard treats them the same, one blocked proxy for one pincode becomes a brand-wide dip, and alerts wake people for noise.</p><p>On the website: the product pages are rendered only in the browser, so non-JS crawlers and LLM fetchers see one identical page for all 37 URLs. Pre-rendering those routes (or adding per-route titles and a real llms.txt) would let search and AI answers describe each product.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the check does</th></tr></thead><tbody><tr><td>Pincode&#x27;s run returns errors for 3 of 3 SKUs</td><td>collection gap, not OOS</td></tr><tr><td>Rows missing for a run</td><td>also a gap</td></tr><tr><td>One OOS reading</td><td>counted, no alert</td></tr><tr><td>OOS, failed run, OOS</td><td>alert: two real OOS in a row</td></tr><tr><td>Latest run failed at 400050</td><td>on-call list names the pincode</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">availability.py: availability().</h2><p>availability() marks a run as a collection failure for a pincode when over half its SKUs errored or are missing, computes availability from the remaining readings, and alerts only on a streak of real OOS. It returns the pincodes whose latest run failed, for the on-call engineer.</p><p>Python, 6 unittest cases. In production it would run as a query over the ClickHouse readings table after each Celery collection run, before the dashboard numbers update.</p>
+<pre><code>&quot;&quot;&quot;Quick-commerce availability: out of stock, or did our collection fail?
+
+Each scrape run checks every tracked SKU at every pincode and records one row:
+    (run_id, pincode, sku, status)   status in {&quot;in_stock&quot;, &quot;oos&quot;, &quot;error&quot;}
+A run can fail for a whole pincode (proxy blocked, page changed) and then every SKU there
+reads &quot;error&quot; or is missing. Counting those as out of stock makes a brand&#x27;s availability
+look worse than it is, and alerting on one OOS reading pages people for noise.
+
+availability(rows, skus) returns, per (pincode, sku):
+  - availability %: in_stock / (in_stock + oos), collection gaps excluded
+  - gaps: runs where this pincode&#x27;s collection failed (error or missing for over half the SKUs)
+  - alert: True only when the last `streak` successful readings are all OOS
+and a list of pincodes whose collection failed in the latest run, for the on-call engineer.
+&quot;&quot;&quot;
+from collections import defaultdict
+
+
+def availability(rows, skus, streak=2, fail_share=0.5):
+    runs = sorted({r[0] for r in rows})
+    by = defaultdict(dict)                       # (pincode, sku) -&gt; {run: status}
+    pins = sorted({r[1] for r in rows})
+    for run, pin, sku, status in rows:
+        by[(pin, sku)][run] = status
+
+    failed = set()                               # (run, pincode) where collection failed
+    for run in runs:
+        for pin in pins:
+            bad = sum(1 for s in skus if by[(pin, s)].get(run, &quot;error&quot;) == &quot;error&quot;)
+            if bad &gt; fail_share * len(skus):
+                failed.add((run, pin))
+
+    out = {}
+    for pin in pins:
+        for sku in skus:
+            seen = [(run, by[(pin, sku)].get(run, &quot;error&quot;)) for run in runs if (run, pin) not in failed]
+            ok = [st for _, st in seen if st in (&quot;in_stock&quot;, &quot;oos&quot;)]
+            n_in = ok.count(&quot;in_stock&quot;)
+            pct = round(100 * n_in / len(ok), 1) if ok else None
+            last = ok[-streak:]
+            out[(pin, sku)] = {
+                &quot;availability&quot;: pct,
+                &quot;gaps&quot;: sum(1 for run in runs if (run, pin) in failed),
+                &quot;alert&quot;: len(last) == streak and all(st == &quot;oos&quot; for st in last),
+            }
+    latest = runs[-1] if runs else None
+    down = [pin for pin in pins if (latest, pin) in failed]
+    return out, down
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_availability), 21 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_availability</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break a scrape and watch the numbers.</h2><p>Set run 2 at 400013 back to in stock, or make run 3 at 400050 all errors. Compare the naive column with the real one.</p><div class="demo"><div id="dfx">
+<p>Three made-up scrape runs for three SKUs at two Mumbai pincodes. Click any cell to cycle in stock, OOS, error. Nothing is sent anywhere.</p>
+<div style="overflow-x:auto"><table id="dfG" style="border-collapse:collapse;font-size:.9em"></table></div>
+<h4 style="margin:1em 0 .4em">What the dashboard should show</h4>
+<div style="overflow-x:auto"><table id="dfO" style="width:100%;border-collapse:collapse"></table></div>
+<p id="dfD"></p>
+</div>
+<script>
+(function(){
+const SKUS=['protein-bar','oats-1kg','peanut-butter'],PINS=['400013','400050'],RUNS=[1,2,3];
+const st={};const set=(r,p,s,v)=>st[r+'|'+p+'|'+s]=v;
+RUNS.forEach(r=>PINS.forEach(p=>SKUS.forEach(s=>set(r,p,s,'in_stock'))));
+set(1,'400013','oats-1kg','oos');set(3,'400013','oats-1kg','oos');['protein-bar','oats-1kg','peanut-butter'].forEach(s=>set(2,'400013',s,'error'));set(3,'400050','protein-bar','oos');['protein-bar','oats-1kg','peanut-butter'].forEach(s=>set(3,'400050',s,s==='protein-bar'?'oos':'error'));
+function availability(streak){streak=streak||2;const failed=new Set();RUNS.forEach(r=>PINS.forEach(p=>{const bad=SKUS.filter(s=>(st[r+'|'+p+'|'+s]||'error')==='error').length;if(bad>0.5*SKUS.length)failed.add(r+'|'+p)}));const out=[];PINS.forEach(p=>SKUS.forEach(s=>{const ok=RUNS.filter(r=>!failed.has(r+'|'+p)).map(r=>st[r+'|'+p+'|'+s]).filter(x=>x==='in_stock'||x==='oos');const n=ok.filter(x=>x==='in_stock').length;const last=ok.slice(-streak);out.push({p,s,pct:ok.length?Math.round(1000*n/ok.length)/10:null,gaps:RUNS.filter(r=>failed.has(r+'|'+p)).length,alert:last.length===streak&&last.every(x=>x==='oos'),naive:Math.round(1000*RUNS.filter(r=>st[r+'|'+p+'|'+s]==='in_stock').length/RUNS.length)/10})}));const down=PINS.filter(p=>failed.has(RUNS[RUNS.length-1]+'|'+p));return{out,down}}
+const td='style="padding:.3em .45em;border:1px solid var(--line);text-align:center"';const col={in_stock:'#1f9d55',oos:'#d97706',error:'#dc2626'};const lab={in_stock:'in stock',oos:'OOS',error:'error'};
+function draw(){const G=document.getElementById('dfG');G.innerHTML='<tr><th '+td+'>Pincode / SKU</th>'+RUNS.map(r=>'<th '+td+'>Run '+r+'</th>').join('')+'</tr>'+PINS.map(p=>SKUS.map(s=>'<tr><td '+td+' style="text-align:left">'+p+' · '+s+'</td>'+RUNS.map(r=>{const v=st[r+'|'+p+'|'+s];return '<td '+td+'><button type="button" data-k="'+r+'|'+p+'|'+s+'" style="color:'+col[v]+';background:none;border:0;cursor:pointer;font-weight:600">'+lab[v]+'</button></td>'}).join('')+'</tr>').join('')).join('');
+const r=availability();document.getElementById('dfO').innerHTML='<tr><th '+td+'>Pincode · SKU</th><th '+td+'>Naive (errors = OOS)</th><th '+td+'>Availability</th><th '+td+'>Gaps</th><th '+td+'>Alert</th></tr>'+r.out.map(x=>'<tr><td '+td+' style="text-align:left">'+x.p+' · '+x.s+'</td><td '+td+'>'+x.naive+'%</td><td '+td+'><b>'+(x.pct===null?'-':x.pct+'%')+'</b></td><td '+td+'>'+x.gaps+'</td><td '+td+'>'+(x.alert?'<b style="color:#d97706">2 OOS in a row</b>':'')+'</td></tr>').join('');
+document.getElementById('dfD').innerHTML=r.down.length?'<b style="color:#dc2626">On-call:</b> collection failed in the latest run for pincode '+r.down.join(', ')+'. Check proxies before telling the brand anything is out of stock.':'Latest run collected every pincode.'}
+document.getElementById('dfG').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const order=['in_stock','oos','error'];st[k]=order[(order.indexOf(st[k])+1)%3];draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-Stack &amp; Platform Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Python backends</h3><p>At Taiuo Tech I built skin-analysis workflows on FastAPI and Next.js for US clients; Human Graph runs voice agents with Ollama and Playwright, with approvals before actions.</p></div><div class="card"><h3>AI tools, verified</h3><p>I use Claude Code, Cursor, GitHub Copilot and ChatGPT/Codex every day, and every sample on this site ships with tests I ran, like the 6 above.</p></div><div class="card"><h3>Scraping and data</h3><p>I have used Playwright for browser automation, and I study Data Science at NMIMS, so SQL aggregations and checking that the data makes sense are routine.</p></div><div class="card"><h3>Commerce from the brand side</h3><p>I co-founded Soul Yatri and run its finance and growth, so I know what a brand needs from an availability number before it trusts it.</p></div><div class="card"><h3>Lower Parel, ready now</h3><p>I live in Mumbai and can join immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want me to wire this check onto one day of real collection runs as a trial?</h2><p>Full-time, internship or a paid trial, whichever suits DataFuel.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-Stack &amp; Platform Engineer%20at%20DataFuel">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_DataFuel_Full-Stack_and_Platform_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 21 Dec 2026. Not affiliated with DataFuel. Colours and type follow <a href="https://datafuel.tech/" rel="noopener nofollow">DataFuel’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
