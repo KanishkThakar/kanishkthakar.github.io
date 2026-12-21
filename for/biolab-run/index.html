@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One push for a 92-sample run instead of 92, first failure at once, sample names blocked, 7 TypeScript tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A push planner for the phone app that keeps that promise, built for the iPhone and Android app seat. The fix, and a working demo for the Software Engineer Intern (iPhone and Android app seat) role at BioLab.run. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A push planner for the phone app that keeps that promise, built for the iPhone and Android app seat.">
+<meta property="og:description" content="A push planner for the phone app that keeps that promise, built for the iPhone and Android app seat. The fix, and a working demo for the Software Engineer Intern (iPhone and Android app seat) role at BioLab.run. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f6f6;--text:#0a0a0a;--muted:#5f5f5f;--line:#e2e2e2;--primary:#0a0a0a;--onPrimary:#ffffff;--accent:#0a0a0a;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/biolab-run/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/biolab-run/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One push for a 92-sample run instead of 92, first failure at once, sample names blocked, 7 TypeScript tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A push planner for the phone app that keeps that promise, built for the iPhone and Android app seat. The fix, and a working demo for the Software Engineer Intern (iPhone and Android app seat) role at BioLab.run. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → BioLab.run</span><span>Software Engineer Intern (iPhone and Android app seat) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Notices show counts only, never sample or patient names.”<cite>— <a href="https://biolab.run/changelog" rel="noopener nofollow" target="_blank">BioLab.run changelog, read 22 Dec 2026</a></cite></blockquote>
+<h1>A push planner for the phone app that keeps that promise, built for the iPhone and Android app seat.</h1>
+<p class="lede">Your homepage shows 92 samples demultiplexed from one sequencer run. On a phone that should be one notice, or two if something fails, and none of them may name a sample. I wrote the step that turns sample events into those pushes, and made a leaked name an error rather than a mistake somebody notices later.</p>
+<div class="btns"><a class="btn" href="#demo">Run a batch</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Software engineering intern page</div><div>Fully remote from any country, part time, 12 weeks, 5 seats. iPhone and Android app seat, starting February 2027: build screens in the React Native and Expo app, take builds through store review, fix what testers report.</div><a href="https://biolab.run/careers/software-engineering-intern" rel="noopener nofollow" target="_blank">https://biolab.run/careers/software-engineering-intern</a></li><li><div class="meta">22 Dec 2026 · Changelog: notification rule</div><div>Users choose which notifications reach their devices, and notices show counts only, never sample or patient names. The apps page shows the same idea: &#x27;A run finished. Counts only, no sample names&#x27;.</div><a href="https://biolab.run/changelog" rel="noopener nofollow" target="_blank">https://biolab.run/changelog</a></li><li><div class="meta">22 Dec 2026 · App link file</div><div>The site&#x27;s apple-app-site-association lists run.biolab.app with /workspaces/*, /notifications*, /sequencing-runs*, /preferences, /l/* and /s/*. One of the tests checks the planner&#x27;s links against that file as fetched today.</div><a href="https://biolab.run/.well-known/apple-app-site-association" rel="noopener nofollow" target="_blank">https://biolab.run/.well-known/apple-app-site-association</a></li><li><div class="meta">22 Dec 2026 · Homepage exome cost</div><div>&#x27;Measured on real runs&#x27; gives $0.66-0.85 for an exome, and the next figure gives about $0.63 for a public exome end to end, which is below that range.</div><a href="https://biolab.run/" rel="noopener nofollow" target="_blank">https://biolab.run/</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Three ways a run notification goes wrong.</h2><p>Volume: a batch sends an event per sample, and nobody wants 92 buzzes. Timing: a failure that waits for the end of a six-hour run loses those hours. Privacy: a run label may be free text, and if someone types a sample ID into it, it lands on a lock screen.</p><p>A small one on the homepage: the public exome&#x27;s $0.63 sits just under the $0.66-0.85 range printed beside it. A reader comparing the two will wonder which is right, so either the range or a note could change.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the planner does</th></tr></thead><tbody><tr><td>92 samples finish</td><td>one push: 92 of 92 samples</td></tr><tr><td>Samples 14 and 60 fail</td><td>push at the first failure, then one summary: 90 of 92, 2 failed</td></tr><tr><td>Same event delivered twice</td><td>counted once</td></tr><tr><td>Run label is &#x27;Exome na-12878 repeat&#x27;</td><td>throws: it would show NA12878</td></tr><tr><td>Sample named S1</td><td>matched as a whole word, so ordinary text is not blocked</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">runpush.ts: planPushes(), leaks() and opensInApp().</h2><p>planPushes() takes sample events for any number of runs and returns the pushes to send. leaks() compares text with sample names after removing case and punctuation. opensInApp() checks a link against the association file, so a push never opens the browser by accident.</p><p>TypeScript with no dependencies, 7 node:test cases. The link shape /workspaces/&lt;id&gt;/runs/&lt;id&gt; is my assumption; the real route would replace it.</p>
+<pre><code>// Run notifications for the BioLab.run phone app.
+//
+// planPushes(events, opts) turns per-sample events from one or many runs into the few pushes a
+// lab should get: the first failed sample of a run at once, then one summary when the run ends.
+// Text carries counts only. leaks(text, names) is the guard: a push that contains a sample or
+// patient name is a bug, so planPushes throws instead of sending it.
+// opensInApp(path, aasa) checks a push&#x27;s link against the site&#x27;s apple-app-site-association file.
+
+export type SampleEvent = { run: string; workspace: string; sample: string; status: &#x27;done&#x27; | &#x27;failed&#x27;; at: number };
+export type RunInfo = { total: number; label?: string };
+export type Push = { at: number; run: string; kind: &#x27;failure&#x27; | &#x27;finished&#x27;; title: string; body: string; path: string };
+
+const squash = (s: string) =&gt; s.toLowerCase().replace(/[^a-z0-9]/g, &#x27;&#x27;);
+
+export function leaks(text: string, names: string[]): string | null {
+  const t = squash(text);
+  // names under 3 characters (&quot;S1&quot;) would match ordinary text, so they are compared as whole words
+  for (const n of names) {
+    const q = squash(n);
+    if (!q) continue;
+    const hit = q.length &lt; 3 ? text.toLowerCase().split(/[^a-z0-9]+/).includes(q) : t.includes(q);
+    if (hit) return n;
+  }
+  return null;
+}
+
+export function planPushes(events: SampleEvent[], runs: Record&lt;string, RunInfo&gt;): Push[] {
+  const names = [...new Set(events.map((e) =&gt; e.sample))];
+  const seen = new Map&lt;string, Map&lt;string, SampleEvent&gt;&gt;();
+  const out: Push[] = [];
+  const push = (p: Push) =&gt; {
+    const bad = leaks(`${p.title} ${p.body}`, names);
+    if (bad) throw new Error(`push for ${p.run} would show the sample name &#x27;${bad}&#x27;`);
+    out.push(p);
+  };
+  for (const e of [...events].sort((a, b) =&gt; a.at - b.at)) {
+    const info = runs[e.run];
+    if (!info) continue;
+    const done = seen.get(e.run) ?? new Map&lt;string, SampleEvent&gt;();
+    if (done.has(e.sample)) continue; // the same event delivered twice
+    done.set(e.sample, e);
+    seen.set(e.run, done);
+    const failed = [...done.values()].filter((x) =&gt; x.status === &#x27;failed&#x27;).length;
+    const title = info.label ?? e.run;
+    const path = `/workspaces/${e.workspace}/runs/${e.run}`;
+    const ended = done.size === info.total;
+    if (e.status === &#x27;failed&#x27; &amp;&amp; failed === 1 &amp;&amp; !ended) {
+      push({ at: e.at, run: e.run, kind: &#x27;failure&#x27;, title, body: `A sample failed. ${done.size} of ${info.total} processed so far.`, path });
+    }
+    if (ended) {
+      const ok = info.total - failed;
+      push({ at: e.at, run: e.run, kind: &#x27;finished&#x27;, title, body: failed ? `Finished: ${ok} of ${info.total} samples, ${failed} failed.` : `Finished: ${ok} of ${info.total} samples.`, path });
+    }
+  }
+  return out;
+}
+
+type AASA = { applinks?: { details?: { components?: Record&lt;string, string&gt;[] }[] } };
+
+export function opensInApp(path: string, aasa: AASA): boolean {
+  const patterns = (aasa.applinks?.details ?? []).flatMap((d) =&gt; (d.components ?? []).map((c) =&gt; c[&#x27;/&#x27;])).filter(Boolean);
+  return patterns.some((p) =&gt; new RegExp(&#x27;^&#x27; + p.replace(/[.+^${}()|[\]\\]/g, &#x27;\\$&amp;&#x27;).replace(/\*/g, &#x27;.*&#x27;).replace(/\?/g, &#x27;.&#x27;) + &#x27;$&#x27;).test(path));
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (node --test runpush.test.ts), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test runpush.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">See what a lab&#x27;s phone would show.</h2><p>Change the failed samples, or set the run label to &#x27;Repeat NA12880&#x27;.</p><div class="demo"><div id="bl">
+<p>A made-up batch run. Set the batch size and which samples fail, and compare what the phone would show with one push per sample against the planner. Put a sample name in the run label to see the guard stop it. Nothing is sent anywhere.</p>
+<p><label>Samples in the run <input id="blN" type="number" value="92" min="1" max="500" style="width:5em"></label> <label>Failed samples (positions) <input id="blF" value="14, 60" style="width:7em"></label> <label>Run label <input id="blL" value="R-0012" style="width:12em"></label></p>
+<div style="display:flex;flex-wrap:wrap;gap:1em">
+<div style="flex:1 1 260px"><b>Planner</b><div id="blO"></div></div>
+<div style="flex:1 1 200px"><b>One push per sample</b><p id="blX"></p></div></div>
+</div>
+<script>
+(function(){
+const squash=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function leaks(text,names){const t=squash(text);for(const n of names){const q=squash(n);if(!q)continue;const hit=q.length<3?text.toLowerCase().split(/[^a-z0-9]+/).includes(q):t.includes(q);if(hit)return n}return null}
+function planPushes(events,runs){const names=[...new Set(events.map(e=>e.sample))];const seen=new Map();const out=[];const push=p=>{const bad=leaks(p.title+' '+p.body,names);if(bad)throw new Error("push for "+p.run+" would show the sample name '"+bad+"'");out.push(p)};
+for(const e of [...events].sort((a,b)=>a.at-b.at)){const info=runs[e.run];if(!info)continue;const done=seen.get(e.run)||new Map();if(done.has(e.sample))continue;done.set(e.sample,e);seen.set(e.run,done);const failed=[...done.values()].filter(x=>x.status==='failed').length;const title=info.label||e.run;const path='/workspaces/'+e.workspace+'/runs/'+e.run;const ended=done.size===info.total;
+if(e.status==='failed'&&failed===1&&!ended)push({at:e.at,run:e.run,kind:'failure',title,body:'A sample failed. '+done.size+' of '+info.total+' processed so far.',path});
+if(ended){const ok=info.total-failed;push({at:e.at,run:e.run,kind:'finished',title,body:failed?'Finished: '+ok+' of '+info.total+' samples, '+failed+' failed.':'Finished: '+ok+' of '+info.total+' samples.',path})}}return out}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function run(){const g=id=>document.getElementById(id).value;const n=Math.min(500,Math.max(1,parseInt(g('blN'))||1));const f=new Set(g('blF').split(/[^0-9]+/).filter(Boolean).map(Number));
+const ev=Array.from({length:n},(_,i)=>({run:'R-0012',workspace:'demo',sample:'NA'+(12878+i),status:f.has(i+1)?'failed':'done',at:i}));
+const O=document.getElementById('blO');try{const p=planPushes(ev,{'R-0012':{total:n,label:g('blL')||'R-0012'}});O.innerHTML=p.map(x=>'<div style="border:1px solid var(--line);border-radius:12px;padding:.6em .8em;margin:.5em 0"><small>BioLab.run</small><br><b>'+esc(x.title)+'</b><br>'+x.body+'<br><small style="font-family:var(--mono)">'+x.path+'</small></div>').join('')}catch(e){O.innerHTML='<p style="color:#b42318"><b>Stopped before sending:</b> '+esc(e.message)+'</p>'}
+document.getElementById('blX').textContent=n+' notification'+(n===1?'':'s')+' for one run.'}
+document.getElementById('bl').addEventListener('input',run);run();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer Intern (iPhone and Android app seat) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student at NMIMS in Mumbai.</p><div class="cards"><div class="card"><h3>Expo / React Native</h3><p>At Taiuo Tech I built skin-analysis workflows with Expo / React Native, Next.js and FastAPI for US clients, with photo-quality gates and response validation.</p></div><div class="card"><h3>TypeScript and Python</h3><p>I work in TypeScript, JavaScript and Python with React, Next.js, Node.js, PostgreSQL and Docker.</p></div><div class="card"><h3>Actions that need approval</h3><p>Human Graph runs voice agents with Ollama and Playwright, with an approval before an action goes through.</p></div><div class="card"><h3>Reading research carefully</h3><p>I co-authored LeafScope: 99.41% accuracy on internal images and 17.51% on external ones, and we reported both.</p></div><div class="card"><h3>The seat I want</h3><p>iPhone and Android app, starting February 2027. I work remotely from Mumbai and am available for meetings Monday to Friday.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this wired to your notification settings as a first task?</h2><p>I am applying for the iPhone and Android app seat, and I am open to any of the five.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer Intern (iPhone and Android app seat)%20at%20BioLab.run">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_BioLab_run_Software_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with BioLab.run. Colours and type follow <a href="https://biolab.run/" rel="noopener nofollow">BioLab.run’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
