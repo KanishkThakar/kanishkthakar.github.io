@@ -142,7 +142,7 @@ const toSrt = (cards) => cards.map((c, i) => `${i + 1}\n${t(c.from)} --> ${t(c.t
 
 const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
 function run(){const sec=Math.max(.5,+g("cs").value||.5),r=splitCaptions(g("ct").value,sec,{perLine:Math.max(8,+g("cw").value||32)});
-g("ci").innerHTML=!r.cards.length?"Type a line to start.":"<b>"+r.cards.length+" cards, "+r.cps.toFixed(1)+" characters a second.</b> "+(r.tooFast?bad("Too fast to read: trim the line or hold it longer."):ok("Readable"))+(r.cards.some(c=>c.tooWide)?"<br>"+bad("One word is wider than the line."):"");g("co").textContent=toSrt(r.cards)}
+g("ci").innerHTML=!r.cards.length?"Type a line to start.":"<b>"+r.cards.length+(r.cards.length===1?" card, ":" cards, ")+r.cps.toFixed(1)+" characters a second.</b> "+(r.tooFast?bad("Too fast to read: trim the line or hold it longer."):ok("Readable"))+(r.cards.some(c=>c.tooWide)?"<br>"+bad("One word is wider than the line."):"");g("co").textContent=toSrt(r.cards)}
 ["ct","cs","cw"].forEach(i=>g(i).addEventListener("input",run));g("ce").addEventListener("click",()=>{g("ct").value="Skill development helps students get ready for their first job and understand what employers need";run()});run();
 })();
 </script></div></section>
