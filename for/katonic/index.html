@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An Apply-button check that found their broken job form, 8 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="You have 10 openings for this job, and the form can&#x27;t take an application. The fix, and a working demo for the Forward Deployed AI Engineer role at Katonic AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F8F7F6">
+<meta property="og:title" content="You have 10 openings for this job, and the form can&#x27;t take an application.">
+<meta property="og:description" content="You have 10 openings for this job, and the form can&#x27;t take an application. The fix, and a working demo for the Forward Deployed AI Engineer role at Katonic AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#F8F7F6;--surface:#FFFFFF;--text:#171716;--muted:#4B5666;--line:#D7DBE3;--primary:#171716;--onPrimary:#FFFFFF;--accent:#5C31FF;--radius:8px;--display:'Outfit';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/katonic/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/katonic/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An Apply-button check that found their broken job form, 8 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="You have 10 openings for this job, and the form can&#x27;t take an application. The fix, and a working demo for the Forward Deployed AI Engineer role at Katonic AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Katonic AI. <a href="https://www.katonic.ai/careers" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Katonic AI</span><span>Forward Deployed AI Engineer · Remote India</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“The form owner may need to upgrade their workspace in Airtable before this form can accept new responses.”<cite>— <a href="https://airtable.com/app216PSZb4gIxVJx/shr1eoMafEPLZgJ1Y" rel="noopener nofollow" target="_blank">Your application form, 23 Dec 2026</a></cite></blockquote>
+<h1>You have 10 openings for this job, and the form can&#x27;t take an application.</h1>
+<p class="lede">I found this while applying. So I built a small check that presses every Apply button on a careers page, reads what a candidate would see, and tells the hiring team when one stops working. On your page today, 6 work and 1 doesn&#x27;t.</p>
+<div class="btns"><a class="btn" href="#demo">See the check</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployed AI Engineer, remote in India or Manila, full-time, 10 openings. The careers page gives no description of the work.</div><a href="https://www.katonic.ai/careers" rel="noopener nofollow" target="_blank">https://www.katonic.ai/careers</a></li><li><div class="meta">23 Dec 2026 · What the job involves</div><div>A job board lists it: agents with tools and MCP servers, RAG, models inside the customer&#x27;s own systems, and a clean handover. At least 1 year of experience.</div><a href="https://hiredoor.in/jobs/forward-deployed-ai-engineer-5c26b8" rel="noopener nofollow" target="_blank">https://hiredoor.in/jobs/forward-deployed-ai-engineer-5c26b8</a></li><li><div class="meta">23 Dec 2026 · The form</div><div>Seen three times between 00:34 and 00:40 IST. Each time a box covered the form and said it may not accept new responses. I didn&#x27;t press Request upgrade.</div><a href="https://airtable.com/app216PSZb4gIxVJx/shr1eoMafEPLZgJ1Y" rel="noopener nofollow" target="_blank">https://airtable.com/app216PSZb4gIxVJx/shr1eoMafEPLZgJ1Y</a></li><li><div class="meta">23 Dec 2026 · The other six roles</div><div>Their buttons open an email to careers@katonic.ai, and they work.</div><a href="https://www.katonic.ai/careers" rel="noopener nofollow" target="_blank">https://www.katonic.ai/careers</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The role on one page, with a way to apply that works.</h2><p>Until the form is fixed, this role could use the same email button as your other six. The duties come from the job board listing, and the steps come from your careers page.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>Pressing Apply</td><td>a form that is shut</td><td>an email to careers@katonic.ai</td></tr><tr><td>What the job involves</td><td>not on the page</td><td>four lines</td></tr><tr><td>What you need</td><td>not on the page</td><td>four lines</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.katonic.ai/careers" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">My check was wrong three times before it was right.</h2><p>Each mistake would have hidden your broken form, so each one changed the tool.</p><div class="tablewrap"><table><thead><tr><th scope="col">Run</th><th scope="col">What it said</th><th scope="col">What I changed</th></tr></thead><tbody><tr><td>1</td><td>“All 0 Apply buttons work”</td><td>finding no buttons is now a failure, with its own test</td></tr><tr><td>2</td><td>No Apply buttons were found</td><td>the words on your page run together, so I match them differently</td></tr><tr><td>3</td><td>No form was found</td><td>it now waits for the form to finish loading</td></tr><tr><td>4</td><td>Nobody can apply for Forward Deployed AI Engineer</td><td>nothing: this is what a candidate sees</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">classify.mjs: works, broken, or ask a person.</h2><p>A second file, apply_check.mjs, opens the page in a browser and presses each button. It never fills in or sends a form. Run it once a day from any scheduler.</p><p>I would use the same idea after a customer handover: press each thing a user relies on, every day, and tell one person when it stops.</p><p>Limits: it knows the messages of a few form makers in English. Anything it can&#x27;t recognise goes to a person, never to “works”.</p>
+<pre><code>// What a candidate meets when they press Apply. Three answers; anything unclear goes to a person.
+const SHUT = [
+  /may need to upgrade their workspace .{0,60}before this form can accept/i,        // Airtable, over its plan limit
+  /no longer accepting responses|not accepting responses|form is (now )?closed/i,   // Google Forms, Tally, Typeform
+  /(position|job|role) (is|has been) (closed|filled)|no longer (available|accepting applications)/i,
+];
+export function classify({ link, status = 200, text = &#x27;&#x27;, fields = 0 }) {
+  if (/^mailto:[^@\s?]+@[^@\s?]+\.[a-z]{2,}(\?|$)/i.test(link)) return [&#x27;works&#x27;, &#x27;opens an email&#x27;];
+  if (!/^https?:/i.test(link)) return [&#x27;broken&#x27;, &#x27;the button leads nowhere&#x27;];
+  if (status === 404 || status === 410) return [&#x27;broken&#x27;, &#x27;the page is gone&#x27;];
+  if (status &gt;= 400) return [&#x27;ask a person&#x27;, `the site answered ${status}`];
+  const shut = SHUT.map((r) =&gt; text.match(r)).find(Boolean);
+  if (shut) return [&#x27;broken&#x27;, &#x27;the form cannot take answers&#x27;];
+  return fields &gt; 1 ? [&#x27;works&#x27;, `a form with ${fields} fields`] : [&#x27;ask a person&#x27;, &#x27;no form was found&#x27;];
+}
+export function message(results) {
+  if (!results.length) return &#x27;No Apply buttons were found. Please check the page.&#x27;;
+  const bad = results.filter((r) =&gt; r.result[0] === &#x27;broken&#x27;), look = results.filter((r) =&gt; r.result[0] === &#x27;ask a person&#x27;);
+  if (!bad.length &amp;&amp; !look.length) return `All ${results.length} Apply buttons work.`;
+  return [...bad.map((r) =&gt; `Nobody can apply for ${r.role}: ${r.result[1]}.`), ...look.map((r) =&gt; `Please check ${r.role}: ${r.result[1]}.`)].join(&#x27; &#x27;);
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (node --test classify.test.mjs), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test classify.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change what the first button opens.</h2><p>The other six open an email, as they do on your page.</p><div class="demo"><div id="ka"><style>#ka .b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#ka li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding:9px 0;border-bottom:1px solid var(--line)}#ka ul{list-style:none;padding:0}#ka .x{color:#a3182b;font-weight:600}</style><div class="b" role="group" aria-label="What the first button opens"><button type="button" data-k="0">Your page today</button><button type="button" data-k="1">After the form is fixed</button><button type="button" data-k="2">The form page is deleted</button><button type="button" data-k="3">The site blocks the check</button></div><p><b>Message to the hiring team:</b> <span id="kam" aria-live="polite"></span></p><ul id="kal"></ul></div>
+<script>(function(){// What a candidate meets when they press Apply. Three answers; anything unclear goes to a person.
+const SHUT = [
+  /may need to upgrade their workspace .{0,60}before this form can accept/i,        // Airtable, over its plan limit
+  /no longer accepting responses|not accepting responses|form is (now )?closed/i,   // Google Forms, Tally, Typeform
+  /(position|job|role) (is|has been) (closed|filled)|no longer (available|accepting applications)/i,
+];
+function classify({ link, status = 200, text = '', fields = 0 }) {
+  if (/^mailto:[^@\s?]+@[^@\s?]+\.[a-z]{2,}(\?|$)/i.test(link)) return ['works', 'opens an email'];
+  if (!/^https?:/i.test(link)) return ['broken', 'the button leads nowhere'];
+  if (status === 404 || status === 410) return ['broken', 'the page is gone'];
+  if (status >= 400) return ['ask a person', `the site answered ${status}`];
+  const shut = SHUT.map((r) => text.match(r)).find(Boolean);
+  if (shut) return ['broken', 'the form cannot take answers'];
+  return fields > 1 ? ['works', `a form with ${fields} fields`] : ['ask a person', 'no form was found'];
+}
+function message(results) {
+  if (!results.length) return 'No Apply buttons were found. Please check the page.';
+  const bad = results.filter((r) => r.result[0] === 'broken'), look = results.filter((r) => r.result[0] === 'ask a person');
+  if (!bad.length && !look.length) return `All ${results.length} Apply buttons work.`;
+  return [...bad.map((r) => `Nobody can apply for ${r.role}: ${r.result[1]}.`), ...look.map((r) => `Please check ${r.role}: ${r.result[1]}.`)].join(' ');
+}
+
+var R=["Forward Deployed AI Engineer", "Senior Platform Engineer", "ML Infrastructure Engineer", "Senior Frontend Engineer", "Product Manager - AI Platform", "Enterprise Account Executive", "Solutions Architect"],F="https://airtable.com/form",S=[{link:F,fields:12,text:"The form owner may need to upgrade their workspace in Airtable before this form can accept new responses."},{link:F,fields:12,text:"First Name, Resume, Submit"},{link:F,status:404},{link:F,status:403}],l=document.getElementById('kal');function run(k){var o=R.map(function(r,i){return {role:r,result:classify(i?{link:'mailto:careers@katonic.ai'}:S[k])}});document.getElementById('kam').textContent=message(o);l.textContent='';o.forEach(function(x){var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=x.role;b.textContent=x.result[0]+': '+x.result[1];if(x.result[0]!=='works')b.className='x';li.append(a,b);l.append(li)})}document.querySelectorAll('#ka [data-k]').forEach(function(b){b.onclick=function(){run(+b.dataset.k)}});run(0)})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed AI Engineer · Remote India</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai, where you have an office.</p><div class="cards"><div class="card"><h3>Agents with tools</h3><p>Human Graph runs voice and browser agents with local models through Ollama. They wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Models on local hardware</h3><p>I built a speech-to-speech system that runs fully on a Mac, in English, Hindi and Gujarati, and trained a LoRA adapter for Hindi speech.</p></div><div class="card"><h3>Documents</h3><p>NyayaLens reads documents with OCR and keeps the evidence behind each result. FastAPI, PaddleOCR and OpenCV.</p></div><div class="card"><h3>Customers</h3><p>At Taiuo Tech I built FastAPI and Next.js workflows for US clients. I&#x27;m also co-founder and CFO of Soul Yatri.</p></div><div class="card"><h3>What I would need to learn</h3><p>GPU clusters at your customers&#x27; scale. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Shall I be one of the ten?</h2><p>Remote from Mumbai, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed AI Engineer%20at%20Katonic AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Katonic_AI_Forward_Deployed_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Katonic AI. Colours and type follow <a href="https://www.katonic.ai/careers" rel="noopener nofollow">Katonic AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
