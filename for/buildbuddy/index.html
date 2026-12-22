@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuildBuddy: one Date.now() makes React redraw the homepage · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your homepage is drawn twice because of one clock. The fix, and a working demo for the Software Engineer role at BuildBuddy. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your homepage is drawn twice because of one clock.">
+<meta property="og:description" content="Your homepage is drawn twice because of one clock. The fix, and a working demo for the Software Engineer role at BuildBuddy. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f6f7;--text:#1c1e21;--muted:#55585e;--line:#dcdee2;--primary:#1c1e21;--onPrimary:#ffffff;--accent:#2f6b1f;--radius:10px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/buildbuddy/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/buildbuddy/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BuildBuddy: one Date.now() makes React redraw the homepage · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your homepage is drawn twice because of one clock. The fix, and a working demo for the Software Engineer role at BuildBuddy. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → BuildBuddy</span><span>Software Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Is able to write high quality code in a programming language (e.g. Golang, Typescript).”<cite>— <a href="https://www.buildbuddy.io/jobs/software-engineer" rel="noopener nofollow" target="_blank">Software Engineer post, read 22 Dec 2026</a></cite></blockquote>
+<h1>Your homepage is drawn twice because of one clock.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with BuildBuddy. The minutes-saved counter reads the clock while rendering, so the prebuilt page and the browser never agree. React reports errors 425, 418 and 423, then throws the prebuilt page away. I reproduced it on your React version, wrote a small patch, and audited the rest of the site.</p>
+<div class="btns"><a class="btn" href="#demo">See the mismatch</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Two different numbers</div><div>The HTML your server sent said 36,515,796,192 minutes. The browser showed 36,906,010,416.</div><a href="https://www.buildbuddy.io" rel="noopener nofollow" target="_blank">https://www.buildbuddy.io</a></li><li><div class="meta">22 Dec 2026 · rbe.tsx</div><div>Date.now() runs during render, and the component redraws every 33 ms.</div><a href="https://github.com/buildbuddy-io/buildbuddy/blob/master/website/src/components/rbe/rbe.tsx" rel="noopener nofollow" target="_blank">https://github.com/buildbuddy-io/buildbuddy/blob/master/website/src/components/rbe/rbe.tsx</a></li><li><div class="meta">React docs · Error 423</div><div>An error during hydration outside a Suspense boundary switches the entire root to client rendering.</div><a href="https://react.dev/errors/423" rel="noopener nofollow" target="_blank">https://react.dev/errors/423</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The rest of the audit.</h2><p>I read 13 public pages, about one request a second. The site is quick: Lighthouse 13.9.1 gave 95 for speed on phone settings, with main content after 1.8 seconds. The redraw is wasted work and a page of console errors, not a slow page.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Hydration errors</td><td>425, 418 and 423 on each load I tried</td><td>The patch below</td></tr><tr><td>Number format</td><td>Follows the reader’s locale. In India, 36,90,60,10,416</td><td>Set en-US, as the page is in English</td></tr><tr><td>Page titles</td><td>Features, UI, Remote Execution and Remote Cache share the homepage title</td><td>One title and description each</td></tr><tr><td>Team photos</td><td>20 of 26 images on /team have no alt text</td><td>Use each person’s name</td></tr><tr><td>Largest download</td><td>A 649 KB PNG screenshot</td><td>WebP or AVIF at the size shown</td></tr><tr><td>Main landmark</td><td>None on the homepage</td><td>Wrap the content in a main element</td></tr><tr><td>robots.txt</td><td>Returns 404</td><td>Publish one that points to the sitemap</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">rbe.tsx: start the clock after React takes over.</h2><p>The first render now uses the fixed baseline, so the prebuilt HTML and the browser match. The live count starts in an effect a moment later. Both numbers also use one locale.</p><p>The trade-off: before scripts run, a reader sees the September baseline of 29.7 billion. Updating the baseline at each release keeps that close. The tests use a small copy of the counter with React 18.3.1, not your full site build.</p>
+<pre><code>--- a/website/src/components/rbe/rbe.tsx
++++ b/website/src/components/rbe/rbe.tsx
+@@ -3,19 +3,21 @@
+ import styles from &quot;./rbe.module.css&quot;;
+ 
+ function Component() {
+-  let [index, setIndex] = useState(0);
+-  useEffect(() =&gt; {
+-    const interval = setInterval(() =&gt; {
+-      setIndex((index) =&gt; index + 1);
+-    }, 33);
+-    return () =&gt; clearInterval(interval);
+-  }, []);
+-
+   const baselineUnixTime = Date.parse(&quot;2026-09-11T00:00:00Z&quot;) / 1000;
+   const minutesSavedAtBaseline = 29686846011;
+   const savingsPerSecond = 815.3;
+   const minutesInAYear = 525600;
+-  const minuteSaved = Math.round(minutesSavedAtBaseline + savingsPerSecond * (Date.now() / 1000 - baselineUnixTime));
++
++  // The prebuilt HTML and the first browser render must match, so both show the baseline.
++  // The live count starts after React has taken over the page.
++  const [now, setNow] = useState(baselineUnixTime);
++  useEffect(() =&gt; {
++    const tick = () =&gt; setNow(Date.now() / 1000);
++    tick();
++    const interval = setInterval(tick, 33);
++    return () =&gt; clearInterval(interval);
++  }, []);
++  const minuteSaved = Math.round(minutesSavedAtBaseline + savingsPerSecond * (now - baselineUnixTime));
+ 
+   return (
+     &lt;div className={`${common.section} ${common.sectionDark}`}&gt;
+@@ -34,11 +36,11 @@
+         &lt;/div&gt;
+         &lt;div className={styles.deploymentModels}&gt;
+           &lt;div className={styles.deploymentModel}&gt;
+-            &lt;div className={styles.deploymentModelTitle}&gt;{minuteSaved.toLocaleString()} &lt;/div&gt;
++            &lt;div className={styles.deploymentModelTitle}&gt;{minuteSaved.toLocaleString(&quot;en-US&quot;)} &lt;/div&gt;
+             &lt;div className={styles.deploymentModelUnit}&gt;Compute Minutes Saved&lt;/div&gt;
+             &lt;div className={styles.deploymentModelDescription}&gt;
+               By organizations using BuildBuddy Cloud remote caching &amp;mdash; that&#x27;s{&quot; &quot;}
+-              {Math.round(minuteSaved / minutesInAYear).toLocaleString()} years not spent waiting for builds to finish.
++              {Math.round(minuteSaved / minutesInAYear).toLocaleString(&quot;en-US&quot;)} years not spent waiting for builds to finish.
+             &lt;/div&gt;
+           &lt;/div&gt;
+         &lt;/div&gt;</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - today: React reports a mismatch and throws the prebuilt page away
+ok 2 - fixed: no errors, the prebuilt page is kept, and the live count still shows
+ok 3 - the same number is grouped differently for an Indian reader unless the locale is set
+# tests 3
+# pass 3
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>curl -s https://www.buildbuddy.io/ | grep -oE &#x27;[0-9]{2},[0-9]{3},[0-9]{3},[0-9]{3}&#x27;
+# Compare it with the number your browser shows</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try the mismatch.</h2><p>Move the slider or change the language, then switch to the fix. The rebuilt section below it runs on its own code, with a pause button.</p><div class="demo"><div id="bb"><style>li,li *{min-width:0;overflow-wrap:anywhere}#bb select{font:inherit;padding:8px;max-width:100%}#bb iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:10px;background:#17181a}#bb .r{margin:12px 0}</style>
+<p><label>Hours since the site was last built <input type="range" id="bbH" min="0" max="336" value="130" step="1"></label> <b id="bbHv"></b></p>
+<p><label>Reader’s language <select id="bbL"><option value="en-US">English (US)</option><option value="en-IN">English (India)</option><option value="de-DE">German</option></select></label></p>
+<p role="group" aria-label="Version"><button type="button" id="bbA" aria-pressed="true">Today’s code</button> <button type="button" id="bbB" aria-pressed="false">With the fix</button></p>
+<p class="r">In the prebuilt page: <b id="bbS"></b></p><p class="r">First browser render: <b id="bbC"></b></p><p class="r">After it goes live: <b id="bbZ"></b></p><p class="r" id="bbR" aria-live="polite"></p>
+<p><a href="rebuild/">Open the rebuilt section on its own</a></p><iframe src="rebuild/" title="Rebuilt counter section, unofficial concept"></iframe>
+<script>(function(){var q=function(i){return document.getElementById(i)},start=Date.parse('2026-09-11T00:00:00Z')/1000,fixed=false,visit=Date.parse('2026-12-22T11:30:00Z')/1000,m=function(t,l){return Math.round(29686846011+815.3*(t-start)).toLocaleString(l)};
+function run(){var h=+q('bbH').value,l=q('bbL').value,a=fixed?m(start,'en-US'):m(visit-h*3600,'en-US'),b=fixed?m(start,'en-US'):m(visit,l);q('bbHv').textContent=h;q('bbS').textContent=a;q('bbC').textContent=b;q('bbZ').textContent=m(visit,fixed?'en-US':l);q('bbR').textContent=a===b?'They match, so React keeps the prebuilt page.':'They differ, so React reports errors 425, 418 and 423, then draws the whole page again.';q('bbA').setAttribute('aria-pressed',!fixed);q('bbB').setAttribute('aria-pressed',fixed)}
+q('bbH').addEventListener('input',run);q('bbL').addEventListener('change',run);q('bbA').addEventListener('click',function(){fixed=false;run()});q('bbB').addEventListener('click',function(){fixed=true;run()});run()})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to the post.</p><div class="cards"><div class="card"><h3>TypeScript and React</h3><p>Next.js and React on client projects at Taiuo Tech, with FastAPI behind them.</p></div><div class="card"><h3>Results that are checked</h3><p>NMIMS Exam Timetable Generator: a separate validator decides if each timetable is right.</p></div><div class="card"><h3>Debugging in the open</h3><p>This page: the cause found in your public source, reproduced, patched and tested.</p></div><div class="card"><h3>What I would be learning</h3><p>I have not used Go or Bazel at work yet. I would start on the web side and learn both on the job.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this as a pull request?</h2><p>I can open it today, with the titles and alt text as separate changes. Open to a paid trial, contract, internship or the full-time role, remote from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer%20at%20BuildBuddy">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_BuildBuddy_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with BuildBuddy. Colours and type follow <a href="https://www.buildbuddy.io" rel="noopener nofollow">BuildBuddy’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
