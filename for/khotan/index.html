@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khotan: which supplier record is right? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Three systems, three spellings, and one bank account that changed. The fix, and a working demo for the Engineer, Data Foundation role at Khotan. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf7ea">
+<meta property="og:title" content="Three systems, three spellings, and one bank account that changed.">
+<meta property="og:description" content="Three systems, three spellings, and one bank account that changed. The fix, and a working demo for the Engineer, Data Foundation role at Khotan. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fbf7ea;--surface:#fffdf6;--text:#030e0a;--muted:#3f4b45;--line:#cfc7ac;--primary:#1e4235;--onPrimary:#fbf7ea;--accent:#a02c0a;--radius:8px;--display:'Hanken Grotesk';--body:'Hanken Grotesk';--mono:'IBM Plex Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/khotan/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/khotan/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Khotan: which supplier record is right? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Three systems, three spellings, and one bank account that changed. The fix, and a working demo for the Engineer, Data Foundation role at Khotan. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Khotan. <a href="https://www.khotan.com" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Khotan</span><span>Engineer, Data Foundation · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Reconciling supplier records that three systems each spell differently, and deciding which one is right.”<cite>— <a href="https://www.khotan.com/careers" rel="noopener nofollow" target="_blank">Khotan careers page, “A representative month”, read 23 Dec 2026</a></cite></blockquote>
+<h1>Three systems, three spellings, and one bank account that changed.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Khotan. I took one line from your careers page and built it. The code decides which records are the same supplier, which value to trust, and why. It has one firm rule: if bank details disagree, it never picks one. A changed account number is how fake-invoice fraud works, and the newest record is exactly the wrong one to trust. You may do this already. I have only read your website.</p>
+<div class="btns"><a class="btn" href="#demo">Reconcile eight records</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · No supplier joined wrongly</div><div>In 40 made-up supplier lists, joining by name mixed up 3,517 pairs of different suppliers. This code mixed up none.</div><a href="https://kanishkthakar.github.io/for/khotan/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/khotan/</a></li><li><div class="meta">23 Dec 2026 · 75% joined, 25% asked, 0.2% missed</div><div>The cost is about 54 questions for a list of 161 records. A little over half of the “same supplier?” questions turned out to be a yes.</div><a href="https://kanishkthakar.github.io/for/khotan/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/khotan/</a></li><li><div class="meta">23 Dec 2026 · Two drafting notes are live</div><div>Your careers page shows “CONFIRM PROCESS” beside How we hire, and “TO BE PUBLISHED” beside Compensation ranges.</div><a href="https://www.khotan.com/careers" rel="noopener nofollow" target="_blank">https://www.khotan.com/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else I checked.</h2><p>Everything here is what any visitor’s browser or a public DNS lookup shows. I did not test or probe anything.</p><p>I looked at the homepage and the careers page. There were no script errors, and the homepage headline appeared in 2.1 to 2.5 seconds on a simulated slow phone.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>The drawn keyboard</td><td>The keyboard at the bottom of the homepage has two F8 keys and no F9</td><td>Change the second F8 to F9</td></tr><tr><td>Forged email</td><td>DMARC is set to p=none, so fake mail from khotan.com is reported, not blocked. That matters when customers send you invoices</td><td>Move to quarantine once your own senders pass</td></tr><tr><td>Protection headers</td><td>The homepage sends no X-Content-Type-Options or Referrer-Policy</td><td>Add both</td></tr><tr><td>Text contrast</td><td>Three pieces of homepage text are too faint, including “P02831”</td><td>Darken them</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">suppliers.ts: join on proof, and give a reason for every value.</h2><p>The same name is never enough. It also needs a shared tax number, email domain or bank account. My first version accepted the same name and city, and joined 584 pairs wrongly. Now that is a question. Two different tax numbers can never end up in one supplier, even through a chain of look-alikes.</p><p>For most fields, the value that more systems agree on wins, then the newest. The made-up data gives every company its own web domain, and real groups often share one. The code compares every pair, so a list of 100,000 records would need grouping first. It has not seen real supplier data.</p>
+<pre><code>// One supplier, three systems, three spellings. Decide which records are the same company, then which value to trust.
+// Anything that moves money, or can&#x27;t be proved, becomes a question for a person.
+export type Rec = { sys: string; id: string; name: string; tax?: string; email?: string; city?: string; bank?: string; updated: string };
+export type Question = { records: string[]; ask: string };
+export type Supplier = { records: string[]; name: string; tax?: string; email?: string; city?: string; bank?: string; why: Record&lt;string, string&gt; };
+
+const LEGAL = new Set(&#x27;inc incorporated llc ltd limited corp corporation co company plc gmbh pty bv sa the&#x27;.split(&#x27; &#x27;));
+const SHORT: Record&lt;string, string&gt; = { intl: &#x27;international&#x27;, mfg: &#x27;manufacturing&#x27;, svcs: &#x27;services&#x27;, svc: &#x27;services&#x27;, ind: &#x27;industrial&#x27;, indl: &#x27;industrial&#x27;, dist: &#x27;distribution&#x27;, supp: &#x27;supply&#x27;, pkg: &#x27;packaging&#x27;, grp: &#x27;group&#x27;, bros: &#x27;brothers&#x27; };
+const PUBLIC = /@(gmail|outlook|hotmail|yahoo|icloud|proton)\./i;
+export const words = (n: string) =&gt; n.toLowerCase().replace(/&amp;/g, &#x27; and &#x27;).replace(/[&#x27;’.]/g, &#x27;&#x27;).split(/[^\p{L}\p{N}]+/u).filter((w) =&gt; w &amp;&amp; w !== &#x27;and&#x27;).map((w) =&gt; SHORT[w] ?? w).filter((w) =&gt; !LEGAL.has(w));
+const id = (s?: string) =&gt; (s ?? &#x27;&#x27;).replace(/[^a-z0-9]/gi, &#x27;&#x27;).toUpperCase(), site = (e?: string) =&gt; (e &amp;&amp; !PUBLIC.test(e) ? e.split(&#x27;@&#x27;)[1].toLowerCase() : &#x27;&#x27;), key = (r: Rec) =&gt; r.sys + &#x27;:&#x27; + r.id;
+
+/** One missing, extra, wrong or swapped letter, in words of five letters or more. &quot;Industrial&quot; and &quot;Industries&quot; are two mistakes apart. */
+function typo(a: string, b: string) {
+  if (a === b) return true; if (Math.min(a.length, b.length) &lt; 5 || Math.abs(a.length - b.length) &gt; 1) return false;
+  let i = 0; while (a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] &amp;&amp; a[i + 1] === b[i] &amp;&amp; a.slice(i + 2) === b.slice(i + 2));
+}
+export function names(a: string, b: string): &#x27;equal&#x27; | &#x27;close&#x27; | &#x27;different&#x27; {
+  const x = words(a), y = words(b); if (!x.length || !y.length) return &#x27;different&#x27;; if (x.join(&#x27; &#x27;) === y.join(&#x27; &#x27;) || x.join(&#x27;&#x27;) === y.join(&#x27;&#x27;)) return &#x27;equal&#x27;;
+  return x.length === y.length &amp;&amp; x.every((w, i) =&gt; typo(w, y[i])) ? &#x27;close&#x27; : &#x27;different&#x27;;
+}
+
+export function compare(a: Rec, b: Rec): { same: boolean; ask?: string } {
+  const ta = id(a.tax), tb = id(b.tax), n = names(a.name, b.name), bank = !!id(a.bank) &amp;&amp; id(a.bank) === id(b.bank);
+  if (ta &amp;&amp; tb) return ta === tb ? { same: true } : bank ? { same: false, ask: &#x27;Two tax numbers, one bank account&#x27; } : { same: false };
+  const link = +(!!site(a.email) &amp;&amp; site(a.email) === site(b.email)) + +bank, city = !!a.city &amp;&amp; a.city.toLowerCase() === b.city?.toLowerCase();
+  if (n === &#x27;equal&#x27;) return link ? { same: true } : { same: false, ask: city ? &#x27;Same name and city, but no tax number, bank or email in common&#x27; : &#x27;Same name, but nothing else confirms it&#x27; };
+  if (n === &#x27;close&#x27;) return link &gt; 1 || (link &amp;&amp; city) ? { same: true } : { same: false, ask: &#x27;Names differ by a letter&#x27; };
+  return bank ? { same: false, ask: &#x27;Different names, one bank account&#x27; } : { same: false };
+}
+
+export function reconcile(recs: Rec[]): { suppliers: Supplier[]; ask: Question[] } {
+  const R = [...recs].sort((a, b) =&gt; (key(a) &lt; key(b) ? -1 : 1)), group = R.map((_, i) =&gt; i), ask: Question[] = [], maybe: [number, number, string][] = [];
+  const tax = (g: number) =&gt; new Set(R.filter((_, i) =&gt; group[i] === g).map((r) =&gt; id(r.tax)).filter(Boolean));
+  for (let i = 0; i &lt; R.length; i++) for (let j = i + 1; j &lt; R.length; j++) {
+    const c = compare(R[i], R[j]); if (c.ask) maybe.push([i, j, c.ask]); if (!c.same || group[i] === group[j]) continue;
+    if (new Set([...tax(group[i]), ...tax(group[j])]).size &gt; 1) { maybe.push([i, j, &#x27;Joining these would mix two tax numbers&#x27;]); continue; } // A looks like B, B like C, but A is not C
+    const [to, from] = [Math.min(group[i], group[j]), Math.max(group[i], group[j])]; group.forEach((g, k) =&gt; { if (g === from) group[k] = to; });
+  }
+  const seen = new Set&lt;string&gt;();
+  for (const [i, j, why] of maybe) { const k = [group[i], group[j]].sort((a, b) =&gt; a - b).join() + why; if (group[i] !== group[j] &amp;&amp; !seen.has(k)) { seen.add(k); ask.push({ records: [key(R[i]), key(R[j])], ask: why }); } }
+  const suppliers = [...new Set(group)].map((g) =&gt; {
+    const G = R.filter((_, i) =&gt; group[i] === g), s: Supplier = { records: G.map(key), name: &#x27;&#x27;, why: {} };
+    for (const f of [&#x27;name&#x27;, &#x27;tax&#x27;, &#x27;email&#x27;, &#x27;city&#x27;, &#x27;bank&#x27;] as const) {
+      const norm = (v: string) =&gt; (f === &#x27;name&#x27; ? words(v).join(&#x27; &#x27;) : f === &#x27;tax&#x27; || f === &#x27;bank&#x27; ? id(v) : v.trim().toLowerCase()), have = G.filter((r) =&gt; r[f]), votes = new Map&lt;string, Rec[]&gt;();
+      for (const r of have) votes.set(norm(r[f]!), [...(votes.get(norm(r[f]!)) ?? []), r]);
+      if (!votes.size) continue;
+      const newest = (L: Rec[]) =&gt; L.reduce((a, b) =&gt; (b.updated &gt; a.updated ? b : a)), ranked = [...votes.values()].sort((a, b) =&gt; b.length - a.length || (newest(b).updated &gt; newest(a).updated ? 1 : -1));
+      if (f === &#x27;bank&#x27; &amp;&amp; votes.size &gt; 1) { ask.push({ records: have.map(key), ask: &#x27;Bank details disagree. Call the supplier on a number you already trust&#x27; }); s.why.bank = &#x27;not chosen&#x27;; continue; }
+      const pick = newest(ranked[0]); s[f] = pick[f]; s.why[f] = votes.size === 1 ? (have.length &gt; 1 ? `${have.length} systems agree` : `only ${pick.sys} has it`) : ranked[0].length &gt; (ranked[1]?.length ?? 0) ? `${ranked[0].length} of ${have.length} systems agree` : `${pick.sys} was updated last`;
+    }
+    return s;
+  });
+  return { suppliers, ask };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test suppliers.test.ts &amp;&amp; node simulate.ts
+✔ legal forms, abbreviations and ampersands are the same name
+✔ Industrial and Industries are two companies
+✔ one name alone is not proof
+✔ a typo needs two other matches
+✔ different tax numbers are never joined
+✔ a chain of look-alikes cannot join two tax numbers
+✔ different bank details are never chosen
+✔ the same account written with spaces is not a disagreement
+✔ two names on one bank account are flagged
+✔ majority first, then the newest record, always with a reason
+✔ a shared gmail address proves nothing
+✔ the order of the rows does not matter
+ℹ tests 12
+ℹ pass 12
+ℹ fail 0
+5727 pairs of records really are the same supplier
+Joining every matching name: found 5082 (88.7%), and joined 3517 pairs that are different suppliers
+suppliers.ts: found 4287 (74.9%), joined 0 wrongly, asked about 1427 (24.9%) more, missed 13 (0.2%)
+Questions: 54 for a list of 161 records. 55% of the &quot;same supplier?&quot; ones were a yes
+Suppliers with two bank accounts: 102. Account chosen without asking: 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>grep -n &quot;Bank details disagree&quot; suppliers.ts
+# The one field that is never chosen by a vote or a date</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Compare “Join by name only” with “Reconciled”, and look at Northline’s bank account.</p><div class="demo"><div id="kh"><style>#kh button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#kh iframe{width:100%;height:1500px;border:1px solid var(--line);border-radius:10px;background:#fff}#khO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="khA" aria-pressed="false">Section today</button> <button type="button" id="khB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="khO" hidden><div><p>On 23 Dec 2026, <a href="https://www.khotan.com">khotan.com</a> promised “Every system, one trusted set of data”, with records “cleaned and reconciled into one set”. It didn’t show a record being reconciled.</p></div></div>
+<div id="khN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="khT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('khO').hidden=n;q('khN').hidden=!n;q('khA').setAttribute('aria-pressed',!n);q('khB').setAttribute('aria-pressed',n);q('khT').textContent=n?"Rebuilt: a visitor sees what was joined, and what was not.":"Today: the page promises one trusted set."}q('khA').addEventListener('click',function(){show(false)});q('khB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Engineer, Data Foundation · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to Khotan.</p><div class="cards"><div class="card"><h3>My messiest operational problem</h3><p>Exam timetables at my college: spreadsheets in different layouts, shared papers and backlog students. I built a reader, a solver, and a separate checker.</p></div><div class="card"><h3>Documents with evidence</h3><p>NyayaLens AI and Metrology: OCR that keeps the image area behind each value, so a person can check it.</p></div><div class="card"><h3>Operations, not only code</h3><p>I ran content and operations at Go Shoonya, and look after finance and partnerships at Soul Yatri.</p></div><div class="card"><h3>Hours that overlap</h3><p>I work from Mumbai. My afternoon is Europe’s morning, which covers your four hours. My degree runs to July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to hand me a real mess?</h2><p>I can start immediately, remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Engineer, Data Foundation%20at%20Khotan">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Khotan_Engineer_Data_Foundation.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Khotan. Colours and type follow <a href="https://www.khotan.com" rel="noopener nofollow">Khotan’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

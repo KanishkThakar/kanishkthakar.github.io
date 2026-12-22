@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Same supplier, or two? A concept for Khotan</title><meta name="description" content="Eight supplier records from three systems. See which are joined, which value wins, and what a person must decide.">
+<meta property="og:title" content="Same supplier, or two? A concept for Khotan"><meta property="og:description" content="Eight supplier records from three systems. See which are joined, which value wins, and what a person must decide."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fbf7ea;color:#030e0a;font-family:"Hanken Grotesk",system-ui,sans-serif}.note{background:#1e4235;color:#fbf7ea}h1{font-weight:800}h1+p{color:#3f4b45}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}button{font:inherit;font-weight:650;padding:10px 17px;border:1px solid #1e4235;border-radius:6px;background:transparent;color:#1e4235;cursor:pointer}button[aria-pressed=true]{background:#1e4235;color:#fbf7ea}
+h2{font-size:19px;margin:26px 0 10px}.s{border:1px solid #cfc7ac;border-radius:8px;background:#fffdf6;padding:16px 18px;margin-bottom:12px}.s h3{font-size:19px;margin:0 0 2px}.s p{margin:0;color:#3f4b45;font-size:15px}dl{display:grid;grid-template-columns:70px 1fr;gap:5px 12px;margin:12px 0 0}dt{color:#3f4b45}dd{margin:0;overflow-wrap:anywhere}dd span{display:block;color:#3f4b45;font-size:15px}dd.n{color:#a02c0a;font-weight:650}
+.q{border:1px solid #d9572b;background:#fff1ea;border-radius:8px;padding:13px 16px;margin-bottom:10px}.q b{display:block;color:#8c2608}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g .s{margin:0}:focus-visible{outline:3px solid #d9441a;outline-offset:2px}@media(max-width:700px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Khotan. The real site is <a href="https://www.khotan.com">khotan.com</a>. The suppliers and account numbers are made up.</header>
+<main><h1>Eight records. How many suppliers?</h1><p>An ERP, an accounts-payable tool and a CRM each spell them their own way.</p>
+<div class="b" role="group" aria-label="View"><button type="button" data-v="0">Raw records</button><button type="button" data-v="1">Reconciled</button><button type="button" data-v="2">Join by name only</button></div><div id="o" aria-live="polite"></div></main>
+<script>(function(){
+
+const LEGAL = new Set('inc incorporated llc ltd limited corp corporation co company plc gmbh pty bv sa the'.split(' '));
+const SHORT                         = { intl: 'international', mfg: 'manufacturing', svcs: 'services', svc: 'services', ind: 'industrial', indl: 'industrial', dist: 'distribution', supp: 'supply', pkg: 'packaging', grp: 'group', bros: 'brothers' };
+const PUBLIC = /@(gmail|outlook|hotmail|yahoo|icloud|proton)\./i;
+const words = (n        ) => n.toLowerCase().replace(/&/g, ' and ').replace(/['’.]/g, '').split(/[^\p{L}\p{N}]+/u).filter((w) => w && w !== 'and').map((w) => SHORT[w] ?? w).filter((w) => !LEGAL.has(w));
+const id = (s         ) => (s ?? '').replace(/[^a-z0-9]/gi, '').toUpperCase(), site = (e         ) => (e && !PUBLIC.test(e) ? e.split('@')[1].toLowerCase() : ''), key = (r     ) => r.sys + ':' + r.id;
+/** One missing, extra, wrong or swapped letter, in words of five letters or more. "Industrial" and "Industries" are two mistakes apart. */
+function typo(a        , b        ) {
+  if (a === b) return true; if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+function names(a        , b        )                                  {
+  const x = words(a), y = words(b); if (!x.length || !y.length) return 'different'; if (x.join(' ') === y.join(' ') || x.join('') === y.join('')) return 'equal';
+  return x.length === y.length && x.every((w, i) => typo(w, y[i])) ? 'close' : 'different';
+}
+function compare(a     , b     )                                  {
+  const ta = id(a.tax), tb = id(b.tax), n = names(a.name, b.name), bank = !!id(a.bank) && id(a.bank) === id(b.bank);
+  if (ta && tb) return ta === tb ? { same: true } : bank ? { same: false, ask: 'Two tax numbers, one bank account' } : { same: false };
+  const link = +(!!site(a.email) && site(a.email) === site(b.email)) + +bank, city = !!a.city && a.city.toLowerCase() === b.city?.toLowerCase();
+  if (n === 'equal') return link ? { same: true } : { same: false, ask: city ? 'Same name and city, but no tax number, bank or email in common' : 'Same name, but nothing else confirms it' };
+  if (n === 'close') return link > 1 || (link && city) ? { same: true } : { same: false, ask: 'Names differ by a letter' };
+  return bank ? { same: false, ask: 'Different names, one bank account' } : { same: false };
+}
+function reconcile(recs       )                                             {
+  const R = [...recs].sort((a, b) => (key(a) < key(b) ? -1 : 1)), group = R.map((_, i) => i), ask             = [], maybe                             = [];
+  const tax = (g        ) => new Set(R.filter((_, i) => group[i] === g).map((r) => id(r.tax)).filter(Boolean));
+  for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+    const c = compare(R[i], R[j]); if (c.ask) maybe.push([i, j, c.ask]); if (!c.same || group[i] === group[j]) continue;
+    if (new Set([...tax(group[i]), ...tax(group[j])]).size > 1) { maybe.push([i, j, 'Joining these would mix two tax numbers']); continue; } // A looks like B, B like C, but A is not C
+    const [to, from] = [Math.min(group[i], group[j]), Math.max(group[i], group[j])]; group.forEach((g, k) => { if (g === from) group[k] = to; });
+  }
+  const seen = new Set        ();
+  for (const [i, j, why] of maybe) { const k = [group[i], group[j]].sort((a, b) => a - b).join() + why; if (group[i] !== group[j] && !seen.has(k)) { seen.add(k); ask.push({ records: [key(R[i]), key(R[j])], ask: why }); } }
+  const suppliers = [...new Set(group)].map((g) => {
+    const G = R.filter((_, i) => group[i] === g), s           = { records: G.map(key), name: '', why: {} };
+    for (const f of ['name', 'tax', 'email', 'city', 'bank']         ) {
+      const norm = (v        ) => (f === 'name' ? words(v).join(' ') : f === 'tax' || f === 'bank' ? id(v) : v.trim().toLowerCase()), have = G.filter((r) => r[f]), votes = new Map               ();
+      for (const r of have) votes.set(norm(r[f] ), [...(votes.get(norm(r[f] )) ?? []), r]);
+      if (!votes.size) continue;
+      const newest = (L       ) => L.reduce((a, b) => (b.updated > a.updated ? b : a)), ranked = [...votes.values()].sort((a, b) => b.length - a.length || (newest(b).updated > newest(a).updated ? 1 : -1));
+      if (f === 'bank' && votes.size > 1) { ask.push({ records: have.map(key), ask: 'Bank details disagree. Call the supplier on a number you already trust' }); s.why.bank = 'not chosen'; continue; }
+      const pick = newest(ranked[0]); s[f] = pick[f]; s.why[f] = votes.size === 1 ? (have.length > 1 ? `${have.length} systems agree` : `only ${pick.sys} has it`) : ranked[0].length > (ranked[1]?.length ?? 0) ? `${ranked[0].length} of ${have.length} systems agree` : `${pick.sys} was updated last`;
+    }
+    return s;
+  });
+  return { suppliers, ask };
+}
+
+var R=[{"sys":"ERP","id":"V-1001","name":"Northline Industrial Ltd","tax":"GB 204 118 77","email":"ap@northline-ind.example","city":"Leeds","bank":"GB29 4410 2231","updated":"2026-03-02"},{"sys":"AP","id":"88","name":"Northline Ind.","email":"billing@northline-ind.example","city":"Leeds","bank":"GB29 4410 9987","updated":"2026-11-20"},{"sys":"CRM","id":"c51","name":"NORTHLINE INDUSTRIAL","tax":"GB20411877","email":"sales@northline-ind.example","city":"York","updated":"2025-09-14"},{"sys":"ERP","id":"V-1002","name":"Northline Industries","tax":"GB 991 002 10","email":"office@northline-group.example","city":"Leeds","bank":"GB11 7000 1200","updated":"2026-05-06"},{"sys":"AP","id":"91","name":"Harbour Packaging","email":"ap@harbourpack.example","city":"Hull","bank":"GB55 3000 4400","updated":"2026-08-01"},{"sys":"CRM","id":"c77","name":"Harbuor Pkg","email":"info@harbourpack.example","city":"Hull","updated":"2026-01-19"},{"sys":"ERP","id":"V-1003","name":"Apex Supply Co","email":"apexsupply@gmail.com","city":"Austin","updated":"2026-02-11"},{"sys":"AP","id":"97","name":"Apex Supply, LLC","email":"accounts@apex-tx.example","city":"Austin","bank":"US88 0021","updated":"2026-10-03"}],K=new Map(R.map(function(r){return [key(r),r]})),g=document.getElementById('o'),B=[].slice.call(document.querySelectorAll('button'));
+var el=function(t,x,c){var e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},T={tax:'Tax no.',email:'Email',city:'City',bank:'Bank'},label=function(k){var r=K.get(k);return r.name+' ('+r.sys+')'};
+function card(name,sub,f,why){var s=el('div','','s'),d=el('dl');s.append(el('h3',name),el('p',sub));Object.keys(T).forEach(function(k){var v=f[k],w=why&&why[k];if(!v&&!w)return;var x=el('dd',v||'Not chosen',v?'':'n');if(w&&v)x.append(el('span',w));d.append(el('dt',T[k]),x)});s.append(d);return s}
+function run(v){g.textContent='';B.forEach(function(b,i){b.setAttribute('aria-pressed',i===v)});var w=el('div','','g');
+if(v===0){R.forEach(function(r){w.append(card(r.name,r.sys+' '+r.id+', updated '+r.updated,r))});g.append(el('h2','8 records from 3 systems'),w);return}
+if(v===2){var G=new Map();R.forEach(function(r){var k=words(r.name).join(' ');G.set(k,(G.get(k)||[]).concat(r))});G.forEach(function(L){var n=L.reduce(function(a,b){return b.updated>a.updated?b:a});w.append(card(n.name,L.length===1?'1 record':L.length+' records joined',n))});g.append(el('h2',G.size+' suppliers, no questions asked'),el('p','Northline now has the bank account from the newest record. Nobody checked why it changed. Harbour Packaging is still listed twice.','q'),w);return}
+var o=reconcile(R);g.append(el('h2',o.ask.length+' questions for a person'));o.ask.forEach(function(q){var d=el('div','','q');d.append(el('b',q.ask+'.'),document.createTextNode(q.records.map(label).join(' and ')));g.append(d)});g.append(el('h2',o.suppliers.length+' suppliers'));o.suppliers.forEach(function(s){w.append(card(s.name,s.records.length===1?'1 record':s.records.length+' records joined',s,s.why))});g.append(w)}
+B.forEach(function(b,i){b.addEventListener('click',function(){run(i)})});run(1)})();</script></body></html>
