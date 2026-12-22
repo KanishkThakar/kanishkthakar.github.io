@@ -8,13 +8,13 @@
 .in{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}label{font-size:15px;color:#45454c}input{display:block;width:100%;font:inherit;padding:10px;border:1px solid #7f8683;border-radius:6px;background:#fff;color:#18181b}
 .ans{background:#fff;border:1px solid #d8d8cf;border-radius:10px;padding:18px 20px;margin:0 0 18px}.ans p{margin:0;font-size:20px;line-height:1.4}button{font:inherit;margin:14px 0 0;min-height:44px;padding:9px 16px;border:0;border-radius:6px;background:#1c322d;color:#fff;cursor:pointer}
 :focus-visible{outline:3px solid #1f5f55;outline-offset:2px}.t{overflow-x:auto;background:#fff;border:1px solid #d8d8cf;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:16px}caption{text-align:left;padding:14px 16px 4px;font-weight:600}
-th,td{text-align:left;padding:9px 16px;border-top:1px solid #e8e7df}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.neg td{background:#fbeae7;color:#8f1d12;font-weight:600}.f{font-size:15px;color:#45454c}
+td:first-child{white-space:nowrap}th,td{text-align:left;padding:9px 16px;border-top:1px solid #e8e7df}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.neg td{background:#fbeae7;color:#8f1d12;font-weight:600}.f{font-size:15px;color:#45454c}
 @media(max-width:560px){.in{grid-template-columns:1fr}th,td{padding:9px 10px}table{font-size:15px}}</style></head>
 <body><p class="note">Unofficial concept by Kanishk Thakar, not affiliated with retape.ai. The real site is <a href="https://retape.ai">retape.ai</a>.</p>
 <main><p class="k">Smart ledger</p><h1>See a shortfall before it costs a settlement.</h1><p>An example client with two settlements. Change the numbers to see the projection move.</p>
 <div class="in"><label>Balance today ($)<input id="open" inputmode="decimal" value="300"></label><label>Monthly deposit ($)<input id="dep" inputmode="decimal" value="350"></label></div>
 <div class="ans" aria-live="polite"><p id="ans"></p><button type="button" id="fix" hidden></button></div>
-<div class="t"><table><caption>Projected account</caption><thead><tr><th scope="col">Date</th><th scope="col">What happens</th><th scope="col" class="n">Change</th><th scope="col" class="n">Balance</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="t"><table><caption>Projected account, 2027</caption><thead><tr><th scope="col">Date</th><th scope="col">What happens</th><th scope="col" class="n">Change</th><th scope="col" class="n">Balance</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="f">Made-up client and amounts. Deposits count three days after they are drafted. This is a demo, not financial advice.</p></main>
 <script>(function(){
 // Projects one client's settlement account day by day and finds a shortfall before it happens.
@@ -63,7 +63,7 @@ function smallestExtra(rows) {
   return extra;
 }
 
-var q=function(i){return document.getElementById(i)},usd=function(c){return(c<0?'-$':'$')+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},day=function(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})};
+var q=function(i){return document.getElementById(i)},usd=function(c){return(c<0?'-$':'$')+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},day=function(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})};
 var P=[['2027-01-20','Settlement A, 1 of 3',40000],['2027-02-20','Settlement A, 2 of 3',40000],['2027-03-20','Settlement A, 3 of 3',40000],['2027-04-12','Settlement B, 1 of 2',45000],['2027-05-12','Settlement B, 2 of 2',45000]].map(function(p){return{date:p[0],label:p[1],amount:p[2]}});
 function cents(i){var v=i.value.replace(/[$,\s]/g,'');return /^\d{1,6}(\.\d{1,2})?$/.test(v)?Math.round(Number(v)*100):null}
 var extra=0;function run(){var o=cents(q('open')),d=cents(q('dep'));q('fix').hidden=true;q('open').setAttribute('aria-invalid',o===null);q('dep').setAttribute('aria-invalid',d===null);
