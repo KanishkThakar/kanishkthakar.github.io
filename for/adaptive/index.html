@@ -113,10 +113,10 @@ def ready(rows):
 <section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change the live endpoint, then upgrade.</h2><p>Tick what somebody did in the console.</p><div class="demo"><div id="ur">
 <p>Terraform says: approval on, users <b>asha</b> and <b>ravi</b>, approver <b>security</b>. Now change the live endpoint, as somebody would in the console.</p>
 <div style="display:flex;flex-wrap:wrap;gap:.5em .9em">
-<label><input type="checkbox" data-k="off" checked> Remove ravi, who left the team</label>
-<label><input type="checkbox" data-k="add" checked> Add the on-call engineer</label>
-<label><input type="checkbox" data-k="jit"> Switch approval off</label>
-<label><input type="checkbox" data-k="del"> Delete the endpoint</label>
+<label style="display:inline-flex;align-items:center;gap:.4em"><input type="checkbox" style="width:auto;margin:0" data-k="off" checked> Remove ravi, who left the team</label>
+<label style="display:inline-flex;align-items:center;gap:.4em"><input type="checkbox" style="width:auto;margin:0" data-k="add" checked> Add the on-call engineer</label>
+<label style="display:inline-flex;align-items:center;gap:.4em"><input type="checkbox" style="width:auto;margin:0" data-k="jit"> Switch approval off</label>
+<label style="display:inline-flex;align-items:center;gap:.4em"><input type="checkbox" style="width:auto;margin:0" data-k="del"> Delete the endpoint</label>
 </div>
 <p><b>terraform plan on 0.1.30</b></p><pre id="urA" style="white-space:pre-wrap;margin:0">No changes.</pre>
 <p><b>First plan after the upgrade</b></p><div id="urB" aria-live="polite"></div>
@@ -146,7 +146,7 @@ function run(){
  const rows=rehearse({'prod-db':B},on('del')?{}:{'prod-db':L});O.replaceChildren();
  if(!rows.length)O.textContent='No changes.';
  rows.forEach(r=>{const p=document.createElement('p'),b=document.createElement('b');p.style.margin='.3em 0';b.textContent=r[1];p.append(b,': '+r[2]);O.append(p)});
- V.textContent=ready(rows)?'Safe to upgrade: nobody gains or loses access.':'Stop: a person should decide on each access line before the upgrade.'}
+ V.textContent=ready(rows)?'Safe to upgrade: nobody is added or removed.':'Stop: a person should decide on each access line before the upgrade.'}
 R.addEventListener('change',run);run();
 })();
 </script>
