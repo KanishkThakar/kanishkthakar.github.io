@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaagaz: catch the blurred corner before saving · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One blurred corner can hide the total. The fix, and a working demo for the Software Engineer role at Kaagaz. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="One blurred corner can hide the total.">
+<meta property="og:description" content="One blurred corner can hide the total. The fix, and a working demo for the Software Engineer role at Kaagaz. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f4f4;--text:#1f2937;--muted:#4b5563;--line:#d5d9e0;--primary:#c81e4e;--onPrimary:#ffffff;--accent:#c81e4e;--radius:14px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/kaagaz/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/kaagaz/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kaagaz: catch the blurred corner before saving · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One blurred corner can hide the total. The fix, and a working demo for the Software Engineer role at Kaagaz. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Kaagaz</span><span>Software Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Kaagaz SDK ensures top notch scanning so that assignments, notes &amp; students documents are uploaded in perfect condition”<cite>— <a href="https://kaagaz.app/scanning-sdk" rel="noopener nofollow" target="_blank">Kaagaz Scanning SDK page, read 23 Dec 2026</a></cite></blockquote>
+<h1>One blurred corner can hide the total.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Kaagaz. A scan with one soft corner looks fine as a thumbnail. Weeks later, nobody can read the amount. I built a check that divides the page into 24 areas and marks the ones that are too blurred to read, so the person can take the photo again while the paper is still in front of them. I set its limit by blurring test pages and reading them with real OCR. Your app may already do this. I have only looked at your website.</p>
+<div class="btns"><a class="btn" href="#demo">Try a scan</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Tested on fonts it had never seen</div><div>On 81 new pages, it caught 33 of the 37 that Tesseract could not read, and wrongly flagged 3 of the 44 it could.</div><a href="https://kanishkthakar.github.io/for/kaagaz/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/kaagaz/</a></li><li><div class="meta">23 Dec 2026 · Your Join Us link leads to no jobs</div><div>It sends applicants to Y Combinator’s site, which says “No jobs at Kaagaz are currently posted on the YC platform.”</div><a href="https://www.ycombinator.com/companies/kaagaz/jobs" rel="noopener nofollow" target="_blank">https://www.ycombinator.com/companies/kaagaz/jobs</a></li><li><div class="meta">23 Dec 2026 · Your page also invites email</div><div>It asks people who want to build for 100 crore Bharat users to write in. So here I am.</div><a href="https://kaagaz.app/joinus" rel="noopener nofollow" target="_blank">https://kaagaz.app/joinus</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else I checked.</h2><p>Everything here is what any visitor’s browser shows. I did not test or probe anything.</p><p>I read 8 pages and checked 25 links and 12 sitemap addresses. None were broken, and there were no script errors.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Spelling</td><td>The Why Kaagaz page says “on theit smartphones”</td><td>Change it to “their”</td></tr><tr><td>Resume Maker numbers</td><td>The homepage shows “4.7★ Success Rate”. Stars are a rating, not a success rate</td><td>Label it “User Rating”, as PosterX AI does</td></tr><tr><td>Heavy image</td><td>One homepage picture is 457 KB, about a fifth of the page</td><td>Save it as WebP at the size it is shown</td></tr><tr><td>Screen readers</td><td>Five homepage links, such as the Facebook icon, have no name. Nine pieces of text are too faint</td><td>Add labels, and darken the text</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">readable.py: is this part of the page sharp?</h2><p>On a sharp page, black turns to white within a pixel or so. On a blurred one, it takes many. The code compares those two changes in each area. Because it is a comparison, grey pencil on grey paper still passes, and a soft shadow is not mistaken for blur.</p><p>The test pages are made up, printed in English and evenly lit, and “readable” means readable by Tesseract. Real phone photos, handwriting, Hindi and very small print all need their own tests before anyone relies on that limit. It misses about one bad page in nine.</p>
+<pre><code>&quot;&quot;&quot;Find the parts of a scanned page that are too blurred to read, before it is saved. Input: rows of grey values, 0 (black) to 255 (white).&quot;&quot;&quot;
+COLS, ROWS, REACH, MIN_CONTRAST, LIMIT = 4, 6, 12, 15, 0.24
+
+def _top(values):
+    &quot;&quot;&quot;The 99.5th percentile: the strongest edges, ignoring a few stray pixels.&quot;&quot;&quot;
+    values = sorted(values)
+    return values[-1 - len(values) // 200] if values else 0
+
+def sharpness(tile):
+    &quot;&quot;&quot;How much of a dark-to-light change happens within one pixel, compared with REACH pixels. Near 1 is a crisp edge.
+    None if nothing is written there. A soft shadow changes too slowly to count as writing.&quot;&quot;&quot;
+    contrast = _top(abs(row[x + REACH] - row[x]) for row in tile for x in range(len(row) - REACH))
+    if contrast &lt; MIN_CONTRAST: return None
+    return min(1.0, _top(abs(row[x + 1] - row[x]) for row in tile for x in range(len(row) - 1)) / contrast)
+
+def check(page):
+    &quot;&quot;&quot;Return a ROWS x COLS grid: &quot;ok&quot;, &quot;blurred&quot; or &quot;empty&quot;.&quot;&quot;&quot;
+    h, w = len(page), len(page[0]); grid = []
+    for r in range(ROWS):
+        band = page[r * h // ROWS:(r + 1) * h // ROWS]; line = []
+        for c in range(COLS):
+            s = sharpness([row[c * w // COLS:(c + 1) * w // COLS] for row in band])
+            line.append(&quot;empty&quot; if s is None else &quot;blurred&quot; if s &lt; LIMIT else &quot;ok&quot;)
+        grid.append(line)
+    return grid
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 -m unittest -v test_readable &amp;&amp; python3 parity.py &amp;&amp; python3 calibrate.py
+test_blank_page_is_empty ... ok
+test_grey_pencil_on_grey_paper_still_works ... ok
+test_only_the_blurred_corner_is_named ... ok
+test_sharp_page_passes ... ok
+test_soft_page_fails_where_there_is_text ... ok
+test_soft_shadow_is_not_blur ... ok
+Ran 6 tests
+OK
+parity: 24 pages, 0 different
+calibration: 54 pages, 29 unreadable (Tesseract found under 90% of the words). Limit 0.24: caught 23 of 29, false alarms 1 of 25
+fewest mistakes on these pages: limit 0.24
+new pages: 81 pages, 37 unreadable (Tesseract found under 90% of the words). Limit 0.24: caught 33 of 37, false alarms 3 of 44</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;
+from readable import check
+print(check([[250] * 400] * 600)[0])&quot;
+# A blank page: [&#x27;empty&#x27;, &#x27;empty&#x27;, &#x27;empty&#x27;, &#x27;empty&#x27;]</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Start with “Blurred corner”, then “Soft shadow”. You can also use your own photo. It stays in your browser.</p><div class="demo"><div id="kg"><style>#kg button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#kg iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:10px;background:#fff}#kgO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="kgA" aria-pressed="false">Section today</button> <button type="button" id="kgB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="kgO" hidden><div><p>On 23 Dec 2026, the <a href="https://kaagaz.app/scanning-sdk">Scanning SDK page</a> said that student documents “are uploaded in perfect condition”. It lists filters and output formats. It doesn’t mention a check for pages that are too blurred to read.</p></div></div>
+<div id="kgN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="kgT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('kgO').hidden=n;q('kgN').hidden=!n;q('kgA').setAttribute('aria-pressed',!n);q('kgB').setAttribute('aria-pressed',n);q('kgT').textContent=n?"Rebuilt: the visitor sees a blurred corner being caught.":"Today: the page promises a perfect upload."}q('kgA').addEventListener('click',function(){show(false)});q('kgB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to Kaagaz.</p><div class="cards"><div class="card"><h3>Reading documents</h3><p>NyayaLens AI and Metrology: OCR with PaddleOCR, Tesseract and OpenCV, which keeps the confidence and the image area behind each result.</p></div><div class="card"><h3>Photo checks in a mobile product</h3><p>At Taiuo Tech I built skin-analysis flows with FastAPI, Next.js and Expo, including checks on photo quality.</p></div><div class="card"><h3>Messy files into clean data</h3><p>NMIMS Exam Timetable Generator: it reads inconsistent spreadsheets, builds timetables and checks them with a separate validator.</p></div><div class="card"><h3>Hindi, English and Gujarati</h3><p>My voice prototype works in all three. I like building for people who don’t start from English.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on real scans?</h2><p>I can start immediately, in Gurugram or remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer%20at%20Kaagaz">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Kaagaz_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Kaagaz. Colours and type follow <a href="https://kaagaz.app" rel="noopener nofollow">Kaagaz’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
