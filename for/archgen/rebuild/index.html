@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Speedups, a concept for Archgen Labs</title><meta name="description" content="Every published LayerTherm speedup on one line, with four ways to sum them up.">
+<meta property="og:title" content="Speedups, a concept for Archgen Labs"><meta property="og:description" content="Every published LayerTherm speedup on one line, with four ways to sum them up."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#171a17;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#171a17;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:900px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.14;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;color:#4a514a;max-width:62ch}
+fieldset{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}legend{font-weight:650;padding:0;margin:0 0 4px}label{cursor:pointer}input{accent-color:#2c5f34;margin:0 7px 0 0}
+.c{background:#fff;border:1px solid #cfd5cd;border-radius:10px;padding:20px}.b{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0}.w{margin:4px 0 18px;color:#4a514a}svg{display:block;width:100%;height:auto;overflow:visible}text{font:14px system-ui,sans-serif;fill:#4a514a}#i{margin:14px 0 0}
+details{margin:18px 0 0}summary{cursor:pointer;font-weight:650}.t{overflow-x:auto}table{border-collapse:collapse;margin:10px 0 0;min-width:340px}th,td{text-align:left;padding:6px 22px 6px 0;border-bottom:1px solid #dfe3dd}td+td,th+th{text-align:right;font-variant-numeric:tabular-nums}:focus-visible{outline:3px solid #2c5f34;outline-offset:2px}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Archgen Labs. The data is from <a href="https://archgenlabs.com/blog/posts/layertherm-thermal-simulation-3d-ics.html">their LayerTherm article</a>.</header>
+<main><h1>How much faster is LayerTherm?</h1><p>Each dot is one published result. Choose how to sum them up.</p>
+<fieldset><legend>Compared with</legend><label><input type="radio" name="d" value="celsius" checked>Celsius, published time</label><label><input type="radio" name="d" value="fem">FEniCS, same machine</label></fieldset>
+<fieldset><legend>Summary</legend><label><input type="radio" name="s" value="mean">Average speedup</label><label><input type="radio" name="s" value="median" checked>Middle speedup</label><label><input type="radio" name="s" value="geometric">Geometric mean</label><label><input type="radio" name="s" value="overall">Total time saved</label></fieldset>
+<div class="c"><div aria-live="polite"><p class="b" id="b"></p><p class="w" id="w"></p></div><svg viewBox="0 0 600 96" role="img" aria-labelledby="gt"><title id="gt"></title><line x1="0" x2="600" y1="52" y2="52" stroke="#8c968b"/><g id="g"></g><line id="m" y1="22" y2="66" stroke="#2c5f34" stroke-width="3"/><text x="0" y="90" id="lo"></text><text x="600" y="90" text-anchor="end" id="hi"></text></svg><p id="i"></p></div>
+<details><summary>See every result</summary><div class="t"><table><thead><tr><th scope="col">Run</th><th scope="col">Baseline (s)</th><th scope="col">LayerTherm (s)</th><th scope="col">Speedup</th></tr></thead><tbody id="r"></tbody></table></div></details></main>
+<script>(function(){
+// Sums up a set of speedups in four ways, and shows how much one run changes each of them.
+
+const total = (x) => x.reduce((a, b) => a + b, 0);
+const median = (x) => { const s = [...x].sort((a, b) => a - b), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+
+/** runs: [{ name, baseline, model }], both in seconds. */
+function summarise(runs) {
+  if (!runs.length || !runs.every((r) => r.baseline > 0 && r.model > 0)) throw new RangeError('Every time must be above zero.');
+  const ratios = runs.map((r) => r.baseline / r.model);
+  return {
+    mean: total(ratios) / ratios.length,                                    // the average of the speedups
+    median: median(ratios),                                                 // the middle one
+    geometric: Math.exp(total(ratios.map(Math.log)) / ratios.length),       // the usual choice for ratios
+    overall: total(runs.map((r) => r.baseline)) / total(runs.map((r) => r.model)), // time saved over the whole set
+  };
+}
+
+/** The run whose removal moves the average most, and each summary without it. */
+function mostInfluential(runs) {
+  const all = summarise(runs);
+  return runs.map((r) => ({ name: r.name, without: summarise(runs.filter((x) => x !== r)) }))
+    .sort((a, b) => Math.abs(b.without.mean - all.mean) - Math.abs(a.without.mean - all.mean))[0];
+}
+
+/** Rounds to the figures the rougher measurement supports: "about 300" has one, or two at most. */
+const round = (value, figures = 2) => Number(value.toPrecision(figures));
+
+var D={"celsius":[{"name":"map_5_5","baseline":300,"model":0.06679,"stated":4492},{"name":"map_10_10","baseline":300,"model":0.06714,"stated":4468},{"name":"map_20_20","baseline":300,"model":0.03148,"stated":9530},{"name":"map_c1","baseline":300,"model":0.06541,"stated":4586},{"name":"map_c2","baseline":300,"model":0.06734,"stated":4455},{"name":"map_c3","baseline":300,"model":0.06583,"stated":4557},{"name":"map_c4","baseline":300,"model":0.0664,"stated":4518},{"name":"map_c5","baseline":300,"model":0.06605,"stated":4542},{"name":"map_c6","baseline":300,"model":0.06638,"stated":4519},{"name":"map_c7","baseline":300,"model":0.06724,"stated":4462}],"fem":[{"name":"Ibex","baseline":20.39,"model":0.136,"stated":150},{"name":"TinyRocket","baseline":18.13,"model":0.127,"stated":143},{"name":"SweRV","baseline":29.98,"model":0.116,"stated":258},{"name":"CVA6","baseline":21.26,"model":0.142,"stated":150},{"name":"Ariane133","baseline":91.08,"model":0.308,"stated":296},{"name":"Black Parrot","baseline":101.53,"model":0.308,"stated":330},{"name":"OpenTPU","baseline":112.54,"model":0.227,"stated":496},{"name":"BP Quad","baseline":121.12,"model":0.307,"stated":395}]},q=function(i){return document.getElementById(i)},x2=function(n){return n.toLocaleString('en-US')+'×'},pick=function(n){return document.querySelector('[name='+n+']:checked').value},say={mean:'The average of the speedups. One very fast run can lift it.',median:'Half the runs are faster than this, and half are slower.',geometric:'The usual average for ratios. It gives the same answer whichever tool you divide by.',overall:'All baseline time divided by all LayerTherm time.'};
+function run(){var d=D[pick('d')],k=pick('s'),all=summarise(d),v=all[k],out=mostInfluential(d),r=d.map(function(x){return x.baseline/x.model}),hi=Math.max.apply(null,r)*1.03,X=function(n){return 600*n/hi};
+q('b').textContent='About '+x2(round(v));q('w').textContent=say[k];q('m').setAttribute('x1',X(v));q('m').setAttribute('x2',X(v));q('lo').textContent='0×';q('hi').textContent=x2(round(hi/1.03));
+q('g').replaceChildren.apply(q('g'),r.map(function(n){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',X(n));c.setAttribute('cy',52);c.setAttribute('r',7);c.setAttribute('fill','#171a17');c.setAttribute('fill-opacity','.45');return c}));
+q('gt').textContent=d.length+' speedups from '+x2(round(Math.min.apply(null,r)))+' to '+x2(round(Math.max.apply(null,r)))+', with the chosen summary marked at about '+x2(round(v))+'.';
+q('i').textContent='Without '+out.name+', this figure would be about '+x2(round(out.without[k]))+'.';
+q('r').replaceChildren.apply(q('r'),d.map(function(x){var tr=document.createElement('tr');[x.name,(pick('d')==='celsius'?'about ':'')+x.baseline,x.model.toFixed(3),x2(round(x.baseline/x.model))].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.append(td)});return tr}))}
+document.addEventListener('change',run);run()})();</script></body></html>
