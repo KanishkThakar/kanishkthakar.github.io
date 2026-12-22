@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Why is it wrong? A concept for Kovaan</title><meta name="description" content="A resistor exercise that tells the student which mistake explains their answer.">
+<meta property="og:title" content="Why is it wrong? A concept for Kovaan"><meta property="og:description" content="A resistor exercise that tells the student which mistake explains their answer."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f6f8f6;color:#14231d}.note{background:#14231d;color:#fff}h1+p{color:#48584f}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}section{background:#fff;border:1px solid #d3dcd6;border-radius:12px;padding:22px}h2{font-size:18px;margin:0 0 12px}svg{display:block;width:100%;height:auto}text{font:600 15px system-ui,sans-serif;fill:#14231d}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}label{font-weight:600;font-size:16px}input{display:block;width:100%;font:inherit;padding:9px 11px;margin:4px 0 0;border:1px solid #74857b;border-radius:8px;background:#fff;color:#14231d}#r{font-size:22px}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}button{font:inherit;font-size:16px;padding:7px 13px;border:1px solid #0d6b48;border-radius:99px;background:#fff;color:#0d6b48;cursor:pointer}.m{font-size:21px;font-weight:700;margin:20px 0 6px}.ok{color:#0d6b48}.no{color:#a3311a}.ask{color:#745000}#w{margin:0;min-height:80px;color:#33433a}:focus-visible{outline:3px solid #0d6b48;outline-offset:2px}@media(max-width:720px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Kovaan. The real site is <a href="https://www.kovaan.com">kovaan.com</a>. No AI model runs here.</header>
+<main><h1>Not just wrong. Why it’s wrong.</h1><p>Work out the resistor that protects this LED. Then try a wrong answer.</p>
+<div class="g"><section><h2>The circuit</h2><svg viewBox="0 0 400 210" role="img" aria-labelledby="ct"><title id="ct">A supply, a resistor and an LED in one loop</title><g fill="none" stroke="#14231d" stroke-width="3"><path d="M60 85V40H150M250 40H340V80M340 130V175H60V125"/><rect x="150" y="26" width="100" height="28" rx="3"/><path d="M40 85H80M50 97H70M40 109H80M50 121H70"/><path d="M322 82H358L340 116ZM322 120H358M340 116V130" /></g><path d="M364 88l14-8M364 100l14-8" stroke="#a3311a" stroke-width="3"/><text x="200" y="78" text-anchor="middle">R = ?</text><text x="92" y="108" id="sv"></text><text x="312" y="105" text-anchor="end" id="lv"></text><text x="200" y="198" text-anchor="middle" id="iv"></text></svg>
+<div class="f"><label>Supply (V)<input id="s" inputmode="decimal" value="9"></label><label>LED (V)<input id="l" inputmode="decimal" value="2"></label><label>Current (mA)<input id="c" inputmode="decimal" value="20"></label></div></section>
+<section><h2><label for="r">Your resistor, in ohms</label></h2><input id="r" inputmode="decimal" autocomplete="off" value="450"><div class="b" id="b" role="group" aria-label="Try an answer"></div><div aria-live="polite"><p class="m" id="m"></p><p id="w"></p></div></section></div></main>
+<script>(function(){
+// A student works out the resistor that protects an LED. If the answer is wrong, which mistake explains it?
+// R = (supply - LED drop) / current. Units: volts, milliamps, ohms.
+const E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82];
+
+const MISTAKES = [
+  { id: 'forgot-led', says: 'Forgot the voltage the LED uses', hint: 'How much voltage is left for the resistor once the LED has taken its share?', wrong: ({ supply, led, mA }) => supply / (mA / 1000) },
+  { id: 'added-led', says: 'Added the LED voltage instead of taking it away', hint: 'The LED and the resistor share the supply. Should the resistor get more than the supply gives?', wrong: ({ supply, led, mA }) => (supply + led) / (mA / 1000) },
+  { id: 'led-only', says: 'Used the LED voltage instead of the resistor voltage', hint: 'Ohm’s law needs the voltage across the resistor. Which part did you measure?', wrong: ({ led, mA }) => led / (mA / 1000) },
+  { id: 'milliamps', says: 'Used milliamps as if they were amps', hint: 'Ohm’s law uses amps. How many amps is this current?', wrong: ({ supply, led, mA }) => (supply - led) / mA },
+  { id: 'multiplied', says: 'Multiplied by the current instead of dividing', hint: 'If you want less current, should the resistor be bigger or smaller?', wrong: ({ supply, led, mA }) => (supply - led) * (mA / 1000) },
+];
+
+function answer({ supply, led, mA }) {
+  if (![supply, led, mA].every((n) => Number.isFinite(n) && n > 0)) throw new Error('Values must be above zero');
+  if (supply <= led) throw new Error('The supply must be higher than the LED voltage');
+  return (supply - led) / (mA / 1000);
+}
+
+// The next E12 resistor at or above the exact value, so the current never goes over the target.
+function standard(ohms) {
+  for (let ten = 10 ** Math.floor(Math.log10(ohms) - 1); ; ten *= 10) for (const v of E12) if (v * ten >= ohms * (1 - 1e-9)) return Number((v * ten).toPrecision(3));
+}
+
+const near = (a, b, tolerance) => Math.abs(a - b) <= tolerance * b + 1e-12;
+
+// mark: 'right', 'safe' (a standard value that keeps the current at or just under target), 'known mistake' or 'faculty'.
+function review(circuit, given, tolerance = 0.02) {
+  const exact = answer(circuit);
+  if (!Number.isFinite(given) || given <= 0) return { mark: 'faculty', exact, causes: [] };
+  if (near(given, exact, tolerance)) return { mark: 'right', exact, causes: [] };
+  if (near(given, standard(exact), 1e-6)) return { mark: 'safe', exact, causes: [] };
+  // Two mistakes can lead to the same number. Report every one that fits, and let a person choose.
+  const causes = MISTAKES.filter((m) => near(given, m.wrong(circuit), tolerance)).map(({ id, says, hint }) => ({ id, says, hint }));
+  return { mark: causes.length ? 'known mistake' : 'faculty', exact, causes };
+}
+
+const current = ({ supply, led }, ohms) => ((supply - led) / ohms) * 1000;
+
+var q=function(i){return document.getElementById(i)},n=function(i){var v=q(i).value.replace(/[,\s]/g,'');return v===''?NaN:Number(v)},f=function(x){return Number(x.toPrecision(3)).toLocaleString('en-IN')};
+function run(){var k={supply:n('s'),led:n('l'),mA:n('c')},g=n('r'),r;q('sv').textContent=isFinite(k.supply)?k.supply+' V':'';q('lv').textContent=isFinite(k.led)?k.led+' V':'';q('iv').textContent=isFinite(k.mA)?k.mA+' mA':'';
+try{r=review(k,g)}catch(e){q('m').className='m ask';q('m').textContent='Check the circuit';q('w').textContent=e.message+'.';return}
+var M={right:['ok','Right','The current is '+f(current(k,g))+' mA.'],safe:['ok','Right, and it’s a real part','The exact value is '+f(r.exact)+' ohms. This is the next standard size, and the current is '+f(current(k,g))+' mA.'],faculty:['ask',isFinite(g)&&g>0?'Ask your instructor':'Enter an answer',isFinite(g)&&g>0?'This doesn’t match a mistake we know. The current would be '+f(current(k,g))+' mA.':'Use ohms, such as 330.']};
+if(r.mark==='known mistake'){q('m').className='m no';q('m').textContent=r.causes.map(function(c){return c.says}).join(', or ');q('w').textContent=r.causes[0].hint+' With this resistor the current would be '+f(current(k,g))+' mA.'}else{q('m').className='m '+M[r.mark][0];q('m').textContent=M[r.mark][1];q('w').textContent=M[r.mark][2]}}
+[450,550,100,0.35,390,1234].forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v;b.addEventListener('click',function(){q('s').value=9;q('l').value=2;q('c').value=20;q('r').value=v;run()});q('b').append(b)});document.addEventListener('input',run);run()})();</script></body></html>
