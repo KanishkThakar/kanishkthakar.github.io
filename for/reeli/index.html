@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reeli: keeping “no leak” out of the defects list · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“No leak under the sink” must never become a leak. The fix, and a working demo for the AI and voice engineering role at Reeli. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“No leak under the sink” must never become a leak.">
+<meta property="og:description" content="“No leak under the sink” must never become a leak. The fix, and a working demo for the AI and voice engineering role at Reeli. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6f4;--text:#0c100e;--muted:#4b544f;--line:#d6dcd8;--primary:#0b6b38;--onPrimary:#ffffff;--accent:#0b6b38;--radius:12px;--display:'Newsreader';--body:'Inter';--mono:'IBM Plex Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/reeli/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/reeli/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reeli: keeping “no leak” out of the defects list · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“No leak under the sink” must never become a leak. The fix, and a working demo for the AI and voice engineering role at Reeli. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Reeli</span><span>AI and voice engineering · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Talk the way you already talk on site.”<cite>— <a href="https://reeli.ai" rel="noopener nofollow" target="_blank">sherlock by Reeli, read 23 Dec 2026</a></cite></blockquote>
+<h1>“No leak under the sink” must never become a leak.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Reeli. Inspectors talk about what is broken, what is fine and what they could not tell, often in one breath. If a report mixes those up, the client worries about a defect that is not there, or misses one that is. I built a small check that sorts each spoken note into found, ruled out or needs a second look. I have not used sherlock, so you may already handle this.</p>
+<div class="btns"><a class="btn" href="#demo">Say something</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Your promise</div><div>sherlock turns the way inspectors already talk into a professional finding, in the right section.</div><a href="https://reeli.ai" rel="noopener nofollow" target="_blank">https://reeli.ai</a></li><li><div class="meta">23 Dec 2026 · Your About page may not be indexed</div><div>On reeli.ai and gosherlock.ai, the About page tells Google that its real address is the homepage.</div><a href="https://reeli.ai/about-us" rel="noopener nofollow" target="_blank">https://reeli.ai/about-us</a></li><li><div class="meta">2001 · A method that has lasted</div><div>NegEx, by Chapman and others, found negated conditions in clinical notes. The same idea fits inspection notes.</div><a href="https://doi.org/10.1006/jbin.2001.1029" rel="noopener nofollow" target="_blank">https://doi.org/10.1006/jbin.2001.1029</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What I noticed on the site.</h2><p>I read both public pages. No link was broken among the 8 I checked, and there were no script errors.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>About page</td><td>Its canonical link points to the homepage</td><td>Point it to itself</td></tr><tr><td>Titles</td><td>Both pages share one title and one description</td><td>Give the About page its own</td></tr><tr><td>Slow phones</td><td>Main content after about 9 seconds on a simulated slow phone</td><td>Show the headline before the scripts run</td></tr><tr><td>Link previews</td><td>No preview image</td><td>Add one, since inspectors share links by text</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">findings.mjs: found, ruled out or unsure.</h2><p>A word such as “no” or “free of” covers what follows, until the sentence turns with “but” or “however”. Phrases such as “not only” and “no access” are left out, because they don’t rule anything out. The inspector’s own words stay with every line.</p><p>The 18 example sentences are ones I wrote. Real notes are messier, with accents, half sentences and trade slang, so this belongs behind a language model as a safety check, not in place of one.</p>
+<pre><code>// What did the inspector find, rule out, or only suspect? &quot;No leak under the sink&quot; must never become &quot;leak&quot;.
+// The approach follows NegEx (Chapman et al., 2001): a cue such as &quot;no&quot; covers the words after it, until the clause turns.
+const DEFECTS = { leak: /\b(?:leak(?:s|ing|age)?|drip(?:s|ping)?)\b/, crack: /\bcrack(?:s|ed|ing)?\b/, mold: /\b(?:mou?ld|mildew)\b/, corrosion: /\b(?:corro(?:sion|ded)|rust(?:ed|y|ing)?)\b/, rot: /\b(?:rot|rotted|rotten|rotting)\b/, &#x27;water stain&#x27;: /\bwater stain(?:s|ing)?\b/, &#x27;loose fitting&#x27;: /\bloose\b/, &#x27;missing part&#x27;: /\bmissing\b/ };
+const ROOMS = /\b(kitchen|bathroom|bedroom|attic|basement|garage|roof|crawl ?space|hallway|laundry|living room|deck)\b/g;
+const NOT_REALLY = /\b(?:not only|no doubt|no question|not sure (?:if|whether)|can ?not rule out|can&#x27;t rule out|could not rule out|couldn&#x27;t rule out|no access|no change)\b/g;
+const ABSENT = /\b(?:no|not|never|without|free of|free from|didn&#x27;t|did not|don&#x27;t|do not|doesn&#x27;t|does not|isn&#x27;t|aren&#x27;t|wasn&#x27;t|weren&#x27;t|rule[ds]? out|negative for)\b/g;
+const UNSURE = /\b(?:possible|possibly|probable|probably|maybe|may|might|could be|looks like|appears|suspect(?:ed)?|not sure|can ?not rule out|can&#x27;t rule out|could not rule out|couldn&#x27;t rule out)\b/g;
+const TURN = /\b(?:but|however|although|though|except|apart from|yet)\b|[;:]|,\s*(?=(?:the|there|i|we|it|some|a|an)\b)/g;
+
+const normal = (s) =&gt; s.toLowerCase().replace(/[’‘]/g, &quot;&#x27;&quot;);
+const starts = (re, s) =&gt; [...s.matchAll(re)].map((m) =&gt; m.index);
+
+export function findings(notes) {
+  const out = []; let room = null;
+  for (const raw of notes.split(/(?&lt;=[.!?])\s+|\n+/).map((x) =&gt; x.trim()).filter(Boolean)) {
+    const s = normal(raw), turns = [0, ...starts(TURN, s), s.length];
+    const seen = [...s.matchAll(ROOMS)].map((m) =&gt; m[1]);
+    if (seen.length) room = seen[0];
+    for (let i = 0; i + 1 &lt; turns.length; i++) {
+      const clause = s.slice(turns[i], turns[i + 1]), hidden = clause.replace(NOT_REALLY, (m) =&gt; &#x27;#&#x27;.repeat(m.length));
+      for (const [name, re] of Object.entries(DEFECTS)) {
+        const hit = re.exec(clause); if (!hit) continue;
+        const before = (cue, text) =&gt; starts(cue, text).some((at) =&gt; at &lt; hit.index);
+        const after = clause.slice(hit.index + hit[0].length);
+        const absent = before(ABSENT, hidden) || /^\s*(?:was|were|is|are)(?: not|n&#x27;t)\b|^\s*(?:was|were|is|are) (?:absent|ruled out)\b/.test(after);
+        out.push({ defect: name, status: before(UNSURE, clause) ? &#x27;check&#x27; : absent ? &#x27;ruled out&#x27; : &#x27;found&#x27;, room, words: raw });
+      }
+    }
+  }
+  return out;
+}
+
+// The mistake this prevents: every defect word becomes a finding.
+export const wordMatch = (notes) =&gt; Object.entries(DEFECTS).filter(([, re]) =&gt; re.test(normal(notes))).map(([name]) =&gt; name);
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - There is a leak under the kitchen sink.
+ok 2 - No leak under the kitchen sink.
+ok 3 - I didn’t see any mold in the attic.
+ok 4 - No leaks or corrosion on the pipes.
+ok 5 - No leaks, but the trap is corroded.
+ok 6 - The roof has a crack, no water stains inside.
+ok 7 - Possible rot behind the trim.
+ok 8 - There may be mold behind the drywall.
+ok 9 - I can’t rule out a leak.
+ok 10 - Not sure if that is rust.
+ok 11 - Not only is it cracked, it is loose.
+ok 12 - No access to the crawl space; water stains near the hatch.
+ok 13 - The railing is not loose.
+ok 14 - Mold was not visible.
+ok 15 - The basement is free of cracks.
+ok 16 - Two shingles missing on the roof.
+ok 17 - No doubt there is rust here.
+ok 18 - Everything looks good.
+ok 19 - the room carries over until another one is named
+ok 20 - the inspector’s own words are kept with every finding
+ok 21 - matching words alone would report a defect that was ruled out
+ok 22 - empty notes
+# tests 22
+# pass 22
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;import(&#x27;./findings.mjs&#x27;).then(m =&gt; console.log(m.findings(&#x27;No leaks, but the trap is corroded.&#x27;).map(x =&gt; x.defect + &#x27;: &#x27; + x.status)))&quot;
+# [ &#x27;leak: ruled out&#x27;, &#x27;corrosion: found&#x27; ]</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Edit the note. Try adding “no”, “may be” or “but” and watch the lines move.</p><div class="demo"><div id="re"><style>#re button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#re iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:10px;background:#fff}#reO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="reA" aria-pressed="false">Section today</button> <button type="button" id="reB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="reO" hidden><div><p>The “Say it” step on <a href="https://reeli.ai">reeli.ai</a> on 23 Dec 2026 shows one note about a loose handrail turned into a written finding. It does not show what happens to things the inspector checked and found fine.</p></div></div>
+<div id="reN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="reT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('reO').hidden=n;q('reN').hidden=!n;q('reA').setAttribute('aria-pressed',!n);q('reB').setAttribute('aria-pressed',n);q('reT').textContent=n?"Rebuilt: found, ruled out and unsure are kept apart.":"Today: one note, one finding."}q('reA').addEventListener('click',function(){show(false)});q('reB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI and voice engineering · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to what Reeli does.</p><div class="cards"><div class="card"><h3>Labels to data</h3><p>NyayaLens AI and Metrology: OCR reads package labels, and rules check what was read. Your label capture is close to this.</p></div><div class="card"><h3>Voice in, action out</h3><p>Soul Yatri Voice: a speech-to-speech prototype in three languages, with interruption handling and turn detection.</p></div><div class="card"><h3>Mobile and photos</h3><p>At Taiuo Tech I built with Expo, React Native and FastAPI, including checks on photo quality before analysis.</p></div><div class="card"><h3>Rules beside the model</h3><p>NMIMS Exam Timetable Generator: a language model reads messy sheets, and a separate validator decides if the result is right.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this run on real notes?</h2><p>Send me a few anonymised transcripts and I will measure it this week. Paid trial, contract, internship or a role, remote from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI and voice engineering%20at%20Reeli">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Reeli_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Reeli. Colours and type follow <a href="https://reeli.ai" rel="noopener nofollow">Reeli’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

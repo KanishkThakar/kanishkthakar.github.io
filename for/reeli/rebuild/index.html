@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Said, ruled out or suspected, a concept for sherlock</title><meta name="description" content="Type what an inspector would say and see what goes into the report.">
+<meta property="og:title" content="Said, ruled out or suspected, a concept for sherlock"><meta property="og:description" content="Type what an inspector would say and see what goes into the report."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#08090b;color:#f2f2ef}.note{background:#f2f2ef;color:#08090b}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1 em{color:#2ecc6b}h1+p{color:#b7bab6}
+label{font-weight:650;display:block}textarea{display:block;width:100%;min-height:150px;margin:8px 0 0;padding:14px 16px;font:inherit;font-size:19px;border:1px solid #666b6a;border-radius:12px;background:#121416;color:#f2f2ef;resize:vertical}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 24px}button{font:inherit;font-size:16px;padding:8px 14px;border:1px solid #2ecc6b;border-radius:99px;background:transparent;color:#5fe091;cursor:pointer}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}section{background:#121416;border:1px solid #2c3130;border-top:4px solid #ff8a73;border-radius:12px;padding:18px 20px}section.c{border-top-color:#f0c14b}section.r{border-top-color:#2ecc6b}h2{font-size:18px;margin:0 0 8px}ul{margin:0;padding:0;list-style:none}li{padding:9px 0;border-top:1px solid #2c3130}li b{display:block}li span,.e{color:#b7bab6}.e{margin:0}#x{margin:18px 0 0;color:#c9ccc8}:focus-visible{outline:3px solid #5fe091;outline-offset:3px}@media(max-width:760px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Reeli or sherlock. The real site is <a href="https://reeli.ai">reeli.ai</a>. No AI model or microphone here.</header>
+<main><h1>Say it. <em>Exactly as you meant it.</em></h1><p>An inspector says what is wrong, what is fine and what they could not tell. All three belong in the report, in the right place.</p>
+<label for="n">What the inspector said</label><textarea id="n" spellcheck="false"></textarea><div class="b" id="b" role="group" aria-label="Examples"></div>
+<div aria-live="polite"><div class="g"><section><h2>Found</h2><div id="f"></div></section><section class="c"><h2>Needs a second look</h2><div id="c"></div></section><section class="r"><h2>Checked, nothing found</h2><div id="r"></div></section></div><p id="x"></p></div></main>
+<script>(function(){
+// What did the inspector find, rule out, or only suspect? "No leak under the sink" must never become "leak".
+// The approach follows NegEx (Chapman et al., 2001): a cue such as "no" covers the words after it, until the clause turns.
+const DEFECTS = { leak: /\b(?:leak(?:s|ing|age)?|drip(?:s|ping)?)\b/, crack: /\bcrack(?:s|ed|ing)?\b/, mold: /\b(?:mou?ld|mildew)\b/, corrosion: /\b(?:corro(?:sion|ded)|rust(?:ed|y|ing)?)\b/, rot: /\b(?:rot|rotted|rotten|rotting)\b/, 'water stain': /\bwater stain(?:s|ing)?\b/, 'loose fitting': /\bloose\b/, 'missing part': /\bmissing\b/ };
+const ROOMS = /\b(kitchen|bathroom|bedroom|attic|basement|garage|roof|crawl ?space|hallway|laundry|living room|deck)\b/g;
+const NOT_REALLY = /\b(?:not only|no doubt|no question|not sure (?:if|whether)|can ?not rule out|can't rule out|could not rule out|couldn't rule out|no access|no change)\b/g;
+const ABSENT = /\b(?:no|not|never|without|free of|free from|didn't|did not|don't|do not|doesn't|does not|isn't|aren't|wasn't|weren't|rule[ds]? out|negative for)\b/g;
+const UNSURE = /\b(?:possible|possibly|probable|probably|maybe|may|might|could be|looks like|appears|suspect(?:ed)?|not sure|can ?not rule out|can't rule out|could not rule out|couldn't rule out)\b/g;
+const TURN = /\b(?:but|however|although|though|except|apart from|yet)\b|[;:]|,\s*(?=(?:the|there|i|we|it|some|a|an)\b)/g;
+
+const normal = (s) => s.toLowerCase().replace(/[’‘]/g, "'");
+const starts = (re, s) => [...s.matchAll(re)].map((m) => m.index);
+
+function findings(notes) {
+  const out = []; let room = null;
+  for (const raw of notes.split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim()).filter(Boolean)) {
+    const s = normal(raw), turns = [0, ...starts(TURN, s), s.length];
+    const seen = [...s.matchAll(ROOMS)].map((m) => m[1]);
+    if (seen.length) room = seen[0];
+    for (let i = 0; i + 1 < turns.length; i++) {
+      const clause = s.slice(turns[i], turns[i + 1]), hidden = clause.replace(NOT_REALLY, (m) => '#'.repeat(m.length));
+      for (const [name, re] of Object.entries(DEFECTS)) {
+        const hit = re.exec(clause); if (!hit) continue;
+        const before = (cue, text) => starts(cue, text).some((at) => at < hit.index);
+        const after = clause.slice(hit.index + hit[0].length);
+        const absent = before(ABSENT, hidden) || /^\s*(?:was|were|is|are)(?: not|n't)\b|^\s*(?:was|were|is|are) (?:absent|ruled out)\b/.test(after);
+        out.push({ defect: name, status: before(UNSURE, clause) ? 'check' : absent ? 'ruled out' : 'found', room, words: raw });
+      }
+    }
+  }
+  return out;
+}
+
+// The mistake this prevents: every defect word becomes a finding.
+const wordMatch = (notes) => Object.entries(DEFECTS).filter(([, re]) => re.test(normal(notes))).map(([name]) => name);
+
+var X={'A full walk-through':'In the kitchen, no leak under the sink, but the trap is corroded. Moving to the attic. There may be mold behind the insulation. No water stains. The roof has two shingles missing.','No leak':'No leak under the kitchen sink.','Not only':'Not only is the deck cracked, the handrail is loose.','No access':'No access to the crawl space; water stains near the hatch.'},q=function(i){return document.getElementById(i)};
+function box(id,l,none){var e;if(!l.length){e=document.createElement('p');e.className='e';e.textContent=none}else{e=document.createElement('ul');l.forEach(function(x){var li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=x.defect.charAt(0).toUpperCase()+x.defect.slice(1)+(x.room?', '+x.room:'');s.textContent='“'+x.words+'”';li.append(b,s);e.append(li)})}q(id).replaceChildren(e)}
+function run(){var F=findings(q('n').value),by=function(s){return F.filter(function(x){return x.status===s})},w=F.length-by('found').length;box('f',by('found'),'Nothing yet.');box('c',by('check'),'Nothing yet.');box('r',by('ruled out'),'Nothing yet.');q('x').textContent=w?'Matching words alone would report '+w+(w===1?' defect that was':' defects that were')+' not confirmed.':''}
+Object.keys(X).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.addEventListener('click',function(){q('n').value=X[k];run()});q('b').append(b)});q('n').value=X['A full walk-through'];q('n').addEventListener('input',run);run()})();</script></body></html>
