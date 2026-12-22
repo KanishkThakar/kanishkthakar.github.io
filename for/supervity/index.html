@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
 <style>:root{--bg:#ffffff;--surface:#f4ffe7;--text:#141414;--muted:#5c5c5c;--line:#dfe5d6;--primary:#141414;--onPrimary:#ffffff;--accent:#3f6b00;--radius:12px;--display:'Funnel Display';--body:'Poppins';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
 a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 24px}
 header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
@@ -25,6 +25,7 @@ h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
 .lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
 .rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
 .btn.alt{background:transparent;color:var(--primary)}
 section{padding:56px 0;border-top:1px solid var(--line)}
@@ -59,7 +60,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 </head>
 <body>
 <a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
-<header class="top"><div class="wrap"><span>Kanishk Thakar → Supervity</span><span>Forward Deployed AI Engineer, Mumbai · Mumbai</span></div></header>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Supervity. <a href="https://www.supervity.ai/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Supervity</span><span>Forward Deployed AI Engineer, Mumbai · Mumbai</span></div></header>
 <main id="main" class="wrap">
 <div class="hero">
 <blockquote>“09:43 Exception routed to owner. 09:46 Approval captured and attached.”<cite>— <a href="https://www.supervity.ai/governance" rel="noopener nofollow" target="_blank">Audit playback on Supervity&#x27;s governance page, read 22 Dec 2026</a></cite></blockquote>
