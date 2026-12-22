@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fastn: the monitoring demo doesn’t add up · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Three customers ran 1,236 times. All 48 ran 1,196. The fix, and a working demo for the Product Engineer, Embed &amp; SDKs role at fastn. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Three customers ran 1,236 times. All 48 ran 1,196.">
+<meta property="og:description" content="Three customers ran 1,236 times. All 48 ran 1,196. The fix, and a working demo for the Product Engineer, Embed &amp; SDKs role at fastn. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f9;--text:#0a0b0e;--muted:#4c5160;--line:#d9dbe4;--primary:#4a45c9;--onPrimary:#ffffff;--accent:#4a45c9;--radius:12px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/fastn/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/fastn/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="fastn: the monitoring demo doesn’t add up · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Three customers ran 1,236 times. All 48 ran 1,196. The fix, and a working demo for the Product Engineer, Embed &amp; SDKs role at fastn. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → fastn</span><span>Product Engineer, Embed &amp; SDKs · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Customers see what failed and why. You see every customer.”<cite>— <a href="https://fastn.ai" rel="noopener nofollow" target="_blank">fastn homepage, read 23 Dec 2026</a></cite></blockquote>
+<h1>Three customers ran 1,236 times. All 48 ran 1,196.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with fastn. The Health panel on your homepage sells monitoring, and an engineer who is deciding whether to trust it will do the sum. Under “Runs today”, three customers add up to 1,236. The total for all 48 starts at 1,184 and had reached 1,196 after 35 seconds. I know it is sample data. I wrote a check that catches this, and rebuilt the panel so its totals come from its rows.</p>
+<div class="btns"><a class="btn" href="#demo">Try the panel</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Runs</div><div>412 + 388 + 436 = 1,236 in the table, against 1,196 in the tile above it.</div><a href="https://fastn.ai" rel="noopener nofollow" target="_blank">https://fastn.ai</a></li><li><div class="meta">23 Dec 2026 · Records</div><div>The tile says 38,190 records synced. Further down, only 38,122 were processed, and 37,824 of those synced.</div><a href="https://fastn.ai" rel="noopener nofollow" target="_blank">https://fastn.ai</a></li><li><div class="meta">23 Dec 2026 · A failure with no failed step</div><div>The sample run marked “Failed” with a 422 error lists 1 step, 1 success and 0 errors.</div><a href="https://fastn.ai" rel="noopener nofollow" target="_blank">https://fastn.ai</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The rest of what I checked.</h2><p>Security looks well kept from outside. Your domain rejects forged email, and the main site sends all the usual protection headers. I looked only at what any visitor’s browser receives, and tested nothing.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Headers on app.fastn.ai</td><td>None of the usual protection headers</td><td>Send the same set as the main site</td></tr><tr><td>Email records</td><td>One old Microsoft record, ms94827747.msv1.invalid, is still listed as a mail server</td><td>Remove it. Google handles your mail</td></tr><tr><td>HubSpot sample workflow</td><td>852 runs with 0 failed in one table, “failed 1 of 12 runs today” in another</td><td>Feed every panel from one sample file</td></tr><tr><td>@fastn-ai/embed 0.10.0</td><td>I read the core source. Late mounts, remounts and expired tokens are handled with care</td><td>Nothing to add. It is good work</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">reconcile.mjs: does the dashboard agree with itself?</h2><p>atLeastRows() knows that a total may be larger than the rows on show, but never smaller. parts(), same() and run() cover splits, repeated figures and runs that fail without a failed step. totals() removes the problem by working everything out from the rows.</p><p>It checks sums, not truth. If the rows are wrong, the totals will be wrong in the same way.</p>
+<pre><code>// Do the numbers on a dashboard agree with each other?
+// A total can be larger than the rows shown (&quot;+ 45 more&quot;), but it can never be smaller.
+const whole = (n, name) =&gt; { if (!Number.isInteger(n) || n &lt; 0) throw new Error(`${name} must be a whole number, zero or more`); return n; };
+const plus = (rows, key) =&gt; rows.reduce((s, r) =&gt; s + whole(r[key], `${r.name ?? &#x27;row&#x27;}.${key}`), 0);
+
+// rows: what is listed. hidden: how many more rows exist but are not shown.
+export function atLeastRows({ label, total, rows, key, hidden = 0 }) {
+  const sum = plus(rows, key); whole(total, label);
+  if (sum &gt; total) return { label, ok: false, why: `The ${rows.length} rows shown add up to ${sum}, but the total says ${total}` };
+  if (!hidden &amp;&amp; sum !== total) return { label, ok: false, why: `Every row is shown and they add up to ${sum}, but the total says ${total}` };
+  return { label, ok: true, why: hidden ? `${total - sum} left for the ${hidden} rows not shown` : &#x27;Adds up&#x27; };
+}
+
+// One whole split into parts, such as synced + failed + skipped = processed.
+export function parts({ label, whole: all, parts: p }) {
+  const sum = Object.entries(p).reduce((s, [k, v]) =&gt; s + whole(v, k), 0); whole(all, label);
+  return { label, ok: sum === all, why: sum === all ? &#x27;Adds up&#x27; : `The parts add up to ${sum}, but the whole says ${all}` };
+}
+
+// The same figure, printed in two places.
+export function same({ label, values }) {
+  const seen = [...new Set(Object.values(values).map((v) =&gt; whole(v, label)))];
+  return { label, ok: seen.length &lt; 2, why: seen.length &lt; 2 ? &#x27;Same everywhere&#x27; : Object.entries(values).map(([k, v]) =&gt; `${k} says ${v}`).join(&#x27;, &#x27;) };
+}
+
+// A run that failed must have a failed step to blame.
+export function run({ label, status, steps, success, error }) {
+  if (success + error &gt; steps) return { label, ok: false, why: `${success + error} results for ${steps} steps` };
+  if (status === &#x27;failed&#x27; &amp;&amp; error === 0) return { label, ok: false, why: &#x27;The run failed, but no step did&#x27; };
+  if (status === &#x27;completed&#x27; &amp;&amp; error &gt; 0) return { label, ok: false, why: `The run completed with ${error} failed` };
+  return { label, ok: true, why: &#x27;Consistent&#x27; };
+}
+
+// The cure: totals are computed from the rows, so they cannot drift.
+export function totals(customers) {
+  const t = { customers: customers.length, runs: plus(customers, &#x27;runs&#x27;), failed: plus(customers, &#x27;failed&#x27;) };
+  if (customers.some((c) =&gt; c.failed &gt; c.runs)) throw new Error(&#x27;More failures than runs&#x27;);
+  return { ...t, attention: customers.filter((c) =&gt; c.failed &gt; 0).length, successRate: t.runs ? (t.runs - t.failed) / t.runs : null };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - three rows cannot be more than the total for all 48
+ok 2 - a bigger total is fine while rows are hidden
+ok 3 - with every row shown, the total must match exactly
+ok 4 - synced, failed and skipped add up to processed
+ok 5 - one figure in two places must be one figure
+ok 6 - a failed run needs a failed step
+ok 7 - a completed run cannot hide a failed step, or report extra ones
+ok 8 - computed totals always pass their own check, on 2,000 random dashboards
+ok 9 - no customers means no success rate, not zero
+ok 10 - bad data is refused
+# tests 10
+# pass 10
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;import(&#x27;./reconcile.mjs&#x27;).then(m =&gt; console.log(m.atLeastRows({ label: &#x27;Runs&#x27;, total: 1196, hidden: 45, key: &#x27;runs&#x27;, rows: [{ runs: 412 }, { runs: 388 }, { runs: 436 }] }).why))&quot;
+# The 3 rows shown add up to 1236, but the total says 1196</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Make a few runs fail and watch the tiles, the table and the check line move together.</p><div class="demo"><div id="fs"><style>#fs button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#fs iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:10px;background:#fff}#fsO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="fsA" aria-pressed="false">Section today</button> <button type="button" id="fsB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="fsO" hidden><div><p>The Health panel on <a href="https://fastn.ai">fastn.ai</a>, watched for 35 seconds on 23 Dec 2026:</p><ul><li>Runs today: 1,184, rising to 1,196</li><li>Globex 412, Initech 388, Umbrella 436, and 45 more customers</li><li>412 + 388 + 436 = <strong>1,236</strong></li></ul></div></div>
+<div id="fsN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="fsT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('fsO').hidden=n;q('fsN').hidden=!n;q('fsA').setAttribute('aria-pressed',!n);q('fsB').setAttribute('aria-pressed',n);q('fsT').textContent=n?"Rebuilt: the totals come from the rows.":"Today: three customers have more runs than all 48 together."}q('fsA').addEventListener('click',function(){show(false)});q('fsB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Product Engineer, Embed &amp; SDKs · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to the role.</p><div class="cards"><div class="card"><h3>React and TypeScript products</h3><p>At Taiuo Tech I built with React, Next.js, Expo and FastAPI for clients in the US.</p></div><div class="card"><h3>I read SDKs before I use them</h3><p>I forked Agent-S, an open-source agent, and added a browser mode and a new model provider, with 19 tests.</p></div><div class="card"><h3>Agents with approvals</h3><p>Human Graph: agents act in a browser and a person approves steps. Your “nothing ships until you approve” is the same idea.</p></div><div class="card"><h3>Checks beside the AI</h3><p>NMIMS Exam Timetable Generator: a language model reads messy sheets, and a separate validator decides if the result is right.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want someone who does the sum?</h2><p>I can fix the homepage panel this week, then work on the embed and SDKs. Paid trial, contract or full-time, remote from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Product Engineer, Embed &amp; SDKs%20at%20fastn">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_fastn_Product_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with fastn. Colours and type follow <a href="https://fastn.ai" rel="noopener nofollow">fastn’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
