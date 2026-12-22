@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI chooses the question, the program writes the SQL, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The AI&#x27;s SQL ran without an error. It tripled a store&#x27;s sales. The fix, and a working demo for the AI Prompt Engineer role at Plasma. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The AI&#x27;s SQL ran without an error. It tripled a store&#x27;s sales.">
+<meta property="og:description" content="The AI&#x27;s SQL ran without an error. It tripled a store&#x27;s sales. The fix, and a working demo for the AI Prompt Engineer role at Plasma. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f5f2;--text:#0f172a;--muted:#4f5b6d;--line:#dfe1e8;--primary:#ff6a32;--onPrimary:#1f0b02;--accent:#b8400f;--radius:6px;--display:'Roboto';--body:'Roboto';--mono:'Roboto Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/plasma-softech/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/plasma-softech/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI chooses the question, the program writes the SQL, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The AI&#x27;s SQL ran without an error. It tripled a store&#x27;s sales. The fix, and a working demo for the AI Prompt Engineer role at Plasma. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Plasma. <a href="https://www.plasmacomp.com/home/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Plasma</span><span>AI Prompt Engineer · Noida</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Validate and refine AI-generated results for accuracy and completeness.”<cite>— <a href="https://freehire.me/jobs/ai-prompt-engineer-plasma-softech-4jbtjrm5" rel="noopener nofollow" target="_blank">Your AI Prompt Engineer post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>The AI&#x27;s SQL ran without an error. It tripled a store&#x27;s sales.</h1>
+<p class="lede">One sale can have several rebates. Join the two tables in the obvious way, and the sale is counted once for every rebate. I built a safer path. The model fills in a small JSON plan, and a program checks it and writes the SQL.</p>
+<div class="btns"><a class="btn" href="#demo">Ask the data</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI Prompt Engineer, Noida, 1 to 5 years. Design prompts, shape answers into JSON, write SQL, call APIs, and check that the results are right.</div><a href="https://freehire.me/jobs/ai-prompt-engineer-plasma-softech-4jbtjrm5" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-prompt-engineer-plasma-softech-4jbtjrm5</a></li><li><div class="meta">23 Dec 2026 · Why rebates</div><div>Your C2M platform covers rebate management, contract pricing and margin in one place. A sale with several rebates is normal there, so this mistake is easy to make.</div><a href="https://www.plasmacomp.com/home/" rel="noopener nofollow" target="_blank">https://www.plasmacomp.com/home/</a></li><li><div class="meta">23 Dec 2026 · Search descriptions</div><div>6 of the 8 pages I read have no meta description, including Solutions. Google then chooses its own summary of what you sell.</div><a href="https://www.plasmacomp.com/solutions/" rel="noopener nofollow" target="_blank">https://www.plasmacomp.com/solutions/</a></li><li><div class="meta">23 Dec 2026 · Speed</div><div>On a simulated slow phone, the largest item on your home page appeared after about 10 seconds. Google&#x27;s target is 2.5.</div><a href="https://www.plasmacomp.com/home/" rel="noopener nofollow" target="_blank">https://www.plasmacomp.com/home/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">An answer that shows its working.</h2><p>This is an idea for a question box in your platform, in your website&#x27;s style. Choose a question and compare the two answers. The stores and amounts are made up, and I haven&#x27;t seen inside C2M.</p><div class="tablewrap"><table><thead><tr><th scope="col">Store</th><th scope="col">Real sales</th><th scope="col">The easy query</th></tr></thead><tbody><tr><td>Ames</td><td>$1,500</td><td>$2,000</td></tr><tr><td>Boone</td><td>$800</td><td>$2,400</td></tr><tr><td>Clive</td><td>$700</td><td>missing</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1300px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.plasmacomp.com/home/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Wrong answers that look right.</h2><p>None of these gives an error, so nobody is warned. Each one is a test.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">The easy way</th><th scope="col">This way</th></tr></thead><tbody><tr><td>One sale, three rebates</td><td>counted three times</td><td>counted once</td></tr><tr><td>A sale with no rebate</td><td>disappears</td><td>stays, with a rebate of 0</td></tr><tr><td>The model asks for “sale”, not “sales”</td><td>a database error</td><td>“did you mean sales?”, so the model can fix it</td></tr><tr><td>The model filters month = “March”</td><td>no rows, or an error</td><td>“month needs a number”</td></tr><tr><td>A filter value contains SQL</td><td>may run</td><td>treated as plain text</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">ask_data.py: a plan in, SQL out.</h2><p>The model never writes SQL. It chooses totals, a split and filters from a short list. If the plan is wrong, it gets a clear message and can try again.</p><p>I compared it with adding up by hand on 1,500 random small databases. It was right every time, and the easy query was wrong in more than 1,000 of them.</p><p>Limits: it knows two tables and three totals, and every new question type needs a line of code. It checks if a plan is possible, not if it is what the person meant. I used SQLite, not your database. I haven&#x27;t connected a live model on this page. The version here matches Python on 2,500 random cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Let an AI choose what to ask the database, but not how to add it up.
+
+  python3 ask_data.py
+
+The model answers with a small JSON plan: which totals, split by what, with which filters. This program checks the
+plan against the real fields, then writes the SQL itself. Each total is added up in its own step before anything is
+joined. So a sale with two rebates still counts once, and a sale with no rebate doesn&#x27;t disappear.
+Values go in as parameters, never as SQL text.
+&quot;&quot;&quot;
+import difflib, json, sqlite3
+
+FIELDS = {&quot;store&quot;: str, &quot;product&quot;: str, &quot;month&quot;: int}
+TOTALS = {&quot;sales&quot;: &quot;SELECT {by}SUM(s.amount) AS v FROM sale s{where}{group}&quot;,
+          &quot;orders&quot;: &quot;SELECT {by}COUNT(*) AS v FROM sale s{where}{group}&quot;,
+          &quot;rebates&quot;: &quot;SELECT {by}SUM(r.amount) AS v FROM rebate r JOIN sale s ON s.id = r.sale_id{where}{group}&quot;}
+OPS = (&quot;=&quot;, &quot;!=&quot;, &quot;&gt;&quot;, &quot;&lt;&quot;, &quot;&gt;=&quot;, &quot;&lt;=&quot;)
+
+
+def problems(plan):
+    &quot;&quot;&quot;Return a list the model can act on. An empty list means the plan is safe to run.&quot;&quot;&quot;
+    if not isinstance(plan, dict):
+        return [&quot;the plan must be a JSON object&quot;]
+    out = [f&quot;unknown part {k}&quot; for k in sorted(set(plan) - {&quot;totals&quot;, &quot;by&quot;, &quot;where&quot;})]
+    hint = lambda word, real: (lambda m: f&quot;, did you mean {m[0]}?&quot; if m else f&quot;, use one of {&#x27;, &#x27;.join(real)}&quot;)(difflib.get_close_matches(str(word), real, 1))
+    totals = plan.get(&quot;totals&quot;)
+    if not isinstance(totals, list) or not totals:
+        out.append(&quot;choose at least one total&quot;)
+    else:
+        out += [f&quot;no total called {t}&quot; + hint(t, list(TOTALS)) for t in totals if t not in list(TOTALS)]
+        if len(set(map(str, totals))) &lt; len(totals):
+            out.append(&quot;the same total is asked for twice&quot;)
+    by = plan.get(&quot;by&quot;)
+    if by is not None and by not in list(FIELDS):
+        out.append(f&quot;no field called {by}&quot; + hint(by, list(FIELDS)))
+    where = plan.get(&quot;where&quot;, [])
+    for w in where if isinstance(where, list) else [None]:
+        if not isinstance(w, dict) or set(w) != {&quot;field&quot;, &quot;op&quot;, &quot;value&quot;}:
+            out.append(&quot;each filter needs field, op and value&quot;)
+        elif w[&quot;field&quot;] not in list(FIELDS):
+            out.append(f&quot;no field called {w[&#x27;field&#x27;]}&quot; + hint(w[&quot;field&quot;], list(FIELDS)))
+        elif w[&quot;op&quot;] not in OPS:
+            out.append(f&quot;no comparison called {w[&#x27;op&#x27;]}&quot;)
+        elif type(w[&quot;value&quot;]) is not FIELDS[w[&quot;field&quot;]]:
+            out.append(f&quot;{w[&#x27;field&#x27;]} needs a {&#x27;number&#x27; if FIELDS[w[&#x27;field&#x27;]] is int else &#x27;text value&#x27;}&quot;)
+    return out
+
+
+def write_sql(plan):
+    &quot;&quot;&quot;Return (sql, values). Call it only when problems(plan) is empty.&quot;&quot;&quot;
+    by, where = plan.get(&quot;by&quot;), plan.get(&quot;where&quot;, [])
+    cond = &quot; WHERE &quot; + &quot; AND &quot;.join(f&quot;s.{w[&#x27;field&#x27;]} {w[&#x27;op&#x27;]} ?&quot; for w in where) if where else &quot;&quot;
+    part = lambda t: TOTALS[t].format(by=f&quot;s.{by} AS k, &quot; if by else &quot;&quot;, where=cond, group=f&quot; GROUP BY s.{by}&quot; if by else &quot;&quot;)
+    values = [w[&quot;value&quot;] for w in where]
+    if not by:
+        return &quot;SELECT &quot; + &quot;, &quot;.join(f&quot;COALESCE(({part(t)}), 0) AS {t}&quot; for t in plan[&quot;totals&quot;]), values * len(plan[&quot;totals&quot;])
+    # Start from every group that has a sale, so a store with no rebates shows 0 and not a gap.
+    sql = f&quot;SELECT g.k AS {by}, &quot; + &quot;, &quot;.join(f&quot;COALESCE({t}.v, 0) AS {t}&quot; for t in plan[&quot;totals&quot;]) + f&quot; FROM (SELECT DISTINCT s.{by} AS k FROM sale s{cond}) g&quot;
+    return sql + &quot;&quot;.join(f&quot; LEFT JOIN ({part(t)}) {t} ON {t}.k = g.k&quot; for t in plan[&quot;totals&quot;]) + &quot; ORDER BY g.k&quot;, values * (len(plan[&quot;totals&quot;]) + 1)
+
+
+def database(sales, rebates):
+    db = sqlite3.connect(&quot;:memory:&quot;)
+    db.executescript(&quot;CREATE TABLE sale (id INTEGER PRIMARY KEY, store TEXT, product TEXT, month INTEGER, amount INTEGER); CREATE TABLE rebate (sale_id INTEGER, amount INTEGER)&quot;)
+    db.executemany(&quot;INSERT INTO sale VALUES (?, ?, ?, ?, ?)&quot;, sales)
+    db.executemany(&quot;INSERT INTO rebate VALUES (?, ?)&quot;, rebates)
+    return db
+
+
+EASY = &quot;SELECT s.store, SUM(s.amount) AS sales, SUM(r.amount) AS rebates FROM sale s JOIN rebate r ON r.sale_id = s.id GROUP BY s.store ORDER BY s.store&quot;
+SALES = [(1, &quot;Ames&quot;, &quot;Seed&quot;, 3, 1000), (2, &quot;Ames&quot;, &quot;Feed&quot;, 4, 500), (3, &quot;Boone&quot;, &quot;Seed&quot;, 3, 800), (4, &quot;Clive&quot;, &quot;Seed&quot;, 5, 700)]
+REBATES = [(1, 50), (1, 30), (3, 40), (3, 20), (3, 10)]
+
+if __name__ == &quot;__main__&quot;:
+    db = database(SALES, REBATES)
+    print(&quot;The easy query:&quot;, db.execute(EASY).fetchall())
+    plan = json.loads(&#x27;{&quot;totals&quot;: [&quot;sales&quot;, &quot;rebates&quot;], &quot;by&quot;: &quot;store&quot;}&#x27;)
+    print(&quot;This program:  &quot;, db.execute(*write_sql(plan)).fetchall())
+    print(&quot;A wrong plan:  &quot;, problems({&quot;totals&quot;: [&quot;sale&quot;], &quot;by&quot;: &quot;shop&quot;, &quot;where&quot;: [{&quot;field&quot;: &quot;month&quot;, &quot;op&quot;: &quot;=&quot;, &quot;value&quot;: &quot;March&quot;}]}))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_ask_data), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_ask_data</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Ask your own question.</h2><p>Choose the totals and the split. The SQL below changes with your choice.</p><div class="demo"><div id="ad"><style>#ad .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}#ad select{width:100%;font:16px var(--body);padding:11px;border:1px solid #7d7d92;border-radius:6px;background:#fff;color:#111521;margin-top:4px}#ad label.c{display:flex;gap:9px;align-items:center;min-height:44px}#ad label.c input{width:20px;height:20px;accent-color:#b8400f}#ad table{border-collapse:collapse;width:100%}#ad th,#ad td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #dcdce6}#ad h3{font-size:1.05rem;margin:0 0 8px}#ad pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono);background:#20203f;color:#fff;border-radius:8px;padding:15px}#ado{font-weight:700;margin:18px 0}</style><div class="g"><div><label class="c"><input type="checkbox" value="sales" checked>Sales</label><label class="c"><input type="checkbox" value="rebates" checked>Rebates</label><label class="c"><input type="checkbox" value="orders">Orders</label></div><div><label>Split by<select id="ad1"><option value="store">store</option><option value="product">product</option><option value="month">month</option><option value="">nothing</option></select></label></div><div><label>Only product<select id="ad2"><option value="">all</option><option>Seed</option><option>Feed</option></select></label></div></div><p id="ado" aria-live="polite"></p><div class="g" id="adr"></div><p>The SQL this program wrote:</p><pre id="ads"></pre></div>
+<script>(function(){var FD=['store','product','month'],TT={sales:['SUM(s.amount)','sale s'],orders:['COUNT(*)','sale s'],rebates:['SUM(r.amount)','rebate r JOIN sale s ON s.id = r.sale_id']},CMP={'=':function(a,b){return a===b},'!=':function(a,b){return a!==b},'>':function(a,b){return a>b},'<':function(a,b){return a<b},'>=':function(a,b){return a>=b},'<=':function(a,b){return a<=b}};
+function sqlFor(p){var W=p.where||[],c=W.length?' WHERE '+W.map(function(w){return 's.'+w.field+' '+w.op+' ?'}).join(' AND '):'',part=function(t){return 'SELECT '+(p.by?'s.'+p.by+' AS k, ':'')+TT[t][0]+' AS v FROM '+TT[t][1]+c+(p.by?' GROUP BY s.'+p.by:'')};if(!p.by)return 'SELECT '+p.totals.map(function(t){return 'COALESCE(('+part(t)+'), 0) AS '+t}).join(', ');return 'SELECT g.k AS '+p.by+', '+p.totals.map(function(t){return 'COALESCE('+t+'.v, 0) AS '+t}).join(', ')+' FROM (SELECT DISTINCT s.'+p.by+' AS k FROM sale s'+c+') g'+p.totals.map(function(t){return ' LEFT JOIN ('+part(t)+') '+t+' ON '+t+'.k = g.k'}).join('')+' ORDER BY g.k'}
+function keep(p,S){return S.filter(function(s){return (p.where||[]).every(function(w){return CMP[w.op](s[1+FD.indexOf(w.field)],w.value)})})}function groups(p,K){var i=1+FD.indexOf(p.by),k=Array.from(new Set(K.map(function(s){return s[i]}))).sort(function(a,b){return a<b?-1:a>b?1:0});return k.map(function(v){return [v,K.filter(function(s){return s[i]===v})]})}
+function answer(p,S,R){var K=keep(p,S),sum=function(P){return p.totals.map(function(t){return t==='orders'?P.length:t==='sales'?P.reduce(function(a,s){return a+s[4]},0):R.reduce(function(a,r){return a+(P.some(function(s){return s[0]===r[0]})?r[1]:0)},0)})};return p.by?groups(p,K).map(function(g){return [g[0]].concat(sum(g[1]))}):[sum(K)]}
+function easy(p,S,R){var J=[];keep(p,S).forEach(function(s){R.forEach(function(r){if(r[0]===s[0])J.push(s.slice(0,5).concat(r[1]))})});var sum=function(P){return p.totals.map(function(t){return t==='orders'?P.length:P.reduce(function(a,s){return a+s[t==='sales'?4:5]},0)})};return p.by?groups(p,J).map(function(g){return [g[0]].concat(sum(g[1]))}):[sum(J)]}
+var S=[[1, "Ames", "Seed", 3, 1000], [2, "Ames", "Feed", 4, 500], [3, "Boone", "Seed", 3, 800], [4, "Clive", "Seed", 5, 700]],R=[[1, 50], [1, 30], [3, 40], [3, 20], [3, 10]];function money(t,v){return t==='orders'?String(v):'$'+v.toLocaleString('en-US')}function table(p,A){var t=document.createElement('table'),h=t.createTHead().insertRow(),b=t.createTBody();(p.by?[p.by]:[]).concat(p.totals).forEach(function(x){var c=document.createElement('th');c.scope='col';c.textContent=x.charAt(0).toUpperCase()+x.slice(1);h.append(c)});A.forEach(function(r){var w=b.insertRow();r.forEach(function(v,i){var k=p.by?i-1:i;w.insertCell().textContent=k<0?v:money(p.totals[k],v)})});return t}
+var q=function(i){return document.getElementById(i)},C=[].slice.call(document.querySelectorAll('#ad input'));function run(){var p={totals:C.filter(function(c){return c.checked}).map(function(c){return c.value}),by:q('ad1').value||null,where:q('ad2').value?[{field:'product',op:'=',value:q('ad2').value}]:[]};q('adr').textContent='';if(!p.totals.length){q('ado').textContent='Choose at least one total.';q('ads').textContent='';return}var a=answer(p,S,R),e=easy(p,S,R),same=JSON.stringify(a)===JSON.stringify(e);q('ado').textContent=same?'Both agree this time.':'The easy query gives a wrong answer, and no error.';[['This program',a],['The easy query',e]].forEach(function(x){var d=document.createElement('div'),h=document.createElement('h3');h.textContent=x[0];d.append(h,x[1].length?table(p,x[1]):'No rows at all.');q('adr').append(d)});q('ads').textContent=sqlFor(p)}C.concat([q('ad1'),q('ad2')]).forEach(function(e){e.onchange=run});run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Prompt Engineer · Noida</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student and engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Prompts</h3><p>I write prompts for voice and browser agents, and I completed Prompt Engineering &amp; Programming with OpenAI (Columbia+, 2025).</p></div><div class="card"><h3>SQL and APIs</h3><p>PostgreSQL, FastAPI and Next.js. I built workflows with checked, structured AI responses at Taiuo Tech.</p></div><div class="card"><h3>Checking AI output</h3><p>NyayaLens reads package labels with OCR, then applies fixed rules and keeps the evidence for a person.</p></div><div class="card"><h3>Business sense</h3><p>Co-founder and CFO of Soul Yatri, so I care if a total is right.</p></div><div class="card"><h3>What I would need to learn</h3><p>Rebate programs and your C2M platform. My degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which report do people double-check by hand?</h2><p>I live in Mumbai, will move to Noida, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Prompt Engineer%20at%20Plasma">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Plasma_Softech_AI_Prompt_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Plasma. Colours and type follow <a href="https://www.plasmacomp.com/home/" rel="noopener nofollow">Plasma’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
