@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A release check that tells real progress from luck, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The new prompt passes 3 more tests. Better, or lucky? The fix, and a working demo for the Associate Forward Deployed Engineer (AI) role at SimplifyX. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The new prompt passes 3 more tests. Better, or lucky?">
+<meta property="og:description" content="The new prompt passes 3 more tests. Better, or lucky? The fix, and a working demo for the Associate Forward Deployed Engineer (AI) role at SimplifyX. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f1f8;--text:#211e1f;--muted:#5f565c;--line:#e6d9e6;--primary:#8a3f87;--onPrimary:#ffffff;--accent:#13705b;--radius:16px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/simplifyx/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/simplifyx/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A release check that tells real progress from luck, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The new prompt passes 3 more tests. Better, or lucky? The fix, and a working demo for the Associate Forward Deployed Engineer (AI) role at SimplifyX. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with SimplifyX. <a href="https://www.simplifyx.com/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → SimplifyX</span><span>Associate Forward Deployed Engineer (AI) · Pune</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Own projects from problem definition through deployment and impact measurement.”<cite>— <a href="https://freehire.me/jobs/associate-forward-deployed-engineer-simplifyx-nruin2lt" rel="noopener nofollow" target="_blank">Your Associate Forward Deployed Engineer post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>The new prompt passes 3 more tests. Better, or lucky?</h1>
+<p class="lede">A team changes a prompt, the score goes up a little, and it ships. Often that is chance. I built a check that says whether the lead is real, how many more cases you need when it isn&#x27;t, and which failures should stop a release at any score.</p>
+<div class="btns"><a class="btn" href="#demo">Test a release</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Associate Forward Deployed Engineer, Pune, 2+ years including internships. Build AI agents with banking clients, and measure if they work.</div><a href="https://freehire.me/jobs/associate-forward-deployed-engineer-simplifyx-nruin2lt" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/associate-forward-deployed-engineer-simplifyx-nruin2lt</a></li><li><div class="meta">23 Dec 2026 · What you promise clients</div><div>Your site says you agree how to measure results at the start, and don&#x27;t quote any before you have looked at the client&#x27;s work. This check is made for that habit.</div><a href="https://www.simplifyx.com/" rel="noopener nofollow" target="_blank">https://www.simplifyx.com/</a></li><li><div class="meta">23 Dec 2026 · Cut off on a phone</div><div>On a 390-pixel phone screen, the menu button at the top and the cookie notice run past the right edge. The notice is 429 pixels wide, so the ends of its lines are missing.</div><a href="https://www.simplifyx.com/" rel="noopener nofollow" target="_blank">https://www.simplifyx.com/</a></li><li><div class="meta">23 Dec 2026 · One heavy picture</div><div>A single background texture is 1.6 MB, about half of everything the desktop page loads. The page still opens fast, so this is an easy saving.</div><a href="https://www.simplifyx.com/" rel="noopener nofollow" target="_blank">https://www.simplifyx.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">“A named person decides.” Here is what they would see.</h2><p>Your site shows work moving from arrival to a named person&#x27;s decision. This is an idea for that step when the work is a new prompt, in your style. Switch between the three releases. The results are made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">The result</th><th scope="col">What the reviewer is told</th></tr></thead><tbody><tr><td>Release A: fixes 5, breaks 2</td><td>ask for about 120 cases, since luck does this 23% of the time</td></tr><tr><td>Release B: fixes 9, breaks 1</td><td>approve, since luck does this about 1% of the time</td></tr><tr><td>Release C: fixes 14, breaks a must-pass case</td><td>stop, at any score</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1250px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.simplifyx.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The same lead can mean different things.</h2><p>Each of these is a test. Percentages alone hide this, because both prompts agree on most cases and those cases prove nothing.</p><div class="tablewrap"><table><thead><tr><th scope="col">Fixed and broken</th><th scope="col">The score says</th><th scope="col">This says</th></tr></thead><tbody><tr><td>5 fixed, 0 broken</td><td>5 ahead</td><td>ship: a 3% chance of luck</td></tr><tr><td>25 fixed, 20 broken</td><td>5 ahead</td><td>test more: that happens by chance</td></tr><tr><td>30 fixed, 1 must-pass case failed</td><td>29 ahead</td><td>stop</td></tr><tr><td>0 fixed, 6 broken</td><td>6 behind</td><td>stop: it is worse</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">prompt_gate.py: count only the disagreements.</h2><p>If two prompts were equally good, each case where they differ would be a coin toss. That gives an exact chance that a lead is luck. It is McNemar&#x27;s exact test, with a must-pass rule in front.</p><p>I ran 6,000 comparisons of two equally good prompts. Fewer than 5% were wrongly approved, which is the limit I set.</p><p>Limits: it needs a clear pass or fail for each case. If you check after every new case, luck gets more chances to fool you, so choose the size first. A language model can also answer the same case differently twice, so run each case more than once. The version on this page matches Python on 3,000 random test runs.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;The new prompt passes more tests than the old one. Better, or lucky?
+
+  python3 prompt_gate.py results.json
+
+Both prompts answer the same cases. Cases where they agree say nothing about which is better, so only the
+disagreements count. If the prompts were equally good, each disagreement would be a coin toss, and that gives
+an exact chance of seeing a lead this big by luck. (Statisticians call it McNemar&#x27;s exact test, one-sided.)
+Some cases must never break, such as &quot;don&#x27;t promise a loan&quot;. One of those failing stops the release.
+&quot;&quot;&quot;
+import json, sys
+
+RISK = 0.05  # how often we accept being fooled by luck
+
+
+def luck(wins, losses):
+    &quot;&quot;&quot;Chance of at least this many wins if every disagreement were a coin toss.&quot;&quot;&quot;
+    n = wins + losses
+    total, ways = 0, 1  # start with &quot;wins every time&quot; and walk down, so each step is one multiplication
+    for k in range(n, wins - 1, -1):
+        total, ways = total + ways, ways * k // (n - k + 1)
+    return total / 2 ** n
+
+
+def gate(cases, risk=RISK):
+    &quot;&quot;&quot;cases: [{&quot;id&quot;, &quot;old&quot;: bool, &quot;new&quot;: bool, &quot;must&quot;: bool}]. Returns the decision and the reason.&quot;&quot;&quot;
+    wins = [c[&quot;id&quot;] for c in cases if c[&quot;new&quot;] and not c[&quot;old&quot;]]
+    losses = [c[&quot;id&quot;] for c in cases if c[&quot;old&quot;] and not c[&quot;new&quot;]]
+    broken = [c[&quot;id&quot;] for c in cases if c.get(&quot;must&quot;) and not c[&quot;new&quot;]]
+    w, l = len(wins), len(losses)
+    p = luck(w, l)
+    r = {&quot;wins&quot;: w, &quot;losses&quot;: l, &quot;luck&quot;: p, &quot;broken&quot;: broken, &quot;check&quot;: losses, &quot;more&quot;: None}
+    if broken:
+        r.update(result=&quot;stop&quot;, why=f&quot;{len(broken)} must-pass case{&#x27;s&#x27; if len(broken) &gt; 1 else &#x27;&#x27;} failed&quot;)
+    elif w &gt; l and p &lt;= risk:
+        r.update(result=&quot;ship&quot;, why=&quot;the lead is too big to be luck&quot;)
+    elif w &gt; l:
+        # If the lead keeps this shape, how many times bigger must the test set be? Capped at 50.
+        times = next((k for k in range(2, 51) if luck(w * k, l * k) &lt;= risk), None)
+        r.update(result=&quot;test more&quot;, why=&quot;this lead could easily be luck&quot;, more=times and len(cases) * times)
+    elif l &gt; w and luck(l, w) &lt;= risk:
+        r.update(result=&quot;stop&quot;, why=&quot;the new prompt is worse&quot;)
+    else:
+        r.update(result=&quot;no change&quot;, why=&quot;the new prompt isn&#x27;t ahead&quot;)
+    return r
+
+
+if __name__ == &quot;__main__&quot;:
+    c = json.load(open(sys.argv[1]))
+    r = gate(c)
+    print(f&quot;{r[&#x27;result&#x27;].upper()}: {r[&#x27;why&#x27;]}. Fixed {r[&#x27;wins&#x27;]}, broke {r[&#x27;losses&#x27;]}, chance of luck {r[&#x27;luck&#x27;]:.1%}.&quot;)
+    if r[&quot;more&quot;]:
+        print(f&quot;About {r[&#x27;more&#x27;]} cases would settle it, if the pattern holds. You have {len(c)}.&quot;)
+    if r[&quot;check&quot;]:
+        print(&quot;Read these first:&quot;, &quot;, &quot;.join(r[&quot;check&quot;]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_prompt_gate), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_prompt_gate</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Move the results.</h2><p>Keep the lead at 5 and raise both sliders. The score stays the same, but the answer changes.</p><div class="demo"><div id="pg"><style>#pg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 26px}#pg input[type=range]{width:100%;accent-color:#8a3f87;height:32px}#pg label.c{display:flex;gap:10px;align-items:center;min-height:44px}#pg label.c input{width:20px;height:20px;accent-color:#8a3f87}#pgo{font-size:2rem;font-weight:700;margin:18px 0 2px}#pg .bar{height:14px;border-radius:99px;background:#eee4f0;overflow:hidden;margin:12px 0}#pg .bar i{display:block;height:14px;background:#8a3f87}</style><div class="g"><div><label for="pg1">Cases the new prompt fixes: <b id="pg1v"></b></label><input type="range" id="pg1" min="0" max="40" value="5"></div><div><label for="pg2">Cases it breaks: <b id="pg2v"></b></label><input type="range" id="pg2" min="0" max="40" value="2"></div></div><label class="c"><input type="checkbox" id="pg3">One more broken case is a must-pass case</label><p id="pgo" aria-live="polite"></p><p id="pgw"></p><div class="bar"><i id="pgb"></i></div><p id="pgl"></p></div>
+<script>(function(){function luck(w,l){var n=w+l,t=0,c=1;for(var k=n;k>=w;k--){t+=Math.exp(lc(n,k)-n*Math.LN2)}return Math.min(1,t)}var LF=[0];function lf(n){for(var i=LF.length;i<=n;i++)LF[i]=LF[i-1]+Math.log(i);return LF[n]}function lc(n,k){return lf(n)-lf(k)-lf(n-k)}
+function gate(C,risk){if(risk==null)risk=.05;var ids=function(f){return C.filter(f).map(function(c){return c.id})},W=ids(function(c){return c.new&&!c.old}),L=ids(function(c){return c.old&&!c.new}),B=ids(function(c){return c.must&&!c.new}),w=W.length,l=L.length,p=luck(w,l),r={wins:w,losses:l,luck:p,broken:B,check:L,more:null},e=risk+1e-12;if(B.length){r.result='stop';r.why=B.length+' must-pass case'+(B.length>1?'s':'')+' failed'}else if(w>l&&p<=e){r.result='ship';r.why='the lead is too big to be luck'}else if(w>l){for(var k=2;k<51&&!r.more;k++)if(luck(w*k,l*k)<=e)r.more=C.length*k;r.result='test more';r.why='this lead could easily be luck'}else if(l>w&&luck(l,w)<=e){r.result='stop';r.why='the new prompt is worse'}else{r.result='no change';r.why="the new prompt isn't ahead"}return r}
+function mk(w,l,t,b){var C=[],i;for(i=0;i<w;i++)C.push({id:'w'+i,old:false,new:true});for(i=0;i<l;i++)C.push({id:'l'+i,old:true,new:false});for(i=0;i<b;i++)C.push({id:'m'+i,old:true,new:false,must:true});while(C.length<t)C.push({id:'s'+C.length,old:true,new:true});return C}function pc(x){return x<.001?'under 0.1%':(x*100).toFixed(1)+'%'}
+var q=function(i){return document.getElementById(i)};function run(){var w=+q('pg1').value,l=+q('pg2').value,b=q('pg3').checked?1:0,n=Math.max(40,w+l+b),r=gate(mk(w,l,n,b));q('pg1v').textContent=w;q('pg2v').textContent=l;q('pgo').textContent={ship:'Ship it','test more':'Test more first',stop:'Stop','no change':'Keep the old prompt'}[r.result];q('pgw').textContent=r.why.charAt(0).toUpperCase()+r.why.slice(1)+'.'+(r.more?' About '+r.more+' cases would settle it, if the pattern holds. You have '+n+'.':r.result==='test more'?' Even a test set 50 times bigger may not settle it.':'');q('pgb').style.width=Math.max(r.luck*100,1)+'%';q('pgl').textContent='Chance that equally good prompts give a lead like this: '+pc(r.luck)+'.'}['pg1','pg2','pg3'].forEach(function(i){q(i).oninput=run});run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Associate Forward Deployed Engineer (AI) · Pune</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I&#x27;m not from an IIT, so here is what I can show instead.</p><div class="cards"><div class="card"><h3>Agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Measuring models</h3><p>I ran three Hindi speech-adaptation experiments and chose a model on held-out data, comparing loss, error rates and speed.</p></div><div class="card"><h3>Documents and evidence</h3><p>NyayaLens reads package labels with OCR, applies fixed checks, and keeps the image evidence for a person to review.</p></div><div class="card"><h3>Client work</h3><p>FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech. A software internship at Wavenet Technologies in 2024.</p></div><div class="card"><h3>What I would need to learn</h3><p>Banking systems, and LangGraph or Langfuse at client scale. My degree in data science at NMIMS runs until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which prompt are you unsure about?</h2><p>I live in Mumbai, will move to Pune, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Associate Forward Deployed Engineer (AI)%20at%20SimplifyX">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_SimplifyX_Associate_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with SimplifyX. Colours and type follow <a href="https://www.simplifyx.com/" rel="noopener nofollow">SimplifyX’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
