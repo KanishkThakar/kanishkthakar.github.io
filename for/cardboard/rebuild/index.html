@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>What does a timeline diff look like? A concept for Cardboard</title><meta name="description" content="Two people edit the same cut. See what each one changed, and the merged timeline.">
+<meta property="og:title" content="What does a timeline diff look like? A concept for Cardboard"><meta property="og:description" content="Two people edit the same cut. See what each one changed, and the merged timeline."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#000;color:#d9d9d9;font-family:Geist,system-ui,sans-serif}.note{background:#1c1c1c;color:#fff}h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#fff}h1+p{color:#b5b5b5}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 26px}button{font:inherit;padding:10px 17px;border:1px solid #8a8a8a;border-radius:10px;background:#000;color:#fff;cursor:pointer}button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+section{margin:0 0 22px}h2{font-size:17px;font-weight:600;color:#fff;margin:0 0 3px}section p{margin:0 0 9px;color:#b5b5b5}.w{overflow-x:auto}.tr{position:relative;height:42px;min-width:560px}.tr+.tr{height:34px;margin-top:4px}.tr div{position:absolute;top:0;bottom:0;border-radius:6px;padding:0 9px;line-height:42px;font-size:15px;overflow:hidden;white-space:nowrap;background:#2f2f2f;color:#fff;border:1px solid #585858}.tr+.tr div{line-height:32px;background:#3a2d06;border-color:#a88920;color:#ffe9a3}.tr div.ch,.tr+.tr div.ch{border:2px solid #7db8ff}.m{border:1px solid #585858;border-radius:14px;padding:18px}
+#k{margin:0;padding:0;list-style:none}#k li{background:#2b2107;border:1px solid #a88920;border-radius:10px;padding:12px 15px;color:#ffe9a3;margin-top:12px}:focus-visible{outline:3px solid #7db8ff;outline-offset:2px}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Cardboard. The real page is <a href="https://www.cardboard.ai/hard-problems">Hard problems</a>. The project is made up.</header>
+<main><h1>Two editors, one timeline</h1><p>Asha and Dev each edit a copy of the same cut. A blue outline marks what they changed.</p>
+<div class="b" role="group" aria-label="Situations"><button type="button">Trim and caption</button><button type="button">Move and insert</button><button type="button">Same edge, two trims</button><button type="button">Deleted and edited</button></div><div id="o"></div><div class="m" aria-live="polite"><div id="m"></div><ul id="k"></ul></div></main>
+<script>(function(){
+
+const same = (x         , y         ) => JSON.stringify(x) === JSON.stringify(y);
+const byId =                (rows     ) => new Map(rows.map((r) => [r.id, r]));
+/** Merge rows field by field. If both sides changed one field differently, keep the original and ask. */
+function rows               (base     , a     , b     , ask            )                 {
+  const O = byId(base), A = byId(a), B = byId(b), out = new Map           ();
+  for (const id of [...new Set([...O.keys(), ...A.keys(), ...B.keys()])].sort()) {
+    const o = O.get(id), x = A.get(id), y = B.get(id);
+    if (!o) { if (x && y && !same(x, y)) ask.push({ id, what: 'added twice', a: x, b: y }); out.set(id, (x ?? y) ); continue; }
+    if (!x && !y) continue;
+    if (!x || !y) { // one side deleted it: fine, unless the other side was working on it
+      if (same(x ?? y, o)) continue;
+      ask.push({ id, what: 'deleted and edited', a: x ?? null, b: y ?? null }); out.set(id, (x ?? y) ); continue;
+    }
+    const m = { ...o }                           ;
+    for (const k of Object.keys(o)                        ) {
+      if (same(x[k], y[k]) || same(y[k], o[k])) m[k] = x[k];
+      else if (same(x[k], o[k])) m[k] = y[k];
+      else ask.push({ id, what: k, a: x[k], b: y[k] });
+    }
+    out.set(id, m     );
+  }
+  return out;
+}
+/** Clip order: take the side that moved clips, then add each person's new clips behind the clip they were placed after. */
+function order(base        , a        , b        , keep             , ask            )           {
+  const ids = (t        ) => t.map((c) => c.id), O = ids(base), A = ids(a), B = ids(b);
+  const shared = O.filter((id) => A.includes(id) && B.includes(id)), only = (t          ) => t.filter((id) => shared.includes(id));
+  const movedA = !same(only(A), shared), movedB = !same(only(B), shared), clash = movedA && movedB && !same(only(A), only(B));
+  if (clash) ask.push({ id: 'order', what: 'order', a: only(A), b: only(B) });
+  const spine = clash ? [...shared] : movedA ? only(A) : only(B);
+  for (const id of O) if (keep.has(id) && !spine.includes(id)) { // kept after a "deleted and edited" question: back to its old place
+    let i = O.indexOf(id) - 1; while (i >= 0 && !spine.includes(O[i])) i--;
+    spine.splice(i < 0 ? 0 : spine.indexOf(O[i]) + 1, 0, id);
+  }
+  const runs = new Map                    (); // new clips, as unbroken runs behind the clip they were placed after
+  for (const side of [A, B]) {
+    const mine = new Map                  (); let after = '';
+    for (const id of side) if (spine.includes(id)) after = id; else if (!O.includes(id)) mine.set(after, [...(mine.get(after) ?? []), id]);
+    for (const [k, run] of mine) runs.set(k, [...(runs.get(k) ?? []), run]);
+  }
+  const put = (k        ) => [...new Set((runs.get(k) ?? []).sort((x, y) => (x[0] < y[0] ? -1 : 1)).flat())]; // both added here: a fixed order, whoever merges
+  return [...put(''), ...spine.filter((id) => keep.has(id)).flatMap((id) => [id, ...put(id)])];
+}
+function merge(base          , a          , b          )                                          {
+  const ask             = [], clips = rows(base.clips, a.clips, b.clips, ask), overlays = rows(base.overlays, a.overlays, b.overlays, ask), old = byId(base.clips);
+  for (const [id] of clips) if (old.has(id)) { // a clip kept after "deleted and edited" brings back the captions that went with it
+    const [gone, kept] = !a.clips.some((c) => c.id === id) ? [a, b] : !b.clips.some((c) => c.id === id) ? [b, a] : [null, null];
+    if (gone) for (const v of kept.overlays) if (v.clip === id && !gone.overlays.some((x) => x.id === v.id)) overlays.set(v.id, v);
+  }
+  for (const [id, c] of clips) if (c.in >= c.out) { // each trim was fine alone, but together nothing is left
+    ask.push({ id, what: 'nothing left after both trims', a: a.clips.find((x) => x.id === id), b: b.clips.find((x) => x.id === id) }); clips.set(id, old.get(id) );
+  }
+  for (const [id, v] of overlays) if (!clips.has(v.clip)) {
+    const o = base.overlays.find((x) => x.id === id); if (!same(o, v)) ask.push({ id, what: 'its clip was deleted', a: v, b: null });
+    overlays.delete(id);
+  }
+  const seq = order(base.clips, a.clips, b.clips, new Set(clips.keys()), ask);
+  return { timeline: { clips: seq.map((id) => clips.get(id) ), overlays: [...overlays.values()].sort((x, y) => (x.id < y.id ? -1 : 1)) }, ask };
+}
+/** Where everything lands on the clock. An overlay is hidden if its moment was trimmed away. */
+function layout(t          ) {
+  let now = 0; const start = new Map                (), clips = t.clips.map((c) => { const s = now; start.set(c.id, s); now += c.out - c.in; return { ...c, start: s, end: now }; }), C = byId(t.clips);
+  const overlays = t.overlays.map((v) => { const c = C.get(v.clip) , hidden = v.at < c.in || v.at >= c.out, s = start.get(v.clip)  + v.at - c.in; return { ...v, hidden, start: s, end: s + Math.min(v.dur, c.out - v.at) }; });
+  return { clips, overlays, length: now };
+}
+
+var base={clips:[{id:'c1',src:'Intro',in:0,out:6},{id:'c2',src:'Interview',in:10,out:20},{id:'c3',src:'Demo',in:0,out:8}],overlays:[{id:'o1',clip:'c2',at:14,dur:4,text:'Built in a week'}]};
+var X=[['Trims 3 seconds off the intro.',function(t){t.clips[0].out=3},'Rewrites the caption.',function(t){t.overlays[0].text='Built in 7 days'}],['Moves the demo to the front.',function(t){t.clips.unshift(t.clips.pop())},'Adds B-roll after the interview.',function(t){t.clips.splice(2,0,{id:'n1',src:'B-roll',in:0,out:4})}],['Ends the interview at 0:16.',function(t){t.clips[1].out=16},'Ends the interview at 0:18.',function(t){t.clips[1].out=18}],['Deletes the interview.',function(t){t.clips.splice(1,1);t.overlays=[]},'Starts the interview 2 seconds later.',function(t){t.clips[1].in=12}]];
+var g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('button')),el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},J=JSON.stringify;
+function draw(box,name,text,t,mark){var s=el('section'),w=el('div','w'),l=layout(t),a=el('div','tr'),b=el('div','tr'),old={},pos={};base.clips.forEach(function(c,i){old[c.id]=J(c);pos[c.id]=(base.clips[i-1]||{}).id});base.overlays.forEach(function(o){old[o.id]=J(o)});w.tabIndex=0;w.setAttribute('role','group');w.setAttribute('aria-label',name+' timeline');
+function put(row,r,label,raw){var d=el('div',mark&&(old[r.id]!==J(raw))?'ch':'',label);d.style.left=r.start/28*100+'%';d.style.width=(r.end-r.start)/28*100+'%';row.append(d)}
+l.clips.forEach(function(c,i){put(a,c,c.src+', '+(c.out-c.in)+' s',t.clips[i])});l.overlays.forEach(function(o,i){if(!o.hidden)put(b,o,o.text,t.overlays[i])});if(mark&&J(t.clips.map(function(c){return c.id}).filter(function(i){return old[i]}))!==J(base.clips.map(function(c){return c.id}).filter(function(i){return t.clips.some(function(c){return c.id===i})})))a.firstChild.className='ch';s.append(el('h2','',name),el('p','',text),w);w.append(a,b);box.append(s)}
+var F={in:'start',out:'end'},say=function(k){var c=base.clips.find(function(c){return c.id===k.id}),n=c?c.src:k.id;if(k.what==='in'||k.what==='out')return n+': should it '+F[k.what]+' at 0:'+k.a+' (Asha) or 0:'+k.b+' (Dev)? Until someone chooses, it still '+F[k.what]+'s at 0:'+c[k.what]+'.';if(k.what==='deleted and edited')return n+': Asha deleted it, but Dev was working on it. It stays, with its caption, until someone decides.';return n+': '+k.what+'.'};
+function run(i){var x=X[i],a=structuredClone(base),b=structuredClone(base);x[1](a);x[3](b);var r=merge(base,a,b);g('o').textContent='';g('m').textContent='';draw(g('o'),'Original','What both of them started from.',base,false);draw(g('o'),'Asha',x[0],a,true);draw(g('o'),'Dev',x[2],b,true);
+draw(g('m'),'Merged',r.ask.length?'One question for the team.':'Both changes kept. Nothing to resolve.',r.timeline,false);g('k').replaceChildren.apply(g('k'),r.ask.filter(function(k){return k.id!=='o1'}).map(function(k){return el('li','',say(k))}));B.forEach(function(e,j){e.setAttribute('aria-pressed',j===i)})}
+B.forEach(function(e,i){e.addEventListener('click',function(){run(i)})});run(0)})();</script></body></html>
