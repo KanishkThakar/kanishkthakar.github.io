@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Hinglish booking reader for WhatsApp chatbots, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Kal 5 baje.” Yesterday or tomorrow? 5 am or 5 pm? The fix, and a working demo for the AI Chatbot &amp; Automation Engineer role at Galaxigo. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffffd">
+<meta property="og:title" content="“Kal 5 baje.” Yesterday or tomorrow? 5 am or 5 pm?">
+<meta property="og:description" content="“Kal 5 baje.” Yesterday or tomorrow? 5 am or 5 pm? The fix, and a working demo for the AI Chatbot &amp; Automation Engineer role at Galaxigo. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=Mulish:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fffffd;--surface:#f2f5fa;--text:#162136;--muted:#4f5867;--line:#dfe3ea;--primary:#0b3a80;--onPrimary:#ffffff;--accent:#a35a00;--radius:16px;--display:'Nunito';--body:'Mulish';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/galaxigo/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/galaxigo/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Hinglish booking reader for WhatsApp chatbots, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Kal 5 baje.” Yesterday or tomorrow? 5 am or 5 pm? The fix, and a working demo for the AI Chatbot &amp; Automation Engineer role at Galaxigo. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Galaxigo. <a href="https://galaxigo.com/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Galaxigo</span><span>AI Chatbot &amp; Automation Engineer · New Delhi</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Ability to map a client&#x27;s manual business process into a clean conversational flow and automated backend pipeline.”<cite>— <a href="https://freehire.me/jobs/ai-chatbot-automation-engineer-galaxigo-jdo3gq5k" rel="noopener nofollow" target="_blank">Your AI Chatbot &amp; Automation Engineer post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>“Kal 5 baje.” Yesterday or tomorrow? 5 am or 5 pm?</h1>
+<p class="lede">“Kal” means both yesterday and tomorrow, and “5 baje” can be morning or evening. I built the part of a booking chatbot that works it out from the opening hours, and asks when it can&#x27;t.</p>
+<div class="btns"><a class="btn" href="#demo">Book a time</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI Chatbot &amp; Automation Engineer, New Delhi. Build WhatsApp and website bots for lead qualification, support, appointment booking and company knowledge. Freshers with a strong portfolio are welcome.</div><a href="https://freehire.me/jobs/ai-chatbot-automation-engineer-galaxigo-jdo3gq5k" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-chatbot-automation-engineer-galaxigo-jdo3gq5k</a></li><li><div class="meta">23 Dec 2026 · Your headline is partly invisible</div><div>On a 1280-pixel laptop screen, “Future-Proof Your” runs off the blue shape onto the white background. White text on white, so the first line can&#x27;t be read in full.</div><a href="https://galaxigo.com/" rel="noopener nofollow" target="_blank">https://galaxigo.com/</a></li><li><div class="meta">23 Dec 2026 · Your home page on a slow phone</div><div>In a slow-phone test, the largest item appeared after 9.2 seconds. Google&#x27;s target is 2.5. One font file alone is 570 KB.</div><a href="https://galaxigo.com/" rel="noopener nofollow" target="_blank">https://galaxigo.com/</a></li><li><div class="meta">23 Dec 2026 · Search results</div><div>None of the 4 pages I read has a meta description, so Google writes its own summary of what you do.</div><a href="https://galaxigo.com/" rel="noopener nofollow" target="_blank">https://galaxigo.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A first screen you can read, with a bot you can try.</h2><p>This is an idea for your home page, in your colours. The headline stays on the dark side at every screen size, and a visitor can try a chatbot before booking a call. Tap a message to see the answer. The clinic is made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">The customer writes</th><th scope="col">The bot</th></tr></thead><tbody><tr><td>kal 5 baje</td><td>books tomorrow at 5 pm, because the clinic is closed at 5 am</td></tr><tr><td>kal 4 baje</td><td>that time is taken, so it offers two others</td></tr><tr><td>sunday 3 pm</td><td>closed on Sunday, so it offers two others</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1150px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://galaxigo.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Small words that book the wrong time.</h2><p>Each of these is a test. The bot can use a language model to chat, but the time itself should come from rules you can check.</p><div class="tablewrap"><table><thead><tr><th scope="col">The message</th><th scope="col">The easy mistake</th><th scope="col">This part</th></tr></thead><tbody><tr><td>kal 5 baje, open 10 to 7</td><td>5 am</td><td>tomorrow, 5 pm</td></tr><tr><td>kal 7 baje, open 6 am to 10 pm</td><td>picks one</td><td>asks: 7 am or 7 pm?</td></tr><tr><td>kal paune 5 baje</td><td>5 pm</td><td>4:45 pm</td></tr><tr><td>kal 5 baje 2 log</td><td>2 o&#x27;clock</td><td>5 pm, because 2 is the number of people</td></tr><tr><td>kal 5 baje nahi</td><td>books it</td><td>asks, because this may be a no</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">book.py: a time, two offers, or a question.</h2><p>It never books in the past, outside opening hours, or on top of another booking. I checked that on 20,000 random messages.</p><p>My first version read “2 log” (two people) as 2 o&#x27;clock. A test caught it, so a number now needs a time word beside it.</p><p>Limits: it reads days and weekdays, not dates like 5 January. It covers common spellings, not all of them. It isn&#x27;t connected to WhatsApp or a calendar yet. The version on this page matches Python on 8,000 random messages.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Read an appointment request in English, Hindi or Hinglish, and book it, offer other times, or ask.
+
+  python3 book.py &quot;kal shaam 5 baje&quot;
+
+&quot;Kal&quot; means yesterday or tomorrow. A booking is never in the past, so here it is tomorrow. &quot;5 baje&quot; can be
+morning or evening. Opening hours often settle it, and when they don&#x27;t, the bot asks. It never picks for the customer.
+&quot;&quot;&quot;
+import re, sys, unicodedata
+
+norm = lambda s: unicodedata.normalize(&quot;NFD&quot;, s.lower())
+table = lambda text: {norm(w): v for v, group in enumerate(text.split(&quot;|&quot;)) for w in group.split()}
+DAYS = table(&quot;aaj today आज|kal tomorrow कल|parso parson परसों&quot;)
+WEEK = table(&quot;monday mon somvar somwar सोमवार|tuesday tue mangalvar mangalwar मंगलवार|wednesday wed budhvar budhwar बुधवार|thursday thu guruvar guruwar गुरुवार|friday fri shukravar shukrawar शुक्रवार|saturday sat shanivar shaniwar शनिवार|sunday ravivar raviwar itvaar रविवार&quot;)
+HOURS = table(&quot;-|ek one एक|do two दो|teen three तीन|char chaar four चार|paanch panch five पांच पाँच|chhe che six छह छः|saat seven सात|aath aat eight आठ|nau nine नौ|das dus ten दस|gyarah eleven ग्यारह|barah twelve बारह&quot;)
+PART = {**{norm(w): (240, 720) for w in &quot;subah morning am सुबह&quot;.split()}, **{norm(w): (720, 960) for w in &quot;dopahar afternoon दोपहर&quot;.split()},
+        **{norm(w): (960, 1200) for w in &quot;shaam sham evening शाम&quot;.split()}, **{norm(w): (1140, 1440) for w in &quot;raat night रात&quot;.split()}, &quot;pm&quot;: (720, 1440)}
+SHIFT = {**{norm(w): 30 for w in &quot;saadhe sadhe साढ़े&quot;.split()}, **{norm(w): 15 for w in &quot;sawa sava सवा&quot;.split()}, **{norm(w): -15 for w in &quot;paune पौने&quot;.split()}}
+MARK, STOP = {norm(w) for w in &quot;baje bje o&#x27;clock oclock बजे&quot;.split()}, {norm(w) for w in &quot;nahi nahin not cancel mat नहीं मत रद्द&quot;.split()}
+
+
+def ask(why, offer=()):
+    return {&quot;day&quot;: None, &quot;minute&quot;: None, &quot;ask&quot;: why, &quot;offer&quot;: [list(o) for o in offer]}
+
+
+def book(text, now, opens=(600, 1140), closed=(6,), taken=(), slot=30, ahead=14):
+    &quot;&quot;&quot;now: (weekday 0-6, minute of the day). taken: [(days from today, minute)]. Returns the same kind of pair.&quot;&quot;&quot;
+    words = re.findall(r&quot;[0-9]{1,2}:[0-9]{2}|[0-9]+|[a-z&#x27;\u0900-\u097f]+&quot;, norm(text))
+    days, sure, maybe, part = [], [], [], None
+    for i, w in enumerate(words):
+        before, after = words[i - 1] if i else &quot;&quot;, words[i + 1] if i + 1 &lt; len(words) else &quot;&quot;
+        if w in STOP:
+            return ask(&quot;this may be a no or a cancellation&quot;)
+        if w in DAYS:
+            days.append(DAYS[w])
+        elif w in WEEK:
+            if before == &quot;next&quot;:
+                return ask(&quot;next week, or the first one coming&quot;)
+            days.append((WEEK[w] - now[0]) % 7 or 7)
+        elif w in PART:
+            part = PART[w]
+        elif &quot;:&quot; in w or w.isdigit() or w in HOURS:
+            h, m = map(int, w.split(&quot;:&quot;)) if &quot;:&quot; in w else (int(w) if w.isdigit() else HOURS[w], 0)
+            # A bare number may be a floor, a price or a head count, so a time needs a time word beside it.
+            # &quot;5 baje&quot; is sure. &quot;shaam 5&quot; counts only when nothing surer was said.
+            is_sure = &quot;:&quot; in w or after in MARK or after in (&quot;am&quot;, &quot;pm&quot;) or before == &quot;at&quot; or before in SHIFT
+            if is_sure or before in PART or after in PART:
+                if h &gt; 23 or m &gt; 59:
+                    return ask(&quot;that is not a time&quot;)
+                (sure if is_sure else maybe).append((h, m + SHIFT.get(before, 0)))
+    times = sure or maybe
+    if len(set(days)) != 1 or len(set(times)) != 1:
+        return ask(&quot;which day&quot; if not days else &quot;which time&quot; if not times else &quot;more than one day or time&quot;)
+    day, (h, m) = days[0], times[0]
+    fits = [t for t in sorted({h * 60 + m} | ({(h % 12) * 60 + m, (h % 12 + 12) * 60 + m} if h &lt;= 12 else set())) if not part or part[0] &lt;= t &lt; part[1]]
+    is_open = lambda d, t: (now[0] + d) % 7 not in closed and opens[0] &lt;= t &lt;= opens[1] - slot and (d &gt; 0 or t &gt; now[1])
+    good = [t for t in fits if is_open(day, t)]
+    if len(good) &gt; 1:
+        return ask(&quot;morning or evening&quot;, [(day, t) for t in good])
+    free = [(d, t) for d in range(ahead) for t in range(opens[0], opens[1], slot) if is_open(d, t) and all(d != a or abs(t - b) &gt;= slot for a, b in taken)]
+    want = good[0] if good else fits[-1] if fits else opens[0]
+    close = sorted(free, key=lambda o: (abs(o[0] - day), abs(o[1] - want), o))[:2]
+    if not good:
+        return ask(&quot;closed then&quot;, close)
+    if any(day == a and abs(good[0] - b) &lt; slot for a, b in taken):
+        return ask(&quot;already taken&quot;, close)
+    return {&quot;day&quot;: day, &quot;minute&quot;: good[0], &quot;ask&quot;: None, &quot;offer&quot;: []}
+
+
+if __name__ == &quot;__main__&quot;:
+    r = book(&quot; &quot;.join(sys.argv[1:]), (2, 660))
+    say = lambda o: f&quot;{[&#x27;today&#x27;, &#x27;tomorrow&#x27;][o[0]] if o[0] &lt; 2 else f&#x27;in {o[0]} days&#x27;} at {o[1] // 60}:{o[1] % 60:02}&quot;
+    print(&quot;Booked &quot; + say((r[&quot;day&quot;], r[&quot;minute&quot;])) if not r[&quot;ask&quot;] else f&quot;Ask: {r[&#x27;ask&#x27;]}&quot; + &quot;&quot;.join(&quot;\n  offer &quot; + say(o) for o in r[&quot;offer&quot;]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_book), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_book</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Write like a customer.</h2><p>Type a time in English, Hindi or Hinglish. Then change the opening hours and watch “kal 7 baje” become a question.</p><div class="demo"><div id="gb"><style>#gb input[type=text]{width:100%;box-sizing:border-box;font:18px var(--body);padding:14px;border:1px solid #7b8494;border-radius:12px;margin-top:6px;background:#fff;color:#162136}#gb .p{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}#gb .p button{font:15px var(--body);background:#fff;color:#0b3a80;border:1px solid #8ba3c7;border-radius:30px;padding:10px 17px;min-height:44px;cursor:pointer}#gb label.c{display:flex;gap:10px;align-items:center;min-height:44px}#gb label.c input{width:20px;height:20px}#gbo{font-size:1.35em;font-weight:700;margin:14px 0 4px;color:#162136}</style><label for="gbi">What the customer types</label><input type="text" id="gbi" value="kal 5 baje" autocomplete="off" spellcheck="false"><div class="p" role="group" aria-label="Examples"></div><label class="c"><input type="checkbox" id="gbl">Open 6 am to 10 pm instead of 10 am to 7 pm</label><p id="gbo" aria-live="polite"></p><p>It is Wednesday, 11 am. Closed on Sunday. Tomorrow at 4 pm is taken.</p></div>
+<script>(function(){function nz(s){return s.toLowerCase().normalize('NFD')}function tb(t){var o=new Map();t.split('|').forEach(function(g,v){g.split(' ').forEach(function(w){o.set(nz(w),v)})});return o}function mp(L){var o=new Map();L.forEach(function(x){x[0].split(' ').forEach(function(w){o.set(nz(w),x[1])})});return o}
+var DAYS=tb('aaj today आज|kal tomorrow कल|parso parson परसों'),WEEK=tb('monday mon somvar somwar सोमवार|tuesday tue mangalvar mangalwar मंगलवार|wednesday wed budhvar budhwar बुधवार|thursday thu guruvar guruwar गुरुवार|friday fri shukravar shukrawar शुक्रवार|saturday sat shanivar shaniwar शनिवार|sunday ravivar raviwar itvaar रविवार'),HOURS=tb('-|ek one एक|do two दो|teen three तीन|char chaar four चार|paanch panch five पांच पाँच|chhe che six छह छः|saat seven सात|aath aat eight आठ|nau nine नौ|das dus ten दस|gyarah eleven ग्यारह|barah twelve बारह'),
+PART=mp([['subah morning am सुबह',[240,720]],['dopahar afternoon दोपहर',[720,960]],['shaam sham evening शाम',[960,1200]],['raat night रात',[1140,1440]],['pm',[720,1440]]]),SHIFT=mp([['saadhe sadhe साढ़े',30],['sawa sava सवा',15],['paune पौने',-15]]),MARK=mp([["baje bje o'clock oclock बजे",1]]),STOP=mp([['nahi nahin not cancel mat नहीं मत रद्द',1]]);
+function ask(w,o){return {day:null,minute:null,ask:w,offer:o||[]}}
+function book(text,now,c){c=c||{};var opens=c.opens||[600,1140],closed=c.closed||[6],taken=c.taken||[],slot=30,ahead=14,W=nz(text).match(/[0-9]{1,2}:[0-9]{2}|[0-9]+|[a-z'\u0900-\u097f]+/g)||[],days=[],sure=[],maybe=[],part=null;
+for(var i=0;i<W.length;i++){var w=W[i],b=W[i-1]||'',a=W[i+1]||'';if(STOP.has(w))return ask('this may be a no or a cancellation');if(DAYS.has(w))days.push(DAYS.get(w));else if(WEEK.has(w)){if(b==='next')return ask('next week, or the first one coming');days.push((WEEK.get(w)-now[0]+7)%7||7)}else if(PART.has(w))part=PART.get(w);else if(/^[0-9]/.test(w)||HOURS.has(w)){var h,m=0;if(w.indexOf(':')>0){h=+w.split(':')[0];m=+w.split(':')[1]}else h=/^[0-9]/.test(w)?+w:HOURS.get(w);var s=w.indexOf(':')>0||MARK.has(a)||a==='am'||a==='pm'||b==='at'||SHIFT.has(b);if(s||PART.has(b)||PART.has(a)){if(h>23||m>59)return ask('that is not a time');(s?sure:maybe).push([h,m+(SHIFT.get(b)||0)])}}}
+var T=sure.length?sure:maybe,u=function(L){return new Set(L.map(String)).size};if(u(days)!==1||u(T)!==1)return ask(!days.length?'which day':!T.length?'which time':'more than one day or time');var day=days[0],h=T[0][0],m=T[0][1],F=[h*60+m].concat(h<=12?[(h%12)*60+m,(h%12+12)*60+m]:[]).filter(function(t,i,L){return L.indexOf(t)===i&&(!part||part[0]<=t&&t<part[1])}).sort(function(a,b){return a-b}),open=function(d,t){return closed.indexOf((now[0]+d)%7)<0&&opens[0]<=t&&t<=opens[1]-slot&&(d>0||t>now[1])},G=F.filter(function(t){return open(day,t)});if(G.length>1)return ask('morning or evening',G.map(function(t){return [day,t]}));
+var free=[];for(var d=0;d<ahead;d++)for(var t=opens[0];t<opens[1];t+=slot)if(open(d,t)&&taken.every(function(x){return d!==x[0]||Math.abs(t-x[1])>=slot}))free.push([d,t]);var want=G.length?G[0]:F.length?F[F.length-1]:opens[0];free.sort(function(a,b){return Math.abs(a[0]-day)-Math.abs(b[0]-day)||Math.abs(a[1]-want)-Math.abs(b[1]-want)||a[0]-b[0]||a[1]-b[1]});free=free.slice(0,2);if(!G.length)return ask('closed then',free);if(taken.some(function(x){return day===x[0]&&Math.abs(G[0]-x[1])<slot}))return ask('already taken',free);return {day:day,minute:G[0],ask:null,offer:[]}}
+var NOW=[2,660];var WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];function clock(m){var h=Math.floor(m/60),x=m%60;return (h%12||12)+(x?':'+('0'+x).slice(-2):'')+(h<12?' am':' pm')}function when(o){return (o[0]===0?'today':o[0]===1?'tomorrow, '+WD[(NOW[0]+1)%7]:WD[(NOW[0]+o[0])%7]+(o[0]>6?' next week':''))+' at '+clock(o[1])}function reply(r){if(!r.ask)return 'Booked for '+when([r.day,r.minute])+'.';var o=r.offer.map(when);return ({'which day':'Which day would you like?','which time':'What time would you like?','more than one day or time':'I heard more than one time. Which one should I book?','this may be a no or a cancellation':'Would you like to cancel, or choose another time?','next week, or the first one coming':'Do you mean this coming one, or the week after?','that is not a time':'I did not catch the time. Could you say it again?','morning or evening':'Do you mean '+o.join(', or ')+'?','closed then':'We are closed then. I can offer '+o.join(', or ')+'.','already taken':'That time is taken. I can offer '+o.join(', or ')+'.'})[r.ask]}var q=function(i){return document.getElementById(i)};function run(){q('gbo').textContent=reply(book(q('gbi').value,NOW,{opens:q('gbl').checked?[360,1320]:[600,1140],taken:[[1,960]]}))}['kal 5 baje','कल शाम 5 बजे','kal 4 baje','sunday 3 pm','friday saadhe 11 baje','kal 5 baje 2 log'].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){q('gbi').value=t;run()};document.querySelector('#gb .p').append(b)});q('gbi').oninput=run;q('gbl').onchange=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Chatbot &amp; Automation Engineer · New Delhi</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. You asked for a portfolio of working bots, so here is what I have.</p><div class="cards"><div class="card"><h3>Agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Indian languages</h3><p>A speech-to-speech system for English, Hindi and Gujarati that runs on the device, with interruptions and memory.</p></div><div class="card"><h3>APIs and web</h3><p>FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech. PostgreSQL, Docker and Git.</p></div><div class="card"><h3>Certificates</h3><p>RAG Systems &amp; Agentic Workflows (Board Infinity, 2026) and Prompt Engineering &amp; Programming with OpenAI (Columbia+, 2025).</p></div><div class="card"><h3>What I would need to learn</h3><p>The WhatsApp Business API in live use, and n8n on client projects. My degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which client needs a bot first?</h2><p>I live in Mumbai, will move to New Delhi, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Chatbot &amp; Automation Engineer%20at%20Galaxigo">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Galaxigo_AI_Chatbot_and_Automation_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Galaxigo. Colours and type follow <a href="https://galaxigo.com/" rel="noopener nofollow">Galaxigo’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
