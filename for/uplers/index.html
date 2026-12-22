@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A RAG answerer that quotes its source and flags conflicts, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A support bot built on this FAQ would tell candidates two different things. The fix, and a working demo for the Forward Deployed Engineer (client role) role at Uplers. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A support bot built on this FAQ would tell candidates two different things.">
+<meta property="og:description" content="A support bot built on this FAQ would tell candidates two different things. The fix, and a working demo for the Forward Deployed Engineer (client role) role at Uplers. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#faf7ef;--text:#16130d;--muted:#5f5848;--line:#d4cab3;--primary:#16130d;--onPrimary:#ffffff;--accent:#6b5300;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/uplers/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/uplers/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A RAG answerer that quotes its source and flags conflicts, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A support bot built on this FAQ would tell candidates two different things. The fix, and a working demo for the Forward Deployed Engineer (client role) role at Uplers. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Uplers</span><span>Forward Deployed Engineer (client role) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“not the least of which is a 100% remote working opportunity”<cite>— <a href="https://www.uplers.com/talent/faqs/" rel="noopener nofollow" target="_blank">Uplers talent FAQ, read 22 Dec 2026</a></cite></blockquote>
+<h1>A support bot built on this FAQ would tell candidates two different things.</h1>
+<p class="lede">The hard part of a RAG deployment is often the documents. I used Uplers&#x27; own public pages as the example client: a small answerer that quotes its source, says when nothing covers the question, and stops when two pages disagree.</p>
+<div class="btns"><a class="btn" href="#demo">Ask it something</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · The role</div><div>Forward Deployed Engineer for an Uplers client: remote in India, 2 to 5 years, Python and RAG, permanent.</div><a href="https://www.linkedin.com/jobs/view/4504594540/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4504594540/</a></li><li><div class="meta">22 Dec 2026 · Talent FAQ</div><div>24 questions. The network is described as fully remote, and members as the top 3.5% of talent in India. Quotation marks around My Opportunity and Assessments are doubled, which usually happens when text is pasted from a CSV file.</div><a href="https://www.uplers.com/talent/faqs/" rel="noopener nofollow" target="_blank">https://www.uplers.com/talent/faqs/</a></li><li><div class="meta">22 Dec 2026 · Hiring page for forward deployed engineers</div><div>Offers the top 1% of forward deployed engineers.</div><a href="https://www.uplers.com/hire-forward-deployed-engineers/" rel="noopener nofollow" target="_blank">https://www.uplers.com/hire-forward-deployed-engineers/</a></li><li><div class="meta">Posted 20 Dec 2026 · A current post through Uplers, public copy</div><div>Forward Deployed Engineer for Zomato: an office job in Gurugram, 4+ years.</div><a href="https://freehire.me/jobs/forward-deployed-engineer-uplers-n7d23rci" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/forward-deployed-engineer-uplers-n7d23rci</a></li><li><div class="meta">22 Dec 2026 · Site audit</div><div>8 public pages read, about one request a second, plus 12 of 1,611 sitemap addresses and 24 links. No broken links. On a phone, a booking widget is 3.1 MB of the 4.9 MB homepage.</div><a href="https://www.uplers.com/in/" rel="noopener nofollow" target="_blank">https://www.uplers.com/in/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The talent FAQ, grouped and searchable.</h2><p>19 of the 24 answers in short form, in my words, grouped by topic. Where another public page says something different, the answer shows it, so a candidate is not surprised and a bot has one place to be corrected.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>Topics to browse</td><td>one list</td><td>4 groups, plus search</td></tr><tr><td>Pages that disagree</td><td>not shown</td><td>marked on 3 answers</td></tr><tr><td>Stray doubled quotation marks</td><td>4</td><td>0</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1100px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.uplers.com/talent/faqs/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Fix the documents before you tune the model.</h2><p>Better embeddings would not help here. Both answers are retrieved correctly, and they still disagree. I would list these for the client in the first week and get one owner for each fact.</p><div class="tablewrap"><table><thead><tr><th scope="col">A candidate asks</th><th scope="col">One page says</th><th scope="col">Another says</th></tr></thead><tbody><tr><td>Is the work remote?</td><td>100% remote</td><td>an office job in Gurugram</td></tr><tr><td>How selective is it?</td><td>top 3.5%</td><td>top 1%</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">faq_answer.py: answered, disagree or not found.</h2><p>rank() is BM25 over the question and answer text, with a short synonym list. answer() refuses when too little of the question is covered, and returns both sources when a fact is in dispute.</p><p>On 24 questions I wrote, it gets 23 right, gives no wrong answer and refuses all 6 that no page covers. The miss is &quot;can I say no to a client&quot;: word matching cannot connect &quot;say no&quot; with &quot;decline&quot;. That is where I would add embeddings, and this set would show whether they help. Python standard library, 8 tests, 21 short notes I wrote from the public pages.</p>
+<pre><code>&quot;&quot;&quot;Retrieval for a support bot that quotes its source, admits a gap and never hides a disagreement.
+
+answer(question, docs) returns one of:
+  answered   the best passage and its source
+  disagree   two sources give different values for the same fact, so a person has to settle it
+  not found  too few of the question&#x27;s words are covered, so the bot should pass it on
+&quot;&quot;&quot;
+import math
+import re
+
+STOP = set(&quot;a an and any are as at be by can do does for from get give have how i if in is it me my of on or our so that the their them there they this to we what when where which who will with would you your&quot;.split())
+SAME = {&quot;cost&quot;: &quot;fee&quot;, &quot;charge&quot;: &quot;fee&quot;, &quot;charges&quot;: &quot;fee&quot;, &quot;free&quot;: &quot;fee&quot;, &quot;pay&quot;: &quot;paid&quot;, &quot;salary&quot;: &quot;paid&quot;, &quot;computer&quot;: &quot;laptop&quot;, &quot;test&quot;: &quot;assessment&quot;, &quot;tests&quot;: &quot;assessment&quot;, &quot;exam&quot;: &quot;assessment&quot;,
+        &quot;quit&quot;: &quot;leave&quot;, &quot;resign&quot;: &quot;leave&quot;, &quot;refuse&quot;: &quot;decline&quot;, &quot;reject&quot;: &quot;decline&quot;, &quot;privacy&quot;: &quot;private&quot;, &quot;safe&quot;: &quot;secure&quot;, &quot;safety&quot;: &quot;secure&quot;, &quot;timing&quot;: &quot;hours&quot;, &quot;timings&quot;: &quot;hours&quot;, &quot;shift&quot;: &quot;hours&quot;,
+        &quot;again&quot;: &quot;reapply&quot;, &quot;retry&quot;: &quot;reapply&quot;, &quot;wfh&quot;: &quot;remote&quot;, &quot;home&quot;: &quot;remote&quot;, &quot;office&quot;: &quot;remote&quot;, &quot;onsite&quot;: &quot;remote&quot;}
+
+
+def terms(text):
+    out = []
+    for w in re.findall(r&quot;[a-z0-9]+&quot;, text.lower()):
+        if w in STOP:
+            continue
+        w = SAME.get(w, w)
+        for end in (&quot;ing&quot;, &quot;ed&quot;, &quot;es&quot;, &quot;s&quot;):
+            if len(w) &gt; len(end) + 3 and w.endswith(end):
+                w = w[: -len(end)]
+                break
+        out.append(SAME.get(w, w))
+    return out
+
+
+def rank(question, docs, k1=1.4, b=0.6):
+    &quot;&quot;&quot;BM25 over question + answer text, with the question counted twice. Returns (score, covered share, doc).&quot;&quot;&quot;
+    bags = [terms(d[&quot;q&quot;] + &quot; &quot; + d[&quot;q&quot;] + &quot; &quot; + d[&quot;a&quot;]) for d in docs]
+    avg = sum(map(len, bags)) / len(bags)
+    ask = list(dict.fromkeys(terms(question)))
+    df = {t: sum(t in bag for bag in bags) for t in ask}
+    idf = {t: math.log(1 + (len(docs) - df[t] + 0.5) / (df[t] + 0.5)) for t in ask}
+    whole = sum(idf.values()) or 1
+    rows = []
+    for d, bag in zip(docs, bags):
+        s = sum(idf[t] * bag.count(t) * (k1 + 1) / (bag.count(t) + k1 * (1 - b + b * len(bag) / avg)) for t in ask if t in bag)
+        rows.append((s, sum(idf[t] for t in ask if t in bag) / whole, d))
+    return sorted(rows, key=lambda r: -r[0])
+
+
+def conflicts(docs):
+    &quot;&quot;&quot;Facts that two sources state differently: {fact: [(value, source), ...]}.&quot;&quot;&quot;
+    seen = {}
+    for d in docs:
+        for fact, value in d.get(&quot;facts&quot;, {}).items():
+            seen.setdefault(fact, {}).setdefault(value, d[&quot;source&quot;])
+    return {f: list(v.items()) for f, v in seen.items() if len(v) &gt; 1}
+
+
+def answer(question, docs, need=0.5):
+    score, covered, best = rank(question, docs)[0]
+    if covered &lt; need or not score:
+        return {&quot;state&quot;: &quot;not found&quot;, &quot;covered&quot;: round(covered, 2)}
+    clash = conflicts(docs)
+    for fact in best.get(&quot;facts&quot;, {}):
+        if fact in clash:
+            return {&quot;state&quot;: &quot;disagree&quot;, &quot;fact&quot;: fact, &quot;values&quot;: clash[fact], &quot;id&quot;: best[&quot;id&quot;], &quot;covered&quot;: round(covered, 2)}
+    return {&quot;state&quot;: &quot;answered&quot;, &quot;answer&quot;: best[&quot;a&quot;], &quot;source&quot;: best[&quot;source&quot;], &quot;id&quot;: best[&quot;id&quot;], &quot;covered&quot;: round(covered, 2)}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_faq_answer), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_faq_answer</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Ask it, then move the bar.</h2><p>Try the four examples. Lower the bar and it starts to guess; raise it and it refuses too often.</p><div class="demo"><div id="uq"><p><label for="uqI">Ask as a candidate would.</label></p><input id="uqI" type="text" autocomplete="off" value="is the work remote or in office"><p id="uqX" style="display:flex;flex-wrap:wrap;gap:.4em"></p><div id="uqO" aria-live="polite" style="min-height:7em"></div>
+<p><label for="uqR">Share of the question the source must cover: <b id="uqV"></b></label></p><input id="uqR" type="range" min="10" max="90" step="5" value="50"><p id="uqS" aria-live="polite" style="font-weight:600"></p></div>
+<script>(function(){var DOCS=[{"source":"https://www.uplers.com/talent/faqs/","id":"laptop","q":"Will the employer provide a laptop?","a":"Usually no. Use your own computer, unless the company has security needs and sends one."},{"source":"https://www.uplers.com/talent/faqs/","id":"decline","q":"Can I decline a company that does not suit me?","a":"Yes. After a client interview you have 24 hours to decide."},{"source":"https://www.uplers.com/talent/faqs/","id":"freelance","q":"How is this different from a freelance platform?","a":"It offers long-term, full-time remote jobs with a minimum contract of three months, not hourly projects.","facts":{"work place":"remote"}},{"source":"https://www.uplers.com/talent/faqs/","id":"status","q":"How do I check the status of my application?","a":"Log in to the portal and open My Opportunity. Your recruiter can also tell you."},{"source":"https://www.uplers.com/talent/faqs/","id":"results","q":"How long do assessment results take?","a":"Versant results take 24 to 48 hours. Others vary."},{"source":"https://www.uplers.com/talent/faqs/","id":"apply","q":"What are the steps to apply for an opportunity?","a":"A technical assessment, then a communication assessment, then a 30-minute screening."},{"source":"https://www.uplers.com/talent/faqs/","id":"network","q":"What is the Talent Network?","a":"A network of tech and marketing people in India who work fully remote for companies abroad.","facts":{"work place":"remote"}},{"source":"https://www.uplers.com/talent/faqs/","id":"benefits","q":"What benefits do hired developers get?","a":"A medical insurance stipend, quarterly performance bonuses, paid vacation and learning stipends."},{"source":"https://www.uplers.com/talent/faqs/","id":"kinds","q":"What kinds of roles can I apply for?","a":"Roles in tech and marketing, matched to your profile."},{"source":"https://www.uplers.com/talent/faqs/","id":"why-tests","q":"Why do I have to pass assessments?","a":"To show clients your level. The page says members are the top 3.5% of talent in India.","facts":{"share accepted":"top 3.5%"}},{"source":"https://www.uplers.com/talent/faqs/","id":"fail","q":"What happens if I fail an assessment?","a":"You can prepare and reapply after two months."},{"source":"https://www.uplers.com/talent/faqs/","id":"fee","q":"Is there a fee to register?","a":"No. Registering is free."},{"source":"https://www.uplers.com/talent/faqs/","id":"overtime","q":"Is overtime paid?","a":"No. Work is 8 hours a day, 5 days a week, and extra hours are not paid."},{"source":"https://www.uplers.com/talent/faqs/","id":"public","q":"Is my profile visible to the public?","a":"No. It stays private unless you approve."},{"source":"https://www.uplers.com/talent/faqs/","id":"data","q":"Is my data secure?","a":"Basic details go only to companies that match. More is shared only if you are interested."},{"source":"https://www.uplers.com/talent/faqs/","id":"where","q":"Where are the employers located?","a":"Mostly in the USA, the UK and Australia."},{"source":"https://www.uplers.com/talent/faqs/","id":"hours","q":"What are the working hours?","a":"The company sets the shift. 3 to 4 hours must overlap with its day."},{"source":"https://www.uplers.com/talent/faqs/","id":"allowance","q":"Is there a shift allowance?","a":"Yes, if the allowance policy covers it."},{"source":"https://www.uplers.com/talent/faqs/","id":"leave","q":"What if I leave a project early?","a":"You must serve the notice period. Leaving without notice can lead to legal action."},{"id":"hire-page","source":"https://www.uplers.com/hire-forward-deployed-engineers/","q":"How selective is Uplers for forward deployed engineers?","a":"The hiring page offers the top 1% of forward deployed engineers.","facts":{"share accepted":"top 1%"}},{"id":"zomato-post","source":"https://freehire.me/jobs/forward-deployed-engineer-uplers-n7d23rci","q":"Is the forward deployed engineer job for Zomato remote?","a":"No. The post of 20 December 2026 is an office job in Gurugram.","facts":{"work place":"office"}}],STOP=new Set(["a","an","and","any","are","as","at","be","by","can","do","does","for","from","get","give","have","how","i","if","in","is","it","me","my","of","on","or","our","so","that","the","their","them","there","they","this","to","we","what","when","where","which","who","will","with","would","you","your"]),SAME={"cost":"fee","charge":"fee","charges":"fee","free":"fee","pay":"paid","salary":"paid","computer":"laptop","test":"assessment","tests":"assessment","exam":"assessment","quit":"leave","resign":"leave","refuse":"decline","reject":"decline","privacy":"private","safe":"secure","safety":"secure","timing":"hours","timings":"hours","shift":"hours","again":"reapply","retry":"reapply","wfh":"remote","home":"remote","office":"remote","onsite":"remote"};
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}function same(w){return has(SAME,w)?SAME[w]:w}
+function terms(t){return (t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(function(w){return !STOP.has(w)}).map(function(w){w=same(w);var e=['ing','ed','es','s'].find(function(x){return w.length>x.length+3&&w.endsWith(x)});return same(e?w.slice(0,-e.length):w)})}
+function rank(q,D){var B=D.map(function(d){return terms(d.q+' '+d.q+' '+d.a)}),avg=B.reduce(function(s,b){return s+b.length},0)/B.length,A=Array.from(new Set(terms(q))),idf={};A.forEach(function(t){var n=B.filter(function(b){return b.includes(t)}).length;idf[t]=Math.log(1+(D.length-n+.5)/(n+.5))});var whole=A.reduce(function(s,t){return s+idf[t]},0)||1;
+return D.map(function(d,i){var b=B[i],s=0,c=0;A.forEach(function(t){var n=b.filter(function(x){return x===t}).length;if(n){s+=idf[t]*n*2.4/(n+1.4*(.4+.6*b.length/avg));c+=idf[t]}});return [s,c/whole,d]}).sort(function(x,y){return y[0]-x[0]})}
+function conflicts(D){var S={},o={};D.forEach(function(d){Object.entries(d.facts||{}).forEach(function(f){S[f[0]]=S[f[0]]||{};if(!has(S[f[0]],f[1]))S[f[0]][f[1]]=d.source})});Object.keys(S).forEach(function(f){var v=Object.entries(S[f]);if(v.length>1)o[f]=v});return o}
+function answer(q,D,need){var r=rank(q,D)[0],s=r[0],c=r[1],d=r[2];if(c<need||!s)return {state:'not found',covered:+c.toFixed(2)};var K=conflicts(D),f=Object.keys(d.facts||{}).find(function(x){return K[x]});if(f)return {state:'disagree',fact:f,values:K[f],id:d.id,covered:+c.toFixed(2)};return {state:'answered',answer:d.a,source:d.source,id:d.id,covered:+c.toFixed(2)}}
+var ASK=[["do i need my own laptop","laptop"],["can i say no to a client","decline"],["how long until i get my test results","results"],["where can i see my application status","status"],["what are the steps to apply","apply"],["do you charge anything to register","fee"],["i failed the test can i retry","fail"],["will i be paid for overtime","overtime"],["can the public see my profile","public"],["is my data safe with you","data"],["which countries are the employers located in","where"],["what shift timings will i work","hours"],["is there an allowance for night shift","allowance"],["what if i quit the project early","leave"],["what benefits do developers get","benefits"],["what kinds of roles are there","kinds"],["is the work remote or in office","network"],["why do i have to pass tests","why-tests"],["do you sponsor a visa for germany",null],["can i bring my dog to work",null],["do you offer maternity leave",null],["what is the referral bonus amount",null],["is there an age limit",null],["do you support payments in crypto",null]];
+if(typeof module!=='undefined')module.exports={answer:answer,DOCS:DOCS};if(typeof document==='undefined')return;
+var q=function(i){return document.getElementById(i)},O=q('uqO');function p(t,b){var e=document.createElement('p');if(b){var x=document.createElement('b');x.textContent=b+' ';e.append(x)}e.append(t);O.append(e);return e}function link(e,u){var a=document.createElement('a');a.href=u;a.textContent=u;a.style.overflowWrap='anywhere';a.rel='nofollow noopener';e.append(' ',a)}
+function run(){var n=q('uqR').value/100,r=answer(q('uqI').value,DOCS,n);q('uqV').textContent=Math.round(n*100)+'%';O.replaceChildren();if(r.state==='answered'){p(r.answer,'Answer:');link(p('','Source:'),r.source)}else if(r.state==='disagree'){p('The sources disagree, so a person should settle this first.','Not answered.');r.values.forEach(function(v){link(p('says "'+v[0]+'"','One source'),v[1])})}else p('No source covers this. Pass it to a person.','Not answered.');
+var ok=0,bad=0,no=0;ASK.forEach(function(x){var a=answer(x[0],DOCS,n);if(x[1]?a.id===x[1]:a.state==='not found')ok++;else if(a.state==='not found')no++;else bad++});q('uqS').textContent='On my 24 test questions: '+ok+' right, '+bad+' wrong, '+no+' refused although a source had the answer.'}
+['how long until i get my test results','do you charge anything to register','can i say no to a client','do you sponsor a visa for germany'].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.style.fontSize='.85em';b.onclick=function(){q('uqI').value=t;run()};q('uqX').append(b)});q('uqI').addEventListener('input',run);q('uqR').addEventListener('input',run);run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer (client role) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student and engineer in Mumbai.</p><div class="cards"><div class="card"><h3>RAG and agents</h3><p>I hold a RAG Systems and Agentic Workflows certification (Board Infinity). Human Graph plans with a local LLM and runs steps in Playwright, with a person&#x27;s approval.</p></div><div class="card"><h3>Evidence first</h3><p>NyayaLens keeps the image region behind each OCR result, so a person can check it. This demo does the same with sources.</p></div><div class="card"><h3>Client delivery</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients, with checks on the model&#x27;s responses.</p></div><div class="card"><h3>Business side</h3><p>I am co-founder and CFO of Soul Yatri and was Head of Operations at Go Shoonya, so I can talk to the people who own the documents.</p></div><div class="card"><h3>What I would need to learn</h3><p>Your client&#x27;s stack, and running a vector database at scale. My bachelor&#x27;s degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this run on the client&#x27;s documents?</h2><p>Remote from Mumbai, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer (client role)%20at%20Uplers">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Uplers_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Uplers. Colours and type follow <a href="https://www.uplers.com/in/" rel="noopener nofollow">Uplers’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
