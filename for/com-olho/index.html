@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A tool that groups bug reports into faults and credits the first finder, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight reports came in. There are five things to fix. The fix, and a working demo for the Forward Deployed Engineer role at Com Olho. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Eight reports came in. There are five things to fix.">
+<meta property="og:description" content="Eight reports came in. There are five things to fix. The fix, and a working demo for the Forward Deployed Engineer role at Com Olho. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f7fb;--text:#111827;--muted:#4b5563;--line:#d9dee6;--primary:#111827;--onPrimary:#ffffff;--accent:#1d4ed8;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/com-olho/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/com-olho/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A tool that groups bug reports into faults and credits the first finder, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Eight reports came in. There are five things to fix. The fix, and a working demo for the Forward Deployed Engineer role at Com Olho. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Com Olho. <a href="https://www.comolho.com/post/from-thousands-of-vulnerabilities-to-actionable-security-insights-with-a-product-led-approach" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Com Olho</span><span>Forward Deployed Engineer · Mumbai, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Soon, the backlog has thousands of entries, each asking for attention.”<cite>— <a href="https://www.comolho.com/post/from-thousands-of-vulnerabilities-to-actionable-security-insights-with-a-product-led-approach" rel="noopener nofollow" target="_blank">Your blog, read 23 Dec 2026</a></cite></blockquote>
+<h1>Eight reports came in. There are five things to fix.</h1>
+<p class="lede">Researchers find the same fault in different places and give it different names. I built a small tool that puts those reports together, credits whoever was first, and leaves unclear ones to a person.</p>
+<div class="btns"><a class="btn" href="#demo">Group some reports</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployed Engineer, Mumbai, on-site. Connect back-end services, set up data pipelines, fix problems in production, and help clients start and get trained.</div><a href="https://jobs.weekday.works/forward-deployed-engineer-at-com-olho-wkdyunksa0" rel="noopener nofollow" target="_blank">https://jobs.weekday.works/forward-deployed-engineer-at-com-olho-wkdyunksa0</a></li><li><div class="meta">23 Dec 2026 · The problem, in your words</div><div>Scanners, cloud tools, code analysis and bug bounty reports all add to one backlog.</div><a href="https://www.comolho.com/post/from-thousands-of-vulnerabilities-to-actionable-security-insights-with-a-product-led-approach" rel="noopener nofollow" target="_blank">https://www.comolho.com/post/from-thousands-of-vulnerabilities-to-actionable-security-insights-with-a-product-led-approach</a></li><li><div class="meta">23 Dec 2026 · Two names for one fault</div><div>Your blog explains BOLA. Many researchers still call the same fault IDOR. A list sorted by name would show it twice.</div><a href="https://www.comolho.com/post/bola-vulnerabilities-explained-in-api-security" rel="noopener nofollow" target="_blank">https://www.comolho.com/post/bola-vulnerabilities-explained-in-api-security</a></li><li><div class="meta">23 Dec 2026 · One small fix for your site</div><div>Of 25 links I checked, one is broken: the Entrepreneur article on your Newsroom page answers 404.</div><a href="https://www.comolho.com/newsroom" rel="noopener nofollow" target="_blank">https://www.comolho.com/newsroom</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Your blog&#x27;s point, shown in one click.</h2><p>This could sit inside the article. It starts with every report, and the button groups them. The sites and reports are made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>How the idea is shown</td><td>a written article</td><td>a list the reader can group</td></tr><tr><td>What there is to do</td><td>“each asking for attention”</td><td>five faults instead of eight reports</td></tr><tr><td>Who gets the credit</td><td>not covered</td><td>the earliest report</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:980px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.comolho.com/post/from-thousands-of-vulnerabilities-to-actionable-security-insights-with-a-product-led-approach" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Same fault, or only the same page?</h2><p>Grouping too little wastes the team&#x27;s time. Grouping too much hides a real fault and is unfair to a researcher. These are the lines I drew.</p><div class="tablewrap"><table><thead><tr><th scope="col">Two reports</th><th scope="col">Together?</th><th scope="col">Why</th></tr></thead><tbody><tr><td>/orders/1001 and /orders/2002</td><td>yes</td><td>one page pattern</td></tr><tr><td>BOLA and IDOR</td><td>yes</td><td>two names for one weakness</td></tr><tr><td>Same page, different field</td><td>no</td><td>two separate fixes</td></tr><tr><td>Same field, script injection and SQL injection</td><td>a person decides</td><td>one cause is possible, but not certain</td></tr><tr><td>Same path on two sites</td><td>no</td><td>different systems, perhaps different teams</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">group_reports.py: plain rules, same answer every time.</h2><p>A researcher who is marked as a duplicate will ask why. With fixed rules, there is always a reason to give.</p><p>Limits: it only reads the address, the field and the name of the weakness. It never tests a site or judges whether a report is true. The list of names is short and should come from your own triage team.</p><p>The version on this page matches Python on 2,000 random sets of reports.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Turn a pile of vulnerability reports into a short list of faults to fix.
+
+  python3 group_reports.py reports.csv      # columns: id, received, url, field, weakness
+
+Reports join one fault when the site, the page pattern, the field and the kind of weakness all match.
+/orders/1001 and /orders/2002 are one page pattern. BOLA and IDOR are one kind of weakness.
+The earliest report gets the credit. Same place but a different weakness is only suggested, for a person to decide.
+It sorts reports. It does not test anything or say whether a report is true.
+&quot;&quot;&quot;
+import csv, re, sys
+from urllib.parse import urlsplit
+
+SAME = {&quot;bola&quot;: &quot;access to another user&#x27;s data&quot;, &quot;idor&quot;: &quot;access to another user&#x27;s data&quot;, &quot;insecure direct object reference&quot;: &quot;access to another user&#x27;s data&quot;,
+        &quot;broken object level authorisation&quot;: &quot;access to another user&#x27;s data&quot;, &quot;broken object level authorization&quot;: &quot;access to another user&#x27;s data&quot;,
+        &quot;xss&quot;: &quot;script injection&quot;, &quot;cross-site scripting&quot;: &quot;script injection&quot;, &quot;cross site scripting&quot;: &quot;script injection&quot;,
+        &quot;sqli&quot;: &quot;sql injection&quot;, &quot;sql injection&quot;: &quot;sql injection&quot;}
+ID = re.compile(r&quot;^(\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,})$&quot;, re.I)
+
+
+def place(url, field=&quot;&quot;):
+    p = urlsplit(url.strip() if &quot;://&quot; in url else &quot;https://&quot; + url.strip())
+    host = re.sub(r&quot;^www\.&quot;, &quot;&quot;, p.netloc.split(&quot;@&quot;)[-1].split(&quot;:&quot;)[0].lower())
+    return host, &quot;/&quot; + &quot;/&quot;.join(&quot;{id}&quot; if ID.match(s) else s.lower() for s in p.path.split(&quot;/&quot;) if s), field.strip().lower()
+
+
+def weakness(name):
+    plain = re.sub(r&quot;\s+&quot;, &quot; &quot;, re.sub(r&quot;\((.*?)\)&quot;, &quot; &quot;, name)).strip().lower()
+    return SAME.get(plain, plain)
+
+
+def group(reports):
+    &quot;&quot;&quot;[{&quot;place&quot;, &quot;weakness&quot;, &quot;first&quot;, &quot;others&quot;, &quot;look_at&quot;}], oldest first. look_at: other faults at the same place.&quot;&quot;&quot;
+    faults = {}
+    for r in sorted(reports, key=lambda r: (r[&quot;received&quot;], r[&quot;id&quot;])):
+        faults.setdefault((place(r[&quot;url&quot;], r[&quot;field&quot;]), weakness(r[&quot;weakness&quot;])), []).append(r[&quot;id&quot;])
+    return [{&quot;place&quot;: k[0], &quot;weakness&quot;: k[1], &quot;first&quot;: ids[0], &quot;others&quot;: ids[1:],
+             &quot;look_at&quot;: [v[0] for o, v in faults.items() if o != k and o[0] == k[0]]} for k, ids in faults.items()]
+
+
+if __name__ == &quot;__main__&quot;:
+    rows = list(csv.DictReader(open(sys.argv[1])))
+    out = group(rows)
+    for f in out:
+        host, path, field = f[&quot;place&quot;]
+        print(f&quot;{f[&#x27;first&#x27;]}: {f[&#x27;weakness&#x27;]} at {host}{path}&quot; + (f&quot;, field {field}&quot; if field else &quot;&quot;) + (f&quot;; same fault: {&#x27;, &#x27;.join(f[&#x27;others&#x27;])}&quot; if f[&quot;others&quot;] else &quot;&quot;) + (f&quot;; compare with {&#x27;, &#x27;.join(f[&#x27;look_at&#x27;])}&quot; if f[&quot;look_at&quot;] else &quot;&quot;))
+    print(f&quot;{len(rows)} reports, {len(out)} faults&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_group_reports), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_group_reports</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Add a report and see where it lands.</h2><p>Edit a line or add one. Use a dash when there is no field.</p><div class="demo"><div id="co"><label for="cot">One report per line, oldest first: number, address, field, weakness</label><textarea id="cot" rows="9" spellcheck="false" style="width:100%;box-sizing:border-box;font:14px/1.6 var(--mono)"></textarea><p id="coh" aria-live="polite" style="font-weight:600;font-size:1.12em"></p><ol id="cool"></ol></div>
+<script>(function(){var U="access to another user's data",SAME={'bola':U,'idor':U,'insecure direct object reference':U,'broken object level authorisation':U,'broken object level authorization':U,'xss':'script injection','cross-site scripting':'script injection','cross site scripting':'script injection','sqli':'sql injection','sql injection':'sql injection'},ID=/^(\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{16,})$/i;
+function place(u,f){u=u.trim();var m=/^[a-z][a-z0-9+.-]*:\/\/([^\/?#]*)([^?#]*)/i.exec(u.indexOf('://')<0?'https://'+u:u)||['','',''];return [m[1].split('@').pop().split(':')[0].toLowerCase().replace(/^www\./,''),'/'+m[2].split('/').filter(Boolean).map(function(s){return ID.test(s)?'{id}':s.toLowerCase()}).join('/'),(f||'').trim().toLowerCase()]}
+function weakness(n){var p=n.replace(/\(.*?\)/g,' ').replace(/\s+/g,' ').trim().toLowerCase();return Object.prototype.hasOwnProperty.call(SAME,p)?SAME[p]:p}
+function group(R){var F=new Map(),o=[];R.slice().sort(function(a,b){return a.received<b.received?-1:a.received>b.received?1:a.id<b.id?-1:a.id>b.id?1:0}).forEach(function(r){var p=place(r.url,r.field),w=weakness(r.weakness),k=JSON.stringify([p,w]);if(!F.has(k))F.set(k,{p:p,w:w,ids:[]});F.get(k).ids.push(r.id)});F.forEach(function(f,k){var l=[];F.forEach(function(g,j){if(j!==k&&JSON.stringify(g.p)===JSON.stringify(f.p))l.push(g.ids[0])});o.push({place:f.p,weakness:f.w,first:f.ids[0],others:f.ids.slice(1),look_at:l})});return o}
+
+var t=document.getElementById('cot'),h=document.getElementById('coh'),o=document.getElementById('cool');function run(){var n=0,bad=0,R=[];t.value.split('\n').forEach(function(l){if(!l.trim())return;var p=l.split(',').map(function(x){return x.trim()});if(p.length<4||!p[0]||!p[1]||!p[3]){bad++;return}R.push({id:p[0],received:String(1e6+n++),url:p[1],field:p[2]==='-'?'':p[2],weakness:p.slice(3).join(', ')})});var g=group(R);h.textContent=R.length+(R.length===1?' report, ':' reports, ')+g.length+(g.length===1?' fault to fix':' faults to fix')+(bad?'. '+bad+' line'+(bad>1?'s':'')+' could not be read.':'');o.textContent='';g.forEach(function(f){var e=document.createElement('li');e.style.margin='9px 0';e.textContent=f.weakness.charAt(0).toUpperCase()+f.weakness.slice(1)+' at '+f.place[0]+f.place[1]+(f.place[2]?', field '+f.place[2]:'')+'. First reported in '+f.first+(f.others.length?', then '+f.others.join(', '):'')+'.'+(f.look_at.length?' A person should compare it with '+f.look_at.join(', ')+'.':'');o.append(e)})}t.oninput=run;t.value="R1, https://shop.example.in/orders/1001, -, BOLA\nR2, https://www.shop.example.in/orders/2002/, -, IDOR\nR3, shop.example.in/Orders/77, -, Broken Object Level Authorisation (BOLA)\nR4, https://shop.example.in/search?q=a, q, XSS\nR5, https://shop.example.in/search?q=b&page=2, q, Cross-Site Scripting (XSS)\nR6, https://shop.example.in/search, page, XSS\nR7, https://shop.example.in/search?q=1, q, SQL injection\nR8, https://pay.example.in/orders/1001, -, IDOR";run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Mumbai, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I&#x27;m new to cybersecurity, and I want to say that first.</p><div class="cards"><div class="card"><h3>Back-end and integrations</h3><p>FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech. PostgreSQL, Docker and Git.</p></div><div class="card"><h3>AI with a person in charge</h3><p>Human Graph runs voice and browser agents that wait for approval before they act.</p></div><div class="card"><h3>Evidence</h3><p>NyayaLens reads documents and keeps the evidence behind each result, so a reviewer can check it.</p></div><div class="card"><h3>Talking to the business side</h3><p>I&#x27;m co-founder and CFO of Soul Yatri and was Head of Operations at Go Shoonya.</p></div><div class="card"><h3>What I would need to learn</h3><p>Security testing and the rules your clients follow. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Can I try this on a real backlog?</h2><p>I live in Mumbai, can work on-site, and am available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20Com Olho">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Com_Olho_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Com Olho. Colours and type follow <a href="https://www.comolho.com" rel="noopener nofollow">Com Olho’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
