@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrails AI: what 99.8% means for a review team · a job sample by Kanishk Thakar</title>
+<meta name="description" content="At 99.8%, two of three flags can still be false alarms. The fix, and a working demo for the Software Development Engineer Intern role at Contrails AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="At 99.8%, two of three flags can still be false alarms.">
+<meta property="og:description" content="At 99.8%, two of three flags can still be false alarms. The fix, and a working demo for the Software Development Engineer Intern role at Contrails AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6fb;--text:#0b0f1a;--muted:#4a546b;--line:#d5dbe8;--primary:#1d4fae;--onPrimary:#ffffff;--accent:#1d4fae;--radius:12px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/contrails/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/contrails/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contrails AI: what 99.8% means for a review team · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="At 99.8%, two of three flags can still be false alarms. The fix, and a working demo for the Software Development Engineer Intern role at Contrails AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Contrails AI</span><span>Software Development Engineer Intern · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“99.8% Detection Accuracy”<cite>— <a href="https://www.contrails.ai" rel="noopener nofollow" target="_blank">Contrails AI homepage, read 23 Dec 2026</a></cite></blockquote>
+<h1>At 99.8%, two of three flags can still be false alarms.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Contrails AI. Suppose 1 upload in 1,000 is fake, and the detector is right 99.8% of the time on both fakes and real content. Then only 33 of every 100 flags are fakes. That is not a flaw in your detector. It is what happens with rare events, and a trust and safety buyer will ask about it. I turned your number into the queue a reviewer would see, with the figure needed to fix it.</p>
+<div class="btns"><a class="btn" href="#demo">See the queue</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The figure on the homepage</div><div>99.8% accuracy, without the test set or the false alarm rate. You may share both with customers.</div><a href="https://www.contrails.ai" rel="noopener nofollow" target="_blank">https://www.contrails.ai</a></li><li><div class="meta">23 Dec 2026 · What would fix the queue</div><div>With 1 fake in 1,000, nine in ten flags are fakes only if about 99.99% of real uploads are left alone.</div><a href="https://kanishkthakar.github.io/for/contrails/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/contrails/</a></li><li><div class="meta">3 Dec 2026 · What the internship covers</div><div>Building product features end to end, on systems that handle large amounts of media.</div><a href="https://hiredoor.in/jobs/software-development-engineer-intern-sde-intern-ppo-99adc3" rel="noopener nofollow" target="_blank">https://hiredoor.in/jobs/software-development-engineer-intern-sde-intern-ppo-99adc3</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What I checked on the site.</h2><p>I read eight pages. There were no script errors, and the pages do not jump while loading. I have not used the product.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Accuracy figure</td><td>99.8%, with no context</td><td>Add the test set, its size and the false alarm rate</td></tr><tr><td>Press link on the homepage</td><td>The Digital Journal story returns 410, Gone</td><td>Link to a copy, or remove it</td></tr><tr><td>Slow phones</td><td>Main content after 4 seconds on a simulated slow phone</td><td>Show the headline before the scripts run</td></tr><tr><td>Images on Blogs</td><td>4 of 6 have no width and height in the HTML</td><td>Add both</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">queue.mjs: from accuracy to workload.</h2><p>queue() turns a detector’s rates into daily flags, fakes caught and false alarms. clearsNeeded() works backwards from the share of good flags you want. range() shows how sure you can be, given the size of the test set.</p><p>It assumes that both rates stay the same for every kind of content. In practice they differ by format and language, so each needs its own figures.</p>
+<pre><code>// What a detector&#x27;s accuracy means for the people who review its flags.
+// catches: share of fakes it flags. clears: share of real items it leaves alone. fakes: share of all items that are fake.
+const share = (n, name) =&gt; { if (!Number.isFinite(n) || n &lt; 0 || n &gt; 1) throw new Error(`${name} must be between 0 and 1`); return n; };
+
+export function queue({ items, fakes, catches, clears }) {
+  if (!Number.isFinite(items) || items &lt; 0) throw new Error(&#x27;items must be zero or more&#x27;);
+  share(fakes, &#x27;fakes&#x27;); share(catches, &#x27;catches&#x27;); share(clears, &#x27;clears&#x27;);
+  const fake = items * fakes, real = items - fake, caught = fake * catches, falseAlarms = real * (1 - clears), flags = caught + falseAlarms;
+  return { flags, caught, falseAlarms, missed: fake - caught, precision: flags ? caught / flags : null };
+}
+
+// How often must real items be left alone, so that at least `precision` of the flags are fakes?
+export function clearsNeeded({ fakes, catches, precision }) {
+  share(fakes, &#x27;fakes&#x27;); share(catches, &#x27;catches&#x27;); share(precision, &#x27;precision&#x27;);
+  if (precision === 0) return 0;
+  if (fakes === 1) return 0;
+  return Math.max(0, 1 - (fakes * catches * (1 - precision)) / (precision * (1 - fakes)));
+}
+
+// Range for a rate measured on a test set (Wilson, 95%). 998 right out of 1,000 is not the same evidence as 99,800 out of 100,000.
+export function range(right, total) {
+  if (!Number.isInteger(right) || !Number.isInteger(total) || total &lt; 1 || right &lt; 0 || right &gt; total) throw new Error(&#x27;Need whole numbers, with right no more than total&#x27;);
+  const z = 1.959964, p = right / total, d = 1 + z * z / total, mid = (p + z * z / (2 * total)) / d, half = (z / d) * Math.sqrt(p * (1 - p) / total + z * z / (4 * total * total));
+  return { low: Math.max(0, mid - half), high: Math.min(1, mid + half) };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - 99.8% both ways, 1 fake in 1,000: about a third of the flags are fakes
+ok 2 - the same detector looks very different when half the items are fake
+ok 3 - a simulation of 2,000,000 items agrees
+ok 4 - every item ends up in exactly one group
+ok 5 - the needed rate gives back the precision that was asked for
+ok 6 - nine in ten right at 1 in 1,000 needs about 99.99%
+ok 7 - no flags means no precision, not zero
+ok 8 - Wilson range matches published values
+ok 9 - a bigger test set gives a tighter range
+ok 10 - impossible inputs are refused
+# tests 10
+# pass 10
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;import(&#x27;./queue.mjs&#x27;).then(m =&gt; console.log(m.queue({ items: 100000, fakes: 0.001, catches: 0.998, clears: 0.998 }).precision.toFixed(2)))&quot;
+# 0.33</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Move the slider one step to the right at a time, and watch the false alarms disappear.</p><div class="demo"><div id="ca"><style>#ca button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#ca iframe{width:100%;height:960px;border:1px solid var(--line);border-radius:10px;background:#fff}#caO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="caA" aria-pressed="false">Section today</button> <button type="button" id="caB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="caO" hidden><div><p>The numbers section on <a href="https://www.contrails.ai">contrails.ai</a> on 23 Dec 2026 shows “99.8% Detection Accuracy”. It does not say on which test set, or how often real content is flagged.</p></div></div>
+<div id="caN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="caT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('caO').hidden=n;q('caN').hidden=!n;q('caA').setAttribute('aria-pressed',!n);q('caB').setAttribute('aria-pressed',n);q('caT').textContent=n?"Rebuilt: the same figure, as a reviewer would feel it.":"Today: one accuracy figure."}q('caA').addEventListener('click',function(){show(false)});q('caB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Development Engineer Intern · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to what Contrails does.</p><div class="cards"><div class="card"><h3>Models that fail outside the lab</h3><p>LeafScope: co-author of a study of 54,305 images, where accuracy fell from 99.41% on internal data to 17.51% on external data.</p></div><div class="card"><h3>I work with synthetic voices</h3><p>Expressive Multilingual Voice Lab: trained a rank-8 LoRA adapter for 500 steps. I know how such audio is made.</p></div><div class="card"><h3>Full-stack features</h3><p>At Taiuo Tech I built image workflows with FastAPI, Next.js and React Native, including photo-quality checks.</p></div><div class="card"><h3>People in the loop</h3><p>Human Graph: agents that act in a browser, with a person approving steps before they happen.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this for your own detector?</h2><p>I can start immediately, full-time and remote from Mumbai, for the two-month internship.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Development Engineer Intern%20at%20Contrails AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Contrails_AI_Software_Development_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Contrails AI. Colours and type follow <a href="https://www.contrails.ai" rel="noopener nofollow">Contrails AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

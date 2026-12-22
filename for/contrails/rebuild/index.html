@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>What 99.8% means for a review team, a concept for Contrails AI</title><meta name="description" content="Choose how common fakes are and see what lands in the review queue.">
+<meta property="og:title" content="What 99.8% means for a review team, a concept for Contrails AI"><meta property="og:description" content="Choose how common fakes are and see what lands in the review queue."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#0b0f1a;color:#eef1f8}.note{background:#eef1f8;color:#0b0f1a}h1+p{color:#b9c1d3}
+fieldset{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}legend{font-weight:650;padding:0;margin:0 0 4px}fieldset label{cursor:pointer}fieldset input{accent-color:#7fb2ff;width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px}
+section{background:#141a29;border:1px solid #36405a;border-radius:14px;padding:24px;margin:20px 0 0}.big{font-size:clamp(30px,6vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.12;margin:0}section p{margin:8px 0 0;color:#c4cbdb}.k{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin:20px 0 10px}.k i{aspect-ratio:1;border-radius:3px;background:#5b6580}.k i.f{background:#ff8a6b}.lg{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px}.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;background:#5b6580}.lg .f::before{background:#ff8a6b}
+input[type=range]{display:block;width:100%;height:28px;accent-color:#7fb2ff}.rl{font-weight:650;display:block}:focus-visible{outline:3px solid #7fb2ff;outline-offset:3px}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Contrails AI. The real site is <a href="https://www.contrails.ai">contrails.ai</a>. The volumes are made up.</header>
+<main><h1>99.8% accurate. What reaches the reviewer?</h1><p>It depends on how rare fakes are. Choose a setting for 100,000 uploads a day.</p>
+<fieldset><legend>How common fakes are</legend><label><input type="radio" name="f" value="0.01">1 in 100</label><label><input type="radio" name="f" value="0.001" checked>1 in 1,000</label><label><input type="radio" name="f" value="0.0001">1 in 10,000</label></fieldset>
+<label class="rl" for="c">Real uploads left alone: <span id="cv"></span></label><input type="range" id="c" min="0" max="4" step="1" value="1">
+<section aria-live="polite"><p class="big" id="b"></p><p id="t"></p><div class="k" id="k" aria-hidden="true"></div><div class="lg"><span class="f">A real fake</span><span>A false alarm</span></div><p id="n"></p></section></main>
+<script>(function(){
+// What a detector's accuracy means for the people who review its flags.
+// catches: share of fakes it flags. clears: share of real items it leaves alone. fakes: share of all items that are fake.
+const share = (n, name) => { if (!Number.isFinite(n) || n < 0 || n > 1) throw new Error(`${name} must be between 0 and 1`); return n; };
+
+function queue({ items, fakes, catches, clears }) {
+  if (!Number.isFinite(items) || items < 0) throw new Error('items must be zero or more');
+  share(fakes, 'fakes'); share(catches, 'catches'); share(clears, 'clears');
+  const fake = items * fakes, real = items - fake, caught = fake * catches, falseAlarms = real * (1 - clears), flags = caught + falseAlarms;
+  return { flags, caught, falseAlarms, missed: fake - caught, precision: flags ? caught / flags : null };
+}
+
+// How often must real items be left alone, so that at least `precision` of the flags are fakes?
+function clearsNeeded({ fakes, catches, precision }) {
+  share(fakes, 'fakes'); share(catches, 'catches'); share(precision, 'precision');
+  if (precision === 0) return 0;
+  if (fakes === 1) return 0;
+  return Math.max(0, 1 - (fakes * catches * (1 - precision)) / (precision * (1 - fakes)));
+}
+
+// Range for a rate measured on a test set (Wilson, 95%). 998 right out of 1,000 is not the same evidence as 99,800 out of 100,000.
+function range(right, total) {
+  if (!Number.isInteger(right) || !Number.isInteger(total) || total < 1 || right < 0 || right > total) throw new Error('Need whole numbers, with right no more than total');
+  const z = 1.959964, p = right / total, d = 1 + z * z / total, mid = (p + z * z / (2 * total)) / d, half = (z / d) * Math.sqrt(p * (1 - p) / total + z * z / (4 * total * total));
+  return { low: Math.max(0, mid - half), high: Math.min(1, mid + half) };
+}
+
+var S=[.99,.998,.999,.9999,.99999],q=function(i){return document.getElementById(i)},f=function(x){return x>0&&x<10?x.toFixed(1):Math.round(x).toLocaleString('en-US')},pc=function(x){return String(Number((x*100).toFixed(4)))+'%'};
+for(var i=0;i<100;i++)q('k').append(document.createElement('i'));
+function run(){var fakes=+document.querySelector('[name=f]:checked').value,clears=S[+q('c').value],r=queue({items:100000,fakes:fakes,catches:.998,clears:clears}),p=Math.round(r.precision*100);q('cv').textContent=pc(clears);q('c').setAttribute('aria-valuetext',pc(clears));
+q('b').textContent=p+' of every 100 flags are fakes';q('t').textContent='Each day the team sees about '+f(r.flags)+' flags: '+f(r.caught)+' fakes and '+f(r.falseAlarms)+' false alarms.';[].forEach.call(q('k').children,function(e,i){e.className=i<p?'f':''});
+q('n').textContent=r.precision>=.9?'At least nine in ten flags are fakes.':'For nine in ten flags to be fakes, '+pc(clearsNeeded({fakes:fakes,catches:.998,precision:.9}))+' of real uploads must be left alone.'}
+document.addEventListener('input',run);run()})();</script></body></html>
