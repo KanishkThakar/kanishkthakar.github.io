@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An upgrade rehearsal for the Adaptive Terraform provider, 9 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your next Terraform release will show customers every console change at once. The fix, and a working demo for the Customer Engineer role at Adaptive. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b14">
+<meta property="og:title" content="Your next Terraform release will show customers every console change at once.">
+<meta property="og:description" content="Your next Terraform release will show customers every console change at once. The fix, and a working demo for the Customer Engineer role at Adaptive. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0b0b14;--surface:#151524;--text:#f4f4f8;--muted:#a9a9bd;--line:#2c2c42;--primary:#f4f4f8;--onPrimary:#0b0b14;--accent:#7dd3fc;--radius:8px;--display:'Sora';--body:'Sora';--mono:'JetBrains Mono';--dw:300;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/adaptive/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/adaptive/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An upgrade rehearsal for the Adaptive Terraform provider, 9 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your next Terraform release will show customers every console change at once. The fix, and a working demo for the Customer Engineer role at Adaptive. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Adaptive</span><span>Customer Engineer · Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Refresh records endpoint-local policy changes in either direction”<cite>— <a href="https://github.com/adaptive-scale/terraform-provider-adaptive/blob/deb48df/docs/resources/endpoint.md" rel="noopener nofollow" target="_blank">Endpoint docs on your terraform-parity-release branch, commit deb48df, read 22 Dec 2026</a></cite></blockquote>
+<h1>Your next Terraform release will show customers every console change at once.</h1>
+<p class="lede">On 0.1.30 the endpoint read is empty, so a plan says &quot;No changes&quot; whatever happened in the console. Your branch fixes that. The first plan after the upgrade can then bring back someone who was removed, or cut off someone who was added at 2 am. I wrote a check a customer can run before upgrading.</p>
+<div class="btns"><a class="btn" href="#demo">Try the upgrade</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Job page</div><div>Customer Engineer, Mumbai. Lead technical onboarding, build integration guides, diagnose customer issues end to end, write runbooks and demo environments.</div><a href="https://adaptive.live/careers/customer-engineer" rel="noopener nofollow" target="_blank">https://adaptive.live/careers/customer-engineer</a></li><li><div class="meta">22 Dec 2026 · Provider 0.1.30, session.go</div><div>The latest version on the Terraform Registry, published 15 July 2026. ResourceAdaptiveSessionRead returns without calling the API. The group read does the same.</div><a href="https://github.com/adaptive-scale/terraform-provider-adaptive/blob/v0.1.30/internal/provider/components/session.go" rel="noopener nofollow" target="_blank">https://github.com/adaptive-scale/terraform-provider-adaptive/blob/v0.1.30/internal/provider/components/session.go</a></li><li><div class="meta">22 Dec 2026 · terraform-parity-release branch</div><div>Last commit 18 November 2026, not merged. It reads users, approvers and approval settings from the API, and drops an endpoint from state when the API says it is gone.</div><a href="https://github.com/adaptive-scale/terraform-provider-adaptive/blob/deb48df/docs/resources/endpoint.md" rel="noopener nofollow" target="_blank">https://github.com/adaptive-scale/terraform-provider-adaptive/blob/deb48df/docs/resources/endpoint.md</a></li><li><div class="meta">22 Dec 2026 · Endpoint docs for 0.1.30</div><div>5 of the 9 endpoint examples fail the provider&#x27;s own checks, for example ttl = &quot;4h&quot; and cpu = &quot;500m&quot;. The branch corrects them, so a customer copying today&#x27;s docs needs that note now.</div><a href="https://github.com/adaptive-scale/terraform-provider-adaptive/blob/v0.1.30/docs/resources/endpoint.md" rel="noopener nofollow" target="_blank">https://github.com/adaptive-scale/terraform-provider-adaptive/blob/v0.1.30/docs/resources/endpoint.md</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">I ran one case through both versions.</h2><p>The config has approval on, with asha and ravi as users. In the console, approval was switched off, ravi was removed and a contractor was added. I ran your Go code from both versions against a mock API, not a live workspace.</p><div class="tablewrap"><table><thead><tr><th scope="col">Changed in the console</th><th scope="col">0.1.30 plan</th><th scope="col">Branch plan</th></tr></thead><tbody><tr><td>Approval switched off</td><td>No changes, 0 API calls</td><td>switches it back on</td></tr><tr><td>ravi removed</td><td>No changes</td><td>gives ravi access again</td></tr><tr><td>Contractor added</td><td>No changes</td><td>removes the contractor</td></tr><tr><td>Endpoint deleted</td><td>No changes</td><td>creates it again</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">upgrade_rehearsal.py: who gains or loses access.</h2><p>rehearse() compares the Terraform arguments with the live values and puts access first: opens access, cuts someone off, restores a guard, other. ready() stays false until a person has dealt with the first two.</p><p>It follows your branch&#x27;s rule that an argument left out of the config is only observed. Python standard library, 9 unit tests. Someone still has to export both sides to JSON, and it covers endpoints, not groups or authorizations.</p>
+<pre><code>&quot;&quot;&quot;What will the first plan do once the Adaptive provider starts reading endpoints?
+
+On 0.1.30 the endpoint read is empty, so a change made in the console never
+shows in a plan. The next version reads every endpoint, and all of those
+differences arrive together. This sorts them by what they do to people.&quot;&quot;&quot;
+
+GUARDS = {&quot;is_jit_enabled&quot;: True, &quot;script_only_access&quot;: True}
+ORDER = [&quot;opens access&quot;, &quot;cuts someone off&quot;, &quot;restores a guard&quot;, &quot;other&quot;]
+
+
+def rehearse(config, live):
+    &quot;&quot;&quot;config: {name: arguments written in Terraform}. live: {name: values read from the API}.
+    An argument left out of the config is only observed, so it never makes a change.&quot;&quot;&quot;
+    out = []
+    for name, want in config.items():
+        have = live.get(name)
+        if have is None:
+            out.append((name, &quot;opens access&quot;, &quot;deleted in the console, the plan creates it again&quot;))
+            continue
+        for key, value in want.items():
+            now = have.get(key)
+            if key in (&quot;users&quot;, &quot;groups&quot;, &quot;jit_approvers&quot;):
+                add, drop = sorted(set(value) - set(now or [])), sorted(set(now or []) - set(value))
+                who = &quot;approver &quot; if key == &quot;jit_approvers&quot; else &quot;&quot;
+                out += [(name, &quot;opens access&quot;, f&quot;{who}{x} was removed in the console and comes back&quot;) for x in add]
+                kind = &quot;other&quot; if who else &quot;cuts someone off&quot;
+                out += [(name, kind, f&quot;{who}{x} was added in the console and is removed&quot;) for x in drop]
+            elif value != now:
+                if key in GUARDS:
+                    kind = &quot;restores a guard&quot; if value == GUARDS[key] else &quot;opens access&quot;
+                else:
+                    kind = &quot;other&quot;
+                out.append((name, kind, f&quot;{key}: {now} becomes {value}&quot;))
+    return sorted(out, key=lambda r: ORDER.index(r[1]))
+
+
+def ready(rows):
+    &quot;&quot;&quot;Upgrade only when a person has looked at everything that opens or cuts access.&quot;&quot;&quot;
+    return not any(kind in ORDER[:2] for _, kind, _ in rows)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (python3 -m unittest test_upgrade_rehearsal), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_upgrade_rehearsal</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change the live endpoint, then upgrade.</h2><p>Tick what somebody did in the console.</p><div class="demo"><div id="ur">
+<p>Terraform says: approval on, users <b>asha</b> and <b>ravi</b>, approver <b>security</b>. Now change the live endpoint, as somebody would in the console.</p>
+<div style="display:flex;flex-wrap:wrap;gap:.5em .9em">
+<label><input type="checkbox" data-k="off" checked> Remove ravi, who left the team</label>
+<label><input type="checkbox" data-k="add" checked> Add the on-call engineer</label>
+<label><input type="checkbox" data-k="jit"> Switch approval off</label>
+<label><input type="checkbox" data-k="del"> Delete the endpoint</label>
+</div>
+<p><b>terraform plan on 0.1.30</b></p><pre id="urA" style="white-space:pre-wrap;margin:0">No changes.</pre>
+<p><b>First plan after the upgrade</b></p><div id="urB" aria-live="polite"></div>
+<p id="urC" style="font-weight:600"></p>
+</div>
+<script>
+(function(){
+const ORDER=['opens access','cuts someone off','restores a guard','other'],GUARDS=['is_jit_enabled','script_only_access'],LISTS=['users','groups','jit_approvers'];
+function rehearse(config,live){
+ const out=[];
+ for(const[name,want]of Object.entries(config)){
+  const have=live[name];if(!have){out.push([name,'opens access','deleted in the console, the plan creates it again']);continue}
+  for(const[key,value]of Object.entries(want)){
+   const now=have[key];
+   if(LISTS.includes(key)){const who=key==='jit_approvers'?'approver ':'';
+    value.filter(x=>!(now||[]).includes(x)).sort().forEach(x=>out.push([name,'opens access',who+x+' was removed in the console and comes back']));
+    (now||[]).filter(x=>!value.includes(x)).sort().forEach(x=>out.push([name,who?'other':'cuts someone off',who+x+' was added in the console and is removed']))}
+   else if(value!==now)out.push([name,GUARDS.includes(key)?(value?'restores a guard':'opens access'):'other',key+': '+now+' becomes '+value])}}
+ return out.map((r,i)=>[r,i]).sort((a,b)=>ORDER.indexOf(a[0][1])-ORDER.indexOf(b[0][1])||a[1]-b[1]).map(x=>x[0])}
+const ready=r=>!r.some(x=>ORDER.indexOf(x[1])<2);
+if(typeof module!=='undefined')module.exports={rehearse,ready};
+if(typeof document==='undefined')return;
+const B={resource:'pg',is_jit_enabled:true,jit_approvers:['security@example.com'],users:['asha@example.com','ravi@example.com']},R=document.getElementById('ur'),O=document.getElementById('urB'),V=document.getElementById('urC');
+function run(){
+ const on=k=>R.querySelector('[data-k='+k+']').checked,L={...B,users:[...B.users]};
+ if(on('off'))L.users=L.users.filter(u=>!u.startsWith('ravi'));if(on('add'))L.users.push('oncall@example.com');if(on('jit'))L.is_jit_enabled=false;
+ const rows=rehearse({'prod-db':B},on('del')?{}:{'prod-db':L});O.replaceChildren();
+ if(!rows.length)O.textContent='No changes.';
+ rows.forEach(r=>{const p=document.createElement('p'),b=document.createElement('b');p.style.margin='.3em 0';b.textContent=r[1];p.append(b,': '+r[2]);O.append(p)});
+ V.textContent=ready(rows)?'Safe to upgrade: nobody gains or loses access.':'Stop: a person should decide on each access line before the upgrade.'}
+R.addEventListener('change',run);run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Customer Engineer · Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who likes the part where software meets a customer.</p><div class="cards"><div class="card"><h3>Reading unfamiliar code</h3><p>I had not used your provider before today. I built both versions, wrote the comparison test and checked the unmerged branch before saying anything was missing.</p></div><div class="card"><h3>Client work</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients.</p></div><div class="card"><h3>Agents that ask first</h3><p>Human Graph runs agents with Ollama and Playwright, and an action waits for a person&#x27;s approval.</p></div><div class="card"><h3>Operations</h3><p>I was Head of Operations at Go Shoonya and am co-founder and CFO of Soul Yatri, so I write things down for the people who have to run them.</p></div><div class="card"><h3>What I would need to learn</h3><p>Kubernetes, Terraform and privileged access in production. I am early in my career, and my bachelor&#x27;s degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this turned into an upgrade note for customers?</h2><p>Based in Mumbai, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Customer Engineer%20at%20Adaptive">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Adaptive_Customer_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Adaptive. Colours and type follow <a href="https://adaptive.live/" rel="noopener nofollow">Adaptive’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
