@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyhook: a working patch for Radar issue 2778 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“3 of 15 Pods”: the notice issue 2778 asked for. The fix, and a working demo for the Software Engineer role at Skyhook. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“3 of 15 Pods”: the notice issue 2778 asked for.">
+<meta property="og:description" content="“3 of 15 Pods”: the notice issue 2778 asked for. The fix, and a working demo for the Software Engineer role at Skyhook. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f7fa;--text:#101927;--muted:#445166;--line:#cdd5e0;--primary:#1a4fc4;--onPrimary:#ffffff;--accent:#1a4fc4;--radius:8px;--display:'DM Sans';--body:'DM Sans';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/skyhook/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/skyhook/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Skyhook: a working patch for Radar issue 2778 · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“3 of 15 Pods”: the notice issue 2778 asked for. The fix, and a working demo for the Software Engineer role at Skyhook. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Skyhook</span><span>Software Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Side projects or open source contributions that show you build things for fun”<cite>— <a href="https://www.skyhook.io/careers" rel="noopener nofollow" target="_blank">Software Engineer post, read 22 Dec 2026</a></cite></blockquote>
+<h1>“3 of 15 Pods”: the notice issue 2778 asked for.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Skyhook. A Radar user kept forgetting that a namespace filter was on. Your team suggested a small “3 of 15 Pods” notice with a Show all button, and the user said that would help. I built it on your main branch with tests, and checked your site as well.</p>
+<div class="btns"><a class="btn" href="#demo">Try the notice</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">Read 22 Dec 2026 · Radar issue 2778</div><div>The reporter asks for a clearer namespace filter. A Skyhook reply suggests two changes, and the reporter prefers this one.</div><a href="https://github.com/skyhook-io/radar/issues/2778" rel="noopener nofollow" target="_blank">https://github.com/skyhook-io/radar/issues/2778</a></li><li><div class="meta">22 Dec 2026 · EmptyNamespaceHint.tsx</div><div>The first suggestion is already in main: an empty list says how many are in other namespaces.</div><a href="https://github.com/skyhook-io/radar/blob/main/web/src/components/resources/EmptyNamespaceHint.tsx" rel="noopener nofollow" target="_blank">https://github.com/skyhook-io/radar/blob/main/web/src/components/resources/EmptyNamespaceHint.tsx</a></li><li><div class="meta">22 Dec 2026 · Lists with rows</div><div>I found no notice for them in main, and no open pull request that mentions the issue.</div><a href="https://github.com/skyhook-io/radar/pulls" rel="noopener nofollow" target="_blank">https://github.com/skyhook-io/radar/pulls</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What I checked, on Radar and on your site.</h2><p>The patch adds 9 tests to your own test files. It follows your rule that a total you can only partly read says “at least”.</p><p>Your site is in good shape: no broken links or script errors in the sample I checked, and the main content appeared in 1.4 seconds on a simulated slow phone.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Next step</th></tr></thead><tbody><tr><td>Your tests near the change</td><td>405 passed</td><td>Run the full suite in CI</td></tr><tr><td>Type checks and lint</td><td>0 errors</td><td>None</td></tr><tr><td>Cost of the notice</td><td>Radar now asks for the all-namespace counts whenever a filter is on, not only when a list is empty</td><td>Your call. It is the same request the sidebar makes at All</td></tr><tr><td>Homepage weight</td><td>3.5 MB on a phone, 6.7 MB on a desktop</td><td>Load the Arcade demo when someone presses play</td></tr><tr><td>Button contrast</td><td>One link to the app is too faint</td><td>Darken its text</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">The core of the patch.</h2><p>filteredListHint() decides whether there is anything to say. FilteredNamespaceHint shows it. The full patch also adds a slot to the shared list view, connects it in the web app, and adds the tests.</p><p>I ran it against your components in a test browser environment, not against a live cluster.</p>
+<pre><code>diff --git a/web/src/components/resources/FilteredNamespaceHint.tsx b/web/src/components/resources/FilteredNamespaceHint.tsx
+new file mode 100644
+index 0000000..f08cbcb
+--- /dev/null
++++ b/web/src/components/resources/FilteredNamespaceHint.tsx
+@@ -0,0 +1,29 @@
++import { englishPlural, isEnglishPlural } from &#x27;@skyhook-io/k8s-ui/utils/pluralize&#x27;
++import type { FilteredListHint } from &#x27;./namespaceHint&#x27;
++
++interface FilteredNamespaceHintProps {
++  hint: FilteredListHint
++  namespaces: string[]
++  /** Real Kind, e.g. &quot;Pod&quot;. */
++  kind: string
++  onShowAll?: () =&gt; void
++}
++
++export function FilteredNamespaceHint({ hint, namespaces, kind, onShowAll }: FilteredNamespaceHintProps) {
++  const scope = namespaces.length === 1 ? namespaces[0] : `${namespaces.length} namespaces`
++  const noun = isEnglishPlural(kind) ? kind : englishPlural(kind)
++  return (
++    &lt;div className=&quot;shrink-0 flex flex-wrap items-center gap-x-2 px-4 py-1.5 text-xs border-b border-theme-border bg-theme-surface text-theme-text-secondary&quot;&gt;
++      &lt;span&gt;
++        &lt;span className=&quot;font-medium text-theme-text-primary&quot;&gt;{scope}&lt;/span&gt;
++        {&#x27;: &#x27;}
++        {hint.shown.toLocaleString()} of {hint.atLeast ? &#x27;at least &#x27; : &#x27;&#x27;}{hint.total.toLocaleString()} {noun}
++      &lt;/span&gt;
++      {onShowAll &amp;&amp; (
++        &lt;button type=&quot;button&quot; onClick={onShowAll} className=&quot;text-accent-text hover:underline&quot;&gt;
++          Show all namespaces
++        &lt;/button&gt;
++      )}
++    &lt;/div&gt;
++  )
++}
+diff --git a/web/src/components/resources/namespaceHint.ts b/web/src/components/resources/namespaceHint.ts
+index 7aa5b3b..129432d 100644
+--- a/web/src/components/resources/namespaceHint.ts
++++ b/web/src/components/resources/namespaceHint.ts
+@@ -4,6 +4,25 @@ export type EmptyNamespaceHint =
+   | { type: &#x27;elsewhere&#x27;; count: number; atLeast: boolean }
+   | { type: &#x27;none-elsewhere&#x27; }
+ 
++export interface FilteredListHint {
++  shown: number
++  total: number
++  atLeast: boolean
++}
++
++const coversEveryNamespace = (coverage: ResourceCoverage | undefined) =&gt;
++  coverage?.status === &#x27;complete&#x27; &amp;&amp; !coverage.narrowedBy?.length
++
++/**
++ * What a namespace-filtered list with rows leaves out: &quot;3 of 15&quot;. Null when the
++ * filter hides nothing the caller can count, so a list that is already whole
++ * doesn&#x27;t carry a notice.
++ */
++export function filteredListHint(shown: number | undefined, total: number | undefined, coverage: ResourceCoverage | undefined): FilteredListHint | null {
++  if (!shown || total === undefined || total &lt;= shown) return null
++  return { shown, total, atLeast: !coversEveryNamespace(coverage) }
++}
++
+ /**
+  * What an empty, namespace-filtered list says about the rest of the cluster,
+  * from the kind&#x27;s count across every namespace the caller can read.
+@@ -13,7 +32,7 @@ export type EmptyNamespaceHint =
+  */
+ export function emptyNamespaceHint(total: number | undefined, coverage: ResourceCoverage | undefined): EmptyNamespaceHint | null {
+   if (total === undefined) return null
+-  const complete = coverage?.status === &#x27;complete&#x27; &amp;&amp; !coverage.narrowedBy?.length
++  const complete = coversEveryNamespace(coverage)
+   if (total &gt; 0) return { type: &#x27;elsewhere&#x27;, count: total, atLeast: !complete }
+   return complete ? { type: &#x27;none-elsewhere&#x27; } : null
+ }</code></pre><p class="kicker">Tests</p><pre><code class="pass">skyhook-io/radar, patch on commit 6b80a2c, run 22 Dec 2026
+vitest, namespaceHint.test.ts and ResourcesView.empty-hint.test.tsx: 17 passed (9 of them new)
+vitest, web/src/components/resources: 35 files, 261 passed
+vitest, packages/k8s-ui ResourcesView files: 25 files, 144 passed
+tsc, web and packages/k8s-ui: 0 errors
+eslint on the changed files: 0 errors, 4 warnings, all on lines the patch does not touch</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>git checkout 6b80a2c &amp;&amp; git apply radar-2778.patch
+cd web &amp;&amp; npx vitest run src/components/resources</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Pick a namespace. Tick the box to see the wording when some namespaces are out of reach, and choose “staging” to see an empty list.</p><div class="demo"><div id="sk"><style>#sk button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#sk iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px;background:#f5f7fa}</style>
+<p role="group" aria-label="Version"><button type="button" id="skA" aria-pressed="false">Radar today</button> <button type="button" id="skB" aria-pressed="true">With the notice</button> <a href="rebuild/">Open the example on its own</a></p>
+<div id="skO" hidden><p>On 22 Dec 2026, Radar’s main branch explains the namespace filter only when a list is empty. With three Pods showing and twelve hidden, the list looks complete.</p></div>
+<div id="skN"><iframe src="rebuild/" title="Namespace filter notice, unofficial concept"></iframe></div><p id="skT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('skO').hidden=n;q('skN').hidden=!n;q('skA').setAttribute('aria-pressed',!n);q('skB').setAttribute('aria-pressed',n);q('skT').textContent=n?'With the notice: the list says what it leaves out, and one click shows the rest.':'Today: nothing on a filtered list says that more Pods exist.'}q('skA').addEventListener('click',function(){show(false)});q('skB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to the post.</p><div class="cards"><div class="card"><h3>TypeScript, in production work</h3><p>React and Next.js on client projects at Taiuo Tech, with FastAPI behind them.</p></div><div class="card"><h3>AI agents</h3><p>Human Graph: agents that carry out browser and file tasks, with an approval step.</p></div><div class="card"><h3>AI coding tools, daily</h3><p>I built this with Claude Code, then checked it with your type checks, lint and tests.</p></div><div class="card"><h3>What I would be learning</h3><p>I have less than the two years you list, and I have not used Go or Kubernetes at work. I would start on the UI and learn both on the job.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this as a pull request?</h2><p>I can open it today and make any changes you ask for. I am in Mumbai, can start immediately, and am also open to a paid trial or contract.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer%20at%20Skyhook">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Skyhook_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Skyhook. Colours and type follow <a href="https://www.skyhook.io" rel="noopener nofollow">Skyhook’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

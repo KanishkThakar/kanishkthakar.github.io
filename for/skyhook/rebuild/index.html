@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Namespace filter notice, a concept for Radar</title><meta name="description" content="A small list that always says how much the namespace filter hides.">
+<meta property="og:title" content="Namespace filter notice, a concept for Radar"><meta property="og:description" content="A small list that always says how much the namespace filter hides."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#101927;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#101927;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:760px;margin:0 auto;padding:32px 20px}h1{font-size:28px;line-height:1.2;margin:0 0 18px}
+.p{background:#fff;border:1px solid #cdd5e0;border-radius:10px;overflow:hidden}.c{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;padding:16px}label{font-weight:600}select{display:block;margin-top:5px;font:inherit;padding:8px 10px;border:1px solid #66738a;border-radius:6px;background:#fff;color:#101927}.k{font-weight:400;padding:8px 0}
+.h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 16px;background:#eef2fb;border-top:1px solid #cdd5e0}.h[hidden]{display:none}button{font:inherit;color:#1a4fc4;background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}:focus-visible{outline:3px solid #1a4fc4;outline-offset:2px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 16px;border-top:1px solid #e1e6ee}.e{padding:24px 16px;border-top:1px solid #e1e6ee;margin:0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Skyhook. Radar itself is at <a href="https://github.com/skyhook-io/radar">github.com/skyhook-io/radar</a>.</header>
+<main><h1>Pods</h1><div class="p"><div class="c"><label>Namespace<select id="n"></select></label><label class="k"><input type="checkbox" id="r"> I can’t read every namespace</label></div>
+<div class="h" id="h" role="status"><span id="t"></span><button type="button" id="a">Show all namespaces</button></div>
+<table><thead><tr><th scope="col">Name</th><th scope="col">Namespace</th></tr></thead><tbody id="b"></tbody></table><p class="e" id="e" hidden></p></div></main>
+<script>(function(){
+// Same rule as the patch: say nothing when nothing is hidden, and "at least" when the total is only partly known.
+function filteredListHint(shown,total,complete){return!shown||total===undefined||total<=shown?null:{shown:shown,total:total,atLeast:!complete}}
+var P=[["web-7d9","shop"],["web-b41","shop"],["cart-6c2","shop"],["api-88f","payments"],["api-c0d","payments"],["ledger-1","payments"],["ledger-2","payments"],["nightly-run","jobs"],["cleanup","jobs"],["grafana-5","monitoring"],["prom-0","monitoring"],["prom-1","monitoring"],["loki-0","monitoring"],["dns-a","kube-system"],["dns-b","kube-system"]],q=function(i){return document.getElementById(i)},names=['All namespaces'].concat(P.map(function(p){return p[1]}).filter(function(x,i,a){return a.indexOf(x)===i}),['staging']);
+names.forEach(function(x){q('n').append(new Option(x,x))});q('n').value='shop';
+function run(){var all=q('n').value===names[0],part=q('r').checked,seen=part?P.filter(function(p){return p[1]!=='kube-system'}):P,rows=all?seen:seen.filter(function(p){return p[1]===q('n').value}),h=all?null:filteredListHint(rows.length,seen.length,!part);
+q('b').replaceChildren.apply(q('b'),rows.map(function(p){var tr=document.createElement('tr');p.forEach(function(x){var td=document.createElement('td');td.textContent=x;tr.append(td)});return tr}));
+q('h').hidden=!h;if(h)q('t').textContent=q('n').value+': '+h.shown+' of '+(h.atLeast?'at least ':'')+h.total+' Pods';q('e').hidden=rows.length>0;q('e').textContent=q('n').value+' has no Pods you can see. '+(part?'At least ':'')+seen.length+' are in other namespaces.'}
+q('n').addEventListener('change',run);q('r').addEventListener('change',run);q('a').addEventListener('click',function(){q('n').value=names[0];run();q('n').focus()});run()})();</script></body></html>

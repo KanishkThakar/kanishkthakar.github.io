@@ -1,0 +1,259 @@
+diff --git a/packages/k8s-ui/src/components/resources/ResourcesView.tsx b/packages/k8s-ui/src/components/resources/ResourcesView.tsx
+index a2298aa..01c6225 100644
+--- a/packages/k8s-ui/src/components/resources/ResourcesView.tsx
++++ b/packages/k8s-ui/src/components/resources/ResourcesView.tsx
+@@ -4020,6 +4020,8 @@ interface ResourcesViewProps {
+   onApplyNamespacesToAllSections?: (namespaces: string[]) => Promise<unknown> | void
+   /** Host-rendered note in the empty state about what the namespace filter hides. Replaces the "Searching in" line. */
+   emptyScopeHint?: React.ReactNode
++  /** Host-rendered note above a list with rows about what the namespace filter hides, e.g. "3 of 15 Pods". */
++  filteredScopeHint?: React.ReactNode
+   /** The capabilities' secretCollection. With 'disabled-by-policy' the Secrets list says Radar doesn't collect them. */
+   secretCollection?: Capabilities['secretCollection']
+   /** The connected Radar reads Secrets live as the signed-in person when it doesn't collect them (feature secretLiveRead). */
+@@ -4241,6 +4243,7 @@ export function ResourcesView({
+   onKindFiltersChange,
+   onApplyNamespacesToAllSections,
+   emptyScopeHint,
++  filteredScopeHint,
+   secretCollection,
+   secretLiveRead = false,
+   onBulkDelete,
+@@ -7620,6 +7623,8 @@ export function ResourcesView({
+           </div>
+         )}
+ 
++        {!isLoading && !isSelectedForbidden && !largeListGuard && filteredResources.length > 0 && filteredScopeHint}
++
+         {!isLoading && !isSelectedForbidden && !largeListGuard && filteredResources.length > 0 && (
+           <ActiveFilterBar
+             columnFilters={columnFilters}
+diff --git a/web/src/components/resources/FilteredNamespaceHint.tsx b/web/src/components/resources/FilteredNamespaceHint.tsx
+new file mode 100644
+index 0000000..f08cbcb
+--- /dev/null
++++ b/web/src/components/resources/FilteredNamespaceHint.tsx
+@@ -0,0 +1,29 @@
++import { englishPlural, isEnglishPlural } from '@skyhook-io/k8s-ui/utils/pluralize'
++import type { FilteredListHint } from './namespaceHint'
++
++interface FilteredNamespaceHintProps {
++  hint: FilteredListHint
++  namespaces: string[]
++  /** Real Kind, e.g. "Pod". */
++  kind: string
++  onShowAll?: () => void
++}
++
++export function FilteredNamespaceHint({ hint, namespaces, kind, onShowAll }: FilteredNamespaceHintProps) {
++  const scope = namespaces.length === 1 ? namespaces[0] : `${namespaces.length} namespaces`
++  const noun = isEnglishPlural(kind) ? kind : englishPlural(kind)
++  return (
++    <div className="shrink-0 flex flex-wrap items-center gap-x-2 px-4 py-1.5 text-xs border-b border-theme-border bg-theme-surface text-theme-text-secondary">
++      <span>
++        <span className="font-medium text-theme-text-primary">{scope}</span>
++        {': '}
++        {hint.shown.toLocaleString()} of {hint.atLeast ? 'at least ' : ''}{hint.total.toLocaleString()} {noun}
++      </span>
++      {onShowAll && (
++        <button type="button" onClick={onShowAll} className="text-accent-text hover:underline">
++          Show all namespaces
++        </button>
++      )}
++    </div>
++  )
++}
+diff --git a/web/src/components/resources/ResourcesView.empty-hint.test.tsx b/web/src/components/resources/ResourcesView.empty-hint.test.tsx
+index 964c974..fb85f30 100644
+--- a/web/src/components/resources/ResourcesView.empty-hint.test.tsx
++++ b/web/src/components/resources/ResourcesView.empty-hint.test.tsx
+@@ -55,6 +55,7 @@ function setupFetch(options: {
+   scope?: 'pending' | Record<string, unknown>
+   listCoverage?: Record<string, unknown>
+   allCounts?: Record<string, unknown>
++  items?: unknown[]
+ }) {
+   const requested: URL[] = []
+   vi.stubGlobal('fetch', vi.fn((input: RequestInfo | URL) => {
+@@ -73,7 +74,7 @@ function setupFetch(options: {
+     }
+     if (url.pathname.includes('/metrics/')) return jsonResponse([])
+     if (url.pathname.includes('/resources/')) {
+-      return jsonResponse({ items: [], coverage: options.listCoverage ?? completeScoped('staging') })
++      return jsonResponse({ items: options.items ?? [], coverage: options.listCoverage ?? completeScoped('staging') })
+     }
+     return jsonResponse({})
+   }))
+@@ -130,3 +131,33 @@ it('skips unfiltered counts while a selected namespace is still syncing', async
+   expect(unfilteredCounts).toHaveLength(0)
+   expect(host.textContent).not.toContain('are in other namespaces')
+ })
++
++const pod = (name: string) => ({ apiVersion: 'v1', kind: 'Pod', metadata: { name, namespace: 'staging', uid: name }, spec: { containers: [] }, status: { phase: 'Running' } })
++const clearableScope = { actives: ['staging'], context: 'test', accessChecked: true, kubeconfigNamespace: '', mode: 'namespace', accessibleNamespaces: ['default', 'staging'], deniedNamespaces: [], authoritative: true, canClearNamespace: true, cacheScoped: false, namespaceRescope: false }
++
++it('says how much of the cluster a filtered list with rows shows', async () => {
++  setupFetch({ scope: clearableScope, items: [pod('a'), pod('b'), pod('c')] })
++  await renderView('/resources/pods', ['staging'])
++  expect(host.textContent).toContain('staging: 3 of 15 Pods')
++  expect(host.textContent).toContain('Show all namespaces')
++  expect(host.textContent).not.toContain('are in other namespaces')
++})
++
++it('marks a total the caller cannot fully read as a lower bound', async () => {
++  setupFetch({ scope: clearableScope, items: [pod('a')], allCounts: { counts: { Pod: 8 }, coverage: { Pod: narrowedAll } } })
++  await renderView('/resources/pods', ['staging'])
++  expect(host.textContent).toContain('staging: 1 of at least 8 Pods')
++})
++
++it('adds no notice when the filtered list is already everything', async () => {
++  setupFetch({ scope: clearableScope, items: [pod('a')], allCounts: { counts: { Pod: 1 }, coverage: { Pod: completeAll } } })
++  await renderView('/resources/pods', ['staging'])
++  expect(host.textContent).not.toContain('Show all namespaces')
++})
++
++it('adds no notice, and asks for no extra counts, at All namespaces', async () => {
++  const requested = setupFetch({ scope: { ...clearableScope, actives: [] }, items: [pod('a')] })
++  await renderView('/resources/pods', [])
++  expect(host.textContent).not.toContain('Show all namespaces')
++  expect(requested.filter(u => u.pathname.endsWith('/resource-counts')).length).toBeLessThanOrEqual(1)
++})
+diff --git a/web/src/components/resources/ResourcesView.tsx b/web/src/components/resources/ResourcesView.tsx
+index e43ee72..4f223b0 100644
+--- a/web/src/components/resources/ResourcesView.tsx
++++ b/web/src/components/resources/ResourcesView.tsx
+@@ -32,7 +32,8 @@ import { apiVersionToGroup, kindToPluralWithGroup, type NavigateToResource } fro
+ import { CreateResourceDialog } from '../shared/CreateResourceDialog'
+ import { getSkeletonYaml } from '../../utils/skeleton-yaml'
+ import { EmptyNamespaceHint } from './EmptyNamespaceHint'
+-import { emptyNamespaceHint } from './namespaceHint'
++import { FilteredNamespaceHint } from './FilteredNamespaceHint'
++import { emptyNamespaceHint, filteredListHint } from './namespaceHint'
+ 
+ interface ResourcesViewProps {
+   namespaces: string[]
+@@ -316,20 +317,24 @@ export function ResourcesView({ namespaces, selectedResource, onResourceClick, o
+     }
+   }, [selectedKind, selectedKindQueryBlocked, waitingForGuardCount, selectedKindQuery.data?.items, selectedKindQuery.data?.coverage, selectedKindQuery.isLoading, selectedKindQuery.error, refetchSelectedKind, selectedKindQuery.dataUpdatedAt, selectedKindReadLive, refetchCertExpiry])
+ 
+-  // An empty filtered list reads as "there are none" unless it says what the
+-  // filter hides. Under --namespace-scope the cache holds no other namespace,
++  // A filtered list reads as the whole cluster unless it says what the filter
++  // hides. Under --namespace-scope the cache holds no other namespace,
+   // so there is nothing to count. The All-namespaces counts are the query the
+-  // sidebar runs at All, and it runs only while a filtered list is empty.
++  // sidebar runs at All, and it runs only while a namespace filter is on.
+   const selectedKindRows = selectedKindQueryResult && !selectedKindQueryResult.isLoading && !largeListGuard ? selectedKindQueryResult.data?.length : undefined
+   const selectedKindNamespaced = namespacedKind(apiResources, selectedKind)
+-  const wantsEmptyHint = namespaces.length > 0 && selectedKindRows === 0 && selectedKindNamespaced &&
++  const wantsNamespaceHint = namespaces.length > 0 && selectedKindRows !== undefined && selectedKindNamespaced &&
+     namespaceScope?.cacheScoped === false && !listSyncPending(selectedKindQueryResult?.coverage) && selectedKindListsAsTable
+-  const { data: allNamespaceCounts } = useResourceCounts([], { enabled: wantsEmptyHint })
+-  const emptyHint = useMemo(() => {
+-    if (!wantsEmptyHint || !selectedCountKey) return null
++  const { data: allNamespaceCounts } = useResourceCounts([], { enabled: wantsNamespaceHint })
++  const { emptyHint, filteredHint } = useMemo(() => {
++    if (!wantsNamespaceHint || !selectedCountKey) return { emptyHint: null, filteredHint: null }
+     const total = hasResourceCount(allNamespaceCounts?.counts, selectedCountKey) ? allNamespaceCounts?.counts[selectedCountKey] : undefined
+-    return emptyNamespaceHint(total, allNamespaceCounts?.coverage?.[selectedCountKey])
+-  }, [wantsEmptyHint, selectedCountKey, allNamespaceCounts])
++    const coverage = allNamespaceCounts?.coverage?.[selectedCountKey]
++    return {
++      emptyHint: selectedKindRows === 0 ? emptyNamespaceHint(total, coverage) : null,
++      filteredHint: filteredListHint(selectedKindRows, total, coverage),
++    }
++  }, [wantsNamespaceHint, selectedKindRows, selectedCountKey, allNamespaceCounts])
+ 
+   // Metrics
+   const { data: topPodMetrics } = useTopPodMetrics({ enabled: topPodMetricsEnabled, namespaces })
+@@ -433,6 +438,9 @@ export function ResourcesView({ namespaces, selectedResource, onResourceClick, o
+       emptyScopeHint={emptyHint && selectedKindCanonical
+         ? <EmptyNamespaceHint hint={emptyHint} namespaces={namespaces} kind={selectedKindCanonical} onShowAll={namespaceScope?.canClearNamespace ? onClearNamespaces : undefined} />
+         : undefined}
++      filteredScopeHint={filteredHint && selectedKindCanonical
++        ? <FilteredNamespaceHint hint={filteredHint} namespaces={namespaces} kind={selectedKindCanonical} onShowAll={namespaceScope?.canClearNamespace ? onClearNamespaces : undefined} />
++        : undefined}
+       secretCollection={capabilities?.secretCollection}
+       secretLiveRead={secretLiveRead}
+       // Injected data
+diff --git a/web/src/components/resources/namespaceHint.test.ts b/web/src/components/resources/namespaceHint.test.ts
+index 4425e36..a347c52 100644
+--- a/web/src/components/resources/namespaceHint.test.ts
++++ b/web/src/components/resources/namespaceHint.test.ts
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from 'vitest'
+ import type { ResourceCoverage } from '@skyhook-io/k8s-ui'
+-import { emptyNamespaceHint } from './namespaceHint'
++import { emptyNamespaceHint, filteredListHint } from './namespaceHint'
+ 
+ const complete: ResourceCoverage = { status: 'complete', scope: { type: 'all_namespaces' }, gaps: [] }
+ const partial: ResourceCoverage = { status: 'partial', scope: { type: 'all_namespaces' }, gaps: [] }
+@@ -32,3 +32,29 @@ describe('emptyNamespaceHint', () => {
+     expect(emptyNamespaceHint(undefined, complete)).toBeNull()
+   })
+ })
++
++describe('filteredListHint', () => {
++  it('compares the rows shown with every namespace', () => {
++    expect(filteredListHint(3, 15, complete)).toEqual({ shown: 3, total: 15, atLeast: false })
++  })
++
++  it('treats a partial or access-narrowed total as a lower bound', () => {
++    for (const coverage of [partial, narrowed, undefined]) {
++      expect(filteredListHint(3, 15, coverage)).toEqual({ shown: 3, total: 15, atLeast: true })
++    }
++  })
++
++  it('says nothing when the filter hides nothing', () => {
++    expect(filteredListHint(15, 15, complete)).toBeNull()
++  })
++
++  it('says nothing when the counts lag behind the list', () => {
++    expect(filteredListHint(16, 15, complete)).toBeNull()
++  })
++
++  it('leaves the empty list and a missing count to others', () => {
++    expect(filteredListHint(0, 15, complete)).toBeNull()
++    expect(filteredListHint(undefined, 15, complete)).toBeNull()
++    expect(filteredListHint(3, undefined, complete)).toBeNull()
++  })
++})
+diff --git a/web/src/components/resources/namespaceHint.ts b/web/src/components/resources/namespaceHint.ts
+index 7aa5b3b..129432d 100644
+--- a/web/src/components/resources/namespaceHint.ts
++++ b/web/src/components/resources/namespaceHint.ts
+@@ -4,6 +4,25 @@ export type EmptyNamespaceHint =
+   | { type: 'elsewhere'; count: number; atLeast: boolean }
+   | { type: 'none-elsewhere' }
+ 
++export interface FilteredListHint {
++  shown: number
++  total: number
++  atLeast: boolean
++}
++
++const coversEveryNamespace = (coverage: ResourceCoverage | undefined) =>
++  coverage?.status === 'complete' && !coverage.narrowedBy?.length
++
++/**
++ * What a namespace-filtered list with rows leaves out: "3 of 15". Null when the
++ * filter hides nothing the caller can count, so a list that is already whole
++ * doesn't carry a notice.
++ */
++export function filteredListHint(shown: number | undefined, total: number | undefined, coverage: ResourceCoverage | undefined): FilteredListHint | null {
++  if (!shown || total === undefined || total <= shown) return null
++  return { shown, total, atLeast: !coversEveryNamespace(coverage) }
++}
++
+ /**
+  * What an empty, namespace-filtered list says about the rest of the cluster,
+  * from the kind's count across every namespace the caller can read.
+@@ -13,7 +32,7 @@ export type EmptyNamespaceHint =
+  */
+ export function emptyNamespaceHint(total: number | undefined, coverage: ResourceCoverage | undefined): EmptyNamespaceHint | null {
+   if (total === undefined) return null
+-  const complete = coverage?.status === 'complete' && !coverage.narrowedBy?.length
++  const complete = coversEveryNamespace(coverage)
+   if (total > 0) return { type: 'elsewhere', count: total, atLeast: !complete }
+   return complete ? { type: 'none-elsewhere' } : null
+ }
