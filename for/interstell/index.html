@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A voicebot call checker that found 3 problems in their sample call, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your sample call reads out a claim amount before it knows who picked up. The fix, and a working demo for the Forward Deployed Engineer Intern role at Interstell.ai. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f4">
+<meta property="og:title" content="Your sample call reads out a claim amount before it knows who picked up.">
+<meta property="og:description" content="Your sample call reads out a claim amount before it knows who picked up. The fix, and a working demo for the Forward Deployed Engineer Intern role at Interstell.ai. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fbf8f4;--surface:#ffffff;--text:#241c17;--muted:#6a594d;--line:#dccfc2;--primary:#4a3b32;--onPrimary:#ffffff;--accent:#8a4b1f;--radius:14px;--display:'Instrument Serif';--body:'DM Sans';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/interstell/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/interstell/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A voicebot call checker that found 3 problems in their sample call, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your sample call reads out a claim amount before it knows who picked up. The fix, and a working demo for the Forward Deployed Engineer Intern role at Interstell.ai. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Interstell.ai. <a href="https://interstell.ai/services/ai-voicebot" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Interstell.ai</span><span>Forward Deployed Engineer Intern · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Hello Mr. Sharma, this is Priya calling from SecureLife Insurance regarding your motor claim filed on April 2nd.”<cite>— <a href="https://interstell.ai/services/ai-voicebot" rel="noopener nofollow" target="_blank">The sample call on your AI Voicebot page, 22 Dec 2026</a></cite></blockquote>
+<h1>Your sample call reads out a claim amount before it knows who picked up.</h1>
+<p class="lede">You sell automatic scoring for every call. So I wrote a small checker for voicebot calls and ran it on the one your own page shows. It found three things a careful insurer would stop. Then I rewrote the call, and it passes.</p>
+<div class="btns"><a class="btn" href="#demo">Check a call</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · The role</div><div>Remote internship: build AI voice agents and backend integrations, study call recordings and transcripts, and work with international clients. Apply by email.</div><a href="https://hiredoor.in/jobs/forward-deployed-engineer-intern-668c1e" rel="noopener nofollow" target="_blank">https://hiredoor.in/jobs/forward-deployed-engineer-intern-668c1e</a></li><li><div class="meta">22 Dec 2026 · The sample call</div><div>The bot calls itself Priya and never says it is automated. At 0:12 it gives the claim number, ₹47,500 and the last four account digits. The caller had only said “Yes, go ahead.”</div><a href="https://interstell.ai/services/ai-voicebot" rel="noopener nofollow" target="_blank">https://interstell.ai/services/ai-voicebot</a></li><li><div class="meta">22 Dec 2026 · Your own standard</div><div>Your Quality Scoring page marks a human agent down to 72 for compliance because she paraphrased a disclosure. A bot&#x27;s call should meet the same bar.</div><a href="https://interstell.ai/services/quality-scoring" rel="noopener nofollow" target="_blank">https://interstell.ai/services/quality-scoring</a></li><li><div class="meta">22 Dec 2026 · Two smaller things</div><div>The voicebot speaks “20+ languages” on its own page and “30+ languages and dialects” on the homepage. The 8 pages I read all send search engines the same title before scripts run.</div><a href="https://interstell.ai/" rel="noopener nofollow" target="_blank">https://interstell.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The same call, rewritten to check first.</h2><p>Choose who picks up. If it is Mr. Sharma, he is checked first and then gets his answer. If it is someone else, they learn nothing about the claim.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>How the bot introduces itself</td><td>“this is Priya”</td><td>“the automated assistant”</td></tr><tr><td>Before the amount is read out</td><td>“Is this a good time?”</td><td>year of birth and PIN code</td></tr><tr><td>If someone else answers</td><td>not shown</td><td>no claim details, and a way to call back</td></tr><tr><td>Problems found by the checker</td><td>3</td><td>0</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:980px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://interstell.ai/services/ai-voicebot" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What the checker says about the call on your page.</h2><p>The adding of roadside assistance passes: the bot gives the price and waits for a yes. These three do not.</p><div class="tablewrap"><table><thead><tr><th scope="col">Time</th><th scope="col">What the bot says</th><th scope="col">Why it stops</th></tr></thead><tbody><tr><td>0:00</td><td>“this is Priya”</td><td>does not say it is automated</td></tr><tr><td>0:00</td><td>“your motor claim filed on April 2nd”</td><td>a private detail before any check</td></tr><tr><td>0:12</td><td>claim number, ₹47,500, last four digits</td><td>private details, and “yes” is not a check</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">call_check.py: three rules a call must pass.</h2><p>The rules are plain code, not a model, so the same call gets the same answer each time. I would add a model beside them for the things rules can&#x27;t judge, such as tone.</p><p>Limits: it reads English transcripts and the wording I listed. Each client needs its own list of private details and checking questions. It checks that a question was answered, not that the answer is right: that needs the client&#x27;s records.</p><p>Python standard library, 6 tests. The version on this page gave the same result as Python on 3,000 random calls.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check a voicebot call before it reaches a customer.
+
+  python3 call_check.py call.json      # prints each problem with its time, exits 1 if there are any
+
+call.json: [[&quot;0:00&quot;, &quot;bot&quot;, &quot;Hello ...&quot;], [&quot;0:08&quot;, &quot;caller&quot;, &quot;Yes&quot;], ...]
+Three rules, in plain code so that a failed call always fails for the same reason:
+  1. The bot says it is automated in its first turn.
+  2. No private detail is spoken before the bot asks a checking question and the caller answers it.
+  3. Nothing paid is added until the bot has said the price and the caller has then said yes.
+&quot;&quot;&quot;
+import json, re, sys
+
+AUTOMATED = re.compile(r&quot;\b(automated|AI (assistant|agent|voicebot)|virtual (assistant|agent)|voicebot)\b&quot;, re.I)
+PRIVATE = re.compile(r&quot;₹\s?[\d,]*\d|\b[A-Z]{2,5}-\d{3,}\b|\baccount ending in \d+|\bfiled on \w+ \w+|\bdiagnos|\btest results?\b&quot;, re.I)
+PRICE = re.compile(r&quot;₹\s?[\d,]*\d\s*(/|per|a|every)\s*(year|month|week)&quot;, re.I)
+ASKS = re.compile(r&quot;\b(confirm|tell me|verify|share)\b[^.?!]*\b(year of birth|date of birth|pin ?code|registration|policy number|registered)\b&quot;, re.I)
+ADDED = re.compile(r&quot;(?&lt;!can be )\b(added|activated|enrolled|upgraded)\b&quot;, re.I)
+YES = re.compile(r&quot;\b(yes|yeah|sure|please add|go ahead|haan|okay|ok)\b&quot;, re.I)
+NO = re.compile(r&quot;\b(no|not|wrong number|don&#x27;t)\b&quot;, re.I)
+
+
+def check(turns):
+    &quot;&quot;&quot;[(time, problem)] in call order.&quot;&quot;&quot;
+    out, asked, checked, priced, agreed = [], False, False, False, False
+    first = next((i for i, t in enumerate(turns) if t[1] == &quot;bot&quot;), None)
+    for i, (time, who, text) in enumerate(turns):
+        if who != &quot;bot&quot;:
+            if asked and not NO.search(text) and re.search(r&quot;\d&quot;, text):
+                checked = True
+            asked = False
+            agreed = priced and bool(YES.search(text)) and not NO.search(text)
+            continue
+        if i == first and not AUTOMATED.search(text):
+            out.append((time, &quot;does not say it is automated&quot;))
+        private = [m[0] for m in PRIVATE.finditer(PRICE.sub(&quot; &quot;, text))]
+        if private and not checked:
+            out.append((time, f&quot;says {&#x27;, &#x27;.join(private)} before checking who is on the line&quot;))
+        if ADDED.search(text) and not agreed:
+            out.append((time, &quot;adds something before the caller agrees to a price&quot;))
+        if ASKS.search(text):
+            asked = True
+        if PRICE.search(text):
+            priced = True
+    return out
+
+
+if __name__ == &quot;__main__&quot;:
+    bad = check(json.load(open(sys.argv[1])))
+    print(&quot;\n&quot;.join(f&quot;{t}  {p}&quot; for t, p in bad) or &quot;No problems found.&quot;)
+    sys.exit(bool(bad))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_call_check), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_call_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a call and see what stops it.</h2><p>Start with your own sample call, then change a line.</p><div class="demo"><div id="iv"><style>#iv .b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#iv li{margin:8px 0}</style><div class="b" role="group" aria-label="Sample calls"><button type="button" data-k="0">The call on your page</button><button type="button" data-k="1">My version</button><button type="button" data-k="2">A shorter bad call</button></div><label for="ivt">One turn per line, starting with Bot: or Caller:</label><textarea id="ivt" rows="11" spellcheck="false" style="width:100%;box-sizing:border-box;font:16px/1.5 var(--body)"></textarea><p id="ivh" aria-live="polite" style="font-weight:600"></p><ul id="ivo"></ul></div>
+<script>(function(){var AU=/\b(automated|AI (assistant|agent|voicebot)|virtual (assistant|agent)|voicebot)\b/i,PV=/₹\s?[\d,]*\d|\b[A-Z]{2,5}-\d{3,}\b|\baccount ending in \d+|\bfiled on \w+ \w+|\bdiagnos|\btest results?\b/gi,PR=/₹\s?[\d,]*\d\s*(\/|per|a|every)\s*(year|month|week)/gi,AS=/\b(confirm|tell me|verify|share)\b[^.?!]*\b(year of birth|date of birth|pin ?code|registration|policy number|registered)\b/i,AD=/(?<!can be )\b(added|activated|enrolled|upgraded)\b/i,YE=/\b(yes|yeah|sure|please add|go ahead|haan|okay|ok)\b/i,NO=/\b(no|not|wrong number|don't)\b/i;
+function check(T){var o=[],asked=false,ok=false,pr=false,ag=false,f=T.findIndex(function(t){return t[1]==='bot'});T.forEach(function(t,i){var x=t[2];if(t[1]!=='bot'){if(asked&&!NO.test(x)&&/\d/.test(x))ok=true;asked=false;ag=pr&&YE.test(x)&&!NO.test(x);return}if(i===f&&!AU.test(x))o.push([t[0],'does not say it is automated']);var p=x.replace(PR,' ').match(PV);if(p&&!ok)o.push([t[0],'says '+p.join(', ')+' before checking who is on the line']);if(AD.test(x)&&!ag)o.push([t[0],'adds something before the caller agrees to a price']);if(AS.test(x))asked=true;if(x.search(PR)>=0)pr=true});return o}
+
+var S=["Bot: Hello Mr. Sharma, this is Priya calling from SecureLife Insurance regarding your motor claim filed on April 2nd. Is this a good time to talk?\nCaller: Yes, go ahead. I've been waiting for an update.\nBot: Great news — your claim CLM-88421 has been approved. The settlement amount of ₹47,500 has been processed and will be credited to your HDFC account ending in 6742 within 3 business days.\nCaller: That's great! But I also had a query about adding roadside assistance to my policy.\nBot: Of course! I can see your current policy covers comprehensive and third-party. Roadside assistance can be added for just ₹899/year. It covers towing up to 50km, flat tyre, battery jump-start, and emergency fuel. Shall I add it to your next renewal?\nCaller: Yes, please add it.\nBot: Done! Roadside assistance has been added effective from your next renewal on June 15th. I've sent the updated policy document to your registered email. Is there anything else I can help with?", "Bot: Hello, this is the automated assistant from SecureLife Insurance. Am I speaking with Mr. Sharma?\nCaller: Yes, that's me.\nBot: Thank you. Before I share anything, please tell me your year of birth and your PIN code.\nCaller: 1984, and 122015.\nBot: Thank you, that matches. Your claim CLM-88421 is approved. ₹47,500 will reach your account ending in 6742 within 3 business days.\nCaller: Great. Can I add roadside assistance?\nBot: Yes. It costs ₹899 a year and starts at your next renewal on June 15th. Shall I add it?\nCaller: Yes, please add it.\nBot: It's added. I have emailed the details to you. Is there anything else?", "Bot: Hello, this is Priya from Acme Bank.\nCaller: Yes?\nBot: Your refund of ₹2,400 is ready.\nCaller: Great.\nBot: I've also added card protection."],t=document.getElementById('ivt'),h=document.getElementById('ivh'),o=document.getElementById('ivo');function run(){var L=t.value.split('\n').map(function(l){return /^\s*(bot|caller)\s*:\s*(.*)$/i.exec(l)}).filter(Boolean),r=check(L.map(function(m,i){return ['Turn '+(i+1),m[1].toLowerCase()==='bot'?'bot':'caller',m[2]]}));h.textContent=!L.length?'Start each line with Bot: or Caller:':r.length?r.length+(r.length===1?' problem':' problems')+' before this call goes live':'No problems found';o.textContent='';r.forEach(function(x){var e=document.createElement('li');e.textContent=x[0]+' '+x[1]+'.';o.appendChild(e)})}t.oninput=run;document.querySelectorAll('#iv [data-k]').forEach(function(b){b.onclick=function(){t.value=S[+b.dataset.k];run()}});t.value=S[0];run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer Intern · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineering student in Mumbai who builds voice systems.</p><div class="cards"><div class="card"><h3>Voice agents</h3><p>I built local voice prototypes with streaming Whisper, Qwen and Kokoro, with interruptions, turn-taking and memory of the conversation.</p></div><div class="card"><h3>Indian languages</h3><p>Soul Yatri Voice is an on-device speech-to-speech system for English, Hindi and Gujarati.</p></div><div class="card"><h3>Agents that wait</h3><p>Human Graph runs voice and browser agents that stop for a person&#x27;s approval before they act.</p></div><div class="card"><h3>APIs and clients</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients.</p></div><div class="card"><h3>What I would need to learn</h3><p>Retell and Vapi in live client work. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want every new bot checked like this before launch?</h2><p>Remote from Mumbai, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer Intern%20at%20Interstell.ai">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Interstell_Forward_Deployed_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Interstell.ai. Colours and type follow <a href="https://interstell.ai/" rel="noopener nofollow">Interstell.ai’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
