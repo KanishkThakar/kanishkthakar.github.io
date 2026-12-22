@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Store rules, a concept for ShortLoop</title><meta name="description" content="Change a store's rules and see what a phone agent could offer the caller.">
+<meta property="og:title" content="Store rules, a concept for ShortLoop"><meta property="og:description" content="Change a store's rules and see what a phone agent could offer the caller."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#121a2b;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#121a2b;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:940px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 24px;color:#48526a;max-width:62ch}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:26px}fieldset{border:0;margin:0 0 18px;padding:0}legend{font-size:20px;font-weight:650;margin:0 0 10px;padding:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:600;margin:0 0 12px}input,select{display:block;width:100%;margin-top:5px;font:inherit;padding:9px 11px;border:1px solid #6a748b;border-radius:8px;background:#fff;color:#121a2b}
+.a{background:#fff;border:1px solid #d0d6e2;border-radius:12px;padding:20px;align-self:start}.a h2{font-size:18px;margin:0 0 6px;color:#48526a;font-weight:600}.r{font-size:26px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}.yes .r{color:#0b5e42}.no .r{color:#8c2f14}.a p{margin:0 0 8px}.f{color:#48526a;font-size:15px}:focus-visible{outline:3px solid #1f4fd0;outline-offset:2px}
+@media(max-width:680px){.g{grid-template-columns:1fr}.a{order:-1}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with ShortLoop. The real site is <a href="https://shortloop.ai">shortloop.ai</a>.</header>
+<main><h1>Your store, your rules</h1><p>A made-up dealership on 24 December. Change a rule or the caller’s request, and see what the agent could offer.</p>
+<div class="g"><div><fieldset><legend>Store rules</legend><div class="two"><label>Opens<input type="time" id="o" value="07:00"></label><label>Closes<input type="time" id="c" value="18:00"></label></div><label>Closes on Christmas Eve<input type="time" id="v" value="15:00"></label><div class="two"><label>Loaner if over (hours)<input type="number" id="l" min="0" max="24" step="0.5" value="4"></label><label>Shuttle within (miles)<input type="number" id="s" min="0" max="100" value="15"></label></div></fieldset>
+<fieldset><legend>The caller wants</legend><label>Work<select id="w"><option value="45">Oil change, about 45 minutes</option><option value="90">Brake inspection, about 1.5 hours</option><option value="180" selected>Recall repair, about 3 hours</option><option value="300">60K service, about 5 hours</option></select></label><div class="two"><label>Day<select id="d"><option value="2026-12-23">Wed 23 December</option><option value="2026-12-24" selected>Thu 24 December</option><option value="2026-12-25">Fri 25 December</option><option value="2026-12-26">Sat 26 December</option></select></label><label>Time<input type="time" id="t" value="13:00"></label></div><label>Distance from the store (miles)<input type="number" id="m" min="0" max="500" value="6"></label></fieldset></div>
+<section class="a" id="a" aria-live="polite"><h2>What the agent could do</h2><p class="r" id="r"></p><p id="x"></p><p id="y"></p><p class="f">Example times for each job. Saturday is 8 to 2, Sunday and Christmas Day are closed.</p></section></div></main>
+<script>(function(){
+// Decides what a phone agent may offer, from one store's own rules. Times are minutes after midnight, dates are 'YYYY-MM-DD'.
+
+const at = (clock) => { const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(clock); if (!m) throw new RangeError(`Not a time: ${clock}`); return Number(m[1]) * 60 + Number(m[2]); };
+const clock = (minutes) => `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+const nextDay = (date) => new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10);
+
+/** Opening times for one date. A special date beats the weekly hours, and null means closed. */
+function hoursOn(date, rules) {
+  if (Object.hasOwn(rules.special, date)) return rules.special[date];
+  return rules.weekly[new Date(date).getUTCDay()] ?? null;
+}
+
+/** The first day from `date` on which the job fits, and the latest start that day. Null if none in 30 days. */
+function firstFit(date, minutes, rules) {
+  for (let i = 0; i < 30; i++, date = nextDay(date)) {
+    const day = hoursOn(date, rules);
+    if (day && day.close - day.open >= minutes) return { date, from: day.open, latest: day.close - minutes };
+  }
+  return null;
+}
+
+/** request: { date, start, minutes, miles }. The job must start and finish while the store is open. */
+function answer(request, rules) {
+  const { date, start, minutes, miles } = request;
+  if (![start, minutes, miles].every((n) => Number.isFinite(n) && n >= 0) || minutes === 0) throw new RangeError('Check the time, length and distance.');
+  const ride = minutes > rules.loanerOver ? 'loaner' : miles <= rules.shuttleMiles ? 'shuttle' : 'wait or drop off';
+  const day = hoursOn(date, rules);
+  if (day && start >= day.open && start + minutes <= day.close) return { book: true, date, start, ready: start + minutes, ride };
+  const why = !day ? 'closed that day' : start < day.open ? 'not open yet' : start >= day.close ? 'already closed' : `the work would finish after closing at ${clock(day.close)}`;
+  return { book: false, why, offer: firstFit(date, minutes, rules), ride };
+}
+
+var q=function(i){return document.getElementById(i)},say=function(m){var h=Math.floor(m/60),n=m%60;return(h%12||12)+(n?':'+String(n).padStart(2,'0'):'')+(h<12?' AM':' PM')},day=function(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})},num=function(i){return q(i).value===''?NaN:Number(q(i).value)};
+function run(){try{var o=at(q('o').value),c=at(q('c').value),v=at(q('v').value);if(c<=o||v<=o)throw new RangeError('Closing time must be after opening time.');if(!(num('l')>=0&&num('s')>=0))throw new RangeError('Check the loaner and shuttle rules.');var w={open:o,close:c},R={weekly:{1:w,2:w,3:w,4:w,5:w,6:{open:480,close:840}},special:{'2026-12-24':{open:o,close:v},'2026-12-25':null},loanerOver:num('l')*60,shuttleMiles:num('s')},a=answer({date:q('d').value,start:at(q('t').value),minutes:Number(q('w').value),miles:num('m')},R);
+q('a').className='a '+(a.book?'yes':'no');q('r').textContent=a.book?'Book '+day(a.date)+' at '+say(a.start):'Don’t book that time';
+q('x').textContent=a.book?'Ready by about '+say(a.ready)+'.':'Reason: '+a.why.replace(/at (\d+:\d+)$/,function(_,z){return'at '+say(at(z))})+'. '+(a.offer?'Offer '+day(a.offer.date)+', starting between '+say(a.offer.from)+' and '+say(a.offer.latest)+'.':'No single day is long enough. Pass the caller to an advisor.');q('y').textContent='Getting home: '+a.ride+'.'}
+catch(e){q('a').className='a no';q('r').textContent='Check the numbers';q('x').textContent=e instanceof RangeError&&!/^Not a time/.test(e.message)?e.message:'Enter each time in full.';q('y').textContent=''}}
+document.addEventListener('input',run);run()})();</script></body></html>
