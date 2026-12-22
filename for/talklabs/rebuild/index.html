@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Practice results, a concept for Talk Labs</title><meta name="description" content="See how much of a score gain is learning, and how much would have happened anyway.">
+<meta property="og:title" content="Practice results, a concept for Talk Labs"><meta property="og:description" content="See how much of a score gain is learning, and how much would have happened anyway."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fafaff;color:#131a33}.note{background:#131a33;color:#fff}h1+p{color:#4c5570}
+.g{display:grid;grid-template-columns:2fr 3fr;gap:20px;align-items:start}section{background:#fff;border:1px solid #d9dcec;border-radius:16px;padding:22px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:600;margin:0 0 16px}label output{float:right;font-weight:400}input{display:block;width:100%;height:26px;margin:4px 0 0;accent-color:#3a49e0}
+.r{margin:0 0 14px}.r p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px}.r b{white-space:nowrap}.k{height:16px;border-radius:8px;background:#e9ebf6;overflow:hidden}.k i{display:block;height:100%;background:#3a49e0}.k i.w{background:#7b849e}#v{font-weight:650;margin:18px 0 0}:focus-visible{outline:3px solid #3a49e0;outline-offset:2px}@media(max-width:720px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Talk Labs. The real site is <a href="https://talk-labs.com">talk-labs.com</a>. These people are made up.</header>
+<main><h1>Did practice work, or did they just have a better day?</h1><p>The lowest scorers get practice, then try again. Half practise now and half wait, so you can compare.</p>
+<div class="g"><section><h2>Your team</h2><label for="e">What practice really adds <output id="eo"></output></label><input id="e" type="range" min="0" max="20" value="5"><label for="w" style="margin-top:16px">How much one person’s score wobbles <output id="wo"></output></label><input id="w" type="range" min="0" max="15" value="8"><label for="c" style="margin-top:16px">Practice if the first score is under <output id="co"></output></label><input id="c" type="range" min="55" max="75" value="65"></section>
+<section aria-live="polite"><h2>Average change on the second try</h2><div class="r"><p>Practised <b id="a"></b></p><div class="k"><i id="ab"></i></div></div><div class="r"><p>Still waiting <b id="b"></b></p><div class="k"><i class="w" id="bb"></i></div></div><p id="v"></p></section></div></main>
+<script>(function(){
+// How much of a score gain is learning, and how much is luck?
+// If you coach people because they scored low, some of them had a bad day. They score higher next time
+// even if they learned nothing (regression to the mean).
+const pdf = (z) => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+// Normal CDF by numeric integration of the density (Simpson), accurate to about 1e-9 for |z| < 8.
+function cdf(z) {
+  if (z <= -8) return 0;
+  if (z >= 8) return 1;
+  const n = 400, h = (z + 8) / n; let s = pdf(-8) + pdf(z);
+  for (let i = 1; i < n; i++) s += pdf(-8 + i * h) * (i % 2 ? 4 : 2);
+  return s * h / 3;
+}
+
+// team: average score, spread of real skill, and how much one person's score moves between tries (standard deviations).
+function luckyGain({ average, skill, wobble, cutoff }) {
+  if (!(skill >= 0) || !(wobble >= 0) || skill + wobble === 0) throw new Error('skill and wobble must be zero or more, and not both zero');
+  const total = Math.hypot(skill, wobble), z = (cutoff - average) / total, share = cdf(z);
+  if (share < 1e-9) throw new Error('Nobody scores below this cutoff');
+  return (wobble ** 2 / total) * (pdf(z) / share);
+}
+
+const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+const variance = (a) => { const m = mean(a); return a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1); };
+
+// The fix: coach half of the low scorers now and the rest later. Pairs are [first, second].
+function realGain(coached, waiting) {
+  if (coached.length < 2 || waiting.length < 2) throw new Error('Need at least two people in each group');
+  const a = coached.map(([x, y]) => y - x), b = waiting.map(([x, y]) => y - x);
+  const gain = mean(a) - mean(b), margin = 1.96 * Math.sqrt(variance(a) / a.length + variance(b) / b.length);
+  return { coached: mean(a), waiting: mean(b), gain, low: gain - margin, high: gain + margin };
+}
+
+var q=function(i){return document.getElementById(i)},pts=function(n){return '+'+n.toFixed(1)+' points'};
+// Made-up team: average score 72, and real skill spread of 8 points between people.
+function run(){var e=+q('e').value,w=+q('w').value,c=+q('c').value,l=w?luckyGain({average:72,skill:8,wobble:w,cutoff:c}):0,t=e+l;q('eo').textContent=e+' points';q('wo').textContent=w+' points';q('co').textContent=c;q('a').textContent=pts(t);q('b').textContent=pts(l);q('ab').style.width=Math.min(100,t/40*100)+'%';q('bb').style.width=Math.min(100,l/40*100)+'%';
+q('v').textContent=t<.05?'Nothing changed, and nothing was learned.':l<.05?'All of the change is learning.':e===0?'Nobody learned anything here. The whole gain is luck.':'Only '+e+' of the '+t.toFixed(1)+' points come from practice. A before-and-after score would claim all of it.'}
+document.addEventListener('input',run);run()})();</script></body></html>

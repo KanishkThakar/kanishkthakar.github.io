@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talk Labs: how much of a score gain is learning · a job sample by Kanishk Thakar</title>
+<meta name="description" content="How many of those 22 points are learning? The fix, and a working demo for the voice AI and evaluation engineering role at Talk Labs. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="How many of those 22 points are learning?">
+<meta property="og:description" content="How many of those 22 points are learning? The fix, and a working demo for the voice AI and evaluation engineering role at Talk Labs. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fafaff;--text:#131a33;--muted:#4c5570;--line:#d9dcec;--primary:#3a49e0;--onPrimary:#ffffff;--accent:#3a49e0;--radius:12px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/talklabs/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/talklabs/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Talk Labs: how much of a score gain is learning · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="How many of those 22 points are learning? The fix, and a working demo for the voice AI and evaluation engineering role at Talk Labs. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Talk Labs</span><span>voice AI and evaluation engineering · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“First try 62. After feedback 84.”<cite>— <a href="https://talk-labs.com" rel="noopener nofollow" target="_blank">Talk Labs practice card, read 23 Dec 2026</a></cite></blockquote>
+<h1>How many of those 22 points are learning?</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Talk Labs. If you coach the people who scored lowest, some of them only had a bad day. They score higher next time even if they learned nothing. In a made-up but ordinary team, that alone adds about 7 points. A restaurant group’s analyst will ask about this, so I built a small check that separates learning from luck, and rebuilt your results card around it.</p>
+<div class="btns"><a class="btn" href="#demo">Try your own team</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The card</div><div>One employee, one scenario: 62 on the first try, and 84 after feedback.</div><a href="https://talk-labs.com" rel="noopener nofollow" target="_blank">https://talk-labs.com</a></li><li><div class="meta">23 Dec 2026 · Where it matters most</div><div>Your site says companies can track skill growth and compare it with operating metrics. That comparison only holds if the growth is real.</div><a href="https://talk-labs.com" rel="noopener nofollow" target="_blank">https://talk-labs.com</a></li><li><div class="meta">23 Dec 2026 · Your calculator is right</div><div>I recalculated the default example. A 10% higher average check lifts profit from $5.25 to $7.42 per check, which is 41%.</div><a href="https://talk-labs.com" rel="noopener nofollow" target="_blank">https://talk-labs.com</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What I checked on the site.</h2><p>It is a light single page: under 0.5 MB, with no script errors and no broken links. I have not used the product itself, so your scoring may already handle this.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Practice results</td><td>One before-and-after pair</td><td>Show the change next to a group still waiting</td></tr><tr><td>Slow phones</td><td>Main content after 9 seconds on a simulated slow phone</td><td>Show the headline before the scripts run</td></tr><tr><td>Small grey text</td><td>39 pieces of text are too faint, most of them 10 to 14 pixels high</td><td>Darken them to reach 4.5 to 1</td></tr><tr><td>Link previews</td><td>No preview image</td><td>Add one, since you share by link and email</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">gain.mjs: the lucky part, and how to remove it.</h2><p>luckyGain() works out how much low scorers rise with no learning, from the team’s average, the spread of skill and how much one person’s score wobbles. realGain() compares people who practised with people still waiting, and gives a 95% range.</p><p>It assumes scores are roughly bell-shaped. The team in the demo is made up. With your data, the wobble can be measured by having the same people repeat a scenario.</p>
+<pre><code>// How much of a score gain is learning, and how much is luck?
+// If you coach people because they scored low, some of them had a bad day. They score higher next time
+// even if they learned nothing (regression to the mean).
+const pdf = (z) =&gt; Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+// Normal CDF by numeric integration of the density (Simpson), accurate to about 1e-9 for |z| &lt; 8.
+function cdf(z) {
+  if (z &lt;= -8) return 0;
+  if (z &gt;= 8) return 1;
+  const n = 400, h = (z + 8) / n; let s = pdf(-8) + pdf(z);
+  for (let i = 1; i &lt; n; i++) s += pdf(-8 + i * h) * (i % 2 ? 4 : 2);
+  return s * h / 3;
+}
+
+// team: average score, spread of real skill, and how much one person&#x27;s score moves between tries (standard deviations).
+export function luckyGain({ average, skill, wobble, cutoff }) {
+  if (!(skill &gt;= 0) || !(wobble &gt;= 0) || skill + wobble === 0) throw new Error(&#x27;skill and wobble must be zero or more, and not both zero&#x27;);
+  const total = Math.hypot(skill, wobble), z = (cutoff - average) / total, share = cdf(z);
+  if (share &lt; 1e-9) throw new Error(&#x27;Nobody scores below this cutoff&#x27;);
+  return (wobble ** 2 / total) * (pdf(z) / share);
+}
+
+const mean = (a) =&gt; a.reduce((s, x) =&gt; s + x, 0) / a.length;
+const variance = (a) =&gt; { const m = mean(a); return a.reduce((s, x) =&gt; s + (x - m) ** 2, 0) / (a.length - 1); };
+
+// The fix: coach half of the low scorers now and the rest later. Pairs are [first, second].
+export function realGain(coached, waiting) {
+  if (coached.length &lt; 2 || waiting.length &lt; 2) throw new Error(&#x27;Need at least two people in each group&#x27;);
+  const a = coached.map(([x, y]) =&gt; y - x), b = waiting.map(([x, y]) =&gt; y - x);
+  const gain = mean(a) - mean(b), margin = 1.96 * Math.sqrt(variance(a) / a.length + variance(b) / b.length);
+  return { coached: mean(a), waiting: mean(b), gain, low: gain - margin, high: gain + margin };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - the formula matches 400,000 simulated people who learn nothing
+ok 2 - a perfectly steady score has no lucky gain
+ok 3 - a shakier score has a bigger lucky gain
+ok 4 - a stricter cutoff has a bigger lucky gain
+ok 5 - coaching everybody leaves no lucky gain
+ok 6 - with no difference in skill, scores fall back to the average
+ok 7 - impossible teams are refused
+ok 8 - the waiting group removes the luck
+ok 9 - the range covers the true gain about 95% of the time
+ok 10 - tiny groups are refused
+# tests 10
+# pass 10
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;import(&#x27;./gain.mjs&#x27;).then(m =&gt; console.log(m.luckyGain({ average: 72, skill: 8, wobble: 8, cutoff: 65 }).toFixed(1)))&quot;
+# 7.0 points, with no learning at all</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Set “What practice really adds” to zero. The scores still go up. Then lower the wobble.</p><div class="demo"><div id="tl"><style>#tl button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#tl iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:10px;background:#fff}#tlO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="tlA" aria-pressed="false">Section today</button> <button type="button" id="tlB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="tlO" hidden><div><p>The practice card on <a href="https://talk-labs.com">talk-labs.com</a> on 23 Dec 2026 shows one person: first try 62, after feedback 84.</p></div></div>
+<div id="tlN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="tlT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('tlO').hidden=n;q('tlN').hidden=!n;q('tlA').setAttribute('aria-pressed',!n);q('tlB').setAttribute('aria-pressed',n);q('tlT').textContent=n?"Rebuilt: the change is compared with people who are still waiting.":"Today: one before-and-after pair."}q('tlA').addEventListener('click',function(){show(false)});q('tlB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">voice AI and evaluation engineering · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to what Talk Labs does.</p><div class="cards"><div class="card"><h3>Voice conversations</h3><p>Soul Yatri Voice: a speech-to-speech prototype in English, Hindi and Gujarati, with interruption handling and turn detection.</p></div><div class="card"><h3>Honest evaluation</h3><p>LeafScope: co-author of a study where accuracy fell from 99.41% on internal data to 17.51% on external data.</p></div><div class="card"><h3>Voice agents</h3><p>Human Graph: voice agents that carry out tasks in a browser, with a person approving steps.</p></div><div class="card"><h3>Full-stack work</h3><p>At Taiuo Tech I built with React, Next.js, Expo and FastAPI for clients in the US.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to know how much your scores wobble?</h2><p>Send me anonymised practice scores and I will measure it this week. Paid trial, contract, internship or a role, remote from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=voice AI and evaluation engineering%20at%20Talk Labs">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Talk_Labs_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Talk Labs. Colours and type follow <a href="https://talk-labs.com" rel="noopener nofollow">Talk Labs’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
