@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Cash gap, a concept for Masterpiece Labs</title><meta name="description" content="See how much cash a data vendor needs while it waits for a lab to pay.">
+<meta property="og:title" content="Cash gap, a concept for Masterpiece Labs"><meta property="og:description" content="See how much cash a data vendor needs while it waits for a lab to pay."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f4ee;color:#26221b;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#26221b;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:940px;margin:0 auto;padding:34px 20px}h1{font:400 clamp(30px,5.5vw,44px)/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px}h1+p{margin:0 0 24px;color:#5a5346;max-width:60ch}
+.g{display:grid;grid-template-columns:5fr 6fr;gap:30px}label{display:block;font-weight:600;margin:0 0 16px}output{font-weight:400;color:#5a5346}input[type=range]{display:block;width:100%;margin-top:6px;accent-color:#7a4a12}input[type=number]{display:block;width:100%;margin-top:5px;font:inherit;padding:9px 11px;border:1px solid #857b69;border-radius:6px;background:#fff;color:#26221b}
+.a{background:#fff;border:1px solid #ddd5c6;border-radius:10px;padding:20px;align-self:start}.a p{margin:0}.b{font:400 44px/1.1 Georgia,serif;margin:2px 0 8px!important}.s{color:#5a5346}svg{display:block;width:100%;height:auto;margin:16px 0 6px}.f{color:#5a5346;font-size:15px;margin:22px 0 0}:focus-visible{outline:3px solid #7a4a12;outline-offset:2px}
+@media(max-width:680px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Masterpiece Labs. The real site is <a href="https://masterpiecelabs.xyz">masterpiecelabs.xyz</a>.</header>
+<main><h1>How much cash does the wait take?</h1><p>You pay contributors when you deliver. The lab pays later. Set your numbers to see the most cash you would need at once.</p>
+<div class="g"><div><label>Invoice per delivery ($)<input type="number" id="i" min="1" max="100000000" step="1000" value="100000"></label><label>Paid out to deliver it: <output id="co"></output><input type="range" id="c" min="0" max="100" value="70"></label><label>Deliveries: <output id="bo"></output><input type="range" id="b" min="1" max="12" value="4"></label><label>Days between deliveries: <output id="eo"></output><input type="range" id="e" min="7" max="60" value="30"></label><label>Days until the lab pays: <output id="po"></output><input type="range" id="p" min="7" max="120" value="90"></label><label>Advanced on delivery: <output id="ao"></output><input type="range" id="a" min="0" max="100" value="0"></label></div>
+<section class="a"><div aria-live="polite"><p class="s">Most cash needed at once</p><p class="b" id="n"></p><p id="t"></p></div><svg viewBox="0 0 480 200" role="img" id="g" aria-labelledby="gt"><title id="gt"></title><line id="z" x1="0" x2="480" stroke="#857b69"/><path id="d" fill="none" stroke="#7a4a12" stroke-width="3" stroke-linejoin="round"/></svg><p class="s">Cash over time. Below the line, you are funding the work yourself.</p></section></div>
+<p class="f">An estimate for planning, not an offer or financial advice. It leaves out fees and interest, because Masterpiece does not publish them.</p></main>
+<script>(function(){
+// Day-by-day cash for a data vendor that pays contributors before the lab pays the invoice. Whole dollars.
+
+/**
+ * plan: { batches, everyDays, invoice, costShare, payDays, advanceShare }
+ * Each batch: costs go out on delivery day, and the lab pays the invoice payDays later.
+ * With an advance, that share of the invoice arrives on delivery day and is repaid when the lab pays.
+ * Fees are left out, because Masterpiece does not publish them.
+ */
+function cashFlow(plan) {
+  const { batches, everyDays, invoice, costShare, payDays, advanceShare = 0 } = plan;
+  if (![batches, everyDays, invoice, payDays].every((n) => Number.isInteger(n) && n > 0)) throw new RangeError('Use whole numbers above zero.');
+  if (![costShare, advanceShare].every((n) => n >= 0 && n <= 1)) throw new RangeError('Shares go from 0 to 100%.');
+  const cost = Math.round(invoice * costShare), advance = Math.round(invoice * advanceShare), change = new Map();
+  const add = (day, amount) => change.set(day, (change.get(day) ?? 0) + amount);
+  for (let i = 0; i < batches; i++) {
+    const delivered = i * everyDays;
+    add(delivered, advance - cost);
+    add(delivered + payDays, invoice - advance);
+  }
+  let balance = 0;
+  return [...change].sort(([a], [b]) => a - b).map(([day, amount]) => ({ day, amount, balance: (balance += amount) }));
+}
+
+/** The most cash the vendor must find, and the first day after which it is never below zero again. */
+function gap(plan) {
+  const days = cashFlow(plan);
+  const lowest = days.reduce((a, b) => (b.balance < a.balance ? b : a));
+  const lastShort = days.findLastIndex((d) => d.balance < 0);
+  return { needed: Math.max(0, -lowest.balance), onDay: lowest.balance < 0 ? lowest.day : null, clearOnDay: lastShort < 0 ? 0 : days[lastShort + 1]?.day ?? null, end: days.at(-1).balance };
+}
+
+var q=function(i){return document.getElementById(i)},usd=function(n){return(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US')},days=function(n){return n+(n===1?' day':' days')};
+function run(){q('co').textContent=q('c').value+'%';q('bo').textContent=q('b').value;q('eo').textContent=q('e').value;q('po').textContent=q('p').value;q('ao').textContent=q('a').value+'% of the invoice';
+try{var P={batches:+q('b').value,everyDays:+q('e').value,invoice:q('i').value===''?NaN:Number(q('i').value),costShare:q('c').value/100,payDays:+q('p').value,advanceShare:q('a').value/100},g=gap(P),f=cashFlow(P),end=f[f.length-1].day||1,lo=Math.min(0,Math.min.apply(null,f.map(function(x){return x.balance}))),hi=Math.max(0,Math.max.apply(null,f.map(function(x){return x.balance}))),y=function(v){return 190-180*(v-lo)/((hi-lo)||1)},x=function(v){return 480*v/end};
+q('n').textContent=usd(g.needed);q('t').textContent=g.needed?'Reached '+(g.onDay?days(g.onDay)+' after':'on')+' the first delivery.'+(g.clearOnDay?' You are clear of it after '+days(g.clearOnDay)+'.':''):'The advance covers your costs at every step.';
+var d='M0 '+y(0);f.forEach(function(k,i){var was=i?f[i-1].balance:0;d+=' L'+x(k.day)+' '+y(was)+' L'+x(k.day)+' '+y(k.balance)});q('d').setAttribute('d',d);q('z').setAttribute('y1',y(0));q('z').setAttribute('y2',y(0));q('gt').textContent='Cash falls to '+usd(Math.min(0,lo))+' and ends at '+usd(g.end)+' after '+days(end)+'.'}
+catch(e){q('n').textContent='Check the invoice';q('t').textContent='Enter whole dollars, such as 100000.';q('d').setAttribute('d','')}}
+document.addEventListener('input',run);run()})();</script></body></html>
