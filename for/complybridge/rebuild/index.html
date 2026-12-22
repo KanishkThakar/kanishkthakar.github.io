@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Ten services, a concept for ComplyBridge</title><meta name="description" content="The ten MiCA services, each listed once, with the minimum capital for the ones you choose.">
+<meta property="og:title" content="Ten services, a concept for ComplyBridge"><meta property="og:description" content="The ten MiCA services, each listed once, with the minimum capital for the ones you choose."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#fcfbf8;color:#171717;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#070a33;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:1000px;margin:0 auto;padding:36px 20px}h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.03em;margin:0 0 8px}h1+p{margin:0 0 24px;color:#55534e;max-width:60ch}
+.g{display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:start}fieldset{border:0;margin:0;padding:0}legend{font-weight:650;padding:0;margin:0 0 6px}
+.r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #dedbd3;cursor:pointer}.r input{width:19px;height:19px;accent-color:#3a16d9;margin:0;flex:none}.r span{flex:1}.r b{font-weight:500;font-variant-numeric:tabular-nums;color:#3a16d9}
+.p{background:#070a33;color:#fff;border-radius:12px;padding:24px;position:sticky;top:16px}.p h2{font-size:17px;font-weight:600;margin:0}.p strong{display:block;font-size:42px;letter-spacing:-.03em;line-height:1.2}.p p{margin:6px 0 18px;color:#d6d8ee}.p label{display:block;font-weight:600}.p input{display:block;width:100%;font:inherit;margin:6px 0 0;padding:10px 12px;border:1px solid #8d92c9;border-radius:8px;background:#fff;color:#171717}
+.f{margin:22px 0 0;color:#55534e;font-size:16px}.f a{color:#3a16d9}:focus-visible{outline:3px solid #3a16d9;outline-offset:2px}.p :focus-visible{outline-color:#fff}
+@media(max-width:760px){.g{grid-template-columns:1fr}.p{position:static}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with ComplyBridge. The real page is <a href="https://complybridge.xyz/mica">complybridge.xyz/mica</a>.</header>
+<main><h1>Ten services. One authorisation.</h1><p>Choose the services you plan to offer. The highest class among them sets your minimum capital.</p>
+<div class="g"><fieldset id="l"><legend>MiCA services</legend></fieldset><div class="p"><div aria-live="polite"><h2>Capital you must hold</h2><strong id="a"></strong><p id="w"></p></div><label for="o">Fixed overheads last year, in euros</label><input id="o" inputmode="numeric" autocomplete="off" value="300000"></div></div>
+<p class="f">From Article 3(1)(16), Article 67 and Annex IV of <a href="https://eur-lex.europa.eu/eli/reg/2023/1114/oj">Regulation (EU) 2023/1114</a>. New firms use projected overheads for their first 12 months. This is a demo, not legal advice.</p></main>
+<script>(function(){
+// The ten crypto-asset services in MiCA, Article 3(1)(16), with the class that Annex IV gives each one.
+// Source: Regulation (EU) 2023/1114, Official Journal text, read 23 December 2026.
+const SERVICES = [
+  { point: 'a', id: 'custody', name: 'Custody and administration', class: 2 },
+  { point: 'b', id: 'platform', name: 'Operating a trading platform', class: 3 },
+  { point: 'c', id: 'exchange-funds', name: 'Exchange for funds', class: 2 },
+  { point: 'd', id: 'exchange-crypto', name: 'Exchange for other crypto-assets', class: 2 },
+  { point: 'e', id: 'execution', name: 'Order execution', class: 1 },
+  { point: 'f', id: 'placing', name: 'Placing', class: 1 },
+  { point: 'g', id: 'orders', name: 'Reception and transmission of orders', class: 1 },
+  { point: 'h', id: 'advice', name: 'Advice', class: 1 },
+  { point: 'i', id: 'portfolio', name: 'Portfolio management', class: 1 },
+  { point: 'j', id: 'transfer', name: 'Transfer services', class: 1 },
+];
+const CLASS_MINIMUM = { 1: 50_000, 2: 125_000, 3: 150_000 };
+const byId = new Map(SERVICES.map((s) => [s.id, s]));
+
+const find = (id) => {
+  const s = byId.get(id);
+  if (!s) throw new Error(`Not a MiCA service: ${id}`);
+  return s;
+};
+
+// Article 67(1): the higher of the class minimum and a quarter of the previous year's fixed overheads.
+function ownFunds(ids, fixedOverheads = 0) {
+  if (!ids.length) throw new Error('Choose at least one service');
+  if (!Number.isFinite(fixedOverheads) || fixedOverheads < 0) throw new Error('Fixed overheads must be zero or more');
+  const top = Math.max(...ids.map((id) => find(id).class));
+  const minimum = CLASS_MINIMUM[top], quarter = fixedOverheads / 4;
+  return { class: top, minimum, quarter, required: Math.max(minimum, quarter), setBy: quarter > minimum ? 'overheads' : 'class' };
+}
+
+// Checks a published list, one entry per row. A row may cover several services: ['exchange-funds', 'exchange-crypto'].
+function auditList(rows) {
+  const seen = new Map();
+  rows.forEach((row, i) => [row].flat().forEach((id) => seen.set(find(id).id, [...(seen.get(id) ?? []), i + 1])));
+  return {
+    repeated: [...seen].filter(([, at]) => at.length > 1).map(([id, at]) => ({ id, rows: at })),
+    merged: rows.flatMap((row, i) => (Array.isArray(row) && row.length > 1 ? [{ row: i + 1, ids: row }] : [])),
+    missing: SERVICES.filter((s) => !seen.has(s.id)).map((s) => s.id),
+  };
+}
+
+var q=function(i){return document.getElementById(i)},eur=function(n){return '€'+Math.round(n).toLocaleString('en-IE')};
+SERVICES.forEach(function(s){var l=document.createElement('label'),c=document.createElement('input'),n=document.createElement('span'),b=document.createElement('b');l.className='r';c.type='checkbox';c.value=s.id;c.checked=s.id==='exchange-funds'||s.id==='transfer';n.textContent=s.name;b.textContent=eur(CLASS_MINIMUM[s.class]);l.append(c,n,b);q('l').append(l)});
+function run(){var ids=[].filter.call(document.querySelectorAll('#l input'),function(x){return x.checked}).map(function(x){return x.value}),raw=q('o').value.replace(/[€,\s]/g,''),n=raw===''?0:Number(raw);
+if(!ids.length){q('a').textContent='–';q('w').textContent='Choose at least one service.';return}if(!(n>=0&&isFinite(n))){q('a').textContent='–';q('w').textContent='Enter overheads as a number, such as 300000.';return}
+var r=ownFunds(ids,n);q('a').textContent=eur(r.required);q('w').textContent=r.setBy==='class'?'Set by class '+r.class+'. A quarter of your overheads is '+eur(r.quarter)+', which is '+(r.quarter===r.minimum?'the same.':'lower.'):'Set by a quarter of your overheads. The class '+r.class+' minimum is only '+eur(r.minimum)+'.'}
+document.addEventListener('input',run);run()})();</script></body></html>
