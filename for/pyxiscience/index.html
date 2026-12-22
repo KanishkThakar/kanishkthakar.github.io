@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyxiScience: telling a student’s mistake from a misread digit · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Did the student slip, or did the scanner? The fix, and a working demo for the AI and evaluation engineering role at PyxiScience. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Did the student slip, or did the scanner?">
+<meta property="og:description" content="Did the student slip, or did the scanner? The fix, and a working demo for the AI and evaluation engineering role at PyxiScience. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fbfaf7;--text:#16213d;--muted:#4b556e;--line:#dcdad2;--primary:#2450a4;--onPrimary:#ffffff;--accent:#2450a4;--radius:12px;--display:'Newsreader';--body:'Inter';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/pyxiscience/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/pyxiscience/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PyxiScience: telling a student’s mistake from a misread digit · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Did the student slip, or did the scanner? The fix, and a working demo for the AI and evaluation engineering role at PyxiScience. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → PyxiScience</span><span>AI and evaluation engineering · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“95% Handwriting recognition accuracy”<cite>— <a href="https://pyxiscience.com" rel="noopener nofollow" target="_blank">PyxiScience homepage, read 23 Dec 2026</a></cite></blockquote>
+<h1>Did the student slip, or did the scanner?</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with PyxiScience. When a 4 is read as a 9, correct working looks wrong, and a student can lose marks for it. The rest of the working often settles the question. If the next line only makes sense with a 4, the digit was probably misread. If the student carried on from the 9, the mistake is real. I built that check for linear equations, with a demo you can edit. You may well do this already.</p>
+<div class="btns"><a class="btn" href="#demo">Edit the working</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The accuracy figure</div><div>The homepage says 95%. It does not say whether that counts characters, lines or whole answers.</div><a href="https://pyxiscience.com" rel="noopener nofollow" target="_blank">https://pyxiscience.com</a></li><li><div class="meta">23 Dec 2026 · The comparison with graders</div><div>A professor at New York University reports differences of less than 0.5 points. Doubtful lines are one place where the rest could come from.</div><a href="https://pyxiscience.com" rel="noopener nofollow" target="_blank">https://pyxiscience.com</a></li><li><div class="meta">23 Dec 2026 · My simulation</div><div>Of 5,000 misread digits, 70% were spotted, 27% went to a person and 3% were wrongly blamed on the student. No real slip was excused.</div><a href="https://kanishkthakar.github.io/for/pyxiscience/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/pyxiscience/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What I checked on the site.</h2><p>I read eight pages. None of the 14 links I checked was broken, and there were no script errors. I have not used the product.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Accuracy figure</td><td>95%, with no unit</td><td>Say what is counted, and what happens to doubtful lines</td></tr><tr><td>One photo</td><td>A 1.5 MB portrait, shown small</td><td>Serve it at the size shown, as WebP</td></tr><tr><td>Movement while loading</td><td>The phone page shifts by 0.17, where under 0.1 is good</td><td>Give images a width and height</td></tr><tr><td>Chart labels</td><td>“Grade B” is described below as “passing”</td><td>Use one word for both</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">misread.mjs: use the working as evidence.</h2><p>Each line is solved and compared with the line above. If it does not fit, the code tries the digits that look alike, such as 1 and 7 or 4 and 9, and then asks which reading the student carried on from. When that is unclear, a person decides.</p><p>It covers linear equations in x only. The simulation uses made-up working, with rounded answers, missing last lines and some unusual misreadings. A real test needs scanned papers.</p>
+<pre><code>// A line of working does not follow from the line above. Did the student slip, or was one character misread?
+// Covers linear equations in x. Line 1 is the printed question, so it is trusted.
+const LOOKS_LIKE = { 0: &#x27;6&#x27;, 1: &#x27;7&#x27;, 2: &#x27;7&#x27;, 3: &#x27;8&#x27;, 4: &#x27;9&#x27;, 5: &#x27;6&#x27;, 6: &#x27;05&#x27;, 7: &#x27;12&#x27;, 8: &#x27;3&#x27;, 9: &#x27;4&#x27; };
+
+// Reads &quot;3(x - 2) + 4x&quot; as [number in front of x, plain number]. Throws on anything else.
+function side(text) {
+  const s = text.replace(/\s/g, &#x27;&#x27;).replace(/[−–]/g, &#x27;-&#x27;); let i = 0;
+  const times = (a, b) =&gt; { if (a[0] &amp;&amp; b[0]) throw new Error(&#x27;Not linear&#x27;); return [a[0] * b[1] + a[1] * b[0], a[1] * b[1]]; };
+  const atom = () =&gt; {
+    if (s[i] === &#x27;-&#x27;) { i++; return times([0, -1], atom()); }
+    if (s[i] === &#x27;(&#x27;) { i++; const v = sum(); if (s[i++] !== &#x27;)&#x27;) throw new Error(&#x27;Missing bracket&#x27;); return v; }
+    if (s[i] === &#x27;x&#x27;) { i++; return [1, 0]; }
+    const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) throw new Error(`Cannot read &quot;${text}&quot;`);
+    i += m[0].length; return [0, Number(m[0])];
+  };
+  const product = () =&gt; {
+    let v = atom();
+    while (i &lt; s.length &amp;&amp; /[x(*/\d]/.test(s[i])) {
+      if (s[i] === &#x27;/&#x27;) { i++; const d = atom(); if (d[0] || !d[1]) throw new Error(&#x27;Cannot divide by that&#x27;); v = [v[0] / d[1], v[1] / d[1]]; }
+      else { if (s[i] === &#x27;*&#x27;) i++; v = times(v, atom()); }
+    }
+    return v;
+  };
+  const sum = () =&gt; { let v = product(); while (s[i] === &#x27;+&#x27; || s[i] === &#x27;-&#x27;) { const k = s[i++] === &#x27;+&#x27; ? 1 : -1, w = product(); v = [v[0] + k * w[0], v[1] + k * w[1]]; } return v; };
+  const v = sum(); if (i !== s.length) throw new Error(`Cannot read &quot;${text}&quot;`); return v;
+}
+
+export function solve(line) {
+  const p = line.split(&#x27;=&#x27;); if (p.length !== 2) throw new Error(&#x27;Need one equals sign&#x27;);
+  const [a, b] = side(p[0]), [c, d] = side(p[1]), k = a - c, n = d - b;
+  return Math.abs(k) &lt; 1e-9 ? (Math.abs(n) &lt; 1e-9 ? &#x27;any&#x27; : &#x27;none&#x27;) : n / k;
+}
+// A student may write 3.33 for 10/3, so a line with decimals is allowed its own rounding.
+const slack = (line) =&gt; Math.max(1e-6, ...[...line.matchAll(/\.(\d+)/g)].map((m) =&gt; 0.51 * 10 ** -m[1].length));
+const same = (a, b, room = 1e-6) =&gt; (typeof a === &#x27;number&#x27; &amp;&amp; typeof b === &#x27;number&#x27; ? Math.abs(a - b) &lt;= room * Math.max(1, room &gt; 1e-6 ? 1 : Math.abs(a)) : a === b);
+
+function otherReadings(line) {
+  return [...line].flatMap((ch, i) =&gt; [...(LOOKS_LIKE[ch] ?? &#x27;&#x27;)].map((to) =&gt; ({ line: line.slice(0, i) + to + line.slice(i + 1), from: ch, to })));
+}
+
+// Marks each line after the first: &#x27;follows&#x27;, &#x27;mistake&#x27;, &#x27;misread&#x27; (with the likely reading) or &#x27;check&#x27; (a person should look).
+export function review(lines) {
+  const out = []; let target = solve(lines[0]);
+  for (let i = 1; i &lt; lines.length; i++) {
+    let now; try { now = solve(lines[i]); } catch { out.push({ line: lines[i], mark: &#x27;check&#x27; }); continue; }
+    if (same(now, target, slack(lines[i]))) { out.push({ line: lines[i], mark: &#x27;follows&#x27; }); continue; }
+    const fits = otherReadings(lines[i]).filter((r) =&gt; { try { return same(solve(r.line), target, slack(r.line)); } catch { return false; } });
+    // The next line settles it: did the student carry on from what we read, or from the right answer?
+    let next = null; try { if (i + 1 &lt; lines.length) next = solve(lines[i + 1]); } catch { /* leave it open */ }
+    const later = next === null ? &#x27;&#x27; : same(next, now, slack(lines[i + 1])) ? &#x27;from this line&#x27; : same(next, target, slack(lines[i + 1])) ? &#x27;from the right answer&#x27; : &#x27;&#x27;;
+    if (later === &#x27;from this line&#x27; || (!fits.length &amp;&amp; later === &#x27;&#x27;)) { out.push({ line: lines[i], mark: &#x27;mistake&#x27; }); target = now; }
+    else if (fits.length &amp;&amp; later) out.push({ line: lines[i], mark: &#x27;misread&#x27;, maybe: fits[0] });
+    else out.push({ line: lines[i], mark: &#x27;check&#x27;, ...(fits.length &amp;&amp; { maybe: fits[0] }) });
+  }
+  return out;
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - reads brackets, fractions, minus signs and implied times
+ok 2 - refuses what it does not cover
+ok 3 - correct working follows
+ok 4 - a misread digit is spotted when later work agrees
+ok 5 - an unusual digit goes to a person when later work is right
+ok 6 - an unusual digit with nothing after it is a mistake
+ok 7 - a rounded answer still follows
+ok 8 - the same slip is a mistake when the student carried on from it
+ok 9 - with nothing after it, a person looks
+ok 10 - one slip does not spoil the lines that follow from it
+ok 11 - an unreadable line is not called wrong
+# tests 11
+# pass 11
+# fail 0
+
+$ node simulate.mjs
+misread digits (5000): marked misread 69.8%, to a person 27.3%, wrongly called a mistake 2.9%
+real slips (5000): marked mistake 98.3%, to a person 1.7%, wrongly excused as misread 0.0%</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;import(&#x27;./misread.mjs&#x27;).then(m =&gt; console.log(m.review([&#x27;2x + 3 = 17&#x27;, &#x27;2x = 19&#x27;, &#x27;x = 7&#x27;]).map(r =&gt; r.mark)))&quot;
+# [ &#x27;misread&#x27;, &#x27;follows&#x27; ]</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Compare “Misread digit” with “Real mistake”. Line 2 is the same in both. Only the last line differs.</p><div class="demo"><div id="px"><style>#px button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#px iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:10px;background:#fff}#pxO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="pxA" aria-pressed="false">Section today</button> <button type="button" id="pxB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="pxO" hidden><div><p>The homepage of <a href="https://pyxiscience.com">pyxiscience.com</a> on 23 Dec 2026 gives one figure for this: 95% handwriting recognition accuracy. It does not say what happens to the other 5%.</p></div></div>
+<div id="pxN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="pxT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('pxO').hidden=n;q('pxN').hidden=!n;q('pxA').setAttribute('aria-pressed',!n);q('pxB').setAttribute('aria-pressed',n);q('pxT').textContent=n?"Rebuilt: a visitor can see how doubtful lines are handled.":"Today: one accuracy figure."}q('pxA').addEventListener('click',function(){show(false)});q('pxB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI and evaluation engineering · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to what PyxiScience does.</p><div class="cards"><div class="card"><h3>Reading, then checking</h3><p>NyayaLens AI and Metrology: OCR reads package labels, and rules check what was read. I worked with PaddleOCR, Tesseract and OpenCV.</p></div><div class="card"><h3>Rules that decide</h3><p>NMIMS Exam Timetable Generator: a language model reads messy sheets, and a separate validator decides if the result is right.</p></div><div class="card"><h3>Honest evaluation</h3><p>LeafScope: co-author of a study where accuracy fell from 99.41% on internal data to 17.51% on external data.</p></div><div class="card"><h3>I sit these exams</h3><p>I am a B.Tech student now, so I know what it is like to lose marks and not be told why.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try this on real papers?</h2><p>Give me a small set of anonymised, graded papers and I will measure it. Paid trial, contract, internship or a role, remote from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI and evaluation engineering%20at%20PyxiScience">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_PyxiScience_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with PyxiScience. Colours and type follow <a href="https://pyxiscience.com" rel="noopener nofollow">PyxiScience’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
