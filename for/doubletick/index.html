@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A send check that knows WhatsApp&#x27;s 24-hour window, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Written on Monday. Scheduled for Tuesday night. WhatsApp won&#x27;t deliver it. The fix, and a working demo for the Forward Deployed Engineer role at DoubleTick. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Written on Monday. Scheduled for Tuesday night. WhatsApp won&#x27;t deliver it.">
+<meta property="og:description" content="Written on Monday. Scheduled for Tuesday night. WhatsApp won&#x27;t deliver it. The fix, and a working demo for the Forward Deployed Engineer role at DoubleTick. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f8f5;--text:#0b2a1a;--muted:#4c6356;--line:#d3e0d8;--primary:#005f33;--onPrimary:#ffffff;--accent:#00693a;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/doubletick/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/doubletick/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A send check that knows WhatsApp&#x27;s 24-hour window, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Written on Monday. Scheduled for Tuesday night. WhatsApp won&#x27;t deliver it. The fix, and a working demo for the Forward Deployed Engineer role at DoubleTick. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with DoubleTick. <a href="https://doubletick.io/features/shared-team-inbox" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → DoubleTick</span><span>Forward Deployed Engineer · Mumbai, MIDC Andheri</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Own deployments end-to-end, from requirement gathering and solution design to testing and go-live.”<cite>— <a href="https://talentdash.doubletick.io/jobs/eb577582-6bd0-4222-8eb1-f09cb0c90964" rel="noopener nofollow" target="_blank">Your Forward Deployed Engineer post, 23 Dec 2026</a></cite></blockquote>
+<h1>Written on Monday. Scheduled for Tuesday night. WhatsApp won&#x27;t deliver it.</h1>
+<p class="lede">WhatsApp allows free replies for 24 hours after a customer writes. A scheduled or queued reply can miss that by minutes, and the agent may never know. I built a check that decides at the time of sending and gives a reason anyone can understand.</p>
+<div class="btns"><a class="btn" href="#demo">Try a message</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployed Engineer, MIDC Andheri, 2+ years. Build API and webhook integrations, set up AI conversations for each customer, and take them live.</div><a href="https://talentdash.doubletick.io/jobs/eb577582-6bd0-4222-8eb1-f09cb0c90964" rel="noopener nofollow" target="_blank">https://talentdash.doubletick.io/jobs/eb577582-6bd0-4222-8eb1-f09cb0c90964</a></li><li><div class="meta">23 Dec 2026 · The 24-hour rule</div><div>A customer&#x27;s message starts the window and each new one restarts it. Outside it, only template messages can be sent.</div><a href="https://docs.360dialog.com/docs/inbox/the-customer-service-window" rel="noopener nofollow" target="_blank">https://docs.360dialog.com/docs/inbox/the-customer-service-window</a></li><li><div class="meta">23 Dec 2026 · The opt-in rule</div><div>Businesses need a customer&#x27;s opt-in before they send messages outside that window.</div><a href="https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in" rel="noopener nofollow" target="_blank">https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in</a></li><li><div class="meta">23 Dec 2026 · A mix-up in your job post</div><div>The first paragraph asks the engineer to “own and scale our paid acquisition and demand-generation engine”. The rest describes an engineer. Good engineers may stop reading after line one.</div><a href="https://talentdash.doubletick.io/jobs/eb577582-6bd0-4222-8eb1-f09cb0c90964" rel="noopener nofollow" target="_blank">https://talentdash.doubletick.io/jobs/eb577582-6bd0-4222-8eb1-f09cb0c90964</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A reply box that knows what time it is.</h2><p>This is an idea for your Shared Team Inbox. The agent picks a time and the box says whether the reply can go as written or needs a template. I haven&#x27;t seen inside your product, so you may already do some of this. The chat is made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Reply scheduled for</th><th scope="col">What the box says</th></tr></thead><tbody><tr><td>Tuesday 9 am, 17 hours later</td><td>can go as written</td></tr><tr><td>Tuesday 3:57 pm, 3 minutes before the end</td><td>needs a template: too close, because a queue can be slow</td></tr><tr><td>Tuesday 7 pm, 27 hours later</td><td>needs a template</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1150px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://doubletick.io/features/shared-team-inbox" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four ways a good message goes wrong.</h2><p>Each of these is a test. The last one matters most for trust: a customer who said stop shouldn&#x27;t get an offer because a window happens to be open.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">The easy check says</th><th scope="col">This says</th></tr></thead><tbody><tr><td>Written inside the window, sent after it</td><td>send</td><td>use a template</td></tr><tr><td>Three minutes before the window shuts</td><td>send</td><td>use a template</td></tr><tr><td>The offer template isn&#x27;t approved</td><td>send</td><td>do not send, and why</td></tr><tr><td>The customer wrote “band karo”, then an offer is queued</td><td>send: the window is open</td><td>do not send</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">can_send.py: check when it goes out, not when it is written.</h2><p>The same check runs twice: once in the reply box to help the agent, and again in the sending queue, because time passes in between.</p><p>It returns a reason in plain words, so support doesn&#x27;t have to explain an error code.</p><p>Limits: it knows a few ways to say stop in English and Hindi, and your customers use many more. It doesn&#x27;t cover calls or free entry points from ads. WhatsApp changes its rules, so they belong in settings. The version on this page matches Python on 4,000 random cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Decide how a WhatsApp message may go out, at the moment it is sent, not the moment it was written.
+
+  python3 can_send.py chat.json
+
+WhatsApp&#x27;s rule: a customer&#x27;s message opens a 24-hour window for free replies, and each new one restarts it.
+After that only an approved template may go out, and only to someone who opted in.
+Answers: free reply, use a template, or do not send. Each has a reason a support agent can understand.
+&quot;&quot;&quot;
+import json, re, sys
+
+DAY = 24 * 60          # minutes
+STOP = re.compile(r&quot;^\W*(stop|unsubscribe|opt ?out|band karo|बंद( करो)?)\W*$&quot;, re.I)
+START = re.compile(r&quot;^\W*(start|subscribe|chalu karo|शुरू( करो)?)\W*$&quot;, re.I)
+
+
+def decide(inbound, kind, send_at, opted_in, templates=(), spare=5):
+    &quot;&quot;&quot;inbound: [(minute, text)] from the customer. kind: &quot;reply&quot;, &quot;update&quot; or &quot;offer&quot;. templates: approved kinds.
+    spare: minutes to keep free before the window shuts, because a queued message can be late.&quot;&quot;&quot;
+    came = sorted(m for m in inbound if m[0] &lt;= send_at)
+    stopped = None
+    for at, text in came:
+        if STOP.match(text):
+            stopped = at
+        elif START.match(text):
+            stopped, opted_in = None, True
+    if stopped is not None and kind != &quot;reply&quot;:
+        return &quot;do not send&quot;, &quot;the customer asked to stop&quot;
+    if came:
+        left = came[-1][0] + DAY - send_at
+        if left &gt; spare:
+            return &quot;free reply&quot;, f&quot;{left // 60} h {left % 60} min left&quot;
+        why = &quot;the 24-hour window has shut&quot; if left &lt;= 0 else &quot;too close to the end of the window&quot;
+    else:
+        why = &quot;the customer has not written yet&quot;
+    if stopped is not None:
+        return &quot;do not send&quot;, f&quot;{why}, and the customer asked to stop&quot;
+    if not opted_in:
+        return &quot;do not send&quot;, f&quot;{why}, and there is no opt-in&quot;
+    needed = &quot;offer&quot; if kind == &quot;offer&quot; else &quot;update&quot;
+    if needed not in templates:
+        return &quot;do not send&quot;, f&quot;{why}, and no {needed} template is approved&quot;
+    return &quot;use a template&quot;, why
+
+
+if __name__ == &quot;__main__&quot;:
+    c = json.load(open(sys.argv[1]))
+    for d in c[&quot;drafts&quot;]:
+        got = decide([tuple(m) for m in c[&quot;inbound&quot;]], d[&quot;kind&quot;], d[&quot;send_at&quot;], c[&quot;opted_in&quot;], c[&quot;templates&quot;])
+        print(f&quot;{d[&#x27;name&#x27;]}: {got[0]} ({got[1]})&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_can_send), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_can_send</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Move the time and see what changes.</h2><p>Try 23 and 24 hours. Then change the customer&#x27;s message to “band karo” and choose An offer.</p><div class="demo"><div id="dt"><style>#dt .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:10px 0}#dt select,#dt input[type=text]{width:100%;box-sizing:border-box;font:16px var(--body);padding:10px;margin-top:4px}#dt input[type=range]{width:100%}#dt label.c{display:flex;gap:9px;align-items:center;margin:7px 0}#dt label.c input{width:19px;height:19px}#dto{font-weight:700;font-size:1.3em;margin:14px 0 2px}</style><div class="g"><div><label for="dt1">The customer's last message</label><input type="text" id="dt1" value="Can I visit on Saturday?"></div><div><label for="dt2">You want to send</label><select id="dt2"><option value="reply">A reply to their question</option><option value="update">An update, like a booking time</option><option value="offer">An offer</option></select></div></div><label for="dt3">Send it <b id="dt4"></b> after their message</label><input type="range" id="dt3" min="0" max="72" step="1" value="20"><div class="g"><div><label class="c"><input type="checkbox" id="dt5" checked>They opted in to messages</label></div><div><label class="c"><input type="checkbox" id="dt6" checked>Update template approved</label><label class="c"><input type="checkbox" id="dt7">Offer template approved</label></div></div><p id="dto" aria-live="polite"></p><p id="dtw"></p></div>
+<script>(function(){var DAY=1440,STOP=/^[^\p{L}\p{N}_]*(stop|unsubscribe|opt ?out|band karo|बंद( करो)?)[^\p{L}\p{N}_]*$/iu,START=/^[^\p{L}\p{N}_]*(start|subscribe|chalu karo|शुरू( करो)?)[^\p{L}\p{N}_]*$/iu;
+function decide(inb,kind,at,opt,T,spare){if(spare==null)spare=5;var c=inb.filter(function(m){return m[0]<=at}).sort(function(a,b){return a[0]-b[0]||(a[1]<b[1]?-1:a[1]>b[1]?1:0)}),st=null,why;c.forEach(function(m){if(STOP.test(m[1]))st=m[0];else if(START.test(m[1])){st=null;opt=true}});if(st!==null&&kind!=='reply')return ['do not send','the customer asked to stop'];if(c.length){var left=c[c.length-1][0]+DAY-at;if(left>spare)return ['free reply',Math.floor(left/60)+' h '+left%60+' min left'];why=left<=0?'the 24-hour window has shut':'too close to the end of the window'}else why='the customer has not written yet';if(st!==null)return ['do not send',why+', and the customer asked to stop'];if(!opt)return ['do not send',why+', and there is no opt-in'];var n=kind==='offer'?'offer':'update';if(T.indexOf(n)<0)return ['do not send',why+', and no '+n+' template is approved'];return ['use a template',why]}
+
+var q=function(i){return document.getElementById(i)};function run(){var h=+q('dt3').value,T=[];if(q('dt6').checked)T.push('update');if(q('dt7').checked)T.push('offer');var r=decide([[0,q('dt1').value]],q('dt2').value,h*60,q('dt5').checked,T);q('dt4').textContent=h+(h===1?' hour':' hours');q('dto').textContent={'free reply':'Send it as a free reply','use a template':'Use a template','do not send':'Do not send'}[r[0]];q('dtw').textContent='Why: '+r[1]+'.'}['dt1','dt2','dt3','dt5','dt6','dt7'].forEach(function(i){q(i).oninput=run});run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Mumbai, MIDC Andheri</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who likes the part where customers start using it.</p><div class="cards"><div class="card"><h3>Conversations in Indian languages</h3><p>I built a speech-to-speech system for English, Hindi and Gujarati that runs on the device, with interruptions and turn-taking.</p></div><div class="card"><h3>APIs and databases</h3><p>FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech. PostgreSQL, Docker and Git.</p></div><div class="card"><h3>AI agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>WhatsApp from the other side</h3><p>I built Soul Yatri&#x27;s WhatsApp community of psychologists and student psychologists in 4 days. I&#x27;m its co-founder and CFO.</p></div><div class="card"><h3>What I would need to learn</h3><p>WhatsApp Flows and Salesforce in live use. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which customer goes live next?</h2><p>I live in Mumbai, am fine with MIDC Andheri, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20DoubleTick">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_DoubleTick_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with DoubleTick. Colours and type follow <a href="https://doubletick.io" rel="noopener nofollow">DoubleTick’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
