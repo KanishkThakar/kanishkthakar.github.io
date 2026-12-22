@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A tool that says why conversion dropped, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Conversion fell this week. Was it the agent, or the lead list? The fix, and a working demo for the Associate Deployment Strategist role at Blue Machines. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Conversion fell this week. Was it the agent, or the lead list?">
+<meta property="og:description" content="Conversion fell this week. Was it the agent, or the lead list? The fix, and a working demo for the Associate Deployment Strategist role at Blue Machines. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f4f4;--text:#0a0a0a;--muted:#5c6168;--line:#dfe2e6;--primary:#273f57;--onPrimary:#ffffff;--accent:#273f57;--radius:18px;--display:'Inter Tight';--body:'Inter';--mono:'JetBrains Mono';--dw:300;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/blue-machines/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/blue-machines/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A tool that says why conversion dropped, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Conversion fell this week. Was it the agent, or the lead list? The fix, and a working demo for the Associate Deployment Strategist role at Blue Machines. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Blue Machines. <a href="https://bluemachines.ai/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Blue Machines</span><span>Associate Deployment Strategist · Bengaluru, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Find where numbers drop (connect rate, conversion, wrong outcomes) and say why.”<cite>— <a href="https://careers.bluemachines.ai/_/j/94372F444C" rel="noopener nofollow" target="_blank">Your Associate Deployment Strategist post, 23 Dec 2026</a></cite></blockquote>
+<h1>Conversion fell this week. Was it the agent, or the lead list?</h1>
+<p class="lede">A client sees one number go down and blames the agent. Often two or three things moved at once. I built a tool that splits the fall into its causes, so you know which calls to listen to first and what to tell the client.</p>
+<div class="btns"><a class="btn" href="#demo">Find the cause</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Associate Deployment Strategist, Bengaluru, 0 to 1 year. Build voice agents, audit the funnel, find the cause when results dip, and work with the client&#x27;s team every day.</div><a href="https://careers.bluemachines.ai/_/j/94372F444C" rel="noopener nofollow" target="_blank">https://careers.bluemachines.ai/_/j/94372F444C</a></li><li><div class="meta">23 Dec 2026 · Your work with Muthoot Finance</div><div>Your site reports 1.39 million gold-loan leads engaged across regional languages. With several languages, a change in the mix can move the total even when every agent performs the same.</div><a href="https://bluemachines.ai/" rel="noopener nofollow" target="_blank">https://bluemachines.ai/</a></li><li><div class="meta">23 Dec 2026 · Found on your site</div><div>The home page HTML has a title but no heading or text until JavaScript runs. Google can run it, but many link previews and AI crawlers don&#x27;t, so they may see an empty page.</div><a href="https://bluemachines.ai/" rel="noopener nofollow" target="_blank">https://bluemachines.ai/</a></li><li><div class="meta">23 Dec 2026 · Speed on a phone</div><div>The largest item took 4.4 seconds to appear on a simulated slow phone, against 1.3 seconds on desktop. Google&#x27;s target is 2.5 seconds.</div><a href="https://bluemachines.ai/" rel="noopener nofollow" target="_blank">https://bluemachines.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A weekly report that answers the client&#x27;s first question.</h2><p>You publish strong results. This is an idea for the week when the number goes down: say what changed, show the parts, and end with a plan. Switch weeks and the same fall has a different cause. All numbers are made up, and I haven&#x27;t seen your client reports. The words are in the HTML, so they show before any script runs.</p><div class="tablewrap"><table><thead><tr><th scope="col">What the client sees</th><th scope="col">The cause</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Week 1: 6.0% to 3.7%</td><td>more leads from the group that converts less</td><td>agree the lead mix, report languages separately</td></tr><tr><td>Week 2: 6.0% to 3.3%</td><td>Hindi callers leave early</td><td>listen to short calls, compare the prompt and voice</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1120px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://bluemachines.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The total can point at the wrong problem.</h2><p>Each of these is a test. In the third one the total doesn&#x27;t move at all, so a dashboard would stay green.</p><div class="tablewrap"><table><thead><tr><th scope="col">What changed</th><th scope="col">What the total says</th><th scope="col">What this says</th></tr></thead><tbody><tr><td>Only the mix of languages</td><td>the agent got worse</td><td>the lead list explains all of it</td></tr><tr><td>Hindi callers hang up after pick-up</td><td>the agent got worse</td><td>“stayed on the call” explains all of it</td></tr><tr><td>Fewer pick-ups, but more of them say yes</td><td>nothing changed</td><td>one loss and one gain of the same size</td></tr><tr><td>One lead is called three times</td><td>three leads</td><td>one lead, at its best result</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">why_drop.py: every part, and they add up.</h2><p>It changes one thing at a time from last week to this week, in every possible order, and averages the effect. That is a Shapley value. No part gets extra blame for going first, and the parts always add up to the whole change.</p><p>In 3,000 random pairs of weeks, the parts matched the true change every time.</p><p>Limits: it shows where to look, not why callers left. For that you listen to the calls. With small groups, a change can be plain luck, and it doesn&#x27;t test for that yet. The version on this page matches Python on 2,000 random cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Conversion fell this week. How much of the fall comes from each step, and how much from a different lead list?
+
+  python3 why_drop.py leads.csv        columns: week (before/after), lead, group, reached
+
+&quot;reached&quot; is the furthest step: 0 uploaded, 1 picked up, 2 stayed on the call, 3 said yes, 4 came in.
+A lead called three times is one lead, at its best result.
+&quot;&quot;&quot;
+import csv, itertools, math, sys
+
+STEPS = [&quot;picked up&quot;, &quot;stayed on the call&quot;, &quot;said yes&quot;, &quot;came in&quot;]
+PARTS = [&quot;the lead list&quot;] + STEPS
+
+
+def count(rows):
+    &quot;&quot;&quot;{week: {group: [uploaded, picked up, stayed, yes, came in]}}&quot;&quot;&quot;
+    best = {}
+    for week, lead, group, reached in rows:
+        k = (week, group, lead)
+        best[k] = max(best.get(k, 0), int(reached))
+    out = {&quot;before&quot;: {}, &quot;after&quot;: {}}
+    for (week, group, _), r in best.items():
+        c = out[week].setdefault(group, [0] * 5)
+        for i in range(r + 1):
+            c[i] += 1
+    return out
+
+
+def explain(before, after):
+    &quot;&quot;&quot;Return (rate before, rate after, {part: change}). The parts always add up to the whole change.&quot;&quot;&quot;
+    groups = sorted(set(before) | set(after))
+    tot = [sum(w[g][0] for g in w) for w in (before, after)]
+    if not all(tot):
+        raise ValueError(&quot;both weeks need leads&quot;)
+    val = {}
+    for g in groups:
+        c = [w.get(g, [0] * 5) for w in (before, after)]
+        share = [c[i][0] / tot[i] for i in (0, 1)]
+        steps = []
+        for s in range(4):
+            r = [c[i][s + 1] / c[i][s] if c[i][s] else None for i in (0, 1)]
+            # Nobody got this far in one week, so that week says nothing about this step: borrow the other week.
+            a = r[0] if r[0] is not None else r[1] if r[1] is not None else 0
+            steps.append([a, r[1] if r[1] is not None else a])
+        val[g] = [share] + steps
+    rate = lambda on: sum(math.prod(v[i][i in on] for i in range(5)) for v in val.values())
+    parts = {}
+    for i in range(5):  # Shapley value: a part&#x27;s effect, averaged over every order of making the changes
+        rest, total = [j for j in range(5) if j != i], 0
+        for n in range(5):
+            w = math.factorial(n) * math.factorial(4 - n) / 120
+            for on in itertools.combinations(rest, n):
+                total += w * (rate({*on, i}) - rate(set(on)))
+        parts[PARTS[i]] = total
+    return rate(set()), rate({0, 1, 2, 3, 4}), parts
+
+
+if __name__ == &quot;__main__&quot;:
+    c = count([(r[&quot;week&quot;], r[&quot;lead&quot;], r[&quot;group&quot;], r[&quot;reached&quot;]) for r in csv.DictReader(open(sys.argv[1]))])
+    a, b, parts = explain(c[&quot;before&quot;], c[&quot;after&quot;])
+    print(f&quot;{a:.1%} of leads came in before, {b:.1%} after. Change {100 * (b - a):+.2f} points:&quot;)
+    for name, d in sorted(parts.items(), key=lambda p: p[1]):
+        print(f&quot;  {100 * d:+.2f}  {name}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_why_drop), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_why_drop</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change this week&#x27;s numbers.</h2><p>Start with one of the three weeks, then edit any number in the “this week” rows.</p><div class="demo"><div id="bm"><style>#bm .p{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}#bm .p button{font:15px var(--body);padding:11px 18px;border-radius:999px;border:1px solid #6b7280;background:#fff;color:#111;cursor:pointer;min-height:44px}#bm .p button[aria-pressed=true]{background:#273f57;color:#fff;border-color:#273f57}#bm .s{overflow-x:auto}#bm table{border-collapse:collapse;width:100%;min-width:560px}#bm th,#bm td{text-align:left;padding:7px 8px 7px 0;font-weight:400;font-size:15px}#bm input{width:76px;font:16px var(--body);padding:9px}#bm .r{display:grid;grid-template-columns:minmax(120px,165px) 1fr 58px;gap:12px;align-items:center;padding:7px 0}#bm .t{background:#eceff2;border-radius:99px;height:12px;overflow:hidden}#bm .t i{display:block;height:12px;border-radius:99px;background:#273f57}#bm .t i.up{background:#2f7d5b}#bm .r b{text-align:right;font-weight:600}#bmo{font-size:1.3em;margin:20px 0 10px}</style><div class="p" role="group" aria-label="Try a week"><button type="button">A different lead list</button><button type="button">Hindi callers hang up</button><button type="button">Two faults that hide each other</button></div><div class="s"><table><thead><tr><th scope="col">Leads</th><th scope="col">Uploaded</th><th scope="col">Picked up</th><th scope="col">Stayed</th><th scope="col">Said yes</th><th scope="col">Came in</th></tr></thead><tbody id="bmt"></tbody></table></div><p id="bmo" aria-live="polite"></p><div id="bmb"></div><p>Bars show percentage points of all leads. They add up to the whole change.</p></div>
+<script>(function(){var STEPS=['picked up','stayed on the call','said yes','came in'],PARTS=['the lead list'].concat(STEPS);
+function explain(B,A){var W=[B,A],G=Object.keys(Object.assign({},B,A)).sort(),T=W.map(function(w){return Object.keys(w).reduce(function(s,g){return s+w[g][0]},0)});if(!T[0]||!T[1])throw Error('both weeks need leads');var V=G.map(function(g){var c=W.map(function(w){return w[g]||[0,0,0,0,0]}),v=[[c[0][0]/T[0],c[1][0]/T[1]]];for(var s=0;s<4;s++){var r=c.map(function(x){return x[s]?x[s+1]/x[s]:null}),a=r[0]!==null?r[0]:r[1]!==null?r[1]:0;v.push([a,r[1]!==null?r[1]:a])}return v});function rate(m){return V.reduce(function(t,v){return t+v.reduce(function(p,x,i){return p*x[m>>i&1]},1)},0)}var F=[1,1,2,6,24],P={};PARTS.forEach(function(n,i){var t=0;for(var m=0;m<32;m++)if(!(m>>i&1)){for(var k=0,b=m;b;b>>=1)k+=b&1;t+=F[k]*F[4-k]/120*(rate(m|1<<i)-rate(m))}P[n]=t});return [rate(0),rate(31),P]}
+function bars(el,P){el.textContent='';var m=Math.max.apply(null,PARTS.map(function(n){return Math.abs(P[n])}).concat(1e-9));PARTS.forEach(function(n){var d=P[n]*100,r=document.createElement('div'),a=document.createElement('span'),t=document.createElement('span'),b=document.createElement('i'),v=document.createElement('b');r.className='r';a.textContent=n.charAt(0).toUpperCase()+n.slice(1);t.className='t';b.className=d<0?'dn':'up';b.style.width=Math.abs(P[n])/m*100+'%';if(Math.abs(d)<.005)b.style.width='0';v.textContent=Math.abs(d)<.005?'0.00':(d>0?'+':'−')+Math.abs(d).toFixed(2);t.append(b);r.append(a,t,v);el.append(r)})}
+var A={Hindi:[600,360,270,135,54],Tamil:[400,160,80,24,6]},S=[{Hindi:[300,180,135,68,27],Tamil:[700,280,140,42,10]},{Hindi:[600,360,135,68,27],Tamil:[400,160,80,24,6]},{Hindi:[600,180,135,135,54],Tamil:[400,160,80,24,6]}],q=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('#bm .p button')),I={};
+Object.keys(A).forEach(function(g){var o=q('bmt').insertRow(),n=q('bmt').insertRow();o.insertCell().textContent=g+', last week';n.insertCell().textContent=g+', this week';A[g].forEach(function(v,k){o.insertCell().textContent=v;var i=document.createElement('input');i.type='number';i.min=0;i.setAttribute('aria-label',g+' this week, '+['uploaded','picked up','stayed','said yes','came in'][k]);n.insertCell().append(i);i.oninput=function(){B.forEach(function(b){b.setAttribute('aria-pressed','false')});run()};(I[g]=I[g]||[]).push(i)})});
+function run(){var W={},bad=false;Object.keys(I).forEach(function(g){W[g]=I[g].map(function(i){return Math.max(0,Math.floor(+i.value||0))});for(var k=1;k<5;k++)if(W[g][k]>W[g][k-1])bad=true});if(bad){q('bmo').textContent='Each step must be no bigger than the one before it.';q('bmb').textContent='';return}if(!(W.Hindi[0]+W.Tamil[0])){q('bmo').textContent='This week needs some leads.';q('bmb').textContent='';return}var r=explain(A,W),w=PARTS.slice().sort(function(a,b){return Math.abs(r[2][b])-Math.abs(r[2][a])})[0];q('bmo').textContent=(r[0]*100).toFixed(1)+'% came in last week, '+(r[1]*100).toFixed(1)+'% this week. Look first at: '+w+'.';bars(q('bmb'),r[2])}
+function pick(n){B.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===n))});Object.keys(I).forEach(function(g){I[g].forEach(function(i,k){i.value=S[n][g][k]})});run()}B.forEach(function(b,i){b.onclick=function(){pick(i)}});pick(0)})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Associate Deployment Strategist · Bengaluru, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student and engineer who likes finding out why a number moved.</p><div class="cards"><div class="card"><h3>Voice agents</h3><p>I built a speech-to-speech system for English, Hindi and Gujarati that runs on the device, with interruptions and turn-taking.</p></div><div class="card"><h3>Prompts and agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Analysis</h3><p>B.Tech in Data Science at NMIMS, in progress until 2028. Python, SQL and PostgreSQL.</p></div><div class="card"><h3>Working with clients</h3><p>I built FastAPI and Next.js workflows for US clients at Taiuo Tech, and I&#x27;m co-founder and CFO of Soul Yatri.</p></div><div class="card"><h3>What I would need to learn</h3><p>Your platform, and lending and insurance. I haven&#x27;t run voice agents at the scale of your clients.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which funnel is leaking this week?</h2><p>I live in Mumbai, will move to Bengaluru for this, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Associate Deployment Strategist%20at%20Blue Machines">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Blue_Machines_Associate_Deployment_Strategist.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Blue Machines. Colours and type follow <a href="https://bluemachines.ai/" rel="noopener nofollow">Blue Machines’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
