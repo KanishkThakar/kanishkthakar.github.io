@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A fact checker for AI-written data insights: numbers and direction, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Before the model checks the insight, let arithmetic check it. The fix, and a working demo for the Associate, Agentic AI Automation Engineer role at Emplay. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Before the model checks the insight, let arithmetic check it.">
+<meta property="og:description" content="Before the model checks the insight, let arithmetic check it. The fix, and a working demo for the Associate, Agentic AI Automation Engineer role at Emplay. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f7fb;--text:#1c2333;--muted:#5b6475;--line:#dde2ec;--primary:#1c2333;--onPrimary:#ffffff;--accent:#1f5fbf;--radius:10px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/emplay/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/emplay/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A fact checker for AI-written data insights: numbers and direction, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Before the model checks the insight, let arithmetic check it. The fix, and a working demo for the Associate, Agentic AI Automation Engineer role at Emplay. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Emplay</span><span>Associate, Agentic AI Automation Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Deploying critical Fact checker models”<cite>— <a href="https://www.emplay.net/conversational-data-analytics" rel="noopener nofollow" target="_blank">Ensuring Factual Integrity, Zinger data analytics page, read 22 Dec 2026</a></cite></blockquote>
+<h1>Before the model checks the insight, let arithmetic check it.</h1>
+<p class="lede">An AI analyst can run the right SQL and still write the wrong sentence: 30% instead of 25%, or &quot;grew&quot; where the number fell. I wrote a check that ties each sentence back to the query result. It needs no model, so it costs nothing per answer, and it says so when it cannot tell.</p>
+<div class="btns"><a class="btn" href="#demo">Edit the insight</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Job page</div><div>Remote, posted 6 October 2026. Own agentic AI use cases with clients, review outputs for accuracy, SQL for data validation, Python, prompts, RAG and agent workflows.</div><a href="https://www.emplay.net/devops/associate---agentic-ai-automation-engineer" rel="noopener nofollow" target="_blank">https://www.emplay.net/devops/associate---agentic-ai-automation-engineer</a></li><li><div class="meta">22 Dec 2026 · Zinger data analytics page</div><div>Users ask questions in Teams or Slack and get graphs with written observations, causes and next steps. Factual integrity rests on showing the SQL and the data frame, and on fact checker models.</div><a href="https://www.emplay.net/conversational-data-analytics" rel="noopener nofollow" target="_blank">https://www.emplay.net/conversational-data-analytics</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where a correct query becomes a wrong sentence.</h2><p>Showing the SQL helps an analyst. Most business users read only the sentence, so the sentence needs its own check.</p><div class="tablewrap"><table><thead><tr><th scope="col">The sentence</th><th scope="col">The data</th><th scope="col">The check says</th></tr></thead><tbody><tr><td>Revenue rose 30% from Q1 to Q2</td><td>1,200 to 1,500</td><td>wrong, the change is 25%</td></tr><tr><td>Revenue grew 8% from Q2 to Q3</td><td>1,500 to 1,380</td><td>wrong direction</td></tr><tr><td>Revenue in Q2 was 310</td><td>310 is tickets</td><td>wrong column</td></tr><tr><td>The rise came from the new campaign</td><td>no campaign in the table</td><td>not checked</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">factcheck.py: one verdict per sentence.</h2><p>check() takes the written answer and the rows the query returned. Sentences come back ok, wrong with the right value, or not checked.</p><p>Python standard library, 8 unit tests, an invented table. It reads plain English sentences that use the column&#x27;s own name, so &quot;sales&quot; for a revenue column is reported as not checked. That is where your semantic layer or a model would take over.</p>
+<pre><code>&quot;&quot;&quot;Check a written insight against the query result it was generated from.
+
+Each sentence is read for a column name, row labels, numbers and a direction word, then compared
+with the table. The rule depends on how many rows the sentence names:
+
+  no row     the number must be the column total or average
+  one row    the cell, or its share of the total when written with %
+  two rows   either cell, the difference, or the percent change; &quot;rose&quot; and &quot;fell&quot; must agree
+
+A sentence it cannot tie to a column is reported as &quot;not checked&quot;, never as correct.
+&quot;&quot;&quot;
+import re
+
+UP = re.compile(r&quot;\b(rose|grew|increased|up|higher|gained)\b&quot;, re.I)
+DOWN = re.compile(r&quot;\b(fell|dropped|decreased|declined|down|lower|lost)\b&quot;, re.I)
+NUMBER = re.compile(r&quot;(?&lt;![\w.])(\d[\d,]*(?:\.\d+)?)(\s?%)?&quot;)
+
+
+def check(answer, rows, label):
+    &quot;&quot;&quot;rows: query result in time order. label: name of the column holding row names.&quot;&quot;&quot;
+    columns = [k for k in rows[0] if k != label]
+    return [_sentence(s.strip(), rows, label, columns) for s in re.split(r&quot;(?&lt;=[.!?])\s+&quot;, answer) if s.strip()]
+
+
+def _mentions(name, text):
+    return re.search(rf&quot;(?&lt;!\w){re.escape(str(name))}(?!\w)&quot;, text, re.I)
+
+
+def _sentence(text, rows, label, columns):
+    named = [c for c in columns if _mentions(c, text)]
+    picked = [r for r in rows if _mentions(r[label], text)]
+    rest = text
+    for r in picked:
+        rest = re.sub(rf&quot;(?&lt;!\w){re.escape(str(r[label]))}(?!\w)&quot;, &quot; &quot;, rest, flags=re.I)
+    numbers = NUMBER.findall(rest)
+    up, down = UP.search(rest), DOWN.search(rest)
+    comparable = len(picked) == 2 and (up or down)
+    if len(named) != 1 or len(picked) &gt; 2 or not (numbers or comparable):
+        return {&quot;text&quot;: text, &quot;status&quot;: &quot;not checked&quot;, &quot;problems&quot;: []}
+
+    col = [r[named[0]] for r in picked]
+    total = sum(r[named[0]] for r in rows)
+    plain, percent = {}, {}
+    if not picked:
+        plain = {&quot;total&quot;: total, &quot;average&quot;: total / len(rows)}
+    elif len(picked) == 1:
+        plain, percent = {&quot;value&quot;: col[0]}, {&quot;share of total&quot;: 100 * col[0] / total if total else 0}
+    else:
+        change = col[1] - col[0]
+        plain = {str(picked[0][label]): col[0], str(picked[1][label]): col[1], &quot;difference&quot;: abs(change)}
+        percent = {&quot;change&quot;: abs(100 * change / col[0])} if col[0] else {}
+
+    problems = []
+    for digits, sign in numbers:
+        value, places = float(digits.replace(&quot;,&quot;, &quot;&quot;)), len(digits.partition(&quot;.&quot;)[2])
+        allowed = percent if sign else plain
+        if not any(abs(v - value) &lt;= 0.5 * 10 ** -places + 1e-9 for v in allowed.values()):
+            shown = &quot;, &quot;.join(f&quot;{k} {round(v, 1):,}&quot; for k, v in allowed.items()) or &quot;nothing to compare with&quot;
+            problems.append(f&quot;{digits}{sign.strip()} is not in the data ({shown})&quot;)
+    if len(picked) == 2 and ((up and not down and change &lt;= 0) or (down and not up and change &gt;= 0)):
+        problems.append(f&quot;direction is wrong: {col[0]:,} to {col[1]:,}&quot;)
+    return {&quot;text&quot;: text, &quot;status&quot;: &quot;wrong&quot; if problems else &quot;ok&quot;, &quot;problems&quot;: problems}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_factcheck), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_factcheck</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Edit the insight and watch the verdicts.</h2><p>Change 30% to 25%, or &quot;grew&quot; to &quot;fell&quot;.</p><div class="demo"><div id="fc">
+<div style="overflow-x:auto"><table><thead><tr><th>quarter</th><th>revenue</th><th>tickets</th></tr></thead><tbody><tr><td>Q1</td><td>1,200</td><td>340</td></tr><tr><td>Q2</td><td>1,500</td><td>310</td></tr><tr><td>Q3</td><td>1,380</td><td>365</td></tr></tbody></table></div>
+<p><label for="fcT">The written insight. Edit any number or word.</label></p>
+<textarea id="fcT" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:.6em;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)">Revenue rose 30% from Q1 to Q2. Revenue grew 8% from Q2 to Q3. Tickets in Q3 were 365. Q2 made 36.8% of revenue. The rise came from the new campaign.</textarea>
+<div id="fcO" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+const ROWS=[{quarter:'Q1',revenue:1200,tickets:340},{quarter:'Q2',revenue:1500,tickets:310},{quarter:'Q3',revenue:1380,tickets:365}],COLS=['revenue','tickets'];
+const UP=/\b(rose|grew|increased|up|higher|gained)\b/i,DOWN=/\b(fell|dropped|decreased|declined|down|lower|lost)\b/i,f=n=>(Math.round(n*10)/10).toLocaleString('en-US');
+const has=(n,t)=>new RegExp('\\b'+n+'\\b','i').test(t);
+function one(t){
+ const named=COLS.filter(c=>has(c,t)),pick=ROWS.filter(r=>has(r.quarter,t));let rest=t;pick.forEach(r=>rest=rest.replace(new RegExp('\\b'+r.quarter+'\\b','gi'),' '));
+ const nums=[...rest.matchAll(/(?<![\w.])(\d[\d,]*(?:\.\d+)?)(\s?%)?/g)],up=UP.test(rest),down=DOWN.test(rest);
+ if(named.length!==1||pick.length>2||!(nums.length||pick.length===2&&(up||down)))return['not checked',[]];
+ const c=named[0],v=pick.map(r=>r[c]),tot=ROWS.reduce((s,r)=>s+r[c],0);let plain={},pct={},ch=0;
+ if(!pick.length)plain={total:tot,average:tot/ROWS.length};
+ else if(pick.length===1){plain={value:v[0]};pct={'share of total':100*v[0]/tot}}
+ else{ch=v[1]-v[0];plain={[pick[0].quarter]:v[0],[pick[1].quarter]:v[1],difference:Math.abs(ch)};pct={change:Math.abs(100*ch/v[0])}}
+ const p=[];
+ nums.forEach(m=>{const x=parseFloat(m[1].replace(/,/g,'')),d=(m[1].split('.')[1]||'').length,a=m[2]?pct:plain;
+  if(!Object.values(a).some(y=>Math.abs(y-x)<=.5*10**-d+1e-9))p.push(m[1]+(m[2]?'%':'')+' is not in the data ('+(Object.entries(a).map(([k,y])=>k+' '+f(y)).join(', ')||'nothing to compare with')+')')});
+ if(pick.length===2&&((up&&!down&&ch<=0)||(down&&!up&&ch>=0)))p.push('direction is wrong: '+f(v[0])+' to '+f(v[1]));
+ return[p.length?'wrong':'ok',p];
+}
+const T=document.getElementById('fcT'),O=document.getElementById('fcO');
+function run(){O.replaceChildren();T.value.trim().split(/(?<=[.!?])\s+/).filter(Boolean).forEach(s=>{const[st,p]=one(s),d=document.createElement('p'),b=document.createElement('b');b.textContent=({ok:'✓ ok',wrong:'✗ wrong','not checked':'? not checked'})[st];b.style.color=({ok:'#1a7f37',wrong:'#b42318'})[st]||'inherit';d.append(b,' '+s);if(p.length){const e=document.createElement('small');e.style.display='block';e.textContent=p.join('; ');d.append(e)}O.append(d)})}
+T.addEventListener('input',run);run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Associate, Agentic AI Automation Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student and engineer in Mumbai.</p><div class="cards"><div class="card"><h3>Agent workflows</h3><p>Human Graph plans with a local LLM and runs steps in Playwright, and an action waits for a person&#x27;s approval.</p></div><div class="card"><h3>Checked AI output</h3><p>NyayaLens combines OCR with fixed rule checks and keeps the evidence for a person to review. My timetable generator pairs an LLM reading step with an independent validator.</p></div><div class="card"><h3>Clients</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients, with structured response validation.</p></div><div class="card"><h3>Business side</h3><p>I am co-founder and CFO of Soul Yatri, so I read reports like these as a user too.</p></div><div class="card"><h3>What I would need to learn</h3><p>LangGraph in production. My bachelor&#x27;s degree is in progress, until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this tried on one of your real answers?</h2><p>Remote from Mumbai, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Associate, Agentic AI Automation Engineer%20at%20Emplay">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Emplay_Associate_Agentic_AI_Automation_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Emplay. Colours and type follow <a href="https://www.emplay.net/" rel="noopener nofollow">Emplay’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
