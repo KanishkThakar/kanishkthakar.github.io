@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Call scorecard, a concept for OpenDebt</title><meta name="description" content="A call scorecard that separates what the agent said from what the caller heard.">
+<meta property="og:title" content="Call scorecard, a concept for OpenDebt"><meta property="og:description" content="A call scorecard that separates what the agent said from what the caller heard."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f9fc;color:#0d1726;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#0d1726;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:900px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;color:#48556b;max-width:60ch}
+section{background:#fff;border:1px solid #dbe2ec;border-radius:14px;padding:22px;margin:0 0 18px}h2{font-size:19px;margin:0 0 10px}#s{font-size:21px;line-height:1.7;margin:0 0 16px}#s del{color:#6a5560;text-decoration-color:#b3261e}
+label{display:block;font-weight:600}input[type=range]{display:block;width:100%;margin:10px 0 14px;accent-color:#0b62d6;height:28px}label.k{font-weight:400;cursor:pointer}label.k input{accent-color:#0b62d6;margin:0 8px 0 0;width:18px;height:18px;vertical-align:-3px}
+ul{list-style:none;margin:0;padding:0}ul li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #dbe2ec}ul li:first-child{border-top:0}.heard{color:#0a6b46;font-weight:650}.cut{color:#a3211a;font-weight:650}#g{margin:14px 0 0;font-weight:650}:focus-visible{outline:3px solid #0b62d6;outline-offset:3px}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with OpenDebt. The real page is <a href="https://opendebt.ai/product/quality-assurance">Quality Assurance</a>. This call is made up.</header>
+<main><h1>Said is not the same as heard</h1><p>Move the slider to choose when the customer starts talking and the agent stops.</p>
+<section><h2>The agent’s opening</h2><p id="s"></p><label for="r">Customer cuts in after <span id="v"></span></label><input type="range" id="r" min="0" max="7600" step="100" value="4300"><label class="k"><input type="checkbox" id="k">The agent repeats the recording notice afterwards</label></section>
+<section><h2>Scorecard</h2><div aria-live="polite"><ul id="o"></ul><p id="g"></p></div></section></main>
+<script>(function(){
+function norm(s){return (s.toLowerCase().replace(/’/g,"'").match(/[a-z0-9$]+(?:['’.][a-z0-9]+)*/g)||[]).join(' ')}
+function has(text,phrase){var p=norm(phrase);return !!p&&(' '+norm(text)+' ').indexOf(' '+p+' ')>=0}
+function said(t){return t.words.map(function(w){return w[0]}).join(' ')}
+function heardCount(t){if(t.played==null)return t.words.length;var n=0;while(n<t.words.length&&t.words[n][2]<=t.played)n++;return n}
+function heard(t){return t.words.slice(0,heardCount(t)).map(function(w){return w[0]}).join(' ')}
+function check(turns,notices){var o={};notices.forEach(function(n){o[n[0]]=turns.some(function(t){return has(heard(t),n[1])})?'heard':turns.some(function(t){return has(said(t),n[1])})?'cut off':'missing'});return o}
+
+// Word timings are made up at a steady speaking pace, with longer words taking longer.
+var T='Hi, this is an AI assistant calling for Example Lender. This call is recorded. Am I speaking with Alex Lee?'.split(' '),at=0,W=T.map(function(w){var s=at;at+=140+w.length*46;var e=at;if(/[.,?]$/.test(w))at+=160;return [w,s,e]}),R='Before we go on, this call is recorded.'.split(' ').map(function(w,i){return [w,i*300,i*300+300]});
+var N=[['AI disclosure given','this is an ai assistant'],['Recording disclosure given','this call is recorded'],['Asked who is speaking','am i speaking with alex lee']],q=function(i){return document.getElementById(i)};q('r').max=Math.ceil(at/100)*100;
+function run(){var ms=+q('r').value,t={words:W,played:ms},n=heardCount(t),all=n===W.length,turns=[t].concat(q('k').checked?[{words:R,played:null}]:[]),c=check(turns,N);
+var d=document.createElement('del');d.textContent=T.slice(n).join(' ');q('s').replaceChildren(T.slice(0,n).join(' ')+(n&&!all?' ':''));if(!all)q('s').append(d);
+q('v').textContent=(ms/1000).toFixed(1)+' seconds';q('r').setAttribute('aria-valuetext',(ms/1000).toFixed(1)+' seconds, '+n+' of '+T.length+' words heard');
+q('o').replaceChildren.apply(q('o'),N.map(function(x){var li=document.createElement('li'),b=document.createElement('span'),h=c[x[0]]==='heard';b.className=h?'heard':'cut';b.textContent=h?'Heard':'Said, but cut off';li.append(x[0],b);return li}));
+var ok=N.slice(0,2).every(function(x){return c[x[0]]==='heard'});q('g').textContent=ok?'Both notices were heard. The agent can go on to the identity check.':'A notice was cut off. The agent should say it again before going on.'}
+q('r').addEventListener('input',run);q('k').addEventListener('change',run);run()})();</script></body></html>
