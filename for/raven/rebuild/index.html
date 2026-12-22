@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Duplicate parts check, a concept for Raven</title><meta name="description" content="A working version of the duplicate parts example, with bearing clearance kept apart.">
+<meta property="og:title" content="Duplicate parts check, a concept for Raven"><meta property="og:description" content="A working version of the duplicate parts example, with bearing clearance kept apart."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f2f0eb;color:#1f1b24;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{margin:0;padding:12px 24px;background:#2e1a47;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:820px;margin:0 auto;padding:36px 20px}
+h1{font:400 32px/1.2 Georgia,"Times New Roman",serif;margin:0 0 8px}h1+p{margin:0 0 20px;color:#4d4657}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}button{font:inherit;font-size:16px;padding:10px 14px;border:1px solid #8b8197;border-radius:8px;background:#fff;color:#1f1b24;cursor:pointer}
+button[aria-pressed=true]{background:#4b2a7b;border-color:#4b2a7b;color:#fff}:focus-visible{outline:3px solid #4b2a7b;outline-offset:2px}
+.card{background:#fff;border:1px solid #d9d4e0;border-radius:12px;padding:8px 20px}.row{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px 16px;padding:16px 0;border-top:1px solid #e6e2ea}.row:first-child{border:0}
+.code{font-weight:600;padding-top:30px}label{font-size:15px;color:#4d4657}input{display:block;width:100%;font:inherit;padding:9px 10px;border:1px solid #8b8197;border-radius:6px;color:#1f1b24;background:#fff}
+.res{grid-column:2/-1;margin:4px 0 0}.res b{display:inline-block;margin-right:8px}.Duplicate b{color:#17643b}.Different b{color:#a3231d}.Check b{color:#7a4b00}.Reference b{color:#4b2a7b}
+.sum{font:400 22px/1.4 Georgia,serif;margin:20px 0 0}@media(max-width:560px){.row{grid-template-columns:1fr}.code{padding:0}.res{grid-column:1}}</style></head>
+<body><p class="note">Unofficial concept by Kanishk Thakar, not affiliated with Raven. The real site is <a href="https://startraven.com">startraven.com</a>.</p>
+<main><h1>Which codes are the same part?</h1><p>Three material records for bearings. Change any text to check another set.</p>
+<div class="sets" role="group" aria-label="Example"><button type="button" data-set="0" aria-pressed="true">Homepage example</button><button type="button" data-set="1" aria-pressed="false">Materials page example</button></div>
+<div class="card" id="rows"></div><p class="sum" id="sum" aria-live="polite"></p></main>
+<script>(function(){
+// Compares bearing records by what makes two bearings the same part: basic number, seals and internal clearance.
+
+const SEALS = [
+  ['rubber seal, both sides', /^2RS(1|H|R|2)?$/], ['rubber seal, one side', /^RS(1|H|R)?$/],
+  ['metal shield, both sides', /^(2Z|ZZ)$/], ['metal shield, one side', /^Z$/],
+];
+const CLEARANCES = { C2: 'smaller than normal', CN: 'normal', C0: 'normal', C3: 'greater than normal', C4: 'greater than C3', C5: 'greater than C4' };
+
+/** 'BRG 6205 2RS C3' gives { base: '6205', seal: 'rubber seal, both sides', clearance: 'C3' }. Returns null without exactly one bearing number. */
+function parseBearing(text) {
+  // Split "6312C3" and "6205-2RS1/C3" into parts. Deep groove ball bearings only: 60, 62, 63, 64, 618 and 619 series.
+  const parts = String(text ?? '').toUpperCase().replace(/\b(6(?:18|19|0|2|3|4)\d{2})(?=[A-Z])/g, '$1 ').split(/[^A-Z0-9]+/).filter(Boolean);
+  const bases = [...new Set(parts.filter((part) => /^6(18|19|0|2|3|4)\d{2}$/.test(part)))];
+  if (bases.length !== 1) return null;
+  const seal = SEALS.find(([, pattern]) => parts.some((part) => pattern.test(part)))?.[0] ?? 'open';
+  const clearance = parts.find((part) => part in CLEARANCES);
+  return { base: bases[0], seal, clearance: !clearance || clearance === 'C0' ? 'CN' : clearance };
+}
+
+const key = (b) => `${b.base}|${b.seal}|${b.clearance}`;
+const name = (code) => (code === 'CN' ? 'normal clearance' : `${code} clearance (${CLEARANCES[code]})`);
+
+/**
+ * Compares each record with the first readable one.
+ * records: [{ code, description, makerPart? }]. The maker part number wins over the description when both are given.
+ */
+function compareRecords(records) {
+  const read = records.map((record) => {
+    const fromMaker = parseBearing(record.makerPart), fromText = parseBearing(record.description);
+    return { record, bearing: fromMaker ?? fromText, conflict: Boolean(fromMaker && fromText && key(fromMaker) !== key(fromText)) };
+  });
+  const reference = read.find(({ bearing }) => bearing);
+  return read.map((item) => {
+    const { record, bearing, conflict } = item;
+    const answer = (status, reason) => ({ code: record.code, status, reason });
+    if (!bearing) return answer('Check', 'No single bearing number found.');
+    if (item === reference) return answer('Reference', `${bearing.base}, ${bearing.seal}, ${name(bearing.clearance)}.`);
+    const r = reference.bearing;
+    if (bearing.base !== r.base) return answer('Different part', `${bearing.base} is not ${r.base}.`);
+    if (bearing.clearance !== r.clearance) return answer('Different part', `${name(bearing.clearance)}, not ${name(r.clearance)}.`);
+    if (bearing.seal !== r.seal) return answer('Different part', `${bearing.seal}, not ${r.seal}.`);
+    if (conflict) return answer('Check', 'The description and the maker part number disagree.');
+    return answer('Duplicate', 'Same number, seals and clearance.');
+  });
+}
+
+var SETS=[[['100482','Bearing · 6205-2RS',''],['100917','BRG 6205 2RS',''],['101204','Bearing 6205 2RS C3','']],[['100482','BRG 6312 C3 SKF','6312/C3'],['204917','BEARING BALL 6312C3','6312/C3'],['310066','SKF DEEP GROOVE 6312','6312/C3']]],box=document.getElementById('rows');
+function field(name,value,cls){var l=document.createElement('label'),i=document.createElement('input');l.textContent=name;i.value=value;i.className=cls;l.appendChild(i);return l}
+function load(n){box.replaceChildren();SETS[n].forEach(function(r){var d=document.createElement('div'),c=document.createElement('div'),p=document.createElement('p');d.className='row';c.className='code';c.textContent=r[0];d.append(c,field('Description',r[1],'d'),field('Maker part number (optional)',r[2],'m'),p);box.appendChild(d)});check()}
+function check(){var R=[].slice.call(box.children),out=compareRecords(R.map(function(d){return{code:d.querySelector('.code').textContent,description:d.querySelector('.d').value,makerPart:d.querySelector('.m').value}}));
+out.forEach(function(o,i){var p=R[i].querySelector('p'),b=document.createElement('b');p.className='res '+o.status.split(' ')[0];b.textContent=o.status;p.replaceChildren(b,o.reason)});
+var n=function(s){return out.filter(function(o){return o.status===s}).length},w=function(k,one,many){return k+' '+(k===1?one:many)};document.getElementById('sum').textContent=w(n('Duplicate'),'duplicate','duplicates')+', '+w(n('Different part'),'different part','different parts')+', '+n('Check')+' to check by hand.'}
+document.querySelector('.sets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});load(+b.dataset.set)});box.addEventListener('input',check);load(0)})();</script></body></html>
