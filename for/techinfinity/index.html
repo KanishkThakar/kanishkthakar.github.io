@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
 <style>:root{--bg:#ffffff;--surface:#f6f6f7;--text:#1c1c1e;--muted:#5a5a60;--line:#dedee2;--primary:#111827;--onPrimary:#ffffff;--accent:#1d4ed8;--radius:8px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
 a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:980px;margin:0 auto;padding:0 24px}
 header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
@@ -25,6 +25,8 @@ h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
 .lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
 .btn.alt{background:transparent;color:var(--primary)}
 section{padding:56px 0;border-top:1px solid var(--line)}
 .kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
@@ -58,7 +60,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 </head>
 <body>
 <a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
-<header class="top"><div class="wrap"><span>Kanishk Thakar → Techinfinity</span><span>Junior Video Editor · Charni Road, Mumbai</span></div></header>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Techinfinity. <a href="https://www.techinfinity.io/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Techinfinity</span><span>Junior Video Editor · Charni Road, Mumbai</span></div></header>
 <main id="main" class="wrap">
 <div class="hero">
 <blockquote>“Consistent, high-quality video edits for both short and long-form content.”<cite>— <a href="https://www.linkedin.com/jobs/view/4503159490/" rel="noopener nofollow" target="_blank">Techinfinity, Junior Video Editor post, read 22 Dec 2026</a></cite></blockquote>
@@ -67,6 +69,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <div class="btns"><a class="btn" href="#demo">Plan the versions</a><a class="btn alt" href="#found">See the evidence</a></div>
 </div>
 <section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Junior Video Editor post</div><div>Full-time at Charni Road. Premiere Pro, After Effects and DaVinci Resolve, short and long-form.</div><a href="https://www.linkedin.com/jobs/view/4503159490/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4503159490/</a></li><li><div class="meta">22 Dec 2026 · Studio film 2026</div><div>&quot;Mumbai&#x27;s 3D Studio for Product &amp; Brand Visuals&quot;, 1:48 long, 129 views.</div><a href="https://www.youtube.com/watch?v=nEXDJupL0Go" rel="noopener nofollow" target="_blank">https://www.youtube.com/watch?v=nEXDJupL0Go</a></li><li><div class="meta">22 Dec 2026 · Britannia Jim Jam Pops</div><div>21 seconds, about 45,000 views, the most watched on the channel.</div><a href="https://www.youtube.com/watch?v=6ohJp9rK2Hg" rel="noopener nofollow" target="_blank">https://www.youtube.com/watch?v=6ohJp9rK2Hg</a></li><li><div class="meta">22 Dec 2026 · Your careers page</div><div>All five role pages I tried, Video Editor included, send the visitor back to the list, so &quot;Apply now&quot; cannot be completed there.</div><a href="https://www.techinfinity.io/careers" rel="noopener nofollow" target="_blank">https://www.techinfinity.io/careers</a></li></ul></section>
+
 <section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The short product films do the selling.</h2><p>Your most watched films are 11 to 37 seconds long, apart from two showreels. Views depend on many things, and some may have been promoted, so I read this as a reason to test, not as proof.</p><p>The studio film already has the shots. Shorter versions give the same work more chances to be seen, and each one can open on a different client.</p><div class="tablewrap"><table><thead><tr><th scope="col">Length</th><th scope="col">Films</th><th scope="col">Typical views</th></tr></thead><tbody><tr><td>45 seconds or less</td><td>15</td><td>501</td></tr><tr><td>Longer than 45 seconds</td><td>18</td><td>153</td></tr></tbody></table></div></section>
 <section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">cutdown.js: cutdown().</h2><p>cutdown() takes the beats of a film in order. It keeps the ones you mark as must-have, shares the time by original length and never goes under a readable shot length. It lists what was left out.</p><p>It plans the timing. Which frames carry each beat is still an editor&#x27;s choice.</p>
 <pre><code>&#x27;use strict&#x27;;
