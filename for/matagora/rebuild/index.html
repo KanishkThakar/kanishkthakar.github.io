@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Growth Service | Traffic and SEO | concept for Matagora</title><meta name="description" content="The Traffic and SEO section of the Growth Service page, rebuilt with a working check of page titles.">
+<meta property="og:title" content="Growth Service, a concept for Matagora"><meta property="og:description" content="The Traffic and SEO section, rebuilt with a working check of page titles."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#fcfaf6;color:#1f332a;font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{margin:0;padding:12px 20px;background:#1f332a;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:820px;margin:0 auto;padding:36px 20px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}h1+p{margin:0 0 24px;color:#46574e}label{display:block;font-weight:600;margin:0 0 6px}
+textarea,input{width:100%;font:16px/1.5 ui-monospace,Menlo,monospace;padding:12px;border:1px solid #7d8a83;border-radius:8px;background:#fff;color:#1f332a}textarea{min-height:150px}input{max-width:320px;margin:0 0 18px}
+:focus-visible{outline:3px solid #2f6a4b;outline-offset:2px}h2{font-size:22px;margin:26px 0 10px}ul{list-style:none;margin:0;padding:0}li{background:#fff;border:1px solid #dcdfd8;border-radius:10px;padding:14px 16px;margin:0 0 10px;overflow-wrap:anywhere}
+li p{margin:0}.p{color:#8f2a12;font-weight:600}.s{color:#235c3e}.old{color:#46574e}</style></head>
+<body><p class="note">Unofficial concept by Kanishk Thakar, not affiliated with Matagora. The real page is <a href="https://matagora.com/pages/growth-service">matagora.com/pages/growth-service</a>.</p>
+<main><h1>Start with the titles people see first.</h1><p>Page titles appear in search results and browser tabs. Paste your store’s titles, one per line, and see what to fix.</p>
+<label for="b">Store name</label><input id="b" value="Matagora"><label for="t">Page titles</label><textarea id="t" spellcheck="false">Growth Service | Acquisition &amp; Strategy - YourCo LTD – Matagora Inc.
+Design Service — Professional Design Services | Your Brand – Matagora Inc.
+Shopify POS &amp; Store Migration Blog | Matagora – Matagora Inc.
+Client Reviews | Matagora</textarea>
+<h2 id="h" aria-live="polite"></h2><ul id="o"></ul></main>
+<script>(function(){
+// Checks page titles for the problems that show up in browser tabs and search results.
+
+const PLACEHOLDER = /\b(your ?co(mpany)?( ltd| inc)?|your (brand|store|business) name|your brand|votre marque|lorem ipsum|untitled|example (inc|ltd))\b/i;
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** A cleaner title: drops placeholder parts and says the brand once, at the end. */
+function suggest(title, brand) {
+  const parts = title.split(/\s*[|–—]\s*|\s+-\s+/).map((part) => part.trim()).filter(Boolean);
+  const isBrand = new RegExp(`^${escape(brand)}( (inc|ltd|llc)\\.?)?$`, 'i');
+  const kept = parts.filter((part) => !PLACEHOLDER.test(part) && !isBrand.test(part));
+  return [...new Set(kept), brand].join(' | ');
+}
+
+/** pages: [{ url, title }]. Returns one entry per page that has a problem. */
+function checkTitles(pages, brand, limit = 60) {
+  const seen = new Map();
+  for (const { title } of pages) seen.set(title.toLowerCase(), (seen.get(title.toLowerCase()) ?? 0) + 1);
+  const brandWord = new RegExp(`\\b${escape(brand)}\\b`, 'gi');
+  return pages.map(({ url, title }) => {
+    const problems = [];
+    if (!title.trim()) problems.push('empty');
+    else {
+      if (PLACEHOLDER.test(title)) problems.push('placeholder');
+      if ((title.match(brandWord) ?? []).length > 1) problems.push('brand twice');
+      if (seen.get(title.toLowerCase()) > 1) problems.push('same as another page');
+      if (title.length > limit) problems.push('long');
+    }
+    return { url, title, problems, suggestion: title.trim() ? suggest(title, brand) : '' };
+  }).filter((page) => page.problems.length);
+}
+
+var q=function(i){return document.getElementById(i)},says={empty:'No title',placeholder:'Template text left in','brand twice':'Store name appears twice','same as another page':'Same as another page','long':'Over 60 characters, so search results may cut it off'};
+function p(c,t){var e=document.createElement('p');e.className=c;e.textContent=t;return e}
+function run(){var brand=q('b').value.trim(),lines=q('t').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+if(!brand||!lines.length){q('h').textContent='Add a store name and at least one title.';q('o').replaceChildren();return}
+var f=checkTitles(lines.map(function(t,i){return{url:String(i),title:t}}),brand);q('h').textContent=f.length?f.length+' of '+lines.length+' need a fix':'All '+lines.length+' look fine';
+q('o').replaceChildren.apply(q('o'),f.map(function(x){var li=document.createElement('li');li.append(p('old',x.title),p('p',x.problems.map(function(k){return says[k]}).join('. ')+'.'));if(x.suggestion!==x.title)li.append(p('s','Try: '+x.suggestion));return li}))}
+q('b').addEventListener('input',run);q('t').addEventListener('input',run);run()})();</script></body></html>
