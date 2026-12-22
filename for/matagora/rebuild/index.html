@@ -51,6 +51,6 @@ var q=function(i){return document.getElementById(i)},says={empty:'No title',plac
 function p(c,t){var e=document.createElement('p');e.className=c;e.textContent=t;return e}
 function run(){var brand=q('b').value.trim(),lines=q('t').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
 if(!brand||!lines.length){q('h').textContent='Add a store name and at least one title.';q('o').replaceChildren();return}
-var f=checkTitles(lines.map(function(t,i){return{url:String(i),title:t}}),brand);q('h').textContent=f.length?f.length+' of '+lines.length+' need a fix':'All '+lines.length+' look fine';
+var f=checkTitles(lines.map(function(t,i){return{url:String(i),title:t}}),brand);q('h').textContent=f.length?f.length+' of '+lines.length+' need a fix':'No problems found';
 q('o').replaceChildren.apply(q('o'),f.map(function(x){var li=document.createElement('li');li.append(p('old',x.title),p('p',x.problems.map(function(k){return says[k]}).join('. ')+'.'));if(x.suggestion!==x.title)li.append(p('s','Try: '+x.suggestion));return li}))}
 q('b').addEventListener('input',run);q('t').addEventListener('input',run);run()})();</script></body></html>
