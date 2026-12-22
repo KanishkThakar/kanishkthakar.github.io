@@ -120,11 +120,21 @@ def match(payment, invoices):
     return k, v, &quot;The only combination that fits this customer&quot; if mine else &quot;The only open invoice with this amount&quot;
 </code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 -m unittest -v test_match &amp;&amp; python3 simulate.py &amp;&amp; python3 parity.py
 test_118_is_not_1180 ... ok
+test_a_lucky_sum_with_no_customer_is_not_booked ... ok
+test_customer_name_without_its_legal_form ... ok
 test_discount_on_one_of_two_invoices ... ok
+test_half_a_cent_can_be_rounded_either_way ... ok
 test_named_but_short ... ok
+test_no_discount_after_the_deadline ... ok
 test_number_in_the_bank_text ... ok
 test_number_settles_what_the_amount_cannot ... ok
-Ran 10 tests</code></pre>
+test_two_answers_are_a_question ... ok
+Ran 10 tests
+OK
+3000 payments; in 1338 (45%) more than one combination fits to the cent
+Booking the first sum that fits: 2158 (72%) right, 842 (28%) wrong
+match.py: 2702 (90%) right, 298 (10%) asked, 0 (0%) wrong
+parity: 3000 payments, 0 different</code></pre>
 <p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;
 from match import _named
 print(_named(&#x27;RE-2026/118&#x27;, &#x27;Rechnung re2026 118&#x27;), _named(&#x27;RE-118&#x27;, &#x27;RE-1180&#x27;))&quot;
