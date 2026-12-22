@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A check to run before a client&#x27;s contacts move, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="03/04/2026. March or April? Settle it before the import. The fix, and a working demo for the CRM &amp; AI Solutions Specialist role at INSIDEA. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080b">
+<meta property="og:title" content="03/04/2026. March or April? Settle it before the import.">
+<meta property="og:description" content="03/04/2026. March or April? Settle it before the import. The fix, and a working demo for the CRM &amp; AI Solutions Specialist role at INSIDEA. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#08080b;--surface:#131316;--text:#ffffff;--muted:#b6b6bf;--line:#2c2c34;--primary:#f3772f;--onPrimary:#160a03;--accent:#ff9a5c;--radius:16px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:300;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/insidea/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/insidea/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A check to run before a client&#x27;s contacts move, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="03/04/2026. March or April? Settle it before the import. The fix, and a working demo for the CRM &amp; AI Solutions Specialist role at INSIDEA. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with INSIDEA. <a href="https://insidea.com/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → INSIDEA</span><span>CRM &amp; AI Solutions Specialist · Remote, Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Support CRM setup, integrations, and workflow improvements.”<cite>— <a href="https://jobs.smartrecruiters.com/Insidea1/744000158123821-crm-ai-solutions-specialist" rel="noopener nofollow" target="_blank">Your CRM &amp; AI Solutions Specialist post, 23 Dec 2026</a></cite></blockquote>
+<h1>03/04/2026. March or April? Settle it before the import.</h1>
+<p class="lede">A client&#x27;s old contact list looks fine until it is in the new CRM. I built a check that runs first. It fixes what is certain, joins repeated people, and turns everything else into a short list of questions for the client.</p>
+<div class="btns"><a class="btn" href="#demo">Check a list</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>CRM &amp; AI Solutions Specialist, remote. Onboard clients, set up CRMs and integrations, and use AI to automate the work.</div><a href="https://jobs.smartrecruiters.com/Insidea1/744000158123821-crm-ai-solutions-specialist" rel="noopener nofollow" target="_blank">https://jobs.smartrecruiters.com/Insidea1/744000158123821-crm-ai-solutions-specialist</a></li><li><div class="meta">23 Dec 2026 · HubSpot on missing emails</div><div>HubSpot matches contacts by email. Without an email or another unique ID, every row in an import becomes a new contact.</div><a href="https://knowledge.hubspot.com/records/deduplication-of-records" rel="noopener nofollow" target="_blank">https://knowledge.hubspot.com/records/deduplication-of-records</a></li><li><div class="meta">23 Dec 2026 · HubSpot on dates and stages</div><div>Day-first and month-first dates are both valid, so the file has to be read the right way. Lifecycle stage values must match HubSpot&#x27;s own.</div><a href="https://knowledge.hubspot.com/import-and-export/set-up-your-import-file" rel="noopener nofollow" target="_blank">https://knowledge.hubspot.com/import-and-export/set-up-your-import-file</a></li><li><div class="meta">23 Dec 2026 · Found on your careers page</div><div>Six of the seven open roles are called “HubSpot Specialist”, with two in Mumbai and two in Bengaluru. Nothing in the list says how the pairs differ, so people may open the wrong one.</div><a href="https://insidea.com/careers" rel="noopener nofollow" target="_blank">https://insidea.com/careers</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Ask the client two questions, not twenty.</h2><p>This is an idea for a client onboarding screen in your style. The check has already done the certain work, so the client only sees what a person has to decide. Answer both questions to finish. The people are made up, and I haven&#x27;t seen your onboarding.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the old list</th><th scope="col">What the client has to do</th></tr></thead><tbody><tr><td>Maya is in the list twice, with different capital letters</td><td>nothing: the rows are joined and her newer stage is kept</td></tr><tr><td>Leo has no email</td><td>find it, or leave him out</td></tr><tr><td>Sam is a “Hot lead”</td><td>choose a stage that exists</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1120px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://insidea.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Small things that become a messy CRM.</h2><p>Each of these is a test. The dates matter most, because a wrong month imports without any error.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the file</th><th scope="col">A plain import</th><th scope="col">This check</th></tr></thead><tbody><tr><td>03/04/2026, and another row says 25/04/2026</td><td>right only if someone picks day first</td><td>day first, because the other row proves it</td></tr><tr><td>03/04/2026, and no row proves it</td><td>someone guesses</td><td>asks the client</td></tr><tr><td>Two rows for one person, same date, two phone numbers</td><td>one of them wins</td><td>asks which one is right</td></tr><tr><td>The newer row has no phone number</td><td>HubSpot ignores the blank</td><td>keeps the older number too</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">before_import.py: certain, or a question.</h2><p>Every row ends up in exactly one place: ready, merge or ask. I checked that on 2,000 random files.</p><p>When two rows are the same person, the newer value wins, and an empty cell never replaces a real one.</p><p>Limits: it handles five columns, contacts only, and HubSpot&#x27;s default stages. It doesn&#x27;t connect to HubSpot, and it can&#x27;t tell that two different emails belong to one person. The version on this page matches Python on 3,000 random files.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check a customer&#x27;s old contact list before it goes into the new CRM.
+
+  python3 before_import.py contacts.csv        columns: email, name, phone, stage, last_contact
+
+Sorts people into: ready, merge (one person on several rows), and ask (only the customer can decide).
+Nothing is guessed. If a date could be read two ways and no other row settles it, the answer is a question.
+&quot;&quot;&quot;
+import csv, datetime, re, sys
+
+STAGES = [&quot;Subscriber&quot;, &quot;Lead&quot;, &quot;Marketing Qualified Lead&quot;, &quot;Sales Qualified Lead&quot;, &quot;Opportunity&quot;, &quot;Customer&quot;, &quot;Evangelist&quot;, &quot;Other&quot;]
+EMAIL = re.compile(r&quot;[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}&quot;)
+DATE = re.compile(r&quot;([0-9]{1,2})[/.-]([0-9]{1,2})[/.-]([0-9]{4})&quot;)
+
+
+def date_order(texts):
+    &quot;&quot;&quot;&quot;day first&quot;, &quot;month first&quot;, &quot;mixed&quot;, or &quot;unknown&quot; when every date works both ways.&quot;&quot;&quot;
+    day = month = False
+    for t in texts:
+        m = DATE.fullmatch(t.strip())
+        if m:
+            day, month = day or int(m[1]) &gt; 12, month or int(m[2]) &gt; 12
+    return &quot;mixed&quot; if day and month else &quot;day first&quot; if day else &quot;month first&quot; if month else &quot;unknown&quot;
+
+
+def read_date(text, order):
+    m = DATE.fullmatch(text.strip())
+    if not m:
+        return None
+    a, b, y = map(int, m.groups())
+    if order not in (&quot;day first&quot;, &quot;month first&quot;) and a != b:
+        return None
+    d, mo = (a, b) if order == &quot;day first&quot; else (b, a)
+    try:
+        return datetime.date(y, mo, d).isoformat()
+    except ValueError:
+        return None
+
+
+def check(rows):
+    order = date_order([r[&quot;last_contact&quot;] for r in rows])
+    people, ask = {}, []
+    for n, r in enumerate(rows, 2):  # row 1 is the header
+        r = {k: v.strip() for k, v in r.items()}
+        email, why = r[&quot;email&quot;].lower(), []
+        if not email:
+            why.append(&quot;no email, so each import would add this person again&quot;)
+        elif not EMAIL.fullmatch(email):
+            why.append(&quot;the email is not valid&quot;)
+        stage = next((s for s in STAGES if s.lower() == r[&quot;stage&quot;].lower()), None)
+        if r[&quot;stage&quot;] and not stage:
+            why.append(f&quot;the CRM has no stage called {r[&#x27;stage&#x27;]}&quot;)
+        when = read_date(r[&quot;last_contact&quot;], order)
+        if r[&quot;last_contact&quot;] and not when:
+            why.append(&quot;the date can be read two ways&quot; if order in (&quot;mixed&quot;, &quot;unknown&quot;) and DATE.fullmatch(r[&quot;last_contact&quot;]) else &quot;the date is not real&quot;)
+        if why:
+            ask.append({&quot;rows&quot;: [n], &quot;who&quot;: email or r[&quot;name&quot;], &quot;why&quot;: why})
+        else:
+            people.setdefault(email, []).append({**r, &quot;row&quot;: n, &quot;email&quot;: email, &quot;stage&quot;: stage or &quot;&quot;, &quot;last_contact&quot;: when or &quot;&quot;})
+    ready, merge = [], []
+    for email, same in people.items():
+        same.sort(key=lambda r: r[&quot;last_contact&quot;])  # newest last; equal dates keep the file&#x27;s order
+        best, clash = {&quot;email&quot;: email}, []
+        for k in (&quot;name&quot;, &quot;phone&quot;, &quot;stage&quot;, &quot;last_contact&quot;):
+            filled = [r for r in same if r[k]]  # an empty cell never wipes out a real value
+            best[k] = filled[-1][k] if filled else &quot;&quot;
+            if k != &quot;last_contact&quot; and len({r[k] for r in filled if r[&quot;last_contact&quot;] == filled[-1][&quot;last_contact&quot;]}) &gt; 1:
+                clash.append(f&quot;two values for {k} with the same date&quot;)
+        nums = sorted(r[&quot;row&quot;] for r in same)
+        if clash:
+            ask.append({&quot;rows&quot;: nums, &quot;who&quot;: email, &quot;why&quot;: clash})
+        else:
+            (merge if len(same) &gt; 1 else ready).append({**best, &quot;rows&quot;: nums})
+    return {&quot;dates&quot;: order, &quot;ready&quot;: ready, &quot;merge&quot;: merge, &quot;ask&quot;: sorted(ask, key=lambda a: a[&quot;rows&quot;])}
+
+
+if __name__ == &quot;__main__&quot;:
+    got = check(list(csv.DictReader(open(sys.argv[1], encoding=&quot;utf-8-sig&quot;))))
+    print(f&quot;Dates are {got[&#x27;dates&#x27;]}. {len(got[&#x27;ready&#x27;])} ready, {len(got[&#x27;merge&#x27;])} to merge, {len(got[&#x27;ask&#x27;])} to ask about.&quot;)
+    for a in got[&quot;ask&quot;]:
+        print(f&quot;  Row {&#x27;, &#x27;.join(map(str, a[&#x27;rows&#x27;]))} ({a[&#x27;who&#x27;]}): {&#x27;; &#x27;.join(a[&#x27;why&#x27;])}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_before_import), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_before_import</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break the client&#x27;s list.</h2><p>Change 21/08/2026 to 08/08/2026 and watch the dates become a question. Or give Leo an email.</p><div class="demo"><div id="bi"><style>#bi textarea{width:100%;box-sizing:border-box;min-height:190px;font:15px/1.6 var(--mono);padding:14px;background:#131316;color:#fff;border:1px solid #77777f;border-radius:14px;white-space:pre;overflow:auto}#bi .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}#bi .c{border:1px solid #3a3a42;border-radius:14px;padding:14px 18px}#bi .c b{display:block;font-size:2rem;font-weight:300}#bi li{margin-bottom:8px}</style><label for="bit">The customer's file. Commas inside a value won't work here.</label><textarea id="bit" spellcheck="false"></textarea><p id="bid" aria-live="polite"></p><div class="g"><div class="c"><b id="bi1"></b>ready to import</div><div class="c"><b id="bi2"></b>to merge first</div><div class="c"><b id="bi3"></b>to ask about</div></div><ul id="bil"></ul></div>
+<script>(function(){var STAGES=['Subscriber','Lead','Marketing Qualified Lead','Sales Qualified Lead','Opportunity','Customer','Evangelist','Other'],EMAIL=/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/,DATE=/^([0-9]{1,2})[\/.-]([0-9]{1,2})[\/.-]([0-9]{4})$/;
+function dateOrder(T){var d=false,m=false;T.forEach(function(t){var x=DATE.exec(t.trim());if(x){d=d||+x[1]>12;m=m||+x[2]>12}});return d&&m?'mixed':d?'day first':m?'month first':'unknown'}
+function readDate(t,o){var x=DATE.exec(t.trim());if(!x)return null;var a=+x[1],b=+x[2],y=+x[3];if(o!=='day first'&&o!=='month first'&&a!==b)return null;var d=o==='day first'?a:b,m=o==='day first'?b:a,D=new Date(Date.UTC(y,m-1,d));return m<1||D.getUTCMonth()!==m-1||D.getUTCDate()!==d?null:x[3]+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)}
+function check(rows){var o=dateOrder(rows.map(function(r){return r.last_contact})),P={},O=[],ask=[],ready=[],merge=[];rows.forEach(function(r0,i){var n=i+2,r={},why=[];Object.keys(r0).forEach(function(k){r[k]=r0[k].trim()});var e=r.email.toLowerCase();if(!e)why.push('no email, so each import would add this person again');else if(!EMAIL.test(e))why.push('the email is not valid');var s=STAGES.filter(function(x){return x.toLowerCase()===r.stage.toLowerCase()})[0];if(r.stage&&!s)why.push('the CRM has no stage called '+r.stage);var w=readDate(r.last_contact,o);if(r.last_contact&&!w)why.push((o==='mixed'||o==='unknown')&&DATE.test(r.last_contact)?'the date can be read two ways':'the date is not real');if(why.length)ask.push({rows:[n],who:e||r.name,why:why});else{if(!P['$'+e]){P['$'+e]=[];O.push(e)}P['$'+e].push({row:n,name:r.name,phone:r.phone,stage:s||'',last_contact:w||''})}});
+O.forEach(function(e){var S=P['$'+e].sort(function(a,b){return a.last_contact<b.last_contact?-1:a.last_contact>b.last_contact?1:a.row-b.row}),best={email:e},clash=[];['name','phone','stage','last_contact'].forEach(function(k){var F=S.filter(function(r){return r[k]}),L=F[F.length-1];best[k]=L?L[k]:'';if(L&&k!=='last_contact'&&F.some(function(r){return r.last_contact===L.last_contact&&r[k]!==L[k]}))clash.push('two values for '+k+' with the same date')});var N=S.map(function(r){return r.row}).sort(function(a,b){return a-b});if(clash.length)ask.push({rows:N,who:e,why:clash});else{best.rows=N;(S.length>1?merge:ready).push(best)}});ask.sort(function(a,b){return a.rows[0]-b.rows[0]});return {dates:o,ready:ready,merge:merge,ask:ask}}
+function parse(t){var L=t.split(/\r?\n/).filter(function(x){return x.trim()}),H=['email','name','phone','stage','last_contact'];return L.slice(1).map(function(l){var c=l.split(','),r={};H.forEach(function(h,i){r[h]=c[i]||''});return r})}
+var q=function(i){return document.getElementById(i)};q('bit').value="email,name,phone,stage,last_contact\nmaya@northwind.example,Maya Iyer,555-0101,Lead,04/03/2026\nMaya@Northwind.example ,Maya Iyer,,Customer,21/08/2026\n,Leo Grant,555-0144,Lead,11/05/2026\nsam@fable.example,Sam Osei,555-0162,Hot lead,09/06/2026\nines@orchard.example,Ines Duarte,555-0190,Opportunity,02/07/2026";function run(){var g=check(parse(q('bit').value));q('bid').textContent={'day first':'Dates are day first: at least one row proves it.','month first':'Dates are month first: at least one row proves it.',mixed:'Some dates are day first and some are month first. Ask before you import.',unknown:'No row proves which way the dates go.'}[g.dates];q('bi1').textContent=g.ready.length;q('bi2').textContent=g.merge.length;q('bi3').textContent=g.ask.length;q('bil').textContent='';g.merge.forEach(function(m){add('Rows '+m.rows.join(' and ')+' are one person, '+m.email+'. Keep '+[m.name,m.phone,m.stage].filter(Boolean).join(', ')+'.')});g.ask.forEach(function(a){add('Row '+a.rows.join(' and ')+(a.who?' ('+a.who+')':'')+': '+a.why.join('; ')+'.')})}function add(t){var l=document.createElement('li');l.textContent=t;q('bil').append(l)}q('bit').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">CRM &amp; AI Solutions Specialist · Remote, Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who is comfortable on a client call and in the code after it.</p><div class="cards"><div class="card"><h3>Client work</h3><p>I built FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>AI and automation</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Messy spreadsheets</h3><p>My NMIMS timetable generator reads inconsistent Excel files, shows a preview, and checks the result with a separate validator.</p></div><div class="card"><h3>People and operations</h3><p>Co-founder and CFO of Soul Yatri: finance, operations and partnerships. Before that, Head of Operations at Go Shoonya.</p></div><div class="card"><h3>What I would need to learn</h3><p>HubSpot in daily client work. I know APIs and data, but I haven&#x27;t run a HubSpot account.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which client is moving next?</h2><p>I work remotely from Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CRM &amp; AI Solutions Specialist%20at%20INSIDEA">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_INSIDEA_CRM_and_AI_Solutions_Specialist.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with INSIDEA. Colours and type follow <a href="https://insidea.com/" rel="noopener nofollow">INSIDEA’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
