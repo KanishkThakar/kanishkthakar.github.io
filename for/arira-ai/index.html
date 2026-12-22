@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A ledger that counts AI savings once, with proof, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Two agents can find the same rupee. Your client should pay for it once. The fix, and a working demo for the AI Engineer, Tech (AIE-T-2026) role at Arira AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Two agents can find the same rupee. Your client should pay for it once.">
+<meta property="og:description" content="Two agents can find the same rupee. Your client should pay for it once. The fix, and a working demo for the AI Engineer, Tech (AIE-T-2026) role at Arira AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#F3F4F7;--text:#0A1433;--muted:#5B6478;--line:#E3E5EC;--primary:#0A1433;--onPrimary:#ffffff;--accent:#3A5BF0;--radius:12px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/arira-ai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/arira-ai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A ledger that counts AI savings once, with proof, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Two agents can find the same rupee. Your client should pay for it once. The fix, and a working demo for the AI Engineer, Tech (AIE-T-2026) role at Arira AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Arira AI. <a href="https://ariraai.com/implement-ai/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Arira AI</span><span>AI Engineer, Tech (AIE-T-2026) · Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A fixed fee plus a share of the value found. No value, no share.”<cite>— <a href="https://ariraai.com/implement-ai/" rel="noopener nofollow" target="_blank">Your Implement AI page, 23 Dec 2026</a></cite></blockquote>
+<h1>Two agents can find the same rupee. Your client should pay for it once.</h1>
+<p class="lede">You ask for a line on what I would build. This is mine, already built: a ledger that takes every saving your Agentflows claim, counts each rupee once, and gives a reason for everything it leaves out.</p>
+<div class="btns"><a class="btn" href="#demo">Open the ledger</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI Engineer, Tech, Mumbai, 2 to 5 years. Sit with the client&#x27;s teams, learn how work really runs, build with AI tools, and show the value in terms the business cares about.</div><a href="https://ariraai.com/careers/ai-engineer-tech.pdf" rel="noopener nofollow" target="_blank">https://ariraai.com/careers/ai-engineer-tech.pdf</a></li><li><div class="meta">23 Dec 2026 · Two Agentflows, one result</div><div>Your ₹7.5 million overpayments story names both the Vendor Overbilling and the Payables Automation Agentflows. That&#x27;s sensible. It also means the same money could be claimed twice.</div><a href="https://ariraai.com/case-studies/" rel="noopener nofollow" target="_blank">https://ariraai.com/case-studies/</a></li><li><div class="meta">23 Dec 2026 · What the client signs</div><div>A sample Journey Goal says duplicate payments are counted as “Recovered + prevented”. If a payment is first held and later recovered, adding both would count it twice.</div><a href="https://ariraai.com/implement-ai/" rel="noopener nofollow" target="_blank">https://ariraai.com/implement-ai/</a></li><li><div class="meta">23 Dec 2026 · Your site</div><div>Fast and tidy: on a simulated slow phone the main content showed in 0.7 seconds. One small thing: some of the gold text is too pale against its background for people with weak sight.</div><a href="https://ariraai.com" rel="noopener nofollow" target="_blank">https://ariraai.com</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">“How it is counted”, shown to the client.</h2><p>Your page has a column called “How it is counted”. This section lets a client see it work, including what you chose not to charge for. The data is made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>How counting is explained</td><td>two or three words per goal</td><td>each claim, with its proof</td></tr><tr><td>What isn&#x27;t charged</td><td>not shown</td><td>listed, with the reason</td></tr><tr><td>When money goes out again</td><td>not mentioned</td><td>taken off the total</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://ariraai.com/implement-ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">₹18.35 lakh claimed. ₹7.90 lakh counted.</h2><p>In my sample, four of the seven claims don&#x27;t count. Each reason is one a finance head would raise, so it&#x27;s better that you raise it first.</p><div class="tablewrap"><table><thead><tr><th scope="col">Claim</th><th scope="col">Amount</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>A payment is held, then the money comes back</td><td>₹4,20,000 twice</td><td>counted once, as recovered</td></tr><tr><td>₹70,000 of it is paid out again</td><td>minus ₹70,000</td><td>taken off</td></tr><tr><td>Two agents stop the same freight bill</td><td>₹1,80,000 and ₹1,50,000</td><td>the larger one counts</td></tr><tr><td>Overtime saving with no proof</td><td>₹3,10,000</td><td>waits for proof</td></tr><tr><td>Money recovered before the Journey began</td><td>₹95,000</td><td>not yours to charge for</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">value_ledger.py: the same answer whoever runs it.</h2><p>This is plain code, not a model. A number that decides an invoice should never change between two runs. AI fits before it: reading the bills and suggesting which claims belong together.</p><p>Limits: it trusts the vendor name and document number it is given, so “Shree Packaging” and “Shree Pkg” would look like two vendors. The rules should be agreed with the client before the Journey starts.</p><p>The version on this page matches Python on 3,000 random claim lists.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Count the value an AI programme found, so that no rupee is counted twice and every rupee has proof.
+
+  python3 value_ledger.py claims.csv 2026-09-01 2026-12-09     # columns: id, agentflow, kind, vendor, ref, amount, on, proof
+
+kind is recovered (money came back), prevented (a payment was stopped) or reversed (money went out again).
+Claims about the same vendor and the same document are about the same money:
+  - recovered beats prevented; separate recoveries add up only when each has its own proof
+  - of several &quot;prevented&quot; claims, only the largest counts
+  - a reversal takes money off, never below zero
+Every claim left out keeps its reason, so the client can check it.
+&quot;&quot;&quot;
+import csv, re, sys
+from collections import defaultdict
+
+clean = lambda s: re.sub(r&quot;[^a-z0-9]&quot;, &quot;&quot;, s.lower())
+order = lambda c: (-c[&quot;amount&quot;], c[&quot;on&quot;], c[&quot;id&quot;])
+
+
+def ledger(claims, start, end):
+    &quot;&quot;&quot;Returns {&quot;recovered&quot;, &quot;prevented&quot;, &quot;total&quot;, &quot;counted&quot;: {id: amount}, &quot;left_out&quot;: {id: reason}, &quot;by_agentflow&quot;}.&quot;&quot;&quot;
+    out, same, counted, credit = {}, defaultdict(list), {}, defaultdict(int)
+    for c in claims:
+        if c[&quot;kind&quot;] not in (&quot;recovered&quot;, &quot;prevented&quot;, &quot;reversed&quot;) or c[&quot;amount&quot;] &lt;= 0:
+            out[c[&quot;id&quot;]] = &quot;not a valid claim&quot;
+        elif not c[&quot;proof&quot;].strip():
+            out[c[&quot;id&quot;]] = &quot;no proof yet&quot;
+        elif not start &lt;= c[&quot;on&quot;] &lt;= end:
+            out[c[&quot;id&quot;]] = &quot;outside the agreed dates&quot;
+        else:
+            same[clean(c[&quot;vendor&quot;]), clean(c[&quot;ref&quot;])].append(c)
+    totals = {&quot;recovered&quot;: 0, &quot;prevented&quot;: 0}
+    for group in same.values():
+        back, stopped, undone = ([c for c in sorted(group, key=order) if c[&quot;kind&quot;] == k] for k in (&quot;recovered&quot;, &quot;prevented&quot;, &quot;reversed&quot;))
+        keep, proofs = [], set()
+        for c in back or stopped[:1]:
+            if clean(c[&quot;proof&quot;]) in proofs:
+                out[c[&quot;id&quot;]] = f&quot;same proof as {next(k[&#x27;id&#x27;] for k in keep if clean(k[&#x27;proof&#x27;]) == clean(c[&#x27;proof&#x27;]))}&quot;
+            else:
+                proofs.add(clean(c[&quot;proof&quot;])); keep.append(c)
+        for c in stopped if back else stopped[1:]:
+            out[c[&quot;id&quot;]] = f&quot;same money as {keep[0][&#x27;id&#x27;]}&quot;
+        used = set()
+        minus = sum(c[&quot;amount&quot;] for c in undone if clean(c[&quot;proof&quot;]) not in used and not used.add(clean(c[&quot;proof&quot;])))
+        for c in reversed(keep):                                # take a reversal off the smallest claims first
+            cut = min(minus, c[&quot;amount&quot;]); minus -= cut
+            counted[c[&quot;id&quot;]] = c[&quot;amount&quot;] - cut
+            totals[c[&quot;kind&quot;]] += c[&quot;amount&quot;] - cut; credit[c[&quot;agentflow&quot;]] += c[&quot;amount&quot;] - cut
+    return {**totals, &quot;total&quot;: sum(totals.values()), &quot;counted&quot;: counted, &quot;left_out&quot;: out, &quot;by_agentflow&quot;: dict(credit)}
+
+
+if __name__ == &quot;__main__&quot;:
+    rows = [{**r, &quot;amount&quot;: int(r[&quot;amount&quot;])} for r in csv.DictReader(open(sys.argv[1]))]
+    r = ledger(rows, *sys.argv[2:4])
+    print(f&quot;Claimed {sum(c[&#x27;amount&#x27;] for c in rows if c[&#x27;kind&#x27;] != &#x27;reversed&#x27;):,}. Counted {r[&#x27;total&#x27;]:,}: {r[&#x27;recovered&#x27;]:,} recovered, {r[&#x27;prevented&#x27;]:,} prevented.&quot;)
+    for k, why in r[&quot;left_out&quot;].items():
+        print(f&quot;  {k} left out: {why}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_value_ledger), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_value_ledger</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Take a claim out and watch the fee.</h2><p>Untick C1 and the held payment C2 starts to count. The 10% share is only an example.</p><div class="demo"><div id="ar"><style>#ar label.c{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}#ar label.c input{width:20px;height:20px;margin-top:2px}#ar label.c small{grid-column:2/-1;color:var(--muted);font-size:14px}#ar .t{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}#ar .t b{display:block;font-size:1.5em}@media(max-width:520px){#ar label.c{grid-template-columns:22px minmax(0,1fr)}#ar label.c span+span{grid-column:2}}</style><div id="arl"></div><div class="t" aria-live="polite"><div>Claimed<b id="ar1"></b></div><div>Counted<b id="ar2"></b></div><div>Fee at <span id="arp"></span><b id="ar3"></b></div></div><label for="ars">Share of the value</label><br><input id="ars" type="range" min="0" max="30" value="10" style="width:min(320px,100%)"></div>
+<script>(function(){function clean(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'')}
+function ledger(C,start,end){var out={},same={},counted={},credit={},t={recovered:0,prevented:0},K=['recovered','prevented','reversed'];C.forEach(function(c){if(K.indexOf(c.kind)<0||!(c.amount>0))out[c.id]='not a valid claim';else if(!c.proof.trim())out[c.id]='no proof yet';else if(c.on<start||c.on>end)out[c.id]='outside the agreed dates';else{var k=clean(c.vendor)+'|'+clean(c.ref);(same[k]=same[k]||[]).push(c)}});Object.keys(same).forEach(function(k){var g=same[k].slice().sort(function(a,b){return b.amount-a.amount||(a.on<b.on?-1:a.on>b.on?1:0)||(a.id<b.id?-1:a.id>b.id?1:0)}),f=function(x){return g.filter(function(c){return c.kind===x})},back=f('recovered'),stop=f('prevented'),keep=[],used={},minus=0;(back.length?back:stop.slice(0,1)).forEach(function(c){var d=keep.find(function(y){return clean(y.proof)===clean(c.proof)});if(d)out[c.id]='same proof as '+d.id;else keep.push(c)});(back.length?stop:stop.slice(1)).forEach(function(c){out[c.id]='same money as '+keep[0].id});f('reversed').forEach(function(c){var p='_'+clean(c.proof);if(!used[p]){used[p]=1;minus+=c.amount}});keep.reverse().forEach(function(c){var cut=Math.min(minus,c.amount),v=c.amount-cut;minus-=cut;counted[c.id]=v;t[c.kind]+=v;credit[c.agentflow]=(credit[c.agentflow]||0)+v})});return {recovered:t.recovered,prevented:t.prevented,total:t.recovered+t.prevented,counted:counted,left_out:out,by_agentflow:credit}}
+function rs(n){return '\u20b9'+n.toLocaleString('en-IN')}
+var C=[{"id": "C1", "agentflow": "Vendor Overbilling", "kind": "recovered", "vendor": "Shree Packaging", "ref": "INV-1042", "amount": 420000, "on": "2026-10-14", "proof": "Bank credit 8841"}, {"id": "C2", "agentflow": "Payables Automation", "kind": "prevented", "vendor": "SHREE PACKAGING", "ref": "INV 1042", "amount": 420000, "on": "2026-10-09", "proof": "Payment hold 77"}, {"id": "C3", "agentflow": "Payables Automation", "kind": "prevented", "vendor": "Metro Freight", "ref": "MF/88", "amount": 180000, "on": "2026-10-21", "proof": "Payment hold 81"}, {"id": "C4", "agentflow": "Vendor Overbilling", "kind": "prevented", "vendor": "Metro Freight", "ref": "MF-88", "amount": 150000, "on": "2026-10-22", "proof": "Contract rate note 4"}, {"id": "C5", "agentflow": "GST Reconciliation", "kind": "recovered", "vendor": "GST portal", "ref": "2B-Sep", "amount": 260000, "on": "2026-10-30", "proof": "ITC claim ref 19"}, {"id": "C6", "agentflow": "Attendance Leakage", "kind": "prevented", "vendor": "Payroll", "ref": "OT-Nov", "amount": 310000, "on": "2026-11-28", "proof": ""}, {"id": "C7", "agentflow": "Vendor Overbilling", "kind": "recovered", "vendor": "Apex Tools", "ref": "AT-9", "amount": 95000, "on": "2026-08-12", "proof": "Bank credit 7710"}, {"id": "C8", "agentflow": "Finance team", "kind": "reversed", "vendor": "Shree Packaging", "ref": "INV-1042", "amount": 70000, "on": "2026-11-05", "proof": "Bank debit 9022"}],l=document.getElementById('arl'),q=function(i){return document.getElementById(i)},B=[];C.forEach(function(c){var w=document.createElement('label'),i=document.createElement('input'),a=document.createElement('span'),b=document.createElement('span'),s=document.createElement('small');w.className='c';i.type='checkbox';i.checked=true;i.onchange=run;a.textContent=c.id+' '+c.vendor+', '+c.ref+' ('+c.agentflow+')';b.textContent=(c.kind==='reversed'?'minus ':'')+rs(c.amount);w.append(i,a,b,s);l.append(w);B.push([i,s])});function run(){var on=C.filter(function(c,i){return B[i][0].checked}),r=ledger(on,'2026-09-01','2026-12-09'),n=+q('ars').value;C.forEach(function(c,i){B[i][1].textContent=!B[i][0].checked?'Not in the list.':r.left_out[c.id]?'Left out: '+r.left_out[c.id]+'.':c.kind==='reversed'?'Taken off, because the money went out again.':'Counted '+rs(r.counted[c.id])+', '+c.kind+'.'});q('ar1').textContent=rs(on.reduce(function(s,c){return s+(c.kind==='reversed'?0:c.amount)},0));q('ar2').textContent=rs(r.total);q('arp').textContent=n+'%';q('ar3').textContent=rs(Math.round(r.total*n/100))}q('ars').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer, Tech (AIE-T-2026) · Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I build with AI, and I have sat in finance and operations.</p><div class="cards"><div class="card"><h3>The business side</h3><p>I&#x27;m co-founder and CFO of Soul Yatri, where I lead finance, operations and partnerships. Before that I was Head of Operations at Go Shoonya.</p></div><div class="card"><h3>Agents that wait for approval</h3><p>Human Graph runs voice and browser agents that stop for a person before they act.</p></div><div class="card"><h3>Reading documents</h3><p>NyayaLens uses OCR to read documents and keeps the evidence behind each result.</p></div><div class="card"><h3>Building for clients</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients. I use Claude Code, Cursor and Codex every day.</p></div><div class="card"><h3>What I would need to learn</h3><p>Your clients&#x27; ERPs from the inside, and GST at their scale. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which claim would your client question first?</h2><p>I live in Mumbai and am available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer, Tech (AIE-T-2026)%20at%20Arira AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Arira_AI_AI_Engineer_Tech.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Arira AI. Colours and type follow <a href="https://ariraai.com" rel="noopener nofollow">Arira AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
