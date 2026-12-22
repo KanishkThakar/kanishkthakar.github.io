@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A refund automation that cannot pay twice, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A refund automation has to be safe when the store sends the event twice. The fix, and a working demo for the AI Automation Engineer role at Opvia. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A refund automation has to be safe when the store sends the event twice.">
+<meta property="og:description" content="A refund automation has to be safe when the store sends the event twice. The fix, and a working demo for the AI Automation Engineer role at Opvia. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f0f5fa;--text:#151515;--muted:#51565e;--line:#d3dbe5;--primary:#151515;--onPrimary:#ffffff;--accent:#045cb4;--radius:14px;--display:'DM Sans';--body:'DM Sans';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/opvia/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/opvia/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A refund automation that cannot pay twice, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A refund automation has to be safe when the store sends the event twice. The fix, and a working demo for the AI Automation Engineer role at Opvia. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Opvia</span><span>AI Automation Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“your app might receive the same webhook more than once, for example after a network timeout or a retry”<cite>— <a href="https://shopify.dev/docs/apps/build/webhooks/ignore-duplicates" rel="noopener nofollow" target="_blank">Shopify developer docs, read 22 Dec 2026</a></cite></blockquote>
+<h1>A refund automation has to be safe when the store sends the event twice.</h1>
+<p class="lede">Your AI Automation Engineer will build workflows for a UK consumer brand and own them after launch. The first one to go wrong is usually the one that moves money. I built that piece: it survives repeats, timeouts and half-finished runs, and a person approves anything large.</p>
+<div class="btns"><a class="btn" href="#demo">Break the refund flow</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">Posted 11 Nov 2026 · The role, public copy</div><div>Remote in India with UK overlap. Claude Code, n8n or similar, REST APIs and webhooks, AI agents with human approval, retries, failures, monitoring and cost.</div><a href="https://freehire.me/jobs/ai-automation-engineer-claude-code-n8n-ai-agents-india-opvia-6yvin3a6" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-automation-engineer-claude-code-n8n-ai-agents-india-opvia-6yvin3a6</a></li><li><div class="meta">22 Dec 2026 · Shopify webhook docs</div><div>An app might receive the same webhook more than once. The delivery ID is there so repeats can be ignored.</div><a href="https://shopify.dev/docs/apps/build/webhooks/ignore-duplicates" rel="noopener nofollow" target="_blank">https://shopify.dev/docs/apps/build/webhooks/ignore-duplicates</a></li><li><div class="meta">22 Dec 2026 · Your candidate form</div><div>It asks for name, role, experience, salary, LinkedIn, CV and a message. It has no field for an email address or phone number, so a reply depends on the CV being readable.</div><a href="https://opviahq.com/jobs/" rel="noopener nofollow" target="_blank">https://opviahq.com/jobs/</a></li><li><div class="meta">22 Dec 2026 · Site audit</div><div>8 public pages read, about one request a second, plus 12 of 22 sitemap addresses and 25 links. The homepage links to /industries/, which answers 404, and carries one image of 1,022,648 bytes.</div><a href="https://opviahq.com/" rel="noopener nofollow" target="_blank">https://opviahq.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Your same-time-zone promise, as a planner.</h2><p>Your homepage promises the same time zone. A UK client will want the hours. This shows how much of the UK day a shift in India covers, in winter and in summer, so both sides agree on it before hiring.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>Shared hours shown to a client</td><td>not shown</td><td>for any start time from 9 am to 3 pm</td></tr><tr><td>Clock change in March and October</td><td>not mentioned</td><td>one button</td></tr><tr><td>Size of this part</td><td>part of a 0.9 MB page</td><td>5 KB, no images</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:900px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://opviahq.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four ordinary days that pay a customer twice.</h2><p>None of these is a bug in the store or the payment service. They happen, and a simple workflow treats each one as new.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">A simple script</th><th scope="col">refund_flow.py</th></tr></thead><tbody><tr><td>The store resends the event</td><td>pays again</td><td>skips it</td></tr><tr><td>The payment goes through but the answer is lost</td><td>retries and pays again</td><td>retries with the same key, pays once</td></tr><tr><td>The script stops after paying</td><td>pays again on restart</td><td>pays once</td></tr><tr><td>Someone posts a fake event</td><td>pays it</td><td>rejects the signature</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">refund_flow.py: one key for each refund.</h2><p>Each order line has one key, and the payment service gets that key with every try. A repeated delivery is skipped, a failed call is retried three times and then passed to a person, and anything over the limit waits for approval.</p><p>Python standard library, 8 tests with a stand-in payment service that fails on demand. It relies on the real service honouring the key, which Stripe and others offer. The store here is a dictionary; in use it would be a database table. In n8n, the same check goes before the payment node.</p>
+<pre><code>&quot;&quot;&quot;A refund automation that is safe to run twice.
+
+Stores resend events, services time out, and a script can stop halfway. handle() checks the signature, ignores a
+repeated delivery, asks a person above a limit, retries a failed call and never pays the same refund twice.&quot;&quot;&quot;
+import base64
+import hashlib
+import hmac
+import json
+
+
+def signed(body, header, secret):
+    want = base64.b64encode(hmac.new(secret.encode(), body, hashlib.sha256).digest()).decode()
+    return hmac.compare_digest(want, header or &quot;&quot;)
+
+
+class RefundFlow:
+    def __init__(self, pay, secret, limit=50, tries=3, store=None):
+        &quot;&quot;&quot;pay(key, order, amount) makes the refund. The provider must treat a repeated key as the same refund.&quot;&quot;&quot;
+        self.pay, self.secret, self.limit, self.tries = pay, secret, limit, tries
+        self.store = store if store is not None else {}  # a database table in real use
+
+    def handle(self, headers, body, approved_by=None):
+        if not signed(body, headers.get(&quot;signature&quot;), self.secret):
+            return &quot;rejected: bad signature&quot;
+        e = json.loads(body)
+        delivery, key = &quot;delivery:&quot; + headers[&quot;delivery&quot;], f&quot;refund:{e[&#x27;order&#x27;]}:{e[&#x27;line&#x27;]}&quot;
+        done = self.store.get(key)
+        if done == &quot;paid&quot;:
+            return &quot;skipped: this refund is already paid&quot;
+        if self.store.get(delivery) == &quot;finished&quot; and not approved_by:
+            return &quot;skipped: this delivery was already handled&quot;
+        if e[&quot;amount&quot;] &gt; self.limit and not approved_by:
+            self.store[key], self.store[delivery] = &quot;waiting&quot;, &quot;finished&quot;
+            return &quot;waiting: a person must approve&quot;
+        for attempt in range(1, self.tries + 1):
+            try:
+                self.pay(key, e[&quot;order&quot;], e[&quot;amount&quot;])
+            except ConnectionError:
+                continue
+            self.store[key], self.store[delivery] = &quot;paid&quot;, &quot;finished&quot;
+            return f&quot;paid on try {attempt}&quot;
+        self.store[key] = &quot;stuck&quot;  # not finished, so the next delivery tries again with the same key
+        return &quot;stuck: passed to a person&quot;
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_refund_flow), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_refund_flow</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try to make it pay twice.</h2><p>Send a refund, send it again, then lose the answer. The simple script pays each time.</p><div class="demo"><div id="rf"><p>A store sends refund events. Press the buttons in any order and compare the two bank totals.</p>
+<p style="display:flex;flex-wrap:wrap;gap:.5em"><button type="button" data-e="new">New £30 refund</button><button type="button" data-e="again">Send the last event again</button><button type="button" data-e="lost">£20 refund, answer lost</button><button type="button" data-e="big">New £80 refund</button><button type="button" data-e="ok">Approve what is waiting</button><button type="button" data-e="fake">Forged event</button></p>
+<div style="overflow-x:auto"><table><thead><tr><th></th><th>Refunds owed</th><th>Paid out</th></tr></thead><tbody><tr><td>Simple script</td><td id="rfO1"></td><td id="rfA"></td></tr><tr><td>refund_flow.py</td><td id="rfO2"></td><td id="rfB"></td></tr></tbody></table></div><ol id="rfL" aria-live="polite" reversed></ol></div>
+<script>(function(){
+function Flow(pay,limit,tries){var S={};return {store:S,handle:function(e,by){var d='delivery:'+e.delivery,k='refund:'+e.order+':'+e.line;if(!e.signed)return 'rejected: bad signature';if(S[k]==='paid')return 'skipped: this refund is already paid';if(S[d]==='finished'&&!by)return 'skipped: this delivery was already handled';if(e.amount>limit&&!by){S[k]='waiting';S[d]='finished';return 'waiting: a person must approve'}for(var n=1;n<=tries;n++){try{pay(k,e.order,e.amount)}catch(x){continue}S[k]='paid';S[d]='finished';return 'paid on try '+n}S[k]='stuck';return 'stuck: passed to a person'}}}
+if(typeof module!=='undefined')module.exports={Flow:Flow};if(typeof document==='undefined')return;
+var q=function(i){return document.getElementById(i)},paid={},lose=0,owed=0,naive=0,n=1000,last=null,wait=null,f=Flow(function(k,o,a){if(!(k in paid))paid[k]=a;if(lose){lose--;throw 1}},50,3),m=function(x){return '£'+x};
+function show(){var t=Object.keys(paid).reduce(function(s,k){return s+paid[k]},0);q('rfO1').textContent=q('rfO2').textContent=m(owed);q('rfA').textContent=m(naive)+(naive>owed?', '+m(naive-owed)+' too much':'');q('rfA').style.fontWeight=naive>owed?'700':'';q('rfB').textContent=m(t)+(t<owed?', '+m(owed-t)+' waiting for approval':'')}
+function log(t){var l=document.createElement('li');l.textContent=t;q('rfL').prepend(l);while(q('rfL').children.length>6)q('rfL').lastChild.remove()}
+function send(e,lost){lose=lost?1:0;naive+=e.signed||1?e.amount*(lost?2:1):0;log('Order '+e.order+', £'+e.amount+': '+f.handle(e));lose=0}
+document.querySelectorAll('#rf button').forEach(function(b){b.onclick=function(){var t=b.dataset.e;if(t==='again'){if(!last)return log('Send a refund first.');send(last)}else if(t==='ok'){if(!wait)return log('Nothing is waiting.');log('Order '+wait.order+', approved: '+f.handle(wait,'ops'));wait=null}else{n++;var a={new:30,lost:20,big:80,fake:500}[t],e={delivery:'d'+n,order:n,line:1,amount:a,signed:t!=='fake'};if(e.signed){owed+=a;last=e}if(t==='big')wait=e;send(e,t==='lost')}show()}});show()})();</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Automation Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who builds with Claude Code, Cursor and Codex every day.</p><div class="cards"><div class="card"><h3>Agents with approval</h3><p>Human Graph plans with a local LLM and runs steps in Playwright, and an action waits for a person&#x27;s approval.</p></div><div class="card"><h3>AI output that gets checked</h3><p>At Taiuo Tech I built FastAPI and Next.js workflows for US clients, with checks on the structure of every model response.</p></div><div class="card"><h3>Documents</h3><p>NyayaLens reads packages with OCR and keeps the evidence, so a person can review each result.</p></div><div class="card"><h3>Business teams</h3><p>I was Head of Operations at Go Shoonya and am co-founder and CFO of Soul Yatri, so finance and operations are work I have done myself.</p></div><div class="card"><h3>What I would need to learn</h3><p>n8n. I build automations in Python and TypeScript, and I would move them into n8n where your team wants to see the flow. My bachelor&#x27;s degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Have a workflow that broke last month?</h2><p>I&#x27;ll rebuild that one first. Remote from Mumbai, with UK overlap, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Automation Engineer%20at%20Opvia">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Opvia_AI_Automation_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Opvia. Colours and type follow <a href="https://opviahq.com/" rel="noopener nofollow">Opvia’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
