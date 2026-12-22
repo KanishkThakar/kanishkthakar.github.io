@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoiceBit: the sample calls ask visitors to log in · a job sample by Kanishk Thakar</title>
+<meta name="description" content="All six sample calls open a login page. The fix, and a working demo for the Software Engineer, Full-Stack role at VoiceBit. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="All six sample calls open a login page.">
+<meta property="og:description" content="All six sample calls open a login page. The fix, and a working demo for the Software Engineer, Full-Stack role at VoiceBit. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f9f5f0;--text:#1a1d29;--muted:#4d5262;--line:#e2dbd2;--primary:#9b1b1e;--onPrimary:#ffffff;--accent:#9b1b1e;--radius:12px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/voicebit/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/voicebit/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VoiceBit: the sample calls ask visitors to log in · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="All six sample calls open a login page. The fix, and a working demo for the Software Engineer, Full-Stack role at VoiceBit. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → VoiceBit</span><span>Software Engineer, Full-Stack · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Listen to real examples of VoiceBit handling calls across different scenarios”<cite>— <a href="https://voicebit.ai/resources/sample-calls" rel="noopener nofollow" target="_blank">VoiceBit Sample Calls page, read 23 Dec 2026</a></cite></blockquote>
+<h1>All six sample calls open a login page.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with VoiceBit. On 23 Dec 2026 I opened each of the six links on your Sample Calls page in a clean browser. Every one went to the dashboard login, so a restaurant owner can’t hear a call. I rebuilt one card so a visitor can follow an order and see the kitchen ticket fill in, using a made-up order and the read-back rules from your own guide.</p>
+<div class="btns"><a class="btn" href="#demo">Step through a call</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Six links, six login pages</div><div>Each sample links to an order in the dashboard. Without an account, all six ended at /login.</div><a href="https://voicebit.ai/resources/sample-calls" rel="noopener nofollow" target="_blank">https://voicebit.ai/resources/sample-calls</a></li><li><div class="meta">23 Dec 2026 · The link is easy to miss</div><div>It is a 14 by 14 pixel arrow with no text or label, so a screen reader can’t say what it opens.</div><a href="https://voicebit.ai/resources/sample-calls" rel="noopener nofollow" target="_blank">https://voicebit.ai/resources/sample-calls</a></li><li><div class="meta">17 Nov 2026 · Your read-back rules</div><div>“Read each half of a half-and-half pie separately.” The code below follows that, and repeats an allergy word for word.</div><a href="https://voicebit.ai/resources/blog/reduce-phone-order-mistakes" rel="noopener nofollow" target="_blank">https://voicebit.ai/resources/blog/reduce-phone-order-mistakes</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The rest of the audit.</h2><p>I read eight pages and checked 25 links and 12 sitemap addresses. None was broken, and there were no script errors.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Sample call links</td><td>Open the login page</td><td>Host the audio on the public page, with a transcript</td></tr><tr><td>Homepage speed</td><td>Main content after 5.2 seconds on a simulated slow phone</td><td>Load the analytics scripts after the page has drawn</td></tr><tr><td>Image sizes</td><td>111 of 118 homepage images have no width and height in the HTML</td><td>Add both, so the page can’t jump while loading</td></tr><tr><td>Alt text</td><td>One homepage image has none</td><td>Describe it, or mark it as decoration</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">ticket.mjs: the ticket and the read-back can’t disagree.</h2><p>Every line of the call becomes a small change, such as “add”, “move this topping” or “allergy”. The ticket and the spoken read-back are both made from the same record. If the caller does not say which half, the code stops and asks for the side.</p><p>It starts after speech has been understood. It does not turn audio into changes, and it is not connected to any POS.</p>
+<pre><code>// A phone order as a list of small changes, so the ticket and the read-back always agree.
+const SIDES = [&#x27;whole&#x27;, &#x27;left&#x27;, &#x27;right&#x27;];
+
+export function apply(ticket, change) {
+  const t = structuredClone(ticket);
+  const item = (id) =&gt; {
+    const found = t.items.find((x) =&gt; x.id === id);
+    if (!found) throw new Error(`No item called ${id}`);
+    return found;
+  };
+  switch (change.do) {
+    case &#x27;add&#x27;:
+      if (t.items.some((x) =&gt; x.id === change.id)) throw new Error(`${change.id} is already on the ticket`);
+      t.items.push({ id: change.id, name: change.name, quantity: change.quantity ?? 1, whole: [], left: [], right: [], notes: [] });
+      break;
+    case &#x27;topping&#x27;: {
+      if (!SIDES.includes(change.side)) throw new Error(`Ask which side: ${change.topping}`);
+      const list = item(change.id)[change.side];
+      if (!list.includes(change.topping)) list.push(change.topping);
+      break;
+    }
+    case &#x27;move&#x27;: {
+      if (!SIDES.includes(change.to)) throw new Error(`Ask which side: ${change.topping}`);
+      const i = item(change.id);
+      if (!SIDES.some((s) =&gt; i[s].includes(change.topping))) throw new Error(`${change.topping} is not on ${i.name}`);
+      for (const s of SIDES) i[s] = i[s].filter((x) =&gt; x !== change.topping);
+      i[change.to].push(change.topping);
+      break;
+    }
+    case &#x27;quantity&#x27;:
+      if (!Number.isInteger(change.quantity) || change.quantity &lt; 1) throw new Error(&#x27;Quantity must be 1 or more&#x27;);
+      item(change.id).quantity = change.quantity;
+      break;
+    case &#x27;note&#x27;: item(change.id).notes.push(change.note); break;
+    case &#x27;remove&#x27;: item(change.id); t.items = t.items.filter((x) =&gt; x.id !== change.id); break;
+    case &#x27;allergy&#x27;: t.allergies.push(change.words); break;
+    case &#x27;pickup&#x27;: t.pickup = change.at; break;
+    default: throw new Error(`Unknown change: ${change.do}`);
+  }
+  return t;
+}
+
+export const empty = () =&gt; ({ items: [], allergies: [], pickup: null });
+export const build = (changes) =&gt; changes.reduce(apply, empty());
+
+const list = (a) =&gt; (a.length &lt; 2 ? a.join(&#x27;&#x27;) : `${a.slice(0, -1).join(&#x27;, &#x27;)} and ${a.at(-1)}`);
+
+// Reads each half on its own, and repeats an allergy in the caller&#x27;s words.
+export function readBack(t) {
+  const parts = t.items.map((i) =&gt; {
+    const bits = [`${i.quantity} ${i.name}`];
+    if (i.left.length || i.right.length) bits.push(`left half ${list(i.left) || &#x27;plain&#x27;}`, `right half ${list(i.right) || &#x27;plain&#x27;}`);
+    if (i.whole.length) bits.push(`${list(i.whole)} on the whole thing`);
+    return [...bits, ...i.notes].join(&#x27;, &#x27;) + &#x27;.&#x27;;
+  });
+  if (t.allergies.length) parts.push(`The allergy note says: ${t.allergies.join(&#x27;; &#x27;)}.`);
+  if (t.pickup) parts.push(`Pickup at ${t.pickup}.`);
+  return parts.length ? `${parts.join(&#x27; &#x27;)} Is that right?` : &#x27;&#x27;;
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - each half is read on its own
+ok 2 - a whole-pizza topping is not read as a half
+ok 3 - a topping without a side is a question, not a guess
+ok 4 - moving a topping leaves no copy behind
+ok 5 - a topping that was never ordered cannot be moved
+ok 6 - an allergy is repeated word for word
+ok 7 - a correction replaces the quantity
+ok 8 - zero and part quantities are refused
+ok 9 - removing the last item leaves nothing to read back
+ok 10 - earlier tickets are not changed
+ok 11 - unknown items and changes stop the order
+ok 12 - the same topping twice is listed once
+# tests 12
+# pass 12
+# fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node -e &quot;import(&#x27;./ticket.mjs&#x27;).then(m =&gt; console.log(m.readBack(m.build([{ do: &#x27;add&#x27;, id: &#x27;p&#x27;, name: &#x27;large pizza&#x27; }, { do: &#x27;topping&#x27;, id: &#x27;p&#x27;, topping: &#x27;ham&#x27;, side: &#x27;left&#x27; }]))))&quot;
+# 1 large pizza, left half ham, right half plain. Is that right?</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Press “Next line” and watch the ticket. The caller changes their mind about the mushroom halfway through.</p><div class="demo"><div id="vb"><style>#vb button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#vb iframe{width:100%;height:1060px;border:1px solid var(--line);border-radius:10px;background:#f9f5f0}#vbO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="vbA" aria-pressed="false">Page today</button> <button type="button" id="vbB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="vbO" hidden><div><p><strong>Delivery Order with Auto Loyalty</strong><br>Customer places a delivery order and loyalty points are automatically applied.</p><p>Next to the title is a 14-pixel arrow. On 23 Dec 2026 it opened the VoiceBit login page.</p></div></div>
+<div id="vbN"><iframe src="rebuild/" title="Rebuilt sample call, unofficial concept"></iframe></div><p id="vbT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('vbO').hidden=n;q('vbN').hidden=!n;q('vbA').setAttribute('aria-pressed',!n);q('vbB').setAttribute('aria-pressed',n);q('vbT').textContent=n?'Rebuilt: a visitor can follow the call and the ticket without an account.':'Today: the card describes the call, and the link asks for a password.'}q('vbA').addEventListener('click',function(){show(false)});q('vbB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer, Full-Stack · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to what VoiceBit does.</p><div class="cards"><div class="card"><h3>Voice, end to end</h3><p>Soul Yatri Voice: an on-device speech-to-speech prototype in English, Hindi and Gujarati, with interruption handling and turn detection.</p></div><div class="card"><h3>Full-stack client work</h3><p>At Taiuo Tech I built product flows with React, Next.js, Expo and FastAPI for clients in the US.</p></div><div class="card"><h3>Agents with approvals</h3><p>Human Graph: voice agents that act in a browser through Playwright, with a person approving steps.</p></div><div class="card"><h3>What I have not done</h3><p>I have not run a live phone line or a POS integration yet. My voice systems are prototypes, and this would be the step up I want.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want the sample calls open to everyone?</h2><p>I can start with that page, then work across the product. Full-time, contract or a paid trial, remote from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer, Full-Stack%20at%20VoiceBit">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_VoiceBit_Full_Stack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with VoiceBit. Colours and type follow <a href="https://voicebit.ai" rel="noopener nofollow">VoiceBit’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Sample call, a concept for VoiceBit</title><meta name="description" content="A sample phone order a visitor can follow without signing in, with the kitchen ticket beside it.">
+<meta property="og:title" content="Sample call, a concept for VoiceBit"><meta property="og:description" content="A sample phone order a visitor can follow without signing in, with the kitchen ticket beside it."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f9f5f0;color:#1a1d29;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#1a1d29;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:980px;margin:0 auto;padding:36px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;color:#4d5262;max-width:60ch}
+.g{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:start}section{background:#fff;border:1px solid #e2dbd2;border-radius:14px;padding:22px}h2{font-size:19px;margin:0 0 12px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}ol li{padding:10px 14px;border-radius:12px;background:#f3eee7;max-width:92%}ol li.a{background:#e4edf0;justify-self:end}ol b{display:block;font-size:14px;color:#4d5262}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}button{font:inherit;font-weight:650;padding:11px 18px;border-radius:99px;border:1px solid #9b1b1e;background:#9b1b1e;color:#fff;cursor:pointer}button.s{background:#fff;color:#9b1b1e}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #2f5d68;outline-offset:3px}
+.t{font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;border-top:2px dashed #1a1d29;border-bottom:2px dashed #1a1d29;padding:12px 0;min-height:230px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+@media(max-width:760px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with VoiceBit. The real page is <a href="https://voicebit.ai/resources/sample-calls">Sample Calls</a>. This order is made up.</header>
+<main><h1>A half-and-half order, with a change of mind</h1><p>Step through the call and watch the kitchen ticket. No sign-in needed.</p>
+<div class="g"><section><h2>The call</h2><ol id="c" aria-live="polite"></ol><div class="b"><button type="button" id="n">Next line</button><button type="button" class="s" id="a">Show the whole call</button><button type="button" class="s" id="r">Start again</button></div></section>
+<section><h2>The kitchen ticket</h2><p class="t" id="t"></p></section></div></main>
+<script>(function(){
+// A phone order as a list of small changes, so the ticket and the read-back always agree.
+const SIDES = ['whole', 'left', 'right'];
+
+function apply(ticket, change) {
+  const t = structuredClone(ticket);
+  const item = (id) => {
+    const found = t.items.find((x) => x.id === id);
+    if (!found) throw new Error(`No item called ${id}`);
+    return found;
+  };
+  switch (change.do) {
+    case 'add':
+      if (t.items.some((x) => x.id === change.id)) throw new Error(`${change.id} is already on the ticket`);
+      t.items.push({ id: change.id, name: change.name, quantity: change.quantity ?? 1, whole: [], left: [], right: [], notes: [] });
+      break;
+    case 'topping': {
+      if (!SIDES.includes(change.side)) throw new Error(`Ask which side: ${change.topping}`);
+      const list = item(change.id)[change.side];
+      if (!list.includes(change.topping)) list.push(change.topping);
+      break;
+    }
+    case 'move': {
+      if (!SIDES.includes(change.to)) throw new Error(`Ask which side: ${change.topping}`);
+      const i = item(change.id);
+      if (!SIDES.some((s) => i[s].includes(change.topping))) throw new Error(`${change.topping} is not on ${i.name}`);
+      for (const s of SIDES) i[s] = i[s].filter((x) => x !== change.topping);
+      i[change.to].push(change.topping);
+      break;
+    }
+    case 'quantity':
+      if (!Number.isInteger(change.quantity) || change.quantity < 1) throw new Error('Quantity must be 1 or more');
+      item(change.id).quantity = change.quantity;
+      break;
+    case 'note': item(change.id).notes.push(change.note); break;
+    case 'remove': item(change.id); t.items = t.items.filter((x) => x.id !== change.id); break;
+    case 'allergy': t.allergies.push(change.words); break;
+    case 'pickup': t.pickup = change.at; break;
+    default: throw new Error(`Unknown change: ${change.do}`);
+  }
+  return t;
+}
+
+const empty = () => ({ items: [], allergies: [], pickup: null });
+const build = (changes) => changes.reduce(apply, empty());
+
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+
+// Reads each half on its own, and repeats an allergy in the caller's words.
+function readBack(t) {
+  const parts = t.items.map((i) => {
+    const bits = [`${i.quantity} ${i.name}`];
+    if (i.left.length || i.right.length) bits.push(`left half ${list(i.left) || 'plain'}`, `right half ${list(i.right) || 'plain'}`);
+    if (i.whole.length) bits.push(`${list(i.whole)} on the whole thing`);
+    return [...bits, ...i.notes].join(', ') + '.';
+  });
+  if (t.allergies.length) parts.push(`The allergy note says: ${t.allergies.join('; ')}.`);
+  if (t.pickup) parts.push(`Pickup at ${t.pickup}.`);
+  return parts.length ? `${parts.join(' ')} Is that right?` : '';
+}
+
+var P='p',K='k',C=[['a','Thanks for calling. What can I get you?'],
+['c','A large pizza, half pepperoni and mushroom, half plain.',[{do:'add',id:P,name:'large pizza'},{do:'topping',id:P,topping:'pepperoni',side:'left'},{do:'topping',id:P,topping:'mushroom',side:'left'}]],
+['a','Got it. Anything else on the pizza?'],
+['c','Extra cheese.',[]],
+['a','On one half, or the whole thing?'],
+['c','The whole thing. And put the mushroom on the other side.',[{do:'topping',id:P,topping:'extra cheese',side:'whole'},{do:'move',id:P,topping:'mushroom',to:'right'}]],
+['a','Mushroom moved. Any allergies I should note?'],
+['c','No tree nuts. My son is allergic.',[{do:'allergy',words:'no tree nuts, my son is allergic'}]],
+['a','Noted. Anything else?'],
+['c','Garlic knots, one order. I will pick up at 6:45.',[{do:'add',id:K,name:'order of garlic knots'},{do:'pickup',at:'6:45'}]],
+['a',null]],i=1,q=function(x){return document.getElementById(x)};
+function paper(t){if(!t.items.length)return 'Waiting for the first item.';var o=[];t.items.forEach(function(x){o.push(x.quantity+' x '+x.name.toUpperCase());if(x.left.length||x.right.length){o.push('   LEFT:  '+(x.left.join(', ')||'plain'));o.push('   RIGHT: '+(x.right.join(', ')||'plain'))}if(x.whole.length)o.push('   ALL:   '+x.whole.join(', '))});t.allergies.forEach(function(x){o.push('','ALLERGY: '+x)});if(t.pickup)o.push('','PICKUP '+t.pickup);return o.join('\n')}
+function draw(){var t=build([].concat.apply([],C.slice(0,i).map(function(l){return l[2]||[]})));q('c').replaceChildren.apply(q('c'),C.slice(0,i).map(function(l){var li=document.createElement('li'),b=document.createElement('b');li.className=l[0]==='a'?'a':'';b.textContent=l[0]==='a'?'Phone agent':'Caller';li.append(b,l[1]||readBack(t));return li}));q('t').textContent=paper(t);q('n').disabled=q('a').disabled=i>=C.length}
+q('n').addEventListener('click',function(){i++;draw()});q('a').addEventListener('click',function(){i=C.length;draw()});q('r').addEventListener('click',function(){i=1;draw()});draw()})();</script></body></html>
