@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A vendor-claim check with three honest answers, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A vendor says 94%. Your pilot got 18 of 20 right. That proves nothing yet. The fix, and a working demo for the Forward-Deployed Engineer role at Winsen Labs. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF7F1">
+<meta property="og:title" content="A vendor says 94%. Your pilot got 18 of 20 right. That proves nothing yet.">
+<meta property="og:description" content="A vendor says 94%. Your pilot got 18 of 20 right. That proves nothing yet. The fix, and a working demo for the Forward-Deployed Engineer role at Winsen Labs. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#FAF7F1;--surface:#FFFFFF;--text:#211D17;--muted:#565047;--line:#dcd5c6;--primary:#211D17;--onPrimary:#FAF7F1;--accent:#4f6614;--radius:10px;--display:'Newsreader';--body:'Public Sans';--mono:'IBM Plex Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/winsen-labs/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/winsen-labs/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A vendor-claim check with three honest answers, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A vendor says 94%. Your pilot got 18 of 20 right. That proves nothing yet. The fix, and a working demo for the Forward-Deployed Engineer role at Winsen Labs. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Winsen Labs. <a href="https://winsenlabs.com/consulting" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Winsen Labs</span><span>Forward-Deployed Engineer · Mumbai, hybrid</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Will the vendor&#x27;s accuracy figures be the same on our own customers?”<cite>— <a href="https://winsenlabs.com/consulting" rel="noopener nofollow" target="_blank">Question 3 on your How we work page, 23 Dec 2026</a></cite></blockquote>
+<h1>A vendor says 94%. Your pilot got 18 of 20 right. That proves nothing yet.</h1>
+<p class="lede">18 of 20 fits a true rate anywhere from 70% to 97%. So I built a small check for a bank&#x27;s first week with a new vendor. It says the claim holds, does not hold, or can&#x27;t be judged yet, and how many cases would settle it.</p>
+<div class="btns"><a class="btn" href="#demo">Test a claim</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Mumbai, hybrid, two openings. Build Rho, deploy it inside banks and NBFCs, and build “the evals, guardrails, and audit trails that regulated work demands.”</div><a href="https://winsenlabs.com/careers/forward-deployed-engineer" rel="noopener nofollow" target="_blank">https://winsenlabs.com/careers/forward-deployed-engineer</a></li><li><div class="meta">23 Dec 2026 · What Rho catches</div><div>“A vendor claiming 94% that measures 71% on your customers.” Also results counted before they have had time to mature.</div><a href="https://winsenrho.com/llms.txt" rel="noopener nofollow" target="_blank">https://winsenrho.com/llms.txt</a></li><li><div class="meta">23 Dec 2026 · Your open-source code</div><div>I read parts of OCSO at commit 2700d87. Your roadmap says the 83-scenario evaluation run against a real model is still to come. That&#x27;s work I would enjoy.</div><a href="https://github.com/winsenlabs/ocso/blob/main/ROADMAP.md" rel="noopener nofollow" target="_blank">https://github.com/winsenlabs/ocso/blob/main/ROADMAP.md</a></li><li><div class="meta">23 Dec 2026 · One fix for your site</div><div>Your careers, product, about and How we work pages all name the homepage as their main address. Search engines may then leave those pages out, including this job.</div><a href="https://winsenlabs.com/careers" rel="noopener nofollow" target="_blank">https://winsenlabs.com/careers</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Question 3, answered on the page.</h2><p>Your page asks the question. This section lets a bank see how the answer is reached. Move the vendor&#x27;s claim and watch each language group. The data is made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>What a bank sees</td><td>the question</td><td>the question and a worked example</td></tr><tr><td>Overall result at a 94% claim</td><td>not shown</td><td>holds, or not, with the likely range</td></tr><tr><td>Customers in a small language group</td><td>not shown</td><td>shown on their own</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://winsenlabs.com/consulting" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Three ways a true-looking number misleads.</h2><p>Each of these is a case in the tests.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happened</th><th scope="col">What it looks like</th><th scope="col">What the check says</th></tr></thead><tbody><tr><td>18 right out of 20</td><td>90%, close to the claim</td><td>not enough evidence: about 136 cases would settle it</td></tr><tr><td>97% overall, 82% for Marathi</td><td>the claim holds</td><td>it does not hold for Marathi customers</td></tr><tr><td>Last week&#x27;s decisions counted</td><td>a result for every decision</td><td>too recent to judge: left out and counted</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">vendor_claim.py: holds, does not hold, or not enough evidence.</h2><p>It uses the Wilson range, which behaves well on small samples. I checked it with 9,000 simulated pilots: the range held the true rate about 95 times in 100.</p><p>Limits: it assumes the cases are a fair sample of the bank&#x27;s customers. With many groups, one can fail by chance, so a person should look before anyone acts. What counts as “correct” is the bank&#x27;s decision.</p><p>The page fix is small: let each page name its own address as canonical. In Next.js that is one line per page.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Does a vendor&#x27;s accuracy claim hold on our own customers?
+
+  python3 vendor_claim.py decisions.csv 0.94 --today 2026-12-23 --wait 30
+
+decisions.csv: date, group, correct (1, 0 or empty). &quot;correct&quot; comes from the bank&#x27;s own records, not the vendor&#x27;s report.
+Three answers only: the claim holds, it does not hold, or there is not enough evidence yet.
+Decisions too recent for their outcome to be known are counted and left out, never guessed.
+&quot;&quot;&quot;
+import argparse, csv, math, sys
+from datetime import date, timedelta
+
+Z = 1.959964  # 95% range
+
+
+def likely_range(right, total):
+    &quot;&quot;&quot;Wilson score interval: where the true rate probably lies, given what was seen.&quot;&quot;&quot;
+    if not total:
+        return 0.0, 1.0
+    p, z2 = right / total, Z * Z
+    mid, half = p + z2 / (2 * total), Z * math.sqrt(p * (1 - p) / total + z2 / (4 * total * total))
+    return max(0.0, (mid - half) / (1 + z2 / total)), min(1.0, (mid + half) / (1 + z2 / total))
+
+
+def verdict(right, total, claim):
+    low, high = likely_range(right, total)
+    return &quot;does not hold&quot; if high &lt; claim else &quot;holds&quot; if low &gt;= claim else &quot;not enough evidence&quot;
+
+
+def cases_needed(right, total, claim, most=100_000):
+    &quot;&quot;&quot;Total cases before the answer would be clear, if the rate stays as seen. None if it never would be.&quot;&quot;&quot;
+    if not total or verdict(right, total, claim) != &quot;not enough evidence&quot;:
+        return total or None
+    lo, hi, rate = total, most, right / total
+    if verdict(rate * most, most, claim) == &quot;not enough evidence&quot;:
+        return None
+    while lo &lt; hi:
+        n = (lo + hi) // 2
+        lo, hi = (n + 1, hi) if verdict(rate * n, n, claim) == &quot;not enough evidence&quot; else (lo, n)
+    return lo
+
+
+def review(rows, claim, today, wait):
+    &quot;&quot;&quot;rows: [(date, group, correct)] with correct True, False or None. Returns overall and per-group results.&quot;&quot;&quot;
+    ready = [r for r in rows if r[0] + timedelta(days=wait) &lt;= today and r[2] is not None]
+    early = sum(r[0] + timedelta(days=wait) &gt; today for r in rows)
+    def one(name, part):
+        k, n = sum(bool(r[2]) for r in part), len(part)
+        return {&quot;group&quot;: name, &quot;right&quot;: k, &quot;total&quot;: n, &quot;range&quot;: likely_range(k, n), &quot;verdict&quot;: verdict(k, n, claim), &quot;needed&quot;: cases_needed(k, n, claim)}
+    groups = sorted({r[1] for r in rows})
+    return {&quot;early&quot;: early, &quot;no_record&quot;: len(rows) - len(ready) - early, &quot;all&quot;: one(&quot;All&quot;, ready), &quot;groups&quot;: [one(g, [r for r in ready if r[1] == g]) for g in groups]}
+
+
+if __name__ == &quot;__main__&quot;:
+    a = argparse.ArgumentParser(); a.add_argument(&quot;file&quot;); a.add_argument(&quot;claim&quot;, type=float); a.add_argument(&quot;--today&quot;, type=date.fromisoformat, default=date.today()); a.add_argument(&quot;--wait&quot;, type=int, default=30); a = a.parse_args()
+    rows = [(date.fromisoformat(r[&quot;date&quot;]), r[&quot;group&quot;], {&quot;1&quot;: True, &quot;0&quot;: False}.get(r[&quot;correct&quot;].strip())) for r in csv.DictReader(open(a.file))]
+    r = review(rows, a.claim, a.today, a.wait)
+    print(f&quot;{r[&#x27;early&#x27;]} too recent to judge, {r[&#x27;no_record&#x27;]} with no outcome on record&quot;)
+    for g in [r[&quot;all&quot;], *r[&quot;groups&quot;]]:
+        print(f&quot;{g[&#x27;group&#x27;]}: {g[&#x27;right&#x27;]} of {g[&#x27;total&#x27;]} right, likely {g[&#x27;range&#x27;][0]:.0%} to {g[&#x27;range&#x27;][1]:.0%}. The {a.claim:.0%} claim: {g[&#x27;verdict&#x27;]}&quot; + (f&quot; (about {g[&#x27;needed&#x27;]} cases would settle it)&quot; if g[&quot;verdict&quot;] == &quot;not enough evidence&quot; and g[&quot;needed&quot;] else &quot;&quot;))
+    sys.exit(any(g[&quot;verdict&quot;] == &quot;does not hold&quot; for g in [r[&quot;all&quot;], *r[&quot;groups&quot;]]))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_vendor_claim), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_vendor_claim</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Put in your own vendor&#x27;s number.</h2><p>Pick an example or type a claim and your own counts.</p><div class="demo"><div id="wl"><style>#wl .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:12px 0}#wl input{width:100%;box-sizing:border-box;font:18px var(--body);padding:10px}#wl .b{display:flex;flex-wrap:wrap;gap:8px}</style><div class="b" role="group" aria-label="Examples"><button type="button" data-v="94,20,18">A small pilot</button><button type="button" data-v="94,120,85">120 of your own cases</button><button type="button" data-v="94,1000,972">A claim that holds</button></div><div class="g"><div><label for="wlc">Vendor claims, %</label><input id="wlc" type="number" min="1" max="100" step="0.1" inputmode="decimal"></div><div><label for="wln">Cases you checked</label><input id="wln" type="number" min="0" max="50000" inputmode="numeric"></div><div><label for="wlk">Correct, by your records</label><input id="wlk" type="number" min="0" inputmode="numeric"></div></div><p id="wlo" aria-live="polite" style="font-weight:600;font-size:1.12em"></p></div>
+<script>(function(){var Z=1.959964;function range(k,n){if(!n)return [0,1];var p=k/n,z=Z*Z,m=p+z/(2*n),h=Z*Math.sqrt(p*(1-p)/n+z/(4*n*n));return [Math.max(0,(m-h)/(1+z/n)),Math.min(1,(m+h)/(1+z/n))]}
+function verdict(k,n,c){var r=range(k,n);return r[1]<c?'does not hold':r[0]>=c?'holds':'not enough evidence'}
+function needed(k,n,c){var N='not enough evidence',lo=n,hi=100000,q=k/n;if(!n||verdict(k,n,c)!==N)return n||null;if(verdict(q*hi,hi,c)===N)return null;while(lo<hi){var m=Math.floor((lo+hi)/2);if(verdict(q*m,m,c)===N)lo=m+1;else hi=m}return lo}
+function pc(x){return Math.round(x*100)+'%'}function words(k,n,c){var v=verdict(k,n,c),r=range(k,n),m=needed(k,n,c);return n?(v==='holds'?'The claim holds. ':v==='does not hold'?'The claim does not hold. ':'Not enough evidence yet. ')+'The true rate is likely between '+pc(r[0])+' and '+pc(r[1])+'.'+(v==='not enough evidence'?(m?' About '+m.toLocaleString('en-IN')+' cases would settle it, if the rate stays the same.':' At this rate, more cases may never settle it.'):''):'No cases to judge.'}var q=function(i){return document.getElementById(i)};function run(){var c=parseFloat(q('wlc').value)/100,n=Math.floor(+q('wln').value),k=Math.floor(+q('wlk').value);q('wlo').textContent=!(c>0&&c<=1)?'Enter a claim between 1 and 100.':!(n>=0&&k>=0&&k<=n&&n<=50000)?'Correct cases cannot be more than the cases checked.':words(k,n,c)}['wlc','wln','wlk'].forEach(function(i){q(i).oninput=run});document.querySelectorAll('#wl [data-v]').forEach(function(b){b.onclick=function(){var v=b.dataset.v.split(',');q('wlc').value=v[0];q('wln').value=v[1];q('wlk').value=v[2];run()}});document.querySelector('#wl [data-v]').click()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward-Deployed Engineer · Mumbai, hybrid</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I use Claude Code, Cursor and Codex every day.</p><div class="cards"><div class="card"><h3>Agents that need approval</h3><p>Human Graph runs voice and browser agents that stop for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Evidence behind each answer</h3><p>NyayaLens reads documents with OCR and keeps the evidence for a reviewer. I built it with FastAPI, PaddleOCR and OpenCV.</p></div><div class="card"><h3>Voice</h3><p>I built an on-device speech-to-speech system for English, Hindi and Gujarati, with interruptions and turn-taking.</p></div><div class="card"><h3>Inside other people&#x27;s teams</h3><p>I built FastAPI and Next.js workflows for US clients at Taiuo Tech, ran operations at Go Shoonya, and am co-founder and CFO of Soul Yatri.</p></div><div class="card"><h3>What I would need to learn</h3><p>How a bank&#x27;s core systems work, and lending rules. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which vendor claim would you test first?</h2><p>I live in Mumbai, can work from an office here, and am available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward-Deployed Engineer%20at%20Winsen Labs">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Winsen_Labs_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Winsen Labs. Colours and type follow <a href="https://winsenlabs.com/press" rel="noopener nofollow">Winsen Labs’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
