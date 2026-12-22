@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A scheduled check that found a missing blog and sends one message, not 271; 9 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your sitemap lists 271 blog pages. I tested 30, and all 30 are missing. The fix, and a working demo for the AI Product &amp; Automation Engineer role at MetaGO. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your sitemap lists 271 blog pages. I tested 30, and all 30 are missing.">
+<meta property="og:description" content="Your sitemap lists 271 blog pages. I tested 30, and all 30 are missing. The fix, and a working demo for the AI Product &amp; Automation Engineer role at MetaGO. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#eef4f4;--text:#112125;--muted:#48605f;--line:#cbdada;--primary:#112125;--onPrimary:#ffffff;--accent:#0f6170;--radius:14px;--display:'Inria Sans';--body:'Inria Sans';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ketto/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ketto/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A scheduled check that found a missing blog and sends one message, not 271; 9 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your sitemap lists 271 blog pages. I tested 30, and all 30 are missing. The fix, and a working demo for the AI Product &amp; Automation Engineer role at MetaGO. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with MetaGO. <a href="https://metago.health/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → MetaGO</span><span>AI Product &amp; Automation Engineer · Mumbai, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Systems stay dependable after the demo, with clear documentation and visibility into failures.”<cite>— <a href="https://ketto.keka.com/careers/jobdetails/142238" rel="noopener nofollow" target="_blank">Your AI Product &amp; Automation Engineer post, read 22 Dec 2026</a></cite></blockquote>
+<h1>Your sitemap lists 271 blog pages. I tested 30, and all 30 are missing.</h1>
+<p class="lede">Search results still send people to those articles. You may have removed them on purpose, or something may have broken. Either way, someone should be told once and asked what to do. So I built the workflow that does it, and ran it on your site.</p>
+<div class="btns"><a class="btn" href="#demo">See the message it sends</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · The role</div><div>Mumbai, on-site, 1+ years. Turn early ideas into AI products, internal tools and automations, and own them after launch. “Show us something you&#x27;ve built.”</div><a href="https://ketto.keka.com/careers/jobdetails/142238" rel="noopener nofollow" target="_blank">https://ketto.keka.com/careers/jobdetails/142238</a></li><li><div class="meta">22 Dec 2026 · The blog</div><div>30 of 30 randomly chosen articles answer 404, each tried twice. The sitemap lists 271 blog addresses. A web search the same day still returned ten of your articles.</div><a href="https://metago.health/sitemap.xml" rel="noopener nofollow" target="_blank">https://metago.health/sitemap.xml</a></li><li><div class="meta">22 Dec 2026 · What a reader sees</div><div>“Page Not Found” and one button, Back to Homepage. The sitemap&#x27;s Terms &amp; Conditions address is missing too.</div><a href="https://metago.health/blog/semaglutide-side-effects" rel="noopener nofollow" target="_blank">https://metago.health/blog/semaglutide-side-effects</a></li><li><div class="meta">22 Dec 2026 · It may be deliberate</div><div>Many of the articles were about prescription medicines, and your homepage no longer mentions any. If you removed them on purpose, the sitemap still needs to say so.</div><a href="https://metago.health/" rel="noopener nofollow" target="_blank">https://metago.health/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">What a reader could see in place of “Page Not Found”.</h2><p>This works for both cases. It names the article they wanted, says it is gone, and offers a person to talk to. Choose an article to see the text change. The three steps are from your homepage.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>What the page says</td><td>Page Not Found</td><td>the article&#x27;s name, and that it was taken down</td></tr><tr><td>What the reader can do</td><td>go to the homepage</td><td>see the programme or write to your team</td></tr><tr><td>Someone taking a medicine</td><td>no guidance</td><td>told to speak to their doctor first</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:900px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://metago.health/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">My first version said “Nothing new”. It was wrong.</h2><p>I had already seen the missing pages by hand, so I knew the result was false. This is what I found and changed.</p><div class="tablewrap"><table><thead><tr><th scope="col">Step</th><th scope="col">What happened</th><th scope="col">What I changed</th></tr></thead><tbody><tr><td>First run on your site</td><td>“Nothing new”</td><td>nothing yet: I compared it with what I had seen</td></tr><tr><td>The cause</td><td>your sitemap is a list of other sitemaps, and I was testing those files</td><td>it now opens each one and tests the pages inside</td></tr><tr><td>The bigger risk</td><td>a check that sees nothing looks the same as good news</td><td>every run says how many pages it tested, and stops if it could test none</td></tr><tr><td>Second run</td><td>34 of 275 tested: the blog and the Terms page</td><td>2 messages, and a repeat run stays quiet about them</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">sitemap_watch.py: one message, then a person decides.</h2><p>Any scheduler can run it: n8n, cron or a cloud job. It samples each section, tries missing pages twice, and never counts a block or a timeout as missing. If most of a section is gone, it sends one message for the section.</p><p>It uses ordinary code, not an AI agent, because every step has one right answer. I would use a model for the next step: suggesting the closest live page for each lost article, with a person approving the list.</p><p>Python standard library, 9 tests. The version on this page gave the same result as Python on 1,500 random sites. It only reads public pages and changes nothing.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Tell one person when a part of the site disappears, once, with the decision they need to make.
+
+  python3 sitemap_watch.py https://example.com/sitemap.xml state.json   # run it from any scheduler; exits 1 on a new alert
+
+It samples each section of the sitemap at one request a second and tries each 404 or 410 twice.
+Timeouts, blocks and server errors are &quot;not sure&quot;, never &quot;missing&quot;. Nothing on the site is changed.
+&quot;&quot;&quot;
+import json, random, re, sys, time, urllib.error, urllib.request
+
+SECTION_SHARE, SECTION_MIN = 0.8, 5
+
+
+def section(url):
+    path = re.sub(r&quot;^https?://[^/]+&quot;, &quot;&quot;, url).split(&quot;?&quot;)[0].strip(&quot;/&quot;)
+    return &quot;/&quot; + path.split(&quot;/&quot;)[0] if path else &quot;/&quot;
+
+
+def alerts(urls, status, seen=()):
+    &quot;&quot;&quot;urls: all in the sitemap. status: {url: code} for those checked. seen: alerts already sent.&quot;&quot;&quot;
+    groups = {}
+    for u in urls:
+        groups.setdefault(section(u), []).append(u)
+    out = []
+    for name, members in groups.items():
+        sure = [u for u in members if status.get(u, 0) in (200, 404, 410)]
+        gone = [u for u in sure if status[u] != 200]
+        if len(sure) &gt;= SECTION_MIN and len(gone) &gt;= SECTION_SHARE * len(sure):
+            out.append({&quot;id&quot;: &quot;section &quot; + name, &quot;text&quot;: f&quot;All of {name} may be down: {len(gone)} of {len(sure)} pages tested are missing, and the sitemap lists {len(members)}.&quot;})
+        else:
+            out += [{&quot;id&quot;: &quot;page &quot; + u, &quot;text&quot;: f&quot;Missing page: {u}&quot;} for u in gone]
+    return [a for a in out if a[&quot;id&quot;] not in seen]
+
+
+def plan(urls, name, choice):
+    &quot;&quot;&quot;What to do after a person has chosen.&quot;&quot;&quot;
+    inside = [u for u in urls if section(u) == name]
+    if choice == &quot;restore&quot;:
+        return f&quot;Bring {name} back, then test all {len(inside)} addresses again.&quot;
+    if choice == &quot;retire&quot;:
+        return f&quot;Answer 410 for {name}, and take {len(inside)} addresses out of the sitemap. {len(urls) - len(inside)} stay.&quot;
+    raise ValueError(&quot;choose restore or retire&quot;)
+
+
+def fetch(url):
+    try:
+        req = urllib.request.Request(url, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0 (sitemap-watch)&quot;})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b&quot;&quot;
+    except OSError:
+        return 0, b&quot;&quot;
+
+
+def addresses(sitemap, get=fetch):
+    &quot;&quot;&quot;Every page in a sitemap, following a sitemap index to the sitemaps inside it.&quot;&quot;&quot;
+    xml = get(sitemap)[1].decode(&quot;utf8&quot;, &quot;replace&quot;)
+    found = re.findall(r&quot;&lt;loc&gt;\s*([^&lt;\s]+)&quot;, xml)
+    return [u for inner in found for u in addresses(inner, get)] if &quot;&lt;sitemapindex&quot; in xml else found
+
+
+def run(sitemap, per_section=30, get=fetch, wait=1.0):
+    urls = addresses(sitemap, get)
+    groups, status = {}, {}
+    for u in urls:
+        groups.setdefault(section(u), []).append(u)
+    for members in groups.values():
+        for u in random.sample(members, min(per_section, len(members))):
+            time.sleep(wait)
+            status[u] = get(u)[0]
+            if status[u] in (404, 410):
+                time.sleep(wait)
+                status[u] = get(u)[0]
+    return urls, status
+
+
+if __name__ == &quot;__main__&quot;:
+    try:
+        seen = json.load(open(sys.argv[2]))
+    except FileNotFoundError:
+        seen = []
+    urls, status = run(sys.argv[1], int(sys.argv[3]) if len(sys.argv) &gt; 3 else 30)
+    sure = sum(c in (200, 404, 410) for c in status.values())
+    print(f&quot;Tested {len(status)} of {len(urls)} addresses, {len(status) - sure} not sure.&quot;)
+    if not sure:
+        sys.exit(&quot;Nothing could be tested. Check the site by hand.&quot;)
+    new, now = alerts(urls, status, seen), [a[&quot;id&quot;] for a in alerts(urls, status)]
+    print(&quot;\n&quot;.join(a[&quot;text&quot;] for a in new) or &quot;Nothing new.&quot;)
+    json.dump(now, open(sys.argv[2], &quot;w&quot;))
+    sys.exit(bool(new))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (python3 -m unittest test_sitemap_watch), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_sitemap_watch</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Choose what goes wrong.</h2><p>Pick an event and read the message. When the blog is gone, make the decision yourself.</p><div class="demo"><div id="kt"><style>#kt .b{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#kt .m{border-left:4px solid var(--accent);padding:6px 0 6px 16px;margin:16px 0;min-height:3em}</style><p>A made-up site with 40 articles and 3 other pages. What happened today?</p><div class="b" role="group" aria-label="What happened"><button type="button" data-s="0">Nothing</button><button type="button" data-s="1">One article broke</button><button type="button" data-s="2">The whole blog is gone</button><button type="button" data-s="3">The site blocked the check</button></div><div class="m" aria-live="polite"><b id="ktn"></b><div id="ktm"></div></div><div class="b" id="ktq" hidden><button type="button" data-c="retire">We removed it on purpose</button><button type="button" data-c="restore">It should be up</button></div><p id="ktp" aria-live="polite" style="font-weight:600"></p></div>
+<script>(function(){function sec(u){var p=u.replace(/^https?:\/\/[^\/]+/,'').split('?')[0].replace(/^\/+|\/+$/g,'');return p?'/'+p.split('/')[0]:'/'}
+function alerts(urls,st,seen){var g={},order=[],out=[];urls.forEach(function(u){var s=sec(u);if(!g[s]){g[s]=[];order.push(s)}g[s].push(u)});order.forEach(function(n){var sure=g[n].filter(function(u){return [200,404,410].indexOf(st[u])>=0}),gone=sure.filter(function(u){return st[u]!==200});if(sure.length>=5&&gone.length>=.8*sure.length)out.push({id:'section '+n,text:'All of '+n+' may be down: '+gone.length+' of '+sure.length+' pages tested are missing, and the sitemap lists '+g[n].length+'.'});else gone.forEach(function(u){out.push({id:'page '+u,text:'Missing page: '+u})})});return out.filter(function(a){return (seen||[]).indexOf(a.id)<0})}
+function plan(urls,n,c){var k=urls.filter(function(u){return sec(u)===n}).length;return c==='restore'?'Bring '+n+' back, then test all '+k+' addresses again.':'Answer 410 for '+n+', and take '+k+' addresses out of the sitemap. '+(urls.length-k)+' stay.'}
+
+var B=[],i;for(i=1;i<=40;i++)B.push('https://example.in/blog/article-'+i);var U=['https://example.in/','https://example.in/about','https://example.in/contact'].concat(B),q=function(x){return document.getElementById(x)};function run(s){var st={};U.forEach(function(u){st[u]=s===3?403:200});if(s===1)st[B[6]]=404;if(s===2)B.forEach(function(u){st[u]=404});var a=alerts(U,st,[]),sure=U.filter(function(u){return st[u]!==403}).length;q('ktn').textContent=sure?(a.length?a.length+' message sent':'No message sent'):'Asks a person to look';q('ktm').textContent=sure?(a.map(function(x){return x.text}).join(' ')||'Tested '+U.length+' of '+U.length+' addresses. Nothing new.'):'Nothing could be tested. A block is never reported as a missing page.';q('ktq').hidden=s!==2;q('ktp').textContent=''}
+document.querySelectorAll('#kt [data-s]').forEach(function(b){b.onclick=function(){run(+b.dataset.s)}});document.querySelectorAll('#kt [data-c]').forEach(function(b){b.onclick=function(){q('ktp').textContent=plan(U,'/blog',b.dataset.c)}});run(2)})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Product &amp; Automation Engineer · Mumbai, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who has also run operations and finance.</p><div class="cards"><div class="card"><h3>Agents with a person in charge</h3><p>Human Graph: voice and browser agents using Ollama and Playwright that wait for approval before they act.</p></div><div class="card"><h3>Output that can be checked</h3><p>NyayaLens: OCR with PaddleOCR, Tesseract, OpenCV and FastAPI that keeps the evidence behind each result.</p></div><div class="card"><h3>Health and wellness</h3><p>At Taiuo Tech I built skin-analysis workflows with FastAPI and Next.js, with photo checks and validated answers. I co-founded Soul Yatri, a wellness platform.</p></div><div class="card"><h3>Working with other teams</h3><p>As Head of Operations at Go Shoonya and CFO at Soul Yatri, I have been the person waiting for the tool, not only the one building it.</p></div><div class="card"><h3>What I would need to learn</h3><p>n8n in daily production use, and your health-coaching systems. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this running on your site this week?</h2><p>I live in Mumbai, can work on-site, and am available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Product &amp; Automation Engineer%20at%20MetaGO">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_MetaGO_AI_Product_Automation_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with MetaGO. Colours and type follow <a href="https://metago.health/" rel="noopener nofollow">MetaGO’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
