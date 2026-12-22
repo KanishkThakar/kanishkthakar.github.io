@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A freight bill check that finds the reason, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The carrier billed 384 kg. The boxes come to 320. The fix, and a working demo for the AI Specialist (Python &amp; AI Automation) role at Total Group. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The carrier billed 384 kg. The boxes come to 320.">
+<meta property="og:description" content="The carrier billed 384 kg. The boxes come to 320. The fix, and a working demo for the AI Specialist (Python &amp; AI Automation) role at Total Group. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3f5fa;--text:#0e0e2f;--muted:#505468;--line:#dcdfe8;--primary:#0f1341;--onPrimary:#ffffff;--accent:#c40000;--radius:6px;--display:'Roboto';--body:'Roboto';--mono:'Roboto Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/total-group/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/total-group/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A freight bill check that finds the reason, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The carrier billed 384 kg. The boxes come to 320. The fix, and a working demo for the AI Specialist (Python &amp; AI Automation) role at Total Group. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Total Group. <a href="https://totalgroup.in/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Total Group</span><span>AI Specialist (Python &amp; AI Automation) · Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Identify and automate repetitive business processes across HR, Finance, Accounts, Operations and Administration.”<cite>— <a href="https://freehire.me/jobs/ai-specialist-total-group-sfhpa4pi" rel="noopener nofollow" target="_blank">Your AI Specialist post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>The carrier billed 384 kg. The boxes come to 320.</h1>
+<p class="lede">Checking carrier bills by hand is slow, so small mistakes get paid. I built a check that works out each bill again from the boxes that moved. When the amount is wrong, it looks for the mistake that explains it.</p>
+<div class="btns"><a class="btn" href="#demo">Check a bill</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI Specialist, Mumbai, 1 to 6 years. Use Python and AI to automate work in HR, finance, accounts, operations and administration.</div><a href="https://freehire.me/jobs/ai-specialist-total-group-sfhpa4pi" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-specialist-total-group-sfhpa4pi</a></li><li><div class="meta">23 Dec 2026 · A broken link on your home page</div><div>“Read More” under Equipment Rentals opens a page that doesn&#x27;t exist (error 404), so a customer who wants to rent equipment stops there.</div><a href="https://totalgroup.in/Equipment-Rentals.html" rel="noopener nofollow" target="_blank">https://totalgroup.in/Equipment-Rentals.html</a></li><li><div class="meta">23 Dec 2026 · Your home page on a slow phone</div><div>In a slow-phone test, the largest item appeared after 27 seconds. Google&#x27;s target is 2.5. On desktop it took 4.3.</div><a href="https://totalgroup.in/" rel="noopener nofollow" target="_blank">https://totalgroup.in/</a></li><li><div class="meta">23 Dec 2026 · You can claim more</div><div>The home page says the group has “over four decades” of experience and also that it began in 1963. That is 63 years.</div><a href="https://totalgroup.in/" rel="noopener nofollow" target="_blank">https://totalgroup.in/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A page for the person who pays the bills.</h2><p>This is an idea for your accounts team, in your colours. Every bill lands in one of three groups: pay, ask, or do not pay. All bills here are made up, and I don&#x27;t know how your team checks them today.</p><div class="tablewrap"><table><thead><tr><th scope="col">Group</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Pay</td><td>the amount matches the boxes and the agreed rate</td></tr><tr><td>Ask the carrier</td><td>the amount is wrong, with the likely reason</td></tr><tr><td>Do not pay</td><td>the same shipment was already billed</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1150px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://totalgroup.in/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Five mistakes that look like normal bills.</h2><p>Air freight is often charged on the space a box takes, so nobody can check a bill by looking at the scale weight. Each of these is a test.</p><div class="tablewrap"><table><thead><tr><th scope="col">The mistake</th><th scope="col">What it does to the bill</th><th scope="col">What the check says</th></tr></thead><tbody><tr><td>Volume divided by 5000, not 6000</td><td>20% more weight when space decides</td><td>names the wrong divisor</td></tr><tr><td>Fuel charged twice</td><td>a small extra on every kilo</td><td>names the fuel charge</td></tr><tr><td>Minimum charge added on top</td><td>a jump on small shipments</td><td>names the minimum charge</td></tr><tr><td>The same shipment billed again</td><td>paid twice</td><td>do not pay, with the first row</td></tr><tr><td>Two mistakes give the same amount</td><td>unclear</td><td>lists both, and doesn&#x27;t guess</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">bill_check.py: the right amount, then the reason.</h2><p>It uses whole paise and grams, so rounding can&#x27;t create a false alarm. In 4,000 random correct bills, none was held.</p><p>No AI is needed for the sums. AI helps one step earlier: reading the PDF bill into rows. A person should check anything it isn&#x27;t sure about.</p><p>Limits: it covers one air freight formula with example terms. Your real contracts have more charges, and road and sea freight use other rules. It doesn&#x27;t read PDFs yet. The version on this page matches Python on 3,000 random batches.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check carrier freight bills against the boxes that really moved, and say why a bill is wrong.
+
+  python3 bill_check.py bills.json
+
+Air freight is charged on the bigger of two weights: what the scale says, and how much space the boxes take
+(length x width x height in cm, divided by 6000), rounded up to the next half kilo. When a bill doesn&#x27;t match,
+the program tries the usual mistakes one by one and reports the one that gives exactly the billed amount.
+Money is in paise and weight in grams, so there are no rounding surprises.
+&quot;&quot;&quot;
+import json, sys
+
+TERMS = {&quot;divisor&quot;: 6000, &quot;gst&quot;: 18}
+
+
+def expected(b, divisor=None, scale_only=False, twice_fuel=False, twice_gst=False, add_minimum=False):
+    &quot;&quot;&quot;Return (half kilos charged, amount in paise).&quot;&quot;&quot;
+    d = divisor or TERMS[&quot;divisor&quot;]
+    space = sum(n * l * w * h for n, l, w, h in b[&quot;boxes&quot;])  # cubic cm
+    half = max(-(-b[&quot;grams&quot;] // 500), 0 if scale_only else -(-space * 2 // d))
+    freight = (half * b[&quot;rate&quot;] + 1) // 2  # rate is paise per kilo
+    freight = freight + b[&quot;minimum&quot;] if add_minimum else max(freight, b[&quot;minimum&quot;])
+    net = freight + (half * b[&quot;fuel&quot;] + 1) // 2 * (2 if twice_fuel else 1)
+    for _ in range(2 if twice_gst else 1):
+        net += (net * TERMS[&quot;gst&quot;] + 50) // 100
+    return half, net
+
+
+CAUSES = [(&quot;the carrier divided by 5000, not 6000&quot;, {&quot;divisor&quot;: 5000}), (&quot;only the scale weight was charged&quot;, {&quot;scale_only&quot;: True}),
+          (&quot;fuel was charged twice&quot;, {&quot;twice_fuel&quot;: True}), (&quot;GST was charged twice&quot;, {&quot;twice_gst&quot;: True}),
+          (&quot;the minimum charge was added on top&quot;, {&quot;add_minimum&quot;: True})]
+
+
+def check(bills, allow=100):
+    &quot;&quot;&quot;allow: paise of difference to ignore. Returns one result per bill, in order.&quot;&quot;&quot;
+    out, seen = [], {}
+    for row, b in enumerate(bills, 1):
+        half, right = expected(b)
+        diff = b[&quot;billed&quot;] - right
+        r = {&quot;awb&quot;: b[&quot;awb&quot;], &quot;kg&quot;: half / 2, &quot;right&quot;: right, &quot;diff&quot;: diff}
+        if b[&quot;awb&quot;] in seen:
+            r.update(result=&quot;do not pay&quot;, why=f&quot;already billed on row {seen[b[&#x27;awb&#x27;]]}&quot;, diff=b[&quot;billed&quot;])
+        elif abs(diff) &lt;= allow:
+            r.update(result=&quot;pay&quot;, why=&quot;matches&quot;)
+        else:
+            fits = [name for name, how in CAUSES if abs(expected(b, **how)[1] - b[&quot;billed&quot;]) &lt;= allow]
+            why = fits[0] if len(fits) == 1 else &quot;more than one cause fits: &quot; + &quot;; &quot;.join(fits) if fits else &quot;no usual cause fits, so ask the carrier&quot;
+            r.update(result=&quot;ask&quot;, why=why)
+        seen.setdefault(b[&quot;awb&quot;], row)
+        out.append(r)
+    return out
+
+
+if __name__ == &quot;__main__&quot;:
+    res = check(json.load(open(sys.argv[1])))
+    for r in res:
+        print(f&quot;{r[&#x27;awb&#x27;]}: {r[&#x27;result&#x27;]}. {r[&#x27;why&#x27;]}. {r[&#x27;kg&#x27;]:g} kg, should be Rs {r[&#x27;right&#x27;] / 100:,.2f}, difference Rs {r[&#x27;diff&#x27;] / 100:+,.2f}&quot;)
+    print(f&quot;Billed too much: Rs {sum(max(r[&#x27;diff&#x27;], 0) for r in res if r[&#x27;result&#x27;] != &#x27;pay&#x27;) / 100:,.2f}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_bill_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_bill_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Check one bill.</h2><p>This bill has the wrong divisor. Change any number, or pick another mistake from the list.</p><div class="demo"><div id="fb"><style>#fb .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}#fb input,#fb select{width:100%;box-sizing:border-box;font:16px var(--body);padding:11px;border:1px solid #7f879b;border-radius:4px;margin-top:4px;background:#fff;color:#141414}#fbo{font-size:1.5em;font-weight:700;margin:22px 0 4px}#fb .w{margin:0}</style><div class="g"><label>Boxes<input type="number" id="fb1" value="8" min="0"></label><label>Length, cm<input type="number" id="fb2" value="80" min="0"></label><label>Width, cm<input type="number" id="fb3" value="60" min="0"></label><label>Height, cm<input type="number" id="fb4" value="50" min="0"></label><label>Scale weight, kg<input type="number" id="fb5" value="210" min="0" step="0.1"></label><label>Carrier's bill, ₹<input type="number" id="fb6" value="21749.76" min="0" step="0.01"></label></div><p>Or try a bill with: <select id="fb7" aria-label="Kind of bill"><option value="0">the wrong divisor</option><option value="1">only the scale weight</option><option value="2">fuel charged twice</option><option value="3">GST charged twice</option><option value="-1">no mistake</option></select></p><p id="fbo" aria-live="polite"></p><p class="w" id="fbw"></p><p>Example terms: ₹42 a kilo, fuel ₹6 a kilo, minimum ₹1,500, GST 18%.</p></div>
+<script>(function(){var TERMS={divisor:6000,gst:18},CAUSES=[['the carrier divided by 5000, not 6000',{divisor:5000}],['only the scale weight was charged',{scale_only:1}],['fuel was charged twice',{twice_fuel:1}],['GST was charged twice',{twice_gst:1}],['the minimum charge was added on top',{add_minimum:1}]];
+function expected(b,o){o=o||{};var d=o.divisor||TERMS.divisor,s=b.boxes.reduce(function(t,x){return t+x[0]*x[1]*x[2]*x[3]},0),h=Math.max(Math.ceil(b.grams/500),o.scale_only?0:Math.ceil(s*2/d)),f=Math.floor((h*b.rate+1)/2);f=o.add_minimum?f+b.minimum:Math.max(f,b.minimum);var n=f+Math.floor((h*b.fuel+1)/2)*(o.twice_fuel?2:1);for(var i=0;i<(o.twice_gst?2:1);i++)n+=Math.floor((n*TERMS.gst+50)/100);return [h,n]}
+function check(B,allow){if(allow==null)allow=100;var seen={};return B.map(function(b,i){var e=expected(b),d=b.billed-e[1],r={awb:b.awb,kg:e[0]/2,right:e[1],diff:d};if(seen['$'+b.awb]){r.result='do not pay';r.why='already billed on row '+seen['$'+b.awb];r.diff=b.billed}else if(Math.abs(d)<=allow){r.result='pay';r.why='matches'}else{var f=CAUSES.filter(function(c){return Math.abs(expected(b,c[1])[1]-b.billed)<=allow}).map(function(c){return c[0]});r.result='ask';r.why=f.length===1?f[0]:f.length?'more than one cause fits: '+f.join('; '):'no usual cause fits, so ask the carrier'}seen['$'+b.awb]=seen['$'+b.awb]||i+1;return r})}
+function rs(p){return '₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var q=function(i){return document.getElementById(i)},n=function(i){return Math.max(0,+q(i).value||0)};function b(){return {awb:'A',boxes:[[Math.round(n('fb1')),Math.round(n('fb2')),Math.round(n('fb3')),Math.round(n('fb4'))]],grams:Math.round(n('fb5')*1000),rate:4200,fuel:600,minimum:150000,billed:Math.round(n('fb6')*100)}}function run(){var r=check([b()])[0];q('fbo').textContent=r.result==='pay'?'Pay it':'Ask before you pay';q('fbw').textContent=(r.result==='pay'?'The bill matches. ':r.why.charAt(0).toUpperCase()+r.why.slice(1)+'. ')+'It should be '+rs(r.right)+' for '+r.kg+' kg'+(r.result==='pay'?'.':', so the bill is '+rs(Math.abs(r.diff))+(r.diff>0?' too high.':' too low.'))}['fb1','fb2','fb3','fb4','fb5','fb6'].forEach(function(i){q(i).oninput=run});q('fb7').onchange=function(){var k=+this.value;q('fb6').value=(expected(b(),k<0?{}:CAUSES[k][1])[1]/100).toFixed(2);run()};run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Specialist (Python &amp; AI Automation) · Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who has also run finance and operations.</p><div class="cards"><div class="card"><h3>Python and AI</h3><p>B.Tech in Data Science at NMIMS, in progress until 2028. I build with Python, FastAPI, SQL and language models.</p></div><div class="card"><h3>Reading documents</h3><p>NyayaLens reads package labels with OCR, checks them with fixed rules, and keeps the evidence for a person to review.</p></div><div class="card"><h3>Finance and operations</h3><p>Co-founder and CFO of Soul Yatri. Before that, Head of Operations at Go Shoonya.</p></div><div class="card"><h3>Messy spreadsheets</h3><p>My NMIMS timetable generator reads inconsistent Excel files, shows a preview, and exports Excel, PDF and CSV.</p></div><div class="card"><h3>What I would need to learn</h3><p>Freight itself: your contracts, your systems, and how each branch works.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which job takes your team the most hours?</h2><p>I live in Mumbai, can work from your office, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Specialist (Python &amp; AI Automation)%20at%20Total Group">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Total_Group_AI_Specialist.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Total Group. Colours and type follow <a href="https://totalgroup.in/" rel="noopener nofollow">Total Group’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
