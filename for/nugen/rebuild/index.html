@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Confidence, a concept for Nugen</title><meta name="description" content="Choose an error limit and see which confidence score is safe to accept.">
+<meta property="og:title" content="Confidence, a concept for Nugen"><meta property="og:description" content="Choose an error limit and see which confidence score is safe to accept."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#111827;font:17px/1.5 Arial,Helvetica,sans-serif}
+.note{padding:12px 20px;background:#111827;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:960px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;color:#4b5563;max-width:62ch}
+fieldset{border:0;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px}legend{font-weight:700;padding:0;margin:0 0 4px}label{cursor:pointer}input{accent-color:#1d4ed8;margin:0 7px 0 0;width:17px;height:17px;vertical-align:-3px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}section{background:#fff;border:1px solid #d9dbe0;border-radius:14px;padding:22px}h2{font-size:18px;margin:0}.b{font-size:42px;font-weight:700;letter-spacing:-.03em;margin:4px 0 0;line-height:1.15}section p{margin:6px 0 0;color:#4b5563}.v{font-weight:700}.ok{color:#0b6b43}.no{color:#a6231b}
+button{font:inherit;font-weight:700;padding:11px 20px;border-radius:99px;border:0;background:#1d4ed8;color:#fff;cursor:pointer}#t{margin:14px 0 0}:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}@media(max-width:700px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Nugen. The real site is <a href="https://nugen.in">nugen.in</a>. All answers here are made up.</header>
+<main><h1>Which score is safe to accept?</h1><p>People check some past answers. Each method then picks the lowest score to accept without review.</p>
+<fieldset><legend>Wrong answers I can live with</legend><label><input type="radio" name="l" value="0.02">2%</label><label><input type="radio" name="l" value="0.05" checked>5%</label><label><input type="radio" name="l" value="0.1">10%</label></fieldset>
+<fieldset><legend>Past answers a person has checked</legend><label><input type="radio" name="n" value="500">500</label><label><input type="radio" name="n" value="1000" checked>1,000</label><label><input type="radio" name="n" value="3000">3,000</label></fieldset>
+<div class="g"><section><h2>Simple: past errors are under the limit</h2><p class="b" id="sb"></p><p id="sw"></p><p class="v" id="sv"></p></section><section><h2>Safe: 90% sure it stays under the limit</h2><p class="b" id="cb"></p><p id="cw"></p><p class="v" id="cv"></p></section></div>
+<button type="button" id="d">Check a new set of answers</button><p id="t" aria-live="polite"></p></main>
+<script>(function(){
+var LF=[0];function lf(n){for(var i=LF.length;i<=n;i++)LF[i]=LF[i-1]+Math.log(i);return LF[n]}
+function binomialTail(wrong,n,rate){var a=Math.log(rate),b=Math.log(1-rate),s=0;for(var k=0;k<=wrong;k++)s+=Math.exp(lf(n)-lf(k)-lf(n-k)+k*a+(n-k)*b);return Math.min(1,s)}
+function counts(A,t){var n=0,w=0;A.forEach(function(x){if(x[0]>=t){n++;if(!x[1])w++}});return [n,w]}
+function safeScore(A,limit,risk){var best=[null,0,0];for(var t=95;t>=50;t--){var c=counts(A,t);if(!c[0]||binomialTail(c[1],c[0],limit)>risk)break;best=[t,c[0],c[1]]}return best}
+function simpleScore(A,limit){for(var t=50;t<=95;t++){var c=counts(A,t);if(c[0]&&c[1]/c[0]<=limit)return [t,c[0],c[1]]}return [null,0,0]}
+
+// Made-up model: an answer scored 90 is wrong 9% of the time, and scores spread evenly from 60 to 100.
+var seed=20,runs=0,over=[0,0],q=function(i){return document.getElementById(i)},pick=function(n){return +document.querySelector('[name='+n+']:checked').value},pc=function(x){return (100*x).toFixed(1)+'%'};
+function rnd(){seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
+function truth(t){return .9*(100-Math.max(t,60))/200}
+function draw(){var n=pick('n'),l=pick('l'),A=[];for(var i=0;i<n;i++){var s=60+40*rnd();A.push([s,rnd()>=.9*(100-s)/100])}runs++;
+[['s',simpleScore(A,l)],['c',safeScore(A,l,.1)]].forEach(function(m,k){var id=m[0],r=m[1],v=q(id+'v');if(r[0]===null){q(id+'b').textContent='None';q(id+'w').textContent='Not enough evidence for any score. Send every answer to a person.';v.textContent='';v.className='v';return}
+var e=truth(r[0]),bad=e>l;if(bad)over[k]++;q(id+'b').textContent=r[0]+' and up';q(id+'w').textContent=pc(r[1]/n)+' of answers skip review. In the checked set, '+r[2]+' of those '+r[1]+' were wrong.';v.textContent='True error rate: '+pc(e)+(bad?', over the limit':', within the limit');v.className='v '+(bad?'no':'ok')});
+q('t').textContent=runs+(runs===1?' set':' sets')+' checked. Over the limit: simple '+over[0]+', safe '+over[1]+'.'}
+document.addEventListener('change',function(){runs=0;over=[0,0];draw()});q('d').addEventListener('click',draw);draw()})();</script></body></html>
