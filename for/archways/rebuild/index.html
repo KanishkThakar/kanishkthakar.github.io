@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Renewal deadline, a concept for Archways</title><meta name="description" content="A working example for the renewals section: the last day to give notice, and when to start.">
+<meta property="og:title" content="Renewal deadline, a concept for Archways"><meta property="og:description" content="A working example for the renewals section: the last day to give notice, and when to start."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#12201e;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#12201e;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:900px;margin:0 auto;padding:36px 20px}
+h1{font-size:clamp(30px,5.5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px}h1+p{margin:0 0 26px;color:#445553;max-width:60ch}.g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+label{display:block;margin:0 0 16px;font-weight:600}input,select{display:block;width:100%;margin-top:6px;font:inherit;padding:10px 12px;border:1px solid #6f807d;border-radius:8px;background:#fff;color:#12201e}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a{background:#fff;border:1px solid #ccd8d5;border-radius:12px;padding:22px;align-self:start}.a p{margin:0}.s{font-weight:600;color:#0d5c4f}.missed .s{color:#9c2415}.start .s{color:#7a4a00}.d{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:4px 0 14px!important}dl{margin:0}dt{color:#445553;font-size:16px;margin-top:12px}dd{margin:0;font-weight:600}
+.f{color:#445553;font-size:15px;margin:24px 0 0}:focus-visible{outline:3px solid #0d5c4f;outline-offset:2px}@media(max-width:640px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Archways. The real site is <a href="https://www.archways.ai">archways.ai</a>.</header>
+<main><h1>When do you have to decide?</h1><p>A contract with auto-renewal has a last day to say no. Enter one to see that day, and when to start looking at alternatives.</p>
+<div class="g"><div><label>New term starts<input type="date" id="r"></label><div class="two"><label>Notice period<input id="n" type="number" inputmode="numeric" min="0" max="730" value="90"></label><label>Counted in<select id="u"><option value="days">Days</option><option value="months">Months</option></select></label></div>
+<div class="two"><label>Term (months)<input id="t" type="number" inputmode="numeric" min="1" max="120" value="12"></label><label>Review time (weeks)<input id="w" type="number" inputmode="numeric" min="0" max="52" value="6"></label></div></div>
+<div class="a" id="a" aria-live="polite"></div></div>
+<p class="f">A guide only. The contract’s own wording decides how notice is counted and sent. Public holidays are not included.</p></main>
+<script>(function(){
+// Works out the last day to stop a software contract from renewing itself, and when to start looking at alternatives.
+// Dates are 'YYYY-MM-DD' strings handled in UTC, so the reader's time zone never moves a deadline.
+
+const DAY = 86400000;
+const valid = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
+const addDays = (date, days) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
+const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
+
+/** The same day in another month, or that month's last day: 31 May minus one month is 30 April. */
+function addMonths(date, months) {
+  const [year, month, day] = date.split('-').map(Number);
+  const last = new Date(Date.UTC(year, month + months, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month - 1 + months, Math.min(day, last))).toISOString().slice(0, 10);
+}
+
+/** The date itself on a weekday, or the Friday before. */
+function weekdayOnOrBefore(date) {
+  const day = new Date(date).getUTCDay();
+  return addDays(date, day === 6 ? -1 : day === 0 ? -2 : 0);
+}
+
+/**
+ * contract: { renews, notice: { amount, unit: 'days' | 'months' }, termMonths, prepWeeks }
+ * `renews` is the day the new term would start. Notice must arrive at least the notice period before it.
+ */
+function plan(contract, today) {
+  const { renews, notice, termMonths, prepWeeks } = contract;
+  if (!valid(renews) || !valid(today)) throw new RangeError('Use a real date, such as 2027-03-31.');
+  if (![notice.amount, termMonths, prepWeeks].every((n) => Number.isInteger(n) && n >= 0) || termMonths < 1) throw new RangeError('Use whole numbers.');
+  if (notice.unit !== 'days' && notice.unit !== 'months') throw new RangeError('Notice is in days or months.');
+  const deadline = notice.unit === 'days' ? addDays(renews, -notice.amount) : addMonths(renews, -notice.amount);
+  const sendBy = weekdayOnOrBefore(deadline), startBy = addDays(sendBy, -7 * prepWeeks);
+  const status = today > deadline ? 'missed' : today >= startBy ? 'start now' : 'on time';
+  return { deadline, sendBy, startBy, status, daysLeft: daysBetween(today, sendBy), nextChance: addMonths(renews, termMonths) };
+}
+
+var q=function(i){return document.getElementById(i)},say=function(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
+function el(k,t,c){var e=document.createElement(k);e.textContent=t;if(c)e.className=c;return e}
+var n=new Date(),today=[n.getFullYear(),('0'+(n.getMonth()+1)).slice(-2),('0'+n.getDate()).slice(-2)].join('-');q('r').value=addDays(today,120);
+function run(){var box=q('a');box.className='a';try{var p=plan({renews:q('r').value,notice:{amount:q('n').value===''?NaN:Number(q('n').value),unit:q('u').value},termMonths:Number(q('t').value),prepWeeks:q('w').value===''?NaN:Number(q('w').value)},today),dl=document.createElement('dl');
+var add=function(a,b){dl.append(el('dt',a),el('dd',b))};
+if(p.status==='missed'){box.className='a missed';add('Notice was due by',say(p.deadline));add('If it renews, that term ends',say(p.nextChance));box.replaceChildren(el('p','The notice window has closed','s'),el('p','Talk to the vendor now','d'),dl)}
+else{if(p.status==='start now')box.className='a start';add('Start the review by',say(p.startBy));add('Contract deadline',say(p.deadline));add('Time left to give notice',p.daysLeft+(p.daysLeft===1?' day':' days'));box.replaceChildren(el('p',p.status==='start now'?'Start now':'You have time','s'),el('p','Send notice by '+say(p.sendBy),'d'),dl)}}
+catch(e){box.replaceChildren(el('p',e.message||'Check the numbers.'))}}
+['r','n','u','t','w'].forEach(function(i){q(i).addEventListener('input',run)});run()})();</script></body></html>
