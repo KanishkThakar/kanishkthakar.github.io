@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sonia: room to finish the thought · a job sample by Kanishk Thakar</title>
-<meta name="description" content="“My mom died last year and I…” Don’t answer yet. The fix, and a working demo for the Software Engineer role at Sonia. Job sample by Kanishk Thakar.">
+<meta name="description" content="A pause isn’t always the end of a sentence. The fix, and a working demo for the Software Engineer role at Sonia. Job sample by Kanishk Thakar.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4f1e8">
-<meta property="og:title" content="“My mom died last year and I…” Don’t answer yet.">
-<meta property="og:description" content="“My mom died last year and I…” Don’t answer yet. The fix, and a working demo for the Software Engineer role at Sonia. Job sample by Kanishk Thakar.">
+<meta property="og:title" content="A pause isn’t always the end of a sentence.">
+<meta property="og:description" content="A pause isn’t always the end of a sentence. The fix, and a working demo for the Software Engineer role at Sonia. Job sample by Kanishk Thakar.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
 <style>:root{--bg:#f4f1e8;--surface:#ffffff;--text:#1c1a19;--muted:#5a5550;--line:#d9d4c6;--primary:#124733;--onPrimary:#ffffff;--accent:#124733;--radius:18px;--display:'Playfair Display';--body:'Inter';--mono:'IBM Plex Mono';--dw:500;color-scheme:light}
@@ -55,7 +55,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <meta property="og:site_name" content="Kanishk Thakar">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Sonia: room to finish the thought · a job sample by Kanishk Thakar">
-<meta name="twitter:description" content="“My mom died last year and I…” Don’t answer yet. The fix, and a working demo for the Software Engineer role at Sonia. Job sample by Kanishk Thakar.">
+<meta name="twitter:description" content="A pause isn’t always the end of a sentence. The fix, and a working demo for the Software Engineer role at Sonia. Job sample by Kanishk Thakar.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
 </head>
 <body>
@@ -64,7 +64,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <main id="main" class="wrap">
 <div class="hero">
 <blockquote>“Talking gives people room to work through a thought in their own words.”<cite>— <a href="https://soniahealth.com/science" rel="noopener nofollow" target="_blank">Science at Sonia, read 23 Dec 2026</a></cite></blockquote>
-<h1>“My mom died last year and I…” Don’t answer yet.</h1>
+<h1>A pause isn’t always the end of a sentence.</h1>
 <p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Sonia. People pause in the middle of hard sentences. A voice app that speaks after a fixed 0.8 seconds of silence cuts them off. I trained a small model that reads the last few words and guesses whether the sentence is finished. If it isn’t, the coach stays quiet for up to 4 seconds. Sonia may already do this well. I have only read your website, not used the app.</p>
 <div class="btns"><a class="btn" href="#demo">Try a sentence</a><a class="btn alt" href="#found">See the evidence</a></div>
 </div>
@@ -114,9 +114,9 @@ cut just before a word like &#x27;and&#x27; or &#x27;because&#x27;: waits for 20
 finished sentences: waits longer for 8% of 4728, and 17% of the 577 that have five words or fewer</code></pre>
 <p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;
 from patience import wait_ms
-print(wait_ms(&#x27;I lost my job on Friday&#x27;), wait_ms(&#x27;I lost my job on Friday and&#x27;))&quot;
+print(wait_ms(&#x27;I start my new job on Monday&#x27;), wait_ms(&#x27;I start my new job on Monday and&#x27;))&quot;
 # 800 4000. Training data: EmpatheticDialogues, CC BY-NC 4.0</code></pre></section>
-<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Compare “I lost my job on Friday” with the same words plus “and”.</p><div class="demo"><div id="sn"><style>#sn button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#sn iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:10px;background:#fff}#snO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Compare “I start my new job on Monday” with the same words plus “and”.</p><div class="demo"><div id="sn"><style>#sn button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#sn iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:10px;background:#fff}#snO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
 <p role="group" aria-label="Version"><button type="button" id="snA" aria-pressed="false">Section today</button> <button type="button" id="snB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
 <div id="snO" hidden><div><p>On 23 Dec 2026, <a href="https://soniahealth.com/science">Science at Sonia</a> said: “Talking gives people room to work through a thought in their own words.” It didn’t explain how Sonia tells a pause from an ending.</p></div></div>
 <div id="snN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="snT" aria-live="polite"></p>
