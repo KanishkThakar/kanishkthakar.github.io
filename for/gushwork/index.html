@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A go-live check for customers&#x27; old redirect rules, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One redirect from an old agency can hide every page you publish. The fix, and a working demo for the Implementation Engineer role at Gushwork. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="One redirect from an old agency can hide every page you publish.">
+<meta property="og:description" content="One redirect from an old agency can hide every page you publish. The fix, and a working demo for the Implementation Engineer role at Gushwork. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#eef1f5;--text:#16181a;--muted:#59616a;--line:#d5dae0;--primary:#0c0d0e;--onPrimary:#ffffff;--accent:#0061e0;--radius:10px;--display:'Instrument Sans';--body:'Inter';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/gushwork/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/gushwork/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A go-live check for customers&#x27; old redirect rules, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One redirect from an old agency can hide every page you publish. The fix, and a working demo for the Implementation Engineer role at Gushwork. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Gushwork. <a href="https://www.gushwork.ai/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Gushwork</span><span>Implementation Engineer · Bengaluru, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“DNS configured by an agency that is no longer involved, a CDN nobody set up deliberately, redirect rules that predate the current marketing team.”<cite>— <a href="https://jobs.lever.co/gushwork/5aae2198-4003-4b99-a4c4-00c6fc278697" rel="noopener nofollow" target="_blank">Your Implementation Engineer post, 23 Dec 2026</a></cite></blockquote>
+<h1>One redirect from an old agency can hide every page you publish.</h1>
+<p class="lede">Your pages live on the customer&#x27;s domain, behind rules nobody remembers writing. I built a check that follows each new page through those rules before go-live. It names the rule in the way, finds the smallest fix, and shows that the customer&#x27;s other pages stay the same.</p>
+<div class="btns"><a class="btn" href="#demo">Fix the rules</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Implementation Engineer, Bengaluru. Own each customer&#x27;s technical setup, find what is in the way, and explain it to someone who is frustrated. You invite people earlier in their career to make the case.</div><a href="https://jobs.lever.co/gushwork/5aae2198-4003-4b99-a4c4-00c6fc278697" rel="noopener nofollow" target="_blank">https://jobs.lever.co/gushwork/5aae2198-4003-4b99-a4c4-00c6fc278697</a></li><li><div class="meta">23 Dec 2026 · Your own redirect is clean</div><div>gushwork.ai goes to www.gushwork.ai in one step, on HTTPS. That is what I&#x27;d want to see on every customer&#x27;s domain too.</div><a href="https://www.gushwork.ai/" rel="noopener nofollow" target="_blank">https://www.gushwork.ai/</a></li><li><div class="meta">23 Dec 2026 · Your phone speed</div><div>On a simulated slow phone the largest item on your home page appeared after 3.8 seconds. Google&#x27;s target is 2.5. On desktop it took 0.3. You help customers get found, so they may test yours first.</div><a href="https://www.gushwork.ai/" rel="noopener nofollow" target="_blank">https://www.gushwork.ai/</a></li><li><div class="meta">23 Dec 2026 · Good to see</div><div>I checked 12 of your sitemap&#x27;s 1,690 addresses and 23 links on your pages. None were broken, and one didn&#x27;t give a clear answer.</div><a href="https://www.gushwork.ai/" rel="noopener nofollow" target="_blank">https://www.gushwork.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Tell the customer what is wrong in one sentence.</h2><p>This is an idea for the screen a customer sees just before go-live, in your style. Press “Preview the fix” to see what changes and what doesn&#x27;t. The customer is made up, and I haven&#x27;t seen your setup tools.</p><div class="tablewrap"><table><thead><tr><th scope="col">The customer asks</th><th scope="col">The screen answers</th></tr></thead><tbody><tr><td>What is wrong</td><td>a redirect from the last agency sends buyers to the old blog</td></tr><tr><td>What we will do</td><td>move one rule up by one place</td></tr><tr><td>What will not change</td><td>the pages they already have</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.gushwork.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four ways a finished page never appears.</h2><p>Each of these is a test. The last one is the reason to check old pages as well as new ones.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the customer&#x27;s rules</th><th scope="col">What a buyer gets</th><th scope="col">What the check says</th></tr></thead><tbody><tr><td>An old /resources redirect above yours</td><td>the old blog</td><td>move your rule above it</td></tr><tr><td>A catch-all rule at the top</td><td>the old site</td><td>move your rule above it</td></tr><tr><td>One rule adds a slash, another removes it</td><td>a page that never loads</td><td>a loop, and which rule causes it</td></tr><tr><td>An old price list also lives in /resources</td><td>fine today, gone after the obvious fix</td><td>no safe move, so a rule has to change</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">route_check.py: follow the page, then prove the fix.</h2><p>It tries the smallest move first. A fix only counts if every new page arrives and every existing page takes exactly the same path as before.</p><p>It works on a written list of rules and never touches the live site, so it is safe to run before anyone gives you access.</p><p>Limits: someone still has to collect the rules from the CDN, the server and any plugins. It doesn&#x27;t check DNS records, certificates or old copies in a cache. It only knows the existing pages you list. The version on this page matches Python on 5,000 random rule sets.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Before go-live, follow every new page through the customer&#x27;s old redirect rules.
+
+  python3 route_check.py site.json
+
+Rules run from the top and the first match wins, as on most servers and CDNs. A rule either sends the visitor
+to a new address (&quot;go&quot;, with $1 for what * matched) or lets one server answer (&quot;serve&quot;).
+If our pages don&#x27;t arrive, it looks for the smallest change of order that fixes them all and leaves every
+existing page exactly as it was. It works on a written list of rules and never touches the live site.
+&quot;&quot;&quot;
+import json, re, sys
+
+
+def match(pattern, url):
+    if &quot;://&quot; not in pattern:  # no scheme given: the rule covers http and https
+        url = url.split(&quot;://&quot;, 1)[1]
+    return re.fullmatch(&quot;(.*)&quot;.join(map(re.escape, pattern.split(&quot;*&quot;))), url)
+
+
+def trace(url, rules, limit=10):
+    &quot;&quot;&quot;Return {&quot;end&quot;, &quot;by&quot;, &quot;hops&quot;}: who answers, which rule decided it, and each address on the way.&quot;&quot;&quot;
+    hops, by = [url], None
+    while True:
+        for n, r in enumerate(rules, 1):
+            m = match(r[&quot;if&quot;], url)
+            if m:
+                break
+        else:
+            return {&quot;end&quot;: &quot;nobody&quot;, &quot;by&quot;: by, &quot;hops&quot;: hops}
+        by = n
+        if &quot;serve&quot; in r:
+            return {&quot;end&quot;: r[&quot;serve&quot;], &quot;by&quot;: n, &quot;hops&quot;: hops}
+        url = re.sub(r&quot;\$([1-9])&quot;, lambda g: m.group(int(g[1])) if int(g[1]) &lt;= (m.re.groups) else &quot;&quot;, r[&quot;go&quot;])
+        if url in hops:
+            return {&quot;end&quot;: &quot;loop&quot;, &quot;by&quot;: n, &quot;hops&quot;: hops + [url]}
+        hops.append(url)
+        if len(hops) &gt; limit:
+            return {&quot;end&quot;: &quot;loop&quot;, &quot;by&quot;: n, &quot;hops&quot;: hops}
+
+
+def problems(pages, rules, ours):
+    out = []
+    for p in pages:
+        t = trace(p, rules)
+        if t[&quot;end&quot;] != ours:
+            # The last redirect usually sent the visitor away; with no redirect, blame the rule that answered.
+            sent = next((n for n, r in enumerate(rules, 1) if &quot;go&quot; in r and match(r[&quot;if&quot;], t[&quot;hops&quot;][-2])), None) if len(t[&quot;hops&quot;]) &gt; 1 else None
+            out.append({&quot;page&quot;: p, &quot;end&quot;: t[&quot;end&quot;], &quot;rule&quot;: sent or t[&quot;by&quot;]})
+        elif len(t[&quot;hops&quot;]) &gt; 2:
+            out.append({&quot;page&quot;: p, &quot;end&quot;: f&quot;{len(t[&#x27;hops&#x27;]) - 1} redirects&quot;, &quot;rule&quot;: t[&quot;by&quot;]})
+    return out
+
+
+def smallest_fix(pages, existing, rules, ours):
+    &quot;&quot;&quot;Move one of our rules up as little as possible. Return (from, to) or None. Positions count from 1.&quot;&quot;&quot;
+    before = [trace(u, rules) for u in existing]
+    moves = sorted((i - j, i, j) for i, r in enumerate(rules) if r.get(&quot;serve&quot;) == ours for j in range(i))
+    for _, i, j in moves:
+        new = rules[:]
+        new.insert(j, new.pop(i))
+        if not problems(pages, new, ours) and all((a[&quot;end&quot;], a[&quot;hops&quot;]) == (b[&quot;end&quot;], b[&quot;hops&quot;]) for a, b in zip(before, (trace(u, new) for u in existing))):
+            return i + 1, j + 1
+    return None
+
+
+if __name__ == &quot;__main__&quot;:
+    s = json.load(open(sys.argv[1]))
+    bad = problems(s[&quot;pages&quot;], s[&quot;rules&quot;], s[&quot;ours&quot;])
+    print(f&quot;{len(s[&#x27;pages&#x27;]) - len(bad)} of {len(s[&#x27;pages&#x27;])} new pages arrive.&quot;)
+    for b in bad:
+        print(f&quot;  {b[&#x27;page&#x27;]}: {b[&#x27;end&#x27;]}, because of rule {b[&#x27;rule&#x27;]}&quot;)
+    fix = smallest_fix(s[&quot;pages&quot;], s[&quot;existing&quot;], s[&quot;rules&quot;], s[&quot;ours&quot;]) if bad else None
+    if bad:
+        print(f&quot;Move rule {fix[0]} up to place {fix[1]}. All new pages arrive and {len(s[&#x27;existing&#x27;])} existing pages stay the same.&quot; if fix else &quot;Changing the order can&#x27;t fix this safely. A rule has to change.&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_route_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_route_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Move the rules yourself.</h2><p>Rule 4 is yours. Use the arrows to move it up, then try moving other rules above it.</p><div class="demo"><div id="rc"><style>#rc ol{list-style:none;padding:0;margin:0 0 18px}#rc li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid #cfd5dc;border-radius:10px;padding:11px 13px;margin-bottom:8px}#rc li.o{border:2px solid #0061e0}#rc li.x{background:#fff1ef;border-color:#d9705f}#rc code{font:14px/1.5 var(--mono);overflow-wrap:anywhere;display:block}#rc li button{width:44px;height:44px;font-size:18px;border:1px solid #8b939c;border-radius:8px;background:#fff;color:#16181a;cursor:pointer}#rc li button:disabled{opacity:.35;cursor:default}#rco{font-size:1.3em;font-weight:600;margin:0 0 6px}#rch code{padding:3px 0}</style><p>The customer's rules, first match wins. Yours has the blue border.</p><ol id="rcl"></ol><p id="rco" aria-live="polite"></p><p id="rcf"></p><div id="rch"></div></div>
+<script>(function(){function match(p,u){if(p.indexOf('://')<0)u=u.slice(u.indexOf('://')+3);return new RegExp('^'+p.split('*').map(function(x){return x.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')}).join('(.*)')+'$').exec(u)}
+function trace(u,R,limit){limit=limit||10;var H=[u],by=null;for(;;){var m=null,n=0;for(;n<R.length;n++){m=match(R[n].if,u);if(m)break}if(!m)return {end:'nobody',by:by,hops:H};by=n+1;if(R[n].serve)return {end:R[n].serve,by:by,hops:H};u=R[n].go.replace(/\$([1-9])/g,function(_,g){return m[+g]||''});if(H.indexOf(u)>=0)return {end:'loop',by:by,hops:H.concat([u])};H.push(u);if(H.length>limit)return {end:'loop',by:by,hops:H}}}
+function problems(P,R,ours){var o=[];P.forEach(function(p){var t=trace(p,R),s=0;if(t.end!==ours){if(t.hops.length>1)for(var n=0;n<R.length&&!s;n++)if(R[n].go!=null&&match(R[n].if,t.hops[t.hops.length-2]))s=n+1;o.push({page:p,end:t.end,rule:s||t.by})}else if(t.hops.length>2)o.push({page:p,end:t.hops.length-1+' redirects',rule:t.by})});return o}
+function smallestFix(P,E,R,ours){var key=function(u,r){var t=trace(u,r);return JSON.stringify([t.end,t.hops])},B=E.map(function(u){return key(u,R)}),M=[];R.forEach(function(r,i){if(r.serve===ours)for(var j=0;j<i;j++)M.push([i-j,i,j])});M.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]});for(var k=0;k<M.length;k++){var n=R.slice();n.splice(M[k][2],0,n.splice(M[k][1],1)[0]);if(!problems(P,n,ours).length&&E.every(function(u,i){return key(u,n)===B[i]}))return [M[k][1]+1,M[k][2]+1]}return null}
+
+var S={"ours": "Gushwork", "rules": [{"if": "http://*", "go": "https://$1"}, {"if": "hartwell.example/*", "go": "https://www.hartwell.example/$1"}, {"if": "www.hartwell.example/resources/*", "go": "https://www.hartwell.example/blog/$1"}, {"if": "www.hartwell.example/resources/*", "serve": "Gushwork"}, {"if": "www.hartwell.example/*", "serve": "old site"}], "pages": ["https://www.hartwell.example/resources/iron-castings", "https://www.hartwell.example/resources/lead-times"], "existing": ["https://www.hartwell.example/", "https://www.hartwell.example/blog/news", "http://hartwell.example/contact"]},q=function(i){return document.getElementById(i)},P='https://www.hartwell.example/resources/iron-castings';function run(focus){var b=problems(S.pages,S.rules,S.ours),t=trace(P,S.rules),f=b.length?smallestFix(S.pages,S.existing,S.rules,S.ours):null;q('rcl').textContent='';S.rules.forEach(function(r,i){var l=document.createElement('li'),n=document.createElement('b'),c=document.createElement('code'),u=document.createElement('button');n.textContent=i+1;c.textContent=r.if+(r.serve?' → '+r.serve+' answers':' → '+r.go);if(r.serve===S.ours)l.className='o';if(b.length&&b[0].rule===i+1)l.className='x';u.type='button';u.textContent='↑';u.setAttribute('aria-label','Move rule '+(i+1)+' up');u.disabled=!i;u.onclick=function(){S.rules.splice(i-1,0,S.rules.splice(i,1)[0]);run(i-1)};l.append(n,c,u);q('rcl').append(l)});if(focus!=null){var k=q('rcl').children[focus].querySelector('button');(k.disabled?q('rcl').children[1].querySelector('button'):k).focus()}q('rco').textContent=b.length?'Blocked by rule '+b[0].rule:'Your pages arrive';q('rcf').textContent=b.length?(f?'Smallest safe fix: move rule '+f[0]+' to place '+f[1]+'.':'No single move of your rule fixes this safely.'):'Both new pages are answered by Gushwork.';q('rch').textContent='';t.hops.concat(t.end==='loop'?['a loop, so the browser gives up']:[t.end==='nobody'?'nobody answers':t.end+' answers']).forEach(function(h,i){var c=document.createElement('code');c.textContent=(i?'→ ':'')+h;q('rch').append(c)})}run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Implementation Engineer · Bengaluru, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. Here is my case.</p><div class="cards"><div class="card"><h3>Both halves of the job</h3><p>I build FastAPI and Next.js projects for US clients at Taiuo Tech, and I onboarded clients at Go Shoonya, where I was Head of Operations.</p></div><div class="card"><h3>Explaining things</h3><p>Every page I make, this one included, says what is wrong in plain words before it shows any code.</p></div><div class="card"><h3>Finding the cause</h3><p>My NMIMS timetable generator has a separate validator, so a wrong answer is caught by something other than the code that made it.</p></div><div class="card"><h3>AI tools</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>What I would need to learn</h3><p>Customers&#x27; DNS and Cloudflare accounts in daily work. I understand the parts, but I haven&#x27;t run them for customers. My degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which customer is stuck before go-live?</h2><p>I live in Mumbai, will move to Bengaluru, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Implementation Engineer%20at%20Gushwork">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Gushwork_Implementation_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Gushwork. Colours and type follow <a href="https://www.gushwork.ai/" rel="noopener nofollow">Gushwork’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
