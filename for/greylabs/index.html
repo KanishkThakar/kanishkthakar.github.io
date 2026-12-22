@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Hinglish payment-answer check for collections voice agents, 11 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="&quot;Kal payment kar diya&quot; and &quot;kal payment kar dunga&quot; need opposite follow-ups. The fix, and a working demo for the Platform FDE (Forward Deployment Engineer) role at GreyLabs AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="&quot;Kal payment kar diya&quot; and &quot;kal payment kar dunga&quot; need opposite follow-ups.">
+<meta property="og:description" content="&quot;Kal payment kar diya&quot; and &quot;kal payment kar dunga&quot; need opposite follow-ups. The fix, and a working demo for the Platform FDE (Forward Deployment Engineer) role at GreyLabs AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f5;--text:#0c0a09;--muted:#57534e;--line:#e5e5e5;--primary:#000000;--onPrimary:#ffffff;--accent:#3f3f46;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/greylabs/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/greylabs/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Hinglish payment-answer check for collections voice agents, 11 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="&quot;Kal payment kar diya&quot; and &quot;kal payment kar dunga&quot; need opposite follow-ups. The fix, and a working demo for the Platform FDE (Forward Deployment Engineer) role at GreyLabs AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → GreyLabs AI</span><span>Platform FDE (Forward Deployment Engineer) · Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Advanced speech synthesis in Hindi, English, and Hinglish with natural intonation”<cite>— <a href="https://greylabs.ai/products/voice-ai-agents" rel="noopener nofollow" target="_blank">Your Voice AI Agents page, read 22 Dec 2026</a></cite></blockquote>
+<h1>&quot;Kal payment kar diya&quot; and &quot;kal payment kar dunga&quot; need opposite follow-ups.</h1>
+<p class="lede">Kal is yesterday and tomorrow. Parso is two days ago and in two days. Only the verb tells you which, so one wrong reading logs a paid customer as a promise and calls them again. I wrote a test set and a scorer for exactly that.</p>
+<div class="btns"><a class="btn" href="#demo">Type a customer&#x27;s answer</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Job post (Kula)</div><div>Platform FDE, Mumbai, 1 to 3 years. Write prompts and agent logic, test across languages and edge cases, and create evaluation frameworks and test datasets for accuracy and task completion.</div><a href="https://careers.kula.ai/greylabs/52481/" rel="noopener nofollow" target="_blank">https://careers.kula.ai/greylabs/52481/</a></li><li><div class="meta">22 Dec 2026 · Voice AI Agents page</div><div>Collections and recoveries is the first use case listed: payment reminders and recovery calls, in Hindi, English and Hinglish, connected to CRM and collections systems.</div><a href="https://greylabs.ai/products/voice-ai-agents" rel="noopener nofollow" target="_blank">https://greylabs.ai/products/voice-ai-agents</a></li><li><div class="meta">22 Dec 2026 · 2026 Wrapped</div><div>120+ financial institutions and 45 million Voice AI conversations a month. A small misreading repeats a lot at that size.</div><a href="https://greylabs.ai/blog/greylabs-ai-2026-wrapped" rel="noopener nofollow" target="_blank">https://greylabs.ai/blog/greylabs-ai-2026-wrapped</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four answers that are easy to log wrong.</h2><p>I have not tested your agent, and it may handle all of these. They are the cases I would put in the test set before a collections go-live. Dates assume the call is on Tuesday, 22 December.</p><div class="tablewrap"><table><thead><tr><th scope="col">The customer says</th><th scope="col">A quick reading logs</th><th scope="col">It should log</th></tr></thead><tbody><tr><td>Kal dhai hazaar bhar diya</td><td>promise, 23 Dec</td><td>paid claim, 21 Dec, ₹2,500</td></tr><tr><td>Parso de dungi</td><td>paid or promise, 20 Dec</td><td>promise, 24 Dec</td></tr><tr><td>Haan, kal</td><td>promise, 23 Dec</td><td>unclear, ask if it is paid</td></tr><tr><td>Paune do hazaar kal dunga</td><td>₹2,000</td><td>promise, 23 Dec, ₹1,750</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">kal_check.py: the outcome to log, or the question to ask.</h2><p>read() turns one line into an outcome, a date and an amount, in Roman or Devanagari. When the line does not settle it, it returns the next question instead of a guess. score() compares a batch with what an agent logged and lists each wrong field.</p><p>Python standard library, 11 unit tests on lines I wrote myself. It is a fixed word list, so real transcripts will have spellings it misses. I would use it to check an agent&#x27;s answers, not to replace the model.</p>
+<pre><code>&quot;&quot;&quot;What should a collections voice agent log after a Hinglish answer?
+
+&quot;Kal&quot; is both yesterday and tomorrow, and &quot;parso&quot; is both two days ago and in
+two days. Only the verb says which. read() turns one customer line into the
+outcome to log; score() compares that with what an agent logged.&quot;&quot;&quot;
+import datetime as dt
+import re
+
+DEVANAGARI = {&quot;कल&quot;: &quot;kal&quot;, &quot;परसों&quot;: &quot;parso&quot;, &quot;आज&quot;: &quot;aaj&quot;, &quot;दूंगा&quot;: &quot;dunga&quot;, &quot;दूँगा&quot;: &quot;dunga&quot;,
+              &quot;दूंगी&quot;: &quot;dungi&quot;, &quot;दूँगी&quot;: &quot;dungi&quot;, &quot;दिया&quot;: &quot;diya&quot;, &quot;नहीं&quot;: &quot;nahi&quot;, &quot;था&quot;: &quot;tha&quot;,
+              &quot;कर&quot;: &quot;kar&quot;, &quot;हज़ार&quot;: &quot;hazaar&quot;, &quot;हजार&quot;: &quot;hazaar&quot;, &quot;लाख&quot;: &quot;lakh&quot;, &quot;सौ&quot;: &quot;sau&quot;,
+              &quot;डेढ़&quot;: &quot;dedh&quot;, &quot;ढाई&quot;: &quot;dhai&quot;, &quot;साढ़े&quot;: &quot;saadhe&quot;, &quot;सवा&quot;: &quot;sawa&quot;, &quot;पौने&quot;: &quot;paune&quot;,
+              &quot;दो&quot;: &quot;do&quot;, &quot;तीन&quot;: &quot;teen&quot;, &quot;चार&quot;: &quot;chaar&quot;, &quot;पांच&quot;: &quot;paanch&quot;, &quot;पाँच&quot;: &quot;paanch&quot;}
+PAST = {&quot;diya&quot;, &quot;di&quot;, &quot;diye&quot;, &quot;chuka&quot;, &quot;chuki&quot;, &quot;gaya&quot;, &quot;gayi&quot;, &quot;tha&quot;, &quot;thi&quot;, &quot;paid&quot;, &quot;kiya&quot;, &quot;bheja&quot;, &quot;hogaya&quot;}
+FUTURE = {&quot;dunga&quot;, &quot;doonga&quot;, &quot;dungi&quot;, &quot;doongi&quot;, &quot;denge&quot;, &quot;karunga&quot;, &quot;karungi&quot;, &quot;karenge&quot;, &quot;jayega&quot;,
+          &quot;jayegi&quot;, &quot;hoga&quot;, &quot;hogi&quot;, &quot;bhejunga&quot;, &quot;bhejungi&quot;, &quot;will&quot;}
+NEGATIVE = {&quot;nahi&quot;, &quot;nahin&quot;, &quot;nai&quot;, &quot;mat&quot;, &quot;not&quot;}
+DAYS = {&quot;kal&quot;: 1, &quot;parso&quot;: 2, &quot;parson&quot;: 2}
+WEEKDAYS = [&quot;monday&quot;, &quot;tuesday&quot;, &quot;wednesday&quot;, &quot;thursday&quot;, &quot;friday&quot;, &quot;saturday&quot;, &quot;sunday&quot;]
+ONES = {&quot;ek&quot;: 1, &quot;do&quot;: 2, &quot;teen&quot;: 3, &quot;tin&quot;: 3, &quot;char&quot;: 4, &quot;chaar&quot;: 4, &quot;paanch&quot;: 5, &quot;panch&quot;: 5, &quot;chhe&quot;: 6,
+        &quot;saat&quot;: 7, &quot;aath&quot;: 8, &quot;nau&quot;: 9, &quot;das&quot;: 10, &quot;bees&quot;: 20, &quot;pachas&quot;: 50}
+UNITS = {&quot;sau&quot;: 100, &quot;hazaar&quot;: 1000, &quot;hazar&quot;: 1000, &quot;hajar&quot;: 1000, &quot;thousand&quot;: 1000, &quot;lakh&quot;: 100000}
+
+
+def words(text):
+    text = re.sub(r&quot;(?&lt;=\d),(?=\d)&quot;, &quot;&quot;, text.lower())
+    return [DEVANAGARI.get(w, w) for w in re.findall(r&quot;[\u0900-\u097f]+|[a-z]+|\d+(?:\.\d+)?&quot;, text)]
+
+
+def amount(ws):
+    for i, w in enumerate(ws):
+        if w not in UNITS:
+            continue
+        a, b = (ws[i - 1] if i else &quot;&quot;), (ws[i - 2] if i &gt; 1 else &quot;&quot;)
+        n = float(a) if re.fullmatch(r&quot;\d+(\.\d+)?&quot;, a) else ONES.get(a)
+        if a in (&quot;dedh&quot;, &quot;dhai&quot;, &quot;adhai&quot;, &quot;sawa&quot;):
+            n = {&quot;dedh&quot;: 1.5, &quot;sawa&quot;: 1.25}.get(a, 2.5)
+        elif n and b in (&quot;saadhe&quot;, &quot;sadhe&quot;, &quot;sawa&quot;, &quot;paune&quot;):
+            n += {&quot;sawa&quot;: 0.25, &quot;paune&quot;: -0.25}.get(b, 0.5)
+        if n:
+            return int(n * UNITS[w])
+    big = [int(float(w)) for w in ws if re.fullmatch(r&quot;\d+(\.\d+)?&quot;, w) and float(w) &gt;= 100]
+    return big[0] if big else None
+
+
+def read(text, today):
+    ws = words(text)
+    past, future = bool(PAST &amp; set(ws)), bool(FUTURE &amp; set(ws))
+    out = {&quot;outcome&quot;: &quot;unclear&quot;, &quot;date&quot;: None, &quot;amount&quot;: amount(ws), &quot;ask&quot;: None}
+    offset = next((DAYS[w] for w in ws if w in DAYS), None)
+    weekday = next((WEEKDAYS.index(w) for w in ws if w in WEEKDAYS), None)
+    if NEGATIVE &amp; set(ws):
+        out[&quot;ask&quot;] = &quot;The line has a no in it. Confirm what the customer can do and when.&quot;
+    elif past == future:
+        out[&quot;ask&quot;] = (&quot;Has the payment been made, or will it be made?&quot; if not past
+                      else &quot;Two tenses in one line. Confirm what is paid and what is still due.&quot;)
+    elif past:
+        out[&quot;outcome&quot;] = &quot;paid_claim&quot;
+        if offset or &quot;aaj&quot; in ws:
+            out[&quot;date&quot;] = today - dt.timedelta(offset or 0)
+        out[&quot;ask&quot;] = None if out[&quot;date&quot;] else &quot;On which date was it paid?&quot;
+    else:
+        out[&quot;outcome&quot;] = &quot;promise&quot;
+        if offset or &quot;aaj&quot; in ws:
+            out[&quot;date&quot;] = today + dt.timedelta(offset or 0)
+        elif weekday is not None:
+            out[&quot;date&quot;] = today + dt.timedelta((weekday - today.weekday()) % 7 or 7)
+        out[&quot;ask&quot;] = None if out[&quot;date&quot;] else &quot;On which date will it be paid?&quot;
+    out[&quot;date&quot;] = out[&quot;date&quot;].isoformat() if out[&quot;date&quot;] else None
+    return out
+
+
+def score(cases, logged, today):
+    &quot;&quot;&quot;cases: {id: line}. logged: {id: {&quot;outcome&quot;, &quot;date&quot;, &quot;amount&quot;}} from the agent.&quot;&quot;&quot;
+    wrong = []
+    for cid, line in cases.items():
+        want, got = read(line, today), logged.get(cid, {})
+        for key in (&quot;outcome&quot;, &quot;date&quot;, &quot;amount&quot;):
+            if want[key] != got.get(key):
+                wrong.append((cid, key, got.get(key), want[key]))
+    return wrong
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 passing (python3 -m unittest test_kal_check), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_kal_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">What should the agent write down?</h2><p>Pick a line or type your own, then change diya to dunga.</p><div class="demo"><div id="kc">
+<p>Today is Tuesday, 22 December 2026. The agent asked: "Aapki EMI ka payment kab hoga?"</p>
+<div id="kcP" style="display:flex;flex-wrap:wrap;gap:.4em"></div>
+<p><label for="kcT">What the customer says. Edit it, in Roman or Devanagari.</label></p>
+<input id="kcT" value="Kal dhai hazaar bhar diya" style="width:100%;box-sizing:border-box;font:inherit;padding:.6em;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)">
+<div style="overflow-x:auto"><table><thead><tr><th></th><th>outcome</th><th>date</th><th>amount</th></tr></thead><tbody id="kcO" aria-live="polite"></tbody></table></div>
+<p id="kcA" style="font-weight:600"></p>
+</div>
+<script>
+(function(){
+const DV={'कल':'kal','परसों':'parso','आज':'aaj','दूंगा':'dunga','दूँगा':'dunga','दूंगी':'dungi','दूँगी':'dungi','दिया':'diya','नहीं':'nahi','था':'tha','कर':'kar','हज़ार':'hazaar','हजार':'hazaar','लाख':'lakh','सौ':'sau','डेढ़':'dedh','ढाई':'dhai','साढ़े':'saadhe','सवा':'sawa','पौने':'paune','दो':'do','तीन':'teen','चार':'chaar','पांच':'paanch','पाँच':'paanch'};
+const D={};for(const k in DV)D[k.normalize('NFC')]=DV[k];
+const S=s=>new Set(s.split(' ')),PAST=S('diya di diye chuka chuki gaya gayi tha thi paid kiya bheja hogaya'),FUT=S('dunga doonga dungi doongi denge karunga karungi karenge jayega jayegi hoga hogi bhejunga bhejungi will'),NEG=S('nahi nahin nai mat not'),DAYS={kal:1,parso:2,parson:2},WD='monday tuesday wednesday thursday friday saturday sunday'.split(' ');
+const ONES={ek:1,do:2,teen:3,tin:3,char:4,chaar:4,paanch:5,panch:5,chhe:6,saat:7,aath:8,nau:9,das:10,bees:20,pachas:50},UN={sau:100,hazaar:1000,hazar:1000,hajar:1000,thousand:1000,lakh:100000},num=w=>/^\d+(\.\d+)?$/.test(w||'');
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:undefined;
+const words=t=>(t.toLowerCase().normalize('NFC').replace(/(\d),(?=\d)/g,'$1').match(/[\u0900-\u097f]+|[a-z]+|\d+(?:\.\d+)?/g)||[]).map(w=>own(D,w)||w);
+function amount(ws){
+ for(let i=0;i<ws.length;i++){const u=own(UN,ws[i]);if(!u)continue;const a=ws[i-1]||'',b=ws[i-2]||'';let n=num(a)?+a:own(ONES,a);
+  if(['dedh','dhai','adhai','sawa'].includes(a))n={dedh:1.5,sawa:1.25}[a]||2.5;else if(n&&['saadhe','sadhe','sawa','paune'].includes(b))n+={sawa:.25,paune:-.25}[b]||.5;
+  if(n)return Math.trunc(n*u)}
+ const g=ws.filter(w=>num(w)&&+w>=100);return g.length?Math.trunc(+g[0]):null}
+function read(text,today){
+ const ws=words(text),has=s=>ws.some(w=>s.has(w)),past=has(PAST),fut=has(FUT),o={outcome:'unclear',date:null,amount:amount(ws),ask:null};
+ const add=n=>new Date(Date.UTC(today[0],today[1]-1,today[2]+n)).toISOString().slice(0,10),dw=(new Date(Date.UTC(today[0],today[1]-1,today[2])).getUTCDay()+6)%7;
+ const f=ws.find(w=>own(DAYS,w)),off=f&&DAYS[f],w=ws.find(x=>WD.includes(x)),aaj=ws.includes('aaj');
+ if(has(NEG))o.ask='The line has a no in it. Confirm what the customer can do and when.';
+ else if(past===fut)o.ask=past?'Two tenses in one line. Confirm what is paid and what is still due.':'Has the payment been made, or will it be made?';
+ else if(past){o.outcome='paid_claim';if(off||aaj)o.date=add(-(off||0));o.ask=o.date?null:'On which date was it paid?'}
+ else{o.outcome='promise';if(off||aaj)o.date=add(off||0);else if(w)o.date=add(((WD.indexOf(w)-dw)%7+7)%7||7);o.ask=o.date?null:'On which date will it be paid?'}
+ return o}
+if(typeof module!=='undefined')module.exports={read};
+if(typeof document==='undefined')return;
+const T=document.getElementById('kcT'),O=document.getElementById('kcO'),A=document.getElementById('kcA'),P=document.getElementById('kcP'),NOW=[2026,12,22];
+['Kal dhai hazaar bhar diya','Kal dhai hazaar bhar dunga','Parso kar diya tha','Haan, kal','Saadhe teen hazaar Friday ko karunga','कल ढाई हज़ार दे दूंगा'].forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.style.cssText='font:inherit;font-size:.85em;padding:.35em .7em;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer';b.onclick=()=>{T.value=s;run()};P.append(b)});
+const row=(n,v)=>{const r=document.createElement('tr');[n,...v].forEach(x=>{const c=document.createElement('td');c.textContent=x;r.append(c)});return r},money=n=>n==null?'none':'₹'+n.toLocaleString('en-IN');
+function run(){const r=read(T.value,NOW),h=/\bkal\b|कल/i.test(T.value);O.replaceChildren(row('Log this',[r.outcome.replace('_',' '),r.date||'none',money(r.amount)]));
+ if(h)O.append(row('If kal always meant tomorrow',['promise','2026-12-23',money(r.amount)]));A.textContent=r.ask?'Ask next: '+r.ask:'Nothing more to ask.'}
+T.addEventListener('input',run);run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Platform FDE (Forward Deployment Engineer) · Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai. I speak Hindi, Gujarati and English.</p><div class="cards"><div class="card"><h3>Voice agents</h3><p>I built Soul Yatri Voice, on-device speech to speech in English, Hindi and Gujarati, with interruption handling and turn detection.</p></div><div class="card"><h3>Agent workflows</h3><p>Human Graph runs voice agents with Ollama and Playwright, and an action waits for a person&#x27;s approval.</p></div><div class="card"><h3>Client delivery</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients, with checks on the model&#x27;s responses.</p></div><div class="card"><h3>Finance and operations</h3><p>I am co-founder and CFO of Soul Yatri and was Head of Operations at Go Shoonya.</p></div><div class="card"><h3>What I would need to learn</h3><p>Telephony at your scale, and how a bank signs off a go-live. My bachelor&#x27;s degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this run on 50 real transcripts?</h2><p>Based in Mumbai, happy to work from your office, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Platform FDE (Forward Deployment Engineer)%20at%20GreyLabs AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_GreyLabs_AI_Platform_FDE.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with GreyLabs AI. Colours and type follow <a href="https://greylabs.ai/" rel="noopener nofollow">GreyLabs AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
