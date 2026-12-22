@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A planner that asks a customer only what isn&#x27;t already known, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="She told you on WhatsApp. Don&#x27;t ask her again on the phone. The fix, and a working demo for the Forward Deployed Engineer role at Progent. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f4f4">
+<meta property="og:title" content="She told you on WhatsApp. Don&#x27;t ask her again on the phone.">
+<meta property="og:description" content="She told you on WhatsApp. Don&#x27;t ask her again on the phone. The fix, and a working demo for the Forward Deployed Engineer role at Progent. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f4f4f4;--surface:#ffffff;--text:#000000;--muted:#555555;--line:#d5d5d5;--primary:#000000;--onPrimary:#ffffff;--accent:#c2410c;--radius:14px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/progent/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/progent/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A planner that asks a customer only what isn&#x27;t already known, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="She told you on WhatsApp. Don&#x27;t ask her again on the phone. The fix, and a working demo for the Forward Deployed Engineer role at Progent. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Progent. <a href="https://www.progent.ai/" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Progent</span><span>Forward Deployed Engineer · Mumbai, office</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Context gets lost between channels, teams, and handoffs, so customers end up repeating themselves.”<cite>— <a href="https://www.progent.ai/" rel="noopener nofollow" target="_blank">Your homepage, 23 Dec 2026</a></cite></blockquote>
+<h1>She told you on WhatsApp. Don&#x27;t ask her again on the phone.</h1>
+<p class="lede">You want people who have built something, so I built a piece of your problem. Before an agent asks anything, it checks what the customer already said, where, and whether it&#x27;s still true. In my example, a hospital booking drops from 6 questions to 3.</p>
+<div class="btns"><a class="btn" href="#demo">Try it</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployed Engineer, Mumbai, office. “Freshers can apply.” Speak with users, build with AI, APIs, databases and MCP, and take it to deployment.</div><a href="https://jobs.weekday.works/forward-deployed-engineer-at-progent-ai-wkdy3hm9t9" rel="noopener nofollow" target="_blank">https://jobs.weekday.works/forward-deployed-engineer-at-progent-ai-wkdy3hm9t9</a></li><li><div class="meta">23 Dec 2026 · Your careers page</div><div>It says “No open roles right now” and invites open applications. A job board still carries the role above, so people who check your site may give up.</div><a href="https://www.progent.ai/careers" rel="noopener nofollow" target="_blank">https://www.progent.ai/careers</a></li><li><div class="meta">23 Dec 2026 · What you promise customers</div><div>“Every task carries its own history, the owner, the next step, and what is stuck.” You start with hospitals, so my example is a hospital booking.</div><a href="https://www.progent.ai/about" rel="noopener nofollow" target="_blank">https://www.progent.ai/about</a></li><li><div class="meta">23 Dec 2026 · Your site</div><div>In the 8 pages I read, none has a link-preview image, so a shared link looks bare. On a simulated slow phone the main content took 5.4 seconds. The site has no sitemap.</div><a href="https://www.progent.ai/" rel="noopener nofollow" target="_blank">https://www.progent.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Your “start over” point, shown as a phone call.</h2><p>Your homepage says 66% of customers are forced to start over. This lets a visitor hear it. Switch between the two calls. The people and details are made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>How the problem is shown</td><td>a percentage and two lines</td><td>the same call, twice</td></tr><tr><td>What the visitor sees of the fix</td><td>“That missing layer is what Progent provides”</td><td>what the agent no longer asks</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:900px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.progent.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Knowing the answer isn&#x27;t enough.</h2><p>The easy version is “if we have it, use it.” That goes wrong in four ways, so each has its own rule and test.</p><div class="tablewrap"><table><thead><tr><th scope="col">On record</th><th scope="col">The easy version does</th><th scope="col">This does</th></tr></thead><tbody><tr><td>Thursday on WhatsApp, Friday by phone</td><td>picks one</td><td>asks which is right</td></tr><tr><td>Insurer from nine months ago</td><td>uses it</td><td>asks if it is still right</td></tr><tr><td>An old policy number</td><td>reads it out to whoever is calling</td><td>asks for it, and never says it</td></tr><tr><td>The same phone number written two ways</td><td>sees a conflict</td><td>sees one number</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">ask_once.py: use, confirm, choose or ask.</h2><p>Each detail has its own shelf life: a name lasts for years, a preferred time for two days. The business sets these numbers, not the model.</p><p>The decision is plain code, so it can be tested and explained. A model would do the parts around it: pulling facts out of messages, and phrasing the question naturally.</p><p>Limits: it trusts that the facts were read correctly and belong to this person. Before using any of it, the agent has to know who is calling. The version on this page matches Python on 2,500 random cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Before an agent asks a customer anything, check what they already said, where, and whether it still holds.
+
+  python3 ask_once.py visit.json
+
+For each detail the next step needs, one of four answers:
+  use      known and recent: don&#x27;t ask
+  confirm  known but old: check it is still right
+  choose   two recent answers disagree: ask which one is right
+  ask      not known, or private and in doubt (a private detail is never read out to the caller)
+&quot;&quot;&quot;
+import json, re, sys
+from datetime import date
+
+
+def same(field, value):
+    &quot;&quot;&quot;How two answers are compared: phones by their last ten digits, everything else without case or spacing.&quot;&quot;&quot;
+    if field == &quot;phone&quot;:
+        return re.sub(r&quot;\D&quot;, &quot;&quot;, value)[-10:]
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, value).strip().lower()
+
+
+def plan(needs, facts, today):
+    &quot;&quot;&quot;needs: [{&quot;field&quot;, &quot;good_for&quot; (days), &quot;private&quot;}]. facts: [{&quot;field&quot;, &quot;value&quot;, &quot;from&quot;, &quot;on&quot;}]. Returns one step per need.&quot;&quot;&quot;
+    out = []
+    for need in needs:
+        field, known = need[&quot;field&quot;], []
+        for f in sorted((f for f in facts if f[&quot;field&quot;] == need[&quot;field&quot;] and f[&quot;value&quot;].strip()), key=lambda f: f[&quot;on&quot;], reverse=True):
+            if same(field, f[&quot;value&quot;]) not in [same(field, k[&quot;value&quot;]) for k in known]:
+                known.append(f)                                  # newest mention of each different answer
+        fresh = [f for f in known if (date.fromisoformat(today) - date.fromisoformat(f[&quot;on&quot;])).days &lt;= need[&quot;good_for&quot;]]
+        act = &quot;ask&quot; if not known else &quot;confirm&quot; if not fresh else &quot;choose&quot; if len(fresh) &gt; 1 else &quot;use&quot;
+        if need.get(&quot;private&quot;) and act in (&quot;confirm&quot;, &quot;choose&quot;):
+            act, fresh, known = &quot;ask&quot;, [], []
+        shown = fresh if act in (&quot;use&quot;, &quot;choose&quot;) else known[:1]
+        out.append({&quot;field&quot;: field, &quot;act&quot;: act, &quot;values&quot;: [f[&quot;value&quot;] for f in shown], &quot;from&quot;: [f[&quot;from&quot;] for f in shown]})
+    return out
+
+
+def say(step):
+    f, v = step[&quot;field&quot;], step[&quot;values&quot;]
+    return {&quot;use&quot;: &quot;&quot;, &quot;ask&quot;: f&quot;What is your {f}?&quot;, &quot;confirm&quot;: f&quot;Is your {f} still {v[0] if v else &#x27;&#x27;}?&quot;, &quot;choose&quot;: f&quot;Which {f} is right: {&#x27; or &#x27;.join(v)}?&quot;}[step[&quot;act&quot;]]
+
+
+if __name__ == &quot;__main__&quot;:
+    c = json.load(open(sys.argv[1]))
+    steps = plan(c[&quot;needs&quot;], c[&quot;facts&quot;], c[&quot;today&quot;])
+    for s in steps:
+        print(f&quot;{s[&#x27;act&#x27;]:8} {s[&#x27;field&#x27;]}: &quot; + (say(s) or f&quot;{s[&#x27;values&#x27;][0]} (from {s[&#x27;from&#x27;][0]})&quot;))
+    print(f&quot;{sum(s[&#x27;act&#x27;] != &#x27;use&#x27; for s in steps)} questions instead of {len(steps)}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_ask_once), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_ask_once</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Take something off the record and see what it asks.</h2><p>Untick a fact. The questions change.</p><div class="demo"><div id="pg"><style>#pg label.c{display:flex;gap:10px;align-items:flex-start;padding:7px 0}#pg input{width:20px;height:20px;flex:none;margin-top:2px}#pg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}#pg ul{list-style:none;padding:0;margin:6px 0}#pg li{padding:9px 0;border-bottom:1px solid var(--line)}#pg li small{display:block;color:var(--muted);font-size:14px}</style><div class="g"><fieldset style="border:0;padding:0;margin:0"><legend><b>What the hospital has on record</b></legend><div id="pgf"></div></fieldset><div><b id="pgn" aria-live="polite"></b><ul id="pgl"></ul></div></div></div>
+<script>(function(){function same(f,v){return f==='phone'?v.replace(/\D/g,'').slice(-10):v.replace(/\s+/g,' ').trim().toLowerCase()}
+function plan(N,F,today){return N.map(function(n){var f=n.field,k=[];F.filter(function(x){return x.field===f&&x.value.trim()}).map(function(x,i){return [x,i]}).sort(function(a,b){return a[0].on<b[0].on?1:a[0].on>b[0].on?-1:a[1]-b[1]}).forEach(function(p){if(!k.some(function(y){return same(f,y.value)===same(f,p[0].value)}))k.push(p[0])});var r=k.filter(function(x){return (Date.parse(today)-Date.parse(x.on))/864e5<=n.good_for}),a=!k.length?'ask':!r.length?'confirm':r.length>1?'choose':'use';if(n.private&&(a==='confirm'||a==='choose')){a='ask';r=[];k=[]}var s=a==='use'||a==='choose'?r:k.slice(0,1);return {field:f,act:a,values:s.map(function(x){return x.value}),from:s.map(function(x){return x.from})}})}
+function say(s){var f=s.field,v=s.values;return {use:'',ask:'What is your '+f+'?',confirm:'Is your '+f+' still '+(v[0]||'')+'?',choose:'Which '+f+' is right: '+v.join(' or ')+'?'}[s.act]}
+
+var V={"today": "2026-12-23", "needs": [{"field": "name", "good_for": 3650}, {"field": "phone", "good_for": 365}, {"field": "doctor", "good_for": 30}, {"field": "time", "good_for": 2}, {"field": "insurer", "good_for": 180}, {"field": "policy number", "good_for": 180, "private": true}], "facts": [{"field": "name", "value": "Asha Rao", "from": "WhatsApp", "on": "2026-12-22"}, {"field": "phone", "value": "+91 98200 00000", "from": "WhatsApp", "on": "2026-12-22"}, {"field": "phone", "value": "9820000000", "from": "front desk", "on": "2026-06-02"}, {"field": "doctor", "value": "Dr Mehta", "from": "WhatsApp", "on": "2026-12-22"}, {"field": "time", "value": "Thursday 5 pm", "from": "WhatsApp", "on": "2026-12-22"}, {"field": "time", "value": "Friday 11 am", "from": "phone call", "on": "2026-12-23"}, {"field": "insurer", "value": "Acme Health", "from": "front desk", "on": "2026-03-10"}, {"field": "policy number", "value": "AH-1029", "from": "front desk", "on": "2026-03-10"}]},f=document.getElementById('pgf'),l=document.getElementById('pgl');V.facts.forEach(function(x,i){var b=document.createElement('label'),c=document.createElement('input');b.className='c';c.type='checkbox';c.checked=true;c.onchange=run;b.append(c,x.field+': '+x.value+' ('+x.from+', '+x.on.split('-').reverse().join('/')+')');f.append(b)});function run(){var on=[].map.call(f.querySelectorAll('input'),function(c){return c.checked}),s=plan(V.needs,V.facts.filter(function(x,i){return on[i]}),V.today),q=s.filter(function(x){return x.act!=='use'}).length;document.getElementById('pgn').textContent=q+(q===1?' question':' questions')+' to ask, instead of '+s.length;l.textContent='';s.forEach(function(x){var i=document.createElement('li'),m=document.createElement('small');i.textContent=say(x)||x.field+': '+x.values[0];m.textContent={use:'Already known from '+x.from[0]+'. Not asked.',confirm:'Known, but old.',choose:'Two recent answers disagree.',ask:x.field==='policy number'?'Private, so an old number is never read out.':'Not known yet.'}[x.act];i.append(m);l.append(i)})}run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Mumbai, office</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai who builds things and finishes them.</p><div class="cards"><div class="card"><h3>Agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Voice</h3><p>I built a speech-to-speech system for English, Hindi and Gujarati that runs on the device, with interruptions, turn-taking and memory of the conversation.</p></div><div class="card"><h3>APIs and databases</h3><p>FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech. PostgreSQL, Docker and Git.</p></div><div class="card"><h3>The customer&#x27;s side</h3><p>I ran operations at Go Shoonya and am co-founder and CFO of Soul Yatri, a wellness platform.</p></div><div class="card"><h3>What I would need to learn</h3><p>Hospital systems and insurance pre-approvals. My bachelor&#x27;s degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one real workflow.</h2><p>I live in Mumbai, can work from your office, and am available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20Progent">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Progent_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Progent. Colours and type follow <a href="https://www.progent.ai/" rel="noopener nofollow">Progent’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
