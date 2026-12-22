@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An order confirmation check for German and English numbers, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The supplier confirmed 1.250 screws. Is that 1,250, or one and a quarter? The fix, and a working demo for the Forward Deployed Engineer Intern role at Lio. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The supplier confirmed 1.250 screws. Is that 1,250, or one and a quarter?">
+<meta property="og:description" content="The supplier confirmed 1.250 screws. Is that 1,250, or one and a quarter? The fix, and a working demo for the Forward Deployed Engineer Intern role at Lio. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f5f5;--text:#010203;--muted:#4d5a5b;--line:#d9e0e0;--primary:#0d5c5f;--onPrimary:#ffffff;--accent:#0d5c5f;--radius:3px;--display:'Newsreader';--body:'Instrument Sans';--mono:'JetBrains Mono';--dw:300;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/lio/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/lio/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An order confirmation check for German and English numbers, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The supplier confirmed 1.250 screws. Is that 1,250, or one and a quarter? The fix, and a working demo for the Forward Deployed Engineer Intern role at Lio. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Lio. <a href="https://www.lio.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Lio</span><span>Forward Deployed Engineer Intern · Munich, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You want to understand a problem before you solve it.”<cite>— <a href="https://jobs.ashbyhq.com/lio/79ab27cf-0508-4f00-97b8-1149b1ddc91e" rel="noopener nofollow" target="_blank">Your Forward Deployed Engineer Intern post, 23 Dec 2026</a></cite></blockquote>
+<h1>The supplier confirmed 1.250 screws. Is that 1,250, or one and a quarter?</h1>
+<p class="lede">In German, 1.250 is one thousand two hundred and fifty. In English, it is one and a quarter. An agent that reads both kinds of supplier needs proof, not a guess. I built a check that finds the proof in the same document, or asks.</p>
+<div class="btns"><a class="btn" href="#demo">Read a confirmation</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployed Engineer Intern, Munich, for enrolled students. Connect AI agents to systems such as SAP and Coupa, and debug them live with customers.</div><a href="https://jobs.ashbyhq.com/lio/79ab27cf-0508-4f00-97b8-1149b1ddc91e" rel="noopener nofollow" target="_blank">https://jobs.ashbyhq.com/lio/79ab27cf-0508-4f00-97b8-1149b1ddc91e</a></li><li><div class="meta">23 Dec 2026 · Edge cases</div><div>Your home page promises that agents do the operative work “including all edge cases”. This is one small edge case, done properly.</div><a href="https://www.lio.ai/" rel="noopener nofollow" target="_blank">https://www.lio.ai/</a></li><li><div class="meta">23 Dec 2026 · Your home page on a slow phone</div><div>In a slow-phone test, the largest item appeared after 10.4 seconds. Google&#x27;s target is 2.5. On desktop it took 0.9.</div><a href="https://www.lio.ai/" rel="noopener nofollow" target="_blank">https://www.lio.ai/</a></li><li><div class="meta">23 Dec 2026 · Data for search engines</div><div>The structured data on 3 of the 8 pages I read is not valid JSON, so search engines may ignore it.</div><a href="https://www.lio.ai/" rel="noopener nofollow" target="_blank">https://www.lio.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Two decisions, not three emails.</h2><p>This is an idea for a buyer&#x27;s inbox, in your website&#x27;s style. The agent accepts the line that matches and explains how it read the number. The buyer only decides on the changes. Try the buttons. The order is made up, and I haven&#x27;t seen your product.</p><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">The supplier wrote</th><th scope="col">The agent says</th></tr></thead><tbody><tr><td>M6 screws</td><td>1.250 at 0,08</td><td>accepted: 1,250 pieces, German style</td></tr><tr><td>Bearings</td><td>40 boxes of 10 at 131,00</td><td>the price is up 4.8%</td></tr><tr><td>Seals</td><td>90, on 12 February</td><td>11 days late</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1150px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.lio.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What counts as proof.</h2><p>One number often settles the whole document. Each of these is a test.</p><div class="tablewrap"><table><thead><tr><th scope="col">The document contains</th><th scope="col">What it proves</th></tr></thead><tbody><tr><td>12,50</td><td>German: English never groups two digits</td></tr><tr><td>1.250,00</td><td>German: the last mark is the decimal</td></tr><tr><td>1.250.000</td><td>German: a decimal mark can&#x27;t appear twice</td></tr><tr><td>1.250 and nothing else</td><td>nothing, so the agent asks</td></tr><tr><td>12,50 and 12.50</td><td>two styles, so the agent asks about unclear numbers</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">confirm_check.py: read it, then compare it.</h2><p>It uses exact fractions, so a price of 0,08 stays 0.08. Boxes become pieces before anything is compared, so 25 boxes of 50 match an order for 1,250.</p><p>I wrote 20,000 random amounts in both styles. It read every one correctly.</p><p>Limits: it starts from text that is already sorted into fields, so it doesn&#x27;t read a PDF. It doesn&#x27;t know Swiss 1&#x27;250 or Indian 1,00,000. A price 1% higher, or a delivery 2 days late, passes, and each company would choose its own limits. The version on this page matches Python on 5,000 random orders.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;A supplier confirms an order. Did they confirm what you ordered?
+
+  python3 confirm_check.py order.json
+
+&quot;1.250&quot; is 1,250 to a German supplier and one and a quarter to an American one. The program looks at every number
+in the document for proof of the style: &quot;12,50&quot; can only be German, &quot;12.50&quot; can only be English. Without proof it asks.
+Then it compares quantity, price and date, turning boxes into pieces first. Money is in cents.
+&quot;&quot;&quot;
+import datetime, json, re, sys
+from fractions import Fraction
+
+ONE = re.compile(r&quot;[0-9]+(?:[.,][0-9]+)*&quot;)
+
+
+def style(texts):
+    &quot;&quot;&quot;&quot;German&quot;, &quot;English&quot;, &quot;mixed&quot; or &quot;unknown&quot;, judged from numbers that can only be read one way.&quot;&quot;&quot;
+    seen = set()
+    for t in texts:
+        for n in ONE.findall(t):
+            marks = re.findall(r&quot;[.,]&quot;, n)
+            if not marks:
+                continue
+            tail = len(re.split(r&quot;[.,]&quot;, n)[-1])
+            if len(set(marks)) == 2:  # 1.250,00: the last mark is the decimal one
+                seen.add(&quot;German&quot; if marks[-1] == &quot;,&quot; else &quot;English&quot;)
+            elif len(marks) &gt; 1:  # 1.250.000: a mark used twice can only group thousands
+                seen.add(&quot;German&quot; if marks[0] == &quot;.&quot; else &quot;English&quot;)
+            elif tail != 3 or n[0] == &quot;0&quot; or len(re.split(r&quot;[.,]&quot;, n)[0]) &gt; 3:  # 12,50 or 0,125: a decimal
+                seen.add(&quot;German&quot; if marks[0] == &quot;,&quot; else &quot;English&quot;)
+    return &quot;mixed&quot; if len(seen) == 2 else seen.pop() if seen else &quot;unknown&quot;
+
+
+def number(text, how):
+    &quot;&quot;&quot;Return an exact number, or None if it could be read two ways.&quot;&quot;&quot;
+    m = ONE.search(text)
+    if not m:
+        return None
+    n = m[0]
+    if not re.search(r&quot;[.,]&quot;, n):
+        return Fraction(n)
+    how = style([n]) if style([n]) != &quot;unknown&quot; else how
+    if how not in (&quot;German&quot;, &quot;English&quot;):
+        return None
+    group, point = (&quot;.&quot;, &quot;,&quot;) if how == &quot;German&quot; else (&quot;,&quot;, &quot;.&quot;)
+    n = n.replace(group, &quot;&quot;).replace(point, &quot;.&quot;)
+    return Fraction(n) if n.count(&quot;.&quot;) &lt; 2 else None
+
+
+def plain(x):
+    return str(x.numerator) if x.denominator == 1 else f&quot;{float(x):.3f}&quot;.rstrip(&quot;0&quot;)
+
+
+def check(order, reply, late=2, dearer=Fraction(1, 100)):
+    &quot;&quot;&quot;order: {item: {&quot;pieces&quot;, &quot;cents&quot;, &quot;by&quot;}}. reply: [{&quot;item&quot;, &quot;quantity&quot;, &quot;pack&quot;, &quot;price&quot;, &quot;date&quot;}] as written.
+    &quot;price&quot; is for one unit as confirmed (a piece or a pack). Returns (style, [(item, result, reasons)]).&quot;&quot;&quot;
+    how = style([r[k] for r in reply for k in (&quot;quantity&quot;, &quot;price&quot;)])
+    out, seen = [], set()
+    for r in reply:
+        item, why, ask = r[&quot;item&quot;], [], []
+        if item not in order:
+            out.append((item, &quot;ask&quot;, [&quot;you did not order this&quot;]))
+            continue
+        if item in seen:
+            out.append((item, &quot;ask&quot;, [&quot;this item is confirmed twice&quot;]))
+            continue
+        seen.add(item)
+        o, q, p = order[item], number(r[&quot;quantity&quot;], how), number(r[&quot;price&quot;], how)
+        if q is None:
+            ask.append(f&quot;“{r[&#x27;quantity&#x27;]}” can be read two ways&quot;)
+        elif q * r[&quot;pack&quot;] != o[&quot;pieces&quot;]:
+            got = q * r[&quot;pack&quot;]
+            why.append(f&quot;{plain(got)} pieces confirmed, {o[&#x27;pieces&#x27;]} ordered&quot;)
+        if p is None:
+            ask.append(f&quot;“{r[&#x27;price&#x27;]}” can be read two ways&quot;)
+        else:
+            each = p * 100 / r[&quot;pack&quot;]
+            if each &gt; o[&quot;cents&quot;] * (1 + dearer):
+                tenths = int((each / o[&quot;cents&quot;] - 1) * 1000 + Fraction(1, 2))  # rounded exactly, half goes up
+                why.append(f&quot;price is up {tenths // 10}.{tenths % 10}%&quot;)
+        days = (datetime.date.fromisoformat(r[&quot;date&quot;]) - datetime.date.fromisoformat(o[&quot;by&quot;])).days
+        if days &gt; late:
+            why.append(f&quot;{days} days late&quot;)
+        out.append((item, &quot;ask&quot; if ask else &quot;changed&quot; if why else &quot;matches&quot;, ask + why or [&quot;as ordered&quot;]))
+    out += [(i, &quot;changed&quot;, [&quot;not confirmed at all&quot;]) for i in order if i not in seen]
+    return how, out
+
+
+if __name__ == &quot;__main__&quot;:
+    d = json.load(open(sys.argv[1], encoding=&quot;utf-8&quot;))
+    how, res = check(d[&quot;order&quot;], d[&quot;reply&quot;])
+    print(f&quot;The numbers are written in {how} style.&quot; if how in (&quot;German&quot;, &quot;English&quot;) else &quot;The number style is not clear.&quot;)
+    for item, result, why in res:
+        print(f&quot;  {item}: {result}. {&#x27;; &#x27;.join(why)}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_confirm_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_confirm_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Write like a supplier.</h2><p>Try 1.250 with a price of 1,00, then 1.00, then 1.</p><div class="demo"><div id="oc"><style>#oc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}#oc input{width:100%;box-sizing:border-box;font:17px var(--body);padding:12px;border:1px solid #6f7f80;border-radius:3px;margin-top:4px;background:#fff;color:#010203}#oc .p{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}#oc .p button{font:15px var(--body);background:#fff;color:#0d4a4c;border:1px solid #5b8f90;border-radius:3px;padding:10px 15px;min-height:44px;cursor:pointer}#oco{font-size:1.7rem;margin:10px 0 2px;font-family:var(--display)}</style><p>You ordered 1,250 pieces at €1.00 each, by 1 February 2027.</p><div class="g"><label>Quantity, as written<input type="text" id="oc1" value="1.250"></label><label>Pieces in one unit<input type="number" id="oc2" value="1" min="1"></label><label>Price of one unit, €<input type="text" id="oc3" value="1,00"></label><label>Delivery date<input type="date" id="oc4" value="2027-02-01"></label></div><div class="p" role="group" aria-label="Examples"><button type="button">German: 1.250 at 1,00</button><button type="button">English: 1.250 at 1.00</button><button type="button">No proof: 1.250 at 1</button><button type="button">25 boxes of 50 at 50,00</button></div><p id="oco" aria-live="polite"></p><p id="ocw"></p></div>
+<script>(function(){var ONE=/[0-9]+(?:[.,][0-9]+)*/;
+function style(T){var s=new Set();T.forEach(function(t){(t.match(new RegExp(ONE.source,'g'))||[]).forEach(function(n){var m=n.match(/[.,]/g);if(!m)return;var p=n.split(/[.,]/),two=new Set(m).size===2;if(two)s.add(m[m.length-1]===','?'German':'English');else if(m.length>1)s.add(m[0]==='.'?'German':'English');else if(p[p.length-1].length!==3||n[0]==='0'||p[0].length>3)s.add(m[0]===','?'German':'English')})});return s.size===2?'mixed':s.size?Array.from(s)[0]:'unknown'}
+function number(t,how){var m=ONE.exec(t);if(!m)return null;var n=m[0];if(!/[.,]/.test(n))return [BigInt(n),1n];var own=style([n]);if(own!=='unknown')how=own;if(how!=='German'&&how!=='English')return null;var g=how==='German'?'.':',',d=how==='German'?',':'.';n=n.split(g).join('').split(d).join('.');var p=n.split('.');if(p.length>2)return null;return [BigInt(p.join('')),10n**BigInt((p[1]||'').length)]}
+function plain(a,b){return a%b===0n?String(a/b):(Number(a)/Number(b)).toFixed(3).replace(/0+$/,'')}
+function check(order,reply,late){if(late==null)late=2;var how=style([].concat.apply([],reply.map(function(r){return [r.quantity,r.price]}))),out=[],seen=new Set();reply.forEach(function(r){var o=order[r.item];if(!o)return out.push([r.item,'ask',['you did not order this']]);if(seen.has(r.item))return out.push([r.item,'ask',['this item is confirmed twice']]);seen.add(r.item);var why=[],ask=[],q=number(r.quantity,how),p=number(r.price,how),k=BigInt(r.pack),c=BigInt(o.cents);if(!q)ask.push('“'+r.quantity+'” can be read two ways');else if(q[0]*k!==BigInt(o.pieces)*q[1])why.push(plain(q[0]*k,q[1])+' pieces confirmed, '+o.pieces+' ordered');if(!p)ask.push('“'+r.price+'” can be read two ways');else if(p[0]*10000n>c*101n*p[1]*k){var D=p[1]*k*c,t=((p[0]*100n-D)*2000n+D)/(2n*D);why.push('price is up '+t/10n+'.'+t%10n+'%')}var d=Math.round((Date.parse(r.date)-Date.parse(o.by))/864e5);if(d>late)why.push(d+' days late');var all=ask.concat(why);out.push([r.item,ask.length?'ask':why.length?'changed':'matches',all.length?all:['as ordered']])});Object.keys(order).forEach(function(i){if(!seen.has(i))out.push([i,'changed',['not confirmed at all']])});return [how,out]}
+
+var q=function(i){return document.getElementById(i)},E=[['1.250',1,'1,00'],['1.250',1,'1.00'],['1.250',1,'1'],['25',50,'50,00']];function run(){var r=check({A:{pieces:1250,cents:100,by:'2027-02-01'}},[{item:'A',quantity:q('oc1').value,pack:Math.max(1,Math.floor(+q('oc2').value)||1),price:q('oc3').value,date:q('oc4').value||'2027-02-01'}]),x=r[1][0];q('oco').textContent={matches:'Confirmed as ordered',changed:'The supplier changed something',ask:'Ask the supplier'}[x[1]];q('ocw').textContent=x[2].join('; ').replace(/^./,function(c){return c.toUpperCase()})+'. '+(r[0]==='German'||r[0]==='English'?'The numbers are in '+r[0]+' style.':r[0]==='mixed'?'The numbers mix two styles.':'Nothing proves which style the numbers use.')}['oc1','oc2','oc3','oc4'].forEach(function(i){q(i).oninput=run});[].forEach.call(document.querySelectorAll('#oc .p button'),function(b,i){b.onclick=function(){q('oc1').value=E[i][0];q('oc2').value=E[i][1];q('oc3').value=E[i][2];q('oc4').value='2027-02-01';run()}});run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer Intern · Munich, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student from Mumbai. You asked to see what I&#x27;ve built.</p><div class="cards"><div class="card"><h3>Agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Voice</h3><p>A speech-to-speech system for English, Hindi and Gujarati that runs on the device, with interruptions and turn-taking.</p></div><div class="card"><h3>Real customers</h3><p>FastAPI, Next.js and Expo / React Native workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>Running something</h3><p>Co-founder and CFO of Soul Yatri: finance, operations and partnerships.</p></div><div class="card"><h3>What I would need to learn</h3><p>SAP, Oracle and procurement itself. I don&#x27;t speak German yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which edge case is on your list this week?</h2><p>I&#x27;m enrolled at NMIMS until 2028 and would move to Munich. As an Indian citizen, I need a visa to work in Germany.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer Intern%20at%20Lio">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Lio_Forward_Deployed_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Lio. Colours and type follow <a href="https://www.lio.ai/" rel="noopener nofollow">Lio’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
