@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An approval gate that covers exactly what the person saw, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="What if the invoice changes in those three minutes? The fix, and a working demo for the Forward Deployed AI Engineer, Mumbai role at Supervity. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="What if the invoice changes in those three minutes?">
+<meta property="og:description" content="What if the invoice changes in those three minutes? The fix, and a working demo for the Forward Deployed AI Engineer, Mumbai role at Supervity. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4ffe7;--text:#141414;--muted:#5c5c5c;--line:#dfe5d6;--primary:#141414;--onPrimary:#ffffff;--accent:#c6f45e;--radius:12px;--display:'Funnel Display';--body:'Poppins';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/supervity/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/supervity/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An approval gate that covers exactly what the person saw, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="What if the invoice changes in those three minutes? The fix, and a working demo for the Forward Deployed AI Engineer, Mumbai role at Supervity. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Supervity</span><span>Forward Deployed AI Engineer, Mumbai · Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“09:43 Exception routed to owner. 09:46 Approval captured and attached.”<cite>— <a href="https://www.supervity.ai/governance" rel="noopener nofollow" target="_blank">Audit playback on Supervity&#x27;s governance page, read 22 Dec 2026</a></cite></blockquote>
+<h1>What if the invoice changes in those three minutes?</h1>
+<p class="lede">An approval stored against an invoice number also releases a changed amount or a new bank account. I built the gate a deployment needs at that step: the approval covers one version of the invoice under one policy, and any change goes back to the person with the difference shown.</p>
+<div class="btns"><a class="btn" href="#demo">Change the invoice</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Job page</div><div>Mumbai, on-site. Integrate the platform with ERPs, SAP or Coupa, and make sure human-in-the-loop governance controls are in the final client product.</div><a href="https://www.supervity.ai/careers/forward-deployed-ai-engineer-india" rel="noopener nofollow" target="_blank">https://www.supervity.ai/careers/forward-deployed-ai-engineer-india</a></li><li><div class="meta">22 Dec 2026 · Governance page</div><div>Rules are checked before consequential work runs, high-impact actions wait for a person, and any decision can be reconstructed. The page does not say what happens when the item changes while it waits.</div><a href="https://www.supervity.ai/governance" rel="noopener nofollow" target="_blank">https://www.supervity.ai/governance</a></li><li><div class="meta">22 Dec 2026 · Accounts Payable AI Employee page</div><div>Agents pull invoices from emails, portals and ERPs, match them, route approvals and sync payments. A corrected invoice can therefore arrive from another source mid-approval. A small thing on the same page: &quot;88% Reduction in Cycle Times&quot; is captioned with invoice cost falling from $7 to $1.20, which is an 83% cost drop.</div><a href="https://www.supervity.ai/accounts-payable-ai-employee" rel="noopener nofollow" target="_blank">https://www.supervity.ai/accounts-payable-ai-employee</a></li></ul></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One approval, three ways it can go stale.</h2><p>This is a question about the integration, not a claim about your product. I have only read the public pages.</p><div class="tablewrap"><table><thead><tr><th scope="col">While the invoice waits</th><th scope="col">If the approval is tied to the number</th><th scope="col">What the gate does</th></tr></thead><tbody><tr><td>Bank account changes</td><td>pays the new account</td><td>refuses, shows the bank change</td></tr><tr><td>Amount is corrected</td><td>pays the new amount</td><td>refuses, shows the amount change</td></tr><tr><td>Finance lowers the limit</td><td>pays under the old rule</td><td>asks again under the new policy</td></tr><tr><td>Payment call is repeated</td><td>may pay twice</td><td>second call is refused</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">approval_gate.py: submit, approve, pay, replay.</h2><p>submit() applies the policy and says why a person is needed. approve() rereads the invoice and compares it with what was shown. pay() releases only that version, once. replay() recomputes every policy decision from the log.</p><p>Python standard library, 7 unit tests, invented data, no ERP connected. Two limits: a real deployment needs the log and the paid list in a database, and a crash between marking and sending leaves a payment to check by hand.</p>
+<pre><code>&quot;&quot;&quot;An approval that covers exactly what the person saw.
+
+An AP agent routes an exception to a person and waits. While it waits, the invoice can change: a
+corrected amount, a new bank account, a new spending limit. If the approval is stored against the
+invoice number alone, it also releases the changed version. Here it is stored against a fingerprint
+of the invoice and the policy together, so any change sends it back with the difference shown.
+
+Every step is appended to `log`, and replay() recomputes each policy decision from that log.
+&quot;&quot;&quot;
+import hashlib
+import json
+
+
+def reasons(invoice, policy):
+    &quot;&quot;&quot;Why a person has to look. An empty list means the agent may pay by itself.&quot;&quot;&quot;
+    why = []
+    if invoice[&quot;amount&quot;] &gt; policy[&quot;limit&quot;]:
+        why.append(f&quot;amount {invoice[&#x27;amount&#x27;]} is over the limit {policy[&#x27;limit&#x27;]}&quot;)
+    if invoice[&quot;bank&quot;] != policy[&quot;vendor_banks&quot;].get(invoice[&quot;vendor&quot;]):
+        why.append(&quot;bank account does not match the vendor record&quot;)
+    if not invoice[&quot;po_matched&quot;]:
+        why.append(&quot;no purchase order match&quot;)
+    return why
+
+
+def fingerprint(invoice, policy):
+    return hashlib.sha256(json.dumps([invoice, policy], sort_keys=True).encode()).hexdigest()
+
+
+class Gate:
+    def __init__(self):
+        self.log, self.shown, self.released, self.paid = [], {}, {}, set()
+
+    def _add(self, event, invoice, policy, **extra):
+        self.log.append(json.loads(json.dumps({&quot;event&quot;: event, &quot;invoice&quot;: invoice, &quot;policy&quot;: policy, **extra})))
+
+    def submit(self, invoice, policy):
+        &quot;&quot;&quot;&#x27;released&#x27; when no rule is hit, otherwise &#x27;waiting&#x27; for a person.&quot;&quot;&quot;
+        why, key = reasons(invoice, policy), invoice[&quot;id&quot;]
+        self.released.pop(key, None)
+        if why:
+            self.shown[key] = json.loads(json.dumps([invoice, policy]))
+        else:
+            self.released[key] = fingerprint(invoice, policy)
+        self._add(&quot;waiting&quot; if why else &quot;released&quot;, invoice, policy, reasons=why)
+        return &quot;waiting&quot; if why else &quot;released&quot;
+
+    def approve(self, invoice, policy, person):
+        &quot;&quot;&quot;invoice and policy are read again at the moment of approval.&quot;&quot;&quot;
+        seen_invoice, seen_policy = self.shown[invoice[&quot;id&quot;]]
+        changed = [k for k in invoice if invoice[k] != seen_invoice.get(k)] + [&quot;policy&quot;] * (policy != seen_policy)
+        if changed:
+            self._add(&quot;approval refused&quot;, invoice, policy, person=person, changed=changed)
+            self.submit(invoice, policy)
+            return changed
+        self.released[invoice[&quot;id&quot;]] = fingerprint(invoice, policy)
+        self._add(&quot;approved&quot;, invoice, policy, person=person)
+        return []
+
+    def pay(self, invoice, policy, send):
+        &quot;&quot;&quot;Pays once, and only the version that was released.&quot;&quot;&quot;
+        key = invoice[&quot;id&quot;]
+        if key in self.paid or self.released.get(key) != fingerprint(invoice, policy):
+            self._add(&quot;payment refused&quot;, invoice, policy)
+            return False
+        self.paid.add(key)  # before sending: a crash must not lead to a second payment
+        self._add(&quot;paid&quot;, invoice, policy)
+        send(invoice)
+        return True
+
+
+def replay(log):
+    &quot;&quot;&quot;Entries whose recorded reasons no longer follow from the recorded invoice and policy.&quot;&quot;&quot;
+    return [i for i, e in enumerate(log) if &quot;reasons&quot; in e and e[&quot;reasons&quot;] != reasons(e[&quot;invoice&quot;], e[&quot;policy&quot;])]
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_approval_gate), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_approval_gate</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change the invoice before it is approved.</h2><p>Start with the bank account, then try the others.</p><div class="demo"><div id="ag">
+<p>09:43. Invoice INV-7 from Acme for 4,200 is over the 1,000 limit, so it waits for Meera. The data is invented. Choose what happens before she approves at 09:46.</p>
+<p><label>Between 09:43 and 09:46 <select id="agC"><option value="bank">the bank account on the invoice changes</option><option value="amount">the amount is corrected to 42,000</option><option value="limit">finance lowers the limit to 500</option><option value="none">nothing changes</option></select></label></p>
+<div style="display:flex;flex-wrap:wrap;gap:1em"><div style="flex:1 1 240px;border:1px solid var(--line);border-radius:12px;padding:.8em"><b>Approval stored against the invoice number</b><div id="agA"></div></div><div style="flex:1 1 240px;border:1px solid var(--line);border-radius:12px;padding:.8em"><b>Approval stored against what Meera saw</b><div id="agB"></div></div></div>
+</div>
+<script>
+(function(){
+const P={limit:1000,banks:{Acme:'111'}},I={id:'INV-7',vendor:'Acme',amount:4200,bank:'111',po:true},n=x=>x.toLocaleString('en-IN');
+const why=(i,p)=>[i.amount>p.limit&&'amount '+n(i.amount)+' is over the limit '+n(p.limit),i.bank!==p.banks[i.vendor]&&'bank account '+i.bank+' does not match the vendor record ('+p.banks[i.vendor]+')',!i.po&&'no purchase order match'].filter(Boolean);
+const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+function run(){
+ const c=document.getElementById('agC').value,i={...I},p={...P};
+ if(c==='bank')i.bank='999';if(c==='amount')i.amount=42000;if(c==='limit')p.limit=500;
+ const ch=Object.keys(i).filter(k=>i[k]!==I[k]);if(p.limit!==P.limit)ch.push('policy');
+ const paid='Paid '+n(i.amount)+' to account '+i.bank;
+ const bad=c==='bank'||c==='amount';
+ agA.innerHTML='<p><b>'+paid+'</b></p>'+li(['09:43 waiting: '+why(I,P).join('; '),'09:46 Meera approves INV-7','09:46 paid'+(bad?', with a value she never saw':c==='limit'?', under a policy she was not shown':'')]);
+ agB.innerHTML=ch.length?'<p><b>Not paid. Back to Meera.</b></p>'+li(['09:43 waiting: '+why(I,P).join('; '),'09:46 approval refused, changed: '+ch.join(', '),'09:46 waiting: '+why(i,p).join('; ')]):'<p><b>'+paid+'</b></p>'+li(['09:43 waiting: '+why(I,P).join('; '),'09:46 Meera approves, nothing changed','09:46 paid once']);
+}
+const agA=document.getElementById('agA'),agB=document.getElementById('agB');
+document.getElementById('agC').addEventListener('change',run);run();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed AI Engineer, Mumbai · Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who also runs finance.</p><div class="cards"><div class="card"><h3>Agents that wait for approval</h3><p>Human Graph runs agents with Ollama and Playwright, and an action waits for a person&#x27;s approval before it goes through.</p></div><div class="card"><h3>Finance side</h3><p>I am co-founder and CFO of Soul Yatri, so I look at a payment run from the finance desk as well as the code.</p></div><div class="card"><h3>Python and TypeScript for clients</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients, with response validation. I also use Docker and PostgreSQL.</p></div><div class="card"><h3>What I would need to learn</h3><p>SAP, Coupa and Vertex AI. I have not used them in production.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want me to try this on one of your workflows?</h2><p>Based in Mumbai, available immediately, full-time on-site.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed AI Engineer, Mumbai%20at%20Supervity">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Supervity_Forward_Deployed_AI_Engineer_Mumbai.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Supervity. Colours and type follow <a href="https://www.supervity.ai/" rel="noopener nofollow">Supervity’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
