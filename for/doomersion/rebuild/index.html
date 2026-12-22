@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Tap a subtitle, a concept for Doomlingo</title><meta name="description" content="Tap the words of a subtitle in Hindi, Japanese or Spanish to see what they mean.">
+<meta property="og:title" content="Tap a subtitle, a concept for Doomlingo"><meta property="og:description" content="Tap the words of a subtitle in Hindi, Japanese or Spanish to see what they mean."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#0c0c0c;color:#fff;font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#fff;color:#111;font-size:15px}.note a{color:#111}main{max-width:760px;margin:0 auto;padding:30px 18px}
+.c{background:#fbf07a;color:#141414;border-radius:28px;padding:30px 24px}h1{font-size:clamp(30px,6vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0 0 8px}.c>p{margin:0 0 20px}
+.l{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}button{font:inherit;color:inherit;cursor:pointer}.l button{min-height:44px;padding:8px 18px;border:2px solid #141414;border-radius:24px;background:transparent;font-weight:650}.l button[aria-pressed=true]{background:#141414;color:#fff}
+.sub{background:#141414;color:#fff;border-radius:16px;padding:26px 16px;font-size:clamp(26px,7vw,38px);line-height:1.7;text-align:center;font-weight:650}.sub button{background:none;border:0;border-bottom:3px dotted #8d8d8d;padding:4px 3px;margin:0 1px;line-height:1.2}.sub button[aria-pressed=true]{background:#ffd3dc;color:#141414;border-radius:8px;border-bottom-color:transparent}
+.m{min-height:104px;margin:18px 0 0;padding:16px 18px;background:#fff;border-radius:16px}.m p{margin:0}.m .w{font-size:22px;font-weight:700}.s{margin:14px 0 0!important}:focus-visible{outline:3px solid #1b4fd8;outline-offset:3px}.sub :focus-visible{outline-color:#fff}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Doomlingo. The real site is <a href="https://doomersion.com">doomersion.com</a>.</header>
+<main><section class="c"><h1>Tap a word.</h1><p>See what it means, right in the subtitle.</p><div class="l" role="group" aria-label="Language" id="l"></div>
+<div class="sub" id="t"></div><div class="m" aria-live="polite" id="m"></div><p class="s"><button type="button" id="w" class="x" aria-expanded="false" style="background:none;border:0;padding:8px 0;text-decoration:underline">Show the whole sentence</button> <span id="z" hidden></span></p></section></main>
+<script>(function(){
+// Splits a subtitle into pieces a learner can tap, in languages with and without spaces.
+
+/**
+ * glossary: { 'word or phrase': { means, say? } }. The longest phrase in the glossary wins, so "voy a leer" is one piece.
+ * Joining every piece's text gives back the subtitle exactly. Pieces that are not words cannot be tapped.
+ */
+function pieces(subtitle, language, glossary = {}) {
+  const text = subtitle.normalize('NFC'), fold = (s) => s.normalize('NFC').toLocaleLowerCase(language);
+  const known = new Map(Object.entries(glossary).map(([key, value]) => [fold(key), value]));
+  const parts = [...new Intl.Segmenter(language, { granularity: 'word' }).segment(text)];
+  const out = [];
+  for (let i = 0; i < parts.length; ) {
+    let end = i + 1, entry = null;
+    if (parts[i].isWordLike) {
+      let phrase = '';
+      for (let j = i; j < parts.length; j++) {
+        phrase += parts[j].segment;
+        if (parts[j].isWordLike && known.has(fold(phrase))) { end = j + 1; entry = known.get(fold(phrase)); }
+      }
+    }
+    out.push({ text: parts.slice(i, end).map((p) => p.segment).join(''), tap: Boolean(parts[i].isWordLike), entry });
+    i = end;
+  }
+  return out;
+}
+
+/** Words a learner could tap and get nothing for. */
+const missing = (subtitle, language, glossary) => pieces(subtitle, language, glossary).filter((p) => p.tap && !p.entry).map((p) => p.text);
+
+var L=[{"name":"Hindi","lang":"hi","text":"मैं आज नई किताब पढ़ूँगा।","means":"I will read a new book today.","glossary":{"मैं":{"means":"I","say":"main"},"आज":{"means":"today","say":"aaj"},"नई":{"means":"new","say":"nai"},"किताब":{"means":"book","say":"kitaab"},"पढ़ूँगा":{"means":"will read (said by a man)","say":"padhunga"}}},{"name":"Japanese","lang":"ja","text":"今日は新しい本を読みます。","means":"I will read a new book today.","glossary":{"今日":{"means":"today","say":"kyou"},"は":{"means":"marks the topic","say":"wa"},"新しい":{"means":"new","say":"atarashii"},"本":{"means":"book","say":"hon"},"を":{"means":"marks what is read","say":"o"},"読みます":{"means":"read, will read (polite)","say":"yomimasu"}}},{"name":"Spanish","lang":"es","text":"¡Hoy voy a leer un libro nuevo!","means":"I'm going to read a new book today!","glossary":{"hoy":{"means":"today"},"voy a leer":{"means":"I'm going to read"},"un":{"means":"a"},"libro":{"means":"book"},"nuevo":{"means":"new"}}}],q=function(i){return document.getElementById(i)},n=0;
+function para(c,t){var p=document.createElement('p');if(c)p.className=c;p.textContent=t;return p}
+function show(i){n=i;var s=L[i];[].forEach.call(q('l').children,function(b,k){b.setAttribute('aria-pressed',k===i)});q('t').lang=s.lang;q('z').hidden=true;q('z').textContent=s.means;q('w').textContent='Show the whole sentence';q('w').setAttribute('aria-expanded','false');q('m').replaceChildren(para('','Tap any word above.'));
+q('t').replaceChildren.apply(q('t'),pieces(s.text,s.lang,s.glossary).map(function(p){if(!p.tap)return document.createTextNode(p.text);var b=document.createElement('button');b.type='button';b.textContent=p.text;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){[].forEach.call(q('t').querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b)});var w=para('w',p.text);w.lang=s.lang;q('m').replaceChildren(w,para('',(p.entry&&p.entry.say?p.entry.say+': ':'')+(p.entry?p.entry.means:'No meaning yet')))});return b}))}
+L.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.name;b.addEventListener('click',function(){show(i)});q('l').append(b)});
+q('w').addEventListener('click',function(){var o=q('z').hidden;q('z').hidden=!o;q('w').textContent=o?'Hide the sentence':'Show the whole sentence';q('w').setAttribute('aria-expanded',o)});show(0)})();</script></body></html>
