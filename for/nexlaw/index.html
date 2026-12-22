@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexLaw: when a date can be read two ways · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Served on 03/04/2025.” Was that March or April? The fix, and a working demo for the Machine Learning Engineer Intern role at NexLaw. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“Served on 03/04/2025.” Was that March or April?">
+<meta property="og:description" content="“Served on 03/04/2025.” Was that March or April? The fix, and a working demo for the Machine Learning Engineer Intern role at NexLaw. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f5f2;--text:#171c2c;--muted:#4c5367;--line:#d8d6cf;--primary:#27408b;--onPrimary:#ffffff;--accent:#27408b;--radius:8px;--display:'Newsreader';--body:'Inter';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/nexlaw/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/nexlaw/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NexLaw: when a date can be read two ways · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Served on 03/04/2025.” Was that March or April? The fix, and a working demo for the Machine Learning Engineer Intern role at NexLaw. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → NexLaw</span><span>Machine Learning Engineer Intern · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“NexLaw’s legal AI identifies dates, parties, actions, and facts.”<cite>— <a href="https://www.nexlaw.ai/features/case-chronology/" rel="noopener nofollow" target="_blank">NexLaw Case Chronology page, read 23 Dec 2026</a></cite></blockquote>
+<h1>“Served on 03/04/2025.” Was that March or April?</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with NexLaw. In a US filing it is March 4. In a UK exhibit it is 3 April. Get it wrong, and a deadline moves by a month. The rest of the document usually gives the answer, because one date such as 25/04/2025 shows which order the writer uses. I built a timeline tool that looks for that clue, and hands the date to an attorney when there isn’t one. ChronoVault may already do this. I have not used it.</p>
+<div class="btns"><a class="btn" href="#demo">Try a document</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · What the internship asks for</div><div>Natural language processing, Python, and datasets built from raw documents, with findings written up clearly.</div><a href="https://www.nexlaw.ai/careers/machine-learning-engineer-intern" rel="noopener nofollow" target="_blank">https://www.nexlaw.ai/careers/machine-learning-engineer-intern</a></li><li><div class="meta">23 Dec 2026 · How often the document settles it</div><div>In a simulation with five numeric dates, 98% of the ambiguous ones were settled, and none wrongly. With two dates it was 60%.</div><a href="https://kanishkthakar.github.io/for/nexlaw/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/nexlaw/</a></li><li><div class="meta">23 Dec 2026 · Your HubSpot email setting is ignored</div><div>The HubSpot part of your SPF is in a record of its own, without “v=spf1” at the start. Mail servers skip it.</div><a href="https://www.nexlaw.ai" rel="noopener nofollow" target="_blank">https://www.nexlaw.ai</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else I checked.</h2><p>Everything here is what any visitor’s browser or a public DNS lookup shows. I did not test or probe anything.</p><p>The public site’s own search file and pages loaded normally when I read them.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>SPF for HubSpot</td><td>“include:39529272.spf10.hubspotemail.net” sits in a separate record, so it has no effect</td><td>Move it into the main “v=spf1” record</td></tr><tr><td>Forged email</td><td>DMARC is set to p=none, so mail that pretends to be from nexlaw.ai is reported, not blocked</td><td>Move to quarantine once your own senders pass</td></tr><tr><td>Protection headers</td><td>The app and the main site send the usual set. Well done</td><td>Add a Content-Security-Policy to the main site, as the app has</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">chronology.py: a timeline that never guesses.</h2><p>It reads dates written in full, ISO dates and short numeric dates. A short date gets a value only if one reading is possible, or if other dates in the document all point the same way. If exhibits disagree, that is not treated as evidence.</p><p>It covers English month names only, and one document at a time. It does not read scans, relative dates such as “two weeks later”, or date ranges. The simulation assumes each writer keeps to one order.</p>
+<pre><code>&quot;&quot;&quot;Build a timeline from legal text without guessing what 03/04/2025 means.
+
+A numeric date is ambiguous when both numbers are 12 or less. Before asking a person, look at the rest
+of the document: one clear date such as 25/04/2025 shows which order the writer uses. If the evidence
+is missing or contradicts itself, the date is flagged with both readings, never silently chosen.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import NamedTuple
+
+MONTHS = {m: i for i, names in enumerate((&quot;january jan&quot;, &quot;february feb&quot;, &quot;march mar&quot;, &quot;april apr&quot;, &quot;may&quot;, &quot;june jun&quot;, &quot;july jul&quot;, &quot;august aug&quot;, &quot;september sept sep&quot;, &quot;october oct&quot;, &quot;november nov&quot;, &quot;december dec&quot;), 1) for m in names.split()}
+_M = &quot;|&quot;.join(sorted(MONTHS, key=len, reverse=True))
+DATE = re.compile(
+    rf&quot;(?P&lt;iso&gt;\b\d{{4}}-\d{{2}}-\d{{2}}\b)&quot;
+    rf&quot;|\b(?P&lt;d1&gt;\d{{1,2}})(?:st|nd|rd|th)?(?:\s+day)?(?:\s+of)?\s+(?P&lt;m1&gt;{_M})\.?,?\s+(?P&lt;y1&gt;\d{{4}})\b&quot;
+    rf&quot;|\b(?P&lt;m2&gt;{_M})\.?\s+(?P&lt;d2&gt;\d{{1,2}})(?:st|nd|rd|th)?,?\s+(?P&lt;y2&gt;\d{{4}})\b&quot;
+    r&quot;|(?&lt;![\d/.-])(?P&lt;a&gt;\d{1,2})(?P&lt;sep&gt;[/.-])(?P&lt;b&gt;\d{1,2})(?P=sep)(?P&lt;y&gt;\d{4}|\d{2})(?![\d/-]|\.\d)&quot;, re.I)
+
+
+class Entry(NamedTuple):
+    text: str                # as written
+    when: date | None        # None when it needs a person
+    options: tuple[date, ...]  # both readings, if it is ambiguous
+    how: str                 # &#x27;written out&#x27;, &#x27;only one reading&#x27;, &#x27;from the rest of the document&#x27;, &#x27;ambiguous&#x27; or &#x27;not a real date&#x27;
+    context: str             # the sentence it came from
+
+
+def _date(y: int, m: int, d: int) -&gt; date | None:
+    try:
+        return date(y, m, d)
+    except ValueError:
+        return None
+
+
+def _year(y: str, pivot: int) -&gt; int:
+    n = int(y)
+    return n if len(y) == 4 else 2000 + n if n &lt;= pivot else 1900 + n
+
+
+def order_used(text: str, pivot: int = 40) -&gt; str | None:
+    &quot;&quot;&quot;&#x27;day first&#x27;, &#x27;month first&#x27;, or None when there is no evidence or it conflicts.&quot;&quot;&quot;
+    seen = set()
+    for m in DATE.finditer(text):
+        if m[&quot;a&quot;]:
+            y = _year(m[&quot;y&quot;], pivot); day, month = _date(y, int(m[&quot;b&quot;]), int(m[&quot;a&quot;])), _date(y, int(m[&quot;a&quot;]), int(m[&quot;b&quot;]))
+            if day and not month: seen.add(&quot;day first&quot;)
+            if month and not day: seen.add(&quot;month first&quot;)
+    return seen.pop() if len(seen) == 1 else None
+
+
+def _sentence(text: str, at: int) -&gt; str:
+    start = max(text.rfind(c, 0, at) for c in (&quot;. &quot;, &quot;\n&quot;, &quot;; &quot;)); end = min((i for i in (text.find(c, at) for c in (&quot;. &quot;, &quot;\n&quot;, &quot;; &quot;)) if i &gt;= 0), default=len(text))
+    return text[start + 1:end].strip(&quot; .;&quot;)
+
+
+def timeline(text: str, pivot: int = 40) -&gt; list[Entry]:
+    &quot;&quot;&quot;Every date in the text, dated ones first in time order, then the ones a person must settle.&quot;&quot;&quot;
+    order, out = order_used(text, pivot), []
+    for m in DATE.finditer(text):
+        ctx, options = _sentence(text, m.start()), ()
+        if m[&quot;a&quot;]:
+            y = _year(m[&quot;y&quot;], pivot); a, b = int(m[&quot;a&quot;]), int(m[&quot;b&quot;])
+            day, month = _date(y, b, a), _date(y, a, b)
+            if day and month and day != month:
+                if order: when, how = (day if order == &quot;day first&quot; else month), &quot;from the rest of the document&quot;
+                else: when, how, options = None, &quot;ambiguous&quot;, (month, day)
+            else: when, how = day or month, &quot;only one reading&quot; if day or month else &quot;not a real date&quot;
+        else:
+            when = _date(*map(int, m[&quot;iso&quot;].split(&quot;-&quot;))) if m[&quot;iso&quot;] else _date(int(m[&quot;y1&quot;] or m[&quot;y2&quot;]), MONTHS[(m[&quot;m1&quot;] or m[&quot;m2&quot;]).lower()], int(m[&quot;d1&quot;] or m[&quot;d2&quot;]))
+            how = &quot;written out&quot; if when else &quot;not a real date&quot;
+        out.append(Entry(m[0], when, options, how, ctx))
+    return sorted((e for e in out if e.when), key=lambda e: e.when) + [e for e in out if not e.when]
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 -m unittest -v test_chronology &amp;&amp; python3 parity.py
+test_alone_a_short_date_is_ambiguous ... ok
+test_an_invalid_date_is_shown_not_dropped ... ok
+test_conflicting_evidence_is_not_evidence ... ok
+test_leap_days ... ok
+test_nothing_is_lost ... ok
+test_one_clear_date_settles_the_others ... ok
+test_order_and_context ... ok
+test_same_day_and_month_is_not_ambiguous ... ok
+test_things_that_are_not_dates ... ok
+test_two_digit_years ... ok
+test_written_dates ... ok
+Ran 11 tests
+OK
+parity: 3000 texts, 0 different
+1 numeric dates in a document: 0% of the ambiguous ones settled, 0 wrong
+2 numeric dates in a document: 60% of the ambiguous ones settled, 0 wrong
+3 numeric dates in a document: 84% of the ambiguous ones settled, 0 wrong
+5 numeric dates in a document: 98% of the ambiguous ones settled, 0 wrong
+10 numeric dates in a document: 100% of the ambiguous ones settled, 0 wrong</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;
+from chronology import timeline
+print([(e.text, str(e.when), e.how) for e in timeline(&#x27;Served 03/04/2025. Due 25/04/2025.&#x27;)])&quot;
+# Served on 3 April, settled by the second date</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Compare “UK document” with “US document”. Only one later date changes, and the served date moves by a month.</p><div class="demo"><div id="nx"><style>#nx button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#nx iframe{width:100%;height:1020px;border:1px solid var(--line);border-radius:10px;background:#fff}#nxO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="nxA" aria-pressed="false">Section today</button> <button type="button" id="nxB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="nxO" hidden><div><p>The <a href="https://www.nexlaw.ai/features/case-chronology/">Case Chronology page</a> on 23 Dec 2026 says the AI identifies dates, parties, actions and facts, and lists “Flag conflicting dates” as a step for the attorney. It does not say what happens to a date that can be read two ways.</p></div></div>
+<div id="nxN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="nxT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('nxO').hidden=n;q('nxN').hidden=!n;q('nxA').setAttribute('aria-pressed',!n);q('nxB').setAttribute('aria-pressed',n);q('nxT').textContent=n?"Rebuilt: a visitor sees how a doubtful date is handled.":"Today: the page promises dates in order."}q('nxA').addEventListener('click',function(){show(false)});q('nxB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Machine Learning Engineer Intern · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to the internship.</p><div class="cards"><div class="card"><h3>Reading documents</h3><p>NyayaLens AI and Metrology: OCR with PaddleOCR and Tesseract, then rules that check what was read against legal metrology requirements.</p></div><div class="card"><h3>Evidence, entry by entry</h3><p>When Earnings Adjustments Expire: a research project with 1,100 evidence entries across five companies.</p></div><div class="card"><h3>Language models, tested</h3><p>Open-Source LLMs for Takeover Documents, in progress. I also hold a certificate in RAG Systems and Agentic Workflows.</p></div><div class="card"><h3>The practical details</h3><p>I am studying for my degree now, and can do six months or more. On the form, both salaries are in US dollars: about 4,200 a year now, and 12,000 expected.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this run on real filings?</h2><p>I can start immediately, remotely from Mumbai, for six months or longer.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Machine Learning Engineer Intern%20at%20NexLaw">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_NexLaw_Machine_Learning_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with NexLaw. Colours and type follow <a href="https://www.nexlaw.ai" rel="noopener nofollow">NexLaw’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
