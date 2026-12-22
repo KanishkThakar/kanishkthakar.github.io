@@ -118,7 +118,7 @@ g("crt").value="Problem | New snack brand, zero followers | 1.5\nIdea | Every fl
 const C=["#c2410c","#1f1f1f","#0f766e","#7c3aed","#b45309","#475569"];
 function run(){const s=g("crt").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(l=>l[0]).map(l=>({part:l[0],text:l[1]||"",min:Math.max(.5,+l[2]||1)}));
 if(!s.length){g("crs").textContent="Add a shot to start.";g("crx").innerHTML=g("crb").innerHTML="";return}
-const r=caseReel(s,+g("crl").value||20);g("crs").innerHTML="<b>"+r.total.toFixed(1)+" seconds.</b> "+(r.issues.length?r.issues.map(i=>bad(esc(i))).join(" "):ok("Fits, and every line can be read"));
+const r=caseReel(s,+g("crl").value||20);g("crs").innerHTML="<b>"+r.total.toFixed(1)+" seconds.</b> "+(r.issues.length?r.issues.map(i=>bad(i)).join(" "):ok("Fits, and every line can be read"));
 g("crb").innerHTML=r.cuts.map((c,i)=>'<span style="width:'+((c.end-c.start)/r.total*100)+'%;background:'+C[i%6]+'"></span>').join("");
 g("crx").innerHTML=head(["Shot","From","To","Text"])+r.cuts.map(c=>row([esc(c.part),c.start.toFixed(1),c.end.toFixed(1),esc(c.text)||"no text"])).join("")}
 ["crt","crl"].forEach(i=>g(i).addEventListener("input",run));run();
