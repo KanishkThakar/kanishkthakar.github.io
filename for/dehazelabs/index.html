@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pilot pass mark that checks every number against its source, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Company Brain promises a source for every number. Here is the test that proves it. The fix, and a working demo for the Deployment Strategist role at DehazeLabs. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafafa">
+<meta property="og:title" content="Company Brain promises a source for every number. Here is the test that proves it.">
+<meta property="og:description" content="Company Brain promises a source for every number. Here is the test that proves it. The fix, and a working demo for the Deployment Strategist role at DehazeLabs. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fafafa;--surface:#ffffff;--text:#171717;--muted:#555555;--line:#d7d7d7;--primary:#171717;--onPrimary:#ffffff;--accent:#353535;--radius:12px;--display:'Fraunces';--body:'Manrope';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/dehazelabs/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/dehazelabs/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A pilot pass mark that checks every number against its source, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Company Brain promises a source for every number. Here is the test that proves it. The fix, and a working demo for the Deployment Strategist role at DehazeLabs. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with DehazeLabs. <a href="https://dhlabs.ai/products/company-brain" rel="noopener nofollow">See the real page</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → DehazeLabs</span><span>Deployment Strategist · Remote India</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Define scope, success metrics, and integration plans for pilots and rollouts.”<cite>— <a href="https://jobs.ashbyhq.com/dehazelabs/d37982c6-475e-431d-af3c-ec9793124794" rel="noopener nofollow" target="_blank">Your Deployment Strategist post, read 22 Dec 2026</a></cite></blockquote>
+<h1>Company Brain promises a source for every number. Here is the test that proves it.</h1>
+<p class="lede">Your pilot takes three weeks. The page doesn&#x27;t say how a customer will know it has passed. So I wrote the pass mark as code: each number in each answer must be in the record it cites, and the person asking must be allowed to see that record.</p>
+<div class="btns"><a class="btn" href="#demo">Check an answer</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Deployment Strategist, India (Anywhere)</div><div>0 to 1 year. Lead customers from discovery through pilot to production, and turn AI plans into clear scopes, executable plans and measurable outcomes.</div><a href="https://jobs.ashbyhq.com/dehazelabs/d37982c6-475e-431d-af3c-ec9793124794" rel="noopener nofollow" target="_blank">https://jobs.ashbyhq.com/dehazelabs/d37982c6-475e-431d-af3c-ec9793124794</a></li><li><div class="meta">22 Dec 2026 · Company Brain</div><div>“3-week pilot, fixed fee”, across systems such as TallyPrime, Zoho, Keka and Sell.do, with a source for every number. The page has no success criteria for the pilot.</div><a href="https://dhlabs.ai/products/company-brain" rel="noopener nofollow" target="_blank">https://dhlabs.ai/products/company-brain</a></li><li><div class="meta">22 Dec 2026 · Forward deployed engineering</div><div>Step one of your process is to agree on the workflow, source access and acceptance criteria. That&#x27;s the step I built for.</div><a href="https://dhlabs.ai/fde" rel="noopener nofollow" target="_blank">https://dhlabs.ai/fde</a></li><li><div class="meta">22 Dec 2026 · Your old web address</div><div>dehazelabs.com/careers, and each of the 8 other page addresses I tried there, open the new homepage instead of the matching page. www.dehazelabs.com and www.dhlabs.ai both answer 404.</div><a href="https://dehazelabs.com/careers" rel="noopener nofollow" target="_blank">https://dehazelabs.com/careers</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Your three-week pilot, with a pass mark.</h2><p>This is a section I would add to the Company Brain page. It says what happens each week and lets a buyer see how the decision is made. Press the button to fix the misses and run the questions again. The data is made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Measured</th><th scope="col">Today</th><th scope="col">Rebuilt</th></tr></thead><tbody><tr><td>What a buyer reads about the pilot</td><td>3 weeks, fixed fee</td><td>what happens each week</td></tr><tr><td>How they know it passed</td><td>not stated</td><td>every question passes, checked by code</td></tr><tr><td>When the records can&#x27;t answer</td><td>not stated</td><td>it says so, and that counts as a pass</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1150px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://dhlabs.ai/products/company-brain" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four ways a cited answer can still be wrong.</h2><p>A citation next to a number looks like proof. These are the cases a pilot has to catch, using Indian formats because your integrations include TallyPrime.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">Example</th><th scope="col">What the check says</th></tr></thead><tbody><tr><td>Rounded the wrong way</td><td>₹12.5 lakh, record says ₹12,41,900</td><td>not in the cited source</td></tr><tr><td>Total with one source missing</td><td>₹20.9 lakh citing one of two invoices</td><td>not in the cited source</td></tr><tr><td>Number with no source</td><td>15 days on average</td><td>has no source</td></tr><tr><td>Right number, wrong reader</td><td>a salary figure shown to Finance</td><td>not open to finance</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">pilot_gate.py: go or no-go, answer by answer.</h2><p>It reads lakh, crore and Indian commas, accepts rounding only to the precision written, adds up the cited records for totals, and checks who may see each one. One miss makes the pilot a no-go.</p><p>Limits: it checks numbers written as digits, not words or reasoning. A person still has to read the answers. Python standard library, 7 tests. The version on this page gives the same result as Python on 3,000 random answers.</p><p>One smaller fix: a redirect that keeps the rest of the address, so old links to your careers and product pages work again.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Go or no-go for a cited-answers pilot: is every number in every answer in the source it cites?
+
+  python3 pilot_gate.py pilot.json     # prints each problem, exits 1 on no-go
+
+pilot.json: {&quot;records&quot;: {&quot;R1&quot;: {&quot;text&quot;: &quot;...&quot;, &quot;amount&quot;: 1240000, &quot;roles&quot;: [&quot;finance&quot;]}},
+             &quot;answers&quot;: [{&quot;role&quot;: &quot;finance&quot;, &quot;text&quot;: &quot;Invoice 114 is Rs 12.4 lakh late [R1].&quot;}]}
+Numbers must be written as digits. It reads lakh, crore, k, m and Indian commas, and accepts
+rounding only to the precision written: 12.4 lakh matches 12,41,900 but not 12,46,000.
+&quot;&quot;&quot;
+import json, re, sys
+
+NUM = re.compile(r&quot;(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|k|m)?(?![\w])&quot;, re.I)
+CITE = re.compile(r&quot;\[(\w+)\]&quot;)
+SCALE = {&quot;l&quot;: 1e5, &quot;c&quot;: 1e7, &quot;k&quot;: 1e3, &quot;m&quot;: 1e6}
+
+
+def numbers(text):
+    &quot;&quot;&quot;[(as written, value, tolerance)]; tolerance is half of the last digit written.&quot;&quot;&quot;
+    out = []
+    for m in NUM.finditer(CITE.sub(&quot; &quot;, text)):
+        raw, unit = m[1].rstrip(&quot;,&quot;), m[2]
+        scale = SCALE[unit[0].lower()] if unit else 1
+        places = len(raw.partition(&quot;.&quot;)[2])
+        out.append((m[0].strip(&quot; ,&quot;), float(raw.replace(&quot;,&quot;, &quot;&quot;)) * scale,
+                    0 if scale == 1 and not places else scale * 10 ** -places / 2))
+    return out
+
+
+def check(answer, records):
+    &quot;&quot;&quot;Problems in one answer, sentence by sentence.&quot;&quot;&quot;
+    bad = []
+    for s in re.split(r&quot;(?&lt;=[.!?])\s+(?!\[)&quot;, answer[&quot;text&quot;].strip()):
+        cited = CITE.findall(s)
+        for c in cited:
+            if c not in records:
+                bad.append(f&quot;[{c}] does not exist&quot;)
+            elif answer[&quot;role&quot;] not in records[c][&quot;roles&quot;]:
+                bad.append(f&quot;[{c}] is not open to {answer[&#x27;role&#x27;]}&quot;)
+        known = [records[c] for c in dict.fromkeys(cited) if c in records]
+        have = [v for r in known for _, v, _ in numbers(r[&quot;text&quot;])] + [r[&quot;amount&quot;] for r in known if &quot;amount&quot; in r]
+        sums = [r[&quot;amount&quot;] for r in known if &quot;amount&quot; in r]
+        if len(sums) &gt; 1:
+            have.append(sum(sums))
+        for raw, v, tol in numbers(s):
+            if not cited:
+                bad.append(f&quot;{raw} has no source&quot;)
+            elif not any(abs(v - h) &lt;= tol + 1e-6 for h in have):
+                bad.append(f&quot;{raw} is not in the cited source&quot;)
+    return bad
+
+
+def gate(pilot):
+    problems = [check(a, pilot[&quot;records&quot;]) for a in pilot[&quot;answers&quot;]]
+    return {&quot;go&quot;: bool(problems) and not any(problems), &quot;clean&quot;: sum(not p for p in problems), &quot;answers&quot;: len(problems), &quot;problems&quot;: problems}
+
+
+if __name__ == &quot;__main__&quot;:
+    r = gate(json.load(open(sys.argv[1])))
+    for i, p in enumerate(r[&quot;problems&quot;], 1):
+        print(f&quot;answer {i}: &quot; + (&quot;; &quot;.join(p) or &quot;ok&quot;))
+    print(f&quot;{r[&#x27;clean&#x27;]} of {r[&#x27;answers&#x27;]} answers clean: &quot; + (&quot;GO&quot; if r[&quot;go&quot;] else &quot;NO-GO&quot;))
+    sys.exit(not r[&quot;go&quot;])
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_pilot_gate), 22 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_pilot_gate</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try to get a wrong number past it.</h2><p>Pick a sample answer, change who is asking, or write your own.</p><div class="demo"><div id="dz"><style>#dz .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}#dz li{margin:6px 0}#dz .bt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}</style>
+<div class="g"><div><p><b>Sample records</b></p><ul><li><b>R1</b> receivables: Invoice 114, ₹12,41,900, due 5 Dec 2026</li><li><b>R2</b> receivables: Invoice 120, ₹8,50,000, due 9 Dec 2026</li><li><b>H1</b> HR: salary revision 8% from April, owner only</li></ul></div>
+<div><label for="dzr">Who is asking?</label><br><select id="dzr"><option value="finance">Finance team</option><option value="owner">Owner</option></select></div></div>
+<div class="bt" role="group" aria-label="Sample answers"><button type="button" data-t="₹20.9 lakh is late [R1] [R2]. Invoice 114 is ₹12.4 lakh of it [R1].">A good answer</button><button type="button" data-t="₹21.9 lakh is late [R1] [R2].">A wrong total</button><button type="button" data-t="₹20.9 lakh is late [R1] [R2]. That is 15 days on average.">A number with no source</button><button type="button" data-t="Salaries rise 8% from April [H1].">A record they may not see</button></div>
+<label for="dzt">The answer to check. Edit it.</label><textarea id="dzt" rows="3" style="width:100%;box-sizing:border-box;font:16px/1.5 var(--body)"></textarea><p id="dzo" aria-live="polite" style="font-weight:600"></p></div>
+<script>(function(){var NUM=/(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|k|m)?(?![\p{L}\p{N}_])/giu,CITE=/\[(\w+)\]/g,SC={l:1e5,c:1e7,k:1e3,m:1e6};
+function nums(t){var o=[],m;NUM.lastIndex=0;t=t.replace(CITE,' ');while(m=NUM.exec(t)){var raw=m[1].replace(/,+$/,''),s=m[2]?SC[m[2][0].toLowerCase()]:1,p=(raw.split('.')[1]||'').length;o.push([m[0].replace(/^[ ,]+|[ ,]+$/g,''),parseFloat(raw.replace(/,/g,''))*s,s===1&&!p?0:s*Math.pow(10,-p)/2])}return o}
+function check(role,text,R){var bad=[];text.trim().split(/(?<=[.!?])\s+(?!\[)/).forEach(function(s){var c=[],m;CITE.lastIndex=0;while(m=CITE.exec(s))c.push(m[1]);c.forEach(function(x){if(!R[x])bad.push('['+x+'] does not exist');else if(R[x].roles.indexOf(role)<0)bad.push('['+x+'] is not open to '+role)});var k=c.filter(function(x,i){return R[x]&&c.indexOf(x)===i}).map(function(x){return R[x]}),a=k.filter(function(r){return 'amount' in r}).map(function(r){return r.amount}),h=[].concat.apply([],k.map(function(r){return nums(r.text).map(function(n){return n[1]})})).concat(a);if(a.length>1)h.push(a.reduce(function(x,y){return x+y},0));nums(s).forEach(function(n){if(!c.length)bad.push(n[0]+' has no source');else if(!h.some(function(v){return Math.abs(n[1]-v)<=n[2]+1e-6}))bad.push(n[0]+' is not in the cited source')})});return bad}
+
+var R={"R1": {"text": "Invoice 114, due 5 Dec 2026, acceptance document missing", "amount": 1241900, "roles": ["finance", "owner"]}, "R2": {"text": "Invoice 120, due 9 Dec 2026, acceptance document missing", "amount": 850000, "roles": ["finance", "owner"]}, "H1": {"text": "Salary revision 8% from April", "roles": ["owner"]}},t=document.getElementById('dzt'),r=document.getElementById('dzr'),o=document.getElementById('dzo');function run(){var b=check(r.value,t.value,R);o.textContent=!t.value.trim()?'Write an answer to check.':b.length?'No-go: '+b.join('; ')+'.':'Pass: every number is in a source this person may see.'}t.oninput=run;r.onchange=run;document.querySelectorAll('#dz [data-t]').forEach(function(b){b.onclick=function(){t.value=b.dataset.t;run()}});t.value='₹20.9 lakh is late [R1] [R2]. Invoice 114 is ₹12.4 lakh of it [R1].';run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Deployment Strategist · Remote India</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, an engineer in Mumbai who has worked on the business side too.</p><div class="cards"><div class="card"><h3>Between customer and engineers</h3><p>At Taiuo Tech I built FastAPI, Next.js and Expo / React Native workflows for US clients.</p></div><div class="card"><h3>Agents that wait for approval</h3><p>Human Graph runs voice and browser agents that stop for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Answers with evidence</h3><p>NyayaLens keeps the evidence behind each OCR result, so a reviewer can check it.</p></div><div class="card"><h3>The owner&#x27;s side of the table</h3><p>I&#x27;m co-founder and CFO of Soul Yatri and was Head of Operations at Go Shoonya. I know why an owner wants to see where a number came from.</p></div><div class="card"><h3>What I would need to learn</h3><p>TallyPrime and Sell.do from the inside, and your robotics work. My bachelor&#x27;s degree in data science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this pass mark on your next pilot?</h2><p>Based in Mumbai, working remotely, available immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Deployment Strategist%20at%20DehazeLabs">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_DehazeLabs_Deployment_Strategist.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with DehazeLabs. Colours and type follow <a href="https://dhlabs.ai/assets/monochrome.css" rel="noopener nofollow">DehazeLabs’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
