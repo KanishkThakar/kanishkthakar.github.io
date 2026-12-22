@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scispot: an n8n workflow that cleans consultation leads · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your consultation form puts full names in “firstname”. The fix, and a working demo for the Junior AI Automation Engineer role at Scispot. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your consultation form puts full names in “firstname”.">
+<meta property="og:description" content="Your consultation form puts full names in “firstname”. The fix, and a working demo for the Junior AI Automation Engineer role at Scispot. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f6fb;--text:#17172b;--muted:#4b4b63;--line:#d3d3e2;--primary:#4034b8;--onPrimary:#ffffff;--accent:#4034b8;--radius:10px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:650;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/scispot/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/scispot/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Scispot: an n8n workflow that cleans consultation leads · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your consultation form puts full names in “firstname”. The fix, and a working demo for the Junior AI Automation Engineer role at Scispot. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header class="top"><div class="wrap"><span>Kanishk Thakar → Scispot</span><span>Junior AI Automation Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We care most about curiosity, ownership, practical technical ability, and the motivation to build better systems.”<cite>— <a href="https://www.scispot.com/jobs/junior-ai-automation-engineer" rel="noopener nofollow" target="_blank">Junior AI Automation Engineer post, read 22 Dec 2026</a></cite></blockquote>
+<h1>Your consultation form puts full names in “firstname”.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Scispot. The form on your site saves “Full name” as firstname, and “City, Country” as city. Unless something cleans that up later, a HubSpot contact would be greeted as “Hi Anna van der Berg”. I built an n8n workflow that splits the fields, flags personal and broken emails, and avoids duplicate contacts. I also audited the site.</p>
+<div class="btns"><a class="btn" href="#demo">Try the lead cleaner</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 22 Dec 2026</p><ul class="evidence"><li><div class="meta">22 Dec 2026 · Consultation form</div><div>The “Full name” box is named firstname. The “Location” box, with the hint “City, Country”, is named city.</div><a href="https://www.scispot.com/jobs/junior-ai-automation-engineer" rel="noopener nofollow" target="_blank">https://www.scispot.com/jobs/junior-ai-automation-engineer</a></li><li><div class="meta">22 Dec 2026 · HubSpot</div><div>The site loads a HubSpot script, and the post asks for HubSpot workflows. I can’t see how the form is mapped inside your account.</div><a href="https://www.scispot.com" rel="noopener nofollow" target="_blank">https://www.scispot.com</a></li><li><div class="meta">22 Dec 2026 · The post</div><div>Asks for n8n workflows, lead routing, API requests and data transformations.</div><a href="https://www.scispot.com/jobs/junior-ai-automation-engineer" rel="noopener nofollow" target="_blank">https://www.scispot.com/jobs/junior-ai-automation-engineer</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The site audit.</h2><p>I read a sample of public pages, about one request a second. There were no broken links and no script errors in the sample.</p><p>Speed is from a simulated slow phone, so treat it as a guide.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Form field names</td><td>Two facts in one field, twice</td><td>Clean them in n8n, or split the boxes</td></tr><tr><td>Main content on a phone</td><td>4.2 seconds, simulated</td><td>Start with the 880 KB PNG on the homepage</td></tr><tr><td>Movement while loading</td><td>0.146 on a phone, above the 0.1 target</td><td>Give images a width and height. None of the 158 has both</td></tr><tr><td>Page language</td><td>Missing on the GLUE page</td><td>Set lang=&quot;en&quot;</td></tr><tr><td>Link preview</td><td>No image on the GLUE page</td><td>Add one</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">clean-lead.js: the code inside the n8n node.</h2><p>The workflow has six steps: receive the form, clean it, route it, save it to HubSpot, ask for a work email, or fix it by hand. HubSpot matches contacts by email, so sending the form twice updates one record. Blank fields are left out, so they can’t erase existing data.</p><p>I ran it in n8n on my own computer with made-up leads. The HubSpot step is switched off until you add a token, so it is not tested against a real account.</p>
+<pre><code>// Runs inside an n8n Code node (&quot;Run Once for Each Item&quot;). Turns one website form entry into clean HubSpot properties.
+const PERSONAL = new Set([&#x27;gmail.com&#x27;, &#x27;googlemail.com&#x27;, &#x27;yahoo.com&#x27;, &#x27;outlook.com&#x27;, &#x27;hotmail.com&#x27;, &#x27;live.com&#x27;, &#x27;icloud.com&#x27;, &#x27;me.com&#x27;, &#x27;aol.com&#x27;, &#x27;proton.me&#x27;, &#x27;protonmail.com&#x27;, &#x27;gmx.com&#x27;, &#x27;qq.com&#x27;, &#x27;163.com&#x27;]);
+const PARTICLES = new Set([&#x27;da&#x27;, &#x27;de&#x27;, &#x27;del&#x27;, &#x27;della&#x27;, &#x27;den&#x27;, &#x27;der&#x27;, &#x27;di&#x27;, &#x27;dos&#x27;, &#x27;du&#x27;, &#x27;la&#x27;, &#x27;le&#x27;, &#x27;ten&#x27;, &#x27;ter&#x27;, &#x27;van&#x27;, &#x27;von&#x27;, &#x27;bin&#x27;, &#x27;al&#x27;]);
+const tidy = (value) =&gt; String(value ?? &#x27;&#x27;).normalize(&#x27;NFC&#x27;).replace(/\s+/g, &#x27; &#x27;).trim();
+
+function cleanLead(form) {
+  const words = tidy(form.firstname).split(&#x27; &#x27;).filter(Boolean);
+  // Keep surnames such as &quot;van der Berg&quot; together. One word stays a first name, and nothing is guessed.
+  let cut = words.length &gt; 1 ? words.length - 1 : words.length;
+  while (cut &gt; 1 &amp;&amp; PARTICLES.has(words[cut - 1].toLowerCase())) cut -= 1;
+
+  const email = tidy(form.email).toLowerCase();
+  const domain = /^[^\s@]+@([^\s@]+\.[^\s@]+)$/.exec(email)?.[1] ?? &#x27;&#x27;;
+  const personal = PERSONAL.has(domain);
+
+  const place = tidy(form.city).split(&#x27;,&#x27;).map((part) =&gt; part.trim()).filter(Boolean);
+  const problems = [];
+  if (!words.length) problems.push(&#x27;no name&#x27;);
+  if (!domain) problems.push(&#x27;email not valid&#x27;);
+  if (personal) problems.push(&#x27;personal email&#x27;);
+  if (place.length &lt; 2) problems.push(&#x27;country missing&#x27;);
+
+  return {
+    route: !domain ? &#x27;fix by hand&#x27; : personal ? &#x27;ask for work email&#x27; : &#x27;sales&#x27;,
+    problems,
+    // HubSpot finds an existing contact by email, so sending the form twice updates one record.
+    email,
+    properties: {
+      firstname: words.slice(0, cut).join(&#x27; &#x27;),
+      lastname: words.slice(cut).join(&#x27; &#x27;),
+      company_domain: personal ? &#x27;&#x27; : domain,
+      city: place.length &gt; 1 ? place[0] : &#x27;&#x27;,
+      country: place.length &gt; 1 ? place[place.length - 1] : &#x27;&#x27;,
+      location_as_typed: tidy(form.city),
+    },
+  };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test
+ok 1 - splits the full name that the form saves as firstname
+ok 2 - keeps surname particles, middle names and accents
+ok 3 - does not invent a surname for one name
+ok 4 - splits city and country, and keeps what was typed
+ok 5 - one place is not guessed to be a city or a country
+ok 6 - the same person typed two ways gives one email key
+ok 7 - routes work, personal and broken addresses
+ok 8 - an empty or missing form does not crash
+ok 9 - every route in the switch leads to a node, and HubSpot is off until a token is added
+ok 10 - blank fields are left out, so they cannot erase what HubSpot already has
+# tests 10
+# pass 10
+# fail 0
+
+$ n8n 1.123.111 on my computer, 22 Dec 2026, four made-up leads sent to the webhook
+Asha Rao, Boston, USA                  -&gt; sales               Asha | Rao | Boston | USA
+Anna van der Berg, Utrecht, Netherlands -&gt; sales               Anna | van der Berg | Utrecht | Netherlands
+Li Wei, gmail address, Singapore       -&gt; ask for work email  Li | Wei | personal email, country missing
+Prince, prince@lab, Lagos, Nigeria     -&gt; fix by hand         Prince | email not valid</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code># In n8n: Workflows, Import from file, workflow.json
+curl -X POST localhost:5678/webhook-test/consultation-request -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;firstname&quot;:&quot;Anna van der Berg&quot;,&quot;email&quot;:&quot;anna@biolab.example&quot;,&quot;city&quot;:&quot;Utrecht, Netherlands&quot;}&#x27;</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Try the four examples, then type a tricky name of your own. All the people are made up.</p><div class="demo"><div id="sc"><style>#sc button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#sc iframe{width:100%;height:960px;border:1px solid var(--line);border-radius:10px;background:#f5f6fb}</style>
+<p role="group" aria-label="Version"><button type="button" id="scA" aria-pressed="false">Form fields today</button> <button type="button" id="scB" aria-pressed="true">With the workflow</button> <a href="rebuild/">Open the lead cleaner on its own</a></p>
+<div id="scO" hidden><p>What the consultation form on <a href="https://www.scispot.com">scispot.com</a> names its boxes, as read on 22 Dec 2026:</p><ul><li>“Full name” is saved as firstname.</li><li>“City, Country” is saved as city.</li><li>“Work email” accepts any email address in the page’s own code.</li></ul></div>
+<div id="scN"><iframe src="rebuild/" title="Lead cleaner, unofficial concept"></iframe></div><p id="scT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('scO').hidden=n;q('scN').hidden=!n;q('scA').setAttribute('aria-pressed',!n);q('scB').setAttribute('aria-pressed',n);q('scT').textContent=n?'With the workflow: names and places land in the right fields, and odd entries are flagged.':'Today: one box holds two facts, twice.'}q('scA').addEventListener('click',function(){show(false)});q('scB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Junior AI Automation Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to the post.</p><div class="cards"><div class="card"><h3>AI coding tools, daily</h3><p>I use Claude Code and Cursor every day. I built this workflow with Claude Code and checked it with tests.</p></div><div class="card"><h3>Automation with approval</h3><p>Human Graph: agents that carry out browser and file tasks, with an approval step.</p></div><div class="card"><h3>Messy input, clean output</h3><p>NMIMS Exam Timetable Generator: reads messy sheets, and a separate validator decides if the result is right.</p></div><div class="card"><h3>What I would be learning</h3><p>This is my first n8n workflow, and I have not worked in a HubSpot account yet. I learn tools by building something real with them.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this running on your form?</h2><p>I can connect it to a HubSpot test account in my first week. I am in Mumbai, can start immediately, and am also open to a paid trial, contract or internship.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Junior AI Automation Engineer%20at%20Scispot">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Scispot_Junior_AI_Automation_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 22 Dec 2026. Not affiliated with Scispot. Colours and type follow <a href="https://www.scispot.com" rel="noopener nofollow">Scispot’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

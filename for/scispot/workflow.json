@@ -1,0 +1,228 @@
+{
+  "id": "consultationlead1",
+  "name": "Consultation request to HubSpot",
+  "nodes": [
+    {
+      "id": "website-form",
+      "name": "Website form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "consultation-request",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "consultation-request"
+    },
+    {
+      "id": "clean-lead",
+      "name": "Clean lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Runs inside an n8n Code node (\"Run Once for Each Item\"). Turns one website form entry into clean HubSpot properties.\nconst PERSONAL = new Set(['gmail.com', 'googlemail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'qq.com', '163.com']);\nconst PARTICLES = new Set(['da', 'de', 'del', 'della', 'den', 'der', 'di', 'dos', 'du', 'la', 'le', 'ten', 'ter', 'van', 'von', 'bin', 'al']);\nconst tidy = (value) => String(value ?? '').normalize('NFC').replace(/\\s+/g, ' ').trim();\n\nfunction cleanLead(form) {\n  const words = tidy(form.firstname).split(' ').filter(Boolean);\n  // Keep surnames such as \"van der Berg\" together. One word stays a first name, and nothing is guessed.\n  let cut = words.length > 1 ? words.length - 1 : words.length;\n  while (cut > 1 && PARTICLES.has(words[cut - 1].toLowerCase())) cut -= 1;\n\n  const email = tidy(form.email).toLowerCase();\n  const domain = /^[^\\s@]+@([^\\s@]+\\.[^\\s@]+)$/.exec(email)?.[1] ?? '';\n  const personal = PERSONAL.has(domain);\n\n  const place = tidy(form.city).split(',').map((part) => part.trim()).filter(Boolean);\n  const problems = [];\n  if (!words.length) problems.push('no name');\n  if (!domain) problems.push('email not valid');\n  if (personal) problems.push('personal email');\n  if (place.length < 2) problems.push('country missing');\n\n  return {\n    route: !domain ? 'fix by hand' : personal ? 'ask for work email' : 'sales',\n    problems,\n    // HubSpot finds an existing contact by email, so sending the form twice updates one record.\n    email,\n    properties: {\n      firstname: words.slice(0, cut).join(' '),\n      lastname: words.slice(cut).join(' '),\n      company_domain: personal ? '' : domain,\n      city: place.length > 1 ? place[0] : '',\n      country: place.length > 1 ? place[place.length - 1] : '',\n      location_as_typed: tidy(form.city),\n    },\n  };\n}\n\nreturn { json: cleanLead($json.body ?? $json) };\n"
+      }
+    },
+    {
+      "id": "route",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "sales",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "sales",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "sales"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ask for work email",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "ask for work email",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "ask for work email"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "fix by hand",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "fix by hand",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "fix by hand"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "save-to-hubspot",
+      "name": "Save to HubSpot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        -160
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inputs: [{ idProperty: \"email\", id: $json.email, properties: Object.fromEntries(Object.entries({ email: $json.email, firstname: $json.properties.firstname, lastname: $json.properties.lastname, city: $json.properties.city, country: $json.properties.country }).filter(([, value]) => value)) }] }) }}",
+        "options": {}
+      },
+      "disabled": true,
+      "notes": "Add a HubSpot private app token, then enable.",
+      "notesInFlow": true
+    },
+    {
+      "id": "ask-for-work-email",
+      "name": "Ask for work email",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        680,
+        0
+      ],
+      "parameters": {},
+      "notes": "Connect your email step here.",
+      "notesInFlow": true
+    },
+    {
+      "id": "fix-by-hand",
+      "name": "Fix by hand",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        680,
+        160
+      ],
+      "parameters": {},
+      "notes": "Connect a HubSpot task here.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Website form": {
+      "main": [
+        [
+          {
+            "node": "Clean lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean lead": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Save to HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask for work email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fix by hand",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
