@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A release check for GenAI pilots, group by group, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="76.4% became 84.9%. It still shouldn&#x27;t go live. The fix, and a working demo for the GenAI Forward Deployment Engineer role at HCLTech. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="76.4% became 84.9%. It still shouldn&#x27;t go live.">
+<meta property="og:description" content="76.4% became 84.9%. It still shouldn&#x27;t go live. The fix, and a working demo for the GenAI Forward Deployment Engineer role at HCLTech. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5fb;--text:#121230;--muted:#50526e;--line:#dcdcea;--primary:#5f1ebe;--onPrimary:#ffffff;--accent:#5f1ebe;--radius:10px;--display:'Inter Tight';--body:'Inter Tight';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/hcltech/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/hcltech/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A release check for GenAI pilots, group by group, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="76.4% became 84.9%. It still shouldn&#x27;t go live. The fix, and a working demo for the GenAI Forward Deployment Engineer role at HCLTech. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with HCLTech. <a href="https://www.hcltech.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → HCLTech</span><span>GenAI Forward Deployment Engineer · Noida, Bengaluru, Chennai or Hyderabad</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Perform testing, validation, and evaluation of GenAI solutions”<cite>— <a href="https://freehire.me/jobs/gen-ai-forward-deployment-engineer-noida-bangalore-chennai-hyderabad-hcltech-gykqgko7" rel="noopener nofollow" target="_blank">From the responsibilities in the job post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>76.4% became 84.9%. It still shouldn&#x27;t go live.</h1>
+<p class="lede">A new version of an assistant can improve on average and still get worse for one group of users. This demo compares two versions group by group, and says stop, wait or release.</p>
+<div class="btns"><a class="btn" href="#demo">Check a pilot</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>GenAI FDE: own customer deployments from pilot to production, build integrations and agent workflows, and test and evaluate them. Python, APIs, cloud and LLM applications.</div><a href="https://freehire.me/jobs/gen-ai-forward-deployment-engineer-noida-bangalore-chennai-hyderabad-hcltech-gykqgko7" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/gen-ai-forward-deployment-engineer-noida-bangalore-chennai-hyderabad-hcltech-gykqgko7</a></li><li><div class="meta">23 Dec 2026 · Pilot, then production</div><div>The post covers both phases, and asks for monitoring and quality benchmarks. The step between the two is where this check belongs.</div><a href="https://freehire.me/jobs/gen-ai-forward-deployment-engineer-noida-bangalore-chennai-hyderabad-hcltech-gykqgko7" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/gen-ai-forward-deployment-engineer-noida-bangalore-chennai-hyderabad-hcltech-gykqgko7</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The same pilot, seen two ways.</h2><p>The assistant, the users and all the numbers are made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Group</th><th scope="col">What the demo says</th></tr></thead><tbody><tr><td>All users in one number</td><td>76.4% to 84.9%, release</td></tr><tr><td>Hindi</td><td>86.3% to 70.0%, stop</td></tr><tr><td>Outages</td><td>only 18 questions, add 12 more</td></tr><tr><td>The other three groups</td><td>go</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.hcltech.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Is it a real loss, or bad luck?</h2><p>In Hindi, 17 answers got worse and 4 got better. If both versions were equally good, a split this bad would come up at most 0.4% of the time. The demo blocks a release when that chance is 5% or less. When the loss is less clear, it asks a person to read the answers.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">release_gate.py: every group has a veto.</h2><p>It uses an exact sign test, with whole numbers only. A test compares the maths with Python&#x27;s own library for every case up to 59 changed answers. Another checks 4,000 random fair comparisons, where fewer than 5.5% may raise a false alarm.</p><p>Limits: someone still has to judge which answers are right. Each group is tested alone, so with many groups the chance of a false alarm grows. The limits of 5% and 30 questions are common choices, and a customer may want stricter ones. It counts every mistake the same, and in real work some are far worse. The version on this page matches Python on 8,000 random pilots.</p>
+<pre><code>&quot;&quot;&quot;Should the new version of an AI assistant go live? Compare it with the old one, group by group.
+
+Row: group | both right | only old right | only new right | both wrong   (the same questions, asked to both versions)
+A group blocks the release when the losses are too many to be chance: an exact one-sided sign test at 5%.
+Whole numbers only, so there is no rounding in the decision.
+&quot;&quot;&quot;
+import re
+
+FEW = 30
+
+
+def choose(n, k):
+    out = 1
+    for i in range(1, k + 1):
+        out = out * (n - k + i) // i
+    return out
+
+
+def chance(lost, won):
+    &quot;&quot;&quot;If both versions were equally good, how often would we see at least this many losses? Returned as (part, whole).&quot;&quot;&quot;
+    n = lost + won
+    return sum(choose(n, k) for k in range(lost, n + 1)), 2 ** n
+
+
+def percent(part, whole):
+    &quot;&quot;&quot;In tenths of a percent, rounded.&quot;&quot;&quot;
+    return (2000 * part + whole) // (2 * whole)
+
+
+def show(t):
+    return f&quot;{t // 10}.{t % 10}%&quot;
+
+
+def gate(text):
+    rows, before, after, total = [], 0, 0, 0
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        if not line.strip(&quot; \t&quot;):
+            continue
+        c = [x.strip(&quot; \t&quot;) for x in line.split(&quot;|&quot;)]
+        ok = len(c) == 5 and all(re.match(&quot;^[0-9]{1,4}$&quot;, x) for x in c[1:])
+        both, lost, won, none = map(int, c[1:]) if ok else (0, 0, 0, 0)
+        n = both + lost + won + none
+        if not n:
+            rows.append({&quot;group&quot;: c[0], &quot;state&quot;: &quot;unread&quot;, &quot;say&quot;: &quot;This row can&#x27;t be read&quot;, &quot;old&quot;: None, &quot;new&quot;: None})
+            continue
+        old, new = percent(both + lost, n), percent(both + won, n)
+        part, whole = chance(lost, won)
+        if lost &gt; won and part * 20 &lt;= whole:
+            state, say = &quot;stop&quot;, f&quot;{lost} answers got worse and {won} got better. Chance alone gives this at most {show(percent(part, whole))} of the time&quot;
+        elif n &lt; FEW:
+            state, say = &quot;few&quot;, f&quot;Only {n} questions. Add {FEW - n} more before deciding&quot;
+        elif lost &gt; won:
+            state, say = &quot;check&quot;, f&quot;{lost} worse, {won} better. It could be chance, so read the {lost} by hand&quot;
+        else:
+            state, say = &quot;go&quot;, f&quot;{won} better, {lost} worse&quot;
+        rows.append({&quot;group&quot;: c[0], &quot;state&quot;: state, &quot;say&quot;: say, &quot;old&quot;: old, &quot;new&quot;: new})
+        before, after, total = before + both + lost, after + both + won, total + n
+    states = {r[&quot;state&quot;] for r in rows}
+    say = (&quot;Do not release&quot; if &quot;stop&quot; in states else &quot;Not yet&quot; if states &amp; {&quot;few&quot;, &quot;check&quot;, &quot;unread&quot;} else &quot;Release&quot;) if rows else &quot;Nothing to compare&quot;
+    return {&quot;rows&quot;: rows, &quot;old&quot;: percent(before, total) if total else None, &quot;new&quot;: percent(after, total) if total else None, &quot;say&quot;: say}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_release_gate), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_release_gate</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change the pilot.</h2><p>Edit the counts and see when the answer changes. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:180px;font:15px/1.7 var(--mono);padding:14px;border:1px solid #747894;border-radius:8px;background:#fff;color:#121230;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:15px var(--body);background:#5f1ebe;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer}#rb .tt{font:600 1.35em var(--display);margin:18px 0 4px}#rb li{margin:9px 0;overflow-wrap:anywhere}</style><label>Group, both right, only the old one right, only the new one right, both wrong<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><button type="button" id="rbb">Start again</button><div aria-live="polite"><p class="tt" id="rbh"></p><p id="rba"></p><ul id="rbl"></ul></div></div>
+<script>(function(){function choose(n,k){var o=1n;for(var i=1n;i<=BigInt(k);i++)o=o*(BigInt(n)-BigInt(k)+i)/i;return o}
+function chance(l,w){var n=l+w,s=0n;for(var k=l;k<=n;k++)s+=choose(n,k);return[s,1n<<BigInt(n)]}
+function percent(p,w){p=BigInt(p);w=BigInt(w);return Number((2000n*p+w)/(2n*w))}
+function show(t){return Math.floor(t/10)+"."+t%10+"%"}
+function gate(text){var R=[],B=0,A=0,N=0,T=function(x){return x.replace(/^[ \t]+|[ \t]+$/g,"")};text.replace(/\r/g,"").split("\n").forEach(function(l){if(!T(l))return;var c=l.split("|").map(T),ok=c.length===5&&c.slice(1).every(function(x){return/^[0-9]{1,4}$/.test(x)}),v=ok?c.slice(1).map(Number):[0,0,0,0],lo=v[1],w=v[2],n=v[0]+lo+w+v[3],s,y;if(!n){R.push({group:c[0],state:"unread",say:"This row can't be read",old:null,new:null});return}var p=chance(lo,w);if(lo>w&&p[0]*20n<=p[1]){s="stop";y=lo+" answers got worse and "+w+" got better. Chance alone gives this at most "+show(percent(p[0],p[1]))+" of the time"}else if(n<30){s="few";y="Only "+n+" questions. Add "+(30-n)+" more before deciding"}else if(lo>w){s="check";y=lo+" worse, "+w+" better. It could be chance, so read the "+lo+" by hand"}else{s="go";y=w+" better, "+lo+" worse"}R.push({group:c[0],state:s,say:y,old:percent(v[0]+lo,n),new:percent(v[0]+w,n)});B+=v[0]+lo;A+=v[0]+w;N+=n});var h=function(s){return R.some(function(r){return r.state===s})};return{rows:R,old:N?percent(B,N):null,new:N?percent(A,N):null,say:!R.length?"Nothing to compare":h("stop")?"Do not release":h("few")||h("check")||h("unread")?"Not yet":"Release"}}
+var T="English, billing | 168 | 6 | 41 | 25\nEnglish, technical | 131 | 9 | 37 | 23\nHindi | 52 | 17 | 4 | 7\nPassword resets | 74 | 3 | 5 | 2\nOutages | 14 | 1 | 2 | 1",L={go:"Go",stop:"Stop",few:"Too few",check:"Read by hand",unread:"Can't read"};
+var q=function(i){return document.getElementById(i)};function run(){var r=gate(q('rbt').value);q('rbh').textContent=r.say+'.';q('rba').textContent=r.old===null?'':'All questions together: '+show(r.old)+' before, '+show(r.new)+' after.';q('rbl').textContent='';r.rows.forEach(function(x){var l=document.createElement('li'),b=document.createElement('strong');b.textContent=x.group+': '+L[x.state]+'. ';l.append(b,x.say+'.');q('rbl').append(l)})}q('rbb').onclick=function(){q('rbt').value=T;run()};q('rbt').value=T;q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">GenAI Forward Deployment Engineer · Noida, Bengaluru, Chennai or Hyderabad</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Client delivery</h3><p>At Taiuo Tech I work on skin-analysis products for US clients: FastAPI services, photo-quality checks and response validation.</p></div><div class="card"><h3>Agents with approval</h3><p>Human Graph connects voice agents to browser actions, with a person approving steps.</p></div><div class="card"><h3>Validation as a separate step</h3><p>My exam timetable generator has its own validator, which checks every timetable the solver makes.</p></div><div class="card"><h3>What I would need to learn</h3><p>I haven&#x27;t deployed to AWS, Azure or GCP for a client, and I haven&#x27;t used LangChain, LangGraph or RAG in client work.</p></div><div class="card"><h3>What you should know</h3><p>I have 4 years of work in total, about 2 of them in software. The post mentions mentoring FDE I and II, so a junior FDE role may fit me better. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Is there an FDE I or II opening too?</h2><p>I can relocate to any of the four cities and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=GenAI Forward Deployment Engineer%20at%20HCLTech">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_HCLTech_GenAI_Forward_Deployment_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with HCLTech. Colours and type follow <a href="https://www.hcltech.com/" rel="noopener nofollow">HCLTech’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
