@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Is that really Rahul? A concept for Rediffmail</title><meta name="description" content="Type an email name and see if it could be mistaken for one that exists.">
+<meta property="og:title" content="Is that really Rahul? A concept for Rediffmail"><meta property="og:description" content="Type an email name and see if it could be mistaken for one that exists."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fff;color:#1d1d1d;font-family:Roboto,Arial,sans-serif}.note{background:#1d1d1d;color:#fff}h1{font-weight:700}h1+p{color:#505050}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #8a8a8a;border-radius:30px;background:#fff;color:#1d1d1d}button[aria-pressed=true]{background:#c8201f;border-color:#c8201f;color:#fff}
+label{font-weight:600}.f{display:flex;align-items:center;border:2px solid #6f6f6f;border-radius:12px;margin:6px 0 16px;overflow:hidden}.f:focus-within{border-color:#c8201f}input{flex:1;min-width:0;font:inherit;font-size:22px;padding:13px 0 13px 15px;border:0;outline:0;color:#1d1d1d}.f span{padding:0 15px 0 2px;color:#505050;font-size:18px}
+.r{border-radius:14px;padding:20px;background:#fdecec;border:1px solid #e6a3a2}.r.ok{background:#e8f6ec;border-color:#98cda7}.r.eh{background:#fff4dd;border-color:#dfbd70}.r h2{margin:0 0 4px;font-size:24px}.r p{margin:0}.e{font-size:15px;color:#505050;margin-top:14px}@media(max-width:420px){.f span{font-size:15px}input{font-size:19px}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Rediff. The real service is <a href="https://www.rediff.com/">Rediffmail</a>. No account is created or looked up, and nothing you type leaves this page.</header>
+<main><h1>Is that really Rahul?</h1><p>“rahu1” and “rahul” look the same in many inboxes. One of them could be pretending to be the other.</p>
+<div class="b" role="group" aria-label="Examples"><button type="button">rahu1.sharma</button><button type="button">rahulsharma</button><button type="button">s0nal.mehta</button><button type="button">arnit.verma</button><button type="button">rohit.das</button><button type="button">priya.nair</button></div>
+<label for="q">Choose a name</label><div class="f"><input id="q" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><span>@rediffmail.com</span></div>
+<div class="r" id="r" aria-live="polite"><h2 id="h"></h2><p id="w"></p></div><p class="e">In this demo, four names already exist: rahul.sharma, sonal.mehta, amit.verma and rohan.das.</p></main>
+<script>(function(){
+
+const same = (n        ) => n.toLowerCase().replace(/[._-]/g, '').replace(/0/g, 'o').replace(/[1i]/g, 'l').replace(/5/g, 's');
+const blurry = (n        ) => same(n).replace(/rn/g, 'm').replace(/vv/g, 'w');
+class Names {
+  exact = new Set        (); bySame = new Map                (); byBlur = new Map                ();
+  add(n        ) { n = n.toLowerCase(); this.exact.add(n); if (!this.bySame.has(same(n))) this.bySame.set(same(n), n); if (!this.byBlur.has(blurry(n))) this.byBlur.set(blurry(n), n); }
+          look(n        )         {
+    if (this.exact.has(n)) return { verdict: 'taken', like: n, try: [] };
+    if (this.bySame.has(same(n))) return { verdict: 'too similar', like: this.bySame.get(same(n)), try: [] };
+    if (this.byBlur.has(blurry(n))) return { verdict: 'look twice', like: this.byBlur.get(blurry(n)), try: [] };
+    return { verdict: 'free', try: [] };
+  }
+  check(name        )         {
+    const n = name.trim().toLowerCase(), a = this.look(n);
+    if (a.verdict === 'free' || a.verdict === 'look twice') return a;
+    const base = (a.like ?? n).replace(/\d+$/, ''), [first, last] = base.split(/[._-]/), more = [last && `${last}.${first}`, last && `${first[0]}.${last}`, ...[22, 27, 34, 48, 76, 93].map(d => base + d), `${base}.mail`];
+    a.try = more.filter((m)              => !!m && this.look(m).verdict === 'free').slice(0, 3);
+    return a;
+  }
+}
+
+var N=new Names();['rahul.sharma','sonal.mehta','amit.verma','rohan.das'].forEach(function(n){N.add(n)});var g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button')),H={free:'It’s yours',taken:'Already taken','too similar':'Too easy to mix up','look twice':'Allowed, but worth a second look'};
+function run(){var v=g('q').value.trim().toLowerCase();B.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===v)});if(!/^[a-z0-9][a-z0-9._-]*$/.test(v)){g('r').className='r eh';g('h').textContent='Type a name';g('w').textContent='Use letters, numbers, dots, dashes or underscores.';return}var a=N.check(v);g('r').className='r'+(a.verdict==='free'?' ok':a.verdict==='look twice'?' eh':'');g('h').textContent=H[a.verdict];g('w').textContent=a.verdict==='free'?'Nobody has a name that looks like this one.':a.verdict==='look twice'?'It’s close to '+a.like+', but both can be real names.':(a.verdict==='taken'?'':'It looks like '+a.like+'. ')+'Try '+a.try.join(', ')+'.'}
+B.forEach(function(b){b.addEventListener('click',function(){g('q').value=b.textContent;run()})});g('q').addEventListener('input',run);g('q').value='rahu1.sharma';run()})();</script></body></html>
