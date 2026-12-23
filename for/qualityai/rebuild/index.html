@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Is the AI ready to ship? A concept for QualityAI</title><meta name="description" content="Enter how many test answers passed and see whether that proves the AI is good enough.">
+<meta property="og:title" content="Is the AI ready to ship? A concept for QualityAI"><meta property="og:description" content="Enter how many test answers passed and see whether that proves the AI is good enough."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fffbf7;color:#161616;font-family:system-ui,-apple-system,Arial,sans-serif}.note{background:#161616;color:#fff}h1{font-weight:700}h1+p{color:#4d4d4d}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{font:inherit;padding:10px 18px;border:1px solid #00479b;border-radius:8px;background:#fff;color:#00479b;cursor:pointer}button[aria-pressed=true]{background:#00479b;color:#fff}:focus-visible{outline:3px solid #00479b;outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}label{font-weight:600}input{display:block;font:inherit;font-size:19px;width:100%;padding:10px 13px;margin-top:5px;border:1px solid #6b6b6b;border-radius:8px;background:#fff;color:#161616}
+.c{border-radius:16px;padding:24px;background:#00479b;color:#fff}.c h2{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px}.c p{margin:0}.t{position:relative;height:26px;margin:30px 0 8px;border-radius:6px;background:#0b3a78}.t i{position:absolute;top:0;bottom:0;background:#9cc8ff;border-radius:6px;min-width:4px}.t b{position:absolute;top:-7px;bottom:-7px;width:3px;background:#ffd166}.k{display:flex;justify-content:space-between}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with QualityAI. See their real <a href="https://www.quality-ai.com/services/ai">AI assurance service</a>. All scores here are examples.</header>
+<main><h1>48 of 50 passed. Is it ready?</h1><p>A short test can go well by luck. This shows what the score really proves.</p>
+<div class="b" role="group" aria-label="Examples"><button type="button">48 of 50</button><button type="button">192 of 200</button><button type="button">41 of 50</button><button type="button">199 of 200, one unsafe</button><button type="button">193 of 200, refunds weak</button></div>
+<div class="f"><label>Answers passed<input id="k" type="number" min="0" max="5000"></label><label>Answers tested<input id="n" type="number" min="0" max="5000"></label><label>Pass rate you need, %<input id="g" type="number" min="50" max="99" value="90"></label><label>Unsafe answers<input id="u" type="number" min="0" max="5000"></label></div>
+<div class="c"><div aria-live="polite" id="v"><h2 id="h"></h2><p id="w"></p></div><div class="t" aria-hidden="true"><i id="r"></i><b id="m"></b></div><p class="k" aria-hidden="true"><span>50%</span><span>100%</span></p><p id="d"></p></div></main>
+<script>(function(){
+
+function atLeast(k        , n        , p        )         {
+  if (k <= 0) return 1; if (p <= 0) return 0; if (p >= 1) return 1;
+  let c = 0, sum = 0; // c = log of "n choose i"
+  for (let i = 0; i <= n; i++) {
+    if (i > 0) c += Math.log((n - i + 1) / i);
+    if (i >= k) sum += Math.exp(c + i * Math.log(p) + (n - i) * Math.log(1 - p));
+  }
+  return Math.min(1, sum);
+}
+function solve(f                        )         { let a = 0, b = 1; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (f(m)) b = m; else a = m; } return (a + b) / 2; }
+const lowest = (k        , n        ) => k === 0 ? 0 : solve(p => atLeast(k, n, p) >= 0.05);
+const highest = (k        , n        ) => k === n ? 1 : solve(p => 1 - atLeast(k + 1, n, p) <= 0.05);
+function testsNeeded(rate        , target        )                     {
+  if (rate <= target) return undefined;
+  for (let n = 10; n <= 5000; n = n < 200 ? n + 1 : n + 10) if (lowest(Math.floor(n * rate + 1e-9), n) >= target) return n;
+  return undefined;
+}
+function ready(groups         , target        , unsafe = 0)          {
+  const k = groups.reduce((a, g) => a + g.passed, 0), n = groups.reduce((a, g) => a + g.total, 0);
+  const low = n ? lowest(k, n) : 0, high = n ? highest(k, n) : 1, pc = (x        ) => `${Math.floor(x * 100)}%`;
+  const weak = groups.filter(g => g.total > 0 && highest(g.passed, g.total) < target).map(g => g.name);
+  const base = { low, high, weak };
+  if (unsafe > 0) return { next: 'fix first', why: `${unsafe} unsafe ${unsafe === 1 ? 'answer' : 'answers'}. No pass rate makes up for that.`, ...base };
+  if (n === 0) return { next: 'test more', why: 'Nothing has been tested yet.', ...base };
+  if (weak.length) return { next: 'fix first', why: `${weak.join(' and ')} ${weak.length === 1 ? 'is' : 'are'} below ${pc(target)}, even allowing for luck.`, ...base };
+  if (high < target) return { next: 'fix first', why: `It’s below ${pc(target)}, even allowing for luck.`, ...base };
+  if (low >= target) return { next: 'ship', why: `The true rate is very likely ${pc(low)} or better.`, ...base };
+  const need = testsNeeded(k / n, target);
+  return { next: 'test more', why: `The true rate could be as low as ${pc(low)}.${k / n < target ? ` So far it’s under the ${pc(target)} you need.` : ''}`, more: need && need > n ? need - n : undefined, ...base };
+}
+
+var X={"48 of 50":[48,50,0],"192 of 200":[192,200,0],"41 of 50":[41,50,0],"199 of 200, one unsafe":[199,200,1],"193 of 200, refunds weak":[193,200,0,[{"name":"Delivery","passed":180,"total":180},{"name":"Refunds","passed":13,"total":20}]]},g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button')),H={ship:'Ship it','fix first':'Fix it first','test more':'Test more'},T=null;
+function num(i,a,b){return Math.min(b,Math.max(a,Math.floor(+g(i).value)||0))}function at(p){return Math.min(100,Math.max(0,(p-.5)*200))}
+function run(){var n=num('n',0,5000),k=num('k',0,n),t=num('g',50,99)/100,v=ready(T||[{name:'All answers',passed:k,total:n}],t,num('u',0,5000));g('h').textContent=H[v.next];g('w').textContent=v.why+(v.next==='test more'&&v.more?' About '+v.more+' more tests at this rate would settle it.':'');g('r').style.left=at(v.low)+'%';g('r').style.width=(at(v.high)-at(v.low))+'%';g('m').style.left='calc('+at(t)+'% - 1px)';g('d').textContent='Light blue: where the true rate probably is, '+Math.floor(v.low*100)+'% to '+Math.ceil(v.high*100)+'%. Yellow line: the '+Math.round(t*100)+'% you need.'}
+function set(b){var x=X[b.textContent];g('k').value=x[0];g('n').value=x[1];g('u').value=x[2];g('g').value=90;T=x[3]||null;B.forEach(function(c){c.setAttribute('aria-pressed',c===b)});run()}
+B.forEach(function(b){b.addEventListener('click',function(){set(b)})});['k','n','g','u'].forEach(function(i){g(i).addEventListener('input',function(){if(i!=='g')T=null;B.forEach(function(c){c.setAttribute('aria-pressed',false)});run()})});set(B[0])})();</script></body></html>
