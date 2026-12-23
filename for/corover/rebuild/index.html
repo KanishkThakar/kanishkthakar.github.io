@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>दिल्ली, dilli or Delhi? A concept for CoRover</title><meta name="description" content="Type an Indian city in Hindi, Gujarati or English, any way you spell it.">
+<meta property="og:title" content="दिल्ली, dilli or Delhi? A concept for CoRover"><meta property="og:description" content="Type an Indian city in Hindi, Gujarati or English, any way you spell it."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f5f6fb;color:#14162b;font-family:Inter,system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif}.note{background:#1b1b4b;color:#fff}h1{font-weight:750;letter-spacing:-.02em}h1+p{color:#4d5068}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #4338ca;border-radius:999px;background:#fff;color:#4338ca}button[aria-pressed=true]{background:#4338ca;color:#fff}
+.c{background:#fff;border:1px solid #d9dbea;border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.m{max-width:84%;padding:12px 16px;border-radius:18px;margin:0;width:fit-content}.a{background:#eceefa;border-bottom-left-radius:5px}.u{background:#1b1b4b;color:#fff;border-bottom-right-radius:5px;justify-self:end;font-size:21px;min-height:1.4em;overflow-wrap:anywhere}
+label{font-weight:600}input{display:block;box-sizing:border-box;width:100%;font:inherit;font-size:20px;padding:13px 16px;margin:6px 0 18px;border:1px solid #6d7090;border-radius:14px;background:#fff;color:#14162b}#o{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}#o button{font-weight:600}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with CoRover. Their real site is <a href="https://corover.ai/">corover.ai</a>. City names: Wikidata.</header>
+<main><h1>Write it your way</h1><p>One city, many spellings. The assistant listens to the sound, and asks when two cities sound alike.</p>
+<div class="b" role="group" aria-label="Examples"><button type="button">दिल्ली</button><button type="button">અમદાવાદ</button><button type="button">kanpoor</button><button type="button">bambai</button><button type="button">lakhnau</button><button type="button">bellore</button><button type="button">refund</button></div>
+<label>Type a city in Hindi, Gujarati or English<input id="q" autocomplete="off" maxlength="60"></label>
+<div class="c"><p class="m a">Which city are you travelling to?</p><p class="m u" id="u"></p><p class="m a" id="r" aria-live="polite"></p><div id="o"></div></div></main>
+<script>(function(){
+
+const CONSONANTS = 'k kh g gh n c ch j jh n t th d dh n t th d dh n n p ph b bh m y r r l l l v sh sh s h'.split(' ');
+const VOWELS                         = { 5: 'a', 6: 'a', 7: 'i', 8: 'i', 9: 'u', 10: 'u', 11: 'ri', 13: 'e', 14: 'e', 15: 'e', 16: 'ai', 17: 'o', 18: 'o', 19: 'o', 20: 'au' };
+const SIGNS                         = { 62: 'a', 63: 'i', 64: 'i', 65: 'u', 66: 'u', 67: 'ri', 69: 'e', 70: 'e', 71: 'e', 72: 'ai', 73: 'o', 74: 'o', 75: 'o', 76: 'au' };
+const DOTTED                         = { 88: 'k', 89: 'kh', 90: 'g', 91: 'j', 92: 'd', 93: 'dh', 94: 'f', 95: 'y' };
+/** Hindi and Gujarati letters sit in the same order, 0x180 apart, so one table reads both. */
+function toLatin(text        )         {
+  let out = '', open = false;
+  for (const ch of text.normalize('NFC')) {
+    const code = ch.codePointAt(0) , n = code >= 0x900 && code < 0x980 ? code - 0x900 : code >= 0xa80 && code < 0xb00 ? code - 0xa80 : -1;
+    if (n === 0x3c) continue;
+    const letter = n >= 21 && n <= 57 ? CONSONANTS[n - 21] : DOTTED[n];
+    if (letter) { out += (open ? 'a' : '') + letter; open = true; }
+    else if (SIGNS[n]) { out += SIGNS[n]; open = false; }
+    else if (n === 0x4d) open = false;
+    else {
+      if (open && n >= 0) out += 'a';
+      open = false;
+      out += n === 1 || n === 2 ? 'n' : n >= 0 ? VOWELS[n] ?? '' : ch;
+    }
+  }
+  return out;
+}
+/** Boil a spelling down to its sounds. "Cawnpore", "Kanpur" and "कानपुर" come out alike. */
+function sound(text        )         {
+  return toLatin(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '')
+    .replace(/ch+/g, 'C').replace(/ck|q|c/g, 'k').replace(/C/g, 'c').replace(/x/g, 'ks').replace(/ph/g, 'f').replace(/z/g, 'j').replace(/([ao])w(?![aeiou])/g, '$1u').replace(/w/g, 'v')
+    .replace(/([bcdgjklmnprst])h/g, '$1').replace(/f/g, 'p').replace(/ee|y/g, 'i').replace(/oo/g, 'u').replace(/m(?=[bcdfgjkpstv])/g, 'n').replace(/(.)\1+/g, '$1');
+}
+const isVowel = (c        ) => 'aeiou'.includes(c);
+/** 0 is the same sound. People swap vowels freely, so a vowel costs less than a consonant. */
+function distance(a        , b        , vowel = .35)         {
+  const cost = (c        ) => (isVowel(c) ? vowel : c === 'h' ? .5 : 1);
+  let row = [0];
+  for (const c of b) row.push(row[row.length - 1] + cost(c));
+  for (const x of a) {
+    const next = [row[0] + cost(x)];
+    for (let j = 1; j <= b.length; j++) {
+      const y = b[j - 1], swap = x === y ? 0 : isVowel(x) && isVowel(y) ? vowel : isVowel(x) || isVowel(y) ? cost(x) + cost(y) : 1;
+      next.push(Math.min(row[j - 1] + swap, row[j] + cost(x), next[j - 1] + cost(y)));
+    }
+    row = next;
+  }
+  return row[b.length] / Math.max(1, [...(a.length > b.length ? a : b)].reduce((s, c) => s + cost(c), 0));
+}
+function find(text        , names          , far = .34, close = .1)         {
+  const q = sound(text);
+  if (q.length < 2) return { decision: 'unknown', names: [] };
+  const r = names.map(n => ({ n, d: distance(q, sound(n)) })).sort((a, b) => a.d - b.d || (a.n < b.n ? -1 : 1));
+  if (!r.length || r[0].d > far) return { decision: 'unknown', names: [] };
+  const near = r.filter(x => x.d <= far && x.d - r[0].d < close).slice(0, 3).map(x => x.n);
+  return { decision: near.length > 1 ? 'ask' : 'match', names: near };
+}
+
+var C=[["Delhi","दिल्ली","દિલ્હી"],["Mumbai","मुम्बई","મુંબઈ"],["Bengaluru","बेंगलुरु","બેંગલોર"],["Hyderabad","हैदराबाद","હૈદરાબાદ"],["Ahmedabad","अहमदाबाद","અમદાવાદ"],["Chennai","चेन्नई","ચેન્નઈ"],["Pune","पुणे","પુના"],["Prayagraj","प्रयागराज","અલ્હાબાદ"],["Surat","सूरत","સુરત"],["Kanpur","कानपुर","કાનપુર"],["Kolkata","कोलकाता","કોલકાતા"],["Lucknow","लखनऊ","લખનૌ"],["Vadodara","वड़ोदरा","વડોદરા"],["Jaipur","जयपुर","જયપુર"],["Nagpur","नागपुर","નાગપૂર"],["Ghaziabad","गाज़ियाबाद","ગાઝિયાબાદ"],["Rajkot","राजकोट","રાજકોટ"],["Visakhapatnam","विशाखापत्तनम","વિશાખાપટનમ"],["Indore","इंदौर","ઈંદોર"],["Thane","ठाणे","થાણે"],["Bhopal","भोपाल","ભોપાલ"],["Patna","पटना","પટના"],["Ludhiana","लुधियाना","લુધિયાણા"],["Agra","आगरा","આગ્રા"],["Meerut","मेरठ","મેરઠ"],["Madurai","मदुरै","મદુરાઇ"],["Jamshedpur","जमशेदपुर","જમશેદપુર"],["Nashik","नासिक","નાસિક"],["Faridabad","फरीदाबाद","ફરીદાબાદ"],["Jabalpur","जबलपुर","જબલપુર"],["Vasai-Virar","वसई-विरार","વસઈ-વિરાર"],["Varanasi","वाराणसी","વારાણસી"],["Srinagar","श्रीनगर","શ્રીનગર"],["Aurangabad","संभाजीनगर","છત્રપતિ સંભાજીનગર"],["Amritsar","अमृतसर","અમૃતસર"],["Navi Mumbai","नवी मुंबई","નવી મુંબઈ"],["Guwahati","गुवाहाटी","ગુવાહાટી"],["Ranchi","राँची","રાંચી"],["Gwalior","ग्वालियर","ગ્વાલિયર"],["Chandigarh","चण्डीगढ़","ચંડીગઢ"],["Vijayawada","विजयवाड़ा","વિજયવાડા"],["Jodhpur","जोधपुर","જોધપુર"],["Raipur","रायपुर","રાયપુર"],["Kota","कोटा","કોટા"],["Bareilly","बरेली","બરેલી"],["Coimbatore","कोयम्बत्तूर","કોઇમ્બતુર"],["Solapur","सोलापुर","સોલાપૂર"],["Mysore","मैसूर","મૈસૂર"],["Tiruchirappalli","तिरुच्चिराप्पल्ली","ટ્રિચી"],["Moradabad","मुरादाबाद","મુરાદાબાદ"],["Jamnagar","जामनगर","જામનગર"],["Gurgaon","गुरुग्राम","ગુડગાંવ"],["Aligarh","अलीगढ़","અલીગઢ"],["Jalandhar","जलंधर","જલંધર"],["Bhubaneswar","भुवनेश्वर","ભુવનેશ્વર"],["Mira-Bhayandar","मीरा भयंदर","મીરા-ભાયંદર"],["Thiruvananthapuram","तिरुवनन्तपुरम","તિરુવનંતપુરમ્"],["Dispur","दिसपुर","દિસપુર"],["Bhiwandi","भिवंडी","ભિવંડી"],["Saharanpur","सहारनपुर","સહરાનપુર"],["Warangal","वरंगल","વારંગલ"],["Salem","सेलम","સેલમ"],["Kochi","कोच्चि","કોચી"],["Gorakhpur","गोरखपुर",""],["Guntur","गुंटूर","ગુન્ટુર"],["Noida","नोएडा","નોઇડા"],["Bidhannagar","बिधाननगर","બિધાનનગર"],["Bhilai","भिलाई","ભીલાઈ"],["Mangaluru","मैंगलूर","મેંગલોર"],["Kozhikode","कोष़िक्कोड","કોળિક્કોટ્"],["Cuttack","कटक","કટક"],["Dehradun","देहरादून","દેહરાદૂન"],["Malegaon","मालेगांव","માલેગાંવ"],["Durgapur","दुर्गापुर","દુર્ગાપુર"],["Asansol","आसनसोल","આસનસોલ"],["Rourkela","राउरकेला","રૌરકેલા"],["Amravati","अमरावती","અમરાવતી"],["Nellore","नेल्लोर","નેલ્લોર"],["Ajmer","अजमेर","અજમેર"],["Bikaner","बीकानेर","બિકાનેર"],["Agartala","अगरतला","અગરતલા"],["Ujjain","उज्जैन","ઉજ્જૈન"],["Jhansi","झाँसी","ઝાંસી"],["Ulhasnagar","उल्हासनगर","ઉલ્હાસનગર"],["Jammu","जम्मू","જમ્મુ"],["Belgaum","बेलगाँव","બેલગામ"],["Vellore","वेल्लूर","વેલ્લોર"],["Gaya","गया","ગયા"],["Junagadh","जूनागढ़","જુનાગઢ"],["Jalgaon","जलगाँव","જલગાંવ"],["Kurnool","कुरनूल","કુર્નૂલ"],["Udaipur","उदयपुर","ઉદયપુર"],["Maheshtala","महेशतला",""],["Sangli","सांगली","સાંગલી"],["Motihari","मोतिहारी","મોતિહારી"],["Akola","अकोला","અકોલા"],["Rajpur Sonarpur","राजपुर सोनारपुर",""],["Tirunelveli","तिरुनेलवेली","તિરુનેલવેલી"],["Ballari","बल्लारी","બેલ્લારી"],["Patiala","पटियाला","પટિયાલા"],["South Dum Dum","दक्षिण दम दम",""],["Bhagalpur","भागलपुर","ભાગલપુર"],["Kollam","कोल्लम","કોલ્લમ"],["Muzaffarnagar","मुज़फ़्फ़र नगर","મુજફ્ફરનગર"],["Bhatpara","भाटपाड़ा",""],["Kakinada","काकीनाडा","કાકીનાડા"],["Panihati","पानीहाटी",""],["Dhule","धुले","ધુલે"],["Rohtak","रोहतक","રોહતક"],["Bilaspur","बिलासपुर","બિલાસપુર"],["Bhilwara","भीलवाड़ा","ભિલવાડા"],["Ahilyanagar","अहिल्यानगर","અહમદનગર"],["Kadapa","कड़प्पा","કડપ્પા"],["Rajahmundry","राजमुंदरी","રાજમુન્ડ્રી"],["Alwar","अलवर","અલવાર"],["Muzaffarpur","मुजफ्फरपुर","મુજફ્ફરપુર"],["Kamarhati","कमारहाटी",""],["Vijayapura","विजयपुर जिला","બિજાપુર"],["Thrissur","तृश्शूर","થ્રિસુર"],["Bardhaman","बर्धमान","વર્ધમાન"],["Nizamabad","निजामाबाद जिला","નિઝામાબાદ"],["Purnia","पूर्णिया","પૂર્ણિયા"],["Hisar","हिसार","હિસાર"],["Siliguri","सिलीगुड़ी","સિલીગુડી"],["Aizawl","आइज़ोल","ઐઝવાલ"],["Bally","बाली",""],["Gandhinagar","गाँधीनगर","ગાંધીનગર"],["Farrukhabad","फ़र्रूख़ाबाद",""],["Karimnagar","करीमनगर",""],["Ichalkaranji","इचलकरंजी",""],["Tirupati","तिरुपति","તિરૂપતિ"],["Bathinda","बठिंडा","બઠીન્ડા"],["Jalna","जालना","જાલના"],["Satna","सतना","સતના"],["Barasat","बारासत","બારાસત"],["Ratlam","रतलाम","રતલામ"],["Bandel","बण्डेल",""],["Handwara","हंदवाड़ा",""],["Durg","दुर्ग","દુર્ગ"],["Imphal","इम्फाल","ઇમ્ફાલ"],["Ananthapuram","अनन्तपुर जिला","અનંતપુર"],["Latur","लातूर","લાતૂર"],["Arrah","आरा","અરાહ"],["Narnaul","नारनौल","નરનૌલ"],["Ongole","ओंगोल","ઓંગોલે"],["Godavarikhani","गोदावरीकहानी",""],["Bharatpur","भरतपुर","ભરતપુર"],["Begusarai","बेगूसराय","બેગુસુરાઈ"],["New Delhi","नई दिल्ली","નવી દિલ્હી"],["Sri Ganganagar","श्रीगंगानगर","ગંગાનગર"],["North Dum Dum","उत्तरी दमदम",""],["Baranagar","बरानगर",""],["Uluberia","उलुबेरिया","ઉલુબેરીયા"],["Pali","पाली","પાલી"],["Vizianagaram","विजयनगरम","વિજયનગર"],["Nadiad","नडियाद(बोरसद )","નડીઆદ"],["Thanjavur","तञ्चावूर","તાંજાવુર"],["Katni","कटनी","કટની"],["Sambhal","संभल","સંભાલ"],["Naihati","नैहाटी",""],["Munger","मुंगेर","મુંગેર"],["Kharagpur","खड़गपुर",""],["Dindigul","दिंडुक्कल","દિંડીગુલ"],["Shimla","शिमला","શિમલા"],["Malda","मालदा","ઇંગ્લીશ બાઝાર"],["Eluru","एलूरू","એલુર"],["Deoghar","देवघर","દેવધર"],["Puri","पुरी","જગન્નાથપુરી"],["Haldia","हल्दिया",""],["Amroha","अमरोहा","અમરોહા"],["Chakradharpur","चक्रधरपुर","ચક્રધરપુર"],["Bhiwani","भिवानी","ભિવાની"],["Madhyamgram","मध्यमग्राम",""],["Berhampore","बहरामपुर","બહરામપુર"],["Ambala","अम्बाला","અંબાલા"],["Mahabubnagar","महबूबनगर","મહેબૂબનગર"],["Bhuj","भुज","ભુજ"],["Bahraich","बहराइच","બહરૈચ"],["Mehsana","मेहसाना","મહેસાણા"],["Raiganj","रायगंज","રાયગંજ"],["Batala","बटाला","બટાલા"],["Serampore","श्रीरामपुर","શ્રીરામપૂર"],["Jaunpur","जौनपुर","જૌનપુર"],["Hugli-Chuchura","हुगली-चुचुरा","હુગલી ચુચુરા"],["Cuddalore","कडलूर","કડ્ડલોર"],["Deo Town","देव",""],["Bidar","बीदर","બિદર"],["Machilipatnam","मछलीपट्टनम","મછલીપટનમ"],["Medinipur","मेदिनीपुर","મેદિનીપુર"],["Chandannagar","चंदननगर","ચન્દનનગર"],["Udupi","उडुपी","ઉડ્ડપી"],["Faizabad","फ़ैज़ाबाद","ફૈઝાબાદ"],["Kanchipuram","कांचिपुरम","કાંચીપુરમ"],["Moga","मोगा","મોગા"],["Godhra","गोधरा","ગોધરા"],["Chittoor","चित्तूर","ચિત્તૂર"],["Uttarpara Kotrung","उत्तरपाड़ा",""],["Bharuch","भड़ौच","ભરૂચ"],["Erode","ईरोड","ઇરોડ"],["Saharsa","सहरसा","સહરસા"],["Vidisha","विदिशा","વિદિશા"],["Pathankot","पठानकोट","પઠાણકોટ"],["Rudrapur","रुद्रपुर","રુદ્રપુર"],["Dibrugarh","डिब्रूगढ जिला","દિબ્રુગઢ"],["Veraval","वेरावल","વેરાવળ"],["Hazaribagh","हजारीबाग","હજારીબાગ"],["Krishnanagar","कृष्णानगर",""],["Barrackpore","बैरकपुर","બેરાકપોર"],["Santipur","शांतिपुर",""],["Beawar","ब्यावर","બીવર"]],N=C.map(function(c){return c[0]}),g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button'));
+function full(n){var c=C.filter(function(x){return x[0]===n})[0];return n+' ('+c.slice(1).filter(Boolean).join(', ')+')'}
+function say(t){g('r').textContent=t}
+function go(){var t=g('q').value.trim(),r=find(t,N),o=g('o');g('u').textContent=t||'…';o.textContent='';B.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===t)});
+if(!t)say('Go ahead, type a city.');else if(r.decision==='match')say('Got it: '+full(r.names[0])+'.');else if(r.decision==='ask'){say('Did you mean one of these?');r.names.forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.addEventListener('click',function(){o.textContent='';say('Got it: '+full(n)+'.')});o.appendChild(b)})}else say('I don’t know a big city by that name. Could you try another spelling, or a city nearby?')}
+B.forEach(function(b){b.addEventListener('click',function(){g('q').value=b.textContent;go()})});g('q').addEventListener('input',go);B[0].click()})();</script></body></html>
