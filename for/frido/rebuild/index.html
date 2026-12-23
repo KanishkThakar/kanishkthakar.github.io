@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Which box is cheapest? A concept for Frido</title><meta name="description" content="Fill an order and see the cheapest box it fits in, and how to pack it.">
+<meta property="og:title" content="Which box is cheapest? A concept for Frido"><meta property="og:description" content="Fill an order and see the cheapest box it fits in, and how to pack it."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fff7f6;color:#131313;font-family:Outfit,system-ui,sans-serif}.note{background:#771933;color:#fff}h1{font-weight:500}h1+p{color:#565656}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #771933;border-radius:9px;background:#fff;color:#771933}button[aria-pressed=true]{background:#771933;color:#fff}button:disabled{color:#666;border-color:#aaa;background:#f1eeee;cursor:default}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 22px;margin-bottom:18px}.q{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ecd9d8;padding:7px 0}.q div{display:flex;align-items:center;gap:4px}.q button{width:40px;padding:6px 0;font-size:18px}.q output{min-width:24px;text-align:center;font-weight:600}
+.c{background:#fff;border:1px solid #ecd0cf;border-radius:16px;padding:22px}.c h2{font-size:clamp(25px,4.8vw,34px);font-weight:500;margin:0 0 4px}.c>div>p{margin:0}.v{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:18px}.v figure{margin:0}.v figcaption{color:#565656;font-size:15px;margin-bottom:6px}svg{width:100%;max-height:230px;display:block}ol{margin:16px 0 0;padding-left:22px}li{margin:3px 0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Frido. The real shop is <a href="https://myfrido.com/">myfrido.com</a>. Product and box sizes here are made up.</header>
+<main><h1>Which box is cheapest?</h1><p>A pillow weighs very little, but a courier can bill it like a heavy parcel. The box decides the price.</p>
+<div class="b" role="group" aria-label="Example orders"><button type="button">Desk set</button><button type="button">Travel set</button><button type="button">One pillow</button><button type="button">Small things</button></div>
+<div class="g" id="q"></div><div class="c"><div aria-live="polite"><h2 id="h"></h2><p id="w"></p></div><div class="v" id="v"><figure><figcaption>From above</figcaption><svg id="s1" role="img" aria-label="Packing seen from above"></svg></figure><figure><figcaption>From the front</figcaption><svg id="s2" role="img" aria-label="Packing seen from the front"></svg></figure></div><ol id="l"></ol></div></main>
+<script>(function(){
+
+const PER_KG = 5000;
+function bill(box     , items        )                                 {
+  const real = box.kg + items.reduce((a, i) => a + i.kg, 0), [l, w, h] = box.size;
+  return { real, bill: Math.ceil(Math.max(real, l * w * h / PER_KG) * 2 - 1e-9) / 2 };
+}
+const turns = ([a, b, c]          ) => [...new Set([[a, b, c], [a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]].map(String))].map(s => s.split(',').map(Number)                            );
+const hit = (a        , b        ) => [0, 1, 2].every(k => a.at[k] < b.at[k] + b.size[k] && b.at[k] < a.at[k] + a.size[k]);
+function pack(box     , items        , tries = 400000)                              {
+  const vol = (s          ) => s[0] * s[1] * s[2]; let left = tries;
+  if (items.reduce((a, i) => a + vol(i.size), 0) > vol(box.size)) return undefined;
+  const list = [...items].sort((a, b) => vol(b.size) - vol(a.size)), done           = [], used = list.map(() => false);
+  const go = (n        )          => {
+    if (n === list.length) return true;
+    const tried = new Set        (), edge = (k        ) => [...new Set([0, ...done.map(p => p.at[k] + p.size[k])])].sort((a, b) => a - b), [X, Y, Z] = [0, 1, 2].map(edge);
+    for (let i = 0; i < list.length; i++) {
+      if (used[i] || tried.has(String(list[i].size))) continue;
+      tried.add(String(list[i].size)); used[i] = true;
+      for (const size of turns(list[i].size)) for (const z of Z) for (const y of Y) for (const x of X) {
+        if (--left < 0) return false;
+        const p         = { item: list[i].name, at: [x, y, z], size };
+        if (p.at.some((v, k) => v + size[k] > box.size[k]) || done.some(q => hit(p, q))) continue;
+        done.push(p); if (go(n + 1)) return true; done.pop(); if (left < 0) return false;
+      }
+      used[i] = false;
+    }
+    return false;
+  };
+  return go(0) ? done : left < 0 ? null : undefined;
+}
+function choose(boxes       , items        , tries         )                     {
+  const byCost = boxes.map(box => ({ box, ...bill(box, items) })).filter(c => c.real <= c.box.max).sort((a, b) => a.bill - b.bill || a.box.size[0] * a.box.size[1] * a.box.size[2] - b.box.size[0] * b.box.size[1] * b.box.size[2]);
+  for (const c of byCost) { const placed = pack(c.box, items, tries); if (placed) return { ...c, placed }; }
+}
+
+
+const ITEMS         = [{ name: 'Seat cushion', size: [45, 36, 12], kg: 1.1 }, { name: 'Neck pillow', size: [30, 28, 12], kg: 0.4 }, { name: 'Bed pillow', size: [60, 38, 13], kg: 1.3 }, { name: 'Back cushion', size: [38, 34, 13], kg: 0.8 }, { name: 'Slippers', size: [32, 21, 11], kg: 0.6 }, { name: 'Insoles', size: [30, 12, 4], kg: 0.2 }, { name: 'Socks', size: [20, 12, 4], kg: 0.1 }, { name: 'Knee support', size: [24, 16, 6], kg: 0.25 }];
+const BOXES        = [{ name: 'A', size: [32, 24, 12], kg: 0.2, max: 5 }, { name: 'B', size: [40, 30, 15], kg: 0.3, max: 8 }, { name: 'C', size: [46, 38, 18], kg: 0.45, max: 10 }, { name: 'D', size: [46, 38, 27], kg: 0.55, max: 12 }, { name: 'E', size: [62, 40, 20], kg: 0.7, max: 12 }, { name: 'F', size: [62, 40, 32], kg: 0.9, max: 15 }, { name: 'G', size: [64, 48, 44], kg: 1.2, max: 20 }];
+
+var g=function(i){return document.getElementById(i)},X={'Desk set':[1,0,0,1,0,1,0,0],'Travel set':[0,2,0,0,1,0,2,0],'One pillow':[0,0,1,0,0,0,0,0],'Small things':[0,0,0,0,0,1,2,1]},n=X['Desk set'].slice(),C=['#e9a6a1','#f3cf9b','#b9d5c0','#b7c9ea','#d9bce3','#efe08f','#c5c5c5','#9fd3d6'],B=[].slice.call(document.querySelectorAll('.b button'));
+var O=ITEMS.map(function(x,i){var d=document.createElement('div');d.className='q';d.innerHTML='<span></span><div><button type="button">−</button><output></output><button type="button">+</button></div>';d.firstChild.textContent=x.name;var b=d.querySelectorAll('button');b[0].setAttribute('aria-label','Remove one '+x.name.toLowerCase());b[1].setAttribute('aria-label','Add one '+x.name.toLowerCase());b[0].addEventListener('click',function(){n[i]--;go()});b[1].addEventListener('click',function(){n[i]++;go()});g('q').appendChild(d);return[d.querySelector('output'),b[0],b[1]]});
+function draw(id,c,a,b,up){var W=c.box.size[a],H=c.box.size[b],s=g(id),NS='http://www.w3.org/2000/svg';s.setAttribute('viewBox','-1 -1 '+(W+2)+' '+(H+2));s.textContent='';function el(t,o,x){var e=document.createElementNS(NS,t);for(var k in o)e.setAttribute(k,o[k]);if(x)e.textContent=x;s.appendChild(e)}
+el('rect',{x:0,y:0,width:W,height:H,fill:'#fbf3ea',stroke:'#771933','stroke-width':.6});var depth=3-a-b;c.placed.map(function(p,i){return[p,i]}).sort(function(p,q){return p[0].at[depth]-q[0].at[depth]}).forEach(function(z){var p=z[0],y=up?H-p.at[b]-p.size[b]:p.at[b];el('rect',{x:p.at[a],y:y,width:p.size[a],height:p.size[b],fill:C[ITEMS.findIndex(function(i){return i.name===p.item})],stroke:'#131313','stroke-width':.35});el('text',{x:p.at[a]+p.size[a]/2,y:y+p.size[b]/2+1.4,'font-size':4.2,'text-anchor':'middle',fill:'#131313'},String(z[1]+1))})}
+function go(){var total=n.reduce(function(a,b){return a+b},0),o=[];n.forEach(function(k,i){O[i][0].textContent=k;O[i][1].disabled=k===0;O[i][2].disabled=total>=5;for(var j=0;j<k;j++)o.push(ITEMS[i])});B.forEach(function(b){b.setAttribute('aria-pressed',String(X[b.textContent])===String(n))});g('l').textContent='';g('v').hidden=true;if(!total){g('h').textContent='Add something to the order';g('w').textContent='Up to five items.';return}var c=choose(BOXES,o,40000);if(!c){g('h').textContent='Split this order';g('w').textContent='No single box was found for this order.';return}
+g('h').textContent='Box '+c.box.name+', billed as '+c.bill+' kg';g('w').textContent='It really weighs '+c.real.toFixed(1)+' kg. The box is '+c.box.size.join(' × ')+' cm.'+(c.bill>c.real+.5?' You pay for its size, not its weight.':'');c.placed.sort(function(a,b){return a.at[2]-b.at[2]||a.at[1]-b.at[1]||a.at[0]-b.at[0]});g('v').hidden=false;draw('s1',c,0,1,false);draw('s2',c,0,2,true);c.placed.forEach(function(p){var e=document.createElement('li');e.textContent=p.item+': '+p.size[0]+' × '+p.size[1]+' cm on its base, '+p.size[2]+' cm tall, '+(p.at[2]?p.at[2]+' cm up':'on the floor')+'.';g('l').appendChild(e)})}
+B.forEach(function(b){b.addEventListener('click',function(){n=X[b.textContent].slice();go()})});go()})();</script></body></html>
