@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>The books are off. Where? A concept for Digipeddle</title><meta name="description" content="Paste opening balances and see which account probably caused the gap.">
+<meta property="og:title" content="The books are off. Where? A concept for Digipeddle"><meta property="og:description" content="Paste opening balances and see which account probably caused the gap."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f5f8fc;color:#13233d;font-family:Poppins,system-ui,sans-serif}.note{background:#0b1c36;color:#fff}h1{font-weight:700}h1+p{color:#46546b}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #2f6aae;border-radius:30px;background:#fff;color:#1f5590}button[aria-pressed=true]{background:#1f5590;color:#fff}
+label{font-weight:600}textarea{display:block;width:100%;min-height:210px;margin:7px 0 16px;padding:14px;font:16px/1.65 ui-monospace,Menlo,monospace;border:1px solid #67788f;border-radius:12px;background:#fff;color:#13233d;resize:vertical}.r{border-radius:16px;padding:22px;background:#0b1c36;color:#fff}.r.ok{background:#175f3a}.r h2{font-size:clamp(23px,4.2vw,30px);line-height:1.2;margin:0 0 6px}.r ul{margin:8px 0 0;padding-left:20px}.r p{margin:0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Digipeddle. See their real <a href="https://digipeddle.in/erp-software-company-in-pune/">ERP service</a>. These accounts are made up, and nothing you type leaves this page.</header>
+<main><h1>The books don’t match. Where’s the mistake?</h1><p>When accounts move from Tally or Excel, one wrong line throws off the total. The size of the gap is a clue.</p>
+<div class="b" role="group" aria-label="Examples"><button type="button">Swapped digits</button><button type="button">Wrong side</button><button type="button">Extra zero</button><button type="button">In twice</button><button type="button">Left out</button><button type="button">All correct</button></div>
+<label for="t">One account per line: name, amount, Dr or Cr</label><textarea id="t" spellcheck="false"></textarea><div class="r" id="r" aria-live="polite"><h2 id="h"></h2><div id="w"></div></div></main>
+<script>(function(){
+
+const USUAL                          = [[/capital|sales|creditor|loan|payable|provision|reserve/i, 'Cr'], [/cash|bank|stock|debtor|purchase|rent|wages|salar|furniture|machin|receivable|deposit|expense|electric/i, 'Dr']];
+const rupees = (p        ) => '₹' + (p / 100).toLocaleString('en-IN', { minimumFractionDigits: p % 100 ? 2 : 0 });
+function swaps(paise        )           {
+  const s = String(paise), out           = [];
+  for (let i = 0; i < s.length - 1; i++) if (s[i] !== s[i + 1] && !(i === 0 && s[1] === '0')) out.push(+(s.slice(0, i) + s[i + 1] + s[i] + s.slice(i + 2)));
+  return out;
+}
+function diagnose(ledgers          )         {
+  const total = (side        ) => ledgers.filter(l => l.side === side).reduce((a, l) => a + l.paise, 0);
+  const d = total('Dr') - total('Cr'), gap = Math.abs(d);
+  if (!gap) return { gap: 0, heavy: null, clues: [], say: 'Debits and credits match.' };
+  const heavy = d > 0 ? 'Dr' : 'Cr', clues         = [], seen = new Set        ();
+  for (const l of ledgers) {
+    const usual = USUAL.find(([r]) => r.test(l.name))?.[1], odd = !!usual && usual !== l.side, on = l.side === heavy;
+    const fix = (paise        ) => (on ? l.paise - paise : paise - l.paise) === gap;
+    const add = (what              , say        ) => clues.push({ ledger: l.name, what, say, odd });
+    const key = `${l.name.trim().toLowerCase()}|${l.side}|${l.paise}`;
+    if (on && seen.has(key) && l.paise === gap) add('entered twice', `${l.name} is in twice.`); seen.add(key);
+    if (on && l.paise * 2 === gap) add('wrong side', `${l.name} may be on the wrong side: ${rupees(l.paise)} is half the gap.`);
+    if (gap % 9 === 0) {
+      const s = swaps(l.paise).find(fix); if (s) add('digits swapped', `${l.name} may be ${rupees(s)}, not ${rupees(l.paise)}.`);
+      if (l.paise % 10 === 0 && fix(l.paise / 10)) add('extra zero', `${l.name} may have an extra zero: ${rupees(l.paise / 10)}.`);
+      if (fix(l.paise * 10)) add('zero dropped', `${l.name} may have lost a zero: ${rupees(l.paise * 10)}.`);
+    }
+  }
+  clues.sort((a, b) => +b.odd - +a.odd || +(b.what === 'entered twice') - +(a.what === 'entered twice'));
+  return { gap, heavy, clues, say: clues.length ? '' : `Look for a missing ${heavy === 'Dr' ? 'credit' : 'debit'} of ${rupees(gap)}.` };
+}
+
+var X={"Swapped digits":"HDFC Bank, 148500, Dr\nStock in hand, 326000, Dr\nSundry debtors, 97250, Dr\nSundry creditors, 142750, Cr\nGST payable, 18600, Cr\nCapital, 446400, Cr","Wrong side":"HDFC Bank, 184500, Dr\nStock in hand, 326000, Dr\nSundry debtors, 97250, Dr\nSundry creditors, 142750, Dr\nGST payable, 18600, Cr\nCapital, 446400, Cr","Extra zero":"HDFC Bank, 184500, Dr\nStock in hand, 326000, Dr\nSundry debtors, 97250, Dr\nSundry creditors, 142750, Cr\nGST payable, 186000, Cr\nCapital, 446400, Cr","In twice":"HDFC Bank, 184500, Dr\nStock in hand, 326000, Dr\nSundry debtors, 97250, Dr\nSundry debtors, 97250, Dr\nSundry creditors, 142750, Cr\nGST payable, 18600, Cr\nCapital, 446400, Cr","Left out":"Stock in hand, 326000, Dr\nSundry debtors, 97250, Dr\nSundry creditors, 142750, Cr\nGST payable, 18600, Cr\nCapital, 446400, Cr","All correct":"HDFC Bank, 184500, Dr\nStock in hand, 326000, Dr\nSundry debtors, 97250, Dr\nSundry creditors, 142750, Cr\nGST payable, 18600, Cr\nCapital, 446400, Cr"},g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button'));
+function go(){var bad=[],l=[];g('t').value.split('\n').forEach(function(x,i){if(!x.trim())return;var a=x.split(','),side=(a.pop()||'').trim().toLowerCase(),name=(a.shift()||'').trim(),n=Number(a.join('').replace(/[₹\s]/g,''));if(!name||!(n>0)||(side!=='dr'&&side!=='cr')){bad.push(i+1);return}l.push({name:name,side:side==='dr'?'Dr':'Cr',paise:Math.round(n*100)})});B.forEach(function(b){b.setAttribute('aria-pressed',X[b.textContent]===g('t').value)});var w=g('w');w.textContent='';g('r').className='r';function p(s){var e=document.createElement('p');e.textContent=s;w.appendChild(e)}
+if(bad.length){g('h').textContent='Can’t read line '+bad.join(', ');p('Write it like: Cash, 25000, Dr');return}var d=diagnose(l);if(!d.gap){g('r').className='r ok';g('h').textContent='The books match';p(d.say);return}g('h').textContent='Off by '+rupees(d.gap);if(!d.clues.length){p(d.say);return}if(d.clues.length===1){p(d.clues[0].say);return}p('More than one fix would work. Check these against the old books:');var u=document.createElement('ul');d.clues.forEach(function(c){var e=document.createElement('li');e.textContent=c.say;u.appendChild(e)});w.appendChild(u)}
+B.forEach(function(b){b.addEventListener('click',function(){g('t').value=X[b.textContent];go()})});g('t').addEventListener('input',go);B[0].click()})();</script></body></html>
