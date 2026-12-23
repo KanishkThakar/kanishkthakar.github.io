@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which AI-written changes need a second look, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The AI fixed the failing test. It did it by checking less. The fix, and a working demo for the AI-Native Full-Stack Software Engineer role at Nine Hertz. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The AI fixed the failing test. It did it by checking less.">
+<meta property="og:description" content="The AI fixed the failing test. It did it by checking less. The fix, and a working demo for the AI-Native Full-Stack Software Engineer role at Nine Hertz. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f7fd;--text:#070e24;--muted:#4a5468;--line:#d3dcec;--primary:#1f55d6;--onPrimary:#ffffff;--accent:#1f55d6;--radius:10px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/nine-hertz/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/nine-hertz/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Which AI-written changes need a second look, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The AI fixed the failing test. It did it by checking less. The fix, and a working demo for the AI-Native Full-Stack Software Engineer role at Nine Hertz. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Nine Hertz. <a href="https://theninehertz.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Nine Hertz</span><span>AI-Native Full-Stack Software Engineer · Jaipur, in office</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“good judgment on when AI-generated code needs a second look”<cite>— <a href="https://app.pyjamahr.com/careers?company=Nine%20Hertz&amp;job_id=417514&amp;company_uuid=43F58C8243" rel="noopener nofollow" target="_blank">From your AI-Native Full-Stack Software Engineer post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>The AI fixed the failing test. It did it by checking less.</h1>
+<p class="lede">When AI writes most of the code, reading every line the same way means missing the one that matters. This demo reads a git change and points to the places where a person must stop: a weaker test, a hidden error, a key in the code, or SQL built from user input.</p>
+<div class="btns"><a class="btn" href="#demo">Paste a change</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI-Native Full-Stack Software Engineer, Jaipur, 2 to 3 years. React, Next.js, FastAPI, PostgreSQL and AWS, with AI coding tools every day.</div><a href="https://app.pyjamahr.com/careers?company=Nine%20Hertz&amp;job_id=417514&amp;company_uuid=43F58C8243" rel="noopener nofollow" target="_blank">https://app.pyjamahr.com/careers?company=Nine%20Hertz&amp;job_id=417514&amp;company_uuid=43F58C8243</a></li><li><div class="meta">23 Dec 2026 · One slider doesn&#x27;t start</div><div>On a laptop, one of the two sliders on your home page never starts. The browser log says “Swiper is not defined” six times, because the slider&#x27;s code runs before its library has loaded. On a phone, both start.</div><a href="https://theninehertz.com/" rel="noopener nofollow" target="_blank">https://theninehertz.com/</a></li><li><div class="meta">23 Dec 2026 · Broken structured data</div><div>The structured data on your generative AI services page is not valid JSON, so search engines may ignore it.</div><a href="https://theninehertz.com/artificial-intelligence/generative-ai-development-services" rel="noopener nofollow" target="_blank">https://theninehertz.com/artificial-intelligence/generative-ai-development-services</a></li><li><div class="meta">23 Dec 2026 · Links are in good shape</div><div>The check tried 12 of the 971 sitemap addresses and 25 links. No real page was broken, and six links gave no clear answer.</div><a href="https://theninehertz.com/" rel="noopener nofollow" target="_blank">https://theninehertz.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A review desk in your website&#x27;s style.</h2><p>This is an idea for a team that ships with AI tools every day. The four changes are made up, and so is the key in one of them. I haven&#x27;t seen your code.</p><div class="tablewrap"><table><thead><tr><th scope="col">The change</th><th scope="col">What the demo says</th></tr></thead><tbody><tr><td>Fix the failing refund test</td><td>stop: 1 fewer check in the tests</td></tr><tr><td>Add search to the customer list</td><td>look: a value is put straight into SQL</td></tr><tr><td>New colour for the menu</td><td>a quick read is enough</td></tr><tr><td>Connect the AI summary</td><td>stop: a key is written in the code</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1850px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://theninehertz.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What it looks for.</h2><p>Each rule is short, and a team can add its own.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the change</th><th scope="col">Why it matters</th><th scope="col">Level</th></tr></thead><tbody><tr><td>Fewer checks in a test, or a test switched off</td><td>the test passes, and proves less</td><td>stop</td></tr><tr><td>Something that looks like a key or password</td><td>it stays in the git history</td><td>stop</td></tr><tr><td>An error that is caught and ignored</td><td>the bug is still there, only silent</td><td>look</td></tr><tr><td>SQL built from a value</td><td>someone can change the query</td><td>look</td></tr><tr><td>Login, payments, database or release files</td><td>mistakes there cost the most</td><td>look</td></tr><tr><td>20 or more new lines, and no new test</td><td>nobody has shown that it works</td><td>look</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">second_look.py: it sorts, a person reads.</h2><p>It works on the output of git diff, so it fits any repository. It gives the same answer every time and sends no code anywhere.</p><p>One test makes 3,000 safe changes and adds one problem to each. It pointed to the right file every time. The first version missed SQL with a quote mark inside, and a test caught it.</p><p>Limits: these are text rules, so they can miss a problem that is written in another way, and they can flag code that is fine. They can&#x27;t tell if the logic is right. A clean result only means that no rule matched. The version on this page matches Python on 8,000 random changes.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Which parts of a code change need a person? Read a git diff and say where, and why.
+
+  git diff main | python3 second_look.py
+
+AI writes code faster than people can read it, so reading everything equally means missing the part that matters.
+This never says code is correct. It says &quot;stop here first&quot;, &quot;look here&quot; or &quot;a quick read is enough&quot;.
+&quot;&quot;&quot;
+import re, sys
+
+A = re.ASCII
+TEST = re.compile(r&quot;(^|/)(tests?|__tests__|spec)/|(^|/)test_|[._](test|spec)\.&quot;, A)
+CODE = re.compile(r&quot;\.(py|js|jsx|ts|tsx|go|rb|java|php|sql)$&quot;, A)
+CHECKS = re.compile(r&quot;\b(assert|expect|self\.assert[A-Za-z]*)\b&quot;, A)
+RISKY = [(re.compile(r&quot;auth|login|session|permission|token&quot;, A), &quot;it decides who can get in&quot;), (re.compile(r&quot;payment|billing|invoice|refund|checkout&quot;, A), &quot;it handles money&quot;),
+         (re.compile(r&quot;migration|schema&quot;, A), &quot;it changes the database&quot;), (re.compile(r&quot;\.github/|dockerfile|terraform|deploy&quot;, A), &quot;it changes how the app is released&quot;)]
+STOP = [(re.compile(r&quot;\bsk-[A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN [A-Z ]*PRIVATE KEY&quot;, A), &quot;it looks like a secret key&quot;),
+        (re.compile(r&quot;(password|secret|api_?key)[\&quot;&#x27;]?[ \t]*[:=][ \t]*[\&quot;&#x27;][^\&quot;&#x27;{}$ ]{6,}[\&quot;&#x27;]&quot;, A | re.IGNORECASE), &quot;a password or key is written in the code&quot;),
+        (re.compile(r&quot;\.(skip|only)\(|@pytest\.mark\.skip|@unittest\.skip|\bx(it|describe)\(&quot;, A), &quot;a test is switched off&quot;)]
+LOOK = [(re.compile(r&quot;except[A-Za-z ,()]*:[ \t]*pass\b|catch[ \t]*(\([^)]*\))?[ \t]*\{[ \t]*\}&quot;, A), &quot;an error is hidden&quot;),
+        (re.compile(r&quot;f\&quot;(SELECT|INSERT|UPDATE|DELETE)\b[^\&quot;]*\{|f&#x27;(SELECT|INSERT|UPDATE|DELETE)\b[^&#x27;]*\{|`(SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{&quot;, A), &quot;a value is put straight into SQL&quot;),
+        (re.compile(r&quot;dangerouslySetInnerHTML|\beval\(|verify[ \t]*=[ \t]*False|rejectUnauthorized[ \t]*:[ \t]*false&quot;, A), &quot;a safety check is bypassed&quot;),
+        (re.compile(r&quot;\b(TODO|FIXME)\b|not implemented&quot;, A), &quot;it says it is unfinished&quot;)]
+
+
+def files(diff):
+    &quot;&quot;&quot;Split a diff into [{&quot;path&quot;, &quot;add&quot;: [(line number, text)], &quot;cut&quot;: [text]}].&quot;&quot;&quot;
+    out, now, line, old = [], None, 0, &quot;&quot;
+    for x in diff.split(&quot;\n&quot;):
+        if x.startswith(&quot;--- &quot;):
+            old = x[4:]
+        elif x.startswith(&quot;+++ &quot;):
+            path = x[4:] if x[4:] != &quot;/dev/null&quot; else old
+            now = {&quot;path&quot;: re.sub(r&quot;^[ab]/&quot;, &quot;&quot;, path), &quot;add&quot;: [], &quot;cut&quot;: []}
+            out.append(now)
+        elif x.startswith(&quot;@@&quot;):
+            m = re.search(r&quot;\+([0-9]+)&quot;, x)
+            line = int(m[1]) if m else 0
+        elif now is not None:
+            if x.startswith(&quot;+&quot;):
+                now[&quot;add&quot;].append((line, x[1:]))
+                line += 1
+            elif x.startswith(&quot;-&quot;):
+                now[&quot;cut&quot;].append(x[1:])
+            elif not x.startswith(&quot;\\&quot;):
+                line += 1
+    return out
+
+
+def review(diff):
+    &quot;&quot;&quot;Return {&quot;answer&quot;: &quot;stop&quot; | &quot;look&quot; | &quot;quick&quot;, &quot;notes&quot;: [[level, path, line or None, reason], ...]}.&quot;&quot;&quot;
+    F, notes = files(diff), []
+    for f in F:
+        path, low = f[&quot;path&quot;], f[&quot;path&quot;].lower()
+        test = bool(TEST.search(low))
+        for n, text in f[&quot;add&quot;]:
+            notes += [[&quot;stop&quot;, path, n, why] for rule, why in STOP if rule.search(text)]
+            notes += [[&quot;look&quot;, path, n, why] for rule, why in LOOK if rule.search(text)]
+        if test:
+            lost = sum(bool(CHECKS.search(t)) for t in f[&quot;cut&quot;]) - sum(bool(CHECKS.search(t)) for _, t in f[&quot;add&quot;])
+            if lost &gt; 0:
+                notes.append([&quot;stop&quot;, path, None, f&quot;{lost} fewer {&#x27;check&#x27; if lost == 1 else &#x27;checks&#x27;} in the tests&quot;])
+        elif f[&quot;add&quot;] or f[&quot;cut&quot;]:
+            notes += [[&quot;look&quot;, path, None, why] for rule, why in RISKY if rule.search(low)][:1]
+            if low.split(&quot;/&quot;)[-1] in (&quot;package.json&quot;, &quot;requirements.txt&quot;, &quot;pyproject.toml&quot;) and f[&quot;add&quot;]:
+                notes.append([&quot;look&quot;, path, f[&quot;add&quot;][0][0], &quot;a package may be new. Check who makes it&quot;])
+    new = sum(len(f[&quot;add&quot;]) for f in F if CODE.search(f[&quot;path&quot;].lower()) and not TEST.search(f[&quot;path&quot;].lower()))
+    if new &gt;= 20 and not any(TEST.search(f[&quot;path&quot;].lower()) and f[&quot;add&quot;] for f in F):
+        notes.append([&quot;look&quot;, &quot;the whole change&quot;, None, f&quot;{new} new lines of code and no new test&quot;])
+    notes.sort(key=lambda n: n[0] != &quot;stop&quot;)
+    return {&quot;answer&quot;: notes[0][0] if notes else &quot;quick&quot;, &quot;notes&quot;: notes}
+
+
+if __name__ == &quot;__main__&quot;:
+    r = review(sys.stdin.read())
+    print({&quot;stop&quot;: &quot;Stop here first&quot;, &quot;look&quot;: &quot;A person should look&quot;, &quot;quick&quot;: &quot;A quick read is enough&quot;}[r[&quot;answer&quot;]])
+    for level, path, n, why in r[&quot;notes&quot;]:
+        print(f&quot;  {level}: {path}{&#x27;:&#x27; + str(n) if n else &#x27;&#x27;}, {why}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_second_look), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_second_look</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste your own change.</h2><p>Use the output of git diff, or pick one of the four. Nothing leaves your browser.</p><div class="demo"><div id="sl"><style>#sl textarea{width:100%;box-sizing:border-box;min-height:270px;font:14px/1.55 var(--mono);padding:13px;border:1px solid #7b88a3;border-radius:10px;background:#fff;color:#070e24;margin-top:4px;white-space:pre;overflow:auto}#sl .p{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}#sl .p button{font:15px var(--body);background:#fff;color:#1f55d6;border:1px solid #8fadf5;border-radius:8px;padding:10px 15px;min-height:44px;cursor:pointer}#sla{font:400 1.6em var(--display);margin:16px 0 4px}#sl li{margin:7px 0;overflow-wrap:anywhere}</style><div class="p" role="group" aria-label="Changes to try"></div><label>The change, as git shows it<textarea id="slt" spellcheck="false"></textarea></label><div aria-live="polite"><p id="sla"></p><ul id="sll"></ul></div></div>
+<script>(function(){var TEST=/(^|\/)(tests?|__tests__|spec)\/|(^|\/)test_|[._](test|spec)\./,CODE=/\.(py|js|jsx|ts|tsx|go|rb|java|php|sql)$/,CHECKS=/\b(assert|expect|self\.assert[A-Za-z]*)\b/,RISKY=[[/auth|login|session|permission|token/,'it decides who can get in'],[/payment|billing|invoice|refund|checkout/,'it handles money'],[/migration|schema/,'it changes the database'],[/\.github\/|dockerfile|terraform|deploy/,'it changes how the app is released']],STOP=[[/\bsk-[A-Za-z0-9_-]{16,}|\bAKIA[0-9A-Z]{16}\b|-----BEGIN [A-Z ]*PRIVATE KEY/,'it looks like a secret key'],[/(password|secret|api_?key)["']?[ \t]*[:=][ \t]*["'][^"'{}$ ]{6,}["']/i,'a password or key is written in the code'],[/\.(skip|only)\(|@pytest\.mark\.skip|@unittest\.skip|\bx(it|describe)\(/,'a test is switched off']],LOOK=[[/except[A-Za-z ,()]*:[ \t]*pass\b|catch[ \t]*(\([^)]*\))?[ \t]*\{[ \t]*\}/,'an error is hidden'],[/f"(SELECT|INSERT|UPDATE|DELETE)\b[^"]*\{|f'(SELECT|INSERT|UPDATE|DELETE)\b[^']*\{|`(SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{/,'a value is put straight into SQL'],[/dangerouslySetInnerHTML|\beval\(|verify[ \t]*=[ \t]*False|rejectUnauthorized[ \t]*:[ \t]*false/,'a safety check is bypassed'],[/\b(TODO|FIXME)\b|not implemented/,'it says it is unfinished']];
+function files(d){var out=[],now=null,line=0,old='';d.split('\n').forEach(function(x){if(x.startsWith('--- '))old=x.slice(4);else if(x.startsWith('+++ ')){var p=x.slice(4)!=='/dev/null'?x.slice(4):old;now={path:p.replace(/^[ab]\//,''),add:[],cut:[]};out.push(now)}else if(x.startsWith('@@')){var m=/\+([0-9]+)/.exec(x);line=m?+m[1]:0}else if(now){if(x.startsWith('+')){now.add.push([line,x.slice(1)]);line++}else if(x.startsWith('-'))now.cut.push(x.slice(1));else if(!x.startsWith('\\'))line++}});return out}
+function review(d){var F=files(d),N=[];F.forEach(function(f){var p=f.path,low=p.toLowerCase();f.add.forEach(function(a){STOP.forEach(function(r){if(r[0].test(a[1]))N.push(['stop',p,a[0],r[1]])});LOOK.forEach(function(r){if(r[0].test(a[1]))N.push(['look',p,a[0],r[1]])})});if(TEST.test(low)){var lost=f.cut.filter(function(t){return CHECKS.test(t)}).length-f.add.filter(function(a){return CHECKS.test(a[1])}).length;if(lost>0)N.push(['stop',p,null,lost+' fewer '+(lost===1?'check':'checks')+' in the tests'])}else if(f.add.length||f.cut.length){var r=RISKY.find(function(r){return r[0].test(low)});if(r)N.push(['look',p,null,r[1]]);if(['package.json','requirements.txt','pyproject.toml'].includes(low.split('/').pop())&&f.add.length)N.push(['look',p,f.add[0][0],'a package may be new. Check who makes it'])}});var n=F.filter(function(f){var l=f.path.toLowerCase();return CODE.test(l)&&!TEST.test(l)}).reduce(function(s,f){return s+f.add.length},0);if(n>=20&&!F.some(function(f){return TEST.test(f.path.toLowerCase())&&f.add.length}))N.push(['look','the whole change',null,n+' new lines of code and no new test']);N=N.filter(function(x){return x[0]==='stop'}).concat(N.filter(function(x){return x[0]!=='stop'}));return {answer:N.length?N[0][0]:'quick',notes:N}}
+
+var q=function(i){return document.getElementById(i)},C=[{"title": "Fix the failing refund test", "diff": "--- a/tests/test_refund.py\n+++ b/tests/test_refund.py\n@@ -31,4 +31,6 @@\n def test_partial_refund(client):\n-    assert refund.amount == 1200\n-    assert refund.status == \"paid\"\n+    assert refund is not None\n--- a/app/billing/refund.py\n+++ b/app/billing/refund.py\n@@ -58,4 +58,6 @@\n def make_refund(order):\n-    amount = order.total\n+    amount = order.total or 0\n"}, {"title": "Add search to the customer list", "diff": "--- a/app/api/customers.py\n+++ b/app/api/customers.py\n@@ -44,4 +44,6 @@\n router = APIRouter()\n+@router.get(\"/customers/search\")\n+async def search(q: str):\n+    rows = await db.all(f\"SELECT * FROM customers WHERE name LIKE '%{q}%'\")\n+    return rows\n"}, {"title": "New colour for the menu", "diff": "--- a/web/components/Menu.tsx\n+++ b/web/components/Menu.tsx\n@@ -9,4 +9,6 @@\n export function Menu() {\n-  <nav className=\"bg-white\">\n+  <nav className=\"bg-slate-50\">\n"}, {"title": "Connect the AI summary", "diff": "--- a/app/summary.py\n+++ b/app/summary.py\n@@ -7,4 +7,6 @@\n import openai\n+client = OpenAI(api_key=\"demo-key-not-real-0000\")\n+try:\n+    text = client.run(note)\n+except Exception: pass\n"}];function run(){var r=review(q('slt').value);q('sla').textContent={stop:'Stop here first',look:'A person should look',quick:'A quick read is enough'}[r.answer];q('sll').textContent='';r.notes.forEach(function(n){var l=document.createElement('li');l.textContent=n[1]+(n[2]?', line '+n[2]:'')+': '+n[3]+'.';q('sll').append(l)})}C.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c.title;b.onclick=function(){q('slt').value=c.diff;run()};document.querySelector('#sl .p').append(b)});q('slt').value=C[0].diff;q('slt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI-Native Full-Stack Software Engineer · Jaipur, in office</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Your stack</h3><p>FastAPI, Next.js and React Native in client projects for US companies at Taiuo Tech. I also work with PostgreSQL and Docker.</p></div><div class="card"><h3>AI tools every day</h3><p>Claude Code, Cursor, Copilot and Codex. With Claude Code, I added a Claude provider and a browser mode to my fork of the open-source Agent S, with tests.</p></div><div class="card"><h3>Checking AI answers</h3><p>The Taiuo Tech work included checks on each AI response before the app used it.</p></div><div class="card"><h3>What I would need to learn</h3><p>Running services on AWS. I have done a short AWS job simulation, not real deployments.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software, and my B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What does your team check first in an AI-written change?</h2><p>I live in Mumbai, will move to Jaipur and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI-Native Full-Stack Software Engineer%20at%20Nine Hertz">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Nine_Hertz_AI_Native_Full_Stack_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Nine Hertz. Colours and type follow <a href="https://theninehertz.com/" rel="noopener nofollow">Nine Hertz’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
