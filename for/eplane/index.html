@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The spike your chart didn’t show · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The motor jumped to 213 amps. The chart said 91. The fix, and a working demo for the Full Stack Product Engineer role at The ePlane Company. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1513">
+<meta property="og:title" content="The motor jumped to 213 amps. The chart said 91.">
+<meta property="og:description" content="The motor jumped to 213 amps. The chart said 91. The fix, and a working demo for the Full Stack Product Engineer role at The ePlane Company. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0b1513;--surface:#12201d;--text:#e8f1ef;--muted:#a9bcb7;--line:#2b3f3a;--primary:#e8f1ef;--onPrimary:#0b1513;--accent:#8fe3c0;--radius:16px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/eplane/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/eplane/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The spike your chart didn’t show · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The motor jumped to 213 amps. The chart said 91. The fix, and a working demo for the Full Stack Product Engineer role at The ePlane Company. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with The ePlane Company. <a href="https://www.eplane.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → The ePlane Company</span><span>Full Stack Product Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build memory-efficient browser frontend for high-frequency data streams”<cite>— <a href="https://eplane.zohorecruit.in/jobs/Careers/211173000009402924/Full-Stack-Product-Engineer" rel="noopener nofollow" target="_blank">ePlane’s job post, read 23 Dec 2026</a></cite></blockquote>
+<h1>The motor jumped to 213 amps. The chart said 91.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with The ePlane Company. A browser can’t draw millions of readings, so many charts draw one in every thousand. If a motor spikes between two of those, nobody sees it. This demo keeps the lowest and highest reading of every stretch, so a spike always shows. Your tools may already do this.</p>
+<div class="btns"><a class="btn" href="#demo">Find the spike</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The shortcut showed the spike in 46 of 2,000 recordings</div><div>Each was ten minutes long, with one 20-millisecond spike at a random moment. The chart drew one reading in every 1,000.</div><a href="https://kanishkthakar.github.io/for/eplane/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/eplane/</a></li><li><div class="meta">23 Dec 2026 · This version showed it in 100 of 100</div><div>It always will, because it looks at every reading before it throws any away.</div><a href="https://kanishkthakar.github.io/for/eplane/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/eplane/</a></li><li><div class="meta">23 Dec 2026 · One hour fits in 16 KB instead of 13.7 MB</div><div>The 3.6 million readings took about a fifth of a second on one laptop. The memory stays the same for a longer recording.</div><a href="https://kanishkthakar.github.io/for/eplane/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/eplane/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What it gives up.</h2><p>It’s for seeing that something happened. To study the spike itself, you’d load that short part of the recording in full.</p><div class="tablewrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead><tbody><tr><td>Did it ever go past the limit?</td><td>Yes, it can tell you</td></tr><tr><td>Roughly when?</td><td>Within about 2 seconds, for an hour’s recording</td></tr><tr><td>What shape was the spike?</td><td>No, load that part in full</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">trace.ts: when it runs out of room, neighbours merge.</h2><p>It starts with one reading in each bin. When all the bins are full, it joins them in pairs and keeps the lower low and the higher high. So the memory never grows, and the chart gets coarser instead of losing peaks.</p><p>A missing reading is skipped, not drawn as zero. It handles one sensor. Several sensors on one screen would each need their own trace and a shared clock.</p>
+<pre><code>// Draws a long sensor recording without losing short spikes, in a fixed amount of memory.
+// Each bin keeps the lowest and highest value it has seen. When the bins run out, neighbours merge.
+export class Trace {
+  lo: Float32Array; hi: Float32Array;
+  used = 0;          // bins in use
+  per = 1;           // samples in each full bin
+  filled = 0;        // samples in the last bin
+  total = 0;
+  bins: number;
+
+  constructor(bins = 2048) {
+    if (bins &lt; 2 || bins % 2) throw new RangeError(&#x27;bins must be an even number&#x27;);
+    this.bins = bins; this.lo = new Float32Array(bins); this.hi = new Float32Array(bins);
+  }
+
+  push(v: number): void {
+    if (!Number.isFinite(v)) return;                       // a dropped reading isn&#x27;t a zero
+    if (this.used === 0 || this.filled === this.per) {
+      if (this.used === this.bins) this.merge();
+      if (this.used === 0 || this.filled === this.per) { this.lo[this.used] = v; this.hi[this.used] = v; this.used++; this.filled = 1; this.total++; return; }
+    }
+    const i = this.used - 1;
+    if (v &lt; this.lo[i]) this.lo[i] = v;
+    if (v &gt; this.hi[i]) this.hi[i] = v;
+    this.filled++; this.total++;
+  }
+
+  private merge(): void {
+    for (let i = 0; i &lt; this.used; i += 2) {
+      this.lo[i / 2] = Math.min(this.lo[i], this.lo[i + 1]);
+      this.hi[i / 2] = Math.max(this.hi[i], this.hi[i + 1]);
+    }
+    this.used /= 2; this.per *= 2; this.filled = this.per;
+  }
+
+  highest(): number { let m = -Infinity; for (let i = 0; i &lt; this.used; i++) if (this.hi[i] &gt; m) m = this.hi[i]; return m; }
+  lowest(): number { let m = Infinity; for (let i = 0; i &lt; this.used; i++) if (this.lo[i] &lt; m) m = this.lo[i]; return m; }
+}
+
+// The common shortcut: keep one reading in every `step`, and skip the rest.
+export function everyNth(read: (i: number) =&gt; number, count: number, keep: number): number[] {
+  const step = Math.max(1, Math.ceil(count / keep)), out: number[] = [];
+  for (let i = 0; i &lt; count; i += step) out.push(read(i));
+  return out;
+}
+
+// A made-up motor: about 80 amps with a little ripple, and one short spike.
+export function motor(count: number, spikeAt: number, spikeLength: number): (i: number) =&gt; number {
+  return i =&gt; 80 + 6 * Math.sin(i / 9000) + 3 * Math.sin(i / 37) + 2 * Math.sin(i * 1.7) + (i &gt;= spikeAt &amp;&amp; i &lt; spikeAt + spikeLength ? 130 : 0);
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test trace.test.ts; node compare.ts
+✔ a one-sample spike survives an hour of data
+✔ memory stays the same, however long the recording
+✔ highest and lowest match the real data
+✔ every bin matches its own stretch of data
+✔ short recordings are kept in full
+✔ missing readings are skipped, not drawn as zero
+✔ an odd number of bins is refused
+✔ keeping every 1,000th reading can miss a 20 ms spike
+ℹ pass 8
+ℹ fail 0
+keeping 1 reading in 1,000 showed the spike in 46 of 2000 recordings
+Trace showed it in 100 of 100
+one hour, 3,600,000 readings: 214 ms on this laptop, 16 KB kept, instead of 13.7 MB</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code># Open the job post and find:
+# &quot;memory-efficient browser frontend for high-frequency data streams&quot;</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Change the recording and the spike, and watch the top chart.</p><div class="demo"><div id="ep"><style>#ep button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#ep iframe{width:100%;height:1080px;border:1px solid var(--line);border-radius:10px;background:#fff}#epO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="epA" aria-pressed="false">Section today</button> <button type="button" id="epB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="epO" hidden><div><p>On 23 Dec 2026, <a href="https://eplane.zohorecruit.in/jobs/Careers/211173000009402924/Full-Stack-Product-Engineer">ePlane’s job post</a> asked for a “memory-efficient browser frontend for high-frequency data streams”. Saving memory the easy way can hide the one reading that matters.</p></div></div>
+<div id="epN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="epT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('epO').hidden=n;q('epN').hidden=!n;q('epA').setAttribute('aria-pressed',!n);q('epB').setAttribute('aria-pressed',n);q('epT').textContent=n?"Demo: the same motor on two charts.":"Today: one line in a job post."}q('epA').addEventListener('click',function(){show(false)});q('epB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full Stack Product Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with a diploma in electronics. I’ve been building software for two years.</p><div class="cards"><div class="card"><h3>React and Next.js</h3><p>At Taiuo Tech I built with Next.js, FastAPI and Expo for clients in the US.</p></div><div class="card"><h3>Long jobs behind a clear screen</h3><p>My NMIMS Exam Timetable Generator has a React front end over a Python solver, with a separate check on every result.</p></div><div class="card"><h3>Live streams</h3><p>Soul Yatri Voice, my local speech prototype, streams audio over WebSockets and handles interruptions.</p></div><div class="card"><h3>What I would be learning</h3><p>3D views in the browser, simulation data, and how aircraft software is certified.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on a real test log?</h2><p>I can start immediately and move to Chennai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full Stack Product Engineer%20at%20The ePlane Company">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_ePlane_Full_Stack_Product_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with The ePlane Company. Colours and type follow <a href="https://www.eplane.ai/" rel="noopener nofollow">The ePlane Company’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
