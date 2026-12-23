@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>792 checkouts, 19 tests: a concept for TechTaliya</title><meta name="description" content="Pick what a shop offers. Get a short test list where every two choices still meet.">
+<meta property="og:title" content="792 checkouts, 19 tests: a concept for TechTaliya"><meta property="og:description" content="Pick what a shop offers. Get a short test list where every two choices still meet."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f4f8fd;color:#10233e;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#0b2a47;color:#fff}h1{font-weight:600;letter-spacing:-.01em}h1+p{color:#4a5a70}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #0a63cf;border-radius:999px;background:#fff;color:#0a63cf}
+fieldset{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px 12px}legend{display:contents}legend span{font-weight:600;font-size:16px}.o{display:flex;flex-wrap:wrap;gap:7px}.o button{padding:7px 13px;font-size:16px;border-color:#7a8aa0;color:#4a5a70}.o button[aria-pressed=true]{background:#0a63cf;border-color:#0a63cf;color:#fff}@media(max-width:560px){fieldset{grid-template-columns:1fr;gap:5px}}
+.r{background:#0b2a47;color:#fff;border-radius:18px;padding:20px 22px;margin:20px 0 14px;display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline}.r b{font-size:clamp(34px,8vw,52px);line-height:1;font-weight:600}.r span{font-size:17px}
+#g{border-left:5px solid #b45309;padding:2px 0 2px 14px;margin:0 0 14px;min-height:27px}ol{margin:0;padding:0;list-style:none;border:1px solid #cfdcec;border-radius:14px;background:#fff}li{padding:10px 15px;border-top:1px solid #e3ebf5;font-size:16px}li:first-child{border:0}li.hit{background:#fff1d6;font-weight:600}li.hit:first-child{border-radius:14px 14px 0 0}li.hit:last-child{border-radius:0 0 14px 14px}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with TechTaliya. Their real site is <a href="https://www.techtaliya.com/">techtaliya.com</a>. The bugs are made up.</header>
+<main><h1>Which checkouts should you test?</h1><p>A bug often needs two things at once, such as EMI with a coupon. This list makes every two choices meet.</p>
+<div id="f"></div><div class="r" aria-live="polite"><span><b id="n"></b> <i id="s" style="font-style:normal"></i></span><span id="a"></span></div>
+<div class="b"><button type="button" id="p">Hide a bug in the shop</button></div><p id="g" aria-live="polite"></p><ol id="l"></ol></main>
+<script>(function(){
+
+/** Every full combination that the rules allow. */
+function all(choices          , allowed                     )        {
+  let rows        = [[]];
+  for (const c of choices) rows = rows.flatMap(r => c.options.map(o => [...r, o]));
+  return rows.filter(allowed);
+}
+/** The pairs inside one combination, such as "0:UPI|3:Guest". */
+function pairs(r     )           {
+  const out           = [];
+  for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) out.push(i + ':' + r[i] + '|' + j + ':' + r[j]);
+  return out;
+}
+/** Keep taking the combination that covers the most new pairs, until none are left. */
+function plan(rows       )        {
+  const left = new Set(rows.flatMap(pairs)), chosen        = [];
+  while (left.size) {
+    let best = rows[0], most = -1;
+    for (const r of rows) {
+      let n = 0;
+      for (const p of pairs(r)) if (left.has(p)) n++;
+      if (n > most) { most = n; best = r; }
+    }
+    chosen.push(best);
+    for (const p of pairs(best)) left.delete(p);
+  }
+  return chosen;
+}
+
+
+const shop           = [
+  { name: 'Payment', options: ['Card', 'UPI', 'Net banking', 'Wallet', 'COD', 'EMI'] },
+  { name: 'Device', options: ['Web', 'Android', 'iPhone'] },
+  { name: 'Coupon', options: ['No coupon', '10% off', '₹200 off'] },
+  { name: 'Customer', options: ['Guest', 'Signed in'] },
+  { name: 'Delivery', options: ['Standard', 'Express'] },
+  { name: 'Address', options: ['One address', 'Two addresses'] },
+  { name: 'Currency', options: ['Rupees', 'Dollars'] },
+];
+const allowed = (r     )          => !(r.includes('COD') && r.includes('Dollars'));
+
+var g=function(i){return document.getElementById(i)},off={},list=[],rows=[],last='';
+function el(t,x,c){var e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e}
+function go(){var now=shop.map(function(c){return{name:c.name,options:c.options.filter(function(o){return!off[o]})}});rows=all(now,allowed);list=plan(rows);g('n').textContent=list.length;g('s').textContent=list.length===1?'test':'tests';g('a').textContent=rows.length?'instead of '+rows.length+' possible checkout'+(rows.length===1?'':'s'):'Cash on delivery in dollars isn’t offered. Turn on another choice.';g('g').textContent=!rows.length?'':'Press the button to hide a bug, and see which test finds it.';g('p').disabled=!rows.length;var l=g('l');l.textContent='';list.forEach(function(r,i){l.appendChild(el('li',(i+1)+'. '+r.join(', ')))})}
+shop.forEach(function(c){var f=document.createElement('fieldset'),n=document.createElement('legend'),o=el('div','','o');n.appendChild(el('span',c.name));f.appendChild(n);f.appendChild(o);c.options.forEach(function(x){var b=el('button',x);b.type='button';b.setAttribute('aria-pressed','true');b.addEventListener('click',function(){if(!off[x]&&c.options.filter(function(y){return!off[y]}).length===1)return;off[x]=!off[x];b.setAttribute('aria-pressed',String(!off[x]));go()});o.appendChild(b)});g('f').appendChild(f)});
+g('p').addEventListener('click',function(){var P=Array.from(new Set(rows.flatMap(pairs))),b;do{b=P[Math.floor(Math.random()*P.length)]}while(b===last&&P.length>1);last=b;var n=b.split('|').map(function(x){return x.slice(x.indexOf(':')+1)}),hit=-1;[].forEach.call(g('l').children,function(li,i){var y=pairs(list[i]).indexOf(b)>=0;li.className=y?'hit':'';if(y&&hit<0)hit=i+1});g('g').textContent='Made-up bug: checkout fails when “'+n[0]+'” meets “'+n[1]+'”. Test '+hit+' finds it first.'});go()})();</script></body></html>
