@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>English answers sooner: a concept for Fonoster</title><meta name="description" content="Watch when a voice agent starts to speak in Hindi, Japanese, Urdu and English.">
+<meta property="og:title" content="English answers sooner: a concept for Fonoster"><meta property="og:description" content="Watch when a voice agent starts to speak in Hindi, Japanese, Urdu and English."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#0c110f;color:#fff;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#e8e8e8;color:#0c110f}h1{font-weight:600;letter-spacing:-.03em}h1+p{color:#c9d1cd}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #7d8a84;border-radius:10px;background:transparent;color:#fff}button[aria-pressed=true]{background:#39e19e;border-color:#39e19e;color:#011900}#go{background:#fff;color:#0c110f;border-color:#fff;font-weight:600;margin:20px 0 0}
+section{background:#18201c;border:1px solid #34403a;border-radius:16px;padding:17px 20px 19px;margin:0 0 14px}h2{margin:0;font-size:16px;font-weight:500;color:#c9d1cd}section b{display:block;font-size:clamp(21px,5vw,27px);line-height:1.25;letter-spacing:-.02em;margin:3px 0 13px;font-weight:600}.w{font-size:19px;line-height:1.75;min-height:3.5em;margin:14px 0 0;color:#98a59e}.w span{color:#fff}.w span:nth-child(even){color:#39e19e}.bar{height:14px;border-radius:9px;background:#34403a;overflow:hidden}.bar i{display:block;height:100%;background:#39e19e;margin-left:var(--a);width:calc(var(--n) - var(--a))}.key{display:flex;gap:6px 22px;flex-wrap:wrap;color:#c9d1cd;font-size:16px;margin:0}.key i{display:inline-block;width:18px;height:10px;border-radius:4px;background:#34403a;margin-right:8px}.key i.s{background:#39e19e}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://fonoster.com/">Fonoster</a>. “Today” copies what <a href="https://github.com/fonoster/fonoster/blob/615133e6272a7929d235934b34331f5daca51bed/mods/autopilot/src/session/sentences.ts#L19">their open-source code</a> does. The replies are made up, and no calls are made.</header>
+<main><h1>English answers sooner</h1><p>A voice agent can start talking once its first sentence is written. But the code has to notice where that sentence ends.</p>
+<div class="b" role="group" aria-label="Language of the reply" id="e"></div>
+<div id="r"><section><h2>Today</h2><b id="ah"></b><div class="bar"><i id="ab"></i></div><p class="w" id="aw"></p></section><section><h2>With the fix</h2><b id="zh"></b><div class="bar"><i id="zb"></i></div><p class="w" id="zw"></p></section></div>
+<p class="key"><span><i></i>Caller waits</span><span><i class="s"></i>Agent can speak</span></p><button type="button" id="go">Play it slowly</button></main>
+<script>(function(){
+
+const TODAY = /[.!?]["')\]]*\s+/;
+const CLOSE = `"'”’)\\]」』）`;
+const FIXED = new RegExp(`[.!?।॥۔؟]["'”’)\\]]*\\s+|[。！？][${CLOSE}]*(?=[^${CLOSE}])\\s*`);
+const LONGEST = 160;
+function speak(bits          , today = false)          {
+  const end = today ? TODAY : FIXED, out          = [];
+  let held = '';
+  bits.forEach((bit, i) => {
+    held += bit;
+    for (;;) {
+      const mark = end.exec(held), space = held.length > LONGEST ? held.lastIndexOf(' ', LONGEST) : -1;
+      const cut = mark ? mark.index + mark[0].length : space > 0 ? space + 1 : 0;
+      if (!cut) break;
+      out.push({ at: i + 1, text: held.slice(0, cut) }); held = held.slice(cut);
+    }
+  });
+  if (held.trim()) out.push({ at: bits.length, text: held });
+  return out;
+}
+
+var X=[["Hindi", "hi", ["न", "म", "स्त", "े", "।", " मैं", " आपकी", " अप", "ॉ", "इ", "ंट", "मेंट", " देख", " रही", " हूँ", "।", " कल", " सुबह", " दस", " बजे", " डॉक्टर", " खाली", " हैं", "।", " क्या", " यह", " समय", " ठीक", " रहेगा", "?"]], ["English", "en", ["Hello", ".", " I", " am", " checking", " your", " appointment", ".", " The", " doctor", " is", " free", " at", " ten", " tomorrow", " morning", ".", " Does", " that", " time", " work", "?"]], ["Japanese", "ja", ["お", "電話", "ありがとうございます", "。", "ご", "予約", "を", "確認", "します", "。", "明", "日の", "午", "前", "十", "時", "はい", "か", "が", "です", "か", "？"]], ["Urdu", "ur", ["جی", " ہ", "اں", "۔", " آپ", " کا", " آر", "ڈر", " بھی", "ج", " دیا", " گیا", " ہے", "۔", " کیا", " میں", " اور", " مدد", " کر", " سکتی", " ہوں", "؟"]]],q=function(i){return document.getElementById(i)},B=[],now=X[0],clock=0;
+function lane(k,p,n,all){var first=p[0].at,w=q(k+'w'),said='';w.textContent='';p.forEach(function(x){if(x.at<=n){var s=document.createElement('span');s.textContent=x.text;w.appendChild(s);said+=x.text}});w.appendChild(document.createTextNode(now[2].slice(0,n).join('').slice(said.length)));w.lang=now[1];w.dir=now[1]==='ur'?'rtl':'ltr';
+q(k+'h').textContent=n<first?'Waiting…':first===all?'Speaks only when all '+all+' pieces have arrived':'Speaks after '+first+' of '+all+' pieces';q(k+'b').style.setProperty('--a',100*Math.min(first,n)/all+'%');q(k+'b').style.setProperty('--n',100*n/all+'%')}
+function show(n){var b=now[2];lane('a',speak(b,true),n,b.length);lane('z',speak(b),n,b.length)}
+function stop(){clearInterval(clock);clock=0;q('go').textContent='Play it slowly';q('r').setAttribute('aria-live','polite')}
+X.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.addEventListener('click',function(){stop();now=x;show(x[2].length);B.forEach(function(c){c.setAttribute('aria-pressed',String(c===b))})});q('e').appendChild(b);B.push(b)});
+q('go').addEventListener('click',function(){if(clock){stop();show(now[2].length);return}var n=0;q('r').setAttribute('aria-live','off');q('go').textContent='Skip to the end';show(0);clock=setInterval(function(){show(++n);if(n>=now[2].length)stop()},260)});B[0].click()})();</script></body></html>
