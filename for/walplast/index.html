@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A duplicate product finder that respects size and grade, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Wall Putty 40 kg” and “WALL PUTTY 40KG BAG” are one product. 20 kg isn&#x27;t. The fix, and a working demo for the AI &amp; Data Analytics Engineer role at Walplast. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“Wall Putty 40 kg” and “WALL PUTTY 40KG BAG” are one product. 20 kg isn&#x27;t.">
+<meta property="og:description" content="“Wall Putty 40 kg” and “WALL PUTTY 40KG BAG” are one product. 20 kg isn&#x27;t. The fix, and a working demo for the AI &amp; Data Analytics Engineer role at Walplast. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f5f9;--text:#1b2434;--muted:#55617a;--line:#dbe4ef;--primary:#0b5aa8;--onPrimary:#ffffff;--accent:#0b5aa8;--radius:12px;--display:'DM Serif Display';--body:'Hanken Grotesk';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/walplast/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/walplast/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A duplicate product finder that respects size and grade, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Wall Putty 40 kg” and “WALL PUTTY 40KG BAG” are one product. 20 kg isn&#x27;t. The fix, and a working demo for the AI &amp; Data Analytics Engineer role at Walplast. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Walplast. <a href="https://www.walplast.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Walplast</span><span>AI &amp; Data Analytics Engineer · Navi Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Identify duplicates, inaccuracies and inconsistencies and support corrective actions.”<cite>— <a href="https://freehire.me/jobs/ai-data-analytics-engineer-walplast-products-pvt-ltd-wvsear4u" rel="noopener nofollow" target="_blank">Your AI &amp; Data Analytics Engineer post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>“Wall Putty 40 kg” and “WALL PUTTY 40KG BAG” are one product. 20 kg isn&#x27;t.</h1>
+<p class="lede">Tools that compare letters often get this backwards, because “40 kg” and “20 kg” differ by one character. I built a finder where size, grade and colour must agree first. It joins what it can prove, and asks a person about the rest.</p>
+<div class="btns"><a class="btn" href="#demo">Compare two names</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI &amp; Data Analytics Engineer, Navi Mumbai, 2 to 5 years. Build AI and automation, and keep master data clean in SAP and other systems.</div><a href="https://freehire.me/jobs/ai-data-analytics-engineer-walplast-products-pvt-ltd-wvsear4u" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-data-analytics-engineer-walplast-products-pvt-ltd-wvsear4u</a></li><li><div class="meta">23 Dec 2026 · Why this matters for you</div><div>Your site describes 7 brands and more than 40 products, made in 25 facilities. Each product comes in sizes, grades and colours, so small differences in a name matter.</div><a href="https://www.walplast.com/" rel="noopener nofollow" target="_blank">https://www.walplast.com/</a></li><li><div class="meta">23 Dec 2026 · Your first banner is cut off</div><div>On a 1280-pixel laptop screen, the headline starts with “gineered for Superior…”. The chat window also opens by itself and covers the end of it.</div><a href="https://www.walplast.com/" rel="noopener nofollow" target="_blank">https://www.walplast.com/</a></li><li><div class="meta">23 Dec 2026 · Your home page on a slow phone</div><div>It was still loading after 35 seconds in a slow-phone test, with 6 MB received by then.</div><a href="https://www.walplast.com/" rel="noopener nofollow" target="_blank">https://www.walplast.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A desk for the person who owns the master data.</h2><p>This is an idea in your website&#x27;s style. Nine names from two systems become a short list: joined, kept apart, and one question. The names are made up, and I haven&#x27;t seen your data.</p><div class="tablewrap"><table><thead><tr><th scope="col">This name</th><th scope="col">Compared with</th><th scope="col">Result</th></tr></thead><tbody><tr><td>WALL PUTTY WHT 40KG BAG</td><td>Wall Putty White 40 kg</td><td>joined</td></tr><tr><td>Wall Putty White 20 kg</td><td>Wall Putty White 40 kg</td><td>kept apart: size</td></tr><tr><td>Tile Adh. T3 Grey 20kg</td><td>Tile Adhesive T2 Grey 20 kg</td><td>kept apart: grade</td></tr><tr><td>Tile Adhesive T2 20 kg</td><td>Tile Adhesive T2 Grey 20 kg</td><td>asks: no colour</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1650px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.walplast.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Small differences, different meanings.</h2><p>Each of these is a test. The first two rows look like tiny changes, but one is a new product and one is only a new way to write it.</p><div class="tablewrap"><table><thead><tr><th scope="col">The change</th><th scope="col">Is it a new product?</th><th scope="col">What the finder does</th></tr></thead><tbody><tr><td>40 kg becomes 20 kg</td><td>yes</td><td>keeps them apart</td></tr><tr><td>40 kg becomes 40000 g</td><td>no</td><td>joins them</td></tr><tr><td>T2 becomes T3</td><td>yes</td><td>keeps them apart</td></tr><tr><td>Adhesive becomes Adh., grey becomes gry</td><td>no</td><td>joins them</td></tr><tr><td>Exterior is missing</td><td>maybe</td><td>asks a person</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">same_item.py: facts first, then words.</h2><p>Sizes are turned into one unit with exact fractions. Short forms come from a list that your team could edit.</p><p>I rewrote 4,000 random names with short forms, capitals, other units and a new word order. It recognised each one, and never joined a different size or colour.</p><p>Limits: the list of short forms is my guess, not yours. It reads English names only, and it doesn&#x27;t know that two brand names may be the same product. It compares every pair, so a very large list needs a first sort. It doesn&#x27;t connect to SAP. The version on this page matches Python on 10,500 random cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Find one product that is saved under several names, without joining two different products.
+
+  python3 same_item.py items.json
+
+&quot;Wall Putty 40 kg&quot; and &quot;WALL PUTTY 40KG BAG&quot; are one product. &quot;Wall Putty 20 kg&quot; looks almost the same and is not.
+Most name matchers score letters, so they get this backwards. Here the size, colour and grade must agree exactly.
+Only then are the words compared. Close cases go to a person, and nothing is merged automatically.
+&quot;&quot;&quot;
+import json, re, sys
+from fractions import Fraction
+
+UNIT = {&quot;kg&quot;: (&quot;g&quot;, 1000), &quot;kgs&quot;: (&quot;g&quot;, 1000), &quot;kilo&quot;: (&quot;g&quot;, 1000), &quot;g&quot;: (&quot;g&quot;, 1), &quot;gm&quot;: (&quot;g&quot;, 1), &quot;gms&quot;: (&quot;g&quot;, 1), &quot;gram&quot;: (&quot;g&quot;, 1), &quot;ton&quot;: (&quot;g&quot;, 1000000), &quot;mt&quot;: (&quot;g&quot;, 1000000),
+        &quot;l&quot;: (&quot;ml&quot;, 1000), &quot;ltr&quot;: (&quot;ml&quot;, 1000), &quot;ltrs&quot;: (&quot;ml&quot;, 1000), &quot;litre&quot;: (&quot;ml&quot;, 1000), &quot;liter&quot;: (&quot;ml&quot;, 1000), &quot;ml&quot;: (&quot;ml&quot;, 1), &quot;mm&quot;: (&quot;mm&quot;, 1), &quot;cm&quot;: (&quot;mm&quot;, 10), &quot;m&quot;: (&quot;mm&quot;, 1000)}
+SHORT = {&quot;wht&quot;: &quot;white&quot;, &quot;wh&quot;: &quot;white&quot;, &quot;gry&quot;: &quot;grey&quot;, &quot;gray&quot;: &quot;grey&quot;, &quot;adh&quot;: &quot;adhesive&quot;, &quot;adhsv&quot;: &quot;adhesive&quot;, &quot;wp&quot;: &quot;waterproof&quot;, &quot;waterproofing&quot;: &quot;waterproof&quot;, &quot;ptty&quot;: &quot;putty&quot;, &quot;blk&quot;: &quot;block&quot;, &quot;jt&quot;: &quot;joint&quot;, &quot;jnt&quot;: &quot;joint&quot;,
+         &quot;mrtr&quot;: &quot;mortar&quot;, &quot;plstr&quot;: &quot;plaster&quot;, &quot;int&quot;: &quot;interior&quot;, &quot;ext&quot;: &quot;exterior&quot;, &quot;cem&quot;: &quot;cement&quot;, &quot;prmr&quot;: &quot;primer&quot;}
+PACK = {&quot;bag&quot;, &quot;bags&quot;, &quot;pkt&quot;, &quot;packet&quot;, &quot;pack&quot;, &quot;pcs&quot;, &quot;nos&quot;, &quot;bucket&quot;, &quot;can&quot;, &quot;drum&quot;, &quot;of&quot;, &quot;the&quot;, &quot;for&quot;, &quot;and&quot;, &quot;with&quot;, &quot;new&quot;}
+COLOUR = {&quot;white&quot;, &quot;grey&quot;, &quot;ivory&quot;, &quot;black&quot;, &quot;beige&quot;, &quot;brown&quot;, &quot;red&quot;, &quot;blue&quot;, &quot;green&quot;}
+AMOUNT = re.compile(r&quot;([0-9]+(?:\.[0-9]+)?)\s*(kilo|kgs|kg|gms|gram|gm|g|ton|mt|ltrs|ltr|litre|liter|ml|l|mm|cm|m)\b&quot;)
+
+
+def read(name):
+    &quot;&quot;&quot;Return (sizes, colours, codes, words). The first three must be equal for two items to be the same.&quot;&quot;&quot;
+    t = re.sub(r&quot;[^a-z0-9.+ ]&quot;, &quot; &quot;, name.lower())
+    sizes = {(UNIT[u][0], Fraction(n) * UNIT[u][1]) for n, u in AMOUNT.findall(t)}
+    parts = [SHORT.get(w, w) for w in re.sub(r&quot;\s+&quot;, &quot; &quot;, AMOUNT.sub(&quot; &quot;, t)).replace(&quot;.&quot;, &quot; &quot;).split()]
+    codes = {w for w in parts if re.search(r&quot;[0-9+]&quot;, w)}  # grades such as T2, C53 or 43+
+    colours = {w for w in parts if w in COLOUR}
+    words = {w for w in parts if w not in PACK and w not in codes and w not in colours}
+    return sizes, colours, codes, {re.sub(r&quot;([a-z])\1&quot;, r&quot;\1&quot;, w): w for w in words}  # &quot;wal&quot; and &quot;wall&quot; are one word
+
+
+def slip(a, b):
+    &quot;&quot;&quot;One letter added, dropped, changed or swapped, in words of five letters or more.&quot;&quot;&quot;
+    if a == b or min(len(a), len(b)) &lt; 5 or abs(len(a) - len(b)) &gt; 1:
+        return a == b
+    i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    return a[i + (len(a) &gt;= len(b)):] == b[i + (len(b) &gt;= len(a)):] or (len(a) == len(b) and a[i:i + 2] == b[i:i + 2][::-1] and a[i + 2:] == b[i + 2:])
+
+
+def compare(a, b):
+    &quot;&quot;&quot;Return (&quot;same&quot; | &quot;ask&quot; | &quot;different&quot;, reason).&quot;&quot;&quot;
+    (sa, ca, ka, wa), (sb, cb, kb, wb) = read(a), read(b)
+    left = {w for w in wa if not any(slip(w, v) for v in wb)} | {w for w in wb if not any(slip(w, v) for v in wa)}
+    share = 1 - len(left) / max(len(set(wa) | set(wb)), 1)
+    if share &lt; 0.5:
+        return &quot;different&quot;, &quot;the names are different&quot;
+    for x, y, what in ((sa, sb, &quot;size&quot;), (ka, kb, &quot;grade&quot;), (ca, cb, &quot;colour&quot;)):
+        if x != y:
+            if x and y:
+                return &quot;different&quot;, f&quot;the {what} is different&quot;
+            return &quot;ask&quot;, f&quot;one name has no {what}&quot;
+    if left:
+        return &quot;ask&quot;, &quot;only one name says &quot; + &quot;, &quot;.join(sorted((wa | wb)[w] for w in left))
+    return &quot;same&quot;, &quot;size, grade, colour and words agree&quot;
+
+
+def groups(items):
+    &quot;&quot;&quot;items: {code: name}. Returns (groups of codes that are the same, [(code, code, question)]).&quot;&quot;&quot;
+    codes, home, asks = list(items), {}, []
+    for i, a in enumerate(codes):
+        for b in codes[:i]:
+            r, why = compare(items[a], items[b])
+            if r == &quot;same&quot; and a not in home:
+                home[a] = home.get(b, b)
+            elif r == &quot;ask&quot;:
+                asks.append((b, a, why))
+    out = {}
+    for c in codes:
+        out.setdefault(home.get(c, c), []).append(c)
+    return [g for g in out.values() if len(g) &gt; 1], asks
+
+
+if __name__ == &quot;__main__&quot;:
+    items = json.load(open(sys.argv[1], encoding=&quot;utf-8&quot;))
+    same, asks = groups(items)
+    for g in same:
+        print(&quot;SAME:&quot;, &quot; = &quot;.join(f&quot;{c} {items[c]}&quot; for c in g))
+    for a, b, why in asks:
+        print(f&quot;ASK:  {a} {items[a]} / {b} {items[b]}: {why}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_same_item), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_same_item</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try two names.</h2><p>Edit either name, or pick a pair below.</p><div class="demo"><div id="si"><style>#si .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}#si input{width:100%;box-sizing:border-box;font:17px var(--body);padding:13px;border:1px solid #75849c;border-radius:10px;background:#fff;color:#1b2434;margin-top:4px}#si .p{display:grid;gap:8px;margin:16px 0}#si .p button{font:15px var(--body);text-align:left;background:#fff;color:#0d4f94;border:1px solid #93b8dd;border-radius:10px;padding:11px 15px;min-height:44px;cursor:pointer}#sio{font-size:1.5em;font-weight:700;margin:14px 0 2px}</style><div class="g"><label>Name in SAP<input type="text" id="si1" value="Wall Putty White 40 kg" autocomplete="off" spellcheck="false"></label><label>Name in the other system<input type="text" id="si2" value="WALL PUTTY WHT 40KG BAG" autocomplete="off" spellcheck="false"></label></div><p id="sio" aria-live="polite"></p><p id="siw"></p><div class="p" role="group" aria-label="Pairs to try"></div></div>
+<script>(function(){var UNIT={kg:['g',1000],kgs:['g',1000],kilo:['g',1000],g:['g',1],gm:['g',1],gms:['g',1],gram:['g',1],ton:['g',1000000],mt:['g',1000000],l:['ml',1000],ltr:['ml',1000],ltrs:['ml',1000],litre:['ml',1000],liter:['ml',1000],ml:['ml',1],mm:['mm',1],cm:['mm',10],m:['mm',1000]},SHORT={wht:'white',wh:'white',gry:'grey',gray:'grey',adh:'adhesive',adhsv:'adhesive',wp:'waterproof',waterproofing:'waterproof',ptty:'putty',blk:'block',jt:'joint',jnt:'joint',mrtr:'mortar',plstr:'plaster',int:'interior',ext:'exterior',cem:'cement',prmr:'primer'},PACK=new Set('bag bags pkt packet pack pcs nos bucket can drum of the for and with new'.split(' ')),COLOUR=new Set('white grey ivory black beige brown red blue green'.split(' ')),AMOUNT=/([0-9]+(?:\.[0-9]+)?)\s*(kilo|kgs|kg|gms|gram|gm|g|ton|mt|ltrs|ltr|litre|liter|ml|l|mm|cm|m)\b/g,own=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)?o[k]:k};
+function read(n){var t=n.toLowerCase().replace(/[^a-z0-9.+ ]/g,' '),S=new Set();Array.from(t.matchAll(AMOUNT)).forEach(function(m){var p=m[1].split('.'),f=(p[1]||''),v=BigInt(p[0]+f)*BigInt(UNIT[m[2]][1]),d=10n**BigInt(f.length),a=v,b=d;while(b){var x=a%b;a=b;b=x}S.add(UNIT[m[2]][0]+':'+(a?v/a+'/'+d/a:'0/1'))});var P=t.replace(AMOUNT,' ').replace(/\./g,' ').split(/\s+/).filter(Boolean).map(function(w){return own(SHORT,w)}),K=new Set(P.filter(function(w){return /[0-9+]/.test(w)})),C=new Set(P.filter(function(w){return COLOUR.has(w)})),W=new Map();P.forEach(function(w){if(!PACK.has(w)&&!K.has(w)&&!C.has(w))W.set(w.replace(/([a-z])\1/g,'$1'),w)});return [S,C,K,W]}
+function slip(a,b){if(a===b)return true;if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;var i=0;while(i<Math.min(a.length,b.length)&&a[i]===b[i])i++;return a.slice(i+(a.length>=b.length?1:0))===b.slice(i+(b.length>=a.length?1:0))||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))}
+function eq(x,y){return x.size===y.size&&Array.from(x).every(function(v){return y.has(v)})}
+function compare(a,b){var A=read(a),B=read(b),ka=Array.from(A[3].keys()),kb=Array.from(B[3].keys()),L=new Set(ka.filter(function(w){return !kb.some(function(v){return slip(w,v)})}).concat(kb.filter(function(w){return !ka.some(function(v){return slip(w,v)})}))),all=new Set(ka.concat(kb));if(1-L.size/Math.max(all.size,1)<.5)return ['different','the names are different'];var T=[[A[0],B[0],'size'],[A[2],B[2],'grade'],[A[1],B[1],'colour']];for(var i=0;i<3;i++)if(!eq(T[i][0],T[i][1]))return T[i][0].size&&T[i][1].size?['different','the '+T[i][2]+' is different']:['ask','one name has no '+T[i][2]];if(L.size)return ['ask','only one name says '+Array.from(L).map(function(w){return B[3].get(w)||A[3].get(w)}).sort().join(', ')];return ['same','size, grade, colour and words agree']}
+function groups(I){var C=Object.keys(I),H={},K=[],O=new Map();C.forEach(function(a,i){for(var j=0;j<i;j++){var b=C[j],r=compare(I[a],I[b]);if(r[0]==='same'&&!(a in H))H[a]=H[b]||b;else if(r[0]==='ask')K.push([b,a,r[1]])}});C.forEach(function(c){var h=H[c]||c;if(!O.has(h))O.set(h,[]);O.get(h).push(c)});return [Array.from(O.values()).filter(function(g){return g.length>1}),K]}
+
+var q=function(i){return document.getElementById(i)},E=[['Wall Putty White 40 kg','Wall Putty White 20 kg'],['Tile Adhesive T2 Grey 20 kg','Tile Adh. T3 Grey 20kg'],['Tile Adhesive T2 Grey 20 kg','Tile Adhesive T2 20 kg'],['Primer 1 L','PRIMER 1000ml can'],['Wall Putty Exterior 40 kg','Wall Putty 40 kg']];function run(){var r=compare(q('si1').value,q('si2').value);q('sio').textContent={same:'The same product',ask:'Ask a person',different:'Two products'}[r[0]];q('siw').textContent=r[1].charAt(0).toUpperCase()+r[1].slice(1)+'.'}E.forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e[0]+'  /  '+e[1];b.onclick=function(){q('si1').value=e[0];q('si2').value=e[1];run()};document.querySelector('#si .p').append(b)});q('si1').oninput=q('si2').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI &amp; Data Analytics Engineer · Navi Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai who builds AI tools and checks what they say.</p><div class="cards"><div class="card"><h3>Python, SQL and databases</h3><p>PostgreSQL, FastAPI and Docker, with workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>Reading labels</h3><p>NyayaLens reads package labels with OCR, applies fixed checks, and keeps the evidence for a person.</p></div><div class="card"><h3>AI agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>Forecasting</h3><p>I compared 11 models in a thermal comfort forecasting study, and I&#x27;m studying for a B.Tech in Data Science until 2028.</p></div><div class="card"><h3>What I would need to learn</h3><p>SAP and Power BI. I haven&#x27;t used either at work yet. I have about 2 years of building software.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which list has the most duplicates?</h2><p>I live in Mumbai, can work from Navi Mumbai, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI &amp; Data Analytics Engineer%20at%20Walplast">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Walplast_AI_and_Data_Analytics_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Walplast. Colours and type follow <a href="https://www.walplast.com/" rel="noopener nofollow">Walplast’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
