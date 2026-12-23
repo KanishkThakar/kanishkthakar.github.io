@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>The best score arrives late. A concept for Heizen</title><meta name="description" content="Heizen’s five-bid example, with a deadline and a quantity you can change.">
+<meta property="og:title" content="The best score arrives late. A concept for Heizen"><meta property="og:description" content="Heizen’s five-bid example, with a deadline and a quantity you can change."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f8f7f5;color:#2a2a2a;font-family:Axiforma,system-ui,-apple-system,sans-serif}.note{background:#2a2a2a;color:#fff}h1{font-weight:700}h1+p{color:#555}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #1f516a;border-radius:8px;background:#fff;color:#1f516a}button[aria-pressed=true]{background:#1f516a;color:#fff}
+.o{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 28px;margin-bottom:18px;align-items:center}label{font-weight:600}input[type=range]{display:block;width:100%;margin-top:8px;accent-color:#1f516a}.k{display:flex;gap:10px;align-items:center;font-weight:600}.k input{width:22px;height:22px;accent-color:#1f516a}
+.c:focus-visible{outline:3px solid #1f516a}.c{background:#fff;border:1px solid #dedad4;border-radius:14px;padding:20px;overflow-x:auto}.c h2{font-size:clamp(24px,4.4vw,32px);margin:0 0 4px}.c h2+p{margin:0 0 16px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 8px;border-top:1px solid #e6e2dc}th{font-weight:600;color:#555;font-size:15px;border:0}th:first-child,td:first-child{text-align:left;font-weight:600}td:last-child,th:last-child{text-align:left}tr.x td{color:#6b6b6b}tr.x td:last-child{color:#b03030}tr.w{background:#eaf3f7}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Heizen. The five bids are the test data from <a href="https://www.heizen.work/blogs/compare-supplier-quotations-automatically-a-worked-example-with-5-bids">Heizen’s own guide</a>.</header>
+<main><h1>The best score can arrive late</h1><p>A plant in Pune needs ball bearings within three weeks. Five suppliers replied. Change the rules and watch who wins.</p>
+<div class="b" role="group" aria-label="What matters most"><button type="button" id="w1">Price 50, speed 20</button><button type="button" id="w2">Price 60, speed 10</button></div>
+<div class="o"><label>Pieces: <span id="qn"></span><input type="range" id="q" min="3000" max="20000" step="500" value="5000"></label><label class="k"><input type="checkbox" id="d" checked>Must arrive within 21 days</label></div>
+<div class="c" tabindex="0" role="region" aria-label="Result"><div aria-live="polite"><h2 id="h"></h2><p id="s"></p></div><table><thead><tr><th scope="col">Supplier</th><th scope="col">Each, delivered</th><th scope="col">Days</th><th scope="col">Score</th><th scope="col">Watch out</th></tr></thead><tbody id="t"></tbody></table></div></main>
+<script>(function(){
+
+const BIDS        = [
+  { name: 'A', price: 37, pack: 1, freight: 0, days: 7, credit: 30, record: 92 },
+  { name: 'B', price: 34.5, pack: 100, freight: 9000, days: 14, credit: 45, record: 85 },
+  { name: 'C', price: 35.2, pack: 1, freight: 0, days: 35, credit: 60, record: 80 },
+  { name: 'D', price: 33, pack: 1, freight: 0, perPiece: 2.4, days: 10, credit: 0, record: 70 },
+  { name: 'E', price: 35, pack: 12, freight: 0, days: 12, credit: 30, record: 88, most: 4000 },
+];
+const cost = (b     , n        ) => n ? n * (b.price + (b.perPiece ?? 0)) + b.freight : 0;
+function rank(bids       , pieces        , w         , deadline = Infinity)        {
+  const land = (b     ) => cost(b, pieces) / pieces, low = Math.min(...bids.map(land)), fast = Math.min(...bids.map(b => b.days)), long = Math.max(...bids.map(b => b.credit));
+  return bids.map(b => ({ name: b.name, landed: land(b), total: cost(b, pieces), late: Math.max(0, b.days - deadline), short: Math.max(0, pieces - (b.most ?? Infinity)),
+    score: (w.price * low / land(b) + w.days * fast / b.days + w.credit * (long ? b.credit / long : 0) + w.record * b.record / 100) }))
+    .sort((a, b) => +(a.late > 0) - +(b.late > 0) || b.score - a.score);
+}
+function split(bids       , pieces        , deadline = Infinity)                    {
+  const ok = bids.filter(b => b.days <= deadline), up = (b     , n        ) => Math.ceil(n / b.pack) * b.pack, cap = (b     ) => Math.floor((b.most ?? Infinity) / b.pack) * b.pack;
+  let best                   ; const see = (parts                 ) => {
+    if (parts.some(([b, n]) => n > cap(b))) return;
+    const got = parts.reduce((a, [, n]) => a + n, 0), total = parts.reduce((a, [b, n]) => a + cost(b, n), 0);
+    if (got >= pieces && (!best || total < best.total - 1e-9)) best = { parts: parts.filter(p => p[1]).map(([b, n]) => ({ name: b.name, pieces: n })), total, spare: got - pieces };
+  };
+  for (const a of ok) { see([[a, up(a, pieces)]]); for (const b of ok) if (a !== b) for (let n = a.pack; n < pieces && n <= cap(a); n += a.pack) see([[a, n], [b, up(b, pieces - n)]]); }
+  return best;
+}
+
+var g=function(i){return document.getElementById(i)},W=[{price:50,days:20,credit:15,record:15},{price:60,days:10,credit:15,record:15}],w=1,I=function(n){return'₹'+Math.round(n).toLocaleString('en-IN')};
+function go(){var n=+g('q').value,dl=g('d').checked?21:Infinity,r=rank(BIDS,n,W[w],dl),s=split(BIDS,n,dl),t=g('t');g('qn').textContent=n.toLocaleString('en-IN');g('w1').setAttribute('aria-pressed',w===0);g('w2').setAttribute('aria-pressed',w===1);var a=r[0],B=BIDS.find(function(b){return b.name===a.name});g('h').textContent='Supplier '+a.name+' wins'+(B.days>21?', '+(B.days-21)+' days too late':'');
+g('s').textContent=s?'Cheapest order: '+s.parts.map(function(p){return p.pieces.toLocaleString('en-IN')+' from '+p.name}).join(' and ')+', '+I(s.total)+' in all'+(s.spare?', with '+s.spare+' spare':'')+'.'+(s.parts.some(function(p){return p.name==='D'})?' D is new and its freight is an estimate, so confirm it first.':''):'';
+t.textContent='';r.forEach(function(x,i){var b=BIDS.find(function(y){return y.name===x.name}),e=document.createElement('tr'),f=[];if(x.late)f.push(x.late+' days late, so it can’t win');else if(b.days>21)f.push('Takes '+b.days+' days');if(x.short)f.push('Can supply only '+(4000).toLocaleString('en-IN'));if(b.perPiece)f.push('Freight is an estimate');[x.name,'₹'+x.landed.toFixed(2),b.days,x.score.toFixed(1),f.join('. ')||'–'].forEach(function(v){var c=document.createElement('td');c.textContent=v;e.appendChild(c)});if(x.late)e.className='x';else if(i===0)e.className='w';t.appendChild(e)})}
+g('w1').addEventListener('click',function(){w=0;go()});g('w2').addEventListener('click',function(){w=1;go()});g('q').addEventListener('input',go);g('d').addEventListener('change',go);go()})();</script></body></html>
