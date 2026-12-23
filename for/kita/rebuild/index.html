@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Which number did the scanner get wrong? A concept for Kita</title><meta name="description" content="Break a bank statement in different ways, and see which row the running balance points to.">
+<meta property="og:title" content="Which number did the scanner get wrong? A concept for Kita"><meta property="og:description" content="Break a bank statement in different ways, and see which row the running balance points to."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f5f8f4;color:#0f1a12;font-family:"Public Sans",system-ui,sans-serif}.note{background:#0b1f14;color:#fff}h1{font-weight:500}h1+p{color:#46544a}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 22px}button{font:inherit;padding:10px 18px;border:1px solid #14432b;border-radius:30px;background:#fff;color:#14432b;cursor:pointer}button[aria-pressed=true]{background:#14432b;color:#fff}
+.c{background:#fff;border:1px solid #d5ded6;border-radius:12px;overflow:hidden}.w{overflow-x:auto}table{width:100%;min-width:520px;border-collapse:collapse}th,td{text-align:left;padding:10px 16px;border-top:1px solid #e3e9e3}thead th{border:0;color:#46544a;font-weight:500;font-size:15px}td.m,th.m{text-align:right;font-variant-numeric:tabular-nums}tr.x td{background:#fff3e2}td s{color:#8a3b00}td b{display:block;color:#14432b}.f td{color:#46544a}
+.r{padding:18px 20px;border-top:1px solid #d5ded6;background:#f0f6f1}.r.q{background:#fff3e2}.r h2{font-size:20px;font-weight:600;margin:0 0 6px}.r p{margin:0 0 6px}.r p:last-child{margin:0}:focus-visible{outline:3px solid #2e8b57;outline-offset:2px}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Kita. The real page is <a href="https://www.kita.ai/capture">Kita Capture</a>. The bank statement is made up.</header>
+<main><h1>The statement can check itself</h1><p>Each row’s balance is the one above it, plus or minus the amount. When that breaks, the pattern shows where, and the printed totals confirm it.</p>
+<div class="b" role="group" aria-label="Scans"><button type="button">Clean scan</button><button type="button">Misread amount</button><button type="button">Misread balance</button><button type="button">Missing row</button><button type="button">No printed totals</button></div>
+<div class="c"><div class="w" tabindex="0" role="group" aria-label="Bank statement"><table><thead><tr><th scope="col">Row</th><th scope="col">Date</th><th scope="col">Details</th><th scope="col" class="m">Amount</th><th scope="col" class="m">Balance</th></tr></thead><tbody id="t"></tbody></table></div><div class="r" id="r" aria-live="polite"></div></div></main>
+<script>(function(){
+
+const money = (c        ) => (c < 0 ? '-' : '') + (Math.abs(c) / 100).toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ',');
+/** One slip a scanner makes: one wrong digit, two swapped digits, or one digit lost or added. */
+function slip(a        , b        )          {
+  if (Math.sign(a) !== Math.sign(b)) return false;
+  const x = String(Math.abs(a)), y = String(Math.abs(b)); let i = 0; while (i < x.length && x[i] === y[i]) i++;
+  if (x.length === y.length) return x.slice(i + 1) === y.slice(i + 1) || (x[i] === y[i + 1] && x[i + 1] === y[i] && x.slice(i + 2) === y.slice(i + 2));
+  const [l, s] = x.length > y.length ? [x, y] : [y, x]; return l.length - s.length === 1 && l.slice(i + 1) === s.slice(i);
+}
+function check(st           )          {
+  const R = st.rows.map((r) => ({ ...r })), out          = [], unsure = new Map               (), before = (i        ) => (i ? R[i - 1].balance : st.opening);
+  const gap = (i        ) => R[i].balance - before(i) - R[i].amount; // 0 when the row agrees with the one above it
+  for (let i = 0; i < R.length; i++) {
+    const g = gap(i); if (!g) continue;
+    const last = i === R.length - 1, r = R[i], implied = r.balance - before(i), next = last ? st.closing - r.balance : gap(i + 1);
+    if (!last) { // do two rows fit if they change places?
+      const [a, b] = [R[i], R[i + 1]]; if (before(i) + b.amount === b.balance && b.balance + a.amount === a.balance) { [R[i], R[i + 1]] = [b, a]; out.push({ row: i, kind: 'rows out of order', say: `Rows ${i + 1} and ${i + 2} fit only the other way round` }); continue; }
+    }
+    if (next === -g) { // this row and the next are wrong by the same amount: the balance between them is the culprit
+      const should = r.balance - g, one = slip(r.balance, should);
+      out.push({ row: i, kind: one ? 'balance misread' : 'ask', found: r.balance, should, say: one ? `Balance reads ${money(r.balance)}, but the rows around it need ${money(should)}` : `Balance ${money(r.balance)} doesn't fit. The rows around it need ${money(should)}, which is too different for a scanning slip` });
+      r.balance = should; continue;
+    }
+    let issue       ;
+    if (implied === -r.amount) issue = { row: i, kind: 'wrong column', found: r.amount, should: implied, say: `${money(Math.abs(r.amount))} is in the ${r.amount < 0 ? 'money out' : 'money in'} column, but the balance moved the other way` };
+    else if (slip(r.amount, implied)) issue = { row: i, kind: 'amount misread', found: r.amount, should: implied, say: `Amount reads ${money(r.amount)}, but the balance moved by ${money(implied)}` };
+    else issue = { row: i, kind: 'ask', found: r.amount, say: `The balance is off by ${money(g)} here. A row may be missing above this one, or this row was changed` };
+    if (issue.kind !== 'ask') unsure.set(issue, g); // a missing row worth exactly this gap would look the same
+    out.push(issue);
+    r.amount = implied;
+  }
+  const end = R.length ? R[R.length - 1].balance : st.opening;
+  if (end !== st.closing) out.push({ row: R.length - 1, kind: 'ask', found: end, should: st.closing, say: `The last balance is ${money(end)}, but the statement closes at ${money(st.closing)}. Rows may be missing at the end` });
+  const sum = (f        ) => R.reduce((t, r) => t + (Math.sign(r.amount) === f ? Math.abs(r.amount) : 0), 0), printed = st.totalIn !== undefined && st.totalOut !== undefined, proved = printed && sum(1) === st.totalIn && sum(-1) === st.totalOut;
+  if (proved) for (const [i, g] of unsure) if (i.kind !== 'wrong column' && Math.sign(g) === Math.sign(i.should ) && Math.abs(g) >= 100) { i.kind = 'row unclear'; i.say += `. The totals are right either way, but this could also be two payments, with a row worth ${money(g)} missing above`; }
+  if (!proved) for (const [i, g] of unsure) if (printed || Math.abs(g) >= 100) { i.kind = 'ask'; i.say += `. Or a row worth ${money(g)} is missing above it`; }
+  if (printed && !proved && !out.some((i) => i.kind === 'ask')) out.push({ row: R.length - 1, kind: 'ask', say: `The rows add up to ${money(sum(1))} in and ${money(sum(-1))} out, but the statement prints ${money(st.totalIn )} and ${money(st.totalOut )}` });
+  return out;
+}
+/** Totals a credit officer can use, only if nothing is left to ask. Each total lists the rows behind it, and the rows to look at. */
+function totals(st           ) {
+  const issues = check(st); if (issues.some((i) => i.kind === 'ask')) return { ready: false         , issues };
+  const fixed = new Map(issues.filter((i) => i.kind === 'amount misread' || i.kind === 'wrong column' || i.kind === 'row unclear').map((i) => [i.row, i.should ])), A = st.rows.map((r, i) => fixed.get(i) ?? r.amount), side = (f                        ) => ({ sum: A.filter(f).reduce((a, b) => a + b, 0), rows: A.flatMap((a, i) => (f(a) ? [i + 1] : [])) });
+  return { ready: true         , issues, look: issues.filter((i) => i.kind === 'row unclear').map((i) => i.row + 1), in: side((a) => a > 0), out: side((a) => a < 0) };
+}
+
+var ST={"opening":421850,"closing":504450,"rows":[{"date":"02 Nov","text":"Card settlement","amount":120000,"balance":541850},{"date":"03 Nov","text":"Flour supplier","amount":-83840,"balance":458010},{"date":"05 Nov","text":"Card settlement","amount":95025,"balance":553035},{"date":"06 Nov","text":"Rent","amount":-165000,"balance":388035},{"date":"09 Nov","text":"Mobile deposit","amount":200000,"balance":588035},{"date":"10 Nov","text":"Payroll","amount":-218360,"balance":369675},{"date":"12 Nov","text":"Card settlement","amount":134775,"balance":504450}],"totalIn":549800,"totalOut":467200},g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('button')),copy=function(){return JSON.parse(JSON.stringify(ST))};
+var F=[function(){},function(s){s.rows[1].amount=-93840},function(s){s.rows[3].balance+=300000},function(s){s.rows.splice(4,1)},function(s){s.rows[1].amount=-93840;delete s.totalIn;delete s.totalOut}];
+var td=function(x,c){var e=document.createElement('td');if(c)e.className=c;e.append(x);return e},p=function(x){var e=document.createElement('p');e.textContent=x;return e};
+function num(v,fix){var c=td('','m');if(fix===undefined){c.textContent=money(v);return c}var s=document.createElement('s'),b=document.createElement('b');s.textContent=money(v);b.textContent=money(fix);c.append(s,b);return c}
+function run(k){var s=copy();F[k](s);var I=check(s),T=totals(s),by=new Map(I.map(function(i){return [i.row,i]})),o=document.createElement('tr');o.className='f';o.append(td(''),td(''),td('Opening balance'),td(''),td(money(s.opening),'m'));
+var z=document.createElement('tr');z.className='f';z.append(td(''),td(''),td(s.totalIn===undefined?'No totals printed':'Printed totals'),td(s.totalIn===undefined?'':money(s.totalIn)+' in','m'),td(s.totalOut===undefined?'':money(s.totalOut)+' out','m'));g('t').replaceChildren.apply(g('t'),[o].concat(s.rows.map(function(r,i){var q=by.get(i),tr=document.createElement('tr'),onB=q&&q.kind==='balance misread',onA=q&&(q.kind==='amount misread'||q.kind==='wrong column');if(q)tr.className='x';tr.append(td(String(i+1)),td(r.date),td(r.text),num(r.amount,onA?q.should:undefined),num(r.balance,onB?q.should:undefined));return tr}),[z]));
+var R=g('r'),h=document.createElement('h2');R.className=T.ready?'r':'r q';h.textContent=!I.length?'Every row agrees':T.ready?(I.length===1?'One number corrected':I.length+' numbers corrected'):'One question for a person';R.replaceChildren(h);I.forEach(function(i){R.append(p('Row '+(i.row+1)+': '+i.say+'.'))});
+R.append(p(T.ready?'Money in: '+money(T.in.sum)+', from rows '+T.in.rows.join(', ')+'. Money out: '+money(Math.abs(T.out.sum))+', from rows '+T.out.rows.join(', ')+'.':'No totals are given until this is answered.'));B.forEach(function(b,i){b.setAttribute('aria-pressed',i===k)})}
+B.forEach(function(b,i){b.addEventListener('click',function(){run(i)})});run(1)})();</script></body></html>

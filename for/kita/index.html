@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kita: a bank statement that checks itself · a job sample by Kanishk Thakar</title>
+<meta name="description" content="838.40 was read as 938.40. The statement can prove it. The fix, and a working demo for the Founding Engineer role at Kita. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="838.40 was read as 938.40. The statement can prove it.">
+<meta property="og:description" content="838.40 was read as 938.40. The statement can prove it. The fix, and a working demo for the Founding Engineer role at Kita. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f8f4;--text:#0f1a12;--muted:#46544a;--line:#d5ded6;--primary:#14432b;--onPrimary:#ffffff;--accent:#1f6b43;--radius:12px;--display:'Public Sans';--body:'Public Sans';--mono:'Geist Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/kita/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/kita/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kita: a bank statement that checks itself · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="838.40 was read as 938.40. The statement can prove it. The fix, and a working demo for the Founding Engineer role at Kita. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Kita. <a href="https://www.kita.ai" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Kita</span><span>Founding Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Every number we return has to trace back to its source and survive a regulator, an auditor, and a credit committee.”<cite>— <a href="https://www.kita.ai/careers/founding-engineer" rel="noopener nofollow" target="_blank">Kita, Founding Engineer role, read 23 Dec 2026</a></cite></blockquote>
+<h1>838.40 was read as 938.40. The statement can prove it.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Kita. A misread digit in a bank statement changes a borrower’s income. But a statement carries its own proof: the running balance, and often the printed totals. I built a check that uses both to name the row that is wrong. It corrects a number only if the evidence allows one answer. Otherwise it asks. Your site says Capture already reconciles balances. This is my answer to what should happen when they don’t.</p>
+<div class="btns"><a class="btn" href="#demo">Break a statement</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · No wrong income total in 20,000 bad scans</div><div>Each made-up scan had three faults. With printed totals, it solved 4,935 of 10,000. Without them, only 1,160. The rest went to a person, with the rows marked.</div><a href="https://kanishkthakar.github.io/for/kita/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/kita/</a></li><li><div class="meta">23 Dec 2026 · Taken as they are, 70% would be wrong</div><div>That is how many of the same scans give a wrong income total if nobody checks them.</div><a href="https://kanishkthakar.github.io/for/kita/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/kita/</a></li><li><div class="meta">23 Dec 2026 · You asked for work, not years</div><div>“We don’t have a years-of-experience requirement. Show us what you’ve built.”</div><a href="https://www.kita.ai/careers/founding-engineer" rel="noopener nofollow" target="_blank">https://www.kita.ai/careers/founding-engineer</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else I checked.</h2><p>Everything here is what any visitor’s browser or a public DNS lookup shows. I did not upload a document or open the product.</p><p>I read 8 pages and checked 25 links and 12 sitemap addresses. None were broken, and there were no script errors. Your protection headers and DMARC are well set. The DSCR figures in your sample memo are right: 168 / 151 is 1.11, 190 / 151 is 1.26 and 212 / 167 is 1.27.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Accuracy figures</td><td>The homepage gives Capture 98.7% extraction accuracy. The Capture page says 98%</td><td>Use one figure, or say what each one measures</td></tr><tr><td>Text contrast</td><td>25 pieces of homepage text are too faint, including “12 months · Checking”</td><td>Darken the grey-green on white</td></tr><tr><td>Link preview</td><td>The image shown when someone shares the homepage is 487 KB</td><td>Compress it to under 200 KB</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">statement.ts: the pattern of the error gives it away.</h2><p>If one balance is wrong, two neighbouring rows disagree by the same sum, in opposite directions. If one row disagrees, there are two suspects: a misread amount, or a missing row. My first version always blamed the digit. When a 2,000.00 deposit was missing, it “corrected” the payroll and got the income wrong. Now the printed totals decide, and without them it gives both answers and asks.</p><p>It needs a running balance on every row. It assumes faults are rare and separate, and the test data is made up. It is not a fraud check: someone who edits an amount, every balance after it and the totals will pass.</p>
+<pre><code>// Check a scanned bank statement against its own running balance. Every answer names the row it came from.
+// Money is in cents. `amount` is negative for money out.
+export type Row = { date: string; text: string; amount: number; balance: number };
+export type Statement = { opening: number; closing: number; rows: Row[]; totalIn?: number; totalOut?: number }; // totals as printed, if the bank prints them
+export type Issue = { row: number; kind: &#x27;amount misread&#x27; | &#x27;balance misread&#x27; | &#x27;wrong column&#x27; | &#x27;rows out of order&#x27; | &#x27;row unclear&#x27; | &#x27;ask&#x27;; found?: number; should?: number; say: string };
+
+const money = (c: number) =&gt; (c &lt; 0 ? &#x27;-&#x27; : &#x27;&#x27;) + (Math.abs(c) / 100).toFixed(2).replace(/\B(?=(\d{3})+\.)/g, &#x27;,&#x27;);
+
+/** One slip a scanner makes: one wrong digit, two swapped digits, or one digit lost or added. */
+export function slip(a: number, b: number): boolean {
+  if (Math.sign(a) !== Math.sign(b)) return false;
+  const x = String(Math.abs(a)), y = String(Math.abs(b)); let i = 0; while (i &lt; x.length &amp;&amp; x[i] === y[i]) i++;
+  if (x.length === y.length) return x.slice(i + 1) === y.slice(i + 1) || (x[i] === y[i + 1] &amp;&amp; x[i + 1] === y[i] &amp;&amp; x.slice(i + 2) === y.slice(i + 2));
+  const [l, s] = x.length &gt; y.length ? [x, y] : [y, x]; return l.length - s.length === 1 &amp;&amp; l.slice(i + 1) === s.slice(i);
+}
+
+export function check(st: Statement): Issue[] {
+  const R = st.rows.map((r) =&gt; ({ ...r })), out: Issue[] = [], unsure = new Map&lt;Issue, number&gt;(), before = (i: number) =&gt; (i ? R[i - 1].balance : st.opening);
+  const gap = (i: number) =&gt; R[i].balance - before(i) - R[i].amount; // 0 when the row agrees with the one above it
+  for (let i = 0; i &lt; R.length; i++) {
+    const g = gap(i); if (!g) continue;
+    const last = i === R.length - 1, r = R[i], implied = r.balance - before(i), next = last ? st.closing - r.balance : gap(i + 1);
+    if (!last) { // do two rows fit if they change places?
+      const [a, b] = [R[i], R[i + 1]]; if (before(i) + b.amount === b.balance &amp;&amp; b.balance + a.amount === a.balance) { [R[i], R[i + 1]] = [b, a]; out.push({ row: i, kind: &#x27;rows out of order&#x27;, say: `Rows ${i + 1} and ${i + 2} fit only the other way round` }); continue; }
+    }
+    if (next === -g) { // this row and the next are wrong by the same amount: the balance between them is the culprit
+      const should = r.balance - g, one = slip(r.balance, should);
+      out.push({ row: i, kind: one ? &#x27;balance misread&#x27; : &#x27;ask&#x27;, found: r.balance, should, say: one ? `Balance reads ${money(r.balance)}, but the rows around it need ${money(should)}` : `Balance ${money(r.balance)} doesn&#x27;t fit. The rows around it need ${money(should)}, which is too different for a scanning slip` });
+      r.balance = should; continue;
+    }
+    let issue: Issue;
+    if (implied === -r.amount) issue = { row: i, kind: &#x27;wrong column&#x27;, found: r.amount, should: implied, say: `${money(Math.abs(r.amount))} is in the ${r.amount &lt; 0 ? &#x27;money out&#x27; : &#x27;money in&#x27;} column, but the balance moved the other way` };
+    else if (slip(r.amount, implied)) issue = { row: i, kind: &#x27;amount misread&#x27;, found: r.amount, should: implied, say: `Amount reads ${money(r.amount)}, but the balance moved by ${money(implied)}` };
+    else issue = { row: i, kind: &#x27;ask&#x27;, found: r.amount, say: `The balance is off by ${money(g)} here. A row may be missing above this one, or this row was changed` };
+    if (issue.kind !== &#x27;ask&#x27;) unsure.set(issue, g); // a missing row worth exactly this gap would look the same
+    out.push(issue);
+    r.amount = implied;
+  }
+  const end = R.length ? R[R.length - 1].balance : st.opening;
+  if (end !== st.closing) out.push({ row: R.length - 1, kind: &#x27;ask&#x27;, found: end, should: st.closing, say: `The last balance is ${money(end)}, but the statement closes at ${money(st.closing)}. Rows may be missing at the end` });
+  // The balance alone can&#x27;t tell a misread digit from a missing row. The printed totals can. Without them, only a gap too odd to be a payment is trusted.
+  const sum = (f: number) =&gt; R.reduce((t, r) =&gt; t + (Math.sign(r.amount) === f ? Math.abs(r.amount) : 0), 0), printed = st.totalIn !== undefined &amp;&amp; st.totalOut !== undefined, proved = printed &amp;&amp; sum(1) === st.totalIn &amp;&amp; sum(-1) === st.totalOut;
+  if (proved) for (const [i, g] of unsure) if (i.kind !== &#x27;wrong column&#x27; &amp;&amp; Math.sign(g) === Math.sign(i.should!) &amp;&amp; Math.abs(g) &gt;= 100) { i.kind = &#x27;row unclear&#x27;; i.say += `. The totals are right either way, but this could also be two payments, with a row worth ${money(g)} missing above`; }
+  if (!proved) for (const [i, g] of unsure) if (printed || Math.abs(g) &gt;= 100) { i.kind = &#x27;ask&#x27;; i.say += `. Or a row worth ${money(g)} is missing above it`; }
+  if (printed &amp;&amp; !proved &amp;&amp; !out.some((i) =&gt; i.kind === &#x27;ask&#x27;)) out.push({ row: R.length - 1, kind: &#x27;ask&#x27;, say: `The rows add up to ${money(sum(1))} in and ${money(sum(-1))} out, but the statement prints ${money(st.totalIn!)} and ${money(st.totalOut!)}` });
+  return out;
+}
+
+/** Totals a credit officer can use, only if nothing is left to ask. Each total lists the rows behind it, and the rows to look at. */
+export function totals(st: Statement) {
+  const issues = check(st); if (issues.some((i) =&gt; i.kind === &#x27;ask&#x27;)) return { ready: false as const, issues };
+  const fixed = new Map(issues.filter((i) =&gt; i.kind === &#x27;amount misread&#x27; || i.kind === &#x27;wrong column&#x27; || i.kind === &#x27;row unclear&#x27;).map((i) =&gt; [i.row, i.should!])), A = st.rows.map((r, i) =&gt; fixed.get(i) ?? r.amount), side = (f: (a: number) =&gt; boolean) =&gt; ({ sum: A.filter(f).reduce((a, b) =&gt; a + b, 0), rows: A.flatMap((a, i) =&gt; (f(a) ? [i + 1] : [])) });
+  return { ready: true as const, issues, look: issues.filter((i) =&gt; i.kind === &#x27;row unclear&#x27;).map((i) =&gt; i.row + 1), in: side((a) =&gt; a &gt; 0), out: side((a) =&gt; a &lt; 0) };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test statement.test.ts &amp;&amp; node simulate.ts
+✔ a clean statement has no issues
+✔ one wrong digit in an amount is found and corrected
+✔ one wrong digit in a balance is one issue, not two
+✔ the last balance is checked against the closing balance
+✔ a missing deposit above another deposit keeps the total, but the row is marked
+✔ money in the wrong column
+✔ a missing row is a question, not a correction
+✔ rows missing at the end are noticed
+✔ two rows out of order
+✔ a balance that is very different is a question
+✔ what counts as a slip
+✔ totals name their rows, and wait if a question is open
+✔ a missing round deposit is never explained as a lost digit
+✔ without printed totals, a misread amount is a question with both answers
+✔ a misread balance needs no totals
+✔ printed totals that disagree are never ignored
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+Statements that print their totals
+  digit misread in an amount: 83.8% solved, 16.2% marked for a person, 0 wrong or missed
+  digit misread in a balance: 100.0% solved, 0.0% marked for a person, 0 wrong or missed
+  amount in the wrong column: 100.0% solved, 0.0% marked for a person, 0 wrong or missed
+  row missing: 0.0% solved, 100.0% marked for a person, 0 wrong or missed
+  two rows out of order: 100.0% solved, 0.0% marked for a person, 0 wrong or missed
+  Clean ones flagged: 0 of 2000. Three faults at once, 10,000 scans: 4935 income totals right, 0 wrong, 5065 asked. Taken as they are: 6958 wrong
+Statements that do not
+  digit misread in an amount: 34.9% solved, 65.1% marked for a person, 0 wrong or missed
+  digit misread in a balance: 100.0% solved, 0.0% marked for a person, 0 wrong or missed
+  amount in the wrong column: 0.0% solved, 100.0% marked for a person, 0 wrong or missed
+  row missing: 0.0% solved, 100.0% marked for a person, 0 wrong or missed
+  two rows out of order: 100.0% solved, 0.0% marked for a person, 0 wrong or missed
+  Clean ones flagged: 0 of 2000. Three faults at once, 10,000 scans: 1160 income totals right, 0 wrong, 8840 asked. Taken as they are: 6952 wrong</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>grep -n &quot;next === -g&quot; statement.ts
+# Two neighbours wrong by the same sum: the balance between them was misread</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Compare “Misread amount” with “No printed totals”. The scan is the same, but the evidence isn’t.</p><div class="demo"><div id="ki"><style>#ki button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#ki iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:10px;background:#fff}#kiO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="kiA" aria-pressed="false">Section today</button> <button type="button" id="kiB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="kiO" hidden><div><p>On 23 Dec 2026, Kita’s homepage showed a scan with the label “Balance reconciled”. It didn’t show what happens when a balance does not reconcile.</p></div></div>
+<div id="kiN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="kiT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('kiO').hidden=n;q('kiN').hidden=!n;q('kiA').setAttribute('aria-pressed',!n);q('kiB').setAttribute('aria-pressed',n);q('kiT').textContent=n?"Rebuilt: you can break it, and see which row is named.":"Today: the example is a statement that reconciles."}q('kiA').addEventListener('click',function(){show(false)});q('kiB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Founding Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai. Each card is my own work, matched to Kita.</p><div class="cards"><div class="card"><h3>Vision on messy documents</h3><p>NyayaLens AI and Metrology: PaddleOCR, Tesseract and OpenCV, then fixed rules. It keeps the confidence and the image area behind each value.</p></div><div class="card"><h3>Every claim has a source</h3><p>When Earnings Adjustments Expire: a research project with 1,100 evidence entries across five companies.</p></div><div class="card"><h3>Finance from the inside</h3><p>I am co-founder and CFO of Soul Yatri, a wellness platform in India, and look after its finances and planning.</p></div><div class="card"><h3>The practical details</h3><p>I build in Python and TypeScript. I am in India, would move, and would need a visa. My degree runs to July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on a photo from Manila?</h2><p>I can start immediately, and I am willing to move to San Francisco.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Founding Engineer%20at%20Kita">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Kita_Founding_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Kita. Colours and type follow <a href="https://www.kita.ai" rel="noopener nofollow">Kita’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
