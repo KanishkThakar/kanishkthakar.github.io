@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Make the coat red: a concept for Xanadu Studio</title><meta name="description" content="Change one thing in an eight-shot scene and redo only the shots it touches.">
+<meta property="og:title" content="Make the coat red: a concept for Xanadu Studio"><meta property="og:description" content="Change one thing in an eight-shot scene and redo only the shots it touches."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#0c0c10;color:#f3f1ec;font-family:Satoshi,Inter,system-ui,-apple-system,sans-serif}.note{background:#f3f1ec;color:#0c0c10}.note a{color:#0c0c10}h1{font-weight:700;letter-spacing:-.035em}h1+p{color:#b5b2bd}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}.b{align-items:center;margin:0 0 10px}.b span{min-width:112px;color:#b5b2bd}button{border:1px solid #77747f;border-radius:99px;background:transparent;color:#f3f1ec}button[aria-pressed=true]{background:#f3f1ec;border-color:#f3f1ec;color:#0c0c10}
+.do{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:20px 0 16px}.do button{background:#ff8f5a;border-color:#ff8f5a;color:#1c0d05;font-weight:700}.do button:disabled{background:#26252c;border-color:#26252c;color:#b5b2bd;cursor:default}.do p{margin:0;color:#dcd9e2}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:860px){.g{grid-template-columns:repeat(2,1fr)}}@media(max-width:430px){.g{gap:10px}}.s{min-width:0;background:#17161c;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px #2d2b35}.s.old{box-shadow:0 0 0 3px #ff8f5a}.f{position:relative}.f svg{display:block;width:100%;height:auto}.f i{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:14px;font-weight:700;padding:3px 9px;border-radius:99px;background:#ff8f5a;color:#1c0d05}.s.busy svg{opacity:.28}.t{padding:9px 12px 12px}.t b{display:block;font-size:15px;line-height:1.3;min-height:39px;font-weight:600}.t button{margin-top:8px;padding:6px 13px;font-size:15px}
+.n{margin:16px 0 0;color:#b5b2bd}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://xanadustudio.ai/">Xanadu Studio</a>. The scene is made up and drawn in code. No AI images are made here.</header>
+<main><h1>“Can we make her coat red?”</h1><p>Meera and Kabir meet at a tea stall in the rain. Change something. Only the shots that show it need a new take.</p>
+<div class="b" role="group" aria-label="Meera’s coat" id="c"><span>Meera’s coat</span></div><div class="b" role="group" aria-label="Kabir’s shirt" id="k"><span>Kabir’s shirt</span></div><div class="b" role="group" aria-label="Time" id="d"><span>Time</span></div>
+<div class="do"><button type="button" id="go"></button><p id="m" role="status"></p></div><div class="g" id="g"></div><p class="n" id="n"></p></main>
+<script>(function(){
+
+class Film {
+  shots        ; look      ;
+  approved = new Set        ();
+  made = 0;                                                     
+          takes = new Map              ();
+          onScreen = new Map                ();                 
+  constructor(shots        , look      ) {
+    const seen = new Set        ();
+    for (const s of shots) {
+      if (seen.has(s.id)) throw new Error('Two shots are called ' + s.id);
+      if (s.follows && !seen.has(s.follows)) throw new Error(s.id + ' must come after ' + s.follows);
+      for (const u of s.uses) if (!(u in look)) throw new Error(s.id + ' uses ' + u + ', which has no value');
+      seen.add(s.id);
+    }
+    this.shots = shots; this.look = { ...look };
+  }
+  recipe(id        )         {
+    const s = this.shots.find(x => x.id === id) ;
+    return JSON.stringify([id, s.uses.map(u => [u, this.look[u]]), s.follows ? this.recipe(s.follows) : null]);
+  }
+  change(what        , value        )       {
+    if (!(what in this.look)) throw new Error('Nothing is called ' + what);
+    this.look = { ...this.look, [what]: value };
+    for (const s of this.shots) {                               
+      const r = this.recipe(s.id);
+      if (this.takes.has(r) && !this.approved.has(s.id)) this.onScreen.set(s.id, r);
+    }
+  }
+  outOfDate()           { return this.shots.filter(s => this.onScreen.get(s.id) !== this.recipe(s.id)).map(s => s.id); }
+  toRedo()           { return this.outOfDate().filter(id => !this.approved.has(id)); }
+  redo()           {
+    const ids = this.toRedo();
+    for (const id of ids) {
+      const r = this.recipe(id);
+      if (!this.takes.has(r)) this.takes.set(r, { number: ++this.made, look: { ...this.look } });
+      this.onScreen.set(id, r);
+    }
+    return ids;
+  }
+  take(id        )                   { return this.takes.get(this.onScreen.get(id) ?? ''); }
+  approve(id        , yes         )       {
+    if (yes) { if (this.take(id)) this.approved.add(id); return; }
+    this.approved.delete(id); const r = this.recipe(id); if (this.takes.has(r)) this.onScreen.set(id, r);
+  }
+}
+
+var COL={yellow:'#f2b90f',red:'#dc3d2c',teal:'#1ca79d',white:'#f0ede4',blue:'#3d78d6'},SET=[['c','meera.coat',['yellow','red','teal']],['k','kabir.shirt',['white','blue']],['d','time',['night','dawn']]];
+var SH=[['1','Rain over the lane',['time']],['2','Meera runs for cover',['meera.coat','time']],['3','Close on Meera',['meera.coat','time'],'2'],['4','Kabir at the tea stall',['kabir.shirt','time']],['5','Kabir looks up',['kabir.shirt','time'],'4'],['6','Her phone lights up',[]],['7','Two cups of tea',['meera.coat','kabir.shirt','time']],['8','The lane, empty again',['time']]];
+var film=new Film(SH.map(function(s){return{id:s[0],uses:s[2],follows:s[3]}}),{'meera.coat':'yellow','kabir.shirt':'white',time:'night'}),q=function(i){return document.getElementById(i)},B={},busy=false,said='';film.redo();
+function person(x,y,z,col,hair,long){return '<g transform="translate('+x+' '+y+') scale('+z+')">'+(long?'<path d="M-7-31q-4 13-1 20h16q3-7-1-20z" fill="'+hair+'"/>':'')+'<path d="M-9 14q-3-24 9-25q12 1 9 25z" fill="'+col+'"/><path d="M-9 14q-3-24 9-25v25z" fill="#000" opacity=".13"/><circle cy="-19" r="7.4" fill="#b07a56"/><path d="M-7.6-19q0-9 7.6-9t7.6 9q-4-5-8-5t-7.2 5z" fill="'+hair+'"/></g>'}
+function draw(s,L){var id=s[0],dawn=L.time==='dawn',a=dawn?'#6a78b5':'#0b1230',z=dawn?'#f6a978':'#2c3a70',w=dawn?'#3c3a5c':'#070b1d',lit=dawn?'#58557a':'#ffd27a',o='<defs><linearGradient id="sky'+(dawn?1:0)+'" x2="0" y2="1"><stop offset=".15" stop-color="'+a+'"/><stop offset=".8" stop-color="'+z+'"/></linearGradient></defs><rect width="160" height="90" fill="url(#sky'+(dawn?1:0)+')"/>';
+if(id==='6')return '<rect width="160" height="90" fill="#101018"/><rect x="55" y="9" width="50" height="78" rx="8" fill="#23232e"/><rect x="59" y="14" width="42" height="68" rx="4" fill="#e9eef8"/><rect x="62" y="31" width="36" height="16" rx="6" fill="#7aa5f0"/><text x="80" y="41.4" text-anchor="middle" font-size="7" font-family="system-ui" fill="#0c1430">I’m here.</text>';
+[[0,22,30],[27,34,22],[46,16,30],[100,28,24],[121,12,40]].forEach(function(b,i){o+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="60" fill="'+w+'"/>';for(var k=0;k<3;k++)o+='<rect x="'+(b[0]+4+k*7)+'" y="'+(b[1]+6+(i+k)%3*8)+'" width="3.4" height="4.6" fill="'+lit+'"/>'});
+o+='<rect y="69" width="160" height="21" fill="'+(dawn?'#57506a':'#141a33')+'"/><ellipse cx="'+(id==='8'?62:88)+'" cy="81" rx="24" ry="3.4" fill="'+z+'" opacity=".7"/>';
+if('1 8 2'.indexOf(id)>=0)o+='<path d="M134 74V30h-12" fill="none" stroke="#8a8797" stroke-width="1.8"/><circle cx="121" cy="32" r="3.4" fill="#ffe2a3"/><circle cx="121" cy="32" r="11" fill="#ffe2a3" opacity=".22"/>';
+if('4 5 7'.indexOf(id)>=0){var x=id==='5'?6:id==='4'?78:52;o+='<rect x="'+x+'" y="52" width="56" height="24" fill="#6d4630"/><rect x="'+(x+3)+'" y="33" width="50" height="20" fill="#ffc977" opacity=".3"/>';for(var i=0;i<7;i++)o+='<path d="M'+(x-2+i*8.6)+' 25h8.6v7q-4.3 5-8.6 0z" fill="'+(i%2?'#f3f1ec':'#c4472f')+'"/>'}
+var M=function(x,y,z){return person(x,y,z,COL[L['meera.coat']],'#1b1216',true)},K=function(x,y,z){return person(x,y,z,COL[L['kabir.shirt']],'#2b1c14')};
+if(id==='2')o+='<g transform="rotate(7 60 74)">'+M(62,67,1.12)+'</g>';if(id==='3')o+=M(80,83,2.5);if(id==='4')o+=K(60,67,1.12);if(id==='5')o+=K(94,83,2.5);if(id==='7')o+=M(38,67,1.25)+K(124,67,1.25)+'<path d="M70 47h7v5h-7zM84 47h7v5h-7z" fill="#f3f1ec"/>';
+for(var r=0;r<22;r++)o+='<path d="M'+(r*37%163)+' '+(r*53%84)+'l-2 7" stroke="#dfe7ff" stroke-width=".7" opacity=".5"/>';return o}
+function show(){var old=film.outOfDate(),n=film.toRedo().length,g=q('g');q('go').textContent=n?'Redo '+n+' shot'+(n>1?'s':''):'Nothing to redo';q('go').disabled=!n||busy;q('m').textContent=said;SET.forEach(function(s){s[2].forEach(function(v,i){B[s[0]][i].setAttribute('aria-pressed',String(film.look[s[1]]===v))})});
+SH.forEach(function(s,i){var c=g.children[i],is=old.indexOf(s[0])>=0,ok=film.approved.has(s[0]);c.className='s'+(is?' old':'')+(busy&&is&&!ok?' busy':'');c.firstChild.innerHTML='<svg viewBox="0 0 160 90" aria-hidden="true">'+draw(s,film.take(s[0]).look)+'</svg>'+(is?'<i>'+(busy&&!ok?'New take…':ok?'Approved, but old':'Out of date')+'</i>':'');var b=c.lastChild.lastChild;b.textContent=ok?'Approved':'Approve';b.setAttribute('aria-pressed',String(ok));b.setAttribute('aria-label',(ok?'Approved: ':'Approve: ')+s[1])});
+q('n').textContent='Takes made so far: '+film.made+', including the first 8. Approve a shot to protect it. It’s flagged if it gets out of date, but never replaced.'}
+SH.forEach(function(s){var c=document.createElement('div'),f=document.createElement('div'),t=document.createElement('div'),h=document.createElement('b'),b=document.createElement('button');f.className='f';t.className='t';h.textContent=s[0]+'. '+s[1];b.type='button';b.addEventListener('click',function(){if(busy)return;var y=!film.approved.has(s[0]);film.approve(s[0],y);said=y?'Shot '+s[0]+' is approved. It won’t be replaced.':'Shot '+s[0]+' can change again.';show()});t.appendChild(h);t.appendChild(b);c.appendChild(f);c.appendChild(t);q('g').appendChild(c)});
+SET.forEach(function(s){B[s[0]]=s[2].map(function(v){var b=document.createElement('button');b.type='button';b.textContent=v[0].toUpperCase()+v.slice(1);b.addEventListener('click',function(){if(busy||film.look[s[1]]===v)return;film.change(s[1],v);var n=film.toRedo().length,h=film.outOfDate().length-n;said=n?(n===1?'1 of 8 shots needs':n+' of 8 shots need')+' a new take.':'The earlier takes fit again, so there’s nothing to redo.';if(h)said+=' '+(h===1?'1 approved shot is':h+' approved shots are')+' out of date.';show()});q(s[0]).appendChild(b);return b})});
+q('go').addEventListener('click',function(){if(busy)return;busy=true;said='Making new takes…';show();setTimeout(function(){var n=film.redo().length;busy=false;said=n+' new take'+(n>1?'s':'')+'. The other '+(8-n)+' shots were left alone.';show()},650)});
+film.change('meera.coat','red');said='3 of 8 shots need a new take.';show()})();</script></body></html>
