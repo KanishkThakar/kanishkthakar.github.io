@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An evening lamp-lighting that loops without a join, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A cinemagraph moves one thing. Which one? The fix, and a working demo for the Video Editor cum Designer role at Mindshift Interactive. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A cinemagraph moves one thing. Which one?">
+<meta property="og:description" content="A cinemagraph moves one thing. Which one? The fix, and a working demo for the Video Editor cum Designer role at Mindshift Interactive. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fbf6ea;--text:#1c1610;--muted:#5a5a60;--line:#e7dabd;--primary:#7a5312;--onPrimary:#ffffff;--accent:#a8731a;--radius:8px;--display:'EB Garamond';--body:'Montserrat';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/mindshift-interactive/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/mindshift-interactive/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An evening lamp-lighting that loops without a join, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A cinemagraph moves one thing. Which one? The fix, and a working demo for the Video Editor cum Designer role at Mindshift Interactive. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Mindshift Interactive. <a href="https://mindshiftinteractive.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Mindshift Interactive</span><span>Video Editor cum Designer · Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“rich media content as GIFs, Slideshows, cinemagraphs, micro videos”<cite>— <a href="https://mindshiftinteractive.com/careers/" rel="noopener nofollow" target="_blank">Mindshift Interactive, Video Editor cum Designer post, read 23 Dec 2026</a></cite></blockquote>
+<h1>A cinemagraph moves one thing. Which one?</h1>
+<p class="lede">Your job post asks for cinemagraphs, and your Taj Coromandel story mentions the evening lamp-lighting. This is a demo made for this application with AI coding tools. It puts the two together: one still evening, in which you choose the only thing that moves.</p>
+<div class="btns"><a class="btn" href="#demo">Choose what moves</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Your job post</div><div>&quot;Designing and creating rich media content as GIFs, Slideshows, cinemagraphs, micro videos, etc.&quot;</div><a href="https://mindshiftinteractive.com/careers/" rel="noopener nofollow" target="_blank">https://mindshiftinteractive.com/careers/</a></li><li><div class="meta">23 Dec 2026 · Your Taj Coromandel case study</div><div>&quot;The campaign featured the chefs behind the classics, the evening lamp-lighting&quot; and more. A lamp is the natural subject for a still that breathes.</div><a href="https://mindshiftinteractive.com/turning-taj-coromandels-own-archive-into-the-voice-of-its-50th-anniversary/" rel="noopener nofollow" target="_blank">https://mindshiftinteractive.com/turning-taj-coromandels-own-archive-into-the-voice-of-its-50th-anniversary/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Let everything move, and it is only a short video.</h2><p>Press &quot;Everything&quot; and the picture gets busier and weaker. Press &quot;Flames&quot; and your eye goes straight to the lamp, because nothing else competes with it. That is the reason to use a cinemagraph for a luxury hotel: it stays calm.</p><p>The other half is the loop. If the last frame does not meet the first, there is a small jump every few seconds, and the calm is gone.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">In this one</th></tr></thead><tbody><tr><td>Things that move</td><td>One</td></tr><tr><td>Loop length</td><td>4 seconds, exactly 100 frames</td></tr><tr><td>Jump at the join</td><td>None. The position and the speed both match</td></tr><tr><td>Everything else</td><td>Completely still</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">cinema.js: wave(), clock() and join().</h2><p>wave() only uses whole numbers of waves inside the 4 seconds, so the loop has to close. join() measures the jump between the last frame and the first. A test also shows what goes wrong with one and a half waves.</p><p>The scene is a drawing and not the real hotel. With real footage, the work is a locked camera, a careful mask around the flame, and a crossfade to hide the join.</p>
+<pre><code>&#x27;use strict&#x27;;
+// A cinemagraph: a still picture in which one thing moves, in a loop that never shows its join.
+const T = 4, FPS = 25, W = 1080, H = 1350;
+// The box each part moves inside: x, y, width, height.
+const PARTS = {
+  flame: { name: &#x27;the flames&#x27;, box: [596, 560, 268, 330] },
+  palm: { name: &#x27;the palm&#x27;, box: [0, 150, 420, 420] },
+  curtain: { name: &#x27;the curtain&#x27;, box: [400, 420, 190, 480] },
+  water: { name: &#x27;the water&#x27;, box: [0, 1080, 1080, 270] },
+};
+const ALL = Object.keys(PARTS);
+// Only whole numbers of waves fit in one loop, so the last frame always meets the first.
+function wave(t, parts) { return parts.reduce((s, [n, size, shift]) =&gt; s + size * Math.sin(2 * Math.PI * n * t / T + shift), 0); }
+const clock = (part, moving, t) =&gt; moving.includes(part) ? ((t % T) + T) % T : 0;
+const flame = (i, t) =&gt; ({ lean: wave(t, [[1, 5, i * 1.3], [3, 4, i * 2.1], [7, 2, i]]), tall: 1 + wave(t, [[2, 0.05, i * 1.7], [5, 0.06, i * 0.9], [9, 0.03, i * 2.3]]) });
+const glow = t =&gt; 1 + wave(t, [[2, 0.05, 0.4], [5, 0.04, 1.2]]);
+const palm = (i, t) =&gt; wave(t, [[1, 2.6, i * 0.5], [2, 1.1, i * 0.8]]);
+const curtain = (y, t) =&gt; wave(t, [[1, 10 * y, -y * 3.4], [2, 4 * y, -y * 5]]);
+const water = (i, t) =&gt; wave(t, [[1, 16, i * 1.1], [2, 7, i * 1.9]]);
+const share = moving =&gt; moving.reduce((s, p) =&gt; s + PARTS[p].box[2] * PARTS[p].box[3], 0) / (W * H);
+// The biggest jump between the last frame of the loop and the first one, in any moving value.
+function join() {
+  let worst = 0; const see = f =&gt; { worst = Math.max(worst, Math.abs(f(T) - f(0))); };
+  for (let i = 0; i &lt; 9; i++) { see(t =&gt; flame(i, t).lean); see(t =&gt; flame(i, t).tall); see(t =&gt; palm(i, t)); see(t =&gt; curtain(i / 8, t)); see(t =&gt; water(i, t)); }
+  see(glow); return worst;
+}
+const verdict = moving =&gt; moving.length === 1 ? &#x27;cinemagraph&#x27; : moving.length === 0 ? &#x27;photo&#x27; : &#x27;video&#x27;;
+module.exports = { T, FPS, W, H, PARTS, ALL, wave, clock, flame, glow, palm, curtain, water, share, join, verdict };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 passing (node --test cinema.test.js), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test cinema.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">One evening, one movement.</h2><p>Pick a part. The rest of the picture stays still.</p><div class="demo"><div><p id="cb"></p><p id="co" aria-live="polite"></p><p><button type="button" id="cp">Play</button></p><svg id="cs" viewBox="0 0 1080 1350" role="img" aria-label="An evening scene with a brass lamp" style="width:100%;max-width:480px;display:block;border-radius:16px;background:#141a2c"></svg></div>
+<script>
+(function(){
+const T = 4, FPS = 25, W = 1080, H = 1350;
+const PARTS = {
+  flame: { name: 'the flames', box: [596, 560, 268, 330] },
+  palm: { name: 'the palm', box: [0, 150, 420, 420] },
+  curtain: { name: 'the curtain', box: [400, 420, 190, 480] },
+  water: { name: 'the water', box: [0, 1080, 1080, 270] },
+};
+const ALL = Object.keys(PARTS);
+function wave(t, parts) { return parts.reduce((s, [n, size, shift]) => s + size * Math.sin(2 * Math.PI * n * t / T + shift), 0); }
+const clock = (part, moving, t) => moving.includes(part) ? ((t % T) + T) % T : 0;
+const flame = (i, t) => ({ lean: wave(t, [[1, 5, i * 1.3], [3, 4, i * 2.1], [7, 2, i]]), tall: 1 + wave(t, [[2, 0.05, i * 1.7], [5, 0.06, i * 0.9], [9, 0.03, i * 2.3]]) });
+const glow = t => 1 + wave(t, [[2, 0.05, 0.4], [5, 0.04, 1.2]]);
+const palm = (i, t) => wave(t, [[1, 2.6, i * 0.5], [2, 1.1, i * 0.8]]);
+const curtain = (y, t) => wave(t, [[1, 10 * y, -y * 3.4], [2, 4 * y, -y * 5]]);
+const water = (i, t) => wave(t, [[1, 16, i * 1.1], [2, 7, i * 1.9]]);
+const share = moving => moving.reduce((s, p) => s + PARTS[p].box[2] * PARTS[p].box[3], 0) / (W * H);
+function join() {
+  let worst = 0; const see = f => { worst = Math.max(worst, Math.abs(f(T) - f(0))); };
+  for (let i = 0; i < 9; i++) { see(t => flame(i, t).lean); see(t => flame(i, t).tall); see(t => palm(i, t)); see(t => curtain(i / 8, t)); see(t => water(i, t)); }
+  see(glow); return worst;
+}
+const verdict = moving => moving.length === 1 ? 'cinemagraph' : moving.length === 0 ? 'photo' : 'video';
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let mv=["flame"],t=0,on=false,t0=0,raf=0;const N=x=>x.toFixed(1),CH=[["flame","Flames"],["palm","Palm"],["curtain","Curtain"],["water","Water"],["all","Everything"]];
+g("cb").innerHTML=CH.map(c=>'<button type="button" data-p="'+c[0]+'" style="margin:0 8px 8px 0">'+c[1]+"</button>").join("");
+function arch(x,w,y){return"M"+x+" 1080 V"+y+" C"+x+" "+(y-w*.42)+" "+(x+w*.24)+" "+(y-w*.52)+" "+(x+w/2)+" "+(y-w*.78)+" C"+(x+w*.76)+" "+(y-w*.52)+" "+(x+w)+" "+(y-w*.42)+" "+(x+w)+" "+y+" V1080Z"}
+const STILL=(()=>{let s='<defs><linearGradient id="ck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a33"/><stop offset=".7" stop-color="#3a3358"/><stop offset="1" stop-color="#7a4f55"/></linearGradient><linearGradient id="ci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3412"/><stop offset="1" stop-color="#c27a26"/></linearGradient><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8a5a14"/><stop offset=".4" stop-color="#f3cf7a"/><stop offset="1" stop-color="#8f5d16"/></linearGradient><radialGradient id="cl"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".75"/><stop offset="1" stop-color="#ffb13d" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1350" fill="url(#ck)"/><circle cx="900" cy="170" r="54" fill="#f6ecd2"/><circle cx="880" cy="156" r="50" fill="#1d2140"/>';for(let i=0;i<26;i++)s+='<circle cx="'+(i*173%1080)+'" cy="'+(30+i*67%240)+'" r="'+(1.4+i%3*.7)+'" fill="#f6ecd2" opacity=".7"/>';
+s+='<path d="M0 330 H1080 V1080 H0Z" fill="#e9dcc0"/><path d="M0 318 H1080 V346 H0Z M0 372 H1080 V380 H0Z" fill="#c8b083"/>';for(let i=0;i<27;i++)s+='<path d="M'+(i*40+20)+' 344 l9 12 l-9 12 l-9 -12Z" fill="#a8842f"/>';[[60,280],[400,280],[740,280]].forEach(a=>{s+='<path d="'+arch(a[0]-16,a[1]+32,650)+'" fill="#cdb78d"/><path d="'+arch(a[0],a[1],660)+'" fill="url(#ci)"/>'});
+s+='<path d="M0 1050 H1080 V1090 H0Z" fill="#b99f6c"/><path d="M0 1086 H1080 V1350 H0Z" fill="#1c2747"/>';[[20,36],[364,28],[704,28],[1030,36]].forEach(a=>{s+='<rect x="'+(a[0]-6)+'" y="650" width="'+(a[1]+12)+'" height="16" fill="#a8842f"/><rect x="'+(a[0]-6)+'" y="1030" width="'+(a[1]+12)+'" height="22" fill="#a8842f"/>'});return s})();
+const LAMP=(()=>{let s='<ellipse cx="730" cy="1082" rx="150" ry="16" fill="#000" opacity=".25"/><path d="M610 1078 C612 1040 668 1034 690 1020 H770 C792 1034 848 1040 850 1078Z" fill="url(#cg)"/><rect x="718" y="640" width="24" height="390" fill="url(#cg)"/>';[[1008,40],[960,28],[920,34],[790,30],[748,24]].forEach(a=>{s+='<ellipse cx="730" cy="'+a[0]+'" rx="'+a[1]+'" ry="11" fill="url(#cg)"/>'});s+='<path d="M604 868 C620 908 690 914 730 914 C770 914 840 908 856 868Z" fill="url(#cg)"/><ellipse cx="730" cy="868" rx="126" ry="17" fill="#6a4410"/><path d="M650 708 C660 738 700 744 730 744 C760 744 800 738 810 708Z" fill="url(#cg)"/><ellipse cx="730" cy="708" rx="80" ry="12" fill="#6a4410"/><path d="M730 566 C742 590 754 606 748 626 C744 640 738 646 738 660 H722 C722 646 716 640 712 626 C706 606 718 590 730 566Z" fill="url(#cg)"/><circle cx="730" cy="604" r="6" fill="#7a3b1d"/>';return s})();
+const WICK=[[672,706],[730,716],[788,706],[624,866],[676,878],[730,882],[784,878],[836,866]];
+function draw(){const c=p=>clock(p,mv,t),tf=c("flame"),tp=c("palm"),tc=c("curtain"),tw=c("water");let s=STILL;
+let L="",R="";for(let i=0;i<=8;i++){const y=i/8,x=568+curtain(y,tc)*1.0-y*18;R=" L"+N(x)+" "+N(520+y*510)+R}s+='<clipPath id="cc"><path d="'+arch(400,280,660)+'"/></clipPath><g clip-path="url(#cc)"><path d="M400 430 H568'+R.split(" L").filter(Boolean).reverse().map(p=>" L"+p).join("")+' L400 1040Z" fill="#8e2f3c"/>';for(let f=0;f<5;f++){let d="M"+(420+f*30)+" 440";for(let i=1;i<=8;i++){const y=i/8;d+=" L"+N(420+f*30+curtain(y,tc)*(.25+f*.17)-y*f*3)+" "+N(440+y*596)}s+='<path d="'+d+'" stroke="'+(f%2?"#a8404c":"#6f1f2c")+'" stroke-width="11" fill="none" stroke-linejoin="round"/>'}s+='<path d="M400 1022 H560 V1040 H400Z" fill="#d9a93f" opacity=".0"/></g>';
+s+='<path d="M-10 1090 C30 820 20 600 96 356" stroke="#4a3320" stroke-width="30" fill="none"/>';
+[-168,-140,-112,-84,-58,-30,-4,22,46].forEach((a,i)=>{const r=(a+palm(i,tp))*Math.PI/180,l=250+i%3*28,cx=96+Math.cos(r)*l*.55,cy=356+Math.sin(r)*l*.55-46,ex=96+Math.cos(r)*l,ey=356+Math.sin(r)*l*.72+42;s+='<path d="M96 356 Q'+N(cx)+" "+N(cy)+" "+N(ex)+" "+N(ey)+'" stroke="#1f4a36" stroke-width="8" fill="none" stroke-linecap="round"/>';for(let k=2;k<=9;k++){const u=k/9.5,v=1-u,px=v*v*96+2*v*u*cx+u*u*ex,py=v*v*356+2*v*u*cy+u*u*ey,q=66*(1-u*.55);s+='<path d="M'+N(px)+" "+N(py)+" q"+N(Math.cos(r)*q*.3-q*.16)+" "+N(q*.45)+" "+N(Math.cos(r)*q*.5)+" "+N(q)+" M"+N(px)+" "+N(py)+" q"+N(Math.cos(r)*q*.5)+" "+N(-q*.12)+" "+N(Math.cos(r)*q)+" "+N(q*.22)+'" stroke="'+(k%2?"#2f6a4b":"#285a41")+'" stroke-width="7" fill="none" stroke-linecap="round"/>'}});
+for(let i=0;i<12;i++){const y=1112+i*20,x=water(i,tw);s+='<rect x="'+N(730-(150-i*8)+x*(1+i*.12))+'" y="'+y+'" width="'+(300-i*16)+'" height="8" rx="4" fill="#ffc45c" opacity="'+(.62-i*.04).toFixed(2)+'"/><rect x="'+N(200-70+x*.9+i%4*40)+'" y="'+(y+9)+'" width="'+(150-i*6)+'" height="5" rx="2.5" fill="#f0dfb8" opacity=".28"/><rect x="'+N(480+x*-.8-i%3*30)+'" y="'+(y+4)+'" width="'+(120-i*4)+'" height="5" rx="2.5" fill="#d98a5c" opacity=".3"/>'}
+s+='<circle cx="730" cy="790" r="300" fill="url(#cl)"/>'+LAMP;WICK.forEach((w,i)=>{const f=flame(i,tf),h=i<3?54:62;s+='<g transform="translate('+w[0]+" "+w[1]+") rotate("+N(f.lean)+") scale(1 "+f.tall.toFixed(3)+')"><path d="M0 '+-h+" C9 "+-h*.62+" 14 "+-h*.42+" 13 "+-h*.22+" C12 -4 5 0 0 0 C-5 0 -12 -4 -13 "+-h*.22+" C-14 "+-h*.42+" -9 "+-h*.62+" 0 "+-h+'Z" fill="#ff9d2e"/><path d="M0 '+-h*.66+" C5 "+-h*.42+" 8 "+-h*.3+" 7 "+-h*.16+" C6 -4 3 -3 0 -3 C-3 -3 -6 -4 -7 "+-h*.16+" C-8 "+-h*.3+" -5 "+-h*.42+" 0 "+-h*.66+'Z" fill="#fff0b8"/></g>'});
+g("cs").innerHTML=s;g("cp").textContent=on?"Pause":"Play"}
+function say(){const v=verdict(mv),p=Math.round(share(mv)*100);g("co").innerHTML=v==="cinemagraph"?"Only "+PARTS[mv[0]].name+" can move, in about "+p+"% of the picture. "+ok("That is a cinemagraph, and the loop closes."):bad("Now four things move, so it is only a short video.");document.querySelectorAll("[data-p]").forEach(b=>{const s=b.dataset.p==="all"?mv.length>1:mv.length===1&&mv[0]===b.dataset.p;b.setAttribute("aria-pressed",s);b.style.outline=s?"3px solid #7a5312":"none"})}
+function step(z){if(!on)return;t=(z-t0)/1000;draw();raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=()=>{stop();on=true;t0=performance.now()-(t%T)*1000;raf=requestAnimationFrame(step)};
+g("cb").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;mv=b.dataset.p==="all"?ALL.slice():[b.dataset.p];say();go();draw()});g("cp").addEventListener("click",()=>{on?stop():go();draw()});say();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)go();draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor cum Designer · Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Two years, plainly</h3><p>I have 2 years using Photoshop and Illustrator, and 2 years covering both video editing and motion graphics.</p></div><div class="card"><h3>The tools in your post</h3><p>I work in Photoshop, Illustrator, After Effects and Premiere Pro.</p></div><div class="card"><h3>Many versions per ad</h3><p>I work at Yatri Media, a UGC and video editing agency where each ad gets 20 to 50 versions to test hooks and keep the winners.</p></div><div class="card"><h3>Mumbai, ready now</h3><p>I live in Mumbai and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one still to bring to life.</h2><p>Design and video, with your Mumbai team.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor cum Designer%20at%20Mindshift Interactive">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Mindshift_Interactive_Video_Editor_cum_Designer.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Mindshift Interactive. Colours and type follow <a href="https://mindshiftinteractive.com/" rel="noopener nofollow">Mindshift Interactive’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
