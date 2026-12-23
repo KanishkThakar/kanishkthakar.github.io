@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>It points at the wrong screen: a concept for HeyClicky</title><meta name="description" content="Ask a helper to point at a button, then plug in a second screen.">
+<meta property="og:title" content="It points at the wrong screen: a concept for HeyClicky"><meta property="og:description" content="Ask a helper to point at a button, then plug in a second screen."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#eef1f6;color:#1a1d26;font-family:Inter,system-ui,-apple-system,sans-serif}.note{background:#1a1d26;color:#fff}h1{font-weight:700;letter-spacing:-.035em}h1+p{color:#545b6b}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}.b{align-items:center;margin:0 0 11px}.b span{min-width:118px;color:#545b6b}button{border:1px solid #3a66c4;border-radius:99px;background:#fff;color:#2850a8}button[aria-pressed=true]{background:#2850a8;border-color:#2850a8;color:#fff}
+.d{background:#dfe4ee;border-radius:18px;padding:10px;margin:18px 0 14px}.d svg{display:block;width:100%;height:auto}.cur{transition:transform .55s cubic-bezier(.3,1.2,.5,1)}@media(prefers-reduced-motion:reduce){.cur{transition:none}}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.g{grid-template-columns:1fr}}.g section{background:#fff;border-radius:14px;padding:15px 18px;box-shadow:inset 0 0 0 1px #d5dbe7}.g h2{margin:0;font-size:16px;font-weight:600;color:#545b6b}.g h2 i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}.g p{margin:3px 0 0;font-size:21px;line-height:1.3;font-weight:700}.g p.bad{color:#b3261e}.g p.ok{color:#17663a}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://www.heyclicky.com/">HeyClicky</a>. The desk is drawn in this page. Nothing on your screen is read.</header>
+<main><h1>It works, until you plug in a second screen</h1><p>You ask a helper, “where’s the button?” The AI finds it in a shrunken screenshot. Then someone has to turn that into a spot on your desk.</p>
+<div class="b" role="group" aria-label="Point at" id="t"><span>Point at</span></div><div class="b" role="group" aria-label="Second screen" id="s"><span>Second screen</span></div>
+<div class="d"><svg id="v" role="img" aria-label="A laptop and a second screen"></svg></div>
+<div class="g" aria-live="polite"><section><h2><i style="background:#e0782f"></i>The quick way</h2><p id="a"></p></section><section><h2><i style="background:#2f6df0"></i>Knowing where each screen sits</h2><p id="z"></p></section></div></main>
+<script>(function(){
+
+function fit(s        , shot      ) { const k = Math.min(shot.w / s.w, shot.h / s.h); return { k, left: (shot.w - s.w * k) / 2, top: (shot.h - s.h * k) / 2 }; }
+function toDesk(p      , s        , shot      )              {
+  const { k, left, top } = fit(s, shot), x = (p.x + 0.5 - left) / k, y = (p.y + 0.5 - top) / k;  
+  if (x < 0 || y < 0 || x > s.w || y > s.h) return null;                                      
+  return { x: s.x + x, y: s.y + y };
+}
+function toShot(p      , s        , shot      )       { const { k, left, top } = fit(s, shot); return { x: Math.floor((p.x - s.x) * k + left), y: Math.floor((p.y - s.y) * k + top) }; }
+function quick(p      , s        , shot      )       { return { x: p.x * s.w / shot.w, y: p.y * s.h / shot.h }; }
+
+var lap={x:0,y:0,w:1512,h:982},shot={w:1280,h:800},T=[['Export, on the laptop',0,1310,60,'Export'],['Send, on the second screen',1,1180,900,'Send'],['Mute, on the second screen',1,430,260,'Mute']],SIDE=['On the right','On the left'],k=1,side=0,q=function(i){return document.getElementById(i)},G={t:[],s:[]};
+function mon(){return{x:side?-2560:1512,y:-300,w:2560,h:1440}}
+function pos(t){var s=t[1]?mon():lap;return{x:s.x+t[2],y:s.y+t[3],s:s}}
+function screen(s,name){return '<rect x="'+(s.x-14)+'" y="'+(s.y-14)+'" width="'+(s.w+28)+'" height="'+(s.h+28)+'" rx="44" fill="#262b38"/><rect x="'+s.x+'" y="'+s.y+'" width="'+s.w+'" height="'+s.h+'" rx="26" fill="'+(name==='Laptop'?'#cfe0ff':'#d9d3f5')+'"/><text x="'+(s.x+60)+'" y="'+(s.y+s.h-60)+'" font-size="92" font-family="system-ui" fill="#5a6278">'+name+'</text>'}
+function cursor(p,c,id){return '<g class="cur" id="'+id+'" style="transform:translate('+p.x+'px,'+p.y+'px)"><path d="M0 0l26 118 34-48 58-8z" fill="'+c+'" stroke="#fff" stroke-width="11" stroke-linejoin="round"/></g>'}
+function go(first){var t=T[k],p=pos(t),px=toShot(p,p.s,shot),a=quick(px,p.s,shot),z=toDesk(px,p.s,shot),m=mon(),x0=Math.min(0,m.x)-60,x1=Math.max(lap.w,m.x+m.w)+60;q('v').setAttribute('viewBox',x0+' -360 '+(x1-x0)+' 1560');
+var o=screen(lap,'Laptop')+screen(m,'Second screen');T.forEach(function(b,i){var c=pos(b),on=i===k;o+='<rect x="'+(c.x-150)+'" y="'+(c.y-48)+'" width="300" height="96" rx="26" fill="'+(on?'#1a1d26':'#fff')+'"/><text x="'+c.x+'" y="'+(c.y+24)+'" font-size="68" text-anchor="middle" font-family="system-ui" font-weight="600" fill="'+(on?'#fff':'#3b4254')+'">'+b[4]+'</text>'});
+q('v').innerHTML=o+cursor(a,'#e0782f','ca')+cursor(z,'#2f6df0','cz');var hit=function(r){return Math.abs(r.x-p.x)<=150&&Math.abs(r.y-p.y)<=48},say=function(id,r){var y=hit(r);q(id).textContent=y?'On the '+t[4]+' button.':(t[1]&&r.x>=0&&r.x<=lap.w&&r.y>=0&&r.y<=lap.h?'On the laptop, not on '+t[4]+'.':'Nowhere near '+t[4]+'.');q(id).className=y?'ok':'bad'};say('a',a);say('z',z);
+G.t.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===k))});G.s.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===side))})}
+function add(id,L,set){L.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x;b.addEventListener('click',function(){set(i);go()});q(id).appendChild(b);G[id].push(b)})}
+add('t',T.map(function(x){return x[0]}),function(i){k=i});add('s',SIDE,function(i){side=i});go()})();</script></body></html>
