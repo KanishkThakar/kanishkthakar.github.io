@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two waiters, one table, no internet · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The internet came back. Who pays for the juice? The fix, and a working demo for the Frontend Developer (React &amp; Next.js) role at Nymbl. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The internet came back. Who pays for the juice?">
+<meta property="og:description" content="The internet came back. Who pays for the juice? The fix, and a working demo for the Frontend Developer (React &amp; Next.js) role at Nymbl. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#faf6f3;--text:#1d1512;--muted:#5d4d47;--line:#e2d5ce;--primary:#c92000;--onPrimary:#ffffff;--accent:#c92000;--radius:16px;--display:'Figtree';--body:'Figtree';--mono:'IBM Plex Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/nymbl/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/nymbl/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Two waiters, one table, no internet · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The internet came back. Who pays for the juice? The fix, and a working demo for the Frontend Developer (React &amp; Next.js) role at Nymbl. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Nymbl. <a href="https://www.benymbl.co/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Nymbl</span><span>Frontend Developer (React &amp; Next.js) · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Be it any business, run all orders through a single, easy to use point of sale”<cite>— <a href="https://www.benymbl.co/" rel="noopener nofollow" target="_blank">benymbl.co, read 23 Dec 2026</a></cite></blockquote>
+<h1>The internet came back. Who pays for the juice?</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Nymbl. Two tills go offline, and both keep adding to the same table. If each till sends its whole table when it reconnects, the second one wipes out the first. This demo sends the changes instead, such as “one more juice”, so nothing is lost. Your offline POS may already work this way.</p>
+<div class="btns"><a class="btn" href="#demo">Take some orders</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · When the last till wins, 9,678 of 10,000 bills came out wrong</div><div>In each made-up table, both tills changed the order while offline. On average, AED 25.69 per table was never billed.</div><a href="https://kanishkthakar.github.io/for/nymbl/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/nymbl/</a></li><li><div class="meta">23 Dec 2026 · Keeping every change made both tills agree every time</div><div>205 tables were marked for a person, because the same plate had been taken off on both tills.</div><a href="https://kanishkthakar.github.io/for/nymbl/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/nymbl/</a></li><li><div class="meta">23 Dec 2026 · “Hybrid POS (Offline)” opens nothing on benymbl.co</div><div>The item is in the Products menu, but its link has no page behind it.</div><a href="https://www.benymbl.co/" rel="noopener nofollow" target="_blank">https://www.benymbl.co/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else was seen on the site.</h2><p>Eight public pages were read and 20 links were opened. No form was filled in for this check.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Search engines</td><td>robots.txt points Google to “stimap.xml”, which doesn’t exist. The real sitemap.xml works</td><td>Correct the spelling in robots.txt</td></tr><tr><td>Heavy pictures</td><td>Three food pictures on the home page weigh 5.1 MB together</td><td>Save them as WebP. SVG doesn’t suit photos</td></tr><tr><td>Page titles</td><td>Four pages share the same title</td><td>Give each page its own</td></tr><tr><td>Screen readers</td><td>The pages don’t say which language they’re in</td><td>Add lang=&quot;en&quot; to the page</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">table.ts: send the change, not the table.</h2><p>Each till numbers its own changes. When tills meet, they swap the ones they’re missing, in any order, as many times as they like. Repeats are ignored, so the bill can’t double.</p><p>If two tills take off the same plate, it can’t know whether that was one plate or two, so it asks. A real POS would also need payments, split bills and kitchen tickets, which are harder to undo.</p>
+<pre><code>// Two tills change the same table while offline. Keep what each person did, not only how the table looked at the end.
+export type Change = { id: string; till: string; n: number; item: string; by: number };
+export type Line = { item: string; qty: number; check: boolean };
+
+/** One till. It works alone, and catches up when it can. */
+export class Till {
+  private log = new Map&lt;string, Change&gt;();
+  private next = 1;
+  readonly name: string;
+  constructor(name: string, saved: Change[] = []) {
+    this.name = name;
+    this.merge(saved);
+  }
+
+  /** +1 adds a plate, -1 takes one off. */
+  change(item: string, by: number): Change {
+    // If a plate was taken off twice, the count is below zero. A new plate must still be billed.
+    const owed = this.changes().reduce((s, c) =&gt; s + (c.item === item ? c.by : 0), 0);
+    if (by &gt; 0 &amp;&amp; owed &lt; 0) by -= owed;
+    const c: Change = { id: this.name + &#x27;-&#x27; + this.next, till: this.name, n: this.next++, item, by };
+    this.log.set(c.id, c);
+    return c;
+  }
+
+  /** Safe to repeat, and the order doesn&#x27;t matter: a change that is already known is ignored. */
+  merge(changes: Change[]): void {
+    for (const c of changes) {
+      if (!this.log.has(c.id)) this.log.set(c.id, c);
+      if (c.till === this.name) this.next = Math.max(this.next, c.n + 1);
+    }
+  }
+
+  changes(): Change[] {
+    return [...this.log.values()].sort((a, b) =&gt; (a.id &lt; b.id ? -1 : 1));
+  }
+
+  /** Everyone who has the same changes sees the same bill. A line is marked when more was taken off than put on. */
+  bill(): Line[] {
+    const sum = new Map&lt;string, number&gt;();
+    for (const c of this.changes()) sum.set(c.item, (sum.get(c.item) ?? 0) + c.by);
+    return [...sum].map(([item, q]) =&gt; ({ item, qty: Math.max(0, q), check: q &lt; 0 })).filter(l =&gt; l.qty || l.check).sort((a, b) =&gt; (a.item &lt; b.item ? -1 : 1));
+  }
+}
+
+export function sync(...tills: Till[]): void {
+  const all = tills.flatMap(t =&gt; t.changes());
+  for (const t of tills) t.merge(all);
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test table.test.ts; node compare.ts 2612
+✔ both offline orders survive
+✔ syncing twice, or in another order, changes nothing
+✔ the same plate removed on two tills is marked for a person
+✔ a plate added after a double removal is still billed
+✔ a till that restarts never reuses a number
+✔ a table that ends up empty has no lines
+✔ 2,000 random tables: every till agrees, whatever the order of syncing
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+the last till to save wins: 9678 of 10000 bills wrong, AED 25.69 missing per table on average
+keep every change: both tills agree on all 10000, 205 marked for a person because the same plate was taken off twice</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>curl -s https://www.benymbl.co/robots.txt | grep Sitemap
+# Sitemap: https://www.benymbl.co/stimap.xml</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Add and remove plates on each till, then reconnect.</p><div class="demo"><div id="ny"><style>#ny button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#ny iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:10px;background:#fff}#nyO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="nyA" aria-pressed="false">Section today</button> <button type="button" id="nyB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="nyO" hidden><div><p>On 23 Dec 2026, <a href="https://www.benymbl.co/">benymbl.co</a> listed “Hybrid POS (Offline)” in its Products menu, but clicking it didn’t open a page. The product itself wasn’t tested.</p></div></div>
+<div id="nyN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="nyT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('nyO').hidden=n;q('nyN').hidden=!n;q('nyA').setAttribute('aria-pressed',!n);q('nyB').setAttribute('aria-pressed',n);q('nyT').textContent=n?"Demo: what a visitor could try there.":"Today: the menu item opens nothing."}q('nyA').addEventListener('click',function(){show(false)});q('nyB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Frontend Developer (React &amp; Next.js) · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai. I’ve worked with React, Next.js and React Native on client projects.</p><div class="cards"><div class="card"><h3>Web and mobile for clients</h3><p>At Taiuo Tech I built with FastAPI, React, Next.js and Expo for clients in the US.</p></div><div class="card"><h3>Many rules, one screen</h3><p>My NMIMS Exam Timetable Generator turns exam rules into a timetable, with OR-Tools and a React front end.</p></div><div class="card"><h3>I know the business side</h3><p>As CFO of a small startup, I care whether the bill adds up.</p></div><div class="card"><h3>What I would be learning</h3><p>Redux Toolkit, Apollo Client and how your team ships to live tills.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to talk about offline mode?</h2><p>I can start immediately and move to Kochi.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frontend Developer (React &amp; Next.js)%20at%20Nymbl">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Nymbl_Frontend_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Nymbl. Colours and type follow <a href="https://www.benymbl.co/" rel="noopener nofollow">Nymbl’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Two waiters, one table, no internet: a concept for Nymbl</title><meta name="description" content="Take orders on two tills while offline, reconnect, and see what happens to the bill.">
+<meta property="og:title" content="Two waiters, one table, no internet: a concept for Nymbl"><meta property="og:description" content="Take orders on two tills while offline, reconnect, and see what happens to the bill."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#faf6f3;color:#1d1512;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#1d1512;color:#fff}h1{font-weight:800;letter-spacing:-.025em}h1+p{color:#5d4d47}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #1d1512;border-radius:12px;background:#fff;color:#1d1512}
+#net{width:100%;background:#c92000;border-color:#c92000;color:#fff;font-weight:700;font-size:19px;padding:14px;margin:0 0 14px}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.t{background:#fff;border:1px solid #e2d5ce;border-radius:18px;padding:15px}.t h2{font-size:18px;margin:0 0 2px}.t .z{font-size:15px;color:#5d4d47;margin:0 0 11px}.off .t{border-style:dashed;border-color:#c92000}.off .z{color:#a81b00;font-weight:600}
+.t button{display:block;width:100%;padding:10px 6px;margin-top:7px;font-size:16px;border-color:#cbbab1}ul{list-style:none;margin:0;padding:0;min-height:7.2em}li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 0;font-size:16px}li button{display:inline-block;width:auto;min-width:36px;min-height:36px;padding:2px 8px;margin:0}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.r section{border-top:3px solid #1d1512;padding-top:9px}.r h2{font-size:16px;margin:0;font-weight:600}.r b{display:block;font-size:clamp(28px,7vw,38px);line-height:1.15;font-variant-numeric:tabular-nums}.r p{margin:3px 0 0;font-size:16px;color:#5d4d47}.r .bad{border-color:#c92000}.r .bad p{color:#a81b00;font-weight:600}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Nymbl. Their real site is <a href="https://www.benymbl.co/">benymbl.co</a>. The menu and prices are made up.</header>
+<main><h1>Two waiters, one table, no internet</h1><p>Both tills keep taking orders for table 7. Then the connection comes back.</p>
+<button type="button" id="net"></button><div id="w"><div class="g"><section class="t" aria-label="Till A"><h2>Till A</h2><p class="z" id="zA"></p><ul id="lA"></ul><button type="button" data-t="A" data-i="Biryani">Add biryani</button><button type="button" data-t="A" data-i="Juice">Add juice</button></section><section class="t" aria-label="Till B"><h2>Till B</h2><p class="z" id="zB"></p><ul id="lB"></ul><button type="button" data-t="B" data-i="Biryani">Add biryani</button><button type="button" data-t="B" data-i="Juice">Add juice</button></section></div></div>
+<div class="r" aria-live="polite"><section id="s1"><h2>If the last till to save wins</h2><b id="b1"></b><p id="p1"></p></section><section><h2>If every change is kept</h2><b id="b2"></b><p id="p2"></p></section></div></main>
+<script>(function(){
+
+/** One till. It works alone, and catches up when it can. */
+class Till {
+          log = new Map                ();
+          next = 1;
+           name        ;
+  constructor(name        , saved           = []) {
+    this.name = name;
+    this.merge(saved);
+  }
+  /** +1 adds a plate, -1 takes one off. */
+  change(item        , by        )         {
+    const owed = this.changes().reduce((s, c) => s + (c.item === item ? c.by : 0), 0);
+    if (by > 0 && owed < 0) by -= owed;
+    const c         = { id: this.name + '-' + this.next, till: this.name, n: this.next++, item, by };
+    this.log.set(c.id, c);
+    return c;
+  }
+  /** Safe to repeat, and the order doesn't matter: a change that is already known is ignored. */
+  merge(changes          )       {
+    for (const c of changes) {
+      if (!this.log.has(c.id)) this.log.set(c.id, c);
+      if (c.till === this.name) this.next = Math.max(this.next, c.n + 1);
+    }
+  }
+  changes()           {
+    return [...this.log.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
+  }
+  /** Everyone who has the same changes sees the same bill. A line is marked when more was taken off than put on. */
+  bill()         {
+    const sum = new Map                ();
+    for (const c of this.changes()) sum.set(c.item, (sum.get(c.item) ?? 0) + c.by);
+    return [...sum].map(([item, q]) => ({ item, qty: Math.max(0, q), check: q < 0 })).filter(l => l.qty || l.check).sort((a, b) => (a.item < b.item ? -1 : 1));
+  }
+}
+function sync(...tills        )       {
+  const all = tills.flatMap(t => t.changes());
+  for (const t of tills) t.merge(all);
+}
+
+var P={Biryani:32,Juice:14,Tea:5},g=function(i){return document.getElementById(i)},A=new Till('A'),B=new Till('B'),T={A:A,B:B},online=false,snap=null,last='B';
+A.change('Biryani',1);A.change('Tea',2);sync(A,B);A.change('Juice',1);B.change('Biryani',2);
+function sum(l){return l.reduce(function(s,x){return s+P[x.item]*x.qty},0)}
+function act(k,i,by){T[k].change(i,by);last=k;if(online){sync(A,B);snap=null}draw()}
+function list(k){var u=g('l'+k);u.textContent='';T[k].bill().forEach(function(x){var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=x.qty+' × '+x.item+(x.check?' (check)':'');b.type='button';b.textContent='−';b.setAttribute('aria-label','Take off one '+x.item);b.disabled=!x.qty;b.addEventListener('click',function(){act(k,x.item,-1)});li.appendChild(s);li.appendChild(b);u.appendChild(li)})}
+function draw(){list('A');list('B');g('w').className=online?'':'off';g('zA').textContent=g('zB').textContent=online?'Connected':'Offline';g('net').textContent=online?'Lose the internet again':'Reconnect the tills';
+var both=new Till('x');both.merge(A.changes().concat(B.changes()));var right=sum(both.bill()),win=online?(snap===null?right:snap):sum(T[last].bill()),gap=right-win;g('b2').textContent='AED '+right;g('b1').textContent='AED '+win;g('s1').className=gap?'bad':'';
+g('p1').textContent=gap>0?'AED '+gap+' was served and never billed.':gap<0?'The guest pays AED '+(-gap)+' too much.':'Right this time.';g('p2').textContent=both.bill().some(function(x){return x.check})?'The same plate was taken off twice. Ask the waiters.':online?'Both tills show the same bill.':'Ready to add up when they reconnect.'}
+g('net').addEventListener('click',function(){if(!online){snap=sum(T[last].bill());sync(A,B);online=true}else{online=false;snap=null}draw()});
+[].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.addEventListener('click',function(){act(b.dataset.t,b.dataset.i,1)})});draw()})();</script></body></html>
