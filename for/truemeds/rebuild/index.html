@@ -16,6 +16,7 @@
 /** Resolves when the shop's reply arrives. Throws if the request or the reply is lost. */
 class Outbox {
           busy                       = null;
+          again = false;
           store       ;
           send      ;
   constructor(store       , send      ) {
@@ -37,8 +38,12 @@ class Outbox {
   }
   /** Call when the app opens or the signal returns. Only one run at a time. */
   flush()                {
-    this.busy ??= this.run().finally(() => { this.busy = null; });
+    this.again = true;
+    this.busy ??= this.loop().finally(() => { this.busy = null; if (this.again) return this.flush(); });
     return this.busy;
+  }
+          async loop()                {
+    while (this.again) { this.again = false; await this.run(); }
   }
           async run()                {
     for (let next = this.waiting()[0]; next; next = this.waiting()[0]) {

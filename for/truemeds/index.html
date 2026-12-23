@@ -81,6 +81,7 @@ export type Send = (order: Order) =&gt; Promise&lt;void&gt;;
 
 export class Outbox {
   private busy: Promise&lt;void&gt; | null = null;
+  private again = false;
   private store: Store;
   private send: Send;
   constructor(store: Store, send: Send) {
@@ -105,8 +106,13 @@ export class Outbox {
 
   /** Call when the app opens or the signal returns. Only one run at a time. */
   flush(): Promise&lt;void&gt; {
-    this.busy ??= this.run().finally(() =&gt; { this.busy = null; });
+    this.again = true; // An order added just as a run ends would otherwise wait for the next flush.
+    this.busy ??= this.loop().finally(() =&gt; { this.busy = null; if (this.again) return this.flush(); });
     return this.busy;
+  }
+
+  private async loop(): Promise&lt;void&gt; {
+    while (this.again) { this.again = false; await this.run(); }
   }
 
   private async run(): Promise&lt;void&gt; {
@@ -135,9 +141,10 @@ export class Shop {
 ✔ orders leave in the order they were placed
 ✔ an order added during sending is sent too
 ✔ buying the same thing again is a new order
+✔ an order added just as the last run ends is not left waiting
 ✔ damaged storage does not crash the app
-ℹ tests 7
-ℹ pass 7
+ℹ tests 8
+ℹ pass 8
 ℹ fail 0
 retry without an order number: 1445 of 10000 orders packed more than once, 0 never arrived
 with one: 11760 requests arrived, 10000 orders packed, each once. 4 still saved on the phone to try again</code></pre>
