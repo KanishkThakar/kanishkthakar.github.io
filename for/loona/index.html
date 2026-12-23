@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutting to 128 BPM without drifting, 10 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The first cut hits. The thirtieth is late. The fix, and a working demo for the Video Editor role at Loona. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The first cut hits. The thirtieth is late.">
+<meta property="og:description" content="The first cut hits. The thirtieth is late. The fix, and a working demo for the Video Editor role at Loona. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f7f3;--text:#0d1a14;--muted:#5a5a60;--line:#cfe3d8;--primary:#0f6b45;--onPrimary:#ffffff;--accent:#1fae72;--radius:8px;--display:'Instrument Serif';--body:'Instrument Sans';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/loona/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/loona/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cutting to 128 BPM without drifting, 10 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The first cut hits. The thirtieth is late. The fix, and a working demo for the Video Editor role at Loona. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Loona. <a href="https://www.loona.in/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Loona</span><span>Video Editor · Juhu, Mumbai, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“made to the beat”<cite>— <a href="https://careers.loona.in/video-editor" rel="noopener nofollow" target="_blank">Loona, Video Editor post, read 23 Dec 2026</a></cite></blockquote>
+<h1>The first cut hits. The thirtieth is late.</h1>
+<p class="lede">Your careers page says reels here are &quot;made to the beat&quot;. There is a trap in that. At 128 BPM and 25 frames a second, a beat lasts 11.72 frames, and there is no such thing as 0.72 of a frame. This is a demo made for this application with AI coding tools. Turn the sound on and hear what happens.</p>
+<div class="btns"><a class="btn" href="#demo">Hear the drift</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Your careers page</div><div>&quot;Reels, brand films and campaign videos, made to the beat.&quot;</div><a href="https://careers.loona.in/" rel="noopener nofollow" target="_blank">https://careers.loona.in/</a></li><li><div class="meta">23 Dec 2026 · The job page</div><div>You ask for &quot;strong pacing, rhythm and editing to music&quot;, and one day may be &quot;a 15-second trend reel&quot;. At 128 BPM, 32 beats are exactly 15 seconds.</div><a href="https://careers.loona.in/video-editor" rel="noopener nofollow" target="_blank">https://careers.loona.in/video-editor</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Do not paste the clip. Find the beat.</h2><p>The lazy way is to trim one clip to 12 frames and paste it 32 times. The first cuts feel fine. By the last one, the picture is almost 9 frames behind the music. Nobody can say what is wrong, but the reel has gone soft.</p><p>The fix costs nothing. Place each cut from the start of the song, not from the cut before it. Then no cut is ever more than half a frame away, however long the edit is.</p><div class="tablewrap"><table><thead><tr><th scope="col">Tempo</th><th scope="col">One beat</th><th scope="col">Last pasted cut</th></tr></thead><tbody><tr><td>100 BPM</td><td>15 frames</td><td>On the beat</td></tr><tr><td>112 BPM</td><td>13.39 frames</td><td>12.2 frames early</td></tr><tr><td>128 BPM</td><td>11.72 frames</td><td>8.7 frames late</td></tr><tr><td>140 BPM</td><td>10.71 frames</td><td>8.9 frames late</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">beatdrift.js: pasted(), snapped() and drift().</h2><p>pasted() repeats one rounded clip. snapped() finds each beat first, and then rounds. drift() counts the frames between the two, so &quot;it feels off&quot; becomes a number.</p><p>The beat is a simple sound made in your browser, and the shots are drawings. In a real edit, some cuts should miss the beat on purpose. The point is to choose which ones.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Cutting to music. A beat is almost never a whole number of frames, and that is where cuts start to drift.
+const FPS = 25, BEATS_TOTAL = 32;
+const TEMPOS = [100, 112, 128, 140];
+const beatFrames = bpm =&gt; 60 / bpm * FPS;
+const beatTime = (n, bpm) =&gt; n * 60 / bpm;
+const length = bpm =&gt; beatTime(BEATS_TOTAL, bpm);
+// The lazy way: round one beat to whole frames, then paste that clip again and again.
+const pasted = (n, bpm) =&gt; n * Math.round(beatFrames(bpm)) / FPS;
+// The right way: find each beat in the music, then round that one cut.
+const snapped = (n, bpm) =&gt; Math.round(beatTime(n, bpm) * FPS) / FPS;
+const cutTime = (n, bpm, mode) =&gt; mode === &#x27;pasted&#x27; ? pasted(n, bpm) : snapped(n, bpm);
+// How many frames a cut is away from its beat. Plus is late, minus is early.
+const drift = (n, bpm, mode) =&gt; (cutTime(n, bpm, mode) - beatTime(n, bpm)) * FPS;
+const worst = (bpm, mode) =&gt; Array.from({ length: BEATS_TOTAL }, (_, n) =&gt; Math.abs(drift(n, bpm, mode))).reduce((a, b) =&gt; Math.max(a, b), 0);
+// Which shot is on screen now.
+function shot(t, bpm, mode) { let n = 0; while (n + 1 &lt; BEATS_TOTAL &amp;&amp; cutTime(n + 1, bpm, mode) &lt;= t + 1e-9) n++; return n; }
+const felt = f =&gt; Math.abs(f) &lt;= 1 ? &#x27;on the beat&#x27; : Math.abs(f) &lt;= 2.5 ? &#x27;a little loose&#x27; : &#x27;off the beat&#x27;;
+module.exports = { FPS, BEATS_TOTAL, TEMPOS, beatFrames, beatTime, length, pasted, snapped, cutTime, drift, worst, shot, felt };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">10 passing (node --test beatdrift.test.js), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test beatdrift.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Same shots, same song.</h2><p>Press Play with the sound on. Then switch between the two ways of cutting.</p><div class="demo"><div><p id="zb"></p><p><label>Tempo <select id="zt" style="font:inherit;padding:6px"><option value="100">100 BPM</option><option value="112">112 BPM</option><option value="128" selected>128 BPM</option><option value="140">140 BPM</option></select></label> <button type="button" id="zp">Play</button> <button type="button" id="zs" aria-pressed="true">Sound on</button></p><p id="zo" aria-live="polite"></p><svg id="zv" viewBox="0 0 720 1280" role="img" aria-label="Preview of the reel" style="width:100%;max-width:330px;display:block;border-radius:18px;background:#0d1a14"></svg><p><label>Moment <input id="zm" type="range" min="0" max="1000" value="930" style="width:100%;max-width:720px"></label></p><svg id="zl" viewBox="0 0 1000 170" role="img" aria-label="Beats and cuts on a timeline" style="width:100%;max-width:860px;display:block;border-radius:12px;background:#0d1a14"></svg></div>
+<script>
+(function(){
+const FPS = 25, BEATS_TOTAL = 32;
+const TEMPOS = [100, 112, 128, 140];
+const beatFrames = bpm => 60 / bpm * FPS;
+const beatTime = (n, bpm) => n * 60 / bpm;
+const length = bpm => beatTime(BEATS_TOTAL, bpm);
+const pasted = (n, bpm) => n * Math.round(beatFrames(bpm)) / FPS;
+const snapped = (n, bpm) => Math.round(beatTime(n, bpm) * FPS) / FPS;
+const cutTime = (n, bpm, mode) => mode === 'pasted' ? pasted(n, bpm) : snapped(n, bpm);
+const drift = (n, bpm, mode) => (cutTime(n, bpm, mode) - beatTime(n, bpm)) * FPS;
+const worst = (bpm, mode) => Array.from({ length: BEATS_TOTAL }, (_, n) => Math.abs(drift(n, bpm, mode))).reduce((a, b) => Math.max(a, b), 0);
+function shot(t, bpm, mode) { let n = 0; while (n + 1 < BEATS_TOTAL && cutTime(n + 1, bpm, mode) <= t + 1e-9) n++; return n; }
+const felt = f => Math.abs(f) <= 1 ? 'on the beat' : Math.abs(f) <= 2.5 ? 'a little loose' : 'off the beat';
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let mode="pasted",bpm=128,t=0,on=false,t0=0,raf=0,snd=true,ac=null,nodes=[];const cl=x=>Math.min(1,Math.max(0,x)),L=()=>length(bpm);
+g("zb").innerHTML=[["pasted","Paste the clip"],["snapped","Find each beat"]].map(b=>'<button type="button" data-m="'+b[0]+'" style="margin:0 8px 8px 0">'+b[1]+"</button>").join("");
+const BG=[["#0f3d2b","#1fae72"],["#e9dfcf","#b48a4a"],["#7a1f2b","#f0c9b4"],["#101418","#d7e36b"],["#d9b7a5","#5b2333"],["#1d2a52","#9fc4ff"],["#f3efe6","#0f6b45"],["#3a1d4d","#ffb84a"]];
+const SH=[c=>'<circle cy="70" r="150" fill="none" stroke="'+c+'" stroke-width="34"/><path d="M-78 -130 L-44 -196 H44 L78 -130 L0 -40Z" fill="#fff"/><path d="M-78 -130 H78 M-44 -196 L-26 -130 L0 -40 L26 -130 L44 -196" stroke="'+c+'" stroke-width="6" fill="none"/>',
+c=>[0,1,2,3,4].map(i=>'<path d="M'+(-300+i*120)+" -420 C"+(-190+i*120)+" -200 "+(-380+i*120)+" 60 "+(-250+i*120)+" 420 L"+(-150+i*120)+" 420 C"+(-280+i*120)+" 60 "+(-90+i*120)+" -200 "+(-200+i*120)+' -420Z" fill="'+c+'" opacity="'+(.35+i*.13)+'"/>').join(""),
+c=>'<path d="M-118 -60 C-124 -250 124 -250 118 -60 C116 90 60 170 0 172 C-60 170 -116 90 -118 -60Z" fill="'+c+'"/><path d="M-132 -70 H-10 V-14 C-12 24 -122 24 -132 -14Z M10 -70 H132 V-14 C122 24 12 24 10 -14Z M-12 -58 H12 V-44 H-12Z" fill="#141014"/><path d="M-40 98 Q0 124 40 98" stroke="#7a1f2b" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-130 -60 C-160 -300 160 -300 130 -60 C110 -170 40 -190 0 -186 C-60 -184 -110 -160 -130 -60Z" fill="#241016"/>',
+c=>'<path d="M-170 -40 H170 L200 230 H-200Z" fill="'+c+'"/><path d="M-90 -40 C-90 -190 90 -190 90 -40" stroke="'+c+'" stroke-width="24" fill="none"/><rect x="-34" y="70" width="68" height="44" rx="10" fill="#101418"/>',
+c=>'<path d="M0 -240 V-70" stroke="'+c+'" stroke-width="7"/><circle cy="-50" r="26" fill="'+c+'"/><path d="M0 -24 C70 60 86 110 86 150 a86 86 0 0 1 -172 0 C-86 110 -70 60 0 -24Z" fill="'+c+'"/><path d="M-36 130 a40 40 0 0 0 26 50" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".6"/>',
+c=>'<rect x="-120" y="-90" width="240" height="300" rx="26" fill="'+c+'" opacity=".85"/><rect x="-120" y="40" width="240" height="170" rx="26" fill="#fff" opacity=".35"/><rect x="-44" y="-200" width="88" height="112" rx="10" fill="#fff"/><rect x="-60" y="60" width="120" height="70" fill="#1d2a52" opacity=".8"/>',
+c=>'<path d="M-230 150 C-190 40 -60 60 10 -80 L70 -40 C70 60 190 80 236 104 V160 H-230Z" fill="'+c+'"/><path d="M-230 150 H236 V186 H-230Z" fill="#0d1a14"/><path d="M-10 -40 l50 34 M-40 0 l48 32 M-76 30 l40 34" stroke="#fff" stroke-width="10" stroke-linecap="round"/>',
+c=>'<circle r="170" fill="none" stroke="'+c+'" stroke-width="16"/>'+Array.from({length:14},(_,i)=>'<circle cy="-170" r="22" fill="'+(i%2?"#fff":c)+'" transform="rotate('+(i*360/14).toFixed(1)+')"/>').join("")];
+function hush(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[]}
+function music(from){hush();if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const z=ac.currentTime+.05;for(let n=0;n<BEATS_TOTAL;n++){const at=beatTime(n,bpm)-from;if(at<-.01)continue;const o=ac.createOscillator(),v=ac.createGain(),w=z+Math.max(0,at);o.frequency.setValueAtTime(n%4?120:170,w);o.frequency.exponentialRampToValueAtTime(45,w+.12);v.gain.setValueAtTime(n%4?.4:.65,w);v.gain.exponentialRampToValueAtTime(.001,w+.18);o.connect(v).connect(ac.destination);o.start(w);o.stop(w+.2);nodes.push(o)}}catch(e){}}
+function draw(){const n=shot(t,bpm,mode),b=Math.min(BEATS_TOTAL-1,Math.floor(t/beatTime(1,bpm)+1e-6)),c=BG[n%8],age=t-cutTime(n,bpm,mode),z=1+.16*Math.exp(-age*9),d=drift(n,bpm,mode),puls=Math.exp(-(t-beatTime(b,bpm))*10);let s='<rect width="720" height="1280" fill="'+c[0]+'"/><g transform="translate(360 640) scale('+(z*1.25).toFixed(3)+") rotate("+((n%2?-1:1)*age*5).toFixed(2)+')">'+SH[n%8](c[1])+"</g>";
+s+='<rect x="24" y="24" width="672" height="1232" rx="40" fill="none" stroke="#fff" stroke-width="'+(4+puls*22).toFixed(1)+'" opacity="'+(.2+puls*.8).toFixed(2)+'"/><rect x="60" y="1112" width="600" height="96" rx="48" fill="#0d1a14" opacity=".82"/><text x="360" y="1174" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="38" font-weight="600" fill="#fff">Cut '+(n+1)+": "+(Math.abs(d)<.05?"on the beat":Math.abs(d).toFixed(1)+" frames "+(d>0?"late":"early"))+"</text>";g("zv").innerHTML=s;
+const X=v=>30+v/L()*940;let q='<text x="30" y="26" font-family="Instrument Sans,sans-serif" font-size="16" fill="#bfe3d1">The beat</text><text x="30" y="156" font-family="Instrument Sans,sans-serif" font-size="16" fill="#ffd38a">Your cuts</text>';for(let i=0;i<BEATS_TOTAL;i++){const f=Math.abs(drift(i,bpm,mode)),x=X(beatTime(i,bpm)),y=X(cutTime(i,bpm,mode)),k=f<=1?"#1fae72":f<=2.5?"#ffb84a":"#ff5a4c";q+='<path d="M'+x.toFixed(1)+" 36 V74"+'" stroke="#bfe3d1" stroke-width="'+(i%4?3:6)+'"/><path d="M'+x.toFixed(1)+" 74 L"+y.toFixed(1)+" 100"+'" stroke="'+k+'" stroke-width="2"/><path d="M'+y.toFixed(1)+" 100 V138"+'" stroke="'+k+'" stroke-width="5"/>'}q+='<path d="M'+X(t).toFixed(1)+' 30 V142" stroke="#fff" stroke-width="2.5"/>';g("zl").innerHTML=q;g("zp").textContent=on?"Pause":"Play";if(on)g("zm").value=t/L()*1000}
+function say(){const w=drift(BEATS_TOTAL-1,bpm,mode),f=felt(w);g("zo").innerHTML="At "+bpm+" BPM, one beat is "+(+beatFrames(bpm).toFixed(2))+" frames. "+(f==="on the beat"?ok("The last cut is on the beat."):bad("The last cut is "+Math.abs(w).toFixed(1)+" frames "+(w>0?"late.":"early.")));document.querySelectorAll("[data-m]").forEach(b=>{const x=b.dataset.m===mode;b.setAttribute("aria-pressed",x);b.style.outline=x?"3px solid #0f6b45":"none"})}
+const stop=()=>{on=false;cancelAnimationFrame(raf);hush()};function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=L()){t=L()-.001;stop()}draw();if(on)raf=requestAnimationFrame(step)}function go(x){stop();t=x;on=true;t0=performance.now()-x*1000;music(x);raf=requestAnimationFrame(step)}
+g("zb").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;say();draw()});g("zt").addEventListener("change",()=>{const k=t/L();bpm=+g("zt").value;t=Math.min(k*L(),L()-.001);say();if(on)go(t);draw()});g("zs").addEventListener("click",()=>{snd=!snd;g("zs").textContent=snd?"Sound on":"Sound off";g("zs").setAttribute("aria-pressed",snd);if(on)snd?music(t):hush()});g("zm").addEventListener("input",()=>{stop();t=+g("zm").value/1000*(L()-.001);draw()});g("zp").addEventListener("click",()=>{if(on)stop();else go(t>=L()-.9*0-.05||t>L()*.92?0:t);draw()});t=.93*L();say();draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor · Juhu, Mumbai, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Two years, plainly</h3><p>I have 2 years of experience, covering both video editing and motion graphics.</p></div><div class="card"><h3>Your three tools</h3><p>I work in Premiere Pro, After Effects and DaVinci Resolve.</p></div><div class="card"><h3>Many versions per ad</h3><p>I work at Yatri Media, a UGC and video editing agency where each ad gets 20 to 50 versions to test hooks and keep the winners.</p></div><div class="card"><h3>Juhu, with my own laptop</h3><p>I live in Mumbai and can start immediately. I edit on a MacBook Pro that handles 4K.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one song and some footage.</h2><p>Full-time, at your Juhu studio.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor%20at%20Loona">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Loona_Video_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Loona. Colours and type follow <a href="https://www.loona.in/" rel="noopener nofollow">Loona’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
