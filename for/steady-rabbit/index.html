@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A first version of your planned purchasing check, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="24V DC on the parts list. 24V AC on the order. The fix, and a working demo for the AI Engineer Intern role at Steady Rabbit. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f5ef">
+<meta property="og:title" content="24V DC on the parts list. 24V AC on the order.">
+<meta property="og:description" content="24V DC on the parts list. 24V AC on the order. The fix, and a working demo for the AI Engineer Intern role at Steady Rabbit. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f3f5ef;--surface:#ffffff;--text:#17282c;--muted:#3f5459;--line:#d0d8d1;--primary:#17282c;--onPrimary:#f3f5ef;--accent:#0d5961;--radius:3px;--display:'Rubik';--body:'Noto Sans';--mono:'IBM Plex Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/steady-rabbit/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/steady-rabbit/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A first version of your planned purchasing check, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="24V DC on the parts list. 24V AC on the order. The fix, and a working demo for the AI Engineer Intern role at Steady Rabbit. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Steady Rabbit. <a href="https://www.steadyrabbit.in/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Steady Rabbit</span><span>AI Engineer Intern · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Check the BOM against the purchase order before parts are ordered.”<cite>— <a href="https://ai.steadyrabbit.in/" rel="noopener nofollow" target="_blank">“Purchasing checks”, marked as planned on your AI page, seen 23 Dec 2026</a></cite></blockquote>
+<h1>24V DC on the parts list. 24V AC on the order.</h1>
+<p class="lede">One letter apart, and the wrong contactor arrives. This demo is a small first version of the “Purchasing checks” workflow you have planned for panel makers. It compares both lists, and never treats a near match as a match.</p>
+<div class="btns"><a class="btn" href="#demo">Check an order</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI Engineer Intern, remote. Python, LLM APIs, RAG, agents and tool calling. Open to the 2026, 2027 and 2028 batches.</div><a href="https://hiredoor.in/jobs/ai-engineer-intern-0594d7" rel="noopener nofollow" target="_blank">https://hiredoor.in/jobs/ai-engineer-intern-0594d7</a></li><li><div class="meta">23 Dec 2026 · Why this demo</div><div>Your AI page lists five workflows for panel manufacturers. Quote preparation is ready for a pilot. Purchasing checks is one of the four marked “Planned”.</div><a href="https://ai.steadyrabbit.in/" rel="noopener nofollow" target="_blank">https://ai.steadyrabbit.in/</a></li><li><div class="meta">23 Dec 2026 · Your rule, kept</div><div>The page says “A person approves every decision.” So the demo has no automatic fix: a person settles each line, and then approves.</div><a href="https://ai.steadyrabbit.in/" rel="noopener nofollow" target="_blank">https://ai.steadyrabbit.in/</a></li><li><div class="meta">23 Dec 2026 · One small thing on your site</div><div>In a simulated slow-phone test, the home page moved while loading (layout shift 0.12, and Google&#x27;s limit for “good” is 0.1). Most of its images have no size in the HTML, which is a common cause.</div><a href="https://www.steadyrabbit.in/" rel="noopener nofollow" target="_blank">https://www.steadyrabbit.in/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Purchasing checks, in your website&#x27;s style.</h2><p>This is an idea for one control panel. The part numbers and quantities are made up, and I haven&#x27;t seen your product or a customer&#x27;s files. Settle the four open lines, and then approve the order.</p><div class="tablewrap"><table><thead><tr><th scope="col">Parts list (BOM)</th><th scope="col">Purchase order</th><th scope="col">Result</th></tr></thead><tbody><tr><td>CONT-25A-24VDC</td><td>CONT-25A-24VAC</td><td>asks a person</td></tr><tr><td>MCB-3P-C10, 4 pieces</td><td>3 pieces</td><td>1 too few</td></tr><tr><td>PSU-24V-10A, 1 piece</td><td>not there</td><td>missing</td></tr><tr><td>TB-4MM-GREY, 84 pieces</td><td>2 packs of 50</td><td>good, packs explain it</td></tr><tr><td>not there</td><td>FAN-120-230V</td><td>not in the BOM</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1750px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.steadyrabbit.in/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Close is not the same.</h2><p>Smart matching often helps with messy text. With part numbers, it can hide the one mistake that matters.</p><div class="tablewrap"><table><thead><tr><th scope="col">Two part numbers</th><th scope="col">Same part?</th><th scope="col">What the demo does</th></tr></thead><tbody><tr><td>MCB-3P-C16 and mcb 3p c16</td><td>yes</td><td>matches them</td></tr><tr><td>24VDC and 24VAC</td><td>no</td><td>asks a person</td></tr><tr><td>C10 and C16, both on the BOM</td><td>no, two parts</td><td>keeps them apart</td></tr><tr><td>10A and 1OA, with a letter O</td><td>probably a typing mistake</td><td>asks a person</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">po_check.py: fixed rules, no model.</h2><p>It ignores spaces, dashes and capitals, and nothing else. It adds repeated lines and understands packs, so 100 pieces for 84 is fine when they come in fifties.</p><p>One test makes 4,000 random orders and puts one mistake in each: a dropped line, a wrong number, a changed letter or an added part. It found every one, and pointed at one line only.</p><p>Limits: it reads clean lists, not PDFs or drawings. It knows nothing about electrical design, so it can&#x27;t say if a different part would also work. It doesn&#x27;t check prices or lead times. In a real product, an AI step could read the documents, and a check like this could follow it. The version on this page matches Python on 12,000 random cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Check a panel&#x27;s parts list (BOM) against the purchase order before anything is ordered.
+
+  python3 po_check.py job.json
+
+A part number that is one character off is the costly one: it looks right, and the wrong part arrives.
+It is shown as a question, never as a match. A person approves the order.
+&quot;&quot;&quot;
+import json, re, sys
+
+
+def key(part):
+    &quot;&quot;&quot;Spaces, dashes and case don&#x27;t matter. Every letter and number does.&quot;&quot;&quot;
+    return re.sub(r&quot;[^A-Z0-9]&quot;, &quot;&quot;, str(part).upper())
+
+
+def near(a, b):
+    &quot;&quot;&quot;True when two part numbers differ by one character changed, added or left out, or two swapped.&quot;&quot;&quot;
+    if a == b or min(len(a), len(b)) &lt; 5 or abs(len(a) - len(b)) &gt; 1:
+        return False
+    i = 0
+    while i &lt; min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    if len(a) != len(b):
+        long, short = (a, b) if len(a) &gt; len(b) else (b, a)
+        return long[i + 1:] == short[i:]
+    return a[i + 1:] == b[i + 1:] or (a[i:i + 2] == b[i:i + 2][::-1] and a[i + 2:] == b[i + 2:])
+
+
+def total(lines):
+    &quot;&quot;&quot;Add up repeated lines. A line may be sold in packs: 3 packs of 10 is 30 pieces.&quot;&quot;&quot;
+    out = {}
+    for x in lines:
+        row = out.setdefault(key(x[&quot;part&quot;]), {&quot;part&quot;: x[&quot;part&quot;], &quot;pieces&quot;: 0, &quot;pack&quot;: 1})
+        row[&quot;pieces&quot;] += x[&quot;qty&quot;] * x.get(&quot;pack&quot;, 1)
+        row[&quot;pack&quot;] = max(row[&quot;pack&quot;], x.get(&quot;pack&quot;, 1))
+    return out
+
+
+def check(bom, po):
+    &quot;&quot;&quot;Return {&quot;ready&quot;: bool, &quot;lines&quot;: [[status, part, message], ...]}. Status: ok, short, extra, missing, check.&quot;&quot;&quot;
+    need, have = total(bom), total(po)
+    lines, taken = [], set()
+    for k, n in need.items():
+        if k in have:
+            got, pack = have[k][&quot;pieces&quot;], have[k][&quot;pack&quot;]
+            gap = got - n[&quot;pieces&quot;]
+            if gap &lt; 0:
+                lines.append([&quot;short&quot;, n[&quot;part&quot;], f&quot;{-gap} more needed. The BOM has {n[&#x27;pieces&#x27;]}, the order has {got}&quot;])
+            elif gap == 0:
+                lines.append([&quot;ok&quot;, n[&quot;part&quot;], f&quot;{got} ordered&quot;])
+            elif gap &lt; pack:
+                lines.append([&quot;ok&quot;, n[&quot;part&quot;], f&quot;{got} ordered for {n[&#x27;pieces&#x27;]}, because it comes in packs of {pack}&quot;])
+            else:
+                lines.append([&quot;extra&quot;, n[&quot;part&quot;], f&quot;{gap} too many. The BOM has {n[&#x27;pieces&#x27;]}, the order has {got}&quot;])
+            continue
+        twin = next((h for h in have if h not in need and h not in taken and near(k, h)), None)
+        if twin:
+            taken.add(twin)
+            lines.append([&quot;check&quot;, n[&quot;part&quot;], f&quot;the order says {have[twin][&#x27;part&#x27;]}. One of them may be a typing mistake&quot;])
+        else:
+            lines.append([&quot;missing&quot;, n[&quot;part&quot;], f&quot;{n[&#x27;pieces&#x27;]} needed, none ordered&quot;])
+    for h, row in have.items():
+        if h not in need and h not in taken:
+            lines.append([&quot;extra&quot;, row[&quot;part&quot;], f&quot;{row[&#x27;pieces&#x27;]} ordered, but it is not in the BOM&quot;])
+    return {&quot;ready&quot;: all(x[0] == &quot;ok&quot; for x in lines), &quot;lines&quot;: lines}
+
+
+if __name__ == &quot;__main__&quot;:
+    job = json.load(open(sys.argv[1], encoding=&quot;utf-8&quot;))
+    result = check(job[&quot;bom&quot;], job[&quot;po&quot;])
+    print(&quot;Ready to order&quot; if result[&quot;ready&quot;] else &quot;Not ready&quot;)
+    for status, part, message in result[&quot;lines&quot;]:
+        print(f&quot;{status:8}{part}: {message}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_po_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_po_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change either list.</h2><p>One part on each line. The pack size is optional.</p><div class="demo"><div id="po"><style>#po .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}#po textarea{width:100%;box-sizing:border-box;min-height:210px;font:15px/1.6 var(--mono);padding:12px;border:1px solid #6f8481;border-radius:3px;background:#fff;color:#17282c;margin-top:4px}#poa{font:400 1.6em var(--display);margin:16px 0 4px}#po li{margin:7px 0;overflow-wrap:anywhere}#po button{font:15px var(--body);background:#fff;color:#17282c;border:1px solid #17282c;border-radius:3px;padding:11px 16px;min-height:44px;margin:12px 8px 0 0;cursor:pointer}</style><div class="g"><label>Parts list (BOM): part, quantity<textarea id="pob" spellcheck="false"></textarea></label><label>Purchase order: part, quantity, pack size<textarea id="pop" spellcheck="false"></textarea></label></div><button type="button" id="pof">Correct the order</button><button type="button" id="por">Start again</button><div aria-live="polite"><p id="poa"></p><ul id="pol"></ul></div></div>
+<script>(function(){function key(p){return String(p).toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function near(a,b){var m=Math.min(a.length,b.length),i=0;if(a===b||m<5||Math.abs(a.length-b.length)>1)return false;while(i<m&&a[i]===b[i])i++;if(a.length!==b.length){var l=a.length>b.length?a:b,s=a.length>b.length?b:a;return l.slice(i+1)===s.slice(i)}return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))}
+function total(L){var o=new Map();L.forEach(function(x){var k=key(x.part),p=x.pack===undefined?1:x.pack;if(!o.has(k))o.set(k,{part:x.part,pieces:0,pack:1});var r=o.get(k);r.pieces+=x.qty*p;r.pack=Math.max(r.pack,p)});return o}
+function check(B,P){var N=total(B),H=total(P),L=[],T=new Set();N.forEach(function(n,k){if(H.has(k)){var h=H.get(k),g=h.pieces-n.pieces;if(g<0)L.push(['short',n.part,-g+' more needed. The BOM has '+n.pieces+', the order has '+h.pieces]);else if(g===0)L.push(['ok',n.part,h.pieces+' ordered']);else if(g<h.pack)L.push(['ok',n.part,h.pieces+' ordered for '+n.pieces+', because it comes in packs of '+h.pack]);else L.push(['extra',n.part,g+' too many. The BOM has '+n.pieces+', the order has '+h.pieces]);return}var t=Array.from(H.keys()).find(function(h){return !N.has(h)&&!T.has(h)&&near(k,h)});if(t!==undefined){T.add(t);L.push(['check',n.part,'the order says '+H.get(t).part+'. One of them may be a typing mistake'])}else L.push(['missing',n.part,n.pieces+' needed, none ordered'])});H.forEach(function(r,h){if(!N.has(h)&&!T.has(h))L.push(['extra',r.part,r.pieces+' ordered, but it is not in the BOM'])});return {ready:L.every(function(x){return x[0]==='ok'}),lines:L}}
+
+var q=function(i){return document.getElementById(i)},J={"bom": [{"part": "MCB-3P-C16", "qty": 6}, {"part": "MCB-3P-C10", "qty": 4}, {"part": "CONT-25A-24VDC", "qty": 5}, {"part": "TB-4MM-GREY", "qty": 84}, {"part": "PSU-24V-10A", "qty": 1}, {"part": "RELAY-2CO-24VDC", "qty": 8}, {"part": "ENC-800X600X250", "qty": 1}], "po": [{"part": "MCB 3P C16", "qty": 6}, {"part": "MCB-3P-C10", "qty": 3}, {"part": "CONT-25A-24VAC", "qty": 5}, {"part": "TB-4MM-GREY", "qty": 2, "pack": 50}, {"part": "RELAY-2CO-24VDC", "qty": 8}, {"part": "ENC-800X600X250", "qty": 1}, {"part": "FAN-120-230V", "qty": 1}]},N={ok:'Good',short:'Too few',extra:'Too many',missing:'Missing',check:'Check the part number'};function text(L){return L.map(function(x){return x.part+', '+x.qty+(x.pack?', '+x.pack:'')}).join('\n')}function rows(t){var bad=0,L=[];t.split('\n').forEach(function(s){if(!s.trim())return;var m=/^(.*[A-Za-z0-9].*?)\s*,\s*([0-9]{1,6})\s*(?:,\s*([0-9]{1,5})\s*)?$/.exec(s);if(!m||m[3]==='0')bad++;else{var r={part:m[1].trim(),qty:+m[2]};if(m[3])r.pack=+m[3];L.push(r)}});return [L,bad]}function run(){var b=rows(q('pob').value),p=rows(q('pop').value),r=check(b[0],p[0]),bad=b[1]+p[1];q('poa').textContent=bad?bad+(bad===1?' line':' lines')+' could not be read':!b[0].length?'The parts list is empty':r.ready?'Ready for a person to approve':'Not ready to order';q('pol').textContent='';r.lines.forEach(function(x){var l=document.createElement('li');l.textContent=N[x[0]]+': '+x[1]+'. '+x[2].charAt(0).toUpperCase()+x[2].slice(1)+'.';q('pol').append(l)})}function start(){q('pob').value=text(J.bom);q('pop').value=text(J.po);run()}q('pob').oninput=q('pop').oninput=run;q('por').onclick=start;q('pof').onclick=function(){q('pop').value=text(J.bom.map(function(x){return x.part==='TB-4MM-GREY'?{part:x.part,qty:2,pack:50}:x}));run()};start()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer Intern · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai and part of the 2028 batch. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Agents and tool calling</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act. Ollama and Playwright.</p></div><div class="card"><h3>Reading documents</h3><p>NyayaLens reads package labels with OCR, applies fixed checks, and keeps the evidence for a person.</p></div><div class="card"><h3>APIs and SQL</h3><p>Python, FastAPI and PostgreSQL, with workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>RAG</h3><p>I completed RAG Systems &amp; Agentic Workflows (Board Infinity, August 2026).</p></div><div class="card"><h3>What I would need to learn</h3><p>SAP and electrical panels. I haven&#x27;t worked with either yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which planned workflow comes next?</h2><p>I live in Mumbai, can work remotely and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer Intern%20at%20Steady Rabbit">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Steady_Rabbit_AI_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Steady Rabbit. Colours and type follow <a href="https://www.steadyrabbit.in/" rel="noopener nofollow">Steady Rabbit’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
