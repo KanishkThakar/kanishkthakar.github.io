@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix the photo before it’s sent · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Hold still” now beats “please try again” later. The fix, and a working demo for the Software Engineer I, Frontend role at AiPrise. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdfdfc">
+<meta property="og:title" content="“Hold still” now beats “please try again” later.">
+<meta property="og:description" content="“Hold still” now beats “please try again” later. The fix, and a working demo for the Software Engineer I, Frontend role at AiPrise. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fdfdfc;--surface:#f1f1f7;--text:#0f0f16;--muted:#55556a;--line:#d8d8e6;--primary:#010165;--onPrimary:#ffffff;--accent:#010165;--radius:14px;--display:'DM Sans';--body:'DM Sans';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/aiprise/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/aiprise/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fix the photo before it’s sent · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Hold still” now beats “please try again” later. The fix, and a working demo for the Software Engineer I, Frontend role at AiPrise. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with AiPrise. <a href="https://www.aiprise.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → AiPrise</span><span>Software Engineer I, Frontend · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build camera features like ID capture, selfie and liveness, and make them reliable on iPhones, low-end Android phones and inside mobile apps”<cite>— <a href="https://jobs.ashbyhq.com/aiprise/4994f7fc-b974-420f-9823-32d6c493f5c2" rel="noopener nofollow" target="_blank">AiPrise job post, read 23 Dec 2026</a></cite></blockquote>
+<h1>“Hold still” now beats “please try again” later.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with AiPrise. If an ID photo is blurred, the user often finds out only after the upload. This demo checks the frame on the phone in a few milliseconds and says what to change: hold still, move closer, find more light. AiPrise’s SDK may already do this.</p>
+<div class="btns"><a class="btn" href="#demo">Spoil the photo</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · It caught 48 of the 50 blurred photos that couldn’t be read</div><div>Tesseract, a text reader, was the judge. The check also sent back 15 blurred photos that Tesseract could still read.</div><a href="https://kanishkthakar.github.io/for/aiprise/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/aiprise/</a></li><li><div class="meta">23 Dec 2026 · All 102 clean photos passed</div><div>The 600 test photos were drawn in a browser, so they’re simpler than real ones.</div><a href="https://kanishkthakar.github.io/for/aiprise/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/aiprise/</a></li><li><div class="meta">23 Dec 2026 · About 17 ms a frame with the processor slowed six times</div><div>That’s Chrome’s slowdown setting on one Mac, not a real phone. At full speed it took about 2 ms.</div><a href="https://kanishkthakar.github.io/for/aiprise/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/aiprise/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else was seen on the site.</h2><p>Eight public pages of aiprise.com were read on 23 December 2026. No broken links turned up, and the home page fits a phone. These are small.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Links without a name</td><td>Four customer-story cards on the home page have no text a screen reader can say</td><td>Add the customer’s name to each link</td></tr><tr><td>Agent tabs</td><td>Five tabs use “aria-selected” on plain boxes, so screen readers ignore it</td><td>Give them the role “tab”</td></tr><tr><td>Text contrast</td><td>15 pieces of text on the home page are too faint for the usual standard</td><td>Darken the grey labels</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">capture.ts: one frame in, one tip out.</h2><p>It finds the card, then checks framing, light, reflections and sharpness, in that order. For sharpness it averages five rows first, so camera noise in a cheap phone doesn’t pass for detail.</p><p>It’s stricter than a text reader on purpose. Of 277 photos sent back for framing, light or reflections, Tesseract could still read the number on 206, but part of the card was missing, tiny, dark or covered. The limits need tuning on real phones, and a card the same colour as the table wouldn’t be found.</p>
+<pre><code>// Is this photo of a card good enough to upload? Runs on the phone, on one camera frame, before anything is sent.
+export type Tip = &#x27;ok&#x27; | &#x27;none&#x27; | &#x27;edge&#x27; | &#x27;far&#x27; | &#x27;dark&#x27; | &#x27;glare&#x27; | &#x27;blur&#x27;;
+export type Result = { tip: Tip, box: number[], light: number, glare: number, sharp: number };
+export const LIMITS = { width: 0.5, light: 50, glare: 0.06, sharp: 0.25 };
+
+export function check(px: Uint8ClampedArray, w: number, h: number, lim = LIMITS): Result {
+  const g = new Uint8Array(w * h), far = new Uint8Array(w * h), hist = new Uint32Array(256), away = new Uint32Array(256), table = border(px, w, h);
+  for (let i = 0, j = 0; i &lt; g.length; i++, j += 4) {
+    g[i] = (px[j] * 77 + px[j + 1] * 151 + px[j + 2] * 28) &gt;&gt; 8; hist[g[i]]++;
+    far[i] = (Math.abs(px[j] - table[0]) + Math.abs(px[j + 1] - table[1]) + Math.abs(px[j + 2] - table[2])) / 3; away[far[i]]++;
+  }
+  // The card is the block that looks different from the table around it, whether lighter or darker.
+  const cut = Math.max(14, at(away, g.length, 0.98) / 4), cols = new Uint32Array(w), rows = new Uint32Array(h);
+  for (let y = 0, i = 0; y &lt; h; y++) for (let x = 0; x &lt; w; x++, i++) if (far[i] &gt; cut) { cols[x]++; rows[y]++; }
+  const [x0, x1] = span(cols), [y0, y1] = span(rows);
+  const out = (tip: Tip, light = 0, glare = 0, sharp = 0): Result =&gt; ({ tip, box: [x0, y0, x1, y1], light, glare, sharp });
+  const missing = x1 - x0 &lt; w * 0.15 || y1 - y0 &lt; h * 0.15;
+  if (missing) return out(at(hist, g.length, 0.95) &lt; lim.light ? &#x27;dark&#x27; : &#x27;none&#x27;);
+
+  const inside = new Uint32Array(256), steps = new Uint32Array(1024);
+  let n = 0;
+  for (let y = y0; y &lt;= y1; y++) for (let x = x0; x &lt;= x1; x++) { inside[g[y * w + x]]++; n++; }
+  // How sharply brightness bends across letters. Blur flattens this. Five rows are averaged first, so camera noise doesn&#x27;t pass for detail.
+  let m = 0;
+  for (let y = y0 + 2; y &lt;= y1 - 2; y += 2) for (let x = x0 + 2; x &lt;= x1 - 2; x++) {
+    let bend = 0;
+    for (let r = -2; r &lt;= 2; r++) { const i = (y + r) * w + x; bend += 2 * g[i] - g[i - 2] - g[i + 2]; }
+    steps[Math.round(Math.abs(bend) / 5)]++; m++;
+  }
+  let spots = 0, tiles = 0;
+  for (let y = y0; y + 8 &lt;= y1; y += 8) for (let x = x0; x + 8 &lt;= x1; x += 8) {
+    let sum = 0;
+    for (let b = 0; b &lt; 8; b++) for (let a = 0; a &lt; 8; a++) sum += g[(y + b) * w + x + a];
+    tiles++; if (sum &gt; 64 * 251) spots++;
+  }
+  const light = at(inside, n, 0.5), contrast = Math.max(8, at(inside, n, 0.9) - at(inside, n, 0.02));
+  const glare = spots / Math.max(1, tiles), sharp = at(steps, m, 0.985) / contrast;
+  if (x0 &lt; 3 || y0 &lt; 3 || x1 &gt; w - 4 || y1 &gt; h - 4) return out(&#x27;edge&#x27;, light, glare, sharp);
+  if (x1 - x0 &lt; w * lim.width) return out(&#x27;far&#x27;, light, glare, sharp);
+  if (light &lt; lim.light) return out(&#x27;dark&#x27;, light, glare, sharp);
+  if (glare &gt; lim.glare) return out(&#x27;glare&#x27;, light, glare, sharp);
+  return out(sharp &lt; lim.sharp ? &#x27;blur&#x27; : &#x27;ok&#x27;, light, glare, sharp);
+}
+
+// The value below which a share of the pixels fall.
+function at(hist: Uint32Array, n: number, share: number): number {
+  let seen = 0;
+  for (let v = 0; v &lt; hist.length; v++) { seen += hist[v]; if (seen &gt;= n * share) return v; }
+  return hist.length - 1;
+}
+
+// The middle colour along the edge of the frame, which is usually the table.
+function border(px: Uint8ClampedArray, w: number, h: number): number[] {
+  const hist = [0, 1, 2].map(() =&gt; new Uint32Array(256)); let n = 0;
+  const add = (x: number, y: number) =&gt; { for (let c = 0; c &lt; 3; c++) hist[c][px[(y * w + x) * 4 + c]]++; n++; };
+  for (let x = 0; x &lt; w; x++) { add(x, 0); add(x, h - 1); }
+  for (let y = 1; y &lt; h - 1; y++) { add(0, y); add(w - 1, y); }
+  return hist.map(l =&gt; at(l, n, 0.5));
+}
+
+// First and last position with at least half as many bright pixels as the fullest one.
+function span(counts: Uint32Array): number[] {
+  const limit = Math.max(1, Math.max(...counts) / 2);
+  let a = 0, b = counts.length - 1;
+  while (a &lt; b &amp;&amp; counts[a] &lt; limit) a++;
+  while (b &gt; a &amp;&amp; counts[b] &lt; limit) b--;
+  return [a, b];
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test capture.test.ts; node photos.mjs 20000 600
+✔ a clear card passes
+✔ a blurred card is sent back, with or without camera noise
+✔ noise alone does not fail a clear card
+✔ a card cut off by the frame
+✔ a dark strip along the top still belongs to the card
+✔ a small card
+✔ a dark photo
+✔ a reflection
+✔ an empty table, a black frame and a white frame do not crash or pass
+ℹ pass 9
+ℹ fail 0
+600 photos. Accepted: 238 of 260 could be read. Sent back: 221 of 340 could be read. No check at all: 459 of 600 could be read.
+  sent back for blur   15 of 63 could be read
+  sent back for dark   16 of 30 could be read
+  sent back for glare  32 of 73 could be read
+  sent back for far    74 of 78 could be read
+  sent back for edge   82 of 94 could be read
+  sent back for none   2 of 2 could be read
+check took 3.3 ms (median, this Mac)</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test capture.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Pick a problem, or move the sliders and watch the tip change.</p><div class="demo"><div id="ai"><style>#ai button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#ai iframe{width:100%;height:1010px;border:1px solid var(--line);border-radius:10px;background:#fff}#aiO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="aiA" aria-pressed="false">Section today</button> <button type="button" id="aiB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="aiO" hidden><div><p>On 23 Dec 2026, the <a href="https://jobs.ashbyhq.com/aiprise/4994f7fc-b974-420f-9823-32d6c493f5c2">job post</a> asked for someone to “Build camera features like ID capture, selfie and liveness, and make them reliable”. AiPrise’s own SDK wasn’t tested, and it may already give tips like these.</p></div></div>
+<div id="aiN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="aiT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('aiO').hidden=n;q('aiN').hidden=!n;q('aiA').setAttribute('aria-pressed',!n);q('aiB').setAttribute('aria-pressed',n);q('aiT').textContent=n?"Demo: a tip before the upload.":"Today: the job is to make this reliable."}q('aiA').addEventListener('click',function(){show(false)});q('aiB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer I, Frontend · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai. I’ve been building software for two years.</p><div class="cards"><div class="card"><h3>Photo checks for clients</h3><p>At Taiuo Tech I worked on skin-analysis apps for US clients, with photo-quality checks before the model sees an image.</p></div><div class="card"><h3>React, Next.js and React Native</h3><p>Those projects used Next.js on the web, Expo and React Native on phones, and FastAPI in Python behind them.</p></div><div class="card"><h3>Reading documents</h3><p>NyayaLens AI and Metrology reads package labels with OCR, using OpenCV and FastAPI.</p></div><div class="card"><h3>What I would be learning</h3><p>Flutter, publishing an SDK that other teams embed, and liveness checks.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this tried on a cheap Android phone?</h2><p>I can start immediately and move to Bengaluru.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer I, Frontend%20at%20AiPrise">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_AiPrise_Software_Engineer_I_Frontend.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with AiPrise. Colours and type follow <a href="https://www.aiprise.com/" rel="noopener nofollow">AiPrise’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
