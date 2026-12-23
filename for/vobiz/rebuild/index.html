@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>S for sugar: a concept for Vobiz</title><meta name="description" content="Spell a booking code in S and F, and see what a phone line does to it.">
+<meta property="og:title" content="S for sugar: a concept for Vobiz"><meta property="og:description" content="Spell a booking code in S and F, and see what a phone line does to it."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#faf7f5;color:#110703;font-family:"Instrument Sans","IBM Plex Sans",system-ui,-apple-system,sans-serif}.note{background:#110703;color:#fff}h1{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.03em}h1+p{color:#5d4f49}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #6e5f58;border-radius:10px;background:#fff;color:#110703}button[aria-pressed=true]{background:#110703;border-color:#110703;color:#fff}
+.f{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:end;margin:0 0 20px}label{font-weight:600}select{display:block;font:inherit;font-weight:400;font-size:18px;padding:10px 12px;margin-top:6px;border:1px solid #6e5f58;border-radius:10px;background:#fff;color:#110703}fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:6px}.k{display:flex;gap:8px}.k button{width:58px;height:54px;padding:0;font-size:25px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.g{grid-template-columns:1fr}}.g section{min-width:0;background:#fff;border-radius:16px;padding:17px 20px;box-shadow:inset 0 0 0 1px #e4dad5}.g h2{margin:0;font-size:16px;font-weight:600;color:#5d4f49}.g p{margin:2px 0 0;font-size:46px;line-height:1.15;font-weight:700;letter-spacing:.12em}.g i{font-style:normal;color:#b3261e;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}.g .r{font-size:16px;font-weight:400;letter-spacing:0;color:#5d4f49}
+.s{margin:24px 0 0}.s h2{margin:0 0 9px;font-size:20px}.s .b{margin:0 0 8px}.s p{margin:0;color:#5d4f49}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://www.vobiz.ai/">Vobiz</a>. The results are real, from computer voices and a simulated phone line. No calls were made.</header>
+<main><h1>Is that S, or F?</h1><p>Spell a booking code to a voice agent. On an ordinary phone line, the two letters start to sound the same.</p>
+<div class="f"><fieldset><legend>Your code</legend><div class="k" id="k"></div></fieldset><label for="v">Voice<select id="v"></select></label></div>
+<div class="g" aria-live="polite"><section><h2>HD audio hears</h2><p id="a"></p><p class="r" id="ar"></p></section><section><h2>Phone line hears</h2><p id="b"></p><p class="r" id="br"></p></section><section><h2>Phone line, “S for sugar”</h2><p id="c"></p><p class="r" id="cr"></p></section></div>
+<div class="s"><h2>Hear why</h2><div class="b" id="s"></div><p id="st" aria-live="polite">These are made-up hisses, like the end of “ess” and “eff”.</p></div></main>
+<script>(function(){
+
+function filter(x      , rate        , hz        , high         , q        )       {
+  const w = 2 * Math.PI * hz / rate, c = Math.cos(w), a = Math.sin(w) / (2 * q), n = 1 + a;
+  const b0 = (high ? 1 + c : 1 - c) / 2 / n, b1 = (high ? -(1 + c) : 1 - c) / n, a1 = -2 * c / n, a2 = (1 - a) / n;
+  const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let i = 0; i < x.length; i++) { const v = b0 * x[i] + b1 * x1 + b0 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v; }
+  return y;
+}
+const Q = [0.5177, 0.7071, 1.9319];                      
+const pass = (x      , rate        , hz        , high         )       => Q.reduce((y, q) => filter(y, rate, hz, high, q), x);
+function phoneLine(x      , rate = 48000)       {
+  const y = pass(pass(x, rate, 300, true), rate, 3400, false), step = rate / 8000, out = new Float32Array(y.length);
+  for (let i = 0; i < y.length; i++) {
+    const s = Math.max(-1, Math.min(1, y[Math.floor(i / step) * step]));
+    const u = Math.sign(s) * Math.log1p(255 * Math.abs(s)) / Math.log(256), k = Math.round(u * 127) / 127;
+    out[i] = Math.sign(k) * Math.expm1(Math.abs(k) * Math.log(256)) / 255;
+  }
+  return pass(out, rate, 3400, false);
+}
+function hiss(letter           , rate = 48000, seconds = 0.6)       {
+  let seed = 11; const n = Math.round(rate * seconds), x = new Float32Array(n);
+  for (let i = 0; i < n; i++) { seed = seed * 48271 % 2147483647; x[i] = seed / 1073741823.5 - 1; }
+  const y = letter === 'S' ? pass(pass(x, rate, 4500, true), rate, 9000, false) : pass(pass(x, rate, 1200, true), rate, 9000, false);
+  const g = letter === 'S' ? 0.55 : 0.2;
+  return y.map((v, i) => v * g * Math.min(1, i / 2400, (n - i) / 2400));
+}
+const loudness = (x      )         => Math.sqrt(x.reduce((a, v) => a + v * v, 0) / x.length);
+
+var D=JSON.parse('{"South Africa":{"SSS":["SSS","SSS","SSS"],"SSF":["SSF","FFF","SSF"],"SFS":["SFS","FFF","SFS"],"SFF":["SFF","FFF","SFF"],"FSS":["FSS","FFF","FSS"],"FSF":["FSF","FFF","FSF"],"FFS":["FFS","FFF","FFS"],"FFF":["FFF","FFF","FFF"]},"Australia":{"SSS":["SSS","SSS",""],"SSF":["SSF","FFF",""],"SFS":["SFS","FFF",""],"SFF":["SFF","FFF",""],"FSS":["FSS","FFF","FSS"],"FSF":["FSF","FFF","FSF"],"FFS":["FFS","FFF","FFS"],"FFF":["FFF","FFF",""]},"India, 1":{"SSS":["SS?","SS?","SSS"],"SSF":["SSF","SSS","SSF"],"SFS":["SF?","SS?","SFS"],"SFF":["SFF","SSS","SFF"],"FSS":["FS?","SS?","FSS"],"FSF":["FSF","SSS","FSF"],"FFS":["FF?","SS?","FFS"],"FFF":["FFF","SSS","FFF"]},"India, 2":{"SSS":["SSS","SSS","SSS"],"SSF":["SSF","SSF","SSF"],"SFS":["SFS","SFS","SFS"],"SFF":["SFF","SFF","SFF"],"FSS":["FSS","FSS","FSS"],"FSF":["?","FSF","FSF"],"FFS":["FFS","FFS","FFS"],"FFF":["FFF","FFF","FFF"]},"UK":{"SSS":["SSS","SSS","SSS"],"SSF":["SSF","SSS","SSF"],"SFS":["SFS","SFS","SFS"],"SFF":["SFF","SFF","SFF"],"FSS":["FSS","FSS","FSS"],"FSF":["FSF","FSF","FSF"],"FFS":["FFS","FFF","FFS"],"FFF":["FFF","FFF","FFF"]},"Ireland":{"SSS":["SSS","SSS","SSS"],"SSF":["SSF","SSF","SSF"],"SFS":["SFS","SFS","SFS"],"SFF":["SFF","FFF","SFF"],"FSS":["FSS","FSS","FSS"],"FSF":["FSF","FSF","FSF"],"FFS":["FFS","FFF","FFS"],"FFF":["FFF","FFF","FFF"]},"US, 1":{"SSS":["SSS","SSS","SSS"],"SSF":["SSF","SSF","SSF"],"SFS":["SFS","SFS","SFS"],"SFF":["SFF","FFF","SFF"],"FSS":["FSS","FSS","FSS"],"FSF":["FSF","FSF","FSF"],"FFS":["FFS","FFF","FFS"],"FFF":["FFF","FFF","FFF"]},"US, 2":{"SSS":["SSSSSS","SSS","SSS"],"SSF":["SSS","SSS","SSF"],"SFS":["SFS","SFS","SFS"],"SFF":["SSS","SSS","SFF"],"FSS":["FSS","SSS","FSS"],"FSF":["SSS","SSS","FSF"],"FFS":["SSSSSS","FFF","FFS"],"FFF":["SSS","SSS","FFF"]}}'),q=function(i){return document.getElementById(i)},code=['S','F','S'],K=[],ctx=null,live=null;
+function word(r,c){return !r?'It wrote words like “Suga” and “Fada”, so it isn’t counted.':r===c?'Right.':r.indexOf('?')>=0?'“?” is a word that isn’t S or F.':r.length!==c.length?'It wrote the wrong number of letters.':'Wrong code.'}
+function show(id,r,c){var p=q(id);p.textContent='';(r||'?').slice(0,6).split('').forEach(function(l,i){var e=document.createElement(l===c[i]?'span':'i');e.textContent=l;p.appendChild(e)});q(id+'r').textContent=word(r,c)}
+function go(){var c=code.join(''),r=D[q('v').value][c];show('a',r[0],c);show('b',r[1],c);show('c',r[2],c);K.forEach(function(b,i){b.textContent=code[i];b.setAttribute('aria-label','Letter '+(i+1)+': '+code[i]+'. Press to change')})}
+code.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.addEventListener('click',function(){code[i]=code[i]==='S'?'F':'S';go()});q('k').appendChild(b);K.push(b)});
+Object.keys(D).forEach(function(n){var o=document.createElement('option');o.textContent=n;q('v').appendChild(o)});q('v').addEventListener('change',go);
+function play(l,line){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume();if(live)live.stop();var x=hiss(l,48000,.7);if(line)x=phoneLine(x,48000);var b=ctx.createBuffer(1,x.length,48000);b.getChannelData(0).set(x);live=ctx.createBufferSource();live.buffer=b;live.connect(ctx.destination);live.start();q('st').textContent=line?(l==='S'?'S on a phone line. Almost nothing is left.':'F on a phone line. More of it survives.'):(l==='S'?'S in HD. It’s sharp and bright.':'F in HD. It’s softer.')}catch(e){q('st').textContent='This browser can’t play the sound.'}}
+[['S',0],['F',0],['S',1],['F',1]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0]+(x[1]?' on the phone':' in HD');b.addEventListener('click',function(){play(x[0],x[1])});q('s').appendChild(b)});go()})();</script></body></html>
