@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call flow checker with a test call list, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Which paths? Here is the list of calls to make. The fix, and a working demo for the Implementation Engineer - 1 role at Exotel. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Which paths? Here is the list of calls to make.">
+<meta property="og:description" content="Which paths? Here is the list of calls to make. The fix, and a working demo for the Implementation Engineer - 1 role at Exotel. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f8f8ff;--text:#1d1b26;--muted:#575366;--line:#dcd8ea;--primary:#6d23bd;--onPrimary:#ffffff;--accent:#6d23bd;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/exotel/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/exotel/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Call flow checker with a test call list, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Which paths? Here is the list of calls to make. The fix, and a working demo for the Implementation Engineer - 1 role at Exotel. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Exotel. <a href="https://exotel.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Exotel</span><span>Implementation Engineer - 1 · Bengaluru</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Navigate through each path to verify correct behavior”<cite>— <a href="https://developer.exotel.com/docs/call-support/advanced-features/flow-builder" rel="noopener nofollow" target="_blank">From your Flow Builder guide, seen 23 Dec 2026</a></cite></blockquote>
+<h1>Which paths? Here is the list of calls to make.</h1>
+<p class="lede">Your guide says to test a call flow by calling it and trying every path. This demo reads a flow written with your applet names, finds the places where a caller gets stuck, and writes the list of test calls.</p>
+<div class="btns"><a class="btn" href="#demo">Check a call flow</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Implementation Engineer - 1, Bengaluru, 1+ year. Set up IVR and contact center software, train users and keep the guides up to date.</div><a href="https://exotel.com/about-us/careers/#op-710627-implementation-engineer-1" rel="noopener nofollow" target="_blank">https://exotel.com/about-us/careers/#op-710627-implementation-engineer-1</a></li><li><div class="meta">23 Dec 2026 · The example has no busy route</div><div>Your docs say that Connect has outputs for answered, no answer and busy. In the example support flow on the same page, all three teams have a no-answer route and none has a busy route.</div><a href="https://developer.exotel.com/docs/call-support/call-features/setting-up-call-flow" rel="noopener nofollow" target="_blank">https://developer.exotel.com/docs/call-support/call-features/setting-up-call-flow</a></li><li><div class="meta">23 Dec 2026 · The warning in your guide</div><div>Changes to a published flow take effect immediately for all calls on that ExoPhone. So a missing route is best found before publishing.</div><a href="https://developer.exotel.com/docs/call-support/advanced-features/flow-builder" rel="noopener nofollow" target="_blank">https://developer.exotel.com/docs/call-support/advanced-features/flow-builder</a></li><li><div class="meta">23 Dec 2026 · Your home page on a slow phone</div><div>On a simulated slow phone, the largest content took 12.6 seconds to show. Two banner images are about 300 KB each. This was one test run.</div><a href="https://exotel.com/" rel="noopener nofollow" target="_blank">https://exotel.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A pre-publish check in your website&#x27;s style.</h2><p>Three of the companies are made up. The fourth flow is the example in your docs, typed in as it is written there. I haven&#x27;t seen your dashboard, and it may already check some of this.</p><div class="tablewrap"><table><thead><tr><th scope="col">The call flow</th><th scope="col">What the demo finds</th></tr></thead><tbody><tr><td>Kaveri Dental, Pune</td><td>ready, with 12 test calls to make</td></tr><tr><td>The example in Exotel&#x27;s docs</td><td>no busy route for three teams, and a silent caller hears the menu again and again</td></tr><tr><td>Ridgeline Couriers, Hyderabad</td><td>a missing voicemail step, a step nobody can reach, and two teams that forward to each other forever</td></tr><tr><td>Sundar Finance, Chennai</td><td>7 menu options, and your docs advise 4 or 5 at most</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1500px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://exotel.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What it checks.</h2><p>The outputs come from your Flow Builder guide.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Example</th><th scope="col">Level</th></tr></thead><tbody><tr><td>Every output has a next step</td><td>Connect without a busy route</td><td>stop</td></tr><tr><td>Every next step exists</td><td>a voicemail step that was deleted</td><td>stop</td></tr><tr><td>No endless loop</td><td>two teams forward to each other</td><td>stop</td></tr><tr><td>A silent caller gets out</td><td>timeout leads back to the menu, with no limit on retries</td><td>stop</td></tr><tr><td>Every step can be reached</td><td>a night desk that nothing leads to</td><td>look</td></tr><tr><td>Short menus</td><td>more than 5 options</td><td>look</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">flow_check.py: follow the call, not the drawing.</h2><p>It treats the flow as a map and walks every route, the way a caller would. Each different route becomes one line in the test list.</p><p>One test removes a single route from a good flow, 1,000 times. It named the right step each time. The first version missed two teams that forward to each other, and my own example showed it.</p><p>Limits: the text format is mine, not an export from your dashboard. Your menu has a setting for maximum retries, and the docs example does not mention it, so that loop may already be limited. It can&#x27;t judge if a recording is clear. The list stops at 60 calls. The version on this page matches Python on 8,000 random flows.</p>
+<pre><code>&quot;&quot;&quot;Check a call flow before it goes live, and list the test calls to make.
+
+Uses the applet names and outputs in Exotel&#x27;s Flow Builder docs. One step per line:
+    Menu: IVR Menu | 1 -&gt; Sales | timeout -&gt; Bye | invalid -&gt; Bye
+The first step is where a call starts. It never calls Exotel or anyone else.
+&quot;&quot;&quot;
+import re
+
+NEEDS = {&quot;greeting&quot;: [&quot;next&quot;], &quot;ivr menu&quot;: [&quot;timeout&quot;, &quot;invalid&quot;], &quot;connect&quot;: [&quot;no answer&quot;, &quot;busy&quot;], &quot;voicemail&quot;: [], &quot;email&quot;: [], &quot;sms&quot;: [],
+         &quot;business hours&quot;: [&quot;within&quot;, &quot;outside&quot;], &quot;passthru&quot;: [], &quot;transfer&quot;: [], &quot;hangup&quot;: []}
+SAID = {&quot;timeout&quot;: &quot;the caller presses nothing&quot;, &quot;invalid&quot;: &quot;the caller presses a wrong key&quot;, &quot;no answer&quot;: &quot;nobody answers&quot;, &quot;busy&quot;: &quot;everyone is busy&quot;,
+        &quot;within&quot;: &quot;the office is open&quot;, &quot;outside&quot;: &quot;the office is closed&quot;, &quot;next&quot;: &quot;the message ends&quot;}
+MOST_CALLS = 60
+
+
+def parse(text):
+    &quot;&quot;&quot;-&gt; {step: (applet, {output: target})} in order, and lines that could not be read.&quot;&quot;&quot;
+    steps, bad = {}, []
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        line = line.strip(&quot; \t&quot;)
+        if not line or line[0] == &quot;#&quot;:
+            continue
+        m = re.match(r&quot;^([A-Za-z0-9 ]+?) *: *([A-Za-z ]+?) *(\|.*)?$&quot;, line)
+        if not m or m[2].lower() not in NEEDS or m[1] in steps:
+            bad.append(line)
+            continue
+        outs, ok = {}, True
+        for part in (m[3] or &quot;&quot;).split(&quot;|&quot;)[1:]:
+            p = re.match(r&quot;^ *([A-Za-z0-9*# ]+?) *-&gt; *([A-Za-z0-9 ]+?) *$&quot;, part)
+            if p and p[1].lower() not in outs:
+                outs[p[1].lower()] = p[2]
+            else:
+                ok = False
+        if ok:
+            steps[m[1]] = (m[2].lower(), outs)
+        else:
+            bad.append(line)
+    return steps, bad
+
+
+def is_key(out):
+    return re.match(r&quot;^[0-9*#]$&quot;, out) is not None
+
+
+def reachable(steps, start):
+    seen, todo = [], [start]
+    while todo:
+        s = todo.pop(0)
+        if s in steps and s not in seen:
+            seen.append(s)
+            todo += list(steps[s][1].values())
+    return seen
+
+
+def loops(steps, live):
+    &quot;&quot;&quot;Places where a call goes round without the caller pressing a key or anyone answering.&quot;&quot;&quot;
+    found = []
+    for first in live:
+        seen, s = [], first
+        while s in steps and s not in seen:
+            seen.append(s)
+            applet, outs = steps[s]
+            order = [&quot;after retries&quot;, &quot;timeout&quot;] if applet == &quot;ivr menu&quot; else [&quot;no answer&quot;, &quot;busy&quot;] if applet == &quot;connect&quot; else [&quot;outside&quot;, &quot;next&quot;]
+            s = next((outs[o] for o in order if o in outs), &quot;&quot;)
+        if s in steps:
+            ring = seen[seen.index(s):]
+            name = next(x for x in steps if x in ring)
+            if name not in [f[0] for f in found]:
+                found.append((name, any(steps[x][0] == &quot;ivr menu&quot; for x in ring)))
+    return found
+
+
+def test_calls(steps, start):
+    &quot;&quot;&quot;Every different way through the flow, without going round twice.&quot;&quot;&quot;
+    calls = []
+
+    def walk(s, said, seen):
+        if len(calls) &gt;= MOST_CALLS:
+            return
+        if s not in steps or s in seen:
+            calls.append(said + [&quot;back to &quot; + s if s in seen else &quot;broken: &quot; + s])
+            return
+        applet, outs = steps[s]
+        here = said + [s]
+        if applet == &quot;connect&quot;:
+            calls.append(here + [&quot;answered&quot;])
+        if not outs:
+            if applet != &quot;connect&quot;:
+                calls.append(here)
+            return
+        for out, target in outs.items():
+            step = [] if out == &quot;next&quot; else [&quot;press &quot; + out if is_key(out) else out]
+            walk(target, here + step, seen + [s])
+
+    walk(start, [], [])
+    return calls[:MOST_CALLS]
+
+
+def check(text):
+    steps, bad = parse(text)
+    notes = [[&quot;stop&quot;, line[:60], &quot;this line can&#x27;t be read&quot;] for line in bad]
+    if not steps:
+        return {&quot;answer&quot;: &quot;stop&quot;, &quot;notes&quot;: notes or [[&quot;stop&quot;, &quot;Flow&quot;, &quot;it has no steps&quot;]], &quot;calls&quot;: []}
+    start = list(steps)[0]
+    live = reachable(steps, start)
+    for s, (applet, outs) in steps.items():
+        if s not in live:
+            notes.append([&quot;look&quot;, s, &quot;no caller can ever get here&quot;])
+            continue
+        for out in NEEDS[applet]:
+            if out not in outs:
+                notes.append([&quot;stop&quot;, s, f&quot;nothing is set for when {SAID[out]}&quot;])
+        for out, target in outs.items():
+            if target not in steps:
+                notes.append([&quot;stop&quot;, s, f&quot;“{out}” goes to {target}, which does not exist&quot;])
+        keys = sum(1 for o in outs if is_key(o))
+        if applet == &quot;ivr menu&quot; and keys == 0:
+            notes.append([&quot;stop&quot;, s, &quot;the menu has no keys&quot;])
+        if keys &gt; 5:
+            notes.append([&quot;look&quot;, s, f&quot;the menu has {keys} options, and the docs advise 4 or 5 at most&quot;])
+    for s, silent in loops(steps, live):
+        notes.append([&quot;stop&quot;, s, &quot;a caller who stays silent comes back here again and again&quot; if silent else &quot;when nobody answers, the call goes round here forever&quot;])
+    if not any(steps[s][0] in (&quot;connect&quot;, &quot;transfer&quot;, &quot;voicemail&quot;) for s in live):
+        notes.append([&quot;look&quot;, start, &quot;a caller can never reach a person or leave a message&quot;])
+    levels = [n[0] for n in notes]
+    return {&quot;answer&quot;: &quot;stop&quot; if &quot;stop&quot; in levels else &quot;look&quot; if notes else &quot;ready&quot;, &quot;notes&quot;: notes, &quot;calls&quot;: test_calls(steps, start)}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_flow_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_flow_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break a flow and see.</h2><p>Pick one of the four, then delete a route or change a name. Nothing leaves your browser.</p><div class="demo"><div id="fl"><style>#fl textarea{width:100%;box-sizing:border-box;min-height:290px;font:14px/1.65 var(--mono);padding:14px;border:1px solid #85819c;border-radius:12px;background:#fff;color:#1d1b26;margin-top:4px}#fl .p{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#fl .p button{font:15px var(--body);background:#fff;color:#6d23bd;border:1px solid #c49be9;border-radius:999px;padding:10px 17px;min-height:44px;cursor:pointer}#fla{font:700 1.45em var(--display);margin:16px 0 4px}#fl li{margin:7px 0;overflow-wrap:anywhere}#fl h3{margin:20px 0 4px;font-size:1.05em}</style><div class="p" role="group" aria-label="Call flows to try"></div><label>The call flow, one step per line<textarea id="flt" spellcheck="false"></textarea></label><div aria-live="polite"><p id="fla"></p><ul id="fll"></ul><h3 id="flh"></h3><ol id="flc"></ol></div></div>
+<script>(function(){var NEEDS={"greeting":["next"],"ivr menu":["timeout","invalid"],"connect":["no answer","busy"],"voicemail":[],"email":[],"sms":[],"business hours":["within","outside"],"passthru":[],"transfer":[],"hangup":[]},SAID={"timeout":"the caller presses nothing","invalid":"the caller presses a wrong key","no answer":"nobody answers","busy":"everyone is busy","within":"the office is open","outside":"the office is closed","next":"the message ends"},MOST=60;
+function parse(t){var S=new Map(),bad=[];t.replace(/\r/g,"").split("\n").forEach(function(l){l=l.replace(/^[ \t]+|[ \t]+$/g,"");if(!l||l[0]==="#")return;var m=/^([A-Za-z0-9 ]+?) *: *([A-Za-z ]+?) *(\|.*)?$/.exec(l);if(!m||!Object.prototype.hasOwnProperty.call(NEEDS,m[2].toLowerCase())||S.has(m[1])){bad.push(l);return}var o=new Map(),ok=true;(m[3]||"").split("|").slice(1).forEach(function(x){var p=/^ *([A-Za-z0-9*# ]+?) *-> *([A-Za-z0-9 ]+?) *$/.exec(x);if(p&&!o.has(p[1].toLowerCase()))o.set(p[1].toLowerCase(),p[2]);else ok=false});if(ok)S.set(m[1],[m[2].toLowerCase(),o]);else bad.push(l)});return[S,bad]}
+function isKey(o){return/^[0-9*#]$/.test(o)}
+function reachable(S,a){var seen=[],q=[a];while(q.length){var s=q.shift();if(S.has(s)&&seen.indexOf(s)<0){seen.push(s);S.get(s)[1].forEach(function(t){q.push(t)})}}return seen}
+function loops(S,L){var F=[];L.forEach(function(a){var seen=[],s=a;while(S.has(s)&&seen.indexOf(s)<0){seen.push(s);var x=S.get(s),O=x[0]==="ivr menu"?["after retries","timeout"]:x[0]==="connect"?["no answer","busy"]:["outside","next"],n=O.filter(function(o){return x[1].has(o)});s=n.length?x[1].get(n[0]):""}if(S.has(s)){var g=seen.slice(seen.indexOf(s)),m=Array.from(S.keys()).filter(function(k){return g.indexOf(k)>=0})[0];if(!F.some(function(f){return f[0]===m}))F.push([m,g.some(function(k){return S.get(k)[0]==="ivr menu"})])}});return F}
+function testCalls(S,a){var C=[];function walk(s,said,seen){if(C.length>=MOST)return;if(!S.has(s)||seen.indexOf(s)>=0){C.push(said.concat([seen.indexOf(s)>=0?"back to "+s:"broken: "+s]));return}var x=S.get(s),h=said.concat([s]);if(x[0]==="connect")C.push(h.concat(["answered"]));if(!x[1].size){if(x[0]!=="connect")C.push(h);return}x[1].forEach(function(t,o){walk(t,h.concat(o==="next"?[]:[isKey(o)?"press "+o:o]),seen.concat([s]))})}walk(a,[],[]);return C.slice(0,MOST)}
+function check(t){var P=parse(t),S=P[0],N=P[1].map(function(l){return["stop",l.slice(0,60),"this line can't be read"]});if(!S.size)return{answer:"stop",notes:N.length?N:[["stop","Flow","it has no steps"]],calls:[]};var a=S.keys().next().value,L=reachable(S,a);
+S.forEach(function(x,s){if(L.indexOf(s)<0){N.push(["look",s,"no caller can ever get here"]);return}NEEDS[x[0]].forEach(function(o){if(!x[1].has(o))N.push(["stop",s,"nothing is set for when "+SAID[o]])});var k=0;x[1].forEach(function(t,o){if(isKey(o))k++;if(!S.has(t))N.push(["stop",s,"“"+o+"” goes to "+t+", which does not exist"])});if(x[0]==="ivr menu"&&!k)N.push(["stop",s,"the menu has no keys"]);if(k>5)N.push(["look",s,"the menu has "+k+" options, and the docs advise 4 or 5 at most"])});
+loops(S,L).forEach(function(g){N.push(["stop",g[0],g[1]?"a caller who stays silent comes back here again and again":"when nobody answers, the call goes round here forever"])});if(!L.some(function(s){return["connect","transfer","voicemail"].indexOf(S.get(s)[0])>=0}))N.push(["look",a,"a caller can never reach a person or leave a message"]);var V=N.map(function(n){return n[0]});return{answer:V.indexOf("stop")>=0?"stop":N.length?"look":"ready",notes:N,calls:testCalls(S,a)}}
+
+var q=function(i){return document.getElementById(i)},C=[{"title": "Kaveri Dental, Pune", "flow": "Hours: Business Hours | within -> Welcome | outside -> Closed\nWelcome: Greeting | next -> Menu\nMenu: IVR Menu | 1 -> Appointments | 2 -> Billing | timeout -> Menu | invalid -> Menu | after retries -> Appointments\nAppointments: Connect | no answer -> Message | busy -> Message\nBilling: Connect | no answer -> Message | busy -> Message\nClosed: Greeting | next -> Message\nMessage: Voicemail | next -> Tell Us\nTell Us: Email"}, {"title": "The example in Exotel's docs", "flow": "# From “Setting Up a Call Flow”, 23 Dec 2026\nWelcome: Greeting | next -> Menu\nMenu: IVR Menu | 1 -> Technical | 2 -> Billing | 3 -> Sales | timeout -> Sorry | invalid -> Sorry\nSorry: Greeting | next -> Menu\nTechnical: Connect | no answer -> Tech Message\nBilling: Connect | no answer -> Message\nSales: Connect | no answer -> Message\nTech Message: Voicemail | next -> Notify\nNotify: Email\nMessage: Voicemail"}, {"title": "Ridgeline Couriers, Hyderabad", "flow": "Welcome: Greeting | next -> Menu\nMenu: IVR Menu | 1 -> Track | 2 -> Pickup | 3 -> Complaints | timeout -> Goodbye | invalid -> Menu\nTrack: Passthru | found -> Status | not found -> Pickup\nStatus: SMS | next -> Goodbye\nPickup: Connect | no answer -> Voicemail Box | busy -> Menu\nComplaints: Connect | no answer -> Manager | busy -> Manager\nManager: Connect | no answer -> Complaints | busy -> Complaints\nNight Desk: Voicemail\nGoodbye: Hangup"}, {"title": "Sundar Finance, Chennai", "flow": "Welcome: Greeting | next -> Menu\nMenu: IVR Menu | 1 -> Loans | 2 -> Loans | 3 -> Cards | 4 -> Cards | 5 -> Loans | 6 -> Cards | 7 -> Bye | timeout -> Bye | invalid -> Menu\nLoans: Connect | no answer -> Record | busy -> Record\nCards: Connect | no answer -> Record | busy -> Record\nRecord: Voicemail | next -> Bye\nBye: Hangup"}];function li(p,t){var l=document.createElement('li');l.textContent=t;q(p).append(l)}function run(){var r=check(q('flt').value);q('fla').textContent={ready:'Ready to test',look:'Look at this first',stop:'Fix this before you publish'}[r.answer];q('fll').textContent=q('flc').textContent='';r.notes.forEach(function(n){li('fll',n[1]+': '+n[2]+'.')});q('flh').textContent=r.calls.length?'Test calls to make: '+r.calls.length:'';r.calls.forEach(function(c){li('flc',c.join(' → '))})}C.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c.title;b.onclick=function(){q('flt').value=c.flow;run()};document.querySelector('#fl .p').append(b)});q('flt').value=C[2].flow;q('flt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Implementation Engineer - 1 · Bengaluru</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Voice, on my own laptop</h3><p>Soul Yatri Voice is a speech-to-speech system for English, Hindi and Gujarati. I worked on interruptions, language routing and 24 kHz audio streaming.</p></div><div class="card"><h3>Client work</h3><p>FastAPI, Next.js and React Native in client projects for US companies at Taiuo Tech, from the build to the delivery.</p></div><div class="card"><h3>Explaining and running things</h3><p>I was Head of Operations at Go Shoonya until July 2025, and I lead finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>What I would need to learn</h3><p>Telephony such as PRI and VoIP, and contact center software. I haven&#x27;t installed one for a customer yet.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software, and my B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which path do customers forget most often?</h2><p>I live in Mumbai, will move to Bengaluru and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Implementation Engineer - 1%20at%20Exotel">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Exotel_Implementation_Engineer_1.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Exotel. Colours and type follow <a href="https://exotel.com/" rel="noopener nofollow">Exotel’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
