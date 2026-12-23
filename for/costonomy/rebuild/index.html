@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Before you blame the kitchen: a concept for Costonomy</title><meta name="description" content="Five weeks where raita ran 39 kg over. Each has a different cause.">
+<meta property="og:title" content="Before you blame the kitchen: a concept for Costonomy"><meta property="og:description" content="Five weeks where raita ran 39 kg over. Each has a different cause."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#faf7f2;color:#1c1917;font-family:"Hanken Grotesk",system-ui,sans-serif}.note{background:#1c1917;color:#fff}h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(32px,6vw,50px)}h1+p{color:#57534e}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{font:inherit;padding:10px 18px;border:1px solid #1c1917;border-radius:6px;background:#fff;color:#1c1917;cursor:pointer}button[aria-pressed=true]{background:#1c1917;color:#fff}:focus-visible{outline:3px solid #b93a0a;outline-offset:2px}
+.c{background:#fff;border:1px solid #e2dace;border-radius:16px;padding:22px}.g{font-size:19px;margin:0 0 14px}ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:8.5em 1fr;gap:4px 14px;padding:12px 0;border-top:1px solid #e2dace}li b{font-weight:600}li.p{color:#a33208}
+.v{border-top:2px solid #1c1917;margin-top:4px;padding-top:16px}.v h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:30px;line-height:1.15;margin:0 0 4px}.v p{margin:0}@media(max-width:560px){li{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Costonomy. The real product is <a href="https://costonomy.ai">Costonomy</a>. These five weeks are made up.</header>
+<main><h1>Before you blame the kitchen</h1><p>In all five weeks, raita ran about 39 kg over. The reason is different each time.</p>
+<div class="b" role="group" aria-label="Weeks"><button type="button">Week A</button><button type="button">Week B</button><button type="button">Week C</button><button type="button">Week D</button><button type="button">Week E</button></div>
+<div class="c" aria-live="polite"><p class="g" id="g"></p><ol id="l"></ol><div class="v"><h2 id="h"></h2><p id="w"></p></div></div></main>
+<script>(function(){
+
+const sum = (a          ) => a.reduce((x, y) => x + y, 0);
+const mean = (a          ) => sum(a) / a.length;
+const kg = (n        ) => `${n.toFixed(1)} kg`;
+function why(w      )         {
+  const plates = sum(w.shifts.map(s => s.plates));
+  const expected = plates * w.recipe / 1000;
+  const used = w.opening + sum(w.bills.map(b => b.kg)) - w.closing;
+  const gap = used - expected - w.wasted;
+  const slack = Math.max(0.08 * expected, 0.5);
+  const closes = (kgOff        ) => Math.abs(gap - kgOff) <= slack; // would this fix explain it all?
+  const steps         = [];
+  const end = (cause                 , todo        )         => ({ cause, do: todo, gap, rupees: Math.round(gap * w.price), steps });
+  if (Math.abs(gap) <= slack) return end('no gap', 'Nothing to fix this week.');
+  const seen = new Set        ();
+  const twice = w.bills.find(b => { const k = `${b.supplier}|${b.no}|${b.kg}`; if (seen.has(k)) return true; seen.add(k); return false; });
+  const alike = twice ? undefined : w.bills.find((b, i) => w.bills.some((c, j) => j < i && c.supplier === b.supplier && c.kg === b.kg && Math.abs(c.day - b.day) <= 1) && closes(b.kg));
+  steps.push({ check: 'Bills', found: twice ? `Bill ${twice.no} from ${twice.supplier} is in twice, ${kg(twice.kg)} each time.` : alike ? `Two bills from ${alike.supplier} are both ${kg(alike.kg)}, a day apart.` : 'No bill is in twice.', problem: !!(twice || alike) });
+  if (alike) return end('not known', `Ask ${alike.supplier} if those were two deliveries or one.`);
+  if (twice && closes(twice.kg)) return end('bill entered twice', `Delete the second copy of bill ${twice.no}.`);
+  const drift = w.nextOpening === undefined ? undefined : w.nextOpening - w.closing;
+  const off = drift !== undefined && Math.abs(drift) > slack;
+  steps.push({ check: 'Stock count', found: drift === undefined ? 'No opening count for the next morning yet.' : off ? `Closed at ${kg(w.closing)}, opened next morning at ${kg(w.nextOpening )}.` : 'The closing count matches the next morning.', problem: off });
+  if (off && closes(drift )) return end('stock count', `Correct the closing count to ${kg(w.nextOpening )}.`);
+  const low = w.shifts.find(s => w.usualPlates[s.name] && s.plates < 0.4 * w.usualPlates[s.name]);
+  const missing = low ? (w.usualPlates[low.name] - low.plates) * w.recipe / 1000 : 0;
+  steps.push({ check: 'Sales', found: low ? `${low.name} shows ${low.plates} plates. It usually sells about ${w.usualPlates[low.name]}.` : 'Every shift sold about its usual number.', problem: !!low });
+  if (low && Math.abs(gap - missing) <= slack + 0.25 * missing) return end('sales missing', `Check that ${low.name.toLowerCase()} sales reached the system.`);
+  const weighed = w.shifts.every(s => (s.weighed?.length ?? 0) >= 3);
+  const extra = weighed ? sum(w.shifts.map(s => s.plates * (mean(s.weighed ) - w.recipe))) / 1000 : 0;
+  const fits = weighed && extra > 0 && Math.abs(gap - extra) <= 0.25 * Math.abs(gap);
+  const worst = weighed ? [...w.shifts].sort((a, b) => mean(b.weighed ) - mean(a.weighed ))[0] : undefined;
+  steps.push({ check: 'Portions', found: weighed ? `Weighed plates explain ${kg(Math.max(0, extra))} of the ${kg(gap)}.` : 'Not enough plates were weighed.', problem: fits });
+  const clean = !steps.slice(0, 3).some(s => s.problem);
+  if (fits && clean) return end('portions', `Start with ${worst .name.toLowerCase()}: about ${Math.round(mean(worst .weighed ))} g a plate, against ${w.recipe} g.`);
+  const bad = steps.slice(0, 3).filter(s => s.problem).map(s => s.check.toLowerCase());
+  return end('not known', drift === undefined ? 'Count the stock again first. There’s no morning count to check it against.' : bad.length ? `Fix the ${bad.join(' and ')} first, then look again.` : weighed ? 'Portions don’t explain it. Ask about staff meals and unlogged waste.' : 'Weigh five plates in each shift before deciding.');
+}
+
+var W={"Week A":{"wasted":1.2,"recipe":60,"price":120,"usualPlates":{"Lunch":205,"Dinner":310,"Late night":205},"opening":12,"closing":14,"nextOpening":14,"bills":[{"no":"482","supplier":"Navya Dairy","day":1,"kg":39},{"no":"517","supplier":"Navya Dairy","day":4,"kg":8},{"no":"482","supplier":"Navya Dairy","day":2,"kg":39}],"shifts":[{"name":"Lunch","plates":200,"weighed":[58,61,60]},{"name":"Dinner","plates":320,"weighed":[62,59,60]},{"name":"Late night","plates":210,"weighed":[61,60,63]}]},"Week B":{"wasted":1.2,"recipe":60,"price":120,"usualPlates":{"Lunch":205,"Dinner":310,"Late night":205},"opening":12,"closing":14,"nextOpening":13.8,"bills":[{"no":"531","supplier":"Navya Dairy","day":1,"kg":46},{"no":"560","supplier":"Navya Dairy","day":4,"kg":40}],"shifts":[{"name":"Lunch","plates":200,"weighed":[90,94,92]},{"name":"Dinner","plates":320,"weighed":[107,111,106]},{"name":"Late night","plates":210,"weighed":[139,144,140]}]},"Week C":{"wasted":1.2,"recipe":60,"price":120,"usualPlates":{"Lunch":205,"Dinner":310,"Late night":205},"opening":12,"closing":17,"nextOpening":56,"bills":[{"no":"588","supplier":"Navya Dairy","day":1,"kg":49},{"no":"604","supplier":"Navya Dairy","day":4,"kg":40}],"shifts":[{"name":"Lunch","plates":200,"weighed":[58,61,60]},{"name":"Dinner","plates":320,"weighed":[62,59,60]},{"name":"Late night","plates":210,"weighed":[61,60,63]}]},"Week D":{"wasted":1.2,"recipe":60,"price":120,"usualPlates":{"Lunch":205,"Dinner":640,"Late night":205},"opening":12,"closing":14,"nextOpening":14,"bills":[{"no":"622","supplier":"Navya Dairy","day":1,"kg":40},{"no":"649","supplier":"Navya Dairy","day":4,"kg":26.8}],"shifts":[{"name":"Lunch","plates":200,"weighed":[58,61,60]},{"name":"Dinner","plates":0,"weighed":[62,59,60]},{"name":"Late night","plates":210,"weighed":[61,60,63]}]},"Week E":{"wasted":1.2,"recipe":60,"price":120,"usualPlates":{"Lunch":205,"Dinner":310,"Late night":205},"opening":12,"closing":14,"nextOpening":14,"bills":[{"no":"671","supplier":"Navya Dairy","day":1,"kg":46},{"no":"690","supplier":"Navya Dairy","day":4,"kg":40}],"shifts":[{"name":"Lunch","plates":200},{"name":"Dinner","plates":320},{"name":"Late night","plates":210}]}},g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button')),H={'no gap':'Nothing to fix','bill entered twice':'A bill was entered twice','stock count':'The stock was counted wrong','sales missing':'Dinner sales are missing','portions':'It’s the portions','not known':'Not enough to say yet'};
+function run(k){var a=why(W[k]),l=g('l');g('g').textContent='Raita: '+a.gap.toFixed(1)+' kg over the recipes, worth ₹'+a.rupees.toLocaleString('en-IN')+'.';l.textContent='';a.steps.forEach(function(s){var i=document.createElement('li'),b=document.createElement('b'),t=document.createElement('span');b.textContent=s.check;t.textContent=s.found;i.appendChild(b);i.appendChild(t);if(s.problem)i.className='p';l.appendChild(i)});g('h').textContent=H[a.cause];g('w').textContent=a.do;B.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===k)})}
+B.forEach(function(b){b.addEventListener('click',function(){run(b.textContent)})});run('Week A')})();</script></body></html>
