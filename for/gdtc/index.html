@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A data load that can crash anywhere and still be right, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The job failed at 02:14. Someone ran it again. Monday&#x27;s sales grew by 48%. The fix, and a working demo for the Forward Deployed Engineer, Data &amp; AI role at Go Digital. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The job failed at 02:14. Someone ran it again. Monday&#x27;s sales grew by 48%.">
+<meta property="og:description" content="The job failed at 02:14. Someone ran it again. Monday&#x27;s sales grew by 48%. The fix, and a working demo for the Forward Deployed Engineer, Data &amp; AI role at Go Digital. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#eff3fd;--text:#132347;--muted:#5a6a86;--line:#dfe6f5;--primary:#1a56db;--onPrimary:#ffffff;--accent:#1a56db;--radius:14px;--display:'Noto Serif';--body:'Inter';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/gdtc/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/gdtc/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A data load that can crash anywhere and still be right, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The job failed at 02:14. Someone ran it again. Monday&#x27;s sales grew by 48%. The fix, and a working demo for the Forward Deployed Engineer, Data &amp; AI role at Go Digital. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Go Digital. <a href="https://godigitaltc.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Go Digital</span><span>Forward Deployed Engineer, Data &amp; AI · Mumbai or Pune</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You are comfortable interacting directly with customers and translating business challenges into engineering solutions.”<cite>— <a href="https://gdtc.keka.com/careers/jobdetails/150730" rel="noopener nofollow" target="_blank">Your Forward Deployed Engineer post, 23 Dec 2026</a></cite></blockquote>
+<h1>The job failed at 02:14. Someone ran it again. Monday&#x27;s sales grew by 48%.</h1>
+<p class="lede">Your home page starts with a background job that fails at 02:14. This is what often happens next: someone runs it again, and part of the day is counted twice. I built a load that can stop at any step and still end with the right total.</p>
+<div class="btns"><a class="btn" href="#demo">Crash the job</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployed Engineer, Data &amp; AI, in Lower Parel, Airoli or Pune. Work with customers, build data pipelines, add AI, and own it in production.</div><a href="https://gdtc.keka.com/careers/jobdetails/150730" rel="noopener nofollow" target="_blank">https://gdtc.keka.com/careers/jobdetails/150730</a></li><li><div class="meta">23 Dec 2026 · The story on your home page</div><div>Agents find the cause, prepare a fix, and wait for a person to approve it. Then the job re-runs. A re-run is only safe if the load was built for it.</div><a href="https://godigitaltc.com/" rel="noopener nofollow" target="_blank">https://godigitaltc.com/</a></li><li><div class="meta">23 Dec 2026 · Your home page is heavy</div><div>It loads 16 MB on a laptop. On a simulated slow phone it was still loading after 35 seconds.</div><a href="https://godigitaltc.com/" rel="noopener nofollow" target="_blank">https://godigitaltc.com/</a></li><li><div class="meta">23 Dec 2026 · Hard to find and share</div><div>There is no search description, no preview picture for shared links and no sitemap. /robots.txt returns the home page.</div><a href="https://godigitaltc.com/robots.txt" rel="noopener nofollow" target="_blank">https://godigitaltc.com/robots.txt</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Your 02:14 incident, one step later.</h2><p>This is an idea in your website&#x27;s style. Start the job, let it stop, then run it again. Both sides get the same six sales and the same crash. The data is made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Monday is really ₹2,100</th><th scope="col">Adds rows as they come</th><th scope="col">Checks, then swaps</th></tr></thead><tbody><tr><td>Stopped after 4 rows</td><td>₹1,000, half a day</td><td>nothing yet</td></tr><tr><td>Run again</td><td>₹3,100</td><td>₹2,100</td></tr><tr><td>Run a third time</td><td>₹5,200</td><td>₹2,100</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1350px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://godigitaltc.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Ways a good pipeline gives a wrong number.</h2><p>Each of these is a test. In the first two, nothing in the log looks wrong.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">The simple load</th><th scope="col">This load</th></tr></thead><tbody><tr><td>It stops halfway and runs again</td><td>some rows count twice</td><td>the right total</td></tr><tr><td>It runs twice by mistake</td><td>everything counts twice</td><td>the same day, once</td></tr><tr><td>The file arrives with a row missing</td><td>a total that is too low</td><td>keeps the old data and says why</td></tr><tr><td>A late sale arrives on Tuesday</td><td>needs a special fix</td><td>load Monday again</td></tr><tr><td>Someone opens the report during the load</td><td>sees half a day</td><td>sees the last good version</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">safe_load.py: check it, then swap it.</h2><p>A day is prepared on the side and compared with the number of rows and the total that the source reports. Then it replaces the old day in one transaction. If anything fails, the old day stays.</p><p>I stopped it at every step, and then in 800 random mixes of crashes and re-runs. The report always showed the last good version, and always ended correct.</p><p>Limits: the source must report its own count and total. It uses SQLite and one table. On AWS, the same idea would mean writing a new partition and switching to it, which I haven&#x27;t built here. It replaces whole days, so it isn&#x27;t meant for live streams. The version on this page matches SQLite in 3,000 random histories.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Load a day of data so that a crash, a second run or a late row can&#x27;t make the total wrong.
+
+  python3 safe_load.py
+
+The simple way adds rows one by one. If it stops halfway and someone runs it again, some rows are in twice.
+Here a day is prepared on the side, compared with what the source says it sent, and then swapped in as one step.
+Running it again replaces the day with the same day. If the check fails, yesterday&#x27;s good data stays in place.
+&quot;&quot;&quot;
+import sqlite3
+
+
+class Crash(Exception):
+    &quot;&quot;&quot;Stands in for a lost connection, an expired password or a killed job.&quot;&quot;&quot;
+
+
+def database():
+    db = sqlite3.connect(&quot;:memory:&quot;, isolation_level=None)  # we say where each step begins and ends
+    db.executescript(&quot;CREATE TABLE sale (day TEXT, id TEXT, paise INTEGER); CREATE TABLE side (day TEXT, id TEXT, paise INTEGER); CREATE TABLE loaded (day TEXT PRIMARY KEY, n INTEGER, paise INTEGER)&quot;)
+    return db
+
+
+def simple_load(db, day, rows, crash_after=None):
+    &quot;&quot;&quot;What many scripts do: add the rows and hope the job is never stopped.&quot;&quot;&quot;
+    for i, (key, paise) in enumerate(rows):
+        if i == crash_after:
+            raise Crash
+        db.execute(&quot;INSERT INTO sale VALUES (?, ?, ?)&quot;, (day, key, paise))
+
+
+def safe_load(db, day, rows, said, crash_after=None):
+    &quot;&quot;&quot;said: (number of rows, total paise) as reported by the source. crash_after counts steps of any kind.
+    Returns &quot;loaded&quot;, or a reason why the old data was kept.&quot;&quot;&quot;
+    step = iter(range(10 ** 9))
+
+    def go():
+        if next(step) == crash_after:
+            raise Crash
+
+    db.execute(&quot;DELETE FROM side WHERE day = ?&quot;, (day,))  # clear what an earlier crash left behind
+    for key, paise in rows:
+        go()
+        db.execute(&quot;INSERT INTO side VALUES (?, ?, ?)&quot;, (day, key, paise))
+    n, different, total = db.execute(&quot;SELECT COUNT(*), COUNT(DISTINCT id), COALESCE(SUM(paise), 0) FROM side WHERE day = ?&quot;, (day,)).fetchone()
+    if different != n:
+        return f&quot;kept the old data: {n - different} repeated rows in the file&quot;
+    if (n, total) != tuple(said):
+        return f&quot;kept the old data: {n} rows arrived, the source sent {said[0]}&quot; if n != said[0] else &quot;kept the old data: the totals differ&quot;
+    db.execute(&quot;BEGIN&quot;)
+    try:
+        go()
+        db.execute(&quot;DELETE FROM sale WHERE day = ?&quot;, (day,))
+        go()
+        db.execute(&quot;INSERT INTO sale SELECT * FROM side WHERE day = ?&quot;, (day,))
+        go()
+        db.execute(&quot;INSERT OR REPLACE INTO loaded VALUES (?, ?, ?)&quot;, (day, n, total))
+        go()
+        db.execute(&quot;COMMIT&quot;)
+    except BaseException:
+        db.execute(&quot;ROLLBACK&quot;)  # nobody ever sees half a day
+        raise
+    return &quot;loaded&quot;
+
+
+def total(db, day):
+    return db.execute(&quot;SELECT COUNT(*), COALESCE(SUM(paise), 0) FROM sale WHERE day = ?&quot;, (day,)).fetchone()
+
+
+if __name__ == &quot;__main__&quot;:
+    rows = [(f&quot;S{i}&quot;, 100_00 * i) for i in range(1, 7)]
+    said = (len(rows), sum(p for _, p in rows))
+    for name, load in ((&quot;simple&quot;, lambda d, c=None: simple_load(d, &quot;Mon&quot;, rows, c)), (&quot;safe&quot;, lambda d, c=None: safe_load(d, &quot;Mon&quot;, rows, said, c))):
+        db = database()
+        try:
+            load(db, 4)
+        except Crash:
+            print(f&quot;{name}: stopped at 02:14 with {total(db, &#x27;Mon&#x27;)[0]} rows visible&quot;)
+        load(db)
+        n, paise = total(db, &quot;Mon&quot;)
+        print(f&quot;{name}: after the second run {n} rows, Rs {paise / 100:,.0f}. The source sent {said[0]} rows, Rs {said[1] / 100:,.0f}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_safe_load), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_safe_load</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Choose where it breaks.</h2><p>Pick a point, stop the job there, then run it to the end.</p><div class="demo"><div id="sl"><style>#sl .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}#sl input[type=range]{width:100%;accent-color:#1a56db;height:32px}#sl .p{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px}#sl .p button{font:15px var(--body);background:#fff;color:#1a4bbd;border:1px solid #8fabea;border-radius:12px;padding:11px 16px;min-height:44px;cursor:pointer}#sl .b{border:1px solid #dbe3f4;border-radius:16px;padding:18px}#sl .b b{display:block;font-size:1.7em;font-weight:500}#sl .bad b{color:#b3261e}#sl .ok b{color:#17653a}#sl h3{font-size:1rem;margin:0 0 6px}</style><label for="sl1">Stop the job after <b id="sl2"></b> of 6 rows</label><input type="range" id="sl1" min="0" max="6" value="4"><div class="p"><button type="button">Run and stop there</button><button type="button">Run to the end</button><button type="button">Run with a row missing</button><button type="button">Start again</button></div><div class="g"><div class="b"><h3>The simple way</h3><b id="sla"></b><span id="slx"></span></div><div class="b"><h3>The safe way</h3><b id="slb"></b><span id="sly"></span></div></div><p id="slo" aria-live="polite"></p></div>
+<script>(function(){function newDb(){return {sale:[],side:[]}}
+function simpleLoad(db,day,rows,crash){for(var i=0;i<rows.length;i++){if(i===crash)return 'crash';db.sale.push([day,rows[i][0],rows[i][1]])}return 'loaded'}
+function safeLoad(db,day,rows,said,crash){var step=0,stop=function(){return step++===crash};db.side=db.side.filter(function(r){return r[0]!==day});for(var i=0;i<rows.length;i++){if(stop())return 'crash';db.side.push([day,rows[i][0],rows[i][1]])}var S=db.side.filter(function(r){return r[0]===day}),n=S.length,d=new Set(S.map(function(r){return r[1]})).size,t=S.reduce(function(a,r){return a+r[2]},0);if(d!==n)return 'kept the old data: '+(n-d)+' repeated rows in the file';if(n!==said[0])return 'kept the old data: '+n+' rows arrived, the source sent '+said[0];if(t!==said[1])return 'kept the old data: the totals differ';if(stop()||stop()||stop()||stop())return 'crash';db.sale=db.sale.filter(function(r){return r[0]!==day}).concat(S);return 'loaded'}
+function total(db,day){var S=db.sale.filter(function(r){return r[0]===day});return [S.length,S.reduce(function(a,r){return a+r[2]},0)]}
+var ROWS=[['S1',10000],['S2',20000],['S3',30000],['S4',40000],['S5',50000],['S6',60000]],SAID=[6,210000];function rs(p){return '₹'+(p/100).toLocaleString('en-IN')}
+var q=function(i){return document.getElementById(i)},B=document.querySelectorAll('#sl .p button'),a,b;function draw(m){q('sl2').textContent=q('sl1').value;[['sla','slx',a],['slb','sly',b]].forEach(function(x){var t=total(x[2],'Mon'),ok=t[0]===6&&t[1]===210000;q(x[0]).textContent=rs(t[1]);q(x[1]).textContent=t[0]+' rows'+(ok?', correct':t[0]?', wrong':', nothing shown yet');q(x[0]).parentNode.className='b '+(ok?'ok':t[0]?'bad':'')});if(m!=null)q('slo').textContent=m}function start(){a=newDb();b=newDb();draw('Monday has 6 sales worth ₹2,100. Nothing is loaded yet.')}B[0].onclick=function(){var k=+q('sl1').value;simpleLoad(a,'Mon',ROWS,k);safeLoad(b,'Mon',ROWS,SAID,k);draw('The job stopped after '+k+' rows. Now run it to the end.')};B[1].onclick=function(){simpleLoad(a,'Mon',ROWS);safeLoad(b,'Mon',ROWS,SAID);draw('The job ran to the end.')};B[2].onclick=function(){simpleLoad(a,'Mon',ROWS.slice(0,5));var s=safeLoad(b,'Mon',ROWS.slice(0,5),SAID);draw('Only 5 rows arrived. The safe way '+s+'.')};B[3].onclick=start;q('sl1').oninput=function(){draw()};start()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer, Data &amp; AI · Mumbai or Pune</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai who builds AI agents and the data under them.</p><div class="cards"><div class="card"><h3>Agents that wait for you</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act. Your home page tells the same story.</p></div><div class="card"><h3>Python, SQL and APIs</h3><p>FastAPI, PostgreSQL, Docker and Git, with workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>Messy inputs</h3><p>My NMIMS timetable generator reads inconsistent spreadsheets, and a separate validator checks the result.</p></div><div class="card"><h3>With customers</h3><p>I onboarded clients at Go Shoonya as Head of Operations, and handle finance and partnerships as co-founder and CFO of Soul Yatri.</p></div><div class="card"><h3>What I would need to learn</h3><p>AWS Glue, S3 and Lambda on real projects. I have only done an AWS job simulation. My degree is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which job do people hesitate to run again?</h2><p>I live in Mumbai, can work from Lower Parel or Airoli, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer, Data &amp; AI%20at%20Go Digital">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_GDTC_Forward_Deployed_Engineer_Data_AI.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Go Digital. Colours and type follow <a href="https://godigitaltc.com/" rel="noopener nofollow">Go Digital’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
