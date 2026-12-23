@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approval rules compared before and after an ERP move, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An invoice for 50,000.50. Nobody has to approve it. The fix, and a working demo for the Forward Deployed Engineer role at Lab0. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="An invoice for 50,000.50. Nobody has to approve it.">
+<meta property="og:description" content="An invoice for 50,000.50. Nobody has to approve it. The fix, and a working demo for the Forward Deployed Engineer role at Lab0. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#eff4f1;--text:#0a0c0b;--muted:#4b5650;--line:#d5ddd8;--primary:#047958;--onPrimary:#ffffff;--accent:#047958;--radius:12px;--display:'Space Grotesk';--body:'Inter';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/lab0/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/lab0/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Approval rules compared before and after an ERP move, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An invoice for 50,000.50. Nobody has to approve it. The fix, and a working demo for the Forward Deployed Engineer role at Lab0. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Lab0. <a href="https://lab0.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Lab0</span><span>Forward Deployed Engineer · Bengaluru</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Follow one rule through go-live”<cite>— <a href="https://lab0.ai/" rel="noopener nofollow" target="_blank">From your home page, seen 24 Dec 2026</a></cite></blockquote>
+<h1>An invoice for 50,000.50. Nobody has to approve it.</h1>
+<p class="lede">This demo follows one rule through a migration: who approves an invoice. It compares the old and new rules for every possible amount, and writes the test amounts for each difference.</p>
+<div class="btns"><a class="btn" href="#demo">Compare two sets of rules</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>Forward Deployed Engineer: Enterprise Implementations, in Bengaluru, working on live Oracle, SAP and Dynamics 365 programs.</div><a href="https://lab0.ai/careers" rel="noopener nofollow" target="_blank">https://lab0.ai/careers</a></li><li><div class="meta">24 Dec 2026 · People approve</div><div>Your home page says that a consultant approves each change. So the demo changes nothing. It lists what a consultant has to decide.</div><a href="https://lab0.ai/" rel="noopener nofollow" target="_blank">https://lab0.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Three differences, in your website&#x27;s style.</h2><p>Both sets of rules are made up. I haven&#x27;t used your product, so I don&#x27;t know how it checks this today.</p><div class="tablewrap"><table><thead><tr><th scope="col">Amount</th><th scope="col">What happened in the move</th></tr></thead><tbody><tr><td>50,000.01 to 50,000.99</td><td>no rule covers it, because the new one starts at 50,001</td></tr><tr><td>200,000 exactly</td><td>two rules apply</td></tr><tr><td>200,000.01 to 250,000</td><td>moves from the finance manager to the CFO</td></tr><tr><td>everything else</td><td>same approver</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:960px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://lab0.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Reading the two lists side by side is not enough.</h2><p>“50,000.01” and “50,001” look alike in a workbook. The gap is only 0.99 wide, and an invoice only has to land in it once.</p><p>The change at 200,000 may be on purpose. The demo can&#x27;t know, so it asks.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">approvals.py: every amount, down to one cent.</h2><p>An agent can read the rules from an old setup document. This comparison then needs no model: it cuts the number line wherever a rule starts or ends, and checks each piece once.</p><p>One test builds 400 random pairs of rule sets and compares the result with asking the rules directly, amount by amount.</p><p>Limits: it looks at amounts only. Real approval rules also use company, cost centre, currency, delegation and dates. I have no Oracle or SAP experience, so the example is a simple one. The version on this page matches Python on 8,000 random pairs.</p>
+<pre><code>&quot;&quot;&quot;Moving invoice approval rules to a new ERP: which amounts get a different approver, two approvers, or none?
+
+Rule: from | to | approver      (both ends included; use - for no upper limit)
+Amounts are kept in cents, so a gap of one cent between 50,000 and 50,000.01 is found too.
+&quot;&quot;&quot;
+import re
+
+TOP = 10 ** 15                                   # stands for &quot;no limit&quot;
+
+
+def cents(s):
+    m = re.match(r&quot;^([0-9][0-9,]{0,14})(?:\.([0-9]{1,2}))?$&quot;, s)
+    return int(m[1].replace(&quot;,&quot;, &quot;&quot;)) * 100 + int(((m[2] or &quot;&quot;) + &quot;00&quot;)[:2]) if m else None
+
+
+def money(c):
+    if c &gt;= TOP - 1:
+        return &quot;no limit&quot;
+    return re.sub(&quot;(?&lt;=[0-9])(?=(?:[0-9]{3})+$)&quot;, &quot;,&quot;, str(c // 100)) + (f&quot;.{c % 100:02d}&quot; if c % 100 else &quot;&quot;)
+
+
+def rules(text):
+    out, bad = [], []
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        if not line.strip(&quot; \t&quot;):
+            continue
+        c = [x.strip(&quot; \t&quot;) for x in line.split(&quot;|&quot;)]
+        low = cents(c[0]) if len(c) == 3 else None
+        high = (TOP - 1 if c[1] == &quot;-&quot; else cents(c[1])) if len(c) == 3 else None
+        if low is None or high is None or high &lt; low or not c[2]:
+            bad.append(line.strip(&quot; \t&quot;))
+        else:
+            out.append((low, high + 1, c[2]))
+    return out, bad
+
+
+def compare(old, new):
+    (a, bad_a), (b, bad_b) = rules(old), rules(new)
+    cuts = sorted({x for r in a + b for x in r[:2]} | {0, TOP})
+    who = lambda rs, at: sorted({r[2] for r in rs if r[0] &lt;= at &lt; r[1]})
+    parts = []
+    for low, high in zip(cuts, cuts[1:]):
+        before, after = who(a, low), who(b, low)
+        if parts and parts[-1][&quot;before&quot;] == before and parts[-1][&quot;after&quot;] == after:
+            parts[-1][&quot;high&quot;] = high
+        else:
+            parts.append({&quot;low&quot;: low, &quot;high&quot;: high, &quot;before&quot;: before, &quot;after&quot;: after})
+    for p in parts:
+        x, y = p[&quot;before&quot;], p[&quot;after&quot;]
+        p[&quot;kind&quot;] = &quot;none&quot; if not y and x else &quot;two&quot; if len(y) &gt; 1 else &quot;same&quot; if x == y else &quot;new&quot; if not x else &quot;changed&quot;
+        last = p[&quot;high&quot;] - 1
+        p[&quot;tests&quot;] = [] if p[&quot;kind&quot;] == &quot;same&quot; else [money(p[&quot;low&quot;])] + ([money(last)] if p[&quot;low&quot;] &lt; last &lt; TOP - 1 else [])
+        p[&quot;say&quot;] = {&quot;none&quot;: &quot;Nobody approves this in the new system&quot;, &quot;two&quot;: &quot;Two rules apply, so the result depends on their order&quot;, &quot;same&quot;: &quot;Same approver&quot;,
+                    &quot;new&quot;: &quot;The old system had no approver here&quot;, &quot;changed&quot;: f&quot;Moves from {&#x27; and &#x27;.join(x)} to {&#x27; and &#x27;.join(y)}&quot;}[p[&quot;kind&quot;]]
+    return {&quot;parts&quot;: parts, &quot;bad&quot;: bad_a + bad_b, &quot;open&quot;: sum(p[&quot;kind&quot;] != &quot;same&quot; for p in parts)}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_approvals), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_approvals</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Close the gap.</h2><p>Change 50,001 to 50,000.01 in the new system, and the first problem goes away. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb .g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:680px){#rb .g{grid-template-columns:1fr}}#rb textarea{width:100%;box-sizing:border-box;min-height:160px;font:15px/1.7 var(--mono);padding:13px;border:1px solid #6d7a73;border-radius:9px;background:#fff;color:#0a0c0b;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:15px var(--body);background:#047958;color:#fff;border:0;border-radius:9px;padding:11px 18px;min-height:44px;cursor:pointer}#rb .tt{font:600 1.3em var(--display);margin:16px 0 6px}#rb li{margin:9px 0;overflow-wrap:anywhere}</style><div class="g"><label>Old system: from, to, approver<textarea id="rba" spellcheck="false" wrap="off"></textarea></label><label>New system<textarea id="rbn" spellcheck="false" wrap="off"></textarea></label></div><button type="button" id="rbb">Start again</button><div aria-live="polite"><p class="tt" id="rbh"></p><ul id="rbl"></ul></div></div>
+<script>(function(){var TOP=1e15;
+function cents(s){var m=/^([0-9][0-9,]{0,14})(?:\.([0-9]{1,2}))?$/.exec(s);return m?+m[1].replace(/,/g,"")*100+ +((m[2]||"")+"00").slice(0,2):null}
+function money(c){if(c>=TOP-1)return"no limit";return String(Math.floor(c/100)).replace(/(\d)(?=(?:\d{3})+$)/g,"$1,")+(c%100?"."+("0"+c%100).slice(-2):"")}
+function rules(text){var out=[],bad=[],T=function(x){return x.replace(/^[ \t]+|[ \t]+$/g,"")};text.replace(/\r/g,"").split("\n").forEach(function(l){if(!T(l))return;var c=l.split("|").map(T),ok=c.length===3,a=ok?cents(c[0]):null,b=ok?(c[1]==="-"?TOP-1:cents(c[1])):null;if(a===null||b===null||b<a||!c[2])bad.push(T(l));else out.push([a,b+1,c[2]])});return[out,bad]}
+function compare(o,n){var A=rules(o),B=rules(n),C=[0,TOP],P=[],who=function(R,x){return Array.from(new Set(R.filter(function(r){return r[0]<=x&&x<r[1]}).map(function(r){return r[2]}))).sort()},eq=function(x,y){return JSON.stringify(x)===JSON.stringify(y)};A[0].concat(B[0]).forEach(function(r){C.push(r[0],r[1])});C=Array.from(new Set(C)).sort(function(a,b){return a-b});for(var i=0;i+1<C.length;i++){var x=who(A[0],C[i]),y=who(B[0],C[i]),l=P[P.length-1];if(l&&eq(l.before,x)&&eq(l.after,y))l.high=C[i+1];else P.push({low:C[i],high:C[i+1],before:x,after:y})}
+P.forEach(function(p){var x=p.before,y=p.after,z=p.high-1;p.kind=!y.length&&x.length?"none":y.length>1?"two":eq(x,y)?"same":!x.length?"new":"changed";p.tests=p.kind==="same"?[]:[money(p.low)].concat(p.low<z&&z<TOP-1?[money(z)]:[]);p.say={none:"Nobody approves this in the new system",two:"Two rules apply, so the result depends on their order",same:"Same approver",new:"The old system had no approver here",changed:"Moves from "+x.join(" and ")+" to "+y.join(" and ")}[p.kind]});return{parts:P,bad:A[1].concat(B[1]),open:P.filter(function(p){return p.kind!=="same"}).length}}
+var O="0 | 50,000 | Team lead\n50,000.01 | 250,000 | Finance manager\n250,000.01 | 1,000,000 | CFO\n1,000,000.01 | - | Board",N="0 | 50,000 | Team lead\n50,001 | 200,000 | Finance manager\n200,000 | 1,000,000 | CFO\n1,000,000.01 | - | Board",L={same:"Same",none:"Nobody",two:"Two people",changed:"Changed",new:"New rule"};
+var q=function(i){return document.getElementById(i)};function run(){var r=compare(q('rba').value,q('rbn').value);q('rbh').textContent=r.open?r.open+' ranges need a decision.':'Both systems give the same approver for every amount.';q('rbl').textContent='';r.parts.filter(function(p){return p.kind!=='same'}).forEach(function(p){var l=document.createElement('li'),b=document.createElement('strong');b.textContent=money(p.low)+(p.high-1>p.low?' to '+money(p.high-1):'')+': ';l.append(b,p.say+'. Test with '+p.tests.join(' and ')+'.');q('rbl').append(l)});if(r.bad.length){var l=document.createElement('li');l.textContent='Could not read: '+r.bad.join('; ');q('rbl').append(l)}}q('rbb').onclick=function(){q('rba').value=O;q('rbn').value=N;run()};q('rba').value=O;q('rbn').value=N;q('rba').oninput=q('rbn').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Bengaluru</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Finance and code</h3><p>I co-founded Soul Yatri, a wellness platform, and run its finance, operations and business planning. I also write Python and TypeScript.</p></div><div class="card"><h3>Work for clients</h3><p>At Taiuo Tech I work on AI products for US clients, with FastAPI, Next.js and response validation.</p></div><div class="card"><h3>Agents that wait for approval</h3><p>Human Graph connects voice agents to browser actions, with a person approving steps.</p></div><div class="card"><h3>What I would need to learn</h3><p>Oracle Fusion, SAP and Dynamics, and how large ERP programs run.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which rule breaks most often in a migration?</h2><p>I can move to Bengaluru and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20Lab0">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Lab0_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Lab0. Colours and type follow <a href="https://lab0.ai/" rel="noopener nofollow">Lab0’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
