@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>How Hindi says a number: a concept for Finesse</title><meta name="description" content="Type a Hindi line with a price, time or phone number and see the words a voice should read.">
+<meta property="og:title" content="How Hindi says a number: a concept for Finesse"><meta property="og:description" content="Type a Hindi line with a price, time or phone number and see the words a voice should read."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#0f0f0f;color:#fff;font-family:"Golos Text",system-ui,sans-serif}.note{background:#262626;color:#fff}h1{font-weight:500}h1+p{color:#c9c9c9}
+label{display:block;color:#c9c9c9;margin-bottom:8px}input{font:inherit;font-size:clamp(20px,4.4vw,28px);width:100%;padding:16px 20px;border:1px solid #8a8a8a;border-radius:18px;background:#1b1b1b;color:#fff}:focus-visible{outline:3px solid #ffb693;outline-offset:2px}
+.o{margin:18px 0 22px;padding:24px;border-radius:24px;background:linear-gradient(120deg,#53210f,#8a3312)}.o small{display:block;font-size:15px;color:#ffe3d6;margin-bottom:6px}.o p{margin:0;font-size:clamp(24px,5.4vw,38px);line-height:1.4;overflow-wrap:anywhere}
+.b{display:flex;flex-wrap:wrap;gap:9px}button{font:inherit;padding:10px 18px;border:1px solid #8a8a8a;border-radius:30px;background:transparent;color:#fff;cursor:pointer}button[aria-pressed=true]{background:#fff;color:#0f0f0f}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Flam. The real model is <a href="https://flamapp.ai/en-IN/models/finesse">Finesse</a>. This page shows text only. It doesn’t play a voice, and nothing you type leaves it.</header>
+<main><h1>How would you say ₹1,22,860?</h1><p>Hindi has its own word for almost every number up to 100. Prices, times and phone numbers each follow different rules.</p>
+<label for="q">Written</label><input id="q" lang="hi" autocomplete="off"><div class="o" aria-live="polite"><small>Spoken</small><p id="o" lang="hi"></p></div>
+<div class="b" role="group" aria-label="Examples"><button type="button">Price</button><button type="button">Half</button><button type="button">Time</button><button type="button">Phone</button><button type="button">Range</button><button type="button">Year (still wrong)</button></div></main>
+<script>(function(){
+
+const W = ('शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पन्द्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस ' +
+  'तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास ' +
+  'पचास इक्यावन बावन तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरेसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर ' +
+  'सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी ' +
+  'नब्बे इक्यानबे बानबे तिरानबे चौरानबे पंचानबे छियानबे सत्तानबे अट्ठानबे निन्यानबे').split(' ');
+const MONTHS = 'जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर'.split(' ');
+function words(n        )         { // whole numbers, counted in lakh and crore
+  if (n < 100) return W[n];
+  for (const [size, name] of [[1e7, 'करोड़'], [1e5, 'लाख'], [1e3, 'हज़ार'], [100, 'सौ']]                      )
+    if (n >= size) return `${words(Math.floor(n / size))} ${name}${n % size ? ' ' + words(n % size) : ''}`;
+  return '';
+}
+const digits = (s        ) => [...s.replace(/\D/g, '')].map(d => W[+d]).join(' ');
+const plain = (s        ) => { const [a, b] = s.replace(/,/g, '').split('.'); return words(+a) + (b ? ' दशमलव ' + digits(b) : ''); };
+const half = (s        ) => { const [a, b] = s.replace(/,/g, '').split('.'); return b !== '5' ? plain(s) : a === '0' ? 'आधा' : a === '1' ? 'डेढ़' : a === '2' ? 'ढाई' : `साढ़े ${words(+a)}`; };
+const hour = (h        ) => (h + 11) % 12 + 1;
+function clock(h        , m        )         {
+  const part = h < 13 ? '' : h < 16 ? 'दोपहर ' : h < 20 ? 'शाम ' : 'रात ', a = words(hour(h));
+  if (m === 0) return `${part}${a} बजे`;
+  if (m === 15) return `${part}सवा ${a} बजे`;
+  if (m === 30) return `${part}${half(hour(h) + '.5')} बजे`;
+  if (m === 45) return `${part}पौने ${words(hour(h + 1))} बजे`;
+  return `${part}${a} बजकर ${words(m)} मिनट`;
+}
+const N = String.raw`\d[\d,]*(?:\.\d+)?`, BIG = 'हज़ार|हजार|लाख|करोड़|करोड़';
+const re = (s        ) => new RegExp(String.raw`(?<![\p{L}\p{M}\d.,])` + s, 'gu');
+function say(line        )         {
+  return line
+    .replace(re(String.raw`(\+91[\s-]?)?([6-9]\d{4})[\s-]?(\d{5})(?!\d)`), (_, cc, a, b) => `${cc ? 'प्लस नौ एक, ' : ''}${digits(a)}, ${digits(b)}`)
+    .replace(re(String.raw`(1800)[\s-]?(\d{3})[\s-]?(\d{3,4})(?!\d)`), (_, a, b, c) => [a, b, c].map(digits).join(', '))
+    .replace(/(OTP|ओटीपी|PIN|पिन(?: ?कोड)?|कोड|नंबर|नम्बर)(\s*(?:है|:|-)?\s*)(\d{3,})(?![\d,.]*\d)/giu, (_, k, s, d) => `${k}${s}${digits(d)}`)
+    .replace(/#(\d{3,})(?!\d)/g, (_, d) => digits(d))
+    .replace(re(String.raw`24\s*[x×/]\s*7(?!\d)`), 'चौबीसों घंटे')
+    .replace(re(String.raw`(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?!\d)`), (x, d, m, y) => +m >= 1 && +m <= 12 && +d >= 1 && +d <= 31 ? `${words(+d)} ${MONTHS[+m - 1]} ${words(+y)}` : x)
+    .replace(re(String.raw`(\d{1,2}):(\d{2})(?:\s*बजे)?(?!\d)`), (x, h, m) => +h < 24 && +m < 60 ? clock(+h, +m) : x)
+    .replace(re(String.raw`(?:₹|Rs\.?|रु\.?)\s*(${N})(?:\s*(${BIG}))?(?:/-)?`), (_, n, big) => {
+      const [r, p] = n.replace(/,/g, '').split('.');
+      if (big) return `${half(n)} ${big} रुपये`;
+      return (+r === 1 ? 'एक रुपया' : `${words(+r)} रुपये`) + (+(p ?? 0) ? ` ${words(+p.padEnd(2, '0').slice(0, 2))} पैसे` : '');
+    })
+    .replace(re(String.raw`(${N})\s*[-–]\s*(${N})(?=\s*(?:%|\p{Script=Devanagari}))`), (_, a, b) => `${plain(a)} से ${plain(b)}`)
+    .replace(/%/g, ' प्रतिशत').replace(/ {2,}/g, ' ')
+    .replace(re(String.raw`(\d+\.5)(?=\s*(?:${BIG}|घंटे|घंटा|किलो|लीटर))`), (_, n) => half(n))
+    .replace(re(String.raw`(0\d+)(?![\d.,]*\d)`), (_, n) => digits(n))
+    .replace(re(String.raw`(${N})(?![\p{Script=Latin}\d])`), (_, n) => plain(n));
+}
+
+var X={"Price":"सिर्फ़ ₹1,22,860 में","Half":"₹2.5 लाख का बीमा","Time":"शो रात 9:45 बजे शुरू होगा","Phone":"कॉल करें 98765 43210","Range":"30-40% तक की छूट","Year (still wrong)":"1947 में आज़ादी मिली"},q=document.getElementById('q'),o=document.getElementById('o'),B=[].slice.call(document.querySelectorAll('.b button'));
+function run(){o.textContent=say(q.value)||'…';B.forEach(function(b){b.setAttribute('aria-pressed',X[b.textContent]===q.value)})}
+B.forEach(function(b){b.addEventListener('click',function(){q.value=X[b.textContent];run()})});q.addEventListener('input',run);q.value=X.Price;run()})();</script></body></html>

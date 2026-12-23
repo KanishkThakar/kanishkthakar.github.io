@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finesse: how Hindi says a number · a job sample by Kanishk Thakar</title>
+<meta name="description" content="₹1,22,860. Can a voice say that properly in Hindi? The fix, and a working demo for the AI Intern role at Flam. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0f0f">
+<meta property="og:title" content="₹1,22,860. Can a voice say that properly in Hindi?">
+<meta property="og:description" content="₹1,22,860. Can a voice say that properly in Hindi? The fix, and a working demo for the AI Intern role at Flam. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0f0f0f;--surface:#1b1b1b;--text:#ffffff;--muted:#c9c9c9;--line:#3a3a3a;--primary:#ffffff;--onPrimary:#0f0f0f;--accent:#ffb693;--radius:20px;--display:'Golos Text';--body:'Golos Text';--mono:'IBM Plex Mono';--dw:500;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/flam/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/flam/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Finesse: how Hindi says a number · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="₹1,22,860. Can a voice say that properly in Hindi? The fix, and a working demo for the AI Intern role at Flam. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Flam. <a href="https://flamapp.ai/en-IN" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Flam</span><span>AI Intern · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Same speaker reads your English, Hindi and Spanish”<cite>— <a href="https://flamapp.ai/en-IN/models/finesse" rel="noopener nofollow" target="_blank">Finesse page, read 23 Dec 2026</a></cite></blockquote>
+<h1>₹1,22,860. Can a voice say that properly in Hindi?</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Flam. On paper it’s ₹1,22,860. Out loud it’s “एक लाख बाईस हज़ार आठ सौ साठ रुपये”. A phone number is read digit by digit, and 2:30 is “ढाई”, not “two thirty”. If a voice ad gets the price wrong, that’s the part people remember. I built the step that turns numbers into Hindi words before the voice reads them. Finesse may already do this. I haven’t heard it.</p>
+<div class="btns"><a class="btn" href="#demo">Type a Hindi line</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · It read 26 of 33 fresh lines right first time</div><div>Swapping each number for its words, with no other rules, got 7. I fixed two mistakes afterwards, which makes it 28.</div><a href="https://kanishkthakar.github.io/for/flam/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/flam/</a></li><li><div class="meta">23 Dec 2026 · All 12,000 numbers I compared match Apple’s Hindi speller</div><div>That covers 0 to 9,999, plus 2,000 more that run into crores.</div><a href="https://kanishkthakar.github.io/for/flam/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/flam/</a></li><li><div class="meta">23 Dec 2026 · Flam’s home page took 3.9 seconds on a simulated phone</div><div>That’s when its largest content appeared. On desktop it took 0.4 seconds.</div><a href="https://flamapp.ai/en-IN" rel="noopener nofollow" target="_blank">https://flamapp.ai/en-IN</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else I checked.</h2><p>I read eight public pages, about one request a second. I didn’t sign in, use a model or fill in a form.</p><p>All 27 links and sitemap addresses I sampled worked, and there were no script errors.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Phone speed</td><td>One script file is 848 KB and one PNG is 752 KB</td><td>Load the editor preview only when it scrolls into view, and save the PNG as WebP or AVIF</td></tr><tr><td>Screen readers</td><td>Seven toolbar buttons in the editor preview have no name</td><td>Label them, or hide the preview from screen readers if it’s only a picture</td></tr><tr><td>Finesse page</td><td>The five language buttons are part of one picture, so clicking “हिन्दी” plays nothing</td><td>Make them real buttons with a short sample each</td></tr><tr><td>Browser protection</td><td>No content security policy is sent</td><td>Start in report-only mode, then switch it on</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">say.ts: from written to spoken.</h2><p>The order matters. Phone numbers and OTPs go first, because they must never become crores. Then dates and times, then money, where the rupee sign is written first but spoken last. Whatever is left is read as a plain number.</p><p>Five fresh lines are still wrong. It reads 1947 as a quantity, not a year. It adds “से” to a 3-2 score, and it can’t read 2+1. It also gets the word after a time wrong in two lines. I wrote all the lines, and they’re Hindi only.</p>
+<pre><code>// Turn the prices, times and numbers in a Hindi line into words, before a voice reads it.
+const W = (&#x27;शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पन्द्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस &#x27; +
+  &#x27;तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चौवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास &#x27; +
+  &#x27;पचास इक्यावन बावन तिरेपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरेसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर &#x27; +
+  &#x27;सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उनासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी &#x27; +
+  &#x27;नब्बे इक्यानबे बानबे तिरानबे चौरानबे पंचानबे छियानबे सत्तानबे अट्ठानबे निन्यानबे&#x27;).split(&#x27; &#x27;);
+const MONTHS = &#x27;जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर&#x27;.split(&#x27; &#x27;);
+
+export function words(n: number): string { // whole numbers, counted in lakh and crore
+  if (n &lt; 100) return W[n];
+  for (const [size, name] of [[1e7, &#x27;करोड़&#x27;], [1e5, &#x27;लाख&#x27;], [1e3, &#x27;हज़ार&#x27;], [100, &#x27;सौ&#x27;]] as [number, string][])
+    if (n &gt;= size) return `${words(Math.floor(n / size))} ${name}${n % size ? &#x27; &#x27; + words(n % size) : &#x27;&#x27;}`;
+  return &#x27;&#x27;;
+}
+const digits = (s: string) =&gt; [...s.replace(/\D/g, &#x27;&#x27;)].map(d =&gt; W[+d]).join(&#x27; &#x27;);
+const plain = (s: string) =&gt; { const [a, b] = s.replace(/,/g, &#x27;&#x27;).split(&#x27;.&#x27;); return words(+a) + (b ? &#x27; दशमलव &#x27; + digits(b) : &#x27;&#x27;); };
+// 1.5 lakh is &quot;डेढ़ लाख&quot;, 2.5 is &quot;ढाई&quot;, 3.5 is &quot;साढ़े तीन&quot;
+const half = (s: string) =&gt; { const [a, b] = s.replace(/,/g, &#x27;&#x27;).split(&#x27;.&#x27;); return b !== &#x27;5&#x27; ? plain(s) : a === &#x27;0&#x27; ? &#x27;आधा&#x27; : a === &#x27;1&#x27; ? &#x27;डेढ़&#x27; : a === &#x27;2&#x27; ? &#x27;ढाई&#x27; : `साढ़े ${words(+a)}`; };
+const hour = (h: number) =&gt; (h + 11) % 12 + 1;
+function clock(h: number, m: number): string {
+  const part = h &lt; 13 ? &#x27;&#x27; : h &lt; 16 ? &#x27;दोपहर &#x27; : h &lt; 20 ? &#x27;शाम &#x27; : &#x27;रात &#x27;, a = words(hour(h));
+  if (m === 0) return `${part}${a} बजे`;
+  if (m === 15) return `${part}सवा ${a} बजे`;
+  if (m === 30) return `${part}${half(hour(h) + &#x27;.5&#x27;)} बजे`;
+  if (m === 45) return `${part}पौने ${words(hour(h + 1))} बजे`;
+  return `${part}${a} बजकर ${words(m)} मिनट`;
+}
+const N = String.raw`\d[\d,]*(?:\.\d+)?`, BIG = &#x27;हज़ार|हजार|लाख|करोड़|करोड़&#x27;;
+const re = (s: string) =&gt; new RegExp(String.raw`(?&lt;![\p{L}\p{M}\d.,])` + s, &#x27;gu&#x27;);
+
+export function say(line: string): string {
+  return line
+    // read digit by digit: phone numbers, then anything called an OTP, PIN, code or order number
+    .replace(re(String.raw`(\+91[\s-]?)?([6-9]\d{4})[\s-]?(\d{5})(?!\d)`), (_, cc, a, b) =&gt; `${cc ? &#x27;प्लस नौ एक, &#x27; : &#x27;&#x27;}${digits(a)}, ${digits(b)}`)
+    .replace(re(String.raw`(1800)[\s-]?(\d{3})[\s-]?(\d{3,4})(?!\d)`), (_, a, b, c) =&gt; [a, b, c].map(digits).join(&#x27;, &#x27;))
+    .replace(/(OTP|ओटीपी|PIN|पिन(?: ?कोड)?|कोड|नंबर|नम्बर)(\s*(?:है|:|-)?\s*)(\d{3,})(?![\d,.]*\d)/giu, (_, k, s, d) =&gt; `${k}${s}${digits(d)}`)
+    .replace(/#(\d{3,})(?!\d)/g, (_, d) =&gt; digits(d))
+    .replace(re(String.raw`24\s*[x×/]\s*7(?!\d)`), &#x27;चौबीसों घंटे&#x27;)
+    .replace(re(String.raw`(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?!\d)`), (x, d, m, y) =&gt; +m &gt;= 1 &amp;&amp; +m &lt;= 12 &amp;&amp; +d &gt;= 1 &amp;&amp; +d &lt;= 31 ? `${words(+d)} ${MONTHS[+m - 1]} ${words(+y)}` : x)
+    .replace(re(String.raw`(\d{1,2}):(\d{2})(?:\s*बजे)?(?!\d)`), (x, h, m) =&gt; +h &lt; 24 &amp;&amp; +m &lt; 60 ? clock(+h, +m) : x)
+    // money: the rupee sign comes first on paper but last when spoken
+    .replace(re(String.raw`(?:₹|Rs\.?|रु\.?)\s*(${N})(?:\s*(${BIG}))?(?:/-)?`), (_, n, big) =&gt; {
+      const [r, p] = n.replace(/,/g, &#x27;&#x27;).split(&#x27;.&#x27;);
+      if (big) return `${half(n)} ${big} रुपये`;
+      return (+r === 1 ? &#x27;एक रुपया&#x27; : `${words(+r)} रुपये`) + (+(p ?? 0) ? ` ${words(+p.padEnd(2, &#x27;0&#x27;).slice(0, 2))} पैसे` : &#x27;&#x27;);
+    })
+    .replace(re(String.raw`(${N})\s*[-–]\s*(${N})(?=\s*(?:%|\p{Script=Devanagari}))`), (_, a, b) =&gt; `${plain(a)} से ${plain(b)}`)
+    .replace(/%/g, &#x27; प्रतिशत&#x27;).replace(/ {2,}/g, &#x27; &#x27;)
+    .replace(re(String.raw`(\d+\.5)(?=\s*(?:${BIG}|घंटे|घंटा|किलो|लीटर))`), (_, n) =&gt; half(n))
+    .replace(re(String.raw`(0\d+)(?![\d.,]*\d)`), (_, n) =&gt; digits(n))
+    .replace(re(String.raw`(${N})(?![\p{Script=Latin}\d])`), (_, n) =&gt; plain(n));
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test say.test.ts &amp;&amp; node compare.ts
+✔ सिर्फ़ ₹499 में
+✔ ₹1,22,860 की बचत
+✔ ₹1.5 लाख तक का लोन
+✔ शाम 5:30 बजे मिलते हैं
+✔ कॉल करें 98765 43210
+✔ आपका OTP 4821 है
+✔ 15% की छूट
+✔ 2-3 दिन में डिलीवरी
+✔ ऑफ़र 31/12/2026 तक
+✔ हम 24x7 खुले हैं
+✔ 5G फ़ोन
+✔ रेटिंग 4.5 है
+✔ दोपहर 2:30 बजे
+✔ ₹99.50 प्रति किलो
+✔ 2,50,000 ग्राहक
+✔ टिकट #4410
+✔ 10,00,000 व्यूज़
+✔ रोल नंबर 007
+✔ number words match macOS’s Hindi speller, 12,000 numbers
+✔ no digit is left inside a count without a rupee sign
+✔ no digit is left inside a price
+ℹ tests 21
+ℹ pass 21
+ℹ fail 0
+
+First run, before two fixes:
+26 of 33 fresh lines read right. Swapping each number for its words: 7.
+
+After the fixes:
+miss: ट्रेन सुबह 6:10 बजे छूटेगी -&gt; ट्रेन सुबह छह बजकर दस मिनट छूटेगी
+miss: 1947 में आज़ादी मिली -&gt; एक हज़ार नौ सौ सैंतालीस में आज़ादी मिली
+miss: 2+1 ऑफ़र -&gt; दो+एक ऑफ़र
+miss: भारत ने 3-2 से मैच जीता -&gt; भारत ने तीन से दो से मैच जीता
+miss: फ़्लाइट 18:45 पर है -&gt; फ़्लाइट शाम पौने सात बजे पर है
+28 of 33 fresh lines read right. Swapping each number for its words: 7.</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>osascript -l JavaScript -e &#x27;ObjC.import(&quot;Foundation&quot;); const f=$.NSNumberFormatter.alloc.init; f.numberStyle=5; f.locale=$.NSLocale.localeWithLocaleIdentifier(&quot;hi_IN&quot;); f.stringFromNumber(122860).js&#x27;
+# On a Mac, prints Apple’s Hindi words for 122860</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Pick an example, or type your own line. The last one is a mistake I left in.</p><div class="demo"><div id="fl"><style>#fl button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#fl iframe{width:100%;height:780px;border:1px solid var(--line);border-radius:10px;background:#fff}#flO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="flA" aria-pressed="false">Section today</button> <button type="button" id="flB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="flO" hidden><div><p>On 23 Dec 2026, the <a href="https://flamapp.ai/en-IN/models/finesse">Finesse page</a> said: “Same speaker reads your English, Hindi and Spanish.” There’s a “हिन्दी” button in the picture, but clicking it does nothing, so I couldn’t hear how it reads a price.</p></div></div>
+<div id="flN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="flT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('flO').hidden=n;q('flN').hidden=!n;q('flA').setAttribute('aria-pressed',!n);q('flB').setAttribute('aria-pressed',n);q('flT').textContent=n?"Rebuilt: type a line and see how it should be read.":"Today: Hindi is on the list, with nothing to try."}q('flA').addEventListener('click',function(){show(false)});q('flB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Intern · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai, 2028 batch. Your post lists voice AI, agents and prototypes.</p><div class="cards"><div class="card"><h3>Hindi speech, trained by hand</h3><p>Expressive Multilingual Voice Lab: I ran 500 optimizer steps across three Hindi experiments, ending in a rank-8 LoRA adapter.</p></div><div class="card"><h3>A voice agent, end to end</h3><p>Soul Yatri Voice: an on-device prototype in English, Hindi and Gujarati, with interruption handling and session memory.</p></div><div class="card"><h3>Agents</h3><p>My Agent-S fork adds a Claude Code provider, a browser mode and downloads. Its 19 tests pass.</p></div><div class="card"><h3>What I have not done yet</h3><p>I have not trained a voice model from scratch, or served one to a large audience. I’d like to learn both.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Got a Hindi script I can test?</h2><p>I can start immediately and move to Bengaluru.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Intern%20at%20Flam">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Flam_AI_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Flam. Colours and type follow <a href="https://flamapp.ai/en-IN" rel="noopener nofollow">Flam’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
