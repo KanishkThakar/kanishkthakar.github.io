@@ -1,25 +1,51 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Same sentence, different script: a concept for Bolna</title><meta name="description" content="Say “my number is 98765” in different Indian languages and see which ones Bolna’s open-source check catches.">
-<meta property="og:title" content="Same sentence, different script: a concept for Bolna"><meta property="og:description" content="Say “my number is 98765” in different Indian languages and see which ones Bolna’s open-source check catches."><link rel="icon" href="data:,">
-<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fff;color:#111;font-family:"Anek Latin","Anek Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#111;color:#fff}h1{font-weight:400;letter-spacing:-.035em}h1 b{color:#0068e0}h1+p{color:#5b5c5c}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #111;border-radius:8px;background:#fff;color:#111}button[aria-pressed=true]{background:#111;color:#fff}
-label{display:block;font-weight:600}input{display:block;box-sizing:border-box;width:100%;font:inherit;font-size:22px;padding:13px 15px;margin:6px 0 20px;border:1px solid #6d6e6e;border-radius:10px;background:#fff;color:#111}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.g{grid-template-columns:1fr}}.g>*{min-width:0}.g section{background:#f1f1f1;border-radius:14px;padding:18px 20px}.g section.n{background:#e5f0ff}.g h2{margin:0 0 10px;font-size:17px;font-weight:600}.g ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:7px;min-height:44px}.g li{background:#fff;border:1px solid #8a8b8b;border-radius:7px;padding:5px 11px;font-size:21px;line-height:1.5}.g li.c{background:#111;color:#fff;border-color:#111}.g b{display:block;font-size:25px;line-height:1.2;letter-spacing:-.02em}.g p{margin:5px 0 0;color:#444}</style></head>
-<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Bolna. It runs one check from <a href="https://github.com/bolna-ai/bolna/blob/2931b799eeb1f6b316a828a73fb1b1231b1fa8ff/bolna/agent_manager/task_manager.py#L319">their open-source code</a>, copied into this page. No calls are made.</header>
-<main><h1>Same sentence, <b>different script</b></h1><p>A caller reads out a number. That’s data, so the agent shouldn’t change language because of it.</p>
-<div class="b" role="group" aria-label="Say it in" id="e"></div>
-<label for="i">The caller says<input id="i" autocomplete="off" spellcheck="false" maxlength="80"></label>
-<div class="g" aria-live="polite"><section><h2>Today</h2><ul id="a"></ul><b id="ah"></b><p id="ap"></p></section><section class="n"><h2>With the fix</h2><ul id="z"></ul><b id="zh"></b><p id="zp"></p></section></div></main>
+<title>Did the caller say stop? A concept for Bolna</title><meta name="description" content="Pick a short reply and see whether a talking voice agent stops or carries on.">
+<meta property="og:title" content="Did the caller say stop? A concept for Bolna"><meta property="og:description" content="Pick a short reply and see whether a talking voice agent stops or carries on."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fff;color:#111;font-family:"Anek Latin","Anek Devanagari",system-ui,sans-serif}.note{background:#111;color:#fff}h1{font-weight:400;font-size:clamp(32px,6vw,54px)}h1 b{color:#0068e0;font-weight:650}h1+p{color:#4a4a4a}
+.c{background:#f1f1f1;border-radius:18px;padding:16px}.p{background:#fff;border:1px solid #dcdcdc;border-radius:14px;padding:20px}.a{background:#f1f1f1;border-radius:18px;padding:11px 16px;display:inline-block;max-width:34ch}.u{text-align:right;margin:16px 0 0}.u span{display:inline-block;background:#111;color:#fff;border-radius:18px;padding:10px 17px;font-size:20px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.r div{border:1px solid #dcdcdc;border-radius:12px;padding:14px 16px}.r span{display:block;color:#4a4a4a}.r b{font-size:20px;font-weight:650}.r .y b{color:#0068e0}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}button{font:inherit;padding:9px 16px;border:1px solid #111;border-radius:12px;background:#fff;color:#111;cursor:pointer}button[aria-pressed=true]{background:#111;color:#fff}label{display:block;font-weight:600}input{font:inherit;font-size:18px;width:100%;padding:12px 15px;margin-top:7px;border:1px solid #767676;border-radius:12px;background:#fff;color:#111}:focus-visible{outline:3px solid #0068e0;outline-offset:2px}@media(max-width:520px){.r{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Bolna. The real page is <a href="https://www.bolna.ai/syl">Syl</a>. No audio is used, and nothing you type leaves this page.</header>
+<main><h1>Hearing “रुको” is half the job. <b>Stopping is the other half.</b></h1><p>The agent is mid-sentence when the caller says something short. Should it stop?</p>
+<div class="c"><div class="p"><div class="a">Your EMI of four thousand rupees is due on the fifth, and you can pay it with the link that I…</div><p class="u"><span id="s"></span></p><div class="r" aria-live="polite"><div id="t0"><span>Open-source code today</span><b></b></div><div id="t1"><span>With the fix</span><b></b></div></div></div></div>
+<div class="b" role="group" aria-label="Caller replies"><button type="button" lang="hi">रुको</button><button type="button">haan</button><button type="button">ek minute ruko</button><button type="button">Stop.</button><button type="button">stop</button><button type="button">nahi</button><button type="button">ruko mat</button><button type="button">ji</button></div><label for="q">Or type a reply</label><input id="q" autocomplete="off"></main>
 <script>(function(){
-// Same two patterns as readout.py. Python's \w is any letter, number or underscore, so it's spelled out here.
-const HAN='\u3400-\u4DBF\u4E00-\u9FFF',W=`(?![${HAN}])[\\p{L}\\p{N}_]`,BEFORE=new RegExp(`[${HAN}]|(?:${W})+`,'gu'),AFTER=new RegExp(`[${HAN}]|${W}(?:${W}|[\\p{M}\\u200c\\u200d])*`,'gu');
-function words(text,pattern){return text.match(pattern)||[]}
-function isCode(token){return /\p{Nd}/u.test(token)}
-function isReadout(text,pattern){const all=words(text,pattern),codes=all.filter(isCode).length;return codes>0&&all.length-codes<=2}
+var STOP=["stop", "quit", "bye", "wait", "no", "wrong", "incorrect", "hold", "pause", "break", "cease", "halt", "silence", "enough", "excuse", "hold on", "hang on", "cut it", "that's enough", "shush", "listen", "excuse me", "hold up", "not now", "stop there", "stop speaking", "one minute", "one second", "wrong number", "ruko", "rukiye", "rukie", "ruk jao", "ruk jaiye", "bas", "bas karo", "nahi", "nahin", "galat", "galat number", "suno", "suniye", "ek minute", "ek second", "ek min", "abhi nahi", "baad mein", "chup", "रुको", "रुकिए", "रुकिये", "रुक जाओ", "रुक जाइए", "बस", "बस करो", "नहीं", "नही", "गलत", "गलत नंबर", "सुनो", "सुनिए", "एक मिनट", "एक सेकंड", "अभी नहीं", "बाद में", "चुप"],
+POLITE=["please", "sir", "madam", "ji", "haan", "han", "arre", "are", "bhai", "bhaiya", "didi", "yaar", "thoda", "ok", "okay", "haan ji", "प्लीज", "सर", "मैडम", "जी", "हाँ", "हां", "अरे", "भाई", "भैया", "दीदी", "यार", "थोड़ा", "ओके"];
+function words(t){return t.normalize('NFKC').toLowerCase().split('\u2019').join("'").normalize('NFC').replace(/[^\p{L}\p{N}_'\u0900-\u0963\u0966-\u097f]+/gu,' ').trim().split(' ').filter(Boolean)}
+var key=function(p){return words(p).join(' ')},SS=new Set(STOP.map(key)),PP=new Set(POLITE.map(key));
+function isStop(t){var w=words(t),i=0,stop=false;while(i<w.length){for(var n=3;n>0;n--){var k=w.slice(i,i+n).join(' ');if(i+n<=w.length&&(SS.has(k)||PP.has(k))){stop=stop||SS.has(k);i+=n;break}}if(!n)return false}return stop}
 
-var X=[['Hindi','मेरा नंबर 98765'],['Hindi, typed in English','mera number 98765'],['Tamil','என் நம்பர் 98765'],['Bengali','আমার নম্বর 98765'],['Gujarati','મારો નંબર 98765'],['A full sentence','मेरा नंबर 98765 है ना कॉल करो']],q=function(i){return document.getElementById(i)},B=[];
-X.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.addEventListener('click',function(){q('i').value=x[1];go()});q('e').appendChild(b);B.push(b)});
-function show(k,p){var t=q('i').value,w=words(t,p),n=w.filter(function(x){return !isCode(x)}).length,c=w.length-n,r=isReadout(t,p),u=q(k);u.textContent='';w.forEach(function(x){var l=document.createElement('li');l.textContent=x;if(isCode(x))l.className='c';u.appendChild(l)});
-q(k+'h').textContent=!w.length?'Nothing said yet':r?'It’s just a number':'Counts as speech';q(k+'p').textContent=!w.length?'':r?'The check blocks a language switch.':c?'It sees '+n+' other words. The limit is two, so the check doesn’t step in.':'There’s no number here, so the check doesn’t apply.'}
-function go(){show('a',BEFORE);show('z',AFTER);B.forEach(function(b,k){b.setAttribute('aria-pressed',String(q('i').value===X[k][1]))})}
-q('i').addEventListener('input',go);B[0].click()})();</script></body></html>
+var OLD=[
+    "stop",
+    "quit",
+    "bye",
+    "wait",
+    "no",
+    "wrong",
+    "incorrect",
+    "hold",
+    "pause",
+    "break",
+    "cease",
+    "halt",
+    "silence",
+    "enough",
+    "excuse",
+    "hold on",
+    "hang on",
+    "cut it",
+    "that's enough",
+    "shush",
+    "listen",
+    "excuse me",
+    "hold up",
+    "not now",
+    "stop there",
+    "stop speaking",
+],g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('button'));
+function today(t){t=t.trim();return t.split(' ').length>3||OLD.indexOf(t)>-1}
+function put(i,v){g(i).className=v?'y':'';g(i).querySelector('b').textContent=v?'Agent stops':'Agent keeps talking'}
+function run(t){g('s').textContent=t||'…';put('t0',!!t.trim()&&today(t));put('t1',!!t.trim()&&(t.trim().split(' ').length>3||isStop(t)));B.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===t)})}
+B.forEach(function(b){b.addEventListener('click',function(){g('q').value='';run(b.textContent)})});g('q').addEventListener('input',function(){run(g('q').value)});run(B[0].textContent)})();</script></body></html>
