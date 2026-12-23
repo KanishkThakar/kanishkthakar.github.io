@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Signed out after lunch: a concept for SRM Technologies</title><meta name="description" content="Open a dashboard after a break, and see why some apps throw you out.">
+<meta property="og:title" content="Signed out after lunch: a concept for SRM Technologies"><meta property="og:description" content="Open a dashboard after a break, and see why some apps throw you out."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f4f6fb;color:#141b3a;font-family:Gilroy,Inter,system-ui,-apple-system,sans-serif}.note{background:#0e1954;color:#fff}h1{color:#0e1954;font-weight:700;letter-spacing:-.03em}h1+p{color:#50587a}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #0e1954;border-radius:9px;background:#0e1954;color:#fff;font-weight:600}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.g{grid-template-columns:1fr}}.g section{min-width:0;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 1px #d6dbeb}.g h2{margin:0;font-size:16px;font-weight:600;color:#50587a}.r{margin:2px 0 12px;font-size:28px;line-height:1.25;font-weight:700}.r.bad{color:#b3261e}.w{display:grid;grid-template-columns:1fr 1fr;gap:9px}.w div{border:1px solid #d6dbeb;border-radius:10px;padding:9px 12px;min-height:66px}.w span{display:block;color:#50587a;font-size:15px}.w b{font-size:20px}.w .off{background:#f1f3f9}.n{margin:12px 0 0;color:#50587a}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://www.srmtech.com/">SRM Technologies</a>. The shop, the numbers and the server are made up, and all run in this page.</header>
+<main><h1>Signed out after lunch</h1><p>A shop manager comes back from a break and opens the dashboard. The login has expired, so it has to be renewed. All six cards ask at the same moment.</p>
+<div class="b"><button type="button" id="go">Come back from lunch</button></div>
+<div class="g"><section><h2>Every card renews the login itself</h2><p class="r" id="ar" aria-live="polite"></p><div class="w" id="aw"></div><p class="n" id="an"></p></section><section><h2>Renew once, and share it</h2><p class="r" id="br" aria-live="polite"></p><div class="w" id="bw"></div><p class="n" id="bn"></p></section></div></main>
+<script>(function(){
+
+class SignedOut extends Error {}
+class Session {
+  tokens        ;
+          renewing                       = null;
+          askForNew                                    ;
+  constructor(tokens        , askForNew                                    ) { this.tokens = tokens; this.askForNew = askForNew; }
+  async call(send                                    )                 {
+    const used = this.tokens.access;
+    const first = await send(used);
+    if (first.status !== 401) return first;
+    if (this.tokens.access === used) await this.renew();
+    return send(this.tokens.access);                      
+  }
+          renew()                {
+    this.renewing ??= this.askForNew(this.tokens.renew).then(t => { this.tokens = t; }).finally(() => { this.renewing = null; });
+    return this.renewing;
+  }
+}
+class SimpleSession {
+  tokens        ;         askForNew                                    ;
+  constructor(tokens        , askForNew                                    ) { this.tokens = tokens; this.askForNew = askForNew; }
+  async call(send                                    )                 {
+    const first = await send(this.tokens.access);
+    if (first.status !== 401) return first;
+    this.tokens = await this.askForNew(this.tokens.renew);
+    return send(this.tokens.access);
+  }
+}
+class PracticeServer {
+  n = 1; ended = false; renewals = 0; log           = [];
+          wait                     ;
+  constructor(wait                     ) { this.wait = wait; }
+  now()         { return { access: 'a' + this.n, renew: 'r' + this.n }; }
+  async data(access        , name        )                 {
+    await this.wait(); const ok = !this.ended && access === 'a' + this.n && this.n > 1; await this.wait();
+    return ok ? { ok, status: 200, body: name } : { ok, status: 401 };
+  }
+  async renew(token        )                  {
+    await this.wait(); this.renewals++;
+    if (this.ended || token !== 'r' + this.n) { this.ended = true; await this.wait(); throw new SignedOut('Please sign in again.'); }
+    this.n++; const t = this.now(); await this.wait(); return t;
+  }
+}
+
+var C=[['Sales today','₹84,250'],['Bills','312'],['Returns','7'],['Low stock','14 items'],['Staff on shift','9'],['Deliveries due','3']],q=function(i){return document.getElementById(i)},run=0;
+function wait(){return new Promise(function(r){setTimeout(r,60+Math.random()*240)})}
+function side(k,Kind,me){var box=q(k+'w'),cards=C.map(function(c){var d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('b');s.textContent=c[0];b.textContent='…';d.appendChild(s);d.appendChild(b);return d});box.textContent='';cards.forEach(function(d){box.appendChild(d)});q(k+'r').className='r';q(k+'r').textContent='Loading…';q(k+'n').textContent='';
+var server=new PracticeServer(wait),user=new Kind(server.now(),function(t){return server.renew(t)});return Promise.allSettled(C.map(function(c,i){return user.call(function(a){return server.data(a,c[1])}).then(function(r){if(run!==me)return;if(!r.ok)throw 0;cards[i].lastChild.textContent=r.body})})).then(function(){if(run!==me)return;var out=server.ended;if(out)cards.forEach(function(d){d.className='off';d.lastChild.textContent='–'});q(k+'r').textContent=out?'Please sign in again':'Welcome back';q(k+'r').className=out?'r bad':'r';q(k+'n').textContent=out?'Several cards used the same one-time renewal code, so the server ended the login.':'One card renewed the login. The other five waited for it.'})}
+function go(){run++;side('a',SimpleSession,run);side('b',Session,run)}q('go').addEventListener('click',go);go()})();</script></body></html>
