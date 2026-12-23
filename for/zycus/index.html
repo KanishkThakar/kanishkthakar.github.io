@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo and call together, with an honest not sure, 5 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="In a blurry photo, a koel looks like a crow. Its call doesn&#x27;t. The fix, and a working demo for the Computer Vision AI Intern (Ataavi) role at Zycus. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="In a blurry photo, a koel looks like a crow. Its call doesn&#x27;t.">
+<meta property="og:description" content="In a blurry photo, a koel looks like a crow. Its call doesn&#x27;t. The fix, and a working demo for the Computer Vision AI Intern (Ataavi) role at Zycus. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f5ff;--text:#0a1f5c;--muted:#4b5876;--line:#d5ddec;--primary:#0037b8;--onPrimary:#ffffff;--accent:#0037b8;--radius:16px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/zycus/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/zycus/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Photo and call together, with an honest not sure, 5 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="In a blurry photo, a koel looks like a crow. Its call doesn&#x27;t. The fix, and a working demo for the Computer Vision AI Intern (Ataavi) role at Zycus. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Zycus. <a href="https://www.zycus.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Zycus</span><span>Computer Vision AI Intern (Ataavi) · Bengaluru, hybrid</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“help users identify birds from photographs and bird calls from audio recordings”<cite>— <a href="https://zycus.talismatic.com/jobs/JKXZUCYZV" rel="noopener nofollow" target="_blank">From your Computer Vision AI Intern post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>In a blurry photo, a koel looks like a crow. Its call doesn&#x27;t.</h1>
+<p class="lede">A photo model and a sound model can each be unsure. This demo puts their scores together with the month. It names the bird, names only the group, or says “not sure” and asks for the one thing that would help.</p>
+<div class="btns"><a class="btn" href="#demo">Try a sighting</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Computer Vision AI Intern, Bengaluru, hybrid. Bird identification from photos and calls, for the Ataavi birding app. Open to any year of college.</div><a href="https://zycus.talismatic.com/jobs/JKXZUCYZV" rel="noopener nofollow" target="_blank">https://zycus.talismatic.com/jobs/JKXZUCYZV</a></li><li><div class="meta">23 Dec 2026 · Why “not sure” matters</div><div>The post names the hard cases: odd angles, bad light and birds that are partly hidden. In those photos, a confident wrong name is worse than a question.</div><a href="https://zycus.talismatic.com/jobs/JKXZUCYZV" rel="noopener nofollow" target="_blank">https://zycus.talismatic.com/jobs/JKXZUCYZV</a></li><li><div class="meta">23 Dec 2026 · Zycus&#x27;s home page on a slow phone</div><div>The main content took 15.8 seconds to appear in a slow-phone test, and the page moved while loading (layout shift 0.26, where 0.1 or less is good).</div><a href="https://www.zycus.com/" rel="noopener nofollow" target="_blank">https://www.zycus.com/</a></li><li><div class="meta">23 Dec 2026 · On a laptop</div><div>The main content appeared in 0.5 seconds. One script error shows in the browser&#x27;s log on each load.</div><a href="https://www.zycus.com/" rel="noopener nofollow" target="_blank">https://www.zycus.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A bird check in your website&#x27;s style.</h2><p>This is an idea, and I haven&#x27;t seen Ataavi. All the scores are written by hand to show the logic. No photo or sound model was run, and the months are simplified for the example.</p><div class="tablewrap"><table><thead><tr><th scope="col">Sighting</th><th scope="col">Answer</th></tr></thead><tbody><tr><td>A black bird, blurry photo</td><td>not sure, asks for its call</td></tr><tr><td>The same bird, with its call</td><td>Asian Koel, 95%</td></tr><tr><td>A blue flash over the water</td><td>a kingfisher, but which one?</td></tr><tr><td>A pink bird in June</td><td>maybe a Rosy Starling, asks an expert</td></tr><tr><td>A clear photo, another voice</td><td>maybe two birds</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1950px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.zycus.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Five kinds of answer, not one.</h2><p>Most bird apps show a list of guesses. A beginner needs to know what to do next.</p><div class="tablewrap"><table><thead><tr><th scope="col">The evidence</th><th scope="col">The easy answer</th><th scope="col">This demo</th></tr></thead><tbody><tr><td>Photo 46% crow, 34% koel</td><td>crow</td><td>not sure, record its call</td></tr><tr><td>Two kingfishers, 52% and 44%</td><td>the first one</td><td>a kingfisher, but which one?</td></tr><tr><td>A winter visitor in June</td><td>names it</td><td>asks an expert to look</td></tr><tr><td>Photo and call disagree strongly</td><td>picks one</td><td>says there may be two birds</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">bird_id.py: small, and easy to argue with.</h2><p>It multiplies the two scores, lowers birds that are out of season, and names a bird only at 80% or more. An unusual bird is checked before the season lowers it, so a rare visitor isn&#x27;t hidden.</p><p>One test makes 5,000 random sightings. No bird was named below 80% or out of season, and every other answer came with a next step.</p><p>Limits: the scores must be calibrated first, because a model that says 90% can be right much less often on outside photos. Multiplying also treats the photo and the call as separate evidence, which is not always true. The list has only 8 birds, and place is not used yet. The version on this page matches Python on 12,000 random sightings.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Name a bird from a photo and its call, and know when not to.
+
+  python3 bird_id.py sightings.json
+
+A photo model and a sound model each give a score for every bird. Together they can settle what neither can alone.
+If they still can&#x27;t, the answer is the group (&quot;a kingfisher&quot;) or &quot;not sure&quot;, with the one thing that would help.
+An unusual bird for the month is never confirmed here. A person must look.
+&quot;&quot;&quot;
+import json, sys
+
+SURE, LOW, UNUSUAL = 0.80, 0.02, 0.10   # needed to name a bird; the score for a bird a model did not list; weight out of season
+
+
+def combine(sighting, birds):
+    &quot;&quot;&quot;Return {bird: share}, from the photo, the call and the month. The shares add up to 1.&quot;&quot;&quot;
+    raw = {}
+    for name, b in birds.items():
+        x = 1.0
+        for source in (&quot;photo&quot;, &quot;call&quot;):
+            if sighting.get(source):
+                x *= max(sighting[source].get(name, 0.0), LOW)
+        raw[name] = x if sighting[&quot;month&quot;] in b[&quot;months&quot;] else x * UNUSUAL
+    total = sum(raw.values())
+    return {name: x / total for name, x in raw.items()}
+
+
+def percent(x):
+    return int(x * 100 + 0.5)
+
+
+def best(scores):
+    return min(scores, key=lambda n: (-scores[n], n)) if scores else None
+
+
+def identify(sighting, birds):
+    &quot;&quot;&quot;Return {&quot;answer&quot;: &quot;bird&quot; | &quot;group&quot; | &quot;unusual&quot; | &quot;two&quot; | &quot;not sure&quot;, &quot;name&quot;: ..., &quot;share&quot;: %, &quot;next&quot;: ...}.&quot;&quot;&quot;
+    photo, call = sighting.get(&quot;photo&quot;) or {}, sighting.get(&quot;call&quot;) or {}
+    if not photo and not call:
+        return {&quot;answer&quot;: &quot;not sure&quot;, &quot;name&quot;: None, &quot;share&quot;: 0, &quot;next&quot;: &quot;add a photo or a recording&quot;}
+    p, c = best(photo), best(call)
+    if p and c and p != c and photo[p] &gt;= SURE and call[c] &gt;= SURE:
+        return {&quot;answer&quot;: &quot;two&quot;, &quot;name&quot;: f&quot;{p} and {c}&quot;, &quot;share&quot;: 0, &quot;next&quot;: &quot;the photo and the call may be of two different birds&quot;}
+    shares = combine(sighting, birds)
+    top = best(shares)
+    missing = &quot;record its call&quot; if not call else &quot;take a photo&quot; if not photo else &quot;take a closer photo, or record it for longer&quot;
+    # Judge an unusual bird before the month pulls its score down, or a rare visitor would never be noticed.
+    plain = combine(sighting, {n: {**b, &quot;months&quot;: [sighting[&quot;month&quot;]]} for n, b in birds.items()})
+    first = best(plain)
+    if plain[first] &gt;= SURE and sighting[&quot;month&quot;] not in birds[first][&quot;months&quot;]:
+        return {&quot;answer&quot;: &quot;unusual&quot;, &quot;name&quot;: first, &quot;share&quot;: percent(plain[first]), &quot;next&quot;: &quot;ask an expert, because it is unusual in this month&quot;}
+    if shares[top] &gt;= SURE:
+        return {&quot;answer&quot;: &quot;bird&quot;, &quot;name&quot;: top, &quot;share&quot;: percent(shares[top]), &quot;next&quot;: None}
+    groups = {}
+    for n in birds:
+        groups[birds[n][&quot;group&quot;]] = groups.get(birds[n][&quot;group&quot;], 0.0) + shares[n]
+    g = best(groups)
+    if groups[g] &gt;= SURE:
+        return {&quot;answer&quot;: &quot;group&quot;, &quot;name&quot;: g, &quot;share&quot;: percent(groups[g]), &quot;next&quot;: missing}
+    return {&quot;answer&quot;: &quot;not sure&quot;, &quot;name&quot;: top, &quot;share&quot;: percent(shares[top]), &quot;next&quot;: missing}
+
+
+if __name__ == &quot;__main__&quot;:
+    data = json.load(open(sys.argv[1], encoding=&quot;utf-8&quot;))
+    for s in data[&quot;sightings&quot;]:
+        r = identify(s, data[&quot;birds&quot;])
+        print(f&quot;{s[&#x27;title&#x27;]}: {r[&#x27;answer&#x27;]}, {r[&#x27;name&#x27;]}, {r[&#x27;share&#x27;]}%&quot; + (f&quot;. Next: {r[&#x27;next&#x27;]}&quot; if r[&quot;next&quot;] else &quot;&quot;))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">5 passing (python3 -m unittest test_bird_id), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_bird_id</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Make your own sighting.</h2><p>Choose what each model says, and how sure it is.</p><div class="demo"><div id="bi"><style>#bi .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}#bi select,#bi input[type=range]{width:100%;font:16px var(--body);margin-top:4px}#bi select{padding:12px;border:1px solid #7486ad;border-radius:12px;background:#fff;color:#0a1f5c}#bi input{height:32px;accent-color:#0037b8}#bia{font:600 1.6em var(--display);margin:18px 0 4px}</style><div class="g"><label>The photo looks most like<select id="bi1"></select></label><label>How sure is the photo model? <b id="bi2"></b><input type="range" id="bi3" min="30" max="98" value="46"></label><label>The call sounds most like<select id="bi4"></select></label><label>How sure is the sound model? <b id="bi5"></b><input type="range" id="bi6" min="30" max="98" value="93"></label><label>Month<select id="bi7"></select></label></div><div aria-live="polite"><p id="bia"></p><p id="biw"></p><p id="bin"></p></div></div>
+<script>(function(){var SURE=.8,LOW=.02,UNUSUAL=.1;
+function combine(s,B){var R={},T=0;Object.keys(B).forEach(function(n){var x=1;['photo','call'].forEach(function(k){if(s[k]&&Object.keys(s[k]).length)x*=Math.max(s[k][n]===undefined?0:s[k][n],LOW)});R[n]=B[n].months.includes(s.month)?x:x*UNUSUAL;T+=R[n]});Object.keys(R).forEach(function(n){R[n]/=T});return R}
+function percent(x){return Math.floor(x*100+.5)}
+function best(o){var k=Object.keys(o);return k.length?k.reduce(function(a,b){return o[b]>o[a]||(o[b]===o[a]&&b<a)?b:a}):null}
+function identify(s,B){var P=s.photo||{},C=s.call||{},p=best(P),c=best(C),o=function(a,n,h,x){return {answer:a,name:n,share:h,next:x}};if(!p&&!c)return o('not sure',null,0,'add a photo or a recording');if(p&&c&&p!==c&&P[p]>=SURE&&C[c]>=SURE)return o('two',p+' and '+c,0,'the photo and the call may be of two different birds');var S=combine(s,B),t=best(S),m=!c?'record its call':!p?'take a photo':'take a closer photo, or record it for longer',Q={};Object.keys(B).forEach(function(n){Q[n]={group:B[n].group,months:[s.month]}});var A=combine(s,Q),f=best(A);if(A[f]>=SURE&&!B[f].months.includes(s.month))return o('unusual',f,percent(A[f]),'ask an expert, because it is unusual in this month');if(S[t]>=SURE)return o('bird',t,percent(S[t]),null);var G={};Object.keys(B).forEach(function(n){G[B[n].group]=(G[B[n].group]||0)+S[n]});var g=best(G);if(G[g]>=SURE)return o('group',g,percent(G[g]),m);return o('not sure',t,percent(S[t]),m)}
+function say(r){return r.answer==='bird'?r.name:r.answer==='group'?'A '+r.name+', but which one?':r.answer==='unusual'?'Maybe a '+r.name:r.answer==='two'?'Maybe two birds':'Not sure yet'}function why(r){return r.answer==='bird'?r.share+'% of the evidence points to this bird.':r.answer==='group'?r.share+'% of the evidence points to this group.':r.answer==='unusual'?'The photo or call fits, but this bird is not expected in this month.':r.answer==='two'?'The photo says '+r.name.split(' and ')[0]+', and the call says '+r.name.split(' and ')[1]+'.':r.name?'The best guess is '+r.name+', with only '+r.share+'%.':'There is nothing to go on.'}
+var q=function(i){return document.getElementById(i)},D={"birds": {"Asian Koel": {"group": "cuckoo", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "Common Hawk-Cuckoo": {"group": "cuckoo", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "House Crow": {"group": "crow", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "Large-billed Crow": {"group": "crow", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "Common Kingfisher": {"group": "kingfisher", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "White-throated Kingfisher": {"group": "kingfisher", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "Common Myna": {"group": "starling", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}, "Rosy Starling": {"group": "starling", "months": [1, 2, 3, 4, 8, 9, 10, 11, 12]}}, "sightings": [{"title": "A black bird, blurry photo", "month": 5, "photo": {"House Crow": 0.46, "Asian Koel": 0.34, "Large-billed Crow": 0.18}, "call": null}, {"title": "The same bird, with its call", "month": 5, "photo": {"House Crow": 0.46, "Asian Koel": 0.34, "Large-billed Crow": 0.18}, "call": {"Asian Koel": 0.93, "Common Hawk-Cuckoo": 0.05}}, {"title": "A blue flash over the water", "month": 11, "photo": {"Common Kingfisher": 0.52, "White-throated Kingfisher": 0.44}, "call": null}, {"title": "A pink bird in June", "month": 6, "photo": {"Rosy Starling": 0.95, "Common Myna": 0.03}, "call": null}, {"title": "A clear photo, another voice", "month": 3, "photo": {"Common Myna": 0.94}, "call": {"Asian Koel": 0.91}}]},B=D.birds,N=Object.keys(B),opt=function(s,L,v){L.forEach(function(x){var o=document.createElement('option');o.textContent=x;o.selected=x===v;q(s).append(o)})},M='January February March April May June July August September October November December'.split(' ');function rest(n,p){var o={},L=N.filter(function(x){return x!==n});o[n]=p;L.forEach(function(x){o[x]=(1-p)/L.length});return o}function run(){var p=+q('bi3').value/100,c=+q('bi6').value/100,s={month:M.indexOf(q('bi7').value)+1,photo:q('bi1').value==='No photo'?null:rest(q('bi1').value,p),call:q('bi4').value==='No recording'?null:rest(q('bi4').value,c)},r=identify(s,B);q('bi2').textContent=q('bi3').value+'%';q('bi5').textContent=q('bi6').value+'%';q('bia').textContent=say(r);q('biw').textContent=why(r);q('bin').textContent=r.next?'Next: '+r.next+'.':'';}opt('bi1',['No photo'].concat(N),'House Crow');opt('bi4',['No recording'].concat(N),'Asian Koel');opt('bi7',M,'May');['bi1','bi3','bi4','bi6','bi7'].forEach(function(i){q(i).oninput=run});run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Computer Vision AI Intern (Ataavi) · Bengaluru, hybrid</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Image research</h3><p>I co-authored LeafScope, on 54,305 plant photos in 38 classes, with ResNet-18, ResNet-34 and EfficientNet-B0 in PyTorch.</p></div><div class="card"><h3>Outside photos are harder</h3><p>That model scored 99.41% on its own kind of photos and 17.51% on 99 outside ones. The study looks at why, and at calibration. Bird photos from phones will have the same problem.</p></div><div class="card"><h3>Audio</h3><p>I built Soul Yatri Voice, an on-device speech system for English, Hindi and Gujarati, and ran three Hindi speech-adaptation experiments.</p></div><div class="card"><h3>What I would need to learn</h3><p>Bird calls, spectrogram models and BirdNET. I haven&#x27;t worked with them yet.</p></div><div class="card"><h3>What you should know</h3><p>My B.Tech in Data Science runs until July 2028, and I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which bird does the app get wrong most often?</h2><p>I live in Mumbai, will move to Bengaluru and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Computer Vision AI Intern (Ataavi)%20at%20Zycus">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Zycus_Computer_Vision_AI_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Zycus. Colours and type follow <a href="https://www.zycus.com/" rel="noopener nofollow">Zycus’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
