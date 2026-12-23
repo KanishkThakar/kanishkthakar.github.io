@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone orders with spoken corrections, in Hindi and English, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Do carton… nahi, teen kar do.” The order must say three. The fix, and a working demo for the AI Engineer (Agentic AI and Generative AI) role at Tekzee. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:title" content="“Do carton… nahi, teen kar do.” The order must say three.">
+<meta property="og:description" content="“Do carton… nahi, teen kar do.” The order must say three. The fix, and a working demo for the AI Engineer (Agentic AI and Generative AI) role at Tekzee. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0b0b0d;--surface:#141418;--text:#f4f4f5;--muted:#b4b4bd;--line:#2b2b31;--primary:#8cc63f;--onPrimary:#0f1a04;--accent:#a5db5c;--radius:16px;--display:'Manrope';--body:'Manrope';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/tekzee/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/tekzee/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Phone orders with spoken corrections, in Hindi and English, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Do carton… nahi, teen kar do.” The order must say three. The fix, and a working demo for the AI Engineer (Agentic AI and Generative AI) role at Tekzee. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Tekzee. <a href="https://tekzee.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Tekzee</span><span>AI Engineer (Agentic AI and Generative AI) · Indore, in office</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Customers place orders by voice or chat, without waiting for an agent.”<cite>— <a href="https://tekzee.com/services/agentic-ai" rel="noopener nofollow" target="_blank">The order booking use case on your Agentic AI page, seen 23 Dec 2026</a></cite></blockquote>
+<h1>“Do carton… nahi, teen kar do.” The order must say three.</h1>
+<p class="lede">On a real call, people correct themselves halfway. An agent that adds instead of replacing sends five cartons. This demo turns such sentences into order lines, reads them back, and asks when a number, a pack size or a product is missing.</p>
+<div class="btns"><a class="btn" href="#demo">Place an order</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · www.tekzee.com shows a security warning</div><div>The certificate covers only tekzee.com, not www.tekzee.com. So browsers warn people who type or open the www address.</div><a href="https://tekzee.com/" rel="noopener nofollow" target="_blank">https://tekzee.com/</a></li><li><div class="meta">23 Dec 2026 · Google is sent there too</div><div>Your robots.txt, sitemap and canonical tags all give the www address. Adding www to the certificate would fix both.</div><a href="https://tekzee.com/robots.txt" rel="noopener nofollow" target="_blank">https://tekzee.com/robots.txt</a></li><li><div class="meta">23 Dec 2026 · The role</div><div>AI Engineer, Indore, 1 to 3 years. Voice agents with speech to text and text to speech, RAG, Python and FastAPI.</div><a href="https://tekzee.com/careers" rel="noopener nofollow" target="_blank">https://tekzee.com/careers</a></li><li><div class="meta">23 Dec 2026 · The site itself is quick</div><div>On a simulated slow phone, the largest content on tekzee.com showed after 1.9 seconds, with no script errors. This was one test run.</div><a href="https://tekzee.com/" rel="noopener nofollow" target="_blank">https://tekzee.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">An order taker in your website&#x27;s style.</h2><p>The products are common snacks, and the orders are made up. I haven&#x27;t heard your live agents, and they may already do all of this.</p><div class="tablewrap"><table><thead><tr><th scope="col">The caller says</th><th scope="col">The order</th></tr></thead><tbody><tr><td>Do carton aloo bhujia, nahi, teen kar do</td><td>3 cartons, not 2 and not 5</td></tr><tr><td>…bhujia char carton kar do</td><td>finds the earlier line and changes it to 4</td></tr><tr><td>…peanuts hata do</td><td>removes the peanuts</td></tr><tr><td>Do box khatta meetha bhej do</td><td>2 boxes; the last “do” means please</td></tr><tr><td>Teen bhujia de do</td><td>asks: cartons, boxes or packets?</td></tr><tr><td>Char carton</td><td>asks: of which product?</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1200px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://tekzee.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where it is careful.</h2><p>A wrong order costs a truck trip, so it asks before it guesses.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the sentence</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>nahi, sorry, galti</td><td>the next number replaces the last one</td></tr><tr><td>“do”</td><td>counts it as 2 or as please, by its place</td></tr><tr><td>the number before or after the name</td><td>reads both word orders</td></tr><tr><td>the same product twice</td><td>changes the line, never adds a second one</td></tr><tr><td>no number, pack size or product</td><td>asks for the one that is missing</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">take_order.py: the step between hearing and booking.</h2><p>Speech to text gives words. A language model can handle freer sentences. This check then makes sure that the numbers in the order are the ones the caller ended with.</p><p>One test makes 3,000 random orders in both word orders and corrects one line in each. All of them came out right. The first version mixed up two products when the numbers came after the names, and trying real sentences showed it.</p><p>Limits: it reads typed Hindi in English letters, not audio or Devanagari. It knows five products, 14 numbers in words, plus digits, and four pack sizes. It takes one correction at a time. The version on this page matches Python on 8,000 random sentences.</p>
+<pre><code>&quot;&quot;&quot;An order taken by phone, with the corrections people make while they speak.
+
+&quot;Do carton aloo bhujia, nahi, teen kar do&quot; is three cartons, not two and not five.
+Speech to text comes before this step. Here, plain rules turn the words into order lines.
+&quot;&quot;&quot;
+import re
+
+NUMBERS = {&quot;ek&quot;: 1, &quot;one&quot;: 1, &quot;do&quot;: 2, &quot;two&quot;: 2, &quot;teen&quot;: 3, &quot;three&quot;: 3, &quot;char&quot;: 4, &quot;chaar&quot;: 4, &quot;four&quot;: 4, &quot;paanch&quot;: 5, &quot;panch&quot;: 5, &quot;five&quot;: 5, &quot;chhe&quot;: 6, &quot;che&quot;: 6, &quot;six&quot;: 6,
+           &quot;saat&quot;: 7, &quot;seven&quot;: 7, &quot;aath&quot;: 8, &quot;eight&quot;: 8, &quot;nau&quot;: 9, &quot;nine&quot;: 9, &quot;das&quot;: 10, &quot;dus&quot;: 10, &quot;ten&quot;: 10, &quot;barah&quot;: 12, &quot;twelve&quot;: 12, &quot;pandrah&quot;: 15, &quot;bees&quot;: 20, &quot;twenty&quot;: 20, &quot;pachaas&quot;: 50, &quot;fifty&quot;: 50}
+UNITS = {&quot;carton&quot;: &quot;carton&quot;, &quot;cartons&quot;: &quot;carton&quot;, &quot;peti&quot;: &quot;carton&quot;, &quot;box&quot;: &quot;box&quot;, &quot;boxes&quot;: &quot;box&quot;, &quot;dabba&quot;: &quot;box&quot;, &quot;packet&quot;: &quot;packet&quot;, &quot;packets&quot;: &quot;packet&quot;, &quot;pack&quot;: &quot;packet&quot;, &quot;dozen&quot;: &quot;dozen&quot;, &quot;darjan&quot;: &quot;dozen&quot;}
+PRODUCTS = [[&quot;Aloo Bhujia&quot;, &quot;aloo bhujia|alu bhujia|bhujia&quot;], [&quot;Moong Dal&quot;, &quot;moong dal|mung dal&quot;], [&quot;Banana Chips&quot;, &quot;banana chips|kele ke chips&quot;], [&quot;Khatta Meetha&quot;, &quot;khatta meetha|khatta mitha&quot;], [&quot;Masala Peanuts&quot;, &quot;masala peanuts|peanuts|moongfali&quot;]]
+FIX = &quot;nahi|nahin|no|sorry|galti&quot;
+DROP = &quot;hata do|hatao|cancel|mat bhejna|rehne do|remove&quot;
+
+
+def tokens(text):
+    &quot;&quot;&quot;The words, with each product name as one item: (&#x27;p&#x27;, 0), (&#x27;n&#x27;, 3), (&#x27;u&#x27;, &#x27;carton&#x27;), (&#x27;fix&#x27;,), (&#x27;drop&#x27;,) or (&#x27;w&#x27;, word)&quot;&quot;&quot;
+    t = &quot; &quot; + re.sub(r&quot;[^a-z0-9]+&quot;, &quot; &quot;, text.lower()).strip(&quot; &quot;) + &quot; &quot;
+    for i, (_, names) in enumerate(PRODUCTS):
+        t = re.sub(r&quot; (?:&quot; + names + r&quot;)(?= )&quot;, f&quot; #p{i}&quot;, t)
+    t = re.sub(r&quot; (?:&quot; + DROP + r&quot;)(?= )&quot;, &quot; #d&quot;, t)
+    out = []
+    for w in t.split(&quot; &quot;):
+        if not w:
+            continue
+        if w[:2] == &quot;#p&quot;:
+            out.append([&quot;p&quot;, int(w[2:])])
+        elif w == &quot;#d&quot;:
+            out.append([&quot;drop&quot;, 0])
+        elif re.match(r&quot;^(?:&quot; + FIX + r&quot;)$&quot;, w):
+            out.append([&quot;fix&quot;, 0])
+        elif w in UNITS:
+            out.append([&quot;u&quot;, UNITS[w]])
+        elif re.match(r&quot;^[0-9]{1,4}$&quot;, w):
+            out.append([&quot;n&quot;, int(w)])
+        elif w in NUMBERS:
+            out.append([&quot;n&quot;, NUMBERS[w]])
+        else:
+            out.append([&quot;w&quot;, w])
+    # &quot;do&quot; is 2 before a unit or a product, and &quot;please&quot; after a verb: &quot;teen kar do&quot;, &quot;de do&quot;
+    for i, (kind, value) in enumerate(out):
+        if kind == &quot;n&quot; and value == 2 and i and out[i - 1][0] == &quot;w&quot; and out[i - 1][1] in (&quot;kar&quot;, &quot;de&quot;, &quot;bhej&quot;, &quot;likh&quot;, &quot;rakh&quot;, &quot;daal&quot;, &quot;bana&quot;):
+            out[i] = [&quot;w&quot;, &quot;do&quot;]
+    return out
+
+
+def take(text):
+    &quot;&quot;&quot;-&gt; {&quot;lines&quot;: [[product, quantity, unit]], &quot;ask&quot;: [questions], &quot;changes&quot;: [what was corrected]}&quot;&quot;&quot;
+    lines, changes, last, number, unit, fixing = [], [], -1, 0, &quot;&quot;, False
+    words = tokens(text)
+    name_first = next((k for k, _ in words if k in (&quot;n&quot;, &quot;p&quot;)), &quot;&quot;) == &quot;p&quot;  # &quot;bhujia 2 carton&quot;, not &quot;2 carton bhujia&quot;
+
+    def find(p):
+        return next((i for i, l in enumerate(lines) if l[0] == p), -1)
+
+    for kind, value in words + [[&quot;end&quot;, 0]]:
+        if kind == &quot;n&quot;:
+            if number and last &gt;= 0 and not lines[last][1]:
+                lines[last][1:] = [number, unit]
+            number, unit = value, &quot;&quot;
+        elif kind == &quot;u&quot;:
+            unit = value
+        elif kind == &quot;fix&quot;:
+            if number and last &gt;= 0 and not lines[last][1]:
+                lines[last][1:] = [number, unit]
+            number, unit, fixing = 0, &quot;&quot;, True
+        elif kind == &quot;p&quot;:
+            if name_first and number and last &gt;= 0 and not lines[last][1]:
+                lines[last][1:] = [number, unit]
+                number, unit = 0, &quot;&quot;
+            at = find(value)
+            if at &lt; 0 and fixing and not number and last &gt;= 0 and lines[last][1]:
+                changes.append(f&quot;{PRODUCTS[lines[last][0]][0]} became {PRODUCTS[value][0]}&quot;)
+                lines[last][0] = value
+            elif at &lt; 0:
+                lines.append([value, number, unit])
+                last = len(lines) - 1
+            else:
+                last = at
+                if number:
+                    if lines[at][1] and lines[at][1] != number:
+                        changes.append(f&quot;{PRODUCTS[value][0]}: {lines[at][1]} became {number}&quot;)
+                    lines[at][1], lines[at][2] = number, unit or lines[at][2]
+            number, unit, fixing = 0, &quot;&quot;, False
+        elif kind == &quot;drop&quot;:
+            if last &gt;= 0:
+                changes.append(f&quot;{PRODUCTS[lines[last][0]][0]} was removed&quot;)
+                lines.pop(last)
+                last = len(lines) - 1
+            number, unit, fixing = 0, &quot;&quot;, False
+        elif kind == &quot;end&quot; or value in (&quot;kar&quot;, &quot;kardo&quot;, &quot;karo&quot;):
+            if number and last &gt;= 0:
+                old = lines[last]
+                if fixing or not old[1] or value in (&quot;kar&quot;, &quot;kardo&quot;, &quot;karo&quot;):
+                    if old[1] and old[1] != number:
+                        changes.append(f&quot;{PRODUCTS[old[0]][0]}: {old[1]} became {number}&quot;)
+                    old[1], old[2] = number, unit or old[2]
+                    number, unit, fixing = 0, &quot;&quot;, False
+    ask = []
+    for p, n, u in lines:
+        name = PRODUCTS[p][0]
+        if not n:
+            ask.append(f&quot;{name}: how many?&quot;)
+        elif not u:
+            ask.append(f&quot;{name}: {n} cartons, boxes or packets?&quot;)
+    if number:
+        ask.append(f&quot;{amount(number, unit)} of which product?&quot; if unit else f&quot;{number} of which product?&quot;)
+    if not lines and not ask:
+        ask.append(&quot;What would you like to order?&quot;)
+    return {&quot;lines&quot;: [[PRODUCTS[p][0], n, u] for p, n, u in lines], &quot;ask&quot;: ask, &quot;changes&quot;: changes}
+
+
+def amount(n, unit):
+    return f&quot;{n} {unit}{&#x27;&#x27; if n == 1 or unit == &#x27;dozen&#x27; else &#x27;es&#x27; if unit == &#x27;box&#x27; else &#x27;s&#x27;}&quot;
+
+
+def readback(result):
+    if result[&quot;ask&quot;]:
+        return result[&quot;ask&quot;][0]
+    return &quot;So that is &quot; + &quot;, &quot;.join(f&quot;{amount(n, u)} of {p}&quot; for p, n, u in result[&quot;lines&quot;]) + &quot;. Shall I book it?&quot;
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_take_order), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_take_order</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Say it your way.</h2><p>Type an order, or pick one. Nothing leaves your browser.</p><div class="demo"><div id="od"><style>#od input{width:100%;box-sizing:border-box;font:16px/1.5 var(--body);padding:13px 15px;border:1px solid #85858f;border-radius:14px;background:#17171b;color:#f4f4f5;margin-top:4px}#od .p{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#od .p button{font:15px var(--body);background:transparent;color:#c5e89a;border:1px solid #6b9a30;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;text-align:left}#ods{font:500 1.3em/1.4 var(--display);margin:18px 0 6px}#od li{margin:6px 0}</style><label>What the caller says, in Hindi or English words<input id="odq" autocomplete="off"></label><div class="p" role="group" aria-label="Orders to try"></div><div aria-live="polite"><p id="ods"></p><ul id="odl"></ul></div><p>It knows five products: aloo bhujia, moong dal, banana chips, khatta meetha and masala peanuts.</p></div>
+<script>(function(){var NUM={ek:1,one:1,"do":2,two:2,teen:3,three:3,char:4,chaar:4,four:4,paanch:5,panch:5,five:5,chhe:6,che:6,six:6,saat:7,seven:7,aath:8,eight:8,nau:9,nine:9,das:10,dus:10,ten:10,barah:12,twelve:12,pandrah:15,bees:20,twenty:20,pachaas:50,fifty:50},UNI={carton:"carton",cartons:"carton",peti:"carton",box:"box",boxes:"box",dabba:"box",packet:"packet",packets:"packet",pack:"packet",dozen:"dozen",darjan:"dozen"},PRO=[["Aloo Bhujia","aloo bhujia|alu bhujia|bhujia"],["Moong Dal","moong dal|mung dal"],["Banana Chips","banana chips|kele ke chips"],["Khatta Meetha","khatta meetha|khatta mitha"],["Masala Peanuts","masala peanuts|peanuts|moongfali"]],own=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+function tokens(text){var t=" "+text.toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/^ +| +$/g,"")+" ",o=[];PRO.forEach(function(p,i){t=t.replace(new RegExp(" (?:"+p[1]+")(?= )","g")," #p"+i)});t=t.replace(/ (?:hata do|hatao|cancel|mat bhejna|rehne do|remove)(?= )/g," #d");t.split(" ").forEach(function(w){if(!w)return;if(w.slice(0,2)==="#p")o.push(["p",+w.slice(2)]);else if(w==="#d")o.push(["drop",0]);else if(/^(?:nahi|nahin|no|sorry|galti)$/.test(w))o.push(["fix",0]);else if(own(UNI,w))o.push(["u",UNI[w]]);else if(/^[0-9]{1,4}$/.test(w))o.push(["n",+w]);else if(own(NUM,w))o.push(["n",NUM[w]]);else o.push(["w",w])});o.forEach(function(x,i){if(x[0]==="n"&&x[1]===2&&i&&o[i-1][0]==="w"&&["kar","de","bhej","likh","rakh","daal","bana"].indexOf(o[i-1][1])>=0)o[i]=["w","do"]});return o}
+function amount(n,u){return n+" "+u+(n===1||u==="dozen"?"":u==="box"?"es":"s")}
+function take(text){var L=[],C=[],last=-1,n=0,u="",fix=false,W=tokens(text),f=W.filter(function(x){return x[0]==="n"||x[0]==="p"})[0],nf=!!f&&f[0]==="p",nm=function(p){return PRO[p][0]},fill=function(){if(n&&last>=0&&!L[last][1]){L[last][1]=n;L[last][2]=u;return true}return false},go=["kar","kardo","karo"];
+W.concat([["end",0]]).forEach(function(x){var k=x[0],v=x[1];if(k==="n"){fill();n=v;u=""}else if(k==="u")u=v;else if(k==="fix"){fill();n=0;u="";fix=true}else if(k==="p"){if(nf&&fill()){n=0;u=""}var at=-1;L.forEach(function(l,i){if(at<0&&l[0]===v)at=i});if(at<0&&fix&&!n&&last>=0&&L[last][1]){C.push(nm(L[last][0])+" became "+nm(v));L[last][0]=v}else if(at<0){L.push([v,n,u]);last=L.length-1}else{last=at;if(n){if(L[at][1]&&L[at][1]!==n)C.push(nm(v)+": "+L[at][1]+" became "+n);L[at][1]=n;L[at][2]=u||L[at][2]}}n=0;u="";fix=false}else if(k==="drop"){if(last>=0){C.push(nm(L[last][0])+" was removed");L.splice(last,1);last=L.length-1}n=0;u="";fix=false}else if(k==="end"||go.indexOf(v)>=0){if(n&&last>=0){var o=L[last];if(fix||!o[1]||go.indexOf(v)>=0){if(o[1]&&o[1]!==n)C.push(nm(o[0])+": "+o[1]+" became "+n);o[1]=n;o[2]=u||o[2];n=0;u="";fix=false}}}});
+var A=[];L.forEach(function(l){if(!l[1])A.push(nm(l[0])+": how many?");else if(!l[2])A.push(nm(l[0])+": "+l[1]+" cartons, boxes or packets?")});if(n)A.push((u?amount(n,u):n)+" of which product?");if(!L.length&&!A.length)A.push("What would you like to order?");return{lines:L.map(function(l){return[nm(l[0]),l[1],l[2]]}),ask:A,changes:C}}
+function readback(r){return r.ask.length?r.ask[0]:"So that is "+r.lines.map(function(l){return amount(l[1],l[2])+" of "+l[0]}).join(", ")+". Shall I book it?"}
+var TRY=["Do carton aloo bhujia, nahi, teen kar do","Do carton aloo bhujia, ek carton moong dal, bhujia char carton kar do","Ek peti banana chips, das packet masala peanuts, peanuts hata do","Do box khatta meetha bhej do","Teen bhujia de do","Char carton"];
+var q=function(i){return document.getElementById(i)};function li(t){var l=document.createElement('li');l.textContent=t;q('odl').append(l)}function run(){var r=take(q('odq').value);q('ods').textContent='Agent: '+readback(r);q('odl').textContent='';r.lines.forEach(function(l){li(l[0]+': '+(l[1]?l[2]?amount(l[1],l[2]):l[1]:'not said yet'))});r.changes.forEach(function(c){li('Corrected: '+c)})}TRY.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){q('odq').value=t;run()};document.querySelector('#od .p').append(b)});q('odq').value=TRY[0];q('odq').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer (Agentic AI and Generative AI) · Indore, in office</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Voice, with interruptions</h3><p>Soul Yatri Voice is an on-device speech-to-speech system for English, Hindi and Gujarati. I worked on streaming audio, interruptions, language routing and session memory.</p></div><div class="card"><h3>Speech models</h3><p>I ran three Hindi speech-adaptation experiments with LoRA, and measured them with WER, CER and synthesis time.</p></div><div class="card"><h3>Python and FastAPI</h3><p>I used both in client projects for US companies at Taiuo Tech, with checks on each AI response before the app used it.</p></div><div class="card"><h3>What I would need to learn</h3><p>LangGraph, and vector databases in client work. I have finished a course on RAG and agentic workflows.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software, and my B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What do your callers correct most often?</h2><p>I live in Mumbai, will move to Indore for office work and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer (Agentic AI and Generative AI)%20at%20Tekzee">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Tekzee_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Tekzee. Colours and type follow <a href="https://tekzee.com/" rel="noopener nofollow">Tekzee’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
