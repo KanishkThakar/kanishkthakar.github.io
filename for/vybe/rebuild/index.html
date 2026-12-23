@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Who is reading the answer? A concept for Vybe</title><meta name="description" content="An AI teammate answers one person in a shared channel. See which parts everyone may read.">
+<meta property="og:title" content="Who is reading the answer? A concept for Vybe"><meta property="og:description" content="An AI teammate answers one person in a shared channel. See which parts everyone may read."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f9fafc;color:#16142a;font-family:Figtree,Inter,system-ui,sans-serif}.note{background:#16142a;color:#fff}h1{font-weight:650}h1+p{color:#565368}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{font-weight:650;padding:0;margin-bottom:8px}.b{display:flex;flex-wrap:wrap;gap:9px}button{font:inherit;padding:9px 16px;border:1px solid #16142a;border-radius:7px;background:#fff;color:#16142a;cursor:pointer}button[aria-pressed=true]{background:#16142a;color:#fff}
+.g{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:22px;align-items:start}.c{background:#fff;border:1px solid #dcdbe6;border-radius:14px;padding:18px 20px}h2{font-size:18px;font-weight:650;margin:0 0 3px}.c>p{margin:0 0 12px;color:#565368;font-size:16px}.m{padding:12px 0;border-top:1px solid #e7e6ef}.m b{display:block}.m p{margin:3px 0 0}.m small{display:block;font-size:15px;color:#565368}.bad{background:#fff0ee;border:1px solid #d5442f;border-radius:9px;padding:11px 14px;margin-top:9px}.bad small{color:#9c2413;font-weight:600}.d{background:#eef1ff;border-color:#c5cdf5;margin-top:0}.v{font-weight:650;margin:16px 0 0}.v.x{color:#9c2413}:focus-visible{outline:3px solid #4d57e0;outline-offset:2px}@media(max-width:700px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Vybe. The real product is at <a href="https://www.vybe.build">vybe.build</a>. The company and its people are made up.</header>
+<main><h1>One person asks. The whole channel reads.</h1><p>“@Ruby how are we doing this quarter?”</p>
+<fieldset><legend>Who asks?</legend><div class="b" id="a"></div></fieldset><fieldset><legend>Who is in #sales?</legend><div class="b" id="r"></div></fieldset><fieldset><legend>What does the agent check?</legend><div class="b" id="k"></div></fieldset>
+<div class="g" aria-live="polite"><div class="c"><h2>#sales</h2><p id="w"></p><div id="p"></div><p class="v" id="v"></p></div><div class="c d"><h2 id="dh"></h2><p>Only this person sees it.</p><div id="d"></div></div></div></main>
+<script>(function(){
+
+/** Everything a source was made from, all the way down. A memory of a private file is as private as the file. */
+function roots(id        , all                     , seen = new Set        ())                  {
+  if (seen.has(id)) return []; seen.add(id);
+  const s = all.get(id); if (!s) return null; // unknown source: nobody may see it
+  const out = [s]; for (const f of s.from ?? []) { const r = roots(f, all, seen); if (!r) return null; out.push(...r); }
+  return out;
+}
+function canRead(user        , guest         , source        , all                     )          {
+  const r = roots(source, all);
+  return !!r && r.every((s) => (guest ? !!s.guests?.includes(user) : s.readers === 'everyone' || s.readers.includes(user))); // "everyone" never includes guests
+}
+function deliver(asker        , channel         , parts        , sources          )           {
+  const all = new Map(sources.map((s) => [s.id, s])), guest = (u        ) => !!channel.guests?.includes(u), sees = (u        , p      ) => p.sources.length > 0 && p.sources.every((s) => canRead(u, guest(u), s, all));
+  const room = [...new Set([...channel.members, ...(channel.guests ?? []), asker])], out           = { post: [], direct: [] }; let held = 0;
+  for (const p of parts) if (room.every((u) => sees(u, p))) out.post.push(p); else if (sees(asker, p)) out.direct.push(p); else held++;
+  if (out.direct.length) out.note = 'I sent the rest to you directly.'; else if (held) out.note = out.post.length ? undefined : "I can't answer that here.";
+  return out;
+}
+/** Someone joins later and can scroll up. Which earlier posts would show them something they can't open? */
+function onJoin(user        , isGuest         , history        , sources          )         {
+  const all = new Map(sources.map((s) => [s.id, s])); return history.filter((p) => !p.sources.every((s) => canRead(user, isGuest, s, all)));
+}
+
+var S=[{"id":"forecast","readers":"everyone"},{"id":"deals","readers":["Emily","Daniel","Priya","Tom"]},{"id":"pay","readers":["Emily"]},{"id":"memory","readers":"everyone","from":["pay"]}],NAME={"forecast":"Q3 forecast, open to the company","deals":"Deal notes, sales team","pay":"Salary sheet, Emily only","memory":"Agent memory, saved from the salary sheet"},P=[{"text":"Q3 is tracking at 104% of forecast.","sources":["forecast"]},{"text":"Halcyon and Vertex could close this month.","sources":["deals"]},{"text":"Tom’s raise would move sales pay to $1.2M.","sources":["pay"]},{"text":"Last month you said the pay budget is frozen.","sources":["memory"]}],ROOM={'Sales team':['Emily','Daniel','Priya','Tom'],'Sales and marketing':['Emily','Daniel','Priya','Tom','Noah']},CHECK=['Everyone reading','Only who asked'],st={a:'Emily',r:'Sales team',k:CHECK[0]},g=function(i){return document.getElementById(i)},M=new Map(S.map(function(s){return [s.id,s]}));
+var el=function(t,x,c){var e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e},can=function(u,p){return p.sources.every(function(s){return canRead(u,false,s,M)})};
+function row(p,bad){var d=el('div','','m'+(bad&&bad.length?' bad':''));d.append(el('p',p.text),el('small',bad&&bad.length?'Not meant for '+bad.join(', '):NAME[p.sources[0]]));return d}
+function group(id,list){g(id).replaceChildren.apply(g(id),list.map(function(x){var b=el('button',x);b.type='button';b.setAttribute('aria-pressed',st[id]===x);b.addEventListener('click',function(){st[id]=x;run();[].forEach.call(g(id).children,function(c){if(c.textContent===x)c.focus()})});return b}))}
+function run(){group('a',['Emily','Daniel']);group('r',Object.keys(ROOM));group('k',CHECK);var room=ROOM[st.r],o=st.k===CHECK[0]?deliver(st.a,{id:'sales',members:room},P,S):{post:P.filter(function(p){return can(st.a,p)}),direct:[]},n=0;
+g('w').textContent=room.join(', ');g('p').replaceChildren.apply(g('p'),o.post.map(function(p){var bad=room.filter(function(u){return !can(u,p)});n+=bad.length?1:0;return row(p,bad)}));if(o.note)g('p').append(el('div',o.note,'m'));if(!o.post.length&&!o.note)g('p').append(el('div','No reply.','m'));
+g('dh').textContent='Direct to '+st.a;g('d').replaceChildren.apply(g('d'),o.direct.length?o.direct.map(function(p){return row(p)}):[el('div','Nothing sent.','m')]);g('v').textContent=n?n+(n===1?' line was':' lines were')+' shown to people who could not have opened the source.':'Nobody sees anything they could not have opened.';g('v').className='v'+(n?' x':'')}
+run()})();</script></body></html>
