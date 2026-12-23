@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>A payment plan that adds up: a concept for Audun</title><meta name="description" content="Split a debt into monthly payments, and see what goes wrong when you just divide and round.">
+<meta property="og:title" content="A payment plan that adds up: a concept for Audun"><meta property="og:description" content="Split a debt into monthly payments, and see what goes wrong when you just divide and round."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fbfaf8;color:#161f28;font-family:Inter,system-ui,-apple-system,sans-serif}.note{background:#243d66;color:#fff}.note a{color:#fff}h1{font-weight:600;letter-spacing:-.03em;color:#243d66}h1+p{color:#4c5663}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}.b{align-items:center;margin:0 0 11px}.b span{min-width:96px;color:#4c5663}button{border:1px solid #243d66;border-radius:10px;background:#fff;color:#243d66}button[aria-pressed=true]{background:#243d66;color:#fff}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}@media(max-width:620px){.g{grid-template-columns:1fr}}.g section{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:inset 0 0 0 1px #dedcd5}.g h2{margin:0 0 8px;font-size:17px;font-weight:600}ol{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eceae4;font-variant-numeric:tabular-nums}li.odd{color:#a3281f;font-weight:600}.g p{margin:12px 0 0;font-weight:600;line-height:1.4}.g p.bad{color:#a3281f}.g p.ok{color:#17613a}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://audun.co/">Audun</a>. The debts are made up.</header>
+<main><h1>A plan that adds up</h1><p>Someone owes money and asks to pay monthly. Dividing by the number of months looks right, until you add it back up.</p>
+<div class="b" role="group" aria-label="Debt" id="d"><span>Debt</span></div><div class="b" role="group" aria-label="Payments" id="n"><span>Payments</span></div><div class="b" role="group" aria-label="First payment" id="f"><span>First one on</span></div>
+<div class="g" aria-live="polite"><section><h2>Divide and round</h2><ol id="ql"></ol><p id="qs"></p></section><section><h2>Checked plan</h2><ol id="pl"></ol><p id="ps"></p></section></div></main>
+<script>(function(){
+
+const pad = (n        ) => String(n).padStart(2, '0');
+const lastDay = (y        , m        ) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+function plan(totalOre        , parts        , first        )            {
+  if (!Number.isInteger(totalOre) || totalOre < parts || !Number.isInteger(parts) || parts < 1) throw new RangeError('That debt can’t be split that way');
+  const [y, m, d] = first.split('-').map(Number), base = Math.floor(totalOre / parts), extra = totalOre - base * parts;
+  return Array.from({ length: parts }, (_, i) => {
+    const k = m - 1 + i, yy = y + Math.floor(k / 12), mm = k % 12;
+    return { due: `${yy}-${pad(mm + 1)}-${pad(Math.min(d, lastDay(yy, mm)))}`, ore: base + (i < extra ? 1 : 0) };  
+  });
+}
+function quick(totalOre        , parts        , first        )            {
+  return Array.from({ length: parts }, (_, i) => {
+    const t = new Date(first + 'T00:00:00Z'); t.setUTCMonth(t.getUTCMonth() + i);
+    return { due: t.toISOString().slice(0, 10), ore: Math.round(totalOre / parts) };
+  });
+}
+const sum = (p           ) => p.reduce((a, x) => a + x.ore, 0);
+const months = (p           ) => new Set(p.map(x => x.due.slice(0, 7))).size;  
+
+var D=[482000,1250000,99900],N=[3,4,6],F=['2027-01-15','2027-01-31'],c={d:0,n:0,f:1},B={d:[],n:[],f:[]},q=function(i){return document.getElementById(i)};
+function kr(o){return 'kr '+Math.floor(o/100).toLocaleString('en-US')+'.'+String(o%100).padStart(2,'0')}
+function day(s){return new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'})}
+function show(id,p,total,n){var seen={};q(id+'l').innerHTML=p.map(function(x){var m=x.due.slice(0,7),o=seen[m];seen[m]=1;return '<li'+(o?' class="odd"':'')+'><span>'+day(x.due)+'</span><span>'+kr(x.ore)+'</span></li>'}).join('');
+var gap=sum(p)-total,skip=n-months(p),w=[];if(gap)w.push('It comes to '+kr(Math.abs(gap))+' too '+(gap>0?'much':'little')+'.');if(skip)w.push('February has no payment, and March has two.');q(id+'s').textContent=w.length?w.join(' '):'It adds up, with one payment every month.';q(id+'s').className=w.length?'bad':'ok'}
+function go(){var a=D[c.d],n=N[c.n],f=F[c.f];show('q',quick(a,n,f),a,n);show('p',plan(a,n,f),a,n);['d','n','f'].forEach(function(k){B[k].forEach(function(b,i){b.setAttribute('aria-pressed',String(i===c[k]))})})}
+function add(k,L){L.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x;b.addEventListener('click',function(){c[k]=i;go()});q(k).appendChild(b);B[k].push(b)})}
+add('d',D.map(kr));add('n',N);add('f',F.map(day));go()})();</script></body></html>
