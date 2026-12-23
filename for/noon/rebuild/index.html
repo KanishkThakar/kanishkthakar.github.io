@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>One left, two shoppers: a concept for noon</title><meta name="description" content="Choose who taps first and see whether the last item is sold once.">
+<meta property="og:title" content="One left, two shoppers: a concept for noon"><meta property="og:description" content="Choose who taps first and see whether the last item is sold once."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fffdf0;color:#22252e;font-family:system-ui,-apple-system,Arial,sans-serif}.note{background:#22252e;color:#fff}h1{font-weight:750}h1+p{color:#4c505c}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #22252e;border-radius:10px;background:#fff;color:#22252e}button:disabled{color:#5f636e;background:#efeee6;border-color:#a9aaa3;cursor:default}button[aria-pressed=true]{background:#22252e;color:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.c{background:#fff;border:1px solid #dcd9c4;border-radius:14px;padding:18px}.c h2{font-size:20px;margin:0 0 2px}.c p{margin:0 0 14px;min-height:3em}.c button{margin:0 6px 6px 0}.s{background:#feee00;border-radius:14px;padding:16px 20px;margin:0 0 14px;font-size:20px;font-weight:650}.s.bad{background:#b3261e;color:#fff}.x{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with noon. The real shop is <a href="https://www.noon.com/">noon</a>. Nobody is charged here.</header>
+<main><h1>One carton of milk, two shoppers</h1><p>Tap in any order you like, and try to sell it twice.</p>
+<div class="b" role="group" aria-label="Method"><button type="button" id="mS" aria-pressed="true">Hold first</button><button type="button" id="mN" aria-pressed="false">Check, then charge</button></div>
+<div class="s" id="st" aria-live="polite"></div><div class="g"><section class="c"><h2>Sara</h2><p id="SaraT"></p><button type="button" id="SaraB">Tap Buy</button><button type="button" id="SaraP">Payment arrives</button></section><section class="c"><h2>Omar</h2><p id="OmarT"></p><button type="button" id="OmarB">Tap Buy</button><button type="button" id="OmarP">Payment arrives</button></section></div>
+<div class="x"><button type="button" id="w">Wait 6 minutes</button><button type="button" id="r">Start again</button></div></main>
+<script>(function(){
+
+const HOLD_FOR = 5;
+const open = (stock        )       => ({ stock, holds: {}, sold: {}, now: 0 });
+const free = (s      ) => s.stock - Object.values(s.holds).filter(h => h.until > s.now).length;
+function hold(s      , order        )        {
+  if (s.sold[order]) return s.sold[order];
+  if (s.holds[order]?.until > s.now) return 'held';
+  if (free(s) < 1) return 'sold out';
+  s.holds[order] = { until: s.now + HOLD_FOR };
+  return 'held';
+}
+function paid(s      , order        )        {
+  if (s.sold[order]) return s.sold[order];
+  const held = s.holds[order]?.until > s.now;
+  delete s.holds[order];
+  if (!held && free(s) < 1) return (s.sold[order] = 'refund');
+  s.stock--;
+  return (s.sold[order] = 'sold');
+}
+
+var g=function(i){return document.getElementById(i)},P=['Sara','Omar'],safe=true,s,saw,sold,paidBy;
+var M={held:'It’s held for 5 minutes. Waiting for payment.','sold out':'Told “sold out” before paying.',sold:'Paid once. The milk is theirs.',refund:'Paid too late. The milk is gone, so the money goes back.'};
+function draw(){var left=safe?s.stock:Math.max(0,1-sold),f=safe?free(s):left;g('st').className='s'+(sold>1?' bad':'');g('st').textContent=sold>1?'Sold twice. One shopper has paid for nothing.':left===0?'Sold once. None left.':f===0?'1 in stock, on hold':'1 in stock'}
+function start(){s=open(1);saw={};sold=0;paidBy={};P.forEach(function(n){g(n+'T').textContent='Just looking.';g(n+'B').disabled=false;g(n+'P').disabled=true});g('w').disabled=!safe;g('mS').setAttribute('aria-pressed',safe);g('mN').setAttribute('aria-pressed',!safe);draw()}
+P.forEach(function(n){g(n+'B').addEventListener('click',function(){if(safe){var r=hold(s,n);g(n+'T').textContent=M[r];g(n+'P').disabled=r!=='held';g(n+'B').disabled=r==='held'}else{saw[n]=1-sold>0;g(n+'T').textContent=saw[n]?'Saw 1 in stock. Paying now.':'Told “sold out”.';g(n+'P').disabled=!saw[n];g(n+'B').disabled=true}draw()});
+g(n+'P').addEventListener('click',function(){if(safe){g(n+'T').textContent=M[paid(s,n)]+(paidBy[n]?' The repeat changed nothing.':'');sold=1-s.stock;if(paidBy[n])g(n+'P').disabled=true;paidBy[n]=1;g(n+'B').disabled=true}else{sold++;g(n+'P').disabled=true;g(n+'T').textContent=sold>1?'Paid, but the milk was already gone.':'Paid. The milk is theirs.'}draw()})});
+g('w').addEventListener('click',function(){s.now+=6;P.forEach(function(n){if(s.holds[n]&&!s.sold[n]){g(n+'T').textContent='The hold ran out.';g(n+'B').disabled=false}});draw()});g('r').addEventListener('click',start);g('mS').addEventListener('click',function(){safe=true;start()});g('mN').addEventListener('click',function(){safe=false;start()});start()})();</script></body></html>
