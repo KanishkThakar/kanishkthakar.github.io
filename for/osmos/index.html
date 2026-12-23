@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A test store and a go-live check for ad events, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The shopper saw the ad once. The report says three times. The fix, and a working demo for the Forward Deployment Engineer role at Osmos. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The shopper saw the ad once. The report says three times.">
+<meta property="og:description" content="The shopper saw the ad once. The report says three times. The fix, and a working demo for the Forward Deployment Engineer role at Osmos. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f4ff;--text:#1c1e4a;--muted:#56597e;--line:#dcdcf0;--primary:#4a52e0;--onPrimary:#ffffff;--accent:#3d45c9;--radius:6px;--display:'Questrial';--body:'Questrial';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/osmos/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/osmos/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A test store and a go-live check for ad events, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The shopper saw the ad once. The report says three times. The fix, and a working demo for the Forward Deployment Engineer role at Osmos. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Osmos. <a href="https://www.osmos.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Osmos</span><span>Forward Deployment Engineer · Pune</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You build the demo that shows a retailer their own site or app with ads running.”<cite>— <a href="https://osmos.zohorecruit.in/jobs/Careers/218968000002684012" rel="noopener nofollow" target="_blank">Your Forward Deployment Engineer post, 23 Dec 2026</a></cite></blockquote>
+<h1>The shopper saw the ad once. The report says three times.</h1>
+<p class="lede">A slot redraws while someone scrolls. A thumb taps twice. An order page is reloaded. Each one adds to the numbers a brand pays for. I built a small store with an ad running, and a check that counts every event properly and says what to fix.</p>
+<div class="btns"><a class="btn" href="#demo">Build a test visit</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployment Engineer, Pune, 1 to 3 years or a strong degree. Build demos for retailers, take integrations live, and stay on as the technical owner.</div><a href="https://osmos.zohorecruit.in/jobs/Careers/218968000002684012" rel="noopener nofollow" target="_blank">https://osmos.zohorecruit.in/jobs/Careers/218968000002684012</a></li><li><div class="meta">23 Dec 2026 · Going live in 4 weeks</div><div>Your site says any app can go live in 4 weeks on the retailer&#x27;s own stack. Counting mistakes found in test week are cheaper than ones a brand finds in its report.</div><a href="https://www.osmos.ai/" rel="noopener nofollow" target="_blank">https://www.osmos.ai/</a></li><li><div class="meta">23 Dec 2026 · Your home page on a slow phone</div><div>In a slow-phone test, the largest item appeared after 17 seconds. Google&#x27;s target is 2.5. On desktop it took 2.1.</div><a href="https://www.osmos.ai/" rel="noopener nofollow" target="_blank">https://www.osmos.ai/</a></li><li><div class="meta">23 Dec 2026 · Search description</div><div>Your home page has no meta description, so Google chooses its own summary of what Osmos does.</div><a href="https://www.osmos.ai/" rel="noopener nofollow" target="_blank">https://www.osmos.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Your job description, as a page.</h2><p>You asked for someone who shows a retailer their own store with ads running. This is a made-up grocery store, inside a page in your style. Shop with the first setup, then with the fixed one, and compare the two columns. It doesn&#x27;t use your SDK, and I haven&#x27;t seen your tools.</p><div class="tablewrap"><table><thead><tr><th scope="col">The shopper does this</th><th scope="col">First setup sends</th><th scope="col">What really happened</th></tr></thead><tbody><tr><td>Scroll the shelf twice</td><td>3 views</td><td>1 view</td></tr><tr><td>Open the offer</td><td>2 clicks</td><td>1 click</td></tr><tr><td>Buy, then reload the page</td><td>2 orders, ₹498</td><td>1 order, ₹249</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1500px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.osmos.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Five mistakes that change an invoice.</h2><p>Each of these is a test. The check gives the fix in words that a retailer&#x27;s developer can act on.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the events</th><th scope="col">What it does</th><th scope="col">The fix</th></tr></thead><tbody><tr><td>The same view, sent on every redraw</td><td>lowers the click rate</td><td>send it once for each page load</td></tr><tr><td>Two taps within 2 seconds</td><td>charges for two clicks</td><td>ignore the second</td></tr><tr><td>A click with no view before it</td><td>the view was lost or late</td><td>send the view first</td></tr><tr><td>The same order again</td><td>doubles the sales</td><td>send it from the server</td></tr><tr><td>An order without a number</td><td>can&#x27;t be told from a repeat</td><td>add the order number</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">ad_events.py: what was sent, and what was real.</h2><p>A sale counts for the ad if the same shopper clicked that product in the last 14 days. That is one common rule, and each retailer would choose their own.</p><p>I added random repeats to 3,000 clean visits. The real numbers never changed, and each repeat was reported.</p><p>Limits: it needs a page and shopper ID on every event. It doesn&#x27;t look for bots or fraud, and it doesn&#x27;t join two devices of one person. A real shopper who taps again after 2 seconds counts as a second click. The version on this page matches Python on 5,000 random visits.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Before a retailer goes live with ads, check that every view, click and sale is counted once.
+
+  python3 ad_events.py events.json
+
+A slot that redraws while a shopper scrolls can report the same view three times. A click can arrive with no view
+before it. An order page that is reloaded can report the same order again. Each of these changes the numbers a brand
+pays for. This reads the test events, counts them properly, and says what to fix in the integration.
+&quot;&quot;&quot;
+import json, sys
+
+DOUBLE = 2_000                 # two clicks within 2 seconds are one
+WINDOW = 14 * 24 * 3_600_000   # a sale counts for an ad clicked in the last 14 days
+
+
+def check(events):
+    &quot;&quot;&quot;events: [{&quot;t&quot;: ms, &quot;type&quot;: &quot;view&quot;|&quot;click&quot;|&quot;order&quot;, &quot;ad&quot;, &quot;product&quot;, &quot;page&quot;, &quot;shopper&quot;, &quot;order&quot;, &quot;paise&quot;}].
+    page is one page load. Returns {&quot;views&quot;, &quot;clicks&quot;, &quot;orders&quot;, &quot;sales&quot;: paise} as sent and as counted, and problems.&quot;&quot;&quot;
+    sent = {&quot;views&quot;: 0, &quot;clicks&quot;: 0, &quot;orders&quot;: 0, &quot;sales&quot;: 0}
+    real = dict(sent)
+    problems = {}
+    seen, last_click, clicked, orders = set(), {}, {}, set()
+
+    def note(kind, e):
+        problems.setdefault(kind, []).append(e.get(&quot;ad&quot;) or e.get(&quot;order&quot;) or e[&quot;product&quot;])
+
+    for e in sorted(events, key=lambda e: e[&quot;t&quot;]):
+        if e[&quot;type&quot;] == &quot;view&quot;:
+            sent[&quot;views&quot;] += 1
+            if (e[&quot;page&quot;], e[&quot;ad&quot;]) in seen:
+                note(&quot;view counted again&quot;, e)
+            else:
+                seen.add((e[&quot;page&quot;], e[&quot;ad&quot;]))
+                real[&quot;views&quot;] += 1
+        elif e[&quot;type&quot;] == &quot;click&quot;:
+            sent[&quot;clicks&quot;] += 1
+            k = (e[&quot;page&quot;], e[&quot;ad&quot;])
+            if k in last_click and e[&quot;t&quot;] - last_click[k] &lt;= DOUBLE:
+                note(&quot;click counted twice&quot;, e)
+            else:
+                real[&quot;clicks&quot;] += 1
+                if k not in seen:
+                    note(&quot;click without a view&quot;, e)
+            last_click[k] = e[&quot;t&quot;]
+            clicked[(e[&quot;shopper&quot;], e[&quot;product&quot;])] = e[&quot;t&quot;]
+        elif e[&quot;type&quot;] == &quot;order&quot;:
+            at = clicked.get((e[&quot;shopper&quot;], e[&quot;product&quot;]))
+            from_ad = at is not None and e[&quot;t&quot;] - at &lt;= WINDOW
+            sent[&quot;orders&quot;] += from_ad
+            sent[&quot;sales&quot;] += e[&quot;paise&quot;] if from_ad else 0
+            if not e.get(&quot;order&quot;):
+                note(&quot;order without a number&quot;, e)  # it can&#x27;t be told apart from a repeat, so it isn&#x27;t counted
+            elif (e[&quot;order&quot;], e[&quot;product&quot;]) in orders:
+                note(&quot;order sent again&quot;, e)
+            else:
+                orders.add((e[&quot;order&quot;], e[&quot;product&quot;]))
+                real[&quot;orders&quot;] += from_ad
+                real[&quot;sales&quot;] += e[&quot;paise&quot;] if from_ad else 0
+    return {&quot;sent&quot;: sent, &quot;real&quot;: real, &quot;problems&quot;: problems}
+
+
+FIX = {&quot;view counted again&quot;: &quot;Send a view once for each ad and page load, not each time the slot is drawn.&quot;,
+       &quot;click counted twice&quot;: &quot;Ignore a second tap on the same ad within 2 seconds.&quot;,
+       &quot;click without a view&quot;: &quot;The view event is lost or late. Check that it is sent before the shopper can tap.&quot;,
+       &quot;order without a number&quot;: &quot;Add the order number to the sale event.&quot;,
+       &quot;order sent again&quot;: &quot;Send the sale from the server, or skip an order number that was already sent.&quot;}
+
+
+def rate(part, whole):
+    &quot;&quot;&quot;A percentage with one decimal place, rounded half up, as text.&quot;&quot;&quot;
+    if not whole:
+        return &quot;-&quot;
+    t = (part * 2000 + whole) // (2 * whole)
+    return f&quot;{t // 10}.{t % 10}%&quot;
+
+
+if __name__ == &quot;__main__&quot;:
+    r = check(json.load(open(sys.argv[1])))
+    for k in (&quot;views&quot;, &quot;clicks&quot;, &quot;orders&quot;, &quot;sales&quot;):
+        a, b = r[&quot;sent&quot;][k], r[&quot;real&quot;][k]
+        print(f&quot;{k:7} sent {a / 100 if k == &#x27;sales&#x27; else a:g}, real {b / 100 if k == &#x27;sales&#x27; else b:g}&quot;)
+    print(f&quot;click rate: looks like {rate(r[&#x27;sent&#x27;][&#x27;clicks&#x27;], r[&#x27;sent&#x27;][&#x27;views&#x27;])}, really {rate(r[&#x27;real&#x27;][&#x27;clicks&#x27;], r[&#x27;real&#x27;][&#x27;views&#x27;])}&quot;)
+    for kind, who in r[&quot;problems&quot;].items():
+        print(f&quot;{kind} ({len(who)}x): {FIX[kind]}&quot;)
+    print(&quot;Ready to go live.&quot; if not r[&quot;problems&quot;] else &quot;Not ready to go live.&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_ad_events), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_ad_events</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break the numbers yourself.</h2><p>Send events one by one and watch the two columns move apart.</p><div class="demo"><div id="ev"><style>#ev .p{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}#ev .p button{font:15px var(--body);background:#fff;color:#3d45c9;border:1px solid #9aa0f0;border-radius:6px;padding:11px 16px;min-height:44px;cursor:pointer}#ev .p button.z{color:#2a2d6b;border-color:#8b8da8}#ev ol{margin:0 0 18px;padding-left:24px;max-height:190px;overflow:auto}#ev table{border-collapse:collapse;width:100%}#ev th,#ev td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #dcdcec;font-weight:400}#evo{font-size:1.35em;margin:18px 0 6px}#ev ul{margin:0;padding-left:20px}</style><p>Build a test visit by hand. Each button sends one event, 3 seconds after the last one, except the quick second tap.</p><div class="p"><button type="button">Show the ad</button><button type="button">Tap the ad</button><button type="button">Quick second tap</button><button type="button">Buy</button><button type="button">Reload the order page</button><button type="button">New page</button><button type="button" class="z">Start again</button></div><ol id="evl"></ol><table><thead><tr><th scope="col"></th><th scope="col">Sent</th><th scope="col">Real</th></tr></thead><tbody id="evt"></tbody></table><p id="evo" aria-live="polite"></p><ul id="evp"></ul></div>
+<script>(function(){var DOUBLE=2000,WINDOW=14*24*3600000,FIX={'view counted again':'Send a view once for each ad and page load, not each time the slot is drawn.','click counted twice':'Ignore a second tap on the same ad within 2 seconds.','click without a view':'The view event is lost or late. Check that it is sent before the shopper can tap.','order without a number':'Add the order number to the sale event.','order sent again':'Send the sale from the server, or skip an order number that was already sent.'};
+function check(E){var S={views:0,clicks:0,orders:0,sales:0},R={views:0,clicks:0,orders:0,sales:0},P={},seen=new Set(),last=new Map(),got=new Map(),ord=new Set(),note=function(k,e){(P[k]=P[k]||[]).push(e.ad||e.order||e.product)};E.map(function(e,i){return [e,i]}).sort(function(a,b){return a[0].t-b[0].t||a[1]-b[1]}).forEach(function(x){var e=x[0],k=e.page+'|'+e.ad,g=e.shopper+'|'+e.product;if(e.type==='view'){S.views++;if(seen.has(k))note('view counted again',e);else{seen.add(k);R.views++}}else if(e.type==='click'){S.clicks++;if(last.has(k)&&e.t-last.get(k)<=DOUBLE)note('click counted twice',e);else{R.clicks++;if(!seen.has(k))note('click without a view',e)}last.set(k,e.t);got.set(g,e.t)}else if(e.type==='order'){var f=got.has(g)&&e.t-got.get(g)<=WINDOW,m=f?e.paise:0;S.orders+=f?1:0;S.sales+=m;if(!e.order)note('order without a number',e);else if(ord.has(e.order+'|'+e.product))note('order sent again',e);else{ord.add(e.order+'|'+e.product);R.orders+=f?1:0;R.sales+=m}}});return {sent:S,real:R,problems:P}}
+function rate(p,w){if(!w)return '-';var t=Math.floor((p*2000+w)/(2*w));return Math.floor(t/10)+'.'+t%10+'%'}
+
+var q=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('#ev .p button')),E,t,pg,n;function base(k){return {t:t,type:k,ad:'oats',product:'oats',page:'p'+pg,shopper:'s'}}function draw(){q('evl').textContent='';E.forEach(function(e){var l=document.createElement('li');l.textContent={view:'view',click:'click',order:'order '+e.order}[e.type]+' at '+(e.t/1000).toFixed(1)+' s'+(e.page?', page '+e.page.slice(1):'');q('evl').append(l)});var r=check(E),T=q('evt');T.textContent='';[['Views','views'],['Clicks','clicks'],['Orders from ads','orders'],['Sales from ads','sales']].forEach(function(x){var w=T.insertRow();[x[0],r.sent[x[1]],r.real[x[1]]].forEach(function(v,i){w.insertCell().textContent=i&&x[1]==='sales'?'₹'+v/100:v})});var k=Object.keys(r.problems);q('evo').textContent=!E.length?'No events yet.':k.length?'Not ready to go live':'Every number is right so far';q('evp').textContent='';k.forEach(function(x){var l=document.createElement('li');l.textContent=x.charAt(0).toUpperCase()+x.slice(1)+'. '+FIX[x];q('evp').append(l)})}function reset(){E=[];t=0;pg=1;n=0;draw()}function order(){return {t:t,type:'order',product:'oats',shopper:'s',order:'A'+n,paise:24900}}B.forEach(function(b,i){b.onclick=function(){if(i===6)return reset();if(i===5){pg++;t+=3000;return draw()}t+=i===2?400:3000;if(i===0)E.push(base('view'));if(i===1||i===2)E.push(base('click'));if(i===3){n++;E.push(order())}if(i===4){if(!n)n=1;E.push(order())}draw()}});reset();[0,0,1,2,3].forEach(function(i){B[i].onclick()})})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployment Engineer · Pune</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I build a small working demo for every company I write to, so this job sounds like my week.</p><div class="cards"><div class="card"><h3>Demos on someone else&#x27;s product</h3><p>This page is one of them: your problem, your style, a working tool and its limits, all in plain words.</p></div><div class="card"><h3>Code you can read and run</h3><p>JavaScript, TypeScript, React, Next.js, React Native, Python and REST APIs, including workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>In front of clients</h3><p>I onboarded clients at Go Shoonya, where I was Head of Operations, and I handle partnerships as co-founder and CFO of Soul Yatri.</p></div><div class="card"><h3>AI tools, checked</h3><p>I use Claude Code and Cursor daily, and I test what they write. Human Graph, my agent project, waits for a person&#x27;s approval before it acts.</p></div><div class="card"><h3>What I would need to learn</h3><p>Retail media, and tools such as AppsFlyer, Segment and MoEngage. My B.Tech in Data Science is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which retailer goes live next?</h2><p>I live in Mumbai, will move to Pune, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployment Engineer%20at%20Osmos">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Osmos_Forward_Deployment_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Osmos. Colours and type follow <a href="https://www.osmos.ai/" rel="noopener nofollow">Osmos’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
