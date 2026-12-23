@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A check for data leaks before you trust a score, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The model was right 100% of the time. It had seen the answers. The fix, and a working demo for the AI/ML Engineer role at Foximize. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07110f">
+<meta property="og:title" content="The model was right 100% of the time. It had seen the answers.">
+<meta property="og:description" content="The model was right 100% of the time. It had seen the answers. The fix, and a working demo for the AI/ML Engineer role at Foximize. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#07110f;--surface:#0d1f24;--text:#eef5fb;--muted:#a4b5c4;--line:#23404a;--primary:#f19a9f;--onPrimary:#07110f;--accent:#f7d99a;--radius:10px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:500;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/foximize/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/foximize/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A check for data leaks before you trust a score, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The model was right 100% of the time. It had seen the answers. The fix, and a working demo for the AI/ML Engineer role at Foximize. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Foximize. <a href="https://www.foximize.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Foximize</span><span>AI/ML Engineer · Kochi, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Hands-on experience with real-world AI/ML projects is mandatory.”<cite>— <a href="https://freehire.me/jobs/ai-ml-engineer-foximize-technologies-or6ipyho" rel="noopener nofollow" target="_blank">Your AI/ML Engineer post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>The model was right 100% of the time. It had seen the answers.</h1>
+<p class="lede">I trained a small model on made-up hotel bookings to predict who will cancel. It scored 100%. Then I removed one column that is only filled in after a cancellation, and tested on later bookings. The honest score was 62.7%. I built a check that finds these leaks first.</p>
+<div class="btns"><a class="btn" href="#demo">Fix the data</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI/ML Engineer, Kochi, 1 to 3 years. Prepare data, train and evaluate models, and put them into production with Python.</div><a href="https://freehire.me/jobs/ai-ml-engineer-foximize-technologies-or6ipyho" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-ml-engineer-foximize-technologies-or6ipyho</a></li><li><div class="meta">23 Dec 2026 · Why hotels</div><div>Your site lists a hospitality brand in Kochi and a travel company among your partners. Cancellations are a problem both could ask you about.</div><a href="https://www.foximize.com/" rel="noopener nofollow" target="_blank">https://www.foximize.com/</a></li><li><div class="meta">23 Dec 2026 · Your home page jumps while it loads</div><div>I measured a layout shift of 0.34 on desktop and 0.18 on a phone. Google&#x27;s limit for a good page is 0.1. Setting aside space for late items, such as a banner, usually fixes it.</div><a href="https://www.foximize.com/" rel="noopener nofollow" target="_blank">https://www.foximize.com/</a></li><li><div class="meta">23 Dec 2026 · A heavy preview picture</div><div>The picture for shared links is 714 KB. Some apps skip large previews, so a smaller file is safer.</div><a href="https://www.foximize.com/" rel="noopener nofollow" target="_blank">https://www.foximize.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">“The big picture”, for a model.</h2><p>Your home page shows a friendly workspace. This is an idea for one that a client could use to understand a model&#x27;s score, in your style. Turn the two shortcuts off and watch the number. All four scores are measured on made-up bookings, not guessed.</p><div class="tablewrap"><table><thead><tr><th scope="col">Uses the refund column</th><th scope="col">Tested on</th><th scope="col">Score</th></tr></thead><tbody><tr><td>Yes</td><td>random days</td><td>100%</td></tr><tr><td>Yes</td><td>later days</td><td>99.2%</td></tr><tr><td>No</td><td>random days</td><td>67.2%</td></tr><tr><td>No</td><td>later days</td><td>62.7%</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1250px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.foximize.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four ways a score lies.</h2><p>Each of these is a test.</p><div class="tablewrap"><table><thead><tr><th scope="col">The leak</th><th scope="col">Why the score looks good</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>The same row in both sets</td><td>it remembers the row</td><td>remove it from the test</td></tr><tr><td>The same guest in both sets</td><td>it may remember the guest</td><td>keep each guest on one side</td></tr><tr><td>Test rows from the past</td><td>it knows what happened next</td><td>test on later rows</td></tr><tr><td>A column filled in afterwards</td><td>it reads the answer</td><td>leave the column out</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">leak_check.py: before the score, not after.</h2><p>It doesn&#x27;t delete anything. A column that predicts well may be a real, useful signal, so it asks when that column is filled in. A person decides.</p><p>The measured model is a simple nearest-neighbour vote on 1,600 bookings that I generated with code. The script is in the same folder, so anyone can run it again.</p><p>Limits: it looks at one column at a time, so it misses two columns that give the answer together. It finds only exact copies of a row. If returning guests are normal in real use, meeting them again isn&#x27;t a mistake. The check on this page matches Python on 4,000 random data sets.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;A model scores 97%. Did it learn, or did it see the answers?
+
+  python3 leak_check.py bookings.json
+
+Checks a training set and a test set before anyone trusts the score:
+  1. the same row in both            2. the same customer in both
+  3. a test row older than training  4. one column that gives the answer away
+A column can also be a real, strong signal. So the program asks when it is filled in, and doesn&#x27;t delete anything.
+&quot;&quot;&quot;
+import json, sys
+from collections import Counter, defaultdict
+
+
+def best_guess(rows, column, target):
+    &quot;&quot;&quot;How often would you be right knowing only this column? A number column is split at its best single point.&quot;&quot;&quot;
+    values = [(r[column], r[target]) for r in rows if r.get(column) is not None]
+    if not values:
+        return 0.0
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v, _ in values):
+        values.sort(key=lambda v: v[0])
+        left, right = Counter(), Counter(t for _, t in values)
+        best = max(right.values())
+        for i, (v, t) in enumerate(values[:-1]):
+            left[t] += 1
+            right[t] -= 1
+            if v != values[i + 1][0]:
+                best = max(best, max(left.values()) + max(right.values()))
+        return best / len(values)
+    groups = defaultdict(Counter)
+    for v, t in values:
+        groups[str(v)][t] += 1
+    # A column that is different on every row can &quot;predict&quot; anything, so single rows don&#x27;t count as knowledge.
+    return sum(max(c.values()) if sum(c.values()) &gt; 1 else 0 for c in groups.values()) / len(values)
+
+
+def check(train, test, target, who=None, when=None, close=0.97):
+    &quot;&quot;&quot;Return [(problem, detail, how many test rows)], worst first.&quot;&quot;&quot;
+    out = []
+    columns = [c for c in train[0] if c != target] if train else []
+    key = lambda r: json.dumps([r.get(c) for c in columns], sort_keys=True)
+    seen = {key(r) for r in train}
+    same = sum(key(r) in seen for r in test)
+    if same:
+        out.append((&quot;same row&quot;, &quot;These rows are in the training set too. Remove them from the test.&quot;, same))
+    if who:
+        people = {r[who] for r in train}
+        again = sum(r[who] in people for r in test)
+        if again:
+            out.append((&quot;same customer&quot;, f&quot;The model has met these customers. Split by {who}, so each one is on one side only.&quot;, again))
+    if when and train and test:
+        last = max(r[when] for r in train)
+        old = sum(r[when] &lt;= last for r in test)
+        if old:
+            out.append((&quot;out of order&quot;, f&quot;These rows are not newer than the training data, which ends on {last}. Test on later rows.&quot;, old))
+    usual = max(Counter(r[target] for r in train).values()) / len(train) if train else 1
+    for c in columns:
+        if c in (who, when):
+            continue
+        g = best_guess(train, c, target)
+        if g &gt;= close and g &gt; usual:
+            out.append((&quot;gives the answer&quot;, f&quot;{c} alone is right {int(g * 100 + 0.5)}% of the time. Is it known before you predict, or filled in afterwards?&quot;, len(test)))
+    return sorted(out, key=lambda o: -o[2])
+
+
+def clean_split(rows, who, when, share=0.25):
+    &quot;&quot;&quot;Put the newest customers in the test set. Each customer is on one side, and the test starts after training ends.&quot;&quot;&quot;
+    first, last = {}, {}
+    for r in rows:
+        first[r[who]] = min(first.get(r[who], r[when]), r[when])
+        last[r[who]] = max(last.get(r[who], r[when]), r[when])
+    days = sorted(first.values())
+    if len(set(days)) &lt; 2:
+        return rows, [], []
+    cut = days[max(1, round(len(days) * (1 - share)))] if round(len(days) * (1 - share)) &lt; len(days) else days[-1]
+    train = [r for r in rows if last[r[who]] &lt; cut]
+    test = [r for r in rows if first[r[who]] &gt;= cut]
+    return train, test, [r for r in rows if last[r[who]] &gt;= cut &gt; first[r[who]]]  # customers on both sides of the line
+
+
+if __name__ == &quot;__main__&quot;:
+    d = json.load(open(sys.argv[1]))
+    found = check(d[&quot;train&quot;], d[&quot;test&quot;], d[&quot;target&quot;], d.get(&quot;who&quot;), d.get(&quot;when&quot;))
+    for problem, detail, n in found:
+        print(f&quot;{problem.upper()} ({n} of {len(d[&#x27;test&#x27;])} test rows): {detail}&quot;)
+    print(&quot;Don&#x27;t trust the score yet.&quot; if found else &quot;Nothing found. These four checks passed.&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_leak_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_leak_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Clean the data yourself.</h2><p>Tick one box at a time and see which problems stay.</p><div class="demo"><div id="lk"><style>#lk label.c{display:flex;gap:11px;align-items:center;min-height:46px;border-bottom:1px solid #d9dfda}#lk label.c input{width:21px;height:21px;accent-color:#8f3c47}#lko{font-size:1.45em;font-weight:600;margin:20px 0 6px}#lk ul{list-style:none;margin:0;padding:0}#lk li{padding:12px 0;border-top:1px solid #d9dfda}#lk li b{display:block}</style><p>80 made-up hotel bookings. The model should predict which guests will cancel. Fix the data one step at a time.</p><label class="c"><input type="checkbox">Remove rows that are in both sets</label><label class="c"><input type="checkbox">Test only on guests the model hasn't met</label><label class="c"><input type="checkbox">Test only on bookings newer than the training data</label><label class="c"><input type="checkbox">Leave out the refund column</label><p id="lko" aria-live="polite"></p><ul id="lkl"></ul></div>
+<script>(function(){function guess(R,c,t){var V=R.filter(function(r){return r[c]!=null}).map(function(r){return [r[c],String(r[t])]}),mx=function(m){var b=0;m.forEach(function(v){if(v>b)b=v});return b};if(!V.length)return 0;if(V.every(function(v){return typeof v[0]==='number'})){V=V.map(function(v,i){return [v[0],v[1],i]}).sort(function(a,b){return a[0]-b[0]||a[2]-b[2]});var L=new Map(),Q=new Map();V.forEach(function(v){Q.set(v[1],(Q.get(v[1])||0)+1)});var best=mx(Q);for(var i=0;i<V.length-1;i++){L.set(V[i][1],(L.get(V[i][1])||0)+1);Q.set(V[i][1],Q.get(V[i][1])-1);if(V[i][0]!==V[i+1][0])best=Math.max(best,mx(L)+mx(Q))}return best/V.length}var G=new Map();V.forEach(function(v){var k=String(v[0]);if(!G.has(k))G.set(k,new Map());var g=G.get(k);g.set(v[1],(g.get(v[1])||0)+1)});var s=0;G.forEach(function(g){var n=0;g.forEach(function(v){n+=v});if(n>1)s+=mx(g)});return s/V.length}
+function check(A,B,t,who,when,close){if(close==null)close=.97;var o=[],C=A.length?Object.keys(A[0]).filter(function(c){return c!==t}):[],key=function(r){return JSON.stringify(C.map(function(c){return r[c]===undefined?null:r[c]}))},S=new Set(A.map(key)),n=B.filter(function(r){return S.has(key(r))}).length;if(n)o.push(['same row','These rows are in the training set too. Remove them from the test.',n]);if(who){var P=new Set(A.map(function(r){return r[who]}));n=B.filter(function(r){return P.has(r[who])}).length;if(n)o.push(['same customer','The model has met these customers. Split by '+who+', so each one is on one side only.',n])}if(when&&A.length&&B.length){var last=A.reduce(function(m,r){return r[when]>m?r[when]:m},A[0][when]);n=B.filter(function(r){return r[when]<=last}).length;if(n)o.push(['out of order','These rows are not newer than the training data, which ends on '+last+'. Test on later rows.',n])}var U=new Map(),u=1;A.forEach(function(r){var k=String(r[t]);U.set(k,(U.get(k)||0)+1)});if(A.length){u=0;U.forEach(function(v){if(v/A.length>u)u=v/A.length})}C.forEach(function(c){if(c===who||c===when)return;var g=guess(A,c,t);if(g>=close&&g>u)o.push(['gives the answer',c+' alone is right '+Math.floor(g*100+.5)+'% of the time. Is it known before you predict, or filled in afterwards?',B.length])});return o.map(function(x,i){return [x,i]}).sort(function(a,b){return b[0][2]-a[0][2]||a[1]-b[1]}).map(function(x){return x[0]})}
+var K={"target":"cancelled","who":"guest","when":"booked","train":[{"guest":"G5","booked":"2026-06-21","nights":4,"days_before":1,"refund":0,"cancelled":false},{"guest":"G21","booked":"2026-09-28","nights":1,"days_before":1,"refund":0,"cancelled":false},{"guest":"G29","booked":"2026-08-04","nights":4,"days_before":15,"refund":0,"cancelled":false},{"guest":"G35","booked":"2026-07-17","nights":1,"days_before":3,"refund":0,"cancelled":false},{"guest":"G2","booked":"2026-09-09","nights":6,"days_before":26,"refund":0,"cancelled":false},{"guest":"G16","booked":"2026-01-19","nights":5,"days_before":53,"refund":7600,"cancelled":true},{"guest":"G26","booked":"2026-03-11","nights":5,"days_before":36,"refund":3800,"cancelled":true},{"guest":"G6","booked":"2026-07-20","nights":4,"days_before":38,"refund":2200,"cancelled":true},{"guest":"G13","booked":"2026-10-21","nights":4,"days_before":17,"refund":0,"cancelled":false},{"guest":"G44","booked":"2026-06-27","nights":4,"days_before":37,"refund":0,"cancelled":false},{"guest":"G9","booked":"2026-06-24","nights":3,"days_before":12,"refund":0,"cancelled":false},{"guest":"G9","booked":"2026-03-02","nights":4,"days_before":10,"refund":0,"cancelled":false},{"guest":"G20","booked":"2026-09-06","nights":6,"days_before":22,"refund":0,"cancelled":false},{"guest":"G38","booked":"2026-03-08","nights":3,"days_before":43,"refund":2200,"cancelled":true},{"guest":"G24","booked":"2026-09-18","nights":1,"days_before":23,"refund":0,"cancelled":false},{"guest":"G2","booked":"2026-06-02","nights":4,"days_before":3,"refund":0,"cancelled":false},{"guest":"G19","booked":"2026-02-25","nights":4,"days_before":45,"refund":5500,"cancelled":true},{"guest":"G4","booked":"2026-01-16","nights":1,"days_before":19,"refund":0,"cancelled":false},{"guest":"G40","booked":"2026-05-22","nights":1,"days_before":33,"refund":0,"cancelled":false},{"guest":"G40","booked":"2026-08-01","nights":2,"days_before":20,"refund":6300,"cancelled":true},{"guest":"G18","booked":"2026-08-19","nights":2,"days_before":50,"refund":4700,"cancelled":true},{"guest":"G31","booked":"2026-06-12","nights":3,"days_before":12,"refund":0,"cancelled":false},{"guest":"G44","booked":"2026-09-25","nights":3,"days_before":13,"refund":0,"cancelled":false},{"guest":"G7","booked":"2026-02-06","nights":4,"days_before":17,"refund":0,"cancelled":false},{"guest":"G40","booked":"2026-04-23","nights":4,"days_before":29,"refund":0,"cancelled":false},{"guest":"G21","booked":"2026-02-03","nights":2,"days_before":15,"refund":0,"cancelled":false},{"guest":"G3","booked":"2026-06-15","nights":1,"days_before":14,"refund":0,"cancelled":false},{"guest":"G3","booked":"2026-08-16","nights":6,"days_before":24,"refund":0,"cancelled":false},{"guest":"G7","booked":"2026-05-13","nights":1,"days_before":30,"refund":7000,"cancelled":true},{"guest":"G11","booked":"2026-10-02","nights":4,"days_before":3,"refund":0,"cancelled":false},{"guest":"G18","booked":"2026-09-12","nights":2,"days_before":49,"refund":3800,"cancelled":true},{"guest":"G41","booked":"2026-10-11","nights":1,"days_before":6,"refund":0,"cancelled":false},{"guest":"G25","booked":"2026-08-22","nights":6,"days_before":26,"refund":0,"cancelled":false},{"guest":"G38","booked":"2026-07-14","nights":4,"days_before":6,"refund":0,"cancelled":false},{"guest":"G18","booked":"2026-02-18","nights":3,"days_before":25,"refund":0,"cancelled":false},{"guest":"G33","booked":"2026-01-04","nights":4,"days_before":47,"refund":4300,"cancelled":true},{"guest":"G9","booked":"2026-10-08","nights":4,"days_before":32,"refund":0,"cancelled":false},{"guest":"G8","booked":"2026-03-05","nights":4,"days_before":10,"refund":0,"cancelled":false},{"guest":"G45","booked":"2026-10-05","nights":2,"days_before":41,"refund":0,"cancelled":false},{"guest":"G35","booked":"2026-10-24","nights":6,"days_before":36,"refund":0,"cancelled":false},{"guest":"G39","booked":"2026-05-16","nights":4,"days_before":39,"refund":5700,"cancelled":true},{"guest":"G22","booked":"2026-03-21","nights":1,"days_before":59,"refund":3500,"cancelled":true},{"guest":"G25","booked":"2026-04-17","nights":1,"days_before":25,"refund":0,"cancelled":false},{"guest":"G40","booked":"2026-01-13","nights":6,"days_before":19,"refund":0,"cancelled":false},{"guest":"G19","booked":"2026-02-09","nights":4,"days_before":42,"refund":2000,"cancelled":true},{"guest":"G18","booked":"2026-09-03","nights":5,"days_before":36,"refund":0,"cancelled":false},{"guest":"G20","booked":"2026-06-18","nights":3,"days_before":37,"refund":3700,"cancelled":true},{"guest":"G20","booked":"2026-01-07","nights":2,"days_before":58,"refund":2500,"cancelled":true},{"guest":"G22","booked":"2026-05-06","nights":6,"days_before":21,"refund":0,"cancelled":false},{"guest":"G15","booked":"2026-10-27","nights":3,"days_before":42,"refund":8600,"cancelled":true},{"guest":"G41","booked":"2026-09-15","nights":1,"days_before":2,"refund":0,"cancelled":false},{"guest":"G3","booked":"2026-05-28","nights":2,"days_before":40,"refund":5600,"cancelled":true},{"guest":"G4","booked":"2026-02-12","nights":4,"days_before":40,"refund":6800,"cancelled":true},{"guest":"G6","booked":"2026-07-08","nights":1,"days_before":28,"refund":0,"cancelled":false},{"guest":"G9","booked":"2026-04-26","nights":4,"days_before":29,"refund":0,"cancelled":false},{"guest":"G6","booked":"2026-04-10","nights":4,"days_before":7,"refund":0,"cancelled":false},{"guest":"G36","booked":"2026-02-28","nights":1,"days_before":18,"refund":0,"cancelled":false},{"guest":"G26","booked":"2026-02-15","nights":4,"days_before":33,"refund":0,"cancelled":false},{"guest":"G36","booked":"2026-04-07","nights":2,"days_before":13,"refund":0,"cancelled":false},{"guest":"G34","booked":"2026-06-09","nights":5,"days_before":33,"refund":0,"cancelled":false},{"guest":"G1","booked":"2026-07-26","nights":3,"days_before":40,"refund":5800,"cancelled":true},{"guest":"G17","booked":"2026-07-11","nights":4,"days_before":16,"refund":0,"cancelled":false}],"test":[{"guest":"G1","booked":"2026-07-26","nights":3,"days_before":40,"refund":5800,"cancelled":true},{"guest":"G17","booked":"2026-07-11","nights":4,"days_before":16,"refund":0,"cancelled":false},{"guest":"G14","booked":"2026-05-25","nights":6,"days_before":49,"refund":7700,"cancelled":true},{"guest":"G13","booked":"2026-08-10","nights":2,"days_before":11,"refund":0,"cancelled":false},{"guest":"G38","booked":"2026-08-13","nights":3,"days_before":19,"refund":0,"cancelled":false},{"guest":"G13","booked":"2026-01-22","nights":5,"days_before":20,"refund":0,"cancelled":false},{"guest":"G32","booked":"2026-03-27","nights":2,"days_before":14,"refund":0,"cancelled":false},{"guest":"G21","booked":"2026-08-07","nights":4,"days_before":13,"refund":0,"cancelled":false},{"guest":"G37","booked":"2026-05-03","nights":2,"days_before":23,"refund":0,"cancelled":false},{"guest":"G5","booked":"2026-05-19","nights":2,"days_before":20,"refund":0,"cancelled":false},{"guest":"G1","booked":"2026-04-20","nights":5,"days_before":21,"refund":0,"cancelled":false},{"guest":"G7","booked":"2026-03-24","nights":1,"days_before":35,"refund":2700,"cancelled":true},{"guest":"G10","booked":"2026-04-01","nights":3,"days_before":58,"refund":5100,"cancelled":true},{"guest":"G36","booked":"2026-01-01","nights":4,"days_before":1,"refund":0,"cancelled":false},{"guest":"G17","booked":"2026-03-14","nights":1,"days_before":35,"refund":6200,"cancelled":true},{"guest":"G26","booked":"2026-01-10","nights":4,"days_before":29,"refund":0,"cancelled":false},{"guest":"G45","booked":"2026-07-23","nights":1,"days_before":23,"refund":8200,"cancelled":true},{"guest":"G11","booked":"2026-04-04","nights":6,"days_before":5,"refund":0,"cancelled":false},{"guest":"G22","booked":"2026-10-14","nights":4,"days_before":28,"refund":0,"cancelled":false},{"guest":"G40","booked":"2026-07-05","nights":6,"days_before":6,"refund":0,"cancelled":false}]};
+var C=[].slice.call(document.querySelectorAll('#lk input')),q=function(i){return document.getElementById(i)},NAME={'same row':'The same row is in both sets','same customer':'The model has met these guests','out of order':'The test is not in the future','gives the answer':'One column gives the answer away'};function run(){var A=K.train.slice(),B=K.test.slice(),k=function(r){return JSON.stringify([r.guest,r.booked,r.nights,r.days_before,r.refund])};if(C[2].checked){var all=A.concat(B).sort(function(a,b){return a.booked<b.booked?-1:a.booked>b.booked?1:0}),d=all[Math.floor(all.length*.75)].booked;A=all.filter(function(r){return r.booked<d});B=all.filter(function(r){return r.booked>=d})}if(C[0].checked){var s=new Set(B.map(k));A=A.filter(function(r){return !s.has(k(r))})}if(C[1].checked){var g=new Set(A.map(function(r){return r.guest}));B=B.filter(function(r){return !g.has(r.guest)})}if(C[3].checked){var f=function(r){var o=Object.assign({},r);delete o.refund;return o};A=A.map(f);B=B.map(f)}var F=check(A,B,'cancelled','guest','booked');q('lko').textContent=F.length?F.length+(F.length===1?' problem':' problems')+' left. Don\'t trust the score yet.':'All four checks pass. '+A.length+' bookings to learn from, '+B.length+' to test on.'+(B.length<30?' That is too few for a fair score, so the next step is more data.':'');q('lkl').textContent='';F.forEach(function(x){var l=document.createElement('li'),b=document.createElement('b');b.textContent=NAME[x[0]]+(x[0]==='gives the answer'?'':': '+x[2]+' of '+B.length);l.append(b,x[1]);q('lkl').append(l)})}C.forEach(function(c){c.onchange=run});run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI/ML Engineer · Kochi, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student who also ships software.</p><div class="cards"><div class="card"><h3>Training and evaluation</h3><p>I ran three Hindi speech-adaptation experiments in PyTorch and chose a model on held-out data, comparing loss, error rates and speed.</p></div><div class="card"><h3>Computer vision</h3><p>NyayaLens reads package labels with PaddleOCR, Tesseract and OpenCV, and keeps the evidence for a person to review.</p></div><div class="card"><h3>Putting it to work</h3><p>FastAPI, Docker, PostgreSQL and Next.js. I integrated local vision models into client workflows at Taiuo Tech.</p></div><div class="card"><h3>A speech system on the device</h3><p>English, Hindi and Gujarati, with interruptions and turn-taking, running without the cloud.</p></div><div class="card"><h3>What I would need to learn</h3><p>Running models for many clients at once. My B.Tech in Data Science at NMIMS is in progress until 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which score looks too good?</h2><p>I live in Mumbai, will move to Kochi, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI/ML Engineer%20at%20Foximize">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Foximize_Technologies_AI_ML_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made by Kanishk Thakar as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Foximize. Colours and type follow <a href="https://www.foximize.com/" rel="noopener nofollow">Foximize’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
