@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expected and actual NAV dates compared, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Why did my order get Monday&#x27;s NAV?” Here is the answer, per order. The fix, and a working demo for the Solution Engineer, Customer Success role at Cybrilla. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“Why did my order get Monday&#x27;s NAV?” Here is the answer, per order.">
+<meta property="og:description" content="“Why did my order get Monday&#x27;s NAV?” Here is the answer, per order. The fix, and a working demo for the Solution Engineer, Customer Success role at Cybrilla. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6fa;--text:#111827;--muted:#4f5b6d;--line:#d6dde8;--primary:#047857;--onPrimary:#ffffff;--accent:#047857;--radius:8px;--display:'Open Sans';--body:'Open Sans';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/cybrilla/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/cybrilla/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Expected and actual NAV dates compared, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Why did my order get Monday&#x27;s NAV?” Here is the answer, per order. The fix, and a working demo for the Solution Engineer, Customer Success role at Cybrilla. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Cybrilla. <a href="https://cybrilla.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Cybrilla</span><span>Solution Engineer, Customer Success · Bengaluru</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“compare the actual NAV Date against the order with expected NAV Date”<cite>— <a href="https://docs.fintechprimitives.com/mf-transactions/slas_tat" rel="noopener nofollow" target="_blank">From the SLA page in your Fintech Primitives docs, seen 23 Dec 2026</a></cite></blockquote>
+<h1>“Why did my order get Monday&#x27;s NAV?” Here is the answer, per order.</h1>
+<p class="lede">Your docs say that a NAV discrepancy report is on the roadmap, and that distributors can compare the dates themselves until then. This demo does that comparison. It gives each order its expected NAV date and a reason in plain words.</p>
+<div class="btns"><a class="btn" href="#demo">Check some orders</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The report is on your roadmap</div><div>The SLA page describes a NAV discrepancy report, marked “In roadmap”. It also tells distributors to flag orders whose expected and actual NAV dates don&#x27;t match.</div><a href="https://docs.fintechprimitives.com/mf-transactions/slas_tat" rel="noopener nofollow" target="_blank">https://docs.fintechprimitives.com/mf-transactions/slas_tat</a></li><li><div class="meta">23 Dec 2026 · The rule it follows</div><div>The table on your NAV page: the order and the money must both arrive before the cut-off on a business day. If not, a later day&#x27;s NAV applies.</div><a href="https://docs.fintechprimitives.com/general-topics/NAV-Applicability/" rel="noopener nofollow" target="_blank">https://docs.fintechprimitives.com/general-topics/NAV-Applicability/</a></li><li><div class="meta">23 Dec 2026 · A hidden section is visible</div><div>On the same SLA page, section 1.1 about Channel Partner gateways starts with &lt;!-- and ends with --&gt;. It looks like a comment that was meant to stay hidden, but readers can see it.</div><a href="https://docs.fintechprimitives.com/mf-transactions/slas_tat" rel="noopener nofollow" target="_blank">https://docs.fintechprimitives.com/mf-transactions/slas_tat</a></li><li><div class="meta">23 Dec 2026 · The role</div><div>Solution Engineer, Customer Success, Bengaluru, 2 to 4 years. Guide fintech clients through onboarding, work with APIs, and prototype ideas for the product.</div><a href="https://cybrilla.com/careers#op-681175-solution-engineer-customer-success" rel="noopener nofollow" target="_blank">https://cybrilla.com/careers#op-681175-solution-engineer-customer-success</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A NAV date check in your website&#x27;s style.</h2><p>The seven orders and the NAV values are made up. The holiday on 24 November 2026 is real. I haven&#x27;t seen your console or how your operations team does this today.</p><div class="tablewrap"><table><thead><tr><th scope="col">Order</th><th scope="col">What the demo says</th></tr></thead><tbody><tr><td>FP-2042, ordered at 14:40, money at 15:12</td><td>right: the money arrived after 3 pm on a Friday, so Monday&#x27;s NAV applies</td></tr><tr><td>FP-2043, a SIP</td><td>late: it should have the NAV of 23 November, which is 3.465 more units</td></tr><tr><td>FP-2044, ordered at 16:30</td><td>early: it got the same day&#x27;s NAV, but the next day applies</td></tr><tr><td>FP-2045, just before a holiday</td><td>right: 24 November is skipped</td></tr><tr><td>FP-2047, no money yet</td><td>waiting</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1500px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://cybrilla.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">How it decides.</h2><p>It uses the later of two times: when the order arrived, and when the money arrived.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">Expected NAV date</th></tr></thead><tbody><tr><td>Both before 3 pm on a business day</td><td>the same day</td></tr><tr><td>Either one after 3 pm</td><td>the next business day</td></tr><tr><td>Weekend or market holiday</td><td>the next business day</td></tr><tr><td>Redemption</td><td>only the order time counts</td></tr><tr><td>Exactly 3 pm</td><td>a person should ask the fund house</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">nav_check.py: a date, and a reason to go with it.</h2><p>The answer to an investor needs more than “late”. So each row says what arrived, when, and which day applies.</p><p>One test works out 3,000 random orders by a second method and compares the results. Another test uses a figure that was worked out separately, and it showed that the first version cut off the units instead of rounding them.</p><p>Limits: it handles one scheme at a time, and no liquid or overnight funds, because they follow other rules. Switches are left out. The difference in units ignores stamp duty. The holiday list is typed in. It reads text, not your API. The version on this page matches Python on 8,000 random lists.</p>
+<pre><code>&quot;&quot;&quot;Did each mutual fund order get the right day&#x27;s NAV?
+
+Follows the table on docs.fintechprimitives.com/general-topics/NAV-Applicability (read 23 Dec 2026):
+an order and its money must both arrive before 3 pm on a business day. Not for liquid or overnight funds.
+&quot;&quot;&quot;
+import re
+from datetime import date, timedelta
+
+MONTHS = &quot;jan feb mar apr may jun jul aug sep oct nov dec&quot;.split()
+CUT_OFF = 15 * 60
+
+
+def day(text):
+    m = re.match(r&quot;^([0-9]{1,2}) ([A-Za-z]{3}) (20[0-9]{2})$&quot;, text)
+    if not m or m[2].lower() not in MONTHS:
+        return None
+    try:
+        return date(int(m[3]), MONTHS.index(m[2].lower()) + 1, int(m[1]))
+    except ValueError:
+        return None
+
+
+def moment(text):
+    &quot;&quot;&quot;&#x27;20 Nov 2026 14:40&#x27; -&gt; (date, minutes after midnight)&quot;&quot;&quot;
+    m = re.match(r&quot;^(.+) ([0-9]{1,2}):([0-9]{2})$&quot;, text)
+    d = day(m[1]) if m else None
+    return (d, int(m[2]) * 60 + int(m[3])) if d and int(m[2]) &lt; 24 and int(m[3]) &lt; 60 else None
+
+
+def show(d):
+    return f&quot;{d.day} {MONTHS[d.month - 1].capitalize()} {d.year}&quot;
+
+
+def next_open(d, holidays):
+    while d.weekday() &gt; 4 or d in holidays:
+        d += timedelta(days=1)
+    return d
+
+
+def expected(when, holidays):
+    &quot;&quot;&quot;The NAV day for something that arrived at this moment, and why it moved.&quot;&quot;&quot;
+    d, minute = when
+    if next_open(d, holidays) != d:
+        return next_open(d, holidays), &quot;on a day when the market was closed&quot;
+    if minute &gt;= CUT_OFF:
+        return next_open(d + timedelta(days=1), holidays), &quot;after 3 pm&quot;
+    return d, &quot;&quot;
+
+
+def units(amount, price):
+    &quot;&quot;&quot;Units rounded to 3 decimals, as a whole number of thousandths. price is in ten-thousandths of a rupee.&quot;&quot;&quot;
+    return (amount * 20_000_000 + price) // (2 * price)
+
+
+def check(text):
+    holidays, prices, rows, bad = [], {}, [], []
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        line = line.strip(&quot; \t&quot;)
+        if not line or line[0] == &quot;#&quot;:
+            continue
+        head = re.match(r&quot;^(holidays|prices) *: *(.*)$&quot;, line, re.I | re.A)
+        if head:
+            for part in head[2].split(&quot;,&quot;):
+                p = re.match(r&quot;^ *([^=]+?) *(?:= *([0-9]{1,5})\.([0-9]{4}) *)?$&quot;, part)
+                d = day(p[1]) if p else None
+                if head[1].lower() == &quot;holidays&quot; and d:
+                    holidays.append(d)
+                elif head[1].lower() == &quot;prices&quot; and d and p[2] and int(p[2] + p[3]):
+                    prices[d] = int(p[2] + p[3])
+                elif part.strip(&quot; &quot;):
+                    bad.append(part.strip(&quot; &quot;))
+        else:
+            rows.append([c.strip(&quot; &quot;) for c in line.split(&quot;|&quot;)])
+    out = [[&quot;&quot;, &quot;unread&quot;, f&quot;Can&#x27;t read: {b[:40]}&quot;, &quot;&quot;] for b in bad]
+    for r in rows:
+        kind = r[1].lower() if len(r) &gt; 1 else &quot;&quot;
+        amount = r[2].replace(&quot;,&quot;, &quot;&quot;) if len(r) &gt; 2 else &quot;&quot;
+        ordered = moment(r[3]) if len(r) &gt; 3 else None
+        money = moment(r[4]) if len(r) &gt; 4 else None
+        given = r[5] if len(r) &gt; 5 else &quot;&quot;
+        actual = day(given)
+        buying = kind in (&quot;purchase&quot;, &quot;sip&quot;)
+        if len(r) != 6 or not (buying or kind == &quot;redemption&quot;) or not re.match(r&quot;^[0-9]{1,8}$&quot;, amount) or not ordered or (given != &quot;-&quot; and not actual):
+            out.append([r[0], &quot;unread&quot;, &quot;Can&#x27;t read this row&quot;, &quot;&quot;])
+            continue
+        if buying and not money:
+            out.append([r[0], &quot;waiting&quot;, &quot;The money has not reached the fund yet, so no NAV day applies&quot;, &quot;&quot;])
+            continue
+        last, what = ordered, &quot;The order arrived&quot;
+        if buying and money &gt; ordered:
+            last, what = money, &quot;The money arrived&quot;
+        due, why = expected(last, holidays)
+        reason = f&quot;{what} {why}, so the NAV of {show(due)} applies&quot; if why else f&quot;Everything arrived in time for the NAV of {show(due)}&quot;
+        if last[1] == CUT_OFF and why == &quot;after 3 pm&quot;:
+            out.append([r[0], &quot;look&quot;, f&quot;{what} at exactly 3 pm. Ask the fund house which day it used&quot;, show(due)])
+        elif not actual:
+            out.append([r[0], &quot;waiting&quot;, reason, show(due)])
+        elif actual == due:
+            out.append([r[0], &quot;right&quot;, reason, show(due)])
+        else:
+            extra = &quot;&quot;
+            if actual &gt; due and buying and due in prices and actual in prices:
+                gap = units(int(amount), prices[due]) - units(int(amount), prices[actual])
+                extra = f&quot;. That is {abs(gap) // 1000}.{abs(gap) % 1000:03d} units {&#x27;fewer&#x27; if gap &gt; 0 else &#x27;more&#x27;} for the investor&quot; if gap else &quot;&quot;
+            out.append([r[0], &quot;late&quot; if actual &gt; due else &quot;early&quot;, f&quot;{reason}, but it got {show(actual)}{extra}&quot;, show(due)])
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_nav_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_nav_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a time and see.</h2><p>Move an order past 15:00, or add a holiday. Please don&#x27;t paste real investor data. Nothing leaves your browser.</p><div class="demo"><div id="nv"><style>#nv textarea{width:100%;box-sizing:border-box;min-height:300px;font:14px/1.65 var(--mono);padding:14px;border:1px solid #7d8a9c;border-radius:8px;background:#fff;color:#111827;margin-top:4px;white-space:pre;overflow:auto}#nv li{margin:9px 0;overflow-wrap:anywhere}#nv h3{margin:18px 0 4px;font-size:1.05em}#nv button{font:15px var(--body);background:#fff;color:#047857;border:1px solid #7cc4ab;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;margin-top:12px}</style><label>Orders: number, type, amount, time ordered, time the money arrived, NAV date it got<textarea id="nvt" spellcheck="false" wrap="off"></textarea></label><button type="button" id="nvb">Start again</button><div aria-live="polite"><h3 id="nvh"></h3><ul id="nvl"></ul></div></div>
+<script>(function(){var MON="jan feb mar apr may jun jul aug sep oct nov dec".split(" "),CUT=900;
+function day(t){var m=/^([0-9]{1,2}) ([A-Za-z]{3}) (20[0-9]{2})$/.exec(t),o=m?MON.indexOf(m[2].toLowerCase()):-1;if(o<0)return null;var u=Date.UTC(+m[3],o,+m[1]),d=new Date(u);return +m[1]>0&&d.getUTCMonth()===o&&d.getUTCDate()===+m[1]?u/864e5:null}
+function moment(t){var m=/^(.+) ([0-9]{1,2}):([0-9]{2})$/.exec(t),d=m?day(m[1]):null;return d!==null&&+m[2]<24&&+m[3]<60?[d,+m[2]*60+ +m[3]]:null}
+function show(n){var d=new Date(n*864e5),m=MON[d.getUTCMonth()];return d.getUTCDate()+" "+m[0].toUpperCase()+m.slice(1)+" "+d.getUTCFullYear()}
+function nextOpen(d,H){while([0,6].indexOf(new Date(d*864e5).getUTCDay())>=0||H.indexOf(d)>=0)d++;return d}
+function expected(w,H){if(nextOpen(w[0],H)!==w[0])return[nextOpen(w[0],H),"on a day when the market was closed"];if(w[1]>=CUT)return[nextOpen(w[0]+1,H),"after 3 pm"];return[w[0],""]}
+function units(a,p){var n=a*2e7+p,q=2*p;return(n-n%q)/q}
+function tr(s){return s.replace(/^ +| +$/g,"")}
+function check(t){var H=[],P={},rows=[],bad=[];t.replace(/\r/g,"").split("\n").forEach(function(l){l=l.replace(/^[ \t]+|[ \t]+$/g,"");if(!l||l[0]==="#")return;var h=/^(holidays|prices) *: *(.*)$/i.exec(l);if(!h){rows.push(l.split("|").map(tr));return}h[2].split(",").forEach(function(x){var p=/^ *([^=]+?) *(?:= *([0-9]{1,5})\.([0-9]{4}) *)?$/.exec(x),d=p?day(p[1]):null,k=h[1].toLowerCase();if(k==="holidays"&&d!==null)H.push(d);else if(k==="prices"&&d!==null&&p[2]&&+(p[2]+p[3]))P[d]=+(p[2]+p[3]);else if(tr(x))bad.push(tr(x))})});
+var out=bad.map(function(b){return["","unread","Can't read: "+b.slice(0,40),""]});rows.forEach(function(r){var k=(r[1]||"").toLowerCase(),a=(r[2]||"").replace(/,/g,""),o=r.length>3?moment(r[3]):null,m=r.length>4?moment(r[4]):null,g=r.length>5?r[5]:"",ac=day(g),buy=k==="purchase"||k==="sip";
+if(r.length!==6||!(buy||k==="redemption")||!/^[0-9]{1,8}$/.test(a)||!o||(g!=="-"&&ac===null)){out.push([r[0],"unread","Can't read this row",""]);return}if(buy&&!m){out.push([r[0],"waiting","The money has not reached the fund yet, so no NAV day applies",""]);return}
+var last=o,what="The order arrived";if(buy&&(m[0]>o[0]||(m[0]===o[0]&&m[1]>o[1]))){last=m;what="The money arrived"}var e=expected(last,H),due=e[0],why=e[1],s=show(due),re=why?what+" "+why+", so the NAV of "+s+" applies":"Everything arrived in time for the NAV of "+s;
+if(last[1]===CUT&&why==="after 3 pm")out.push([r[0],"look",what+" at exactly 3 pm. Ask the fund house which day it used",s]);else if(ac===null)out.push([r[0],"waiting",re,s]);else if(ac===due)out.push([r[0],"right",re,s]);else{var x="";if(ac>due&&buy&&P[due]&&P[ac]){var q=units(+a,P[due])-units(+a,P[ac]),b=Math.abs(q);if(q)x=". That is "+(b-b%1000)/1000+"."+("00"+b%1000).slice(-3)+" units "+(q>0?"fewer":"more")+" for the investor"}out.push([r[0],ac>due?"late":"early",re+", but it got "+show(ac)+x,s])}});return out}
+
+var q=function(i){return document.getElementById(i)},T="Holidays: 24 Nov 2026\nPrices: 20 Nov 2026 = 101.8420, 23 Nov 2026 = 102.4310, 25 Nov 2026 = 103.9060, 26 Nov 2026 = 103.2750\nFP-2041 | Purchase | 50,000 | 20 Nov 2026 11:20 | 20 Nov 2026 11:21 | 20 Nov 2026\nFP-2042 | Purchase | 1,00,000 | 20 Nov 2026 14:40 | 20 Nov 2026 15:12 | 23 Nov 2026\nFP-2043 | SIP | 25,000 | 19 Nov 2026 10:00 | 23 Nov 2026 12:05 | 25 Nov 2026\nFP-2044 | Purchase | 75,000 | 25 Nov 2026 16:30 | 25 Nov 2026 16:31 | 25 Nov 2026\nFP-2045 | Purchase | 2,00,000 | 23 Nov 2026 15:20 | 23 Nov 2026 15:22 | 25 Nov 2026\nFP-2046 | Redemption | 40,000 | 25 Nov 2026 14:59 | - | 25 Nov 2026\nFP-2047 | SIP | 10,000 | 26 Nov 2026 09:00 | - | -",SAY={right:'Right day',late:'Later than it should be',early:'Earlier than allowed',waiting:'Waiting',look:'A person should look',unread:'Not read'};function run(){var r=check(q('nvt').value),n=r.filter(function(x){return x[1]!=='right'&&x[1]!=='waiting'}).length;q('nvh').textContent=r.length+' rows, '+n+' to look at';q('nvl').textContent='';r.forEach(function(x){var l=document.createElement('li'),b=document.createElement('strong');b.textContent=(x[0]?x[0]+': ':'')+SAY[x[1]]+'. ';l.append(b,x[2]+'.');q('nvl').append(l)})}q('nvb').onclick=function(){q('nvt').value=T;run()};q('nvt').value=T;q('nvt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Solution Engineer, Customer Success · Bengaluru</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Finance and customers</h3><p>I lead finance, operations and partnerships at Soul Yatri, which I co-founded. Before that, I was Head of Operations at Go Shoonya until July 2025.</p></div><div class="card"><h3>APIs and JavaScript</h3><p>FastAPI, Next.js and React Native in client projects for US companies at Taiuo Tech. I also work with TypeScript, SQL and PostgreSQL.</p></div><div class="card"><h3>Markets</h3><p>I finished Bloomberg Market Concepts in August 2025.</p></div><div class="card"><h3>What I would need to learn</h3><p>ONDC, the RTAs and your products. I know SQL from PostgreSQL, not from MySQL in client work.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software and 4 years of work in total. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">How often do clients ask why a NAV date moved?</h2><p>I live in Mumbai, will move to Bengaluru and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Solution Engineer, Customer Success%20at%20Cybrilla">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Cybrilla_Solution_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Cybrilla. Colours and type follow <a href="https://cybrilla.com/" rel="noopener nofollow">Cybrilla’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
