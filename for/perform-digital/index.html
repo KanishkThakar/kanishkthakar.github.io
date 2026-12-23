@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When an agent has earned its autonomy, with 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="10 out of 10 right. It still shouldn&#x27;t work alone. The fix, and a working demo for the Forward Deployed Engineer role at Perform Digital. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf4e8">
+<meta property="og:title" content="10 out of 10 right. It still shouldn&#x27;t work alone.">
+<meta property="og:description" content="10 out of 10 right. It still shouldn&#x27;t work alone. The fix, and a working demo for the Forward Deployed Engineer role at Perform Digital. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#faf4e8;--surface:#fffdf8;--text:#1f2d3d;--muted:#4f5b6b;--line:#e0d7c5;--primary:#1f2d3d;--onPrimary:#faf4e8;--accent:#0d6b5a;--radius:12px;--display:'Fraunces';--body:'Plus Jakarta Sans';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/perform-digital/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/perform-digital/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="When an agent has earned its autonomy, with 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="10 out of 10 right. It still shouldn&#x27;t work alone. The fix, and a working demo for the Forward Deployed Engineer role at Perform Digital. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Perform Digital. <a href="https://perform.digital/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Perform Digital</span><span>Forward Deployed Engineer · Bengaluru or Delhi, on site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Agree what success looks like up front, write the evals before launch, and report results in the client’s own numbers.”<cite>— <a href="https://perform.digital/careers/" rel="noopener nofollow" target="_blank">Your Forward Deployed Engineer role, seen 23 Dec 2026</a></cite></blockquote>
+<h1>10 out of 10 right. It still shouldn&#x27;t work alone.</h1>
+<p class="lede">An agent that is wrong one time in five still gets 10 out of 10 in about one pilot in nine. This demo turns a pilot&#x27;s results into an autonomy level for each task, and says how many more tests it needs for the next one.</p>
+<div class="btns"><a class="btn" href="#demo">Try your own pilot</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Forward Deployed Engineer, Bengaluru or Delhi, on site. Run pilots end to end, from the first workshop to production.</div><a href="https://perform.digital/careers/" rel="noopener nofollow" target="_blank">https://perform.digital/careers/</a></li><li><div class="meta">23 Dec 2026 · Why this demo</div><div>Your site says you set autonomy for each task, and that a person approves what matters. The hard part for a client is knowing when to move a task up.</div><a href="https://perform.digital/" rel="noopener nofollow" target="_blank">https://perform.digital/</a></li><li><div class="meta">23 Dec 2026 · Your site did well</div><div>The check read 8 pages and tried 25 links and 12 sitemap addresses. None were broken, and one gave no clear answer. There were no script errors.</div><a href="https://perform.digital/" rel="noopener nofollow" target="_blank">https://perform.digital/</a></li><li><div class="meta">23 Dec 2026 · Also good</div><div>On a simulated slow phone, the main content appeared in 2.5 seconds, and nothing moved while it loaded.</div><a href="https://perform.digital/" rel="noopener nofollow" target="_blank">https://perform.digital/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A pilot report in your website&#x27;s style.</h2><p>This is an idea for a clinic&#x27;s front desk. The tasks and results are made up, and I haven&#x27;t seen your product or a client&#x27;s numbers. Add more right answers to see a level change.</p><div class="tablewrap"><table><thead><tr><th scope="col">Task and result</th><th scope="col">Really proved</th><th scope="col">Level</th></tr></thead><tbody><tr><td>Answer about opening hours, 118 of 118</td><td>96.8%</td><td>acts alone, logged</td></tr><tr><td>Move an appointment, 57 of 60</td><td>86.3%</td><td>acts after approval</td></tr><tr><td>Send a reminder, 10 of 10</td><td>72.2%</td><td>draft only</td></tr><tr><td>Refund a missed visit, 90 of 90</td><td>95.9%</td><td>acts after approval, it can&#x27;t be undone</td></tr><tr><td>Answer about a medicine, 79 of 80</td><td>93.3%</td><td>draft only, one mistake was harmful</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1900px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://perform.digital/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The average says one thing. The proof says another.</h2><p>The same agent can look ready after ten tests and not after a hundred. These numbers use a standard method, the Wilson score with 95% confidence.</p><div class="tablewrap"><table><thead><tr><th scope="col">Pilot result</th><th scope="col">Average</th><th scope="col">Really proved</th></tr></thead><tbody><tr><td>10 of 10</td><td>100%</td><td>72.2%</td></tr><tr><td>16 of 16</td><td>100%</td><td>80.6%</td></tr><tr><td>73 of 73</td><td>100%</td><td>95.0%</td></tr><tr><td>95 of 100</td><td>95%</td><td>88.8%</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">autonomy.py: three rules a client can check.</h2><p>One harmful mistake sends a task back to drafts. An action that can&#x27;t be undone always needs a person. Everything else depends on how much the results prove.</p><p>One test runs 3,000 pilots of an agent that is right 85% of the time, with 100 tests in each. It never earned the right to work alone.</p><p>Limits: the levels of 80% and 95% are my guess, and each client should set their own before launch. The method assumes that the tests are like real work and don&#x27;t depend on each other. A person must still decide which mistakes are harmful. The version on this page matches Python on 10,000 random pilots.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Has an AI agent earned the right to do a task alone? Decide from the pilot&#x27;s results, one task at a time.
+
+  python3 autonomy.py pilot.json
+
+10 right out of 10 looks perfect, but it is weak proof: an agent that is wrong one time in five does that about
+once in nine pilots. So the score used here is the lowest rate the results still support (Wilson, 95%).
+&quot;&quot;&quot;
+import json, math, sys
+
+ALONE, WITH_APPROVAL = 0.95, 0.80
+Z = 1.96
+
+
+def floor(right, total):
+    &quot;&quot;&quot;The lowest success rate that these results still support.&quot;&quot;&quot;
+    if total == 0:
+        return 0.0
+    p, z2 = right / total, Z * Z
+    return max(0.0, (p + z2 / (2 * total) - Z * math.sqrt(p * (1 - p) / total + z2 / (4 * total * total))) / (1 + z2 / total))
+
+
+def more_needed(right, total, target):
+    &quot;&quot;&quot;How many more tests, all right, would reach the target? None if it is over 1,000.&quot;&quot;&quot;
+    for extra in range(1001):
+        if floor(right + extra, total + extra) &gt;= target:
+            return extra
+    return None
+
+
+def level(task):
+    &quot;&quot;&quot;task: {&quot;name&quot;, &quot;right&quot;, &quot;total&quot;, &quot;harmful&quot;, &quot;undo&quot;}. Returns {&quot;level&quot;, &quot;floor&quot;, &quot;why&quot;, &quot;next&quot;}.&quot;&quot;&quot;
+    right, total, low = task[&quot;right&quot;], task[&quot;total&quot;], floor(task[&quot;right&quot;], task[&quot;total&quot;])
+
+    def out(name, why, target=None):
+        return {&quot;level&quot;: name, &quot;floor&quot;: round(low * 1000) / 10, &quot;why&quot;: why, &quot;next&quot;: more_needed(right, total, target) if target else None}
+
+    if task[&quot;harmful&quot;]:
+        n = task[&quot;harmful&quot;]
+        return out(&quot;draft only&quot;, f&quot;{n} harmful {&#x27;mistake&#x27; if n == 1 else &#x27;mistakes&#x27;}. Fix the cause and start the count again&quot;)
+    if low &lt; WITH_APPROVAL:
+        return out(&quot;draft only&quot;, &quot;not enough proof yet&quot;, WITH_APPROVAL)
+    if not task[&quot;undo&quot;]:
+        return out(&quot;acts after approval&quot;, &quot;it cannot be undone, so a person always approves&quot;)
+    if low &lt; ALONE:
+        return out(&quot;acts after approval&quot;, &quot;good, but not proved for working alone&quot;, ALONE)
+    return out(&quot;acts alone, logged&quot;, &quot;proved in the pilot. Keep checking a sample&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    for t in json.load(open(sys.argv[1], encoding=&quot;utf-8&quot;)):
+        r = level(t)
+        more = f&quot; Next level after {r[&#x27;next&#x27;]} more right in a row.&quot; if r[&quot;next&quot;] else &quot;&quot;
+        print(f&quot;{t[&#x27;name&#x27;]}: {t[&#x27;right&#x27;]} of {t[&#x27;total&#x27;]}, at least {r[&#x27;floor&#x27;]}%. {r[&#x27;level&#x27;].capitalize()}: {r[&#x27;why&#x27;]}.{more}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_autonomy), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_autonomy</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Has this task earned it?</h2><p>Change the numbers, or pick a pilot below.</p><div class="demo"><div id="au"><style>#au .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}#au input[type=text]{width:100%;box-sizing:border-box;font:18px var(--body);padding:12px;border:1px solid #7b8593;border-radius:10px;background:#fff;color:#1f2d3d;margin-top:4px}#au .k{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px}#au .k input{width:20px;height:20px}#aua{font:400 1.8em var(--display);margin:14px 0 4px}#au .p{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#au .p button{font:15px var(--body);background:#fff;color:#1f2d3d;border:1px solid #7b8593;border-radius:22px;padding:10px 16px;min-height:44px;cursor:pointer}#au .r{height:16px;border-radius:9px;background:#e4dccb;position:relative;margin:14px 0 4px;overflow:hidden}#au .r i{position:absolute;left:0;top:0;bottom:0;background:#12806c}</style><div class="g"><label>Right answers<input type="text" id="aur" inputmode="numeric" autocomplete="off"></label><label>Tests in total<input type="text" id="aun" inputmode="numeric" autocomplete="off"></label><label>Harmful mistakes<input type="text" id="auh" inputmode="numeric" autocomplete="off"></label></div><label class="k"><input type="checkbox" id="auu">This action can be undone</label><div class="p" role="group" aria-label="Pilots to try"></div><div aria-live="polite"><p id="aua"></p><p id="auw"></p></div><div class="r" aria-hidden="true"><i id="aub"></i></div></div>
+<script>(function(){var ALONE=.95,WITH_APPROVAL=.8,Z=1.96;
+function floor(r,n){if(n===0)return 0;var p=r/n,z=Z*Z;return Math.max(0,(p+z/(2*n)-Z*Math.sqrt(p*(1-p)/n+z/(4*n*n)))/(1+z/n))}
+function moreNeeded(r,n,t){for(var e=0;e<1001;e++)if(floor(r+e,n+e)>=t)return e;return null}
+function even(x){var f=Math.floor(x),d=x-f;return d===.5?f+(f%2):Math.round(x)}
+function level(t){var low=floor(t.right,t.total);function out(l,w,g){return {level:l,floor:even(low*1000)/10,why:w,next:g?moreNeeded(t.right,t.total,g):null}}if(t.harmful)return out('draft only',t.harmful+' harmful '+(t.harmful===1?'mistake':'mistakes')+'. Fix the cause and start the count again');if(low<WITH_APPROVAL)return out('draft only','not enough proof yet',WITH_APPROVAL);if(!t.undo)return out('acts after approval','it cannot be undone, so a person always approves');if(low<ALONE)return out('acts after approval','good, but not proved for working alone',ALONE);return out('acts alone, logged','proved in the pilot. Keep checking a sample')}
+
+var q=function(i){return document.getElementById(i)},E=[['10 of 10',10,10,0,1],['16 of 16',16,16,0,1],['73 of 73',73,73,0,1],['95 of 100',95,100,0,1],['99 of 100, one harmful',99,100,1,1],['A refund, 200 of 200',200,200,0,0]];function num(i){var v=q(i).value.trim();return /^[0-9]{1,5}$/.test(v)?+v:null}function run(){var r=num('aur'),n=num('aun'),h=num('auh');if(r===null||n===null||h===null||r+h>n){q('aua').textContent='Check the numbers';q('auw').textContent='Right answers and harmful mistakes together cannot be more than the tests.';q('aub').style.width='0';return}var x=level({right:r,total:n,harmful:h,undo:q('auu').checked});q('aua').textContent=x.level.charAt(0).toUpperCase()+x.level.slice(1);q('auw').textContent='These results prove at least '+x.floor+'% right. '+x.why.charAt(0).toUpperCase()+x.why.slice(1)+'.'+(x.next?' Next level after '+x.next+' more right in a row.':'');q('aub').style.width=x.floor+'%'}E.forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e[0];b.onclick=function(){q('aur').value=e[1];q('aun').value=e[2];q('auh').value=e[3];q('auu').checked=!!e[4];run()};document.querySelector('#au .p').append(b)});['aur','aun','auh','auu'].forEach(function(i){q(i).oninput=run});document.querySelector('#au .p button').click()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Bengaluru or Delhi, on site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Agents that wait</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval before they act.</p></div><div class="card"><h3>A browser mode for Agent S</h3><p>My fork of this open-source agent lets it work in its own Chrome tab group. Built with Claude Code, with tests, on my GitHub.</p></div><div class="card"><h3>Client projects</h3><p>FastAPI, Next.js and React Native workflows for US clients at Taiuo Tech, with checks on each AI response.</p></div><div class="card"><h3>Honest numbers</h3><p>I co-authored LeafScope, a plant disease study. The model scored 99.41% on its own kind of images and 17.51% on outside ones, and the study reports both.</p></div><div class="card"><h3>What you should know</h3><p>You ask for 3+ years. I have about 2 years of building software, and my B.Tech runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Who decides today when an agent can work alone?</h2><p>I live in Mumbai, will move to Delhi or Bengaluru, can travel to clients and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20Perform Digital">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Perform_Digital_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Perform Digital. Colours and type follow <a href="https://perform.digital/" rel="noopener nofollow">Perform Digital’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
