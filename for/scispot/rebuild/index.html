@@ -1,31 +1,58 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>One lead, one welcome email: a concept for Scispot</title><meta name="description" content="Send the same webhook twice and see what happens to the contact list.">
-<meta property="og:title" content="One lead, one welcome email: a concept for Scispot"><meta property="og:description" content="Send the same webhook twice and see what happens to the contact list."><link rel="icon" href="data:,">
-<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f7f6fb;color:#2b2a27;font-family:Inter,system-ui,-apple-system,sans-serif}.note{background:#343330;color:#fff}.note a{color:#fff}h1{font-weight:650;letter-spacing:-.03em}h1+p{color:#5b5969}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #5a28e6;border-radius:9px;background:#fff;color:#4e22cc}button:hover{background:#efeaff}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:620px){.g{grid-template-columns:1fr}}.g section{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:inset 0 0 0 1px #dcd8ea}.g h2{margin:0 0 8px;font-size:17px;font-weight:600}ul{list-style:none;margin:0;padding:0;min-height:112px}li{padding:8px 0;border-bottom:1px solid #eceaf3;overflow-wrap:anywhere}.g p{margin:12px 0 0;font-weight:600}.g p.bad{color:#a3281f}.g p.ok{color:#17613a}</style></head>
-<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://www.scispot.com/">Scispot</a>. The people are made up. No email is sent.</header>
-<main><h1>One lead, one welcome email</h1><p>A form sends each new lead to your CRM. If the reply is slow, it sends the same lead again. Try it.</p>
-<div class="b" role="group" aria-label="Send"><button type="button" id="n">New lead</button><button type="button" id="r">Send the last one again</button><button type="button" id="c">Same person, typed in capitals</button><button type="button" id="x">Start over</button></div>
-<div class="g" aria-live="polite"><section><h2>Quick version</h2><ul id="ql"></ul><p id="qs"></p></section><section><h2>Checked version</h2><ul id="pl"></ul><p id="ps"></p></section></div></main>
+<title>Lead cleaner, a concept for Scispot</title><meta name="description" content="See how one website form entry becomes a clean contact record.">
+<meta property="og:title" content="Lead cleaner, a concept for Scispot"><meta property="og:description" content="See how one website form entry becomes a clean contact record."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:#17172b;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.note{padding:12px 20px;background:#17172b;color:#fff;font-size:15px}.note a{color:#fff}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 20px;color:#4b4b63}
+.x{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:1px solid #6c6c86;border-radius:8px;background:#fff;color:#17172b;cursor:pointer}button[aria-pressed=true]{background:#4034b8;border-color:#4034b8;color:#fff}:focus-visible{outline:3px solid #4034b8;outline-offset:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:26px}h2{font-size:20px;margin:0 0 12px}label{display:block;font-weight:600;margin:0 0 14px}label code{font-weight:400;color:#4b4b63}input{display:block;width:100%;margin-top:5px;font:inherit;padding:10px 12px;border:1px solid #6c6c86;border-radius:8px;background:#fff;color:#17172b}
+.o{background:#fff;border:1px solid #d3d3e2;border-radius:12px;padding:18px 20px;align-self:start}.r{font-size:22px;font-weight:700;margin:0 0 12px;line-height:1.3}dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:#4b4b63}dd{margin:0;overflow-wrap:anywhere;font-weight:600}.w{margin:14px 0 0;color:#8a3a08}
+@media(max-width:660px){.g{grid-template-columns:1fr}}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Scispot. Nothing typed here is sent or stored. The real site is <a href="https://www.scispot.com">scispot.com</a>.</header>
+<main><h1>From form entry to contact record</h1><p>Pick a made-up entry, or type your own.</p><div class="x" role="group" aria-label="Example entries" id="x"></div>
+<div class="g"><section aria-labelledby="a"><h2 id="a">What the form saves</h2><label>Full name, saved as <code>firstname</code><input id="n" autocomplete="off"></label><label>Work email, saved as <code>email</code><input id="m" autocomplete="off"></label><label>Location, saved as <code>city</code><input id="c" autocomplete="off"></label></section>
+<section class="o" aria-live="polite"><h2>What the workflow passes on</h2><p class="r" id="r"></p><dl id="d"></dl><p class="w" id="w"></p></section></div></main>
 <script>(function(){
+// Runs inside an n8n Code node ("Run Once for Each Item"). Turns one website form entry into clean HubSpot properties.
+const PERSONAL = new Set(['gmail.com', 'googlemail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'live.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'qq.com', '163.com']);
+const PARTICLES = new Set(['da', 'de', 'del', 'della', 'den', 'der', 'di', 'dos', 'du', 'la', 'le', 'ten', 'ter', 'van', 'von', 'bin', 'al']);
+const tidy = (value) => String(value ?? '').normalize('NFC').replace(/\s+/g, ' ').trim();
 
-const start = ()        => ({ seen: new Set(), contacts: new Map(), sent: [] });
-const key = (email        ) => email.trim().toLowerCase();
-function handle(s       , l      )                               {
-  if (s.seen.has(l.event)) return 'repeat';         
-  s.seen.add(l.event);
-  const k = key(l.email), known = s.contacts.has(k);
-  s.contacts.set(k, l.name);
-  if (!known) s.sent.push(k);                       
-  return known ? 'updated' : 'new';
+function cleanLead(form) {
+  const words = tidy(form.firstname).split(' ').filter(Boolean);
+  // Keep surnames such as "van der Berg" together. One word stays a first name, and nothing is guessed.
+  let cut = words.length > 1 ? words.length - 1 : words.length;
+  while (cut > 1 && PARTICLES.has(words[cut - 1].toLowerCase())) cut -= 1;
+
+  const email = tidy(form.email).toLowerCase();
+  const domain = /^[^\s@]+@([^\s@]+\.[^\s@]+)$/.exec(email)?.[1] ?? '';
+  const personal = PERSONAL.has(domain);
+
+  const place = tidy(form.city).split(',').map((part) => part.trim()).filter(Boolean);
+  const problems = [];
+  if (!words.length) problems.push('no name');
+  if (!domain) problems.push('email not valid');
+  if (personal) problems.push('personal email');
+  if (place.length < 2) problems.push('country missing');
+
+  return {
+    route: !domain ? 'fix by hand' : personal ? 'ask for work email' : 'sales',
+    problems,
+    // HubSpot finds an existing contact by email, so sending the form twice updates one record.
+    email,
+    properties: {
+      firstname: words.slice(0, cut).join(' '),
+      lastname: words.slice(cut).join(' '),
+      company_domain: personal ? '' : domain,
+      city: place.length > 1 ? place[0] : '',
+      country: place.length > 1 ? place[place.length - 1] : '',
+      location_as_typed: tidy(form.city),
+    },
+  };
 }
-function quick(rows        , sent          , l      ) { rows.push(l); sent.push(l.email); }
 
-var P=[['Maya Rao','maya@northlab.example'],['Tom Field','tom@celltide.example'],['Ines Duarte','ines@duartelab.example'],['Kofi Mensah','kofi@genhaus.example']],s,rows,sent,last,i,e,q=function(k){return document.getElementById(k)};
-function go(l){last=l;handle(s,l);quick(rows,sent,l);draw()}
-function line(id,L,mails,people){q(id+'l').innerHTML=L.map(function(x){return '<li>'+x+'</li>'}).join('');var extra=mails-people;q(id+'s').textContent=L.length+(L.length===1?' contact, ':' contacts, ')+mails+(mails===1?' email':' emails')+' for '+people+(people===1?' person':' people');q(id+'s').className=extra?'bad':'ok'}
-function draw(){var n=s.contacts.size;line('q',rows.map(function(l){return l.name+', '+l.email}),sent.length,n);line('p',Array.from(s.contacts).map(function(c){return c[1]+', '+c[0]}),s.sent.length,n)}
-function add(){var p=P[i%P.length];i++;go({event:'e'+(e++),email:p[1],name:p[0]})}
-function reset(){s=start();rows=[];sent=[];i=0;e=1;add()}
-q('n').addEventListener('click',function(){if(i<P.length)add();q('n').disabled=i>=P.length});q('r').addEventListener('click',function(){go(last)});q('c').addEventListener('click',function(){go({event:'e'+(e++),email:last.email.toUpperCase(),name:last.name})});q('x').addEventListener('click',function(){q('n').disabled=false;reset()});reset();go(last)})();</script></body></html>
+var X=[['Simple','Asha Rao','asha@labco.example','Boston, USA'],['Long surname','Anna van der Berg','ANNA@Biolab.example ','Utrecht, Netherlands'],['Personal email','Li Wei','li.wei@gmail.com','Singapore'],['One name, bad email','Prince','prince@lab','Lagos, Nigeria']],q=function(i){return document.getElementById(i)},say={'sales':'Send to sales','ask for work email':'Ask for a work email','fix by hand':'Fix by hand'};
+function run(){var l=cleanLead({firstname:q('n').value,email:q('m').value,city:q('c').value}),p=l.properties;q('r').textContent=say[l.route];var rows=[['First name',p.firstname],['Last name',p.lastname],['Email',l.email],['Company domain',p.company_domain],['City',p.city],['Country',p.country]];
+q('d').replaceChildren.apply(q('d'),[].concat.apply([],rows.map(function(r){var a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=r[1]||'left blank';return[a,b]})));q('w').textContent=l.problems.length?'To check: '+l.problems.join(', ')+'.':''}
+X.forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e[0];b.addEventListener('click',function(){[].forEach.call(q('x').children,function(y){y.setAttribute('aria-pressed',y===b)});q('n').value=e[1];q('m').value=e[2];q('c').value=e[3];run()});q('x').append(b)});
+['n','m','c'].forEach(function(i){q(i).addEventListener('input',function(){[].forEach.call(q('x').children,function(y){y.setAttribute('aria-pressed',false)});run()})});q('x').children[1].click()})();</script></body></html>
