@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A contractor&#x27;s running bill checked against measured work, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="₹52,60,540 is claimed. ₹43,34,925 can be released today. The fix, and a working demo for the Founding Engineer role at Farzi. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f8f3">
+<meta property="og:title" content="₹52,60,540 is claimed. ₹43,34,925 can be released today.">
+<meta property="og:description" content="₹52,60,540 is claimed. ₹43,34,925 can be released today. The fix, and a working demo for the Founding Engineer role at Farzi. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f7f8f3;--surface:#eef0e7;--text:#16181b;--muted:#565b52;--line:#d3d7c8;--primary:#16181b;--onPrimary:#ffffff;--accent:#a62a16;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/farzi/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/farzi/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A contractor&#x27;s running bill checked against measured work, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="₹52,60,540 is claimed. ₹43,34,925 can be released today. The fix, and a working demo for the Founding Engineer role at Farzi. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Farzi. <a href="https://farzi.co.in/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Farzi</span><span>Founding Engineer · Mulund, Mumbai, hybrid</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Running bill checked against measured work”<cite>— <a href="https://farzi.co.in/" rel="noopener nofollow" target="_blank">The first item in the queue on your home page, seen 23 Dec 2026</a></cite></blockquote>
+<h1>₹52,60,540 is claimed. ₹43,34,925 can be released today.</h1>
+<p class="lede">This demo takes that one line from your home page and works it through. It compares each item of a running bill with the order and the measured work, says how much can be released, and lists what was not checked.</p>
+<div class="btns"><a class="btn" href="#demo">Check a bill</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Founding Engineer, Mulund, hybrid. The platform and the AI core: document pipelines, agents, WhatsApp intake, and checking claims against evidence.</div><a href="https://farzi.co.in/careers" rel="noopener nofollow" target="_blank">https://farzi.co.in/careers</a></li><li><div class="meta">23 Dec 2026 · Checked and not checked</div><div>Your material order example lists what was checked and also what was not: “Stock already on site”. The demo does the same for every line of the bill.</div><a href="https://farzi.co.in/" rel="noopener nofollow" target="_blank">https://farzi.co.in/</a></li><li><div class="meta">23 Dec 2026 · Your example adds up</div><div>The four lines of the material order on your home page come to ₹3,69,160, and so does the total shown.</div><a href="https://farzi.co.in/" rel="noopener nofollow" target="_blank">https://farzi.co.in/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">One bill, in your website&#x27;s style.</h2><p>The contractor, quantities and rates are made up. I haven&#x27;t seen how your product checks bills today.</p><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">What the demo says</th></tr></thead><tbody><tr><td>Excavation</td><td>release ₹1,25,400</td></tr><tr><td>RCC M30</td><td>release a part: 480 cum claimed, 455.5 measured</td></tr><tr><td>TMT steel</td><td>release a part: billed at ₹73,200, ordered at ₹71,500</td></tr><tr><td>Blockwork</td><td>release a part: 120 sqm is above the order</td></tr><tr><td>Waterproofing</td><td>hold: there is no measurement yet</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1250px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://farzi.co.in/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The rules it follows.</h2><p>Payable now is the smallest of claimed, measured and ordered, at the lower rate, less what earlier bills covered.</p><div class="tablewrap"><table><thead><tr><th scope="col">If</th><th scope="col">Then</th></tr></thead><tbody><tr><td>the claim is above the measurement</td><td>only the measured part is released</td></tr><tr><td>the rate is above the order</td><td>the order rate is used</td></tr><tr><td>the work is above the order</td><td>the extra waits for a variation</td></tr><tr><td>there is no measurement</td><td>nothing is released</td></tr><tr><td>earlier bills already paid too much</td><td>the line goes negative, so it is recovered</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">bill_check.py: every rupee has a reason.</h2><p>An AI model can read the bill and the measurement sheet from a photo or a PDF. The release amount should then come from rules like these, so that anyone can check it.</p><p>One test compares 3,000 random lines with exact fractions. Money is kept in paise and quantities in thousandths, so rounding never loses anything.</p><p>Limits: it starts from typed rows, so reading documents is a separate step. It leaves out GST, retention, advances and TDS, and they change the final payment. It can&#x27;t judge the quality of the work, and it says so on every line. The version on this page matches Python on 8,000 random bills.</p>
+<pre><code>&quot;&quot;&quot;A contractor&#x27;s running bill, checked line by line before anyone releases money.
+
+Work is billed &quot;to date&quot;: what is payable now = quantity to date, less what earlier bills already covered.
+Money is in paise and quantities in thousandths, so nothing is lost to rounding.
+&quot;&quot;&quot;
+import re
+
+
+def milli(text):
+    m = re.match(r&quot;^([0-9]{1,7})(?:\.([0-9]{1,3}))?$&quot;, text.replace(&quot;,&quot;, &quot;&quot;))
+    return int(m[1]) * 1000 + int(((m[2] or &quot;&quot;) + &quot;000&quot;)[:3]) if m else None
+
+
+def paise(text):
+    m = re.match(r&quot;^([0-9]{1,8})(?:\.([0-9]{1,2}))?$&quot;, text.replace(&quot;,&quot;, &quot;&quot;))
+    return int(m[1]) * 100 + int(((m[2] or &quot;&quot;) + &quot;00&quot;)[:2]) if m else None
+
+
+def qty(n):
+    return re.sub(r&quot;\.?0+$&quot;, &quot;&quot;, f&quot;{n // 1000}.{n % 1000:03d}&quot;)
+
+
+def rupees(p):
+    &quot;&quot;&quot;Indian grouping: 1234567.00 -&gt; 12,34,567&quot;&quot;&quot;
+    whole, rest = str(abs(p) // 100), abs(p) % 100
+    head, tail = whole[:-3], whole[-3:]
+    head = re.sub(r&quot;(?&lt;=[0-9])(?=(?:[0-9]{2})+$)&quot;, &quot;,&quot;, head)
+    return (&quot;-&quot; if p &lt; 0 else &quot;&quot;) + &quot;₹&quot; + (head + &quot;,&quot; if head else &quot;&quot;) + tail + (f&quot;.{rest:02d}&quot; if rest else &quot;&quot;)
+
+
+def amount(q, rate):
+    return (q * rate + 500) // 1000
+
+
+def check(text):
+    &quot;&quot;&quot;Rows: item | unit | order qty | order rate | billed before | measured to date | claimed to date | claimed rate. &#x27;-&#x27; = not measured yet.&quot;&quot;&quot;
+    rows, claimed, payable, held = [], 0, 0, 0
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        if not line.strip(&quot; \t&quot;):
+            continue
+        c = [x.strip(&quot; \t&quot;) for x in line.split(&quot;|&quot;)]
+        v = [milli(c[2]), paise(c[3]), milli(c[4]), 0 if c[5] == &quot;-&quot; else milli(c[5]), milli(c[6]), paise(c[7])] if len(c) == 8 else [None]
+        if None in v:
+            rows.append({&quot;item&quot;: c[0], &quot;status&quot;: &quot;unread&quot;, &quot;notes&quot;: [&quot;This row can&#x27;t be read&quot;], &quot;claimed&quot;: 0, &quot;payable&quot;: 0, &quot;checked&quot;: [], &quot;open&quot;: [&quot;Everything&quot;]})
+            continue
+        order, rate, before, measured, now, asked = v
+        unit, notes, checked, left = c[1], [], [&quot;Arithmetic&quot;], []
+        ask = amount(now, asked) - amount(before, rate)
+        ok_rate = min(rate, asked)
+        if asked &gt; rate:
+            notes.append(f&quot;Rate is {rupees(asked)}, but the order says {rupees(rate)}&quot;)
+        checked.append(&quot;Rate against the order&quot;)
+        if c[5] == &quot;-&quot;:
+            pay, status = 0, &quot;hold&quot;
+            notes.append(&quot;No measurement yet, so nothing can be released&quot;)
+            left.append(&quot;Measured work&quot;)
+        else:
+            checked.append(&quot;Measured work&quot;)
+            allowed = min(now, measured, order)
+            if now &gt; measured:
+                notes.append(f&quot;Claims {qty(now)} {unit}, but {qty(measured)} {unit} is measured&quot;)
+            if min(now, measured) &gt; order:
+                notes.append(f&quot;{qty(min(now, measured) - order)} {unit} is above the order, so it needs a variation first&quot;)
+            if before &gt; allowed:
+                notes.append(f&quot;Earlier bills already cover {qty(before)} {unit}, more than can be paid to date&quot;)
+            pay = amount(allowed, ok_rate) - amount(before, rate)
+            status = &quot;part&quot; if notes else &quot;ok&quot;
+            if pay &lt;= 0 and notes:
+                status = &quot;hold&quot;
+        checked.append(&quot;Order quantity&quot;) if c[5] != &quot;-&quot; else left.append(&quot;Order quantity&quot;)
+        left.append(&quot;Quality of the work&quot;)
+        rows.append({&quot;item&quot;: c[0], &quot;status&quot;: status, &quot;notes&quot;: notes, &quot;claimed&quot;: ask, &quot;payable&quot;: pay, &quot;checked&quot;: checked, &quot;open&quot;: left})
+        claimed, payable, held = claimed + ask, payable + pay, held + ask - pay
+    return {&quot;rows&quot;: rows, &quot;claimed&quot;: claimed, &quot;payable&quot;: payable, &quot;held&quot;: held}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_bill_check), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_bill_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a number.</h2><p>Type a measurement for the waterproofing, and its money is released. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:14px;border:1px solid #7f8478;border-radius:12px;background:#fff;color:#16181b;margin-top:4px;white-space:pre;overflow:auto}#rb .tt{font:600 1.3em var(--display);margin:16px 0 6px}#rb li{margin:9px 0;overflow-wrap:anywhere}#rb button{font:15px var(--body);background:#16181b;color:#fff;border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;margin-top:12px}</style><label>Item, unit, order quantity, order rate, billed before, measured to date, claimed to date, claimed rate<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><button type="button" id="rbb">Start again</button><div aria-live="polite"><p class="tt" id="rbh"></p><ul id="rbl"></ul></div></div>
+<script>(function(){function milli(t){var m=/^([0-9]{1,7})(?:\.([0-9]{1,3}))?$/.exec(t.replace(/,/g,""));return m?+m[1]*1000+ +((m[2]||"")+"000").slice(0,3):null}
+function paise(t){var m=/^([0-9]{1,8})(?:\.([0-9]{1,2}))?$/.exec(t.replace(/,/g,""));return m?+m[1]*100+ +((m[2]||"")+"00").slice(0,2):null}
+function qty(n){return(Math.floor(n/1000)+"."+("00"+n%1000).slice(-3)).replace(/\.?0+$/,"")}
+function rupees(p){var a=Math.abs(p),w=String((a-a%100)/100),r=a%100,h=w.slice(0,-3),t=w.slice(-3);h=h.replace(/(\d)(?=(?:\d{2})+$)/g,"$1,");return(p<0?"-":"")+"₹"+(h?h+",":"")+t+(r?"."+("0"+r).slice(-2):"")}
+function amount(q,r){var n=BigInt(q)*BigInt(r)+500n;return Number(n/1000n)}
+function check(text){var R=[],C=0,P=0,H=0,tr=function(s){return s.replace(/^[ \t]+|[ \t]+$/g,"")};text.replace(/\r/g,"").split("\n").forEach(function(l){if(!tr(l))return;var c=l.split("|").map(tr),v=c.length===8?[milli(c[2]),paise(c[3]),milli(c[4]),c[5]==="-"?0:milli(c[5]),milli(c[6]),paise(c[7])]:[null];if(v.indexOf(null)>=0){R.push({item:c[0],status:"unread",notes:["This row can't be read"],claimed:0,payable:0,checked:[],open:["Everything"]});return}
+var o=v[0],r=v[1],b=v[2],m=v[3],n=v[4],a=v[5],u=c[1],N=[],K=["Arithmetic"],L=[],ask=amount(n,a)-amount(b,r),pay,st;if(a>r)N.push("Rate is "+rupees(a)+", but the order says "+rupees(r));K.push("Rate against the order");if(c[5]==="-"){pay=0;st="hold";N.push("No measurement yet, so nothing can be released");L.push("Measured work","Order quantity")}else{K.push("Measured work");var x=Math.min(n,m,o);if(n>m)N.push("Claims "+qty(n)+" "+u+", but "+qty(m)+" "+u+" is measured");if(Math.min(n,m)>o)N.push(qty(Math.min(n,m)-o)+" "+u+" is above the order, so it needs a variation first");if(b>x)N.push("Earlier bills already cover "+qty(b)+" "+u+", more than can be paid to date");pay=amount(x,Math.min(r,a))-amount(b,r);st=N.length?"part":"ok";if(pay<=0&&N.length)st="hold";K.push("Order quantity")}L.push("Quality of the work");R.push({item:c[0],status:st,notes:N,claimed:ask,payable:pay,checked:K,open:L});C+=ask;P+=pay;H+=ask-pay});return{rows:R,claimed:C,payable:P,held:H}}
+var T="Excavation in soil | cum | 1,850 | 285 | 1,200 | 1,640 | 1,640 | 285\nRCC M30, raft and columns | cum | 620 | 7,950 | 310 | 455.5 | 480 | 7,950\nTMT steel, Fe 550D | t | 84 | 71,500 | 38 | 57.2 | 57.2 | 73,200\nBlockwork, 200 mm | sqm | 2,400 | 1,120 | 900 | 2,520 | 2,520 | 1,120\nWaterproofing, basement | sqm | 780 | 640 | 0 | - | 780 | 640",SAY={ok:"Release",part:"Release a part",hold:"Hold",unread:"Can't read"};
+var q=function(i){return document.getElementById(i)};function run(){var r=check(q('rbt').value);q('rbh').textContent='Claimed '+rupees(r.claimed)+'. Can be released: '+rupees(r.payable);q('rbl').textContent='';r.rows.forEach(function(x){var l=document.createElement('li'),b=document.createElement('strong');b.textContent=x.item+': '+SAY[x.status]+' '+rupees(x.payable)+'. ';l.append(b,x.notes.length?x.notes.join('. ')+'.':'Matches the order and the measurement.');q('rbl').append(l)})}q('rbb').onclick=function(){q('rbt').value=T;run()};q('rbt').value=T;q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Founding Engineer · Mulund, Mumbai, hybrid</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Reading documents, keeping evidence</h3><p>NyayaLens reads package labels with OCR, checks them against fixed rules, and keeps the image area behind each result so a person can review it.</p></div><div class="card"><h3>Messy files in, checked results out</h3><p>My exam timetable generator reads spreadsheets with different layouts, and a separate validator checks every timetable.</p></div><div class="card"><h3>Started something myself</h3><p>I co-founded Soul Yatri, a wellness platform, and lead its finance and operations.</p></div><div class="card"><h3>What I would need to learn</h3><p>Construction, first of all. Also running cloud services on AWS, and the WhatsApp Business API.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software, including client projects for US companies at Taiuo Tech. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which check stops the most bills on your sites?</h2><p>I live in Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Founding Engineer%20at%20Farzi">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Farzi_Founding_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Farzi. Colours and type follow <a href="https://farzi.co.in/" rel="noopener nofollow">Farzi’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
