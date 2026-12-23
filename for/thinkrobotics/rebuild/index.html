@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Will these parts work together? A concept for ThinkRobotics</title><meta name="description" content="Pick a board and some parts, and see what’s missing before you wire them.">
+<meta property="og:title" content="Will these parts work together? A concept for ThinkRobotics"><meta property="og:description" content="Pick a board and some parts, and see what’s missing before you wire them."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#0a0606;color:#f5f1ea;font-family:Inter,system-ui,sans-serif}.note{background:#2a1512;color:#fff}h1{font-weight:500}h1+p{color:#c9c1b8}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #8f8178;border-radius:10px;background:#1a1110;color:#f5f1ea}button[aria-pressed=true]{background:#f5f1ea;color:#0a0606}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px 22px}.p{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #3a2a26;padding:8px 0}.p div{display:flex;align-items:center;gap:4px}.p button{width:42px;padding:7px 0;font-size:19px}.p output{min-width:26px;text-align:center;font-weight:650}
+.r{margin-top:18px;border-radius:16px;padding:22px;background:#2b0f0c;border:1px solid #b23a2e}.r.ok{background:#0e2518;border-color:#2f8a5a}.r h2{font-weight:600;font-size:26px;margin:0 0 6px}.r ul{list-style:none;margin:0;padding:0}.r li{border-top:1px solid #6b4640;padding:12px 0}.r.ok li{border-color:#2d5c44}.r li b{display:block}.r li em{font-style:normal;color:#ffb4a6;font-weight:600}.r p{margin:0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with ThinkRobotics. The real shop is <a href="https://thinkrobotics.com/">thinkrobotics.com</a>. Always check the datasheet of the exact part you buy.</header>
+<main><h1>Will these parts work together?</h1><p>One 5-volt sensor can damage a 3.3-volt board. It’s better to find out in the basket than on the bench.</p>
+<div class="b" role="group" aria-label="Board" id="bs"></div><div class="g" id="ps"></div><div class="r" id="r" aria-live="polite"><h2 id="h"></h2><ul id="l"></ul></div></main>
+<script>(function(){
+
+const BOARDS          = [{ name: 'Raspberry Pi 5', volts: 3.3 }, { name: 'Jetson Orin Nano', volts: 3.3 }, { name: 'ESP32', volts: 3.3 }, { name: 'Arduino Uno R3', volts: 5 }];
+const PARTS         = [
+  { name: 'HC-SR04 distance sensor', sends: 5 },
+  { name: '16×2 LCD with I2C', sends: 5, addresses: [0x27, 0x26, 0x25, 0x24, 0x23, 0x22, 0x21, 0x20] },
+  { name: 'MPU-6050 motion sensor', addresses: [0x68, 0x69] },
+  { name: 'DS3231 clock', addresses: [0x68] },
+  { name: 'BME280 weather sensor', only33: true, addresses: [0x76, 0x77] },
+  { name: 'SSD1306 screen', addresses: [0x3c, 0x3d] },
+  { name: 'SG90 servo', motor: true },
+];
+const hex = (n        ) => '0x' + n.toString(16).toUpperCase();
+function assign(parts        )                       {
+  const order = parts.map((_, i) => i).sort((a, b) => parts[a].addresses .length - parts[b].addresses .length), at           = [], used = new Set        ();
+  const go = (k        )          => k === order.length || parts[order[k]].addresses .some(a => {
+    if (used.has(a)) return false;
+    used.add(a); at[order[k]] = a;
+    if (go(k + 1)) return true;
+    used.delete(a); return false;
+  });
+  return go(0) ? at : undefined;
+}
+function plan(board       , parts        )       {
+  const problems            = [], names = (p        ) => [...new Set(p.map(x => x.name))];
+  const high = parts.filter(p => p.sends === 5), low = parts.filter(p => p.only33), motors = parts.filter(p => p.motor), bus = parts.filter(p => p.addresses);
+  if (board.volts === 3.3 && high.length) problems.push({ parts: names(high), what: `It sends 5 V. The ${board.name}’s pins take 3.3 V at most, so this can damage the board.`, add: 'Level shifter' });
+  if (board.volts === 5 && low.length) problems.push({ parts: names(low), what: `Many of these boards take 3.3 V only, and the ${board.name} works at 5 V.`, add: 'Level shifter' });
+  if (motors.length) problems.push({ parts: names(motors), what: 'A motor can pull more current than a pin or the board can give.', add: 'Separate 5 V supply' });
+  const at = assign(bus);
+  if (!at) {
+    const clash = bus.filter(p => { const rivals = bus.filter(q => q.addresses .some(a => p.addresses .includes(a))); return rivals.length > new Set(rivals.flatMap(q => q.addresses )).size; });
+    problems.push({ parts: names(clash), what: 'They need the same I2C address, so the board can’t tell them apart.', add: 'I2C multiplexer' });
+  }
+  return { ok: !problems.length, problems, addresses: at ? bus.map((p, i) => ({ part: p.name, at: at[i] })) : [] };
+}
+
+var g=function(i){return document.getElementById(i)},b=0,n=[1,0,2,1,0,0,0];
+function mk(p,t,c){var e=document.createElement(t);if(c)e.textContent=c;p.appendChild(e);return e}
+BOARDS.forEach(function(x,i){mk(g('bs'),'button',x.name).addEventListener('click',function(){b=i;go()})});
+var O=PARTS.map(function(x,i){var d=mk(g('ps'),'div');d.className='p';mk(d,'span',x.name);var c=mk(d,'div'),m=mk(c,'button','−'),o=mk(c,'output'),a=mk(c,'button','+');m.setAttribute('aria-label','Remove one '+x.name);a.setAttribute('aria-label','Add one '+x.name);m.addEventListener('click',function(){n[i]=Math.max(0,n[i]-1);go()});a.addEventListener('click',function(){n[i]=Math.min(3,n[i]+1);go()});return[o,m,a]});
+function go(){var B=BOARDS[b],s=[];n.forEach(function(k,i){O[i][0].textContent=k;O[i][1].disabled=k===0;O[i][2].disabled=k===3;for(var j=0;j<k;j++)s.push(PARTS[i])});[].slice.call(g('bs').children).forEach(function(e,i){e.setAttribute('aria-pressed',i===b)});var r=plan(B,s),l=g('l');l.textContent='';g('r').className='r'+(r.ok?' ok':'');g('h').textContent=!s.length?'Add a part to start':r.ok?'These should work together':'Before you wire this up';
+r.problems.forEach(function(p){var e=mk(l,'li');mk(e,'b',p.parts.join(' and '));mk(e,'span',p.what+' ');mk(e,'em','Add: '+p.add+'.')});if(r.addresses.length){var e=mk(l,'li');mk(e,'b','I2C addresses to set');mk(e,'span',r.addresses.map(function(a){return a.part+' '+hex(a.at)}).join(', ')+'.')}}
+go()})();</script></body></html>
