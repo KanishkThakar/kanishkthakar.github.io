@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An agent that won&#x27;t quote a price its sources disagree on, 7 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="What does the agent say when the knowledge base has two prices? The fix, and a working demo for the AI Applications Engineer role at Kiksy.ai. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="What does the agent say when the knowledge base has two prices?">
+<meta property="og:description" content="What does the agent say when the knowledge base has two prices? The fix, and a working demo for the AI Applications Engineer role at Kiksy.ai. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f8fb;--text:#020617;--muted:#475569;--line:#d3dfe8;--primary:#00658c;--onPrimary:#ffffff;--accent:#00658c;--radius:16px;--display:'Archivo';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/kiksy/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/kiksy/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An agent that won&#x27;t quote a price its sources disagree on, 7 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="What does the agent say when the knowledge base has two prices? The fix, and a working demo for the AI Applications Engineer role at Kiksy.ai. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Kiksy.ai. <a href="https://www.kiksy.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Kiksy.ai</span><span>AI Applications Engineer · Bengaluru, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Connect your knowledge base and train your custom AI agent.”<cite>— <a href="https://www.kiksy.ai/" rel="noopener nofollow" target="_blank">Step 2 of the setup wizard on your home page, seen 23 Dec 2026</a></cite></blockquote>
+<h1>What does the agent say when the knowledge base has two prices?</h1>
+<p class="lede">Your AI Calling page says that transcription costs 8 paise a word. Lower down, it says ₹0.10. An agent trained on that page can give either answer with full confidence. This demo finds such pairs first, and then says “I won&#x27;t guess”.</p>
+<div class="btns"><a class="btn" href="#demo">Ask the agent</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Pages that download instead of opening</div><div>Click Pricing in your menu and it opens. Refresh it, and the browser downloads an empty file. The same happens for 13 of the 14 pages in your sitemap when they are opened with the final slash, such as /pricing/ and /contact/.</div><a href="https://www.kiksy.ai/sitemap.xml" rel="noopener nofollow" target="_blank">https://www.kiksy.ai/sitemap.xml</a></li><li><div class="meta">23 Dec 2026 · The sitemap leads to 404</div><div>Your sitemap uses kiksy.ai without www. Those 13 addresses answer 404, so search engines can&#x27;t open them. Only the home page redirects.</div><a href="https://kiksy.ai/pricing/" rel="noopener nofollow" target="_blank">https://kiksy.ai/pricing/</a></li><li><div class="meta">23 Dec 2026 · Two prices for one thing</div><div>6,000 minutes cost ₹3.60 a minute plus ₹20,000 setup in the offer on the AI Calling page. On the Pricing page, they cost ₹5.50 a minute with no setup charge.</div><a href="https://www.kiksy.ai/pricing" rel="noopener nofollow" target="_blank">https://www.kiksy.ai/pricing</a></li><li><div class="meta">18 Dec 2026 · The role</div><div>AI Applications Engineer, Bengaluru, 1 to 2 years. Python, LLMs, RAG and agents, with a preference for AI voice agent experience.</div><a href="https://freehire.me/jobs/ai-applications-engineer-kiksy-ai-6et4fpgr" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-applications-engineer-kiksy-ai-6et4fpgr</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A price check in your website&#x27;s style.</h2><p>The prices are the ones on your public pages. The offer may be a separate deal with its own terms, and then the agent needs to know that too. I haven&#x27;t seen your platform, and it may already handle this.</p><div class="tablewrap"><table><thead><tr><th scope="col">A caller asks</th><th scope="col">The agent says</th></tr></thead><tbody><tr><td>How much is transcription?</td><td>two different prices, so it won&#x27;t guess</td></tr><tr><td>How much is call recording?</td><td>₹1.00/min</td></tr><tr><td>How much is calling?</td><td>Which package: 2,000, 6,000 or 15,000 minutes?</td></tr><tr><td>Is setup free for 6,000 mins?</td><td>two different prices, so it won&#x27;t guess</td></tr><tr><td>Do you have an office in Pune?</td><td>no price for that, a colleague will call back</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1200px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.kiksy.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">How it decides.</h2><p>Prices are turned into paise first, so 8 paise and ₹0.08 count as the same.</p><div class="tablewrap"><table><thead><tr><th scope="col">What it has</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>one price, or the same price twice</td><td>quotes it, with the page it came from</td></tr><tr><td>two different prices</td><td>does not quote, and tells the team which pages disagree</td></tr><tr><td>several packages, none named</td><td>asks which one</td></tr><tr><td>two topics that fit</td><td>asks which one is meant</td></tr><tr><td>nothing</td><td>says so</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">one_answer.py: a check that runs before the model speaks.</h2><p>A language model is good at the conversation. Whether a price is safe to say is a yes or no question, so plain code decides it.</p><p>One test plants a second price in a random price list, 2,000 times. The conflict was found each time and never quoted, and all other prices were still answered.</p><p>Limits: the facts are typed lines here, so pulling them out of web pages is a separate step. It covers prices only, not policies or opening hours. It understands English keywords, not Hindi or free speech. The version on this page matches Python on 8,000 random cases.</p>
+<pre><code>&quot;&quot;&quot;An agent that quotes a price only when its sources agree.
+
+Facts are typed lines, grouped by page:
+    [Pricing page]
+    Calling, 6,000 mins package: ₹5.50/min
+No language model here: this is the check that runs before a model may say a price.
+&quot;&quot;&quot;
+import re
+
+ENDINGS = [&quot;tions&quot;, &quot;tion&quot;, &quot;ings&quot;, &quot;ing&quot;, &quot;es&quot;, &quot;s&quot;, &quot;e&quot;]
+IGNORE = {&quot;cost&quot;, &quot;price&quot;, &quot;how&quot;, &quot;much&quot;, &quot;is&quot;, &quot;the&quot;, &quot;for&quot;, &quot;of&quot;, &quot;a&quot;, &quot;an&quot;, &quot;do&quot;, &quot;you&quot;, &quot;what&quot;, &quot;per&quot;, &quot;and&quot;, &quot;with&quot;, &quot;package&quot;, &quot;mins&quot;, &quot;minutes&quot;}
+
+
+def paise(text):
+    &quot;&quot;&quot;₹5.50 -&gt; 550, 8 paise -&gt; 8, no charge -&gt; 0, anything else -&gt; None&quot;&quot;&quot;
+    t = text.strip(&quot; &quot;).lower()
+    if t in (&quot;free&quot;, &quot;no charge&quot;):
+        return 0
+    m = re.match(r&quot;^₹ ?([0-9][0-9,]*)(?:\.([0-9]{1,2}))?$&quot;, t)
+    if m:
+        return int(m[1].replace(&quot;,&quot;, &quot;&quot;)) * 100 + int(((m[2] or &quot;&quot;) + &quot;00&quot;)[:2])
+    m = re.match(r&quot;^([0-9]{1,4}) paise$&quot;, t)
+    return int(m[1]) if m else None
+
+
+def words(text):
+    out = []
+    for w in re.sub(r&quot;[^a-z]+&quot;, &quot; &quot;, text.lower()).split(&quot; &quot;):
+        if not w or w in IGNORE:
+            continue
+        for e in ENDINGS:
+            if w.endswith(e) and len(w) - len(e) &gt;= 4:
+                w = w[: -len(e)]
+                break
+        if w[:7] not in out:
+            out.append(w[:7])
+    return out
+
+
+def read(text):
+    &quot;&quot;&quot;-&gt; facts [topic, package, price in paise, unit, price as written, page], and lines it can&#x27;t read&quot;&quot;&quot;
+    facts, bad, page = [], [], &quot;&quot;
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        line = line.strip(&quot; \t&quot;)
+        if not line:
+            continue
+        head = re.match(r&quot;^\[(.+)\]$&quot;, line)
+        if head:
+            page = head[1]
+            continue
+        m = re.match(r&quot;^([^:,]+?)(?:, *([0-9][0-9,]*) mins package)? *: *([^/]+?) *(?:/ *([a-z]+))?$&quot;, line)
+        value = paise(m[3]) if m else None
+        if value is None or not words(m[1]):
+            bad.append(line)
+        else:
+            facts.append([m[1], (m[2] or &quot;&quot;).replace(&quot;,&quot;, &quot;&quot;), value, m[4] or &quot;&quot;, m[3] + (&quot;/&quot; + m[4] if m[4] else &quot;&quot;), page])
+    return facts, bad
+
+
+def key(f):
+    return &quot; &quot;.join(words(f[0])) + &quot;|&quot; + f[1] + &quot;|&quot; + (&quot;&quot; if f[2] == 0 else f[3])
+
+
+def groups(facts):
+    out = {}
+    for f in facts:
+        out.setdefault(key(f), []).append(f)
+    return list(out.values())
+
+
+def conflicts(facts):
+    return [g for g in groups(facts) if len({f[2] for f in g}) &gt; 1]
+
+
+def title(f):
+    return f[0] + (f&quot; ({int(f[1]):,} mins)&quot; if f[1] else &quot;&quot;)
+
+
+def answer(facts, question):
+    &quot;&quot;&quot;-&gt; [kind, sentence, facts used]&quot;&quot;&quot;
+    q = words(question)
+    m = re.search(r&quot;([0-9][0-9,]*)&quot;, question)
+    size = m[1].replace(&quot;,&quot;, &quot;&quot;) if m else &quot;&quot;
+    best, pick = (0, 0), []
+    for f in facts:
+        w = words(f[0])
+        hit = sum(1 for x in w if x in q)
+        score = (hit, hit * 1000 // len(w))
+        if hit and score &gt; best:
+            best, pick = score, [f]
+        elif hit and score == best:
+            pick.append(f)
+    if not pick:
+        return [&quot;none&quot;, &quot;I don&#x27;t have a price for that. I&#x27;ll ask a colleague to call you back.&quot;, []]
+    topics = list(dict.fromkeys(&quot; &quot;.join(words(f[0])) for f in pick))
+    if len(topics) &gt; 1:
+        names = list(dict.fromkeys(f[0] for f in pick))
+        return [&quot;ask&quot;, &quot;Do you mean &quot; + &quot; or &quot;.join(names) + &quot;?&quot;, pick]
+    sizes = sorted({int(f[1]) for f in pick if f[1]})
+    if size and sizes:
+        pick = [f for f in pick if f[1] == size]
+        if not pick:
+            return [&quot;none&quot;, f&quot;I don&#x27;t have a price for {int(size):,} minutes. I&#x27;ll ask a colleague to call you back.&quot;, []]
+    elif len(sizes) &gt; 1:
+        return [&quot;ask&quot;, &quot;Which package: &quot; + &quot;, &quot;.join(f&quot;{s:,}&quot; for s in sizes[:-1]) + f&quot; or {sizes[-1]:,} minutes?&quot;, pick]
+    values = list(dict.fromkeys(f[4] for f in pick))
+    if len({f[2] for f in pick}) &gt; 1:
+        return [&quot;conflict&quot;, &quot;I have two different prices for that, so I won&#x27;t guess. A colleague will confirm the right one.&quot;, pick]
+    return [&quot;price&quot;, f&quot;{title(pick[0])}: {values[0]}.&quot;, pick]
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (python3 -m unittest test_one_answer), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_one_answer</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Fix a price and ask again.</h2><p>Change 8 paise to 10 paise, and the agent starts to answer. Nothing leaves your browser.</p><div class="demo"><div id="oa"><style>#oa textarea,#oa input{width:100%;box-sizing:border-box;font:16px/1.5 var(--body);padding:12px 14px;border:1px solid #76899c;border-radius:12px;background:#fff;color:#020617;margin-top:4px}#oa textarea{min-height:330px;font:14px/1.65 var(--mono)}#oa .p{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#oa .p button{font:15px var(--body);background:#fff;color:#00658c;border:1px solid #7fbfd8;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}#oa .r{border-left:4px solid #00658c;background:#e9f6fb;padding:13px 16px;margin:14px 0}#oa h3{font-size:1.05em;margin:20px 0 4px}#oa li{margin:6px 0}</style><label>Ask the agent<input id="oaq" autocomplete="off"></label><div class="p" role="group" aria-label="Questions to try"></div><p class="r" id="oar" aria-live="polite"></p><label>The price facts it has<textarea id="oaf" spellcheck="false"></textarea></label><h3 id="oah" aria-live="polite"></h3><ul id="oac"></ul></div>
+<script>(function(){var ENDS=["tions","tion","ings","ing","es","s","e"],IGN=["cost","price","how","much","is","the","for","of","a","an","do","you","what","per","and","with","package","mins","minutes"];
+function tr(s){return s.replace(/^ +| +$/g,"")}
+function paise(t){t=tr(t).toLowerCase();if(t==="free"||t==="no charge")return 0;var m=/^₹ ?([0-9][0-9,]*)(?:\.([0-9]{1,2}))?$/.exec(t);if(m)return parseInt(m[1].replace(/,/g,""),10)*100+parseInt(((m[2]||"")+"00").slice(0,2),10);m=/^([0-9]{1,4}) paise$/.exec(t);return m?parseInt(m[1],10):null}
+function words(t){var o=[];t.toLowerCase().replace(/[^a-z]+/g," ").split(" ").forEach(function(w){if(!w||IGN.indexOf(w)>=0)return;for(var i=0;i<ENDS.length;i++){var e=ENDS[i];if(w.length-e.length>=4&&w.slice(-e.length)===e){w=w.slice(0,-e.length);break}}w=w.slice(0,7);if(o.indexOf(w)<0)o.push(w)});return o}
+function read(t){var F=[],B=[],p="";t.replace(/\r/g,"").split("\n").forEach(function(l){l=l.replace(/^[ \t]+|[ \t]+$/g,"");if(!l)return;var h=/^\[(.+)\]$/.exec(l);if(h){p=h[1];return}var m=/^([^:,]+?)(?:, *([0-9][0-9,]*) mins package)? *: *([^/]+?) *(?:\/ *([a-z]+))?$/.exec(l),v=m?paise(m[3]):null;if(v===null||!words(m[1]).length)B.push(l);else F.push([m[1],(m[2]||"").replace(/,/g,""),v,m[4]||"",m[3]+(m[4]?"/"+m[4]:""),p])});return[F,B]}
+function key(f){return words(f[0]).join(" ")+"|"+f[1]+"|"+(f[2]===0?"":f[3])}
+function groups(F){var K=[],G=[];F.forEach(function(f){var k=key(f),i=K.indexOf(k);if(i<0){K.push(k);G.push([f])}else G[i].push(f)});return G}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function vals(g){return uniq(g.map(function(f){return f[2]}))}
+function conflicts(F){return groups(F).filter(function(g){return vals(g).length>1})}
+function num(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function title(f){return f[0]+(f[1]?" ("+num(parseInt(f[1],10))+" mins)":"")}
+function answer(F,question){var q=words(question),m=/([0-9][0-9,]*)/.exec(question),size=m?m[1].replace(/,/g,""):"",b=[0,0],P=[];F.forEach(function(f){var w=words(f[0]),h=w.filter(function(x){return q.indexOf(x)>=0}).length,s=[h,Math.floor(h*1000/w.length)];if(!h)return;if(s[0]>b[0]||(s[0]===b[0]&&s[1]>b[1])){b=s;P=[f]}else if(s[0]===b[0]&&s[1]===b[1])P.push(f)});
+if(!P.length)return["none","I don't have a price for that. I'll ask a colleague to call you back.",[]];
+if(uniq(P.map(function(f){return words(f[0]).join(" ")})).length>1)return["ask","Do you mean "+uniq(P.map(function(f){return f[0]})).join(" or ")+"?",P];
+var Z=uniq(P.filter(function(f){return f[1]}).map(function(f){return parseInt(f[1],10)})).sort(function(a,b){return a-b});
+if(size&&Z.length){P=P.filter(function(f){return f[1]===size});if(!P.length)return["none","I don't have a price for "+num(parseInt(size,10))+" minutes. I'll ask a colleague to call you back.",[]]}else if(Z.length>1)return["ask","Which package: "+Z.slice(0,-1).map(num).join(", ")+" or "+num(Z[Z.length-1])+" minutes?",P];
+if(vals(P).length>1)return["conflict","I have two different prices for that, so I won't guess. A colleague will confirm the right one.",P];return["price",title(P[0])+": "+P[0][4]+".",P]}
+
+var q=function(i){return document.getElementById(i)};function run(){var r=read(q('oaf').value),F=r[0],a=answer(F,q('oaq').value),c=conflicts(F);q('oar').textContent=a[1];q('oah').textContent=c.length?'Two prices for one thing: '+c.length:'No price is in conflict';q('oac').textContent='';c.forEach(function(g){var l=document.createElement('li');l.textContent=title(g[0])+': '+g.map(function(f){return f[4]+' ('+f[5]+')'}).join(' and ');q('oac').append(l)})}["How much is transcription?","How much is call recording?","How much is calling?","Is setup free for 6,000 mins?","What does the WhatsApp integration cost?"].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){q('oaq').value=x;run()};document.querySelector('#oa .p').append(b)});q('oaf').value="[AI Calling page, features]\nTranscription: 8 paise/word\n[AI Calling page, launch offer]\nCalling, 6,000 mins package: ₹3.60/min\nTranscription: ₹0.10/word\nCall recording: ₹1.00/min\nSetup, 6,000 mins package: ₹20,000\n[Pricing page]\nCalling, 2,000 mins package: ₹6.50/min\nSetup, 2,000 mins package: ₹15,000\nCalling, 6,000 mins package: ₹5.50/min\nSetup, 6,000 mins package: No charge\nCalling, 15,000 mins package: ₹5.00/min\nWhatsApp integration: ₹2,999/month\nEmail integration: ₹999/month";q('oaq').value=["How much is transcription?","How much is call recording?","How much is calling?","Is setup free for 6,000 mins?","What does the WhatsApp integration cost?"][0];q('oaf').oninput=q('oaq').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Applications Engineer · Bengaluru, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Voice agents</h3><p>Soul Yatri Voice is an on-device speech-to-speech system for English, Hindi and Gujarati. I worked on language routing, 24 kHz streaming, interruptions and session memory.</p></div><div class="card"><h3>Speech models</h3><p>I ran three Hindi speech-adaptation experiments with LoRA, and measured them with WER, CER and synthesis time.</p></div><div class="card"><h3>Python in client work</h3><p>FastAPI, Next.js and React Native for US companies at Taiuo Tech, with checks on each AI response before the app used it.</p></div><div class="card"><h3>What I would need to learn</h3><p>LangGraph and Redis. I have finished a course on RAG and agentic workflows, but not used RAG in a client project.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software, and my B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">How do your agents handle two different answers today?</h2><p>I live in Mumbai, will move to Bengaluru and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Applications Engineer%20at%20Kiksy.ai">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Kiksy_AI_AI_Applications_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Kiksy.ai. Colours and type follow <a href="https://www.kiksy.ai/" rel="noopener nofollow">Kiksy.ai’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
