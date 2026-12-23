@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMS&#x27;s RADV rejection codes as a record check, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The diagnosis may be right. The record can still fail. The fix, and a working demo for the Forward Deployed Engineer (Intern) role at CHIRAL AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The diagnosis may be right. The record can still fail.">
+<meta property="og:description" content="The diagnosis may be right. The record can still fail. The fix, and a working demo for the Forward Deployed Engineer (Intern) role at CHIRAL AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3f8fd;--text:#112d4e;--muted:#47607d;--line:#cddceb;--primary:#0b5cad;--onPrimary:#ffffff;--accent:#0b5cad;--radius:8px;--display:'Plus Jakarta Sans';--body:'Plus Jakarta Sans';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/chiral-ai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/chiral-ai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CMS&#x27;s RADV rejection codes as a record check, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The diagnosis may be right. The record can still fail. The fix, and a working demo for the Forward Deployed Engineer (Intern) role at CHIRAL AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with CHIRAL AI. <a href="https://chiralai.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → CHIRAL AI</span><span>Forward Deployed Engineer (Intern) · Remote, India or US</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Support deployment and testing of AI workflows”<cite>— <a href="https://chiralai.ai/careers/575fbceb-eca4-4ccd-a378-7b67094cb46b" rel="noopener nofollow" target="_blank">From your Forward Deployed Engineer (Intern) post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>The diagnosis may be right. The record can still fail.</h1>
+<p class="lede">In a RADV audit, CMS first checks if a medical record is valid. Only then does anyone look at the diagnosis. This demo runs that first check: right person, complete date, signature, credential, accepted source, right year. It uses the reason codes from CMS&#x27;s payment year 2024 instructions.</p>
+<div class="btns"><a class="btn" href="#demo">Check a record</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">28 Aug 2026 · The rules are public</div><div>CMS&#x27;s payment year 2024 audit instructions list nine reasons for rejecting a record, from INV1 (wrong person) to INV20 (anything else). The demo covers eight of them.</div><a href="https://www.cms.gov/files/document/radv-py2024-audit-methods-guidance.pdf" rel="noopener nofollow" target="_blank">https://www.cms.gov/files/document/radv-py2024-audit-methods-guidance.pdf</a></li><li><div class="meta">23 Dec 2026 · RADV on your home page</div><div>You offer a free RADV validation, and one case study reports at least 90% HCC retention in a RADV simulation.</div><a href="https://chiralai.ai/" rel="noopener nofollow" target="_blank">https://chiralai.ai/</a></li><li><div class="meta">23 Dec 2026 · Shared job links lose their title</div><div>The HTML of each page only says “CHIRALAI”. A script adds the job title and preview later, so apps that don&#x27;t run scripts can&#x27;t show them.</div><a href="https://chiralai.ai/careers/575fbceb-eca4-4ccd-a378-7b67094cb46b" rel="noopener nofollow" target="_blank">https://chiralai.ai/careers/575fbceb-eca4-4ccd-a378-7b67094cb46b</a></li><li><div class="meta">23 Dec 2026 · The sitemap has the old domain</div><div>All seven addresses still point to n-21.ai and redirect. One of them, Resources, ends on “Page not found”. The 14 open jobs are not listed.</div><a href="https://chiralai.ai/sitemap.xml" rel="noopener nofollow" target="_blank">https://chiralai.ai/sitemap.xml</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A record check in your website&#x27;s style.</h2><p>This is an idea for the step before coding. All five people and records are made up. I haven&#x27;t seen your product or how you do this today.</p><div class="tablewrap"><table><thead><tr><th scope="col">The record</th><th scope="col">What the demo says</th></tr></thead><tbody><tr><td>Dorothy Hale, clinic visit</td><td>ready for a coder</td></tr><tr><td>Raymond Ortega, diabetes check</td><td>INV2: the signature is still pending</td></tr><tr><td>Walter Finch, hospital stay</td><td>INV14: admitted in 2023, discharged in 2024</td></tr><tr><td>Marian Cole, breathing check</td><td>INV3: the record says Marion Coles</td></tr><tr><td>Eugene Brandt, nurse visit at home</td><td>INV4, INV5 and INV7</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1500px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://chiralai.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What it checks.</h2><p>The codes and their meaning come from Appendix A of the CMS instructions.</p><div class="tablewrap"><table><thead><tr><th scope="col">Code</th><th scope="col">It asks</th><th scope="col">If not</th></tr></thead><tbody><tr><td>INV1</td><td>Is this the right person?</td><td>fix</td></tr><tr><td>INV2</td><td>Is the record signed?</td><td>fix</td></tr><tr><td>INV3</td><td>Is the name close, but not the same?</td><td>a person decides</td></tr><tr><td>INV4</td><td>Is there a complete date?</td><td>fix</td></tr><tr><td>INV5</td><td>Is it an accepted kind of visit?</td><td>fix</td></tr><tr><td>INV7</td><td>Does the signature show a credential or specialty?</td><td>fix</td></tr><tr><td>INV14</td><td>Was the visit, or the discharge, in 2023?</td><td>fix</td></tr><tr><td>INV17</td><td>Is it a medical record at all?</td><td>fix</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">intake.py: rules first, then a person.</h2><p>These checks have clear answers, so they don&#x27;t need a language model. That gives the same result every time, with a code that anyone can look up.</p><p>One test takes a good record, shuffles its lines and adds one fault, 3,000 times. It named the right code each time. Another test makes sure that the surname “Do” is not read as the credential DO.</p><p>Limits: it only reads typed text with clear labels, so scans and handwriting need another step first. It knows only the credentials and specialties that the instructions give as examples, not the full CMS list. It does not check the diagnosis, and it is not compliance advice. The version on this page matches Python on 8,000 random records.</p>
+<pre><code>&quot;&quot;&quot;Would CMS reject this medical record before anyone reads the diagnosis?
+
+Follows Appendix A of CMS&#x27;s &quot;Payment Year 2024 RADV Audit Methods and Instructions&quot; (28 Aug 2026).
+It reads labelled lines in a note. It does not judge whether a diagnosis is supported.
+&quot;&quot;&quot;
+import re
+
+MONTHS = &quot;january february march april may june july august september october november december&quot;.split()
+DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+BAD_SOURCE = [&quot;hospice&quot;, &quot;home health&quot;, &quot;lab only&quot;, &quot;laboratory&quot;, &quot;super-bill&quot;, &quot;superbill&quot;, &quot;phone&quot;, &quot;audio only&quot;, &quot;portal message&quot;, &quot;email&quot;]
+CREDENTIALS = [&quot;MD&quot;, &quot;DO&quot;, &quot;NP&quot;, &quot;PA&quot;, &quot;DPM&quot;]
+SPECIALTIES = [&quot;renal&quot;, &quot;cardiology&quot;, &quot;pcp&quot;, &quot;hospitalist&quot;, &quot;attending&quot;, &quot;internal medicine&quot;]
+YEAR = 2023  # data collection period for payment year 2024
+
+
+def field(note, labels):
+    &quot;&quot;&quot;The first filled-in &#x27;Label: value&#x27; line, or &#x27;&#x27;.&quot;&quot;&quot;
+    for line in note.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        m = re.match(r&quot;^[ \t]*(?:&quot; + labels + r&quot;)[ \t]*:[ \t]*([^\n]*)$&quot;, line, re.I | re.A)
+        if m and m[1].strip(&quot; \t&quot;):
+            return m[1].strip(&quot; \t&quot;)
+    return &quot;&quot;
+
+
+def words(name):
+    return sorted(w for w in re.sub(r&quot;[^a-z]+&quot;, &quot; &quot;, name.lower()).split(&quot; &quot;) if len(w) &gt; 1 and w not in (&quot;mr&quot;, &quot;mrs&quot;, &quot;ms&quot;, &quot;dr&quot;))
+
+
+def distance(a, b):
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a):
+        new = [i + 1]
+        for j, y in enumerate(b):
+            new.append(min(new[j] + 1, row[j + 1] + 1, row[j] + (x != y)))
+        row = new
+    return row[-1]
+
+
+def same_name(a, b):
+    a, b = words(a), words(b)
+    if a and a == b:
+        return &quot;same&quot;
+    for x in a:
+        for y in b:
+            if x == y or (len(x) &gt; 3 and len(y) &gt; 3 and distance(x, y) &lt;= 2):
+                return &quot;similar&quot;
+    return &quot;different&quot;
+
+
+def year_of(text):
+    &quot;&quot;&quot;The year of a complete, real date, else 0.&quot;&quot;&quot;
+    m = re.match(r&quot;^([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})(?![0-9])&quot;, text)
+    if m:
+        month, day, year = int(m[1]), int(m[2]), int(m[3])
+    else:
+        m = re.match(r&quot;^([A-Za-z]+) ([0-9]{1,2}),? ([0-9]{4})(?![0-9])&quot;, text)
+        if not m or m[1].lower() not in MONTHS:
+            return 0
+        month, day, year = MONTHS.index(m[1].lower()) + 1, int(m[2]), int(m[3])
+    if not 1 &lt;= month &lt;= 12:
+        return 0
+    leap = month == 2 and year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+    return year if 1 &lt;= day &lt;= DAYS[month - 1] + leap else 0
+
+
+def signature(note):
+    for line in note.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        m = re.match(r&quot;^[ \t]*(?:(?:electronically |digitally )?(?:signed|authenticated) by|signature)[ \t]*:?[ \t]*([^\n]*)$&quot;, line, re.I | re.A)
+        if m and re.search(r&quot;[A-Za-z]&quot;, m[1]) and not re.search(r&quot;pending|unsigned|not signed&quot;, m[1], re.I | re.A):
+            return m[1]
+    return &quot;&quot;
+
+
+def check(name, kind, note):
+    &quot;&quot;&quot;name: the person on the coversheet. kind: &#x27;outpatient&#x27; or &#x27;inpatient&#x27;.&quot;&quot;&quot;
+    notes = []
+    add = lambda code, level, text: notes.append([code, level, text])
+    patient = field(note, &quot;patient|patient name|name&quot;)
+    source = field(note, &quot;visit type|record type|source&quot;)
+    signed = signature(note)
+    dates = [field(note, &quot;admitted|admission date&quot;), field(note, &quot;discharged|discharge date&quot;)] if kind == &quot;inpatient&quot; else [field(note, &quot;date of service|visit date|dos&quot;)]
+    if not (patient or source or signed or dates[-1]):
+        add(&quot;INV17&quot;, &quot;fix&quot;, &quot;This does not look like a medical record&quot;)
+        return {&quot;answer&quot;: &quot;fix&quot;, &quot;notes&quot;: notes}
+
+    match = same_name(name, patient)
+    if match == &quot;different&quot;:
+        add(&quot;INV1&quot;, &quot;fix&quot;, &quot;The record names a different person&quot; if patient else &quot;The record has no patient name&quot;)
+    if not signed:
+        add(&quot;INV2&quot;, &quot;fix&quot;, &quot;Nobody has signed the record&quot;)
+    if match == &quot;similar&quot;:
+        add(&quot;INV3&quot;, &quot;person&quot;, &quot;The name is close but not the same, so a person must decide&quot;)
+    years = [year_of(d) for d in dates]
+    if 0 in years:
+        add(&quot;INV4&quot;, &quot;fix&quot;, &quot;The admission or discharge date is missing or incomplete&quot; if kind == &quot;inpatient&quot; else &quot;The date of service is missing or incomplete&quot;)
+    low = source.lower()
+    if any(b in low for b in BAD_SOURCE):
+        add(&quot;INV5&quot;, &quot;fix&quot;, &quot;This kind of record is not an accepted source&quot;)
+    elif not source:
+        add(&quot;INV5&quot;, &quot;person&quot;, &quot;The record does not say what kind of visit it was&quot;)
+    if signed:
+        have = re.split(r&quot;[^A-Za-z]+&quot;, signed.replace(&quot;.&quot;, &quot;&quot;))
+        text = (signed + &quot; &quot; + field(note, &quot;specialty|department&quot;)).lower()
+        if not any(c in have for c in CREDENTIALS) and not any(s in text for s in SPECIALTIES):
+            add(&quot;INV7&quot;, &quot;fix&quot;, &quot;It is signed, but shows no credential or specialty from the guidance&quot;)
+    if years[-1] and years[-1] != YEAR:
+        add(&quot;INV14&quot;, &quot;fix&quot;, f&quot;The {&#x27;discharge&#x27; if kind == &#x27;inpatient&#x27; else &#x27;visit&#x27;} was in {years[-1]}, outside 2023&quot;)
+    if kind == &quot;outpatient&quot; and any(n[0] in (&quot;INV2&quot;, &quot;INV7&quot;) for n in notes) and not any(b in low for b in BAD_SOURCE):
+        add(&quot;Next&quot;, &quot;tip&quot;, &quot;A completed CMS-generated attestation from the provider may solve the signature or credential problem&quot;)
+    levels = [n[1] for n in notes]
+    return {&quot;answer&quot;: &quot;fix&quot; if &quot;fix&quot; in levels else &quot;person&quot; if &quot;person&quot; in levels else &quot;ready&quot;, &quot;notes&quot;: notes}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_intake), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_intake</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a record and see.</h2><p>Pick one of the five, then edit it. Please don&#x27;t paste real patient information. Nothing leaves your browser.</p><div class="demo"><div id="rv"><style>#rv textarea,#rv input,#rv select{width:100%;box-sizing:border-box;font:16px/1.5 var(--body);padding:11px 13px;border:1px solid #7489a5;border-radius:8px;background:#fff;color:#112d4e;margin-top:4px}#rv textarea{min-height:300px;font:14px/1.6 var(--mono)}#rv .g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}@media(max-width:560px){#rv .g{grid-template-columns:1fr}}#rv .p{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#rv .p button{font:15px var(--body);background:#fff;color:#0b5cad;border:1px solid #8dbbe8;border-radius:8px;padding:10px 15px;min-height:44px;cursor:pointer}#rva{font:700 1.5em var(--display);margin:16px 0 4px}#rv li{margin:7px 0}</style><div class="p" role="group" aria-label="Records to try"></div><div class="g"><label>Name on the coversheet<input id="rvn" autocomplete="off"></label><label>Type of record<select id="rvk"><option value="outpatient">Doctor or outpatient visit</option><option value="inpatient">Hospital stay</option></select></label></div><label>The record<textarea id="rvt" spellcheck="false"></textarea></label><div aria-live="polite"><p id="rva"></p><ul id="rvl"></ul></div></div>
+<script>(function(){var MONTHS="january february march april may june july august september october november december".split(" "),DAYS=[31,28,31,30,31,30,31,31,30,31,30,31],BAD=["hospice","home health","lab only","laboratory","super-bill","superbill","phone","audio only","portal message","email"],CRED=["MD","DO","NP","PA","DPM"],SPEC=["renal","cardiology","pcp","hospitalist","attending","internal medicine"];
+function trim(s){return s.replace(/^[ \t]+|[ \t]+$/g,"")}
+function field(note,labels){var L=note.replace(/\r/g,"").split("\n"),r=new RegExp("^[ \\t]*(?:"+labels+")[ \\t]*:[ \\t]*([^\\n]*)$","i");for(var i=0;i<L.length;i++){var m=r.exec(L[i]);if(m&&trim(m[1]))return trim(m[1])}return""}
+function words(n){return n.toLowerCase().replace(/[^a-z]+/g," ").split(" ").filter(function(w){return w.length>1&&["mr","mrs","ms","dr"].indexOf(w)<0}).sort()}
+function distance(a,b){var row=[],i,j;for(j=0;j<=b.length;j++)row.push(j);for(i=0;i<a.length;i++){var n=[i+1];for(j=0;j<b.length;j++)n.push(Math.min(n[j]+1,row[j+1]+1,row[j]+(a[i]!==b[j]?1:0)));row=n}return row[row.length-1]}
+function sameName(a,b){a=words(a);b=words(b);if(a.length&&a.join(" ")===b.join(" "))return"same";for(var i=0;i<a.length;i++)for(var j=0;j<b.length;j++)if(a[i]===b[j]||(a[i].length>3&&b[j].length>3&&distance(a[i],b[j])<=2))return"similar";return"different"}
+function yearOf(t){var m=/^([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})(?![0-9])/.exec(t),mo,d,y;if(m){mo=+m[1];d=+m[2];y=+m[3]}else{m=/^([A-Za-z]+) ([0-9]{1,2}),? ([0-9]{4})(?![0-9])/.exec(t);if(!m||MONTHS.indexOf(m[1].toLowerCase())<0)return 0;mo=MONTHS.indexOf(m[1].toLowerCase())+1;d=+m[2];y=+m[3]}if(mo<1||mo>12)return 0;var leap=mo===2&&y%4===0&&(y%100!==0||y%400===0)?1:0;return d>=1&&d<=DAYS[mo-1]+leap?y:0}
+function signature(note){var L=note.replace(/\r/g,"").split("\n");for(var i=0;i<L.length;i++){var m=/^[ \t]*(?:(?:electronically |digitally )?(?:signed|authenticated) by|signature)[ \t]*:?[ \t]*([^\n]*)$/i.exec(L[i]);if(m&&/[A-Za-z]/.test(m[1])&&!/pending|unsigned|not signed/i.test(m[1]))return m[1]}return""}
+function check(name,kind,note){var N=[],inp=kind==="inpatient",add=function(c,l,t){N.push([c,l,t])},has=function(L,s){return L.some(function(x){return s.indexOf(x)>=0})};var p=field(note,"patient|patient name|name"),src=field(note,"visit type|record type|source"),sg=signature(note),D=inp?[field(note,"admitted|admission date"),field(note,"discharged|discharge date")]:[field(note,"date of service|visit date|dos")];
+if(!(p||src||sg||D[D.length-1])){add("INV17","fix","This does not look like a medical record");return{answer:"fix",notes:N}}
+var m=sameName(name,p);if(m==="different")add("INV1","fix",p?"The record names a different person":"The record has no patient name");if(!sg)add("INV2","fix","Nobody has signed the record");if(m==="similar")add("INV3","person","The name is close but not the same, so a person must decide");
+var Y=D.map(yearOf),y=Y[Y.length-1];if(Y.indexOf(0)>=0)add("INV4","fix",inp?"The admission or discharge date is missing or incomplete":"The date of service is missing or incomplete");
+if(has(BAD,src.toLowerCase()))add("INV5","fix","This kind of record is not an accepted source");else if(!src)add("INV5","person","The record does not say what kind of visit it was");
+if(sg){var h=sg.replace(/\./g,"").split(/[^A-Za-z]+/),t=(sg+" "+field(note,"specialty|department")).toLowerCase();if(!CRED.some(function(c){return h.indexOf(c)>=0})&&!has(SPEC,t))add("INV7","fix","It is signed, but shows no credential or specialty from the guidance")}
+if(y&&y!==2023)add("INV14","fix","The "+(inp?"discharge":"visit")+" was in "+y+", outside 2023");
+if(!inp&&!has(BAD,src.toLowerCase())&&N.some(function(n){return n[0]==="INV2"||n[0]==="INV7"}))add("Next","tip","A completed CMS-generated attestation from the provider may solve the signature or credential problem");
+var l=N.map(function(n){return n[1]});return{answer:l.indexOf("fix")>=0?"fix":l.indexOf("person")>=0?"person":"ready",notes:N}}
+
+var q=function(i){return document.getElementById(i)},C=[{"title": "Dorothy Hale, clinic visit", "name": "Dorothy Hale", "kind": "outpatient", "note": "Lakeview Internal Medicine\nPatient: HALE, DOROTHY M.\nDate of service: 03/14/2023\nVisit type: Office visit\n\nFollow-up for heart failure. Breathing better since the dose change in January.\nAssessment: Chronic systolic heart failure, stable. Continue carvedilol and furosemide.\nPlan: Repeat echo in six months.\n\nElectronically signed by Anita Rao, MD on 03/14/2023"}, {"title": "Raymond Ortega, diabetes check", "name": "Raymond Ortega", "kind": "outpatient", "note": "Mesa Family Clinic\nPatient: Raymond Ortega\nDate of service: 06/02/2023\nVisit type: Office visit\n\nType 2 diabetes with kidney disease. A1c 7.9, eGFR 48.\nAssessment: Type 2 diabetes with diabetic chronic kidney disease, stage 3a.\nPlan: Continue metformin, repeat labs in three months.\n\nSignature: pending"}, {"title": "Walter Finch, hospital stay", "name": "Walter Finch", "kind": "inpatient", "note": "St. Brendan Regional Hospital\nPatient: Walter Finch\nRecord type: Hospital inpatient, discharge summary\nAdmitted: December 28, 2023\nDischarged: January 3, 2024\n\nAdmitted with sepsis from pneumonia. Treated with IV antibiotics.\nDischarge diagnosis: Sepsis due to pneumonia, resolved.\n\nElectronically signed by Joel Stern, DO, Hospitalist"}, {"title": "Marian Cole, breathing check", "name": "Marian Cole", "kind": "outpatient", "note": "Harbor Lung Associates\nPatient: Marion Coles\nDate of service: September 19, 2023\nVisit type: Video visit, audio and video\n\nCOPD, two flare-ups this year. Uses the inhaler daily.\nAssessment: COPD, moderate.\n\nElectronically signed by Peter Lang, NP"}, {"title": "Eugene Brandt, nurse visit at home", "name": "Eugene Brandt", "kind": "outpatient", "note": "Evergreen Home Health\nPatient: Eugene Brandt\nDate of service: 10/11\nVisit type: Home health nursing visit\n\nWound on left foot cleaned and dressed. History of type 2 diabetes.\n\nSigned by Carla Dunn, RN"}];function run(){var r=check(q('rvn').value,q('rvk').value,q('rvt').value);q('rva').textContent={ready:'Ready for a coder to read',person:'A person must decide',fix:'Fix this before sending'}[r.answer];q('rvl').textContent='';r.notes.forEach(function(n){var l=document.createElement('li');l.textContent=n[0]+': '+n[2]+'.';q('rvl').append(l)})}function load(c){q('rvn').value=c.name;q('rvk').value=c.kind;q('rvt').value=c.note;run()}C.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c.title;b.onclick=function(){load(c)};document.querySelector('#rv .p').append(b)});['rvn','rvk','rvt'].forEach(function(i){q(i).oninput=run});load(C[1])})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer (Intern) · Remote, India or US</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Reading documents</h3><p>NyayaLens reads package labels with OCR, checks them against fixed rules, and keeps the image area behind each result so a person can review it.</p></div><div class="card"><h3>Python and APIs</h3><p>FastAPI, Next.js and React Native in client projects for US companies at Taiuo Tech, with checks on each AI response before the app used it.</p></div><div class="card"><h3>Health and people</h3><p>I co-founded Soul Yatri, a wellness platform. I lead its finance and operations, and built a community of psychologists there in four days.</p></div><div class="card"><h3>What I would need to learn</h3><p>US managed care, and frameworks such as LangGraph and CrewAI. I have finished a course on RAG and agentic workflows, but not used it in a client project.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software, and my B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which of these codes costs your customers the most time?</h2><p>I live in Mumbai, can work remotely full-time and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer (Intern)%20at%20CHIRAL AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_CHIRAL_AI_Forward_Deployed_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with CHIRAL AI. Colours and type follow <a href="https://chiralai.ai/" rel="noopener nofollow">CHIRAL AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
