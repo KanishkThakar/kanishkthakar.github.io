@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is the label wrong, or the scan? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The scan said 229 g of fat. The label said 2.2 g. The fix, and a working demo for the AI Engineer role at LabelBlind. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The scan said 229 g of fat. The label said 2.2 g.">
+<meta property="og:description" content="The scan said 229 g of fat. The label said 2.2 g. The fix, and a working demo for the AI Engineer role at LabelBlind. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f7f9;--text:#1b1b1f;--muted:#55555f;--line:#dadae0;--primary:#facc15;--onPrimary:#1b1b1f;--accent:#6d5600;--radius:8px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/labelblind/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/labelblind/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Is the label wrong, or the scan? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The scan said 229 g of fat. The label said 2.2 g. The fix, and a working demo for the AI Engineer role at LabelBlind. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with LabelBlind. <a href="https://www.labelblind.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → LabelBlind</span><span>AI Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Uses AI image-reading models to interpret artworks, compare them against regulations, and flag non-compliances instantly.”<cite>— <a href="https://www.labelblind.com/" rel="noopener nofollow" target="_blank">labelblind.com, read 23 Dec 2026</a></cite></blockquote>
+<h1>The scan said 229 g of fat. The label said 2.2 g.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with LabelBlind. On blurry labels, a text reader often takes the “g” for a 9 or loses the decimal point, and an honest label fails. But a nutrition panel has to add up: energy follows from the other numbers. This demo uses that to tell a bad scan from a bad label. FoLSol may already do this.</p>
+<div class="btns"><a class="btn" href="#demo">Check a scan</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Wrong fat flags fell from 79 to 1</div><div>That’s among 369 made-up labels that really were low in fat, blurred and read with Tesseract.</div><a href="https://kanishkthakar.github.io/for/labelblind/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/labelblind/</a></li><li><div class="meta">23 Dec 2026 · None of the 131 high-fat labels passed</div><div>118 were flagged and 13 went back for another photo.</div><a href="https://kanishkthakar.github.io/for/labelblind/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/labelblind/</a></li><li><div class="meta">23 Dec 2026 · 435 of 500 blurry scans had a misread number</div><div>In 404 of them, a “g” was read as a 9.</div><a href="https://kanishkthakar.github.io/for/labelblind/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/labelblind/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else was seen on the sites.</h2><p>Two small things on the public pages, read on 23 December 2026.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Address</td><td>The footer of &lt;a href=&quot;https://www.foodlabelsolutions.com/&quot;&gt;foodlabelsolutions.com&lt;/a&gt; says “Mumbai - 4000059”, which has seven digits</td><td>Indian PIN codes have six, so probably 400059</td></tr><tr><td>Awards pop-up</td><td>On a 1280-pixel screen it runs off the right edge of labelblind.com</td><td>Limit its width to the screen</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">reader.py: a verdict only when the numbers agree.</h2><p>For each number, it lists what the print could have been. Then it keeps the sets that add up, using FSSAI’s energy factors. If both answers still fit, it asks for another photo.</p><p>That happened on 96 of the 500 scans, so it trades some extra photos for fewer wrong accusations. The labels were made up and simple. Real packs have curved surfaces, more columns and rounding rules, so the 1% margin would need tuning on real ones.</p>
+<pre><code>&quot;&quot;&quot;Is the label wrong, or was the scan read wrongly?
+
+A nutrition panel has to add up: energy follows from the other numbers, with the factors in FSSAI&#x27;s Labelling and
+Display Regulations 2020, 5(3)(e): carbohydrate 4, protein 4, fat 9 and dietary fibre 2 kcal per gram.&quot;&quot;&quot;
+import re
+from itertools import product
+
+FIELDS = [&quot;energy&quot;, &quot;protein&quot;, &quot;carbohydrate&quot;, &quot;sugars&quot;, &quot;fat&quot;, &quot;saturated&quot;, &quot;fibre&quot;]
+NAMES = {&quot;energy&quot;: r&quot;energy&quot;, &quot;protein&quot;: r&quot;protein&quot;, &quot;carbohydrate&quot;: r&quot;carbohydrate&quot;, &quot;sugars&quot;: r&quot;sugar&quot;,
+         &quot;saturated&quot;: r&quot;saturated&quot;, &quot;fat&quot;: r&quot;total\s*fat&quot;, &quot;fibre&quot;: r&quot;fib(?:re|er)&quot;}
+LOW_FAT = 3   # Advertising and Claims Regulations 2018, Schedule I: at most 3 g per 100 g for solids
+
+
+def parse(text):
+    &quot;&quot;&quot;Scan text to {field: (digits, unit seen?)}. A field that can&#x27;t be read is left out.&quot;&quot;&quot;
+    out = {}
+    for line in text.splitlines():
+        for field, name in NAMES.items():
+            m = re.search(name + r&quot;[^0-9]*([0-9][0-9.,]*)\s*(g?)&quot;, line, re.I)
+            if m:
+                raw = m.group(1).replace(&quot;,&quot;, &quot;.&quot;).rstrip(&quot;.&quot;)
+                if field not in out and re.fullmatch(r&quot;\d+(\.\d+)?&quot;, raw):
+                    out[field] = (raw, bool(m.group(2)))
+                break
+    return out
+
+
+def readings(raw, unit):
+    &quot;&quot;&quot;Every number the print could have been, as {text: how many slips it takes}. Slips: a &quot;g&quot; read as 9, or a lost decimal point.&quot;&quot;&quot;
+    out = {raw: 0}
+    if not unit and len(raw) &gt; 1 and raw[-1] == &quot;9&quot;:
+        out[raw[:-1].rstrip(&quot;.&quot;)] = 0       # no unit was seen, so the 9 may well be the &quot;g&quot;
+        out[raw] = 1
+    for r, cost in list(out.items()):
+        if &quot;.&quot; not in r:
+            for i in range(1, len(r)):
+                out.setdefault(r[:i] + &quot;.&quot; + r[i:], cost + 1)
+    return out
+
+
+def fits(v):
+    total = 4 * (v[&quot;carbohydrate&quot;] - v[&quot;fibre&quot;]) + 4 * v[&quot;protein&quot;] + 9 * v[&quot;fat&quot;] + 2 * v[&quot;fibre&quot;]
+    return (abs(v[&quot;energy&quot;] - total) &lt;= max(3, total * .01) and v[&quot;sugars&quot;] &lt;= v[&quot;carbohydrate&quot;] and v[&quot;saturated&quot;] &lt;= v[&quot;fat&quot;]
+            and v[&quot;fibre&quot;] &lt;= v[&quot;carbohydrate&quot;] and v[&quot;protein&quot;] + v[&quot;carbohydrate&quot;] + v[&quot;fat&quot;] &lt;= 100)
+
+
+def judge(read):
+    &quot;&quot;&quot;Returns (verdict, values). Verdicts: &quot;pass&quot; or &quot;claim&quot; for a low-fat claim that holds or doesn&#x27;t,
+    &quot;label&quot; if the panel contradicts itself, &quot;reread&quot; if the scan can&#x27;t settle it.&quot;&quot;&quot;
+    if any(f not in read for f in FIELDS):
+        return &quot;reread&quot;, None
+    options = {f: readings(*read[f]) if f != &quot;energy&quot; else {read[f][0]: 0} for f in FIELDS}
+    best = {}
+    for combo in product(*(options[f].items() for f in FIELDS)):
+        v = {f: float(c[0]) for f, c in zip(FIELDS, combo)}
+        if fits(v):
+            side, cost = v[&quot;fat&quot;] &lt;= LOW_FAT, sum(c[1] for c in combo)
+            if side not in best or cost &lt; best[side][0]:
+                best[side] = (cost, v)
+    if len(best) == 2 and abs(best[True][0] - best[False][0]) &lt; 2:
+        return &quot;reread&quot;, None               # both answers are possible
+    if best:
+        side = min(best, key=lambda s: best[s][0])
+        return (&quot;pass&quot; if side else &quot;claim&quot;), best[side][1]
+    clean = all(read[f][1] and &quot;.&quot; in read[f][0] for f in FIELDS if f != &quot;energy&quot;)
+    return (&quot;label&quot; if clean else &quot;reread&quot;), None
+
+
+def trusting(read):
+    &quot;&quot;&quot;What a checker does if it believes the scan.&quot;&quot;&quot;
+    if &quot;fat&quot; not in read:
+        return &quot;reread&quot;
+    return &quot;pass&quot; if float(read[&quot;fat&quot;][0]) &lt;= LOW_FAT else &quot;claim&quot;
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 -m unittest -v test_reader; python3 parity.py; python3 scans.py 30000 30500
+test_a_9_is_kept_when_the_unit_was_seen ... ok
+test_a_clean_panel_that_does_not_add_up_is_the_labels_mistake ... ok
+test_a_clean_scan_passes ... ok
+test_a_missing_row_needs_another_scan ... ok
+test_an_unclear_panel_that_does_not_add_up_needs_another_scan ... ok
+test_g_read_as_9_and_a_lost_point_do_not_fail_an_honest_claim ... ok
+test_real_excess_fat_is_still_caught ... ok
+test_saturated_fat_is_not_taken_for_total_fat ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+parity: 600 of 600
+500 scans. 435 had a number misread, 404 of them because a g was read as a 9.
+Trusting the scan, fat only: {(&#x27;low fat&#x27;, &#x27;claim&#x27;): 79, (&#x27;low fat&#x27;, &#x27;pass&#x27;): 288, (&#x27;low fat&#x27;, &#x27;reread&#x27;): 2, (&#x27;not low fat&#x27;, &#x27;claim&#x27;): 130, (&#x27;not low fat&#x27;, &#x27;reread&#x27;): 1}
+Checking that it adds up:   {(&#x27;claim&#x27;, &#x27;claim&#x27;): 118, (&#x27;claim&#x27;, &#x27;reread&#x27;): 13, (&#x27;label&#x27;, &#x27;label&#x27;): 3, (&#x27;label&#x27;, &#x27;reread&#x27;): 61, (&#x27;pass&#x27;, &#x27;claim&#x27;): 1, (&#x27;pass&#x27;, &#x27;pass&#x27;): 282, (&#x27;pass&#x27;, &#x27;reread&#x27;): 22}
+Of 401 verdicts, 312 also had all seven numbers right.</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>curl -s https://www.foodlabelsolutions.com/ | grep -o &quot;Mumbai - [0-9]*&quot; | head -1</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Pick a label, or change any number the scan read.</p><div class="demo"><div id="lb"><style>#lb button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#lb iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:10px;background:#fff}#lbO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="lbA" aria-pressed="false">Section today</button> <button type="button" id="lbB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="lbO" hidden><div><p>On 23 Dec 2026, <a href="https://www.labelblind.com/">labelblind.com</a> said its Label Validator reads artworks and flags “non-compliances instantly”. The site doesn’t say how it tells a bad scan from a bad label. The product itself wasn’t tested.</p></div></div>
+<div id="lbN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="lbT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('lbO').hidden=n;q('lbN').hidden=!n;q('lbA').setAttribute('aria-pressed',!n);q('lbB').setAttribute('aria-pressed',n);q('lbT').textContent=n?"Demo: check the scan before blaming the label.":"Today: the site describes the validator."}q('lbA').addEventListener('click',function(){show(false)});q('lbB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai. I’ve been building software in Python for two years.</p><div class="cards"><div class="card"><h3>Package labels already</h3><p>NyayaLens AI and Metrology checks package labels with OCR, using PaddleOCR, Tesseract, OpenCV and FastAPI.</p></div><div class="card"><h3>Checks on AI output</h3><p>At Taiuo Tech I worked on image workflows for US clients, with photo-quality checks and response validation.</p></div><div class="card"><h3>Apps for clients</h3><p>At Taiuo Tech I built with FastAPI, React, Next.js and Expo for clients in the US.</p></div><div class="card"><h3>What I would be learning</h3><p>Your post asks for about three years with OCR in a job. I have less, and I’d be learning food rules from your team.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on ten real packs?</h2><p>I live in Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer%20at%20LabelBlind">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_LabelBlind_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with LabelBlind. Colours and type follow <a href="https://www.labelblind.com/" rel="noopener nofollow">LabelBlind’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
