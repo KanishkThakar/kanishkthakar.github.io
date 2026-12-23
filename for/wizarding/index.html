@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A shot list turned into a call sheet, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Six shots, three places, one sunset. The fix, and a working demo for the Founder&#x27;s Office Associate role at Wizarding Media. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="Six shots, three places, one sunset.">
+<meta property="og:description" content="Six shots, three places, one sunset. The fix, and a working demo for the Founder&#x27;s Office Associate role at Wizarding Media. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fbfaf7;--surface:#f1efe8;--text:#131210;--muted:#56534b;--line:#dedbd1;--primary:#131210;--onPrimary:#ffffff;--accent:#7d5800;--radius:14px;--display:'Mona Sans';--body:'Mona Sans';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/wizarding/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/wizarding/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A shot list turned into a call sheet, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Six shots, three places, one sunset. The fix, and a working demo for the Founder&#x27;s Office Associate role at Wizarding Media. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Wizarding Media. <a href="https://www.wizardingmedia.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Wizarding Media</span><span>Founder&#x27;s Office Associate · Mumbai, on site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Planning client shoots (shot list, call sheet, props, location)”<cite>— <a href="https://freehire.me/jobs/founder-s-office-associate-founder-s-shadow-wizarding-media-drmuwzb6" rel="noopener nofollow" target="_blank">From a normal week in your job post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>Six shots, three places, one sunset.</h1>
+<p class="lede">This is one job from the week you describe: a shot list goes in and a call sheet comes out. It finds the order that wraps earliest, keeps the sunset shot at sunset, and says what to drop if the day starts late.</p>
+<div class="btns"><a class="btn" href="#demo">Plan a shoot</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Founder&#x27;s Office Associate, on site in Mumbai, Monday to Friday. Scripts, shoots, outreach, decks and small automations, next to the founder.</div><a href="https://freehire.me/jobs/founder-s-office-associate-founder-s-shadow-wizarding-media-drmuwzb6" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/founder-s-office-associate-founder-s-shadow-wizarding-media-drmuwzb6</a></li><li><div class="meta">23 Dec 2026 · Two products as well</div><div>The post names Synclify, AI tools for creators, and Pulse, a company brain for software teams.</div><a href="https://synclify.ai/" rel="noopener nofollow" target="_blank">https://synclify.ai/</a></li><li><div class="meta">23 Dec 2026 · Numbers with sources</div><div>Your home page dates every first and last follower count, and says that some accounts would have grown without you. I like that it says so.</div><a href="https://www.wizardingmedia.com/" rel="noopener nofollow" target="_blank">https://www.wizardingmedia.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The same day, started late.</h2><p>The shoot is made up. I don&#x27;t know how you plan shoots today.</p><div class="tablewrap"><table><thead><tr><th scope="col">The planner knows</th><th scope="col">So it</th></tr></thead><tbody><tr><td>the cafe shot must end by 13:00</td><td>goes there first</td></tr><tr><td>three shots share the studio</td><td>does them together</td></tr><tr><td>the sunset shot must fall between 17:40 and 18:15</td><td>puts it last, at 17:40</td></tr><tr><td>the day starts at 15:00</td><td>drops what can&#x27;t fit, and names it</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1080px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.wizardingmedia.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What it doesn&#x27;t know.</h2><p>It allows 35 minutes to change places and 5 between shots. Those are my guesses, and Mumbai traffic will have its own opinion. It doesn&#x27;t plan lunch, props, or how tired the person on camera is. A person still has to look at it.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">call_sheet.py: the best order, not a good guess.</h2><p>For up to 10 shots it can check every useful order in a moment. One test compares it with the slow way, trying every possible order, on 250 random shoots.</p><p>The version on this page matches Python on 8,000 random shot lists.</p>
+<pre><code>&quot;&quot;&quot;Shot list in, call sheet out: the order that finishes the shoot earliest.
+
+Row: shot | place | minutes | not before | done by   (use - if there is no limit)
+It tries every order with a table of subsets, so the answer is the best one, not a guess.
+If everything can&#x27;t fit, it keeps as many shots as possible and names the ones to drop.
+&quot;&quot;&quot;
+import re
+
+SETUP, MOVE, RESET = 15, 35, 5         # first set-up, going to another place, next shot in the same place
+
+
+def clock(s):
+    m = re.match(&quot;^([0-9]{1,2}):([0-5][0-9])$&quot;, s)
+    return int(m[1]) * 60 + int(m[2]) if m and int(m[1]) &lt; 24 else None
+
+
+def show(t):
+    return f&quot;{t // 60:02d}:{t % 60:02d}&quot;
+
+
+def plan(text, start, end):
+    shots, unread = [], []
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        if not line.strip(&quot; \t&quot;):
+            continue
+        c = [x.strip(&quot; \t&quot;) for x in line.split(&quot;|&quot;)]
+        ok = len(c) == 5 and re.match(&quot;^[0-9]{1,3}$&quot;, c[2]) and int(c[2]) &gt; 0
+        low = (start if c[3] == &quot;-&quot; else clock(c[3])) if ok else None
+        high = (end if c[4] == &quot;-&quot; else clock(c[4])) if ok else None
+        if low is None or high is None or len(shots) == 10:
+            unread.append(c[0])
+            continue
+        shots.append({&quot;shot&quot;: c[0], &quot;place&quot;: c[1], &quot;min&quot;: int(c[2]), &quot;low&quot;: low, &quot;high&quot;: min(high, end)})
+    n, best = len(shots), {}
+    for i, s in enumerate(shots):
+        at = max(start + SETUP, s[&quot;low&quot;])
+        if at + s[&quot;min&quot;] &lt;= s[&quot;high&quot;]:
+            best[(1 &lt;&lt; i, i)] = (at + s[&quot;min&quot;], None)
+    for mask in range(1, 1 &lt;&lt; n):
+        for last in range(n):
+            if (mask, last) not in best:
+                continue
+            free = best[(mask, last)][0]
+            for i, s in enumerate(shots):
+                if mask &gt;&gt; i &amp; 1:
+                    continue
+                at = max(free + (RESET if s[&quot;place&quot;].lower() == shots[last][&quot;place&quot;].lower() else MOVE), s[&quot;low&quot;])
+                key, done = (mask | 1 &lt;&lt; i, i), at + s[&quot;min&quot;]
+                if done &lt;= s[&quot;high&quot;] and (key not in best or done &lt; best[key][0]):
+                    best[key] = (done, last)
+    if not best:
+        return {&quot;rows&quot;: [], &quot;wrap&quot;: None, &quot;drop&quot;: [s[&quot;shot&quot;] for s in shots], &quot;unread&quot;: unread, &quot;moves&quot;: 0}
+    mask, last = min(best, key=lambda k: (-bin(k[0]).count(&quot;1&quot;), best[k][0], k[0], k[1]))
+    wrap, all_in, rows = best[(mask, last)][0], mask, []
+    while last is not None:
+        done, before = best[(mask, last)]
+        s = shots[last]
+        rows.append({&quot;shot&quot;: s[&quot;shot&quot;], &quot;place&quot;: s[&quot;place&quot;], &quot;from&quot;: done - s[&quot;min&quot;], &quot;to&quot;: done, &quot;i&quot;: last})
+        mask, last = mask ^ (1 &lt;&lt; last), before
+    rows.reverse()
+    free = lambda r: shots[r[&quot;i&quot;]][&quot;low&quot;] &lt;= start and shots[r[&quot;i&quot;]][&quot;high&quot;] &gt;= end
+    a = 0
+    while a &lt; len(rows):                                                # nothing forces an order here: keep the order of the list
+        b = a + 1
+        while b &lt; len(rows) and free(rows[a]) and free(rows[b]) and rows[b][&quot;place&quot;].lower() == rows[a][&quot;place&quot;].lower():
+            b += 1
+        at = rows[a][&quot;from&quot;]
+        rows[a:b] = sorted(rows[a:b], key=lambda r: r[&quot;i&quot;])
+        for r in rows[a:b]:
+            r[&quot;from&quot;], r[&quot;to&quot;] = at, at + shots[r[&quot;i&quot;]][&quot;min&quot;]
+            at = r[&quot;to&quot;] + RESET
+        a = b
+    for r in rows:
+        del r[&quot;i&quot;]
+    return {&quot;rows&quot;: rows, &quot;wrap&quot;: wrap, &quot;drop&quot;: [s[&quot;shot&quot;] for i, s in enumerate(shots) if not all_in &gt;&gt; i &amp; 1], &quot;unread&quot;: unread,
+            &quot;moves&quot;: sum(a[&quot;place&quot;].lower() != b[&quot;place&quot;].lower() for a, b in zip(rows, rows[1:]))}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_call_sheet), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_call_sheet</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Plan your next one.</h2><p>Paste your own shots and times. It runs in your browser and nothing is sent.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:15px/1.7 var(--mono);padding:14px;border:1px solid #77736a;border-radius:12px;background:#fff;color:#131210;margin:4px 0 12px;white-space:pre;overflow:auto}#rb .r{display:flex;flex-wrap:wrap;gap:14px;align-items:end}#rb input{font:17px var(--body);width:110px;padding:10px 12px;border:1px solid #77736a;border-radius:10px;background:#fff;color:#131210;display:block;margin-top:4px}#rb .tt{font:600 1.3em var(--display);margin:18px 0 6px}#rb li{margin:8px 0;overflow-wrap:anywhere}#rb button{font:15px var(--body);background:#131210;color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer}</style><label>Shot, place, minutes, not before, done by. Use - for no limit<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div class="r"><label>Start<input id="rbs" value="10:00"></label><label>Must end by<input id="rbe" value="19:00"></label><button type="button" id="rbb">Start again</button></div><div aria-live="polite"><p class="tt" id="rbh"></p><ol id="rbl"></ol><p id="rbd"></p></div></div>
+<script>(function(){var SETUP=15,MOVE=35,RESET=5;
+function clock(s){var m=/^([0-9]{1,2}):([0-5][0-9])$/.exec(s);return m&&+m[1]<24?+m[1]*60+ +m[2]:null}
+function show(t){return("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)}
+function bits(m){var n=0;while(m){n+=m&1;m>>=1}return n}
+function plan(text,start,end){var S=[],unread=[],T=function(x){return x.replace(/^[ \t]+|[ \t]+$/g,"")};text.replace(/\r/g,"").split("\n").forEach(function(l){if(!T(l))return;var c=l.split("|").map(T),ok=c.length===5&&/^[0-9]{1,3}$/.test(c[2])&&+c[2]>0,lo=ok?(c[3]==="-"?start:clock(c[3])):null,hi=ok?(c[4]==="-"?end:clock(c[4])):null;if(lo===null||hi===null||S.length===10){unread.push(c[0]);return}S.push({shot:c[0],place:c[1],min:+c[2],low:lo,high:Math.min(hi,end)})});var n=S.length,B={},K=[],set=function(m,i,d,b){var k=m*16+i;if(!(k in B))K.push([m,i]);B[k]=[d,b]},same=function(a,b){return a.toLowerCase()===b.toLowerCase()};
+S.forEach(function(s,i){var at=Math.max(start+SETUP,s.low);if(at+s.min<=s.high)set(1<<i,i,at+s.min,null)});for(var m=1;m<1<<n;m++)for(var l=0;l<n;l++){if(!(m*16+l in B))continue;var free=B[m*16+l][0];S.forEach(function(s,i){if(m>>i&1)return;var at=Math.max(free+(same(s.place,S[l].place)?RESET:MOVE),s.low),d=at+s.min,m2=m|1<<i,k=m2*16+i;if(d<=s.high&&(!(k in B)||d<B[k][0]))set(m2,i,d,l)})}
+if(!K.length)return{rows:[],wrap:null,drop:S.map(function(s){return s.shot}),unread:unread,moves:0};var w=K.map(function(k){return[-bits(k[0]),B[k[0]*16+k[1]][0],k[0],k[1]]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]})[0],mk=w[2],la=w[3],R=[];while(la!==null){var b=B[mk*16+la],s=S[la];R.push({shot:s.shot,place:s.place,from:b[0]-s.min,to:b[0],i:la});mk^=1<<la;la=b[1]}R.reverse();var fr=function(r){return S[r.i].low<=start&&S[r.i].high>=end};for(var a=0,e;a<R.length;a=e){e=a+1;while(e<R.length&&fr(R[a])&&fr(R[e])&&same(R[e].place,R[a].place))e++;var t0=R[a].from,G=R.slice(a,e).sort(function(x,y){return x.i-y.i});G.forEach(function(r,j){r.from=t0;r.to=t0+S[r.i].min;t0=r.to+RESET;R[a+j]=r})}R.forEach(function(r){delete r.i});return{rows:R,wrap:w[1],drop:S.filter(function(s,i){return!(w[2]>>i&1)}).map(function(s){return s.shot}),unread:unread,moves:R.filter(function(r,i){return i&&!same(r.place,R[i-1].place)}).length}}
+var T="Hook to camera, look 1 | Studio | 30 | - | -\nOutfit change, look 2 | Studio | 45 | - | -\nCoffee and laptop | Cafe | 40 | - | 13:00\nWalk and talk | Carter Road | 35 | 16:30 | 18:00\nSunset close-up | Carter Road | 25 | 17:40 | 18:15\nProduct flat lay | Studio | 40 | - | -";
+var q=function(i){return document.getElementById(i)};function run(){var a=clock(q('rbs').value.trim()),b=clock(q('rbe').value.trim());q('rbl').textContent='';q('rbd').textContent='';if(a===null||b===null){q('rbh').textContent='Write times like 10:00.';return}var r=plan(q('rbt').value,a,b);q('rbh').textContent=r.wrap===null?'Nothing fits in this day.':'Wrap at '+show(r.wrap)+', with '+r.moves+(r.moves===1?' move.':' moves.');r.rows.forEach(function(x){var l=document.createElement('li'),s=document.createElement('strong');s.textContent=show(x.from)+' to '+show(x.to)+' ';l.append(s,x.shot+', '+x.place);q('rbl').append(l)});q('rbd').textContent=(r.drop.length?'Does not fit: '+r.drop.join('; ')+'. ':'')+(r.unread.length?'Could not read: '+r.unread.join('; ')+'.':'')}q('rbb').onclick=function(){q('rbt').value=T;q('rbs').value='10:00';q('rbe').value='19:00';run()};q('rbt').value=T;q('rbt').oninput=q('rbs').oninput=q('rbe').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Founder&#x27;s Office Associate · Mumbai, on site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>I&#x27;ve sat on the founder&#x27;s side</h3><p>I co-founded Soul Yatri, a wellness platform, and run its finance, operations, partnerships and business planning.</p></div><div class="card"><h3>I use AI every day</h3><p>Claude Code, Cursor and ChatGPT. I check what they write, because they are often wrong with confidence.</p></div><div class="card"><h3>I can build the small tools</h3><p>I have about 2 years in software, including projects for US clients at Taiuo Tech.</p></div><div class="card"><h3>Creators and reels</h3><p>I worked on content and growth for @astrobyashi, which grew to 4K followers, and @singhtanisha15, now at 58K. My most-viewed reel edit has about 293K views.</p></div><div class="card"><h3>I edit video</h3><p>Premiere Pro, DaVinci Resolve, After Effects and CapCut, for 2 to 3 years. I also work at Yatri Media, a UGC and video editing agency.</p></div><div class="card"><h3>What you should know</h3><p>I speak Hindi, English and Gujarati. I work at another agency today, and my B.Tech in Data Science runs until July 2028, so we should talk about hours early.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What would you hand me on day one?</h2><p>I live in Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Founder&#x27;s Office Associate%20at%20Wizarding Media">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Wizarding_Media_Founders_Office_Associate.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Wizarding Media. Colours and type follow <a href="https://www.wizardingmedia.com/" rel="noopener nofollow">Wizarding Media’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
