@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI speed measured with rework included, 5 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="33% faster to merge. Then came the fixes. The fix, and a working demo for the Strategic Implementation Associate role at Reizend. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="33% faster to merge. Then came the fixes.">
+<meta property="og:description" content="33% faster to merge. Then came the fixes. The fix, and a working demo for the Strategic Implementation Associate role at Reizend. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f4f9;--text:#0b0d12;--muted:#525a69;--line:#e0e4eb;--primary:#0b1a33;--onPrimary:#ffffff;--accent:#1f4f9c;--radius:18px;--display:'Inter Tight';--body:'Inter';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/reizend/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/reizend/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI speed measured with rework included, 5 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="33% faster to merge. Then came the fixes. The fix, and a working demo for the Strategic Implementation Associate role at Reizend. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Reizend. <a href="https://www.reizend.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Reizend</span><span>Strategic Implementation Associate · Technopark, Trivandrum</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Usage isn’t yield.”<cite>— <a href="https://www.reizend.ai/" rel="noopener nofollow" target="_blank">From your home page, seen 24 Dec 2026</a></cite></blockquote>
+<h1>33% faster to merge. Then came the fixes.</h1>
+<p class="lede">Your Evidence pillar tracks rework as well as speed. This demo does that for one small team: it compares changes of the same size, with and without AI, and adds the hours spent on fixes later.</p>
+<div class="btns"><a class="btn" href="#demo">Measure a team</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>Strategic Implementation Associate, 0 to 2 years, ₹7–14 LPA: deploy the product at client sites, run workshops and training, and bring feedback back.</div><a href="https://technopark.in/job-details/34840" rel="noopener nofollow" target="_blank">https://technopark.in/job-details/34840</a></li><li><div class="meta">24 Dec 2026 · Observe, don&#x27;t estimate</div><div>Your home page quotes a study where developers were 19% slower with AI and believed they were 20% faster. The demo shows how a team could check its own case.</div><a href="https://www.reizend.ai/" rel="noopener nofollow" target="_blank">https://www.reizend.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The same team, measured two ways.</h2><p>The team and its hours are made up. I haven&#x27;t seen how YIELD measures this.</p><div class="tablewrap"><table><thead><tr><th scope="col">Changes</th><th scope="col">Until merged</th><th scope="col">With the fixes</th></tr></thead><tbody><tr><td>Small</td><td>50% faster</td><td>50% faster</td></tr><tr><td>Medium</td><td>33% faster</td><td>no change</td></tr><tr><td>Large</td><td>only 2 with AI, so no answer yet</td><td>only 2 with AI, so no answer yet</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:900px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.reizend.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why compare by size.</h2><p>Teams often give AI the small jobs first. One average for everything would then make AI look better than it is. So a small change is compared only with other small changes.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">real_yield.py: the fixes count too.</h2><p>One test builds 500 random teams and checks that adding fixes can never make AI look better. Another compares the middle values with Python&#x27;s own on 3,000 random lists.</p><p>Limits: three changes per group is very little, and a real programme needs far more. People choose when to use AI, so this shows a difference, not its cause. Someone also has to record honestly which hours were fixes. The version on this page matches Python on 8,000 random tables.</p>
+<pre><code>&quot;&quot;&quot;Did AI make the team faster? Compare like with like, and count the fixing that came later.
+
+Row: change | size S, M or L | made with AI: yes or no | hours until merged | hours of fixes in the next two weeks
+Changes are compared only with others of the same size. Middle values are used, so one bad week doesn&#x27;t decide.
+Times are kept in minutes.
+&quot;&quot;&quot;
+import re
+
+FEW = 3
+
+
+def minutes(s):
+    m = re.match(r&quot;^([0-9]{1,3})(?:\.([0-9]))?$&quot;, s)
+    return int(m[1]) * 60 + int(m[2] or 0) * 6 if m else None
+
+
+def middle(v):
+    v = sorted(v)
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2] + 1) // 2
+
+
+def change(before, after):
+    &quot;&quot;&quot;Percent change, rounded; minus means faster.&quot;&quot;&quot;
+    top = 200 * (after - before) + before
+    return top // (2 * before)
+
+
+def measure(text):
+    rows, bad = [], []
+    for line in text.replace(&quot;\r&quot;, &quot;&quot;).split(&quot;\n&quot;):
+        if not line.strip(&quot; \t&quot;):
+            continue
+        c = [x.strip(&quot; \t&quot;) for x in line.split(&quot;|&quot;)]
+        merge, fix = (minutes(c[3]), minutes(c[4])) if len(c) == 5 else (None, None)
+        if not merge or fix is None or c[1].upper() not in (&quot;S&quot;, &quot;M&quot;, &quot;L&quot;) or c[2].lower() not in (&quot;yes&quot;, &quot;no&quot;):
+            bad.append(c[0])
+        else:
+            rows.append((c[1].upper(), c[2].lower() == &quot;yes&quot;, merge, merge + fix))
+    out = []
+    for size in &quot;SML&quot;:
+        ai, by_hand = ([r for r in rows if r[0] == size and r[1] == flag] for flag in (True, False))
+        if not ai and not by_hand:
+            continue
+        if min(len(ai), len(by_hand)) &lt; FEW:
+            out.append({&quot;size&quot;: size, &quot;looks&quot;: None, &quot;real&quot;: None, &quot;say&quot;: f&quot;Too few to compare: {len(ai)} with AI, {len(by_hand)} without&quot;})
+            continue
+        looks = change(middle([r[2] for r in by_hand]), middle([r[2] for r in ai]))
+        real = change(middle([r[3] for r in by_hand]), middle([r[3] for r in ai]))
+        say = (&quot;Faster, and it stays faster&quot; if real &lt; -5 else &quot;It looked faster, but the fixes ate the gain&quot; if looks &lt; -5 and real &lt;= 5 else
+               &quot;It looked faster, but it was slower&quot; if looks &lt; -5 else &quot;About the same&quot; if real &lt;= 5 else &quot;Slower&quot;)
+        out.append({&quot;size&quot;: size, &quot;looks&quot;: looks, &quot;real&quot;: real, &quot;say&quot;: say})
+    return {&quot;sizes&quot;: out, &quot;bad&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">5 passing (python3 -m unittest test_real_yield), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_real_yield</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try your last sprint.</h2><p>Replace the rows with your own changes. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:300px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6d7686;border-radius:12px;background:#fff;color:#0b0d12;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:15px var(--body);background:#0b1a33;color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer}#rb li{margin:10px 0;overflow-wrap:anywhere}</style><label>Change, size, made with AI, hours until merged, hours of fixes later<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><button type="button" id="rbb">Start again</button><div aria-live="polite"><ul id="rbl"></ul></div></div>
+<script>(function(){function minutes(s){var m=/^([0-9]{1,3})(?:\.([0-9]))?$/.exec(s);return m?+m[1]*60+ +(m[2]||0)*6:null}
+function middle(v){v=v.slice().sort(function(a,b){return a-b});var n=v.length,h=Math.floor(n/2);return n%2?v[h]:Math.floor((v[h-1]+v[h]+1)/2)}
+function change(b,a){return Math.floor((200*(a-b)+b)/(2*b))}
+function measure(text){var R=[],bad=[],T=function(x){return x.replace(/^[ \t]+|[ \t]+$/g,"")};text.replace(/\r/g,"").split("\n").forEach(function(l){if(!T(l))return;var c=l.split("|").map(T),k=c.length===5,m=k?minutes(c[3]):null,f=k?minutes(c[4]):null;if(!m||f===null||["S","M","L"].indexOf(c[1].toUpperCase())<0||["yes","no"].indexOf(c[2].toLowerCase())<0)bad.push(c[0]);else R.push([c[1].toUpperCase(),c[2].toLowerCase()==="yes",m,m+f])});var out=[];["S","M","L"].forEach(function(z){var p=function(y){return R.filter(function(r){return r[0]===z&&r[1]===y})},A=p(true),H=p(false),col=function(X,i){return middle(X.map(function(r){return r[i]}))};if(!A.length&&!H.length)return;if(Math.min(A.length,H.length)<3){out.push({size:z,looks:null,real:null,say:"Too few to compare: "+A.length+" with AI, "+H.length+" without"});return}var l=change(col(H,2),col(A,2)),r=change(col(H,3),col(A,3));out.push({size:z,looks:l,real:r,say:r<-5?"Faster, and it stays faster":l<-5&&r<=5?"It looked faster, but the fixes ate the gain":l<-5?"It looked faster, but it was slower":r<=5?"About the same":"Slower"})});return{sizes:out,bad:bad}}
+var T="Rename a field | S | no | 3 | 0\nFix a date bug | S | no | 4 | 0.5\nAdd a log line | S | no | 2.5 | 0\nUpdate a label | S | yes | 1 | 0\nNew unit tests | S | yes | 1.5 | 0\nSmall refactor | S | yes | 2 | 0.5\nExport to CSV | M | no | 9 | 1\nSearch filter | M | no | 10 | 1.5\nEmail template | M | no | 8 | 0.5\nUpload form | M | yes | 6 | 4\nAudit page | M | yes | 7 | 3\nBulk edit | M | yes | 5.5 | 5\nNew billing rules | L | no | 30 | 4\nRole permissions | L | no | 26 | 3\nData migration | L | no | 28 | 6\nReport engine | L | yes | 20 | 22\nSync service | L | yes | 24 | 14",Z={S:"Small changes",M:"Medium changes",L:"Large changes"},P=function(n){return n===0?"no change":Math.abs(n)+"% "+(n<0?"faster":"slower")};
+var q=function(i){return document.getElementById(i)};function run(){var r=measure(q('rbt').value);q('rbl').textContent='';r.sizes.forEach(function(s){var l=document.createElement('li'),b=document.createElement('strong');b.textContent=Z[s.size]+': ';l.append(b,s.looks===null?s.say+'.':P(s.looks)+' until merged, '+P(s.real)+' with the fixes. '+s.say+'.');q('rbl').append(l)});if(r.bad.length){var l=document.createElement('li');l.textContent='Could not read: '+r.bad.join(', ')+'.';q('rbl').append(l)}}q('rbb').onclick=function(){q('rbt').value=T;run()};q('rbt').value=T;q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Strategic Implementation Associate · Technopark, Trivandrum</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>I work with AI coding tools daily</h3><p>Claude Code, Cursor and GitHub Copilot. I write tests for what they produce.</p></div><div class="card"><h3>I&#x27;ve run operations</h3><p>I was Head of Operations at Go Shoonya in Mumbai for almost three years. Today I run finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>Client projects</h3><p>At Taiuo Tech I work on AI products for US clients, with FastAPI, Next.js and response validation.</p></div><div class="card"><h3>What you should know</h3><p>I have a diploma in engineering from 2025. My B.Tech in Data Science runs until July 2028, so I don&#x27;t have the Bachelor&#x27;s degree yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What does your team count as a fix?</h2><p>I can move to Trivandrum, travel to clients and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Strategic Implementation Associate%20at%20Reizend">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Reizend_Strategic_Implementation_Associate.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Reizend. Colours and type follow <a href="https://www.reizend.ai/" rel="noopener nofollow">Reizend’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
