@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An eCommerce lesson in 10 seconds, 10 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Double one step. Any step. Watch the orders. The fix, and a working demo for the Video Editor role at Altera Institute. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Double one step. Any step. Watch the orders.">
+<meta property="og:description" content="Double one step. Any step. Watch the orders. The fix, and a working demo for the Video Editor role at Altera Institute. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fff8ee;--text:#0b0a2e;--muted:#5a5a60;--line:#f0dcc0;--primary:#a35a00;--onPrimary:#ffffff;--accent:#ff9500;--radius:8px;--display:'Outfit';--body:'Outfit';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/altera-institute/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/altera-institute/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An eCommerce lesson in 10 seconds, 10 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Double one step. Any step. Watch the orders. The fix, and a working demo for the Video Editor role at Altera Institute. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Altera Institute. <a href="https://alterainstitute.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Altera Institute</span><span>Video Editor · Gurugram, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“learning modules and social media content”<cite>— <a href="https://www.linkedin.com/jobs/view/4505616930/" rel="noopener nofollow" target="_blank">Altera Institute, Video Editor post, read 23 Dec 2026</a></cite></blockquote>
+<h1>Double one step. Any step. Watch the orders.</h1>
+<p class="lede">You teach eCommerce and growth, and this role makes the learning videos. So here is one lesson with one idea in it. This is a demo made for this application with AI coding tools. A thousand dots walk into a shop, and what happens next is not obvious.</p>
+<div class="btns"><a class="btn" href="#demo">Try the lesson</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri</td><td>Editor</td></tr><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · Your job post</div><div>The work runs from &quot;learning modules and social media content to brand films and event coverage&quot;. This clip is meant to work as both of the first two.</div><a href="https://www.linkedin.com/jobs/view/4505616930/" rel="noopener nofollow" target="_blank">https://www.linkedin.com/jobs/view/4505616930/</a></li><li><div class="meta">23 Dec 2026 · Your website</div><div>You prepare students for &quot;digital and AI first roles&quot;, with eCommerce and growth among them. A shop funnel is one of the first things such a student meets.</div><a href="https://alterainstitute.com/" rel="noopener nofollow" target="_blank">https://alterainstitute.com/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The surprise is what makes it stick.</h2><p>Which step should a shop double: more product views, or a better checkout? A class could argue about that for an hour. The answer is that it makes no difference to the total. Every step doubles the orders. Seeing 20 become 40 three times in a row is hard to forget.</p><p>Then comes the useful part. Checkout is already at 50%, so doubling it means a perfect 100%. The cart step is at 10%, so it has room. That is where the work should start.</p><div class="tablewrap"><table><thead><tr><th scope="col">Double this step</th><th scope="col">It goes from</th><th scope="col">Orders</th></tr></thead><tbody><tr><td>Open a product</td><td>40% to 80%</td><td>20 to 40</td></tr><tr><td>Add to cart</td><td>10% to 20%</td><td>20 to 40</td></tr><tr><td>Finish checkout</td><td>50% to 100%</td><td>20 to 40</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">funnel.js: counts(), room() and arrived().</h2><p>One dot is one person, and every dot is the same size, so the columns can be compared by eye. counts() works out who is left after each step, and room() shows how far a step could still grow.</p><p>The rates are made up for the lesson and do not come from a real shop. A real module would use a case from one of your mentors, with a voice, a pause for the guess, and captions.</p>
+<pre><code>&#x27;use strict&#x27;;
+// A one-idea lesson. One dot is one person, from the first visit to the order.
+const LENGTH = 10;
+const BEATS = { visit: 0.2, view: 1.7, cart: 3.3, order: 4.9, line: 6.6 };
+const VISITORS = 1000;
+const STEPS = [
+  { id: &#x27;view&#x27;, name: &#x27;Open a product&#x27;, rate: 0.4 },
+  { id: &#x27;cart&#x27;, name: &#x27;Add to cart&#x27;, rate: 0.1 },
+  { id: &#x27;order&#x27;, name: &#x27;Finish checkout&#x27;, rate: 0.5 },
+];
+const COLUMNS = [&#x27;Visitors&#x27;, &#x27;Product page&#x27;, &#x27;Cart&#x27;, &#x27;Orders&#x27;];
+const rates = fix =&gt; STEPS.map(s =&gt; Math.min(1, s.id === fix ? s.rate * 2 : s.rate));
+function counts(fix) { return rates(fix).reduce((a, r) =&gt; a.concat(Math.round(a[a.length - 1] * r)), [VISITORS]); }
+const orders = fix =&gt; counts(fix)[3];
+// How far a step can still grow before it reaches 100%.
+const room = fix =&gt; { const s = STEPS.find(x =&gt; x.id === fix); return s ? 1 / s.rate : 0; };
+const PER_ROW = 25, GAP = 9;
+const spot = i =&gt; ({ x: (i % PER_ROW) * GAP, y: -Math.floor(i / PER_ROW) * GAP });
+const startOf = k =&gt; [BEATS.visit, BEATS.view, BEATS.cart, BEATS.order][k];
+// How many people have arrived in column k by now.
+function arrived(k, fix, t) { const n = counts(fix)[k], p = (t - startOf(k) - (k ? 0.5 : 0)) / 0.8; return Math.round(n * Math.min(1, Math.max(0, p))); }
+module.exports = { LENGTH, BEATS, VISITORS, STEPS, COLUMNS, rates, counts, orders, room, PER_ROW, GAP, spot, startOf, arrived };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">10 passing (node --test funnel.test.js), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test funnel.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Which step would you double?</h2><p>Guess first. Then press each one.</p><div class="demo"><div><p id="ab"></p><p id="ao" aria-live="polite"></p><p><button type="button" id="ap">Play</button></p><svg id="as" viewBox="0 0 1280 720" role="img" aria-label="Preview of the funnel lesson" style="width:100%;max-width:820px;display:block;border-radius:14px;background:#06053a"></svg><p><label>Moment <input id="am" type="range" min="0" max="1000" value="850" style="width:100%;max-width:820px"></label></p></div>
+<script>
+(function(){
+const LENGTH = 10;
+const BEATS = { visit: 0.2, view: 1.7, cart: 3.3, order: 4.9, line: 6.6 };
+const VISITORS = 1000;
+const STEPS = [
+  { id: 'view', name: 'Open a product', rate: 0.4 },
+  { id: 'cart', name: 'Add to cart', rate: 0.1 },
+  { id: 'order', name: 'Finish checkout', rate: 0.5 },
+];
+const COLUMNS = ['Visitors', 'Product page', 'Cart', 'Orders'];
+const rates = fix => STEPS.map(s => Math.min(1, s.id === fix ? s.rate * 2 : s.rate));
+function counts(fix) { return rates(fix).reduce((a, r) => a.concat(Math.round(a[a.length - 1] * r)), [VISITORS]); }
+const orders = fix => counts(fix)[3];
+const room = fix => { const s = STEPS.find(x => x.id === fix); return s ? 1 / s.rate : 0; };
+const PER_ROW = 25, GAP = 9;
+const spot = i => ({ x: (i % PER_ROW) * GAP, y: -Math.floor(i / PER_ROW) * GAP });
+const startOf = k => [BEATS.visit, BEATS.view, BEATS.cart, BEATS.order][k];
+function arrived(k, fix, t) { const n = counts(fix)[k], p = (t - startOf(k) - (k ? 0.5 : 0)) / 0.8; return Math.round(n * Math.min(1, Math.max(0, p))); }
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let fix=null,t=8.5,on=false,t0=0,raf=0,first=true;const cl=x=>Math.min(1,Math.max(0,x)),ez=x=>1-Math.pow(1-cl(x),3),F='font-family="Outfit,sans-serif"',X=[60,365,670,975],BY=560;
+g("ab").innerHTML=[[null,"As it is"],["view","Double product views"],["cart","Double add to cart"],["order","Double checkout"]].map(b=>'<button type="button" data-f="'+(b[0]||"")+'" style="margin:0 8px 8px 0">'+b[1]+"</button>").join("");
+const tx=(x,y,s,z,w,f,a,o)=>'<text x="'+x+'" y="'+y+'" '+F+' font-size="'+z+'" font-weight="'+w+'" text-anchor="'+(a||"start")+'" fill="'+f+'" opacity="'+(o===undefined?1:o).toFixed(2)+'">'+s+"</text>",pct=r=>Math.round(r*100)+"%";
+const dots=(k,a,b,c,o)=>{let d="";for(let i=a;i<b;i++){const p=spot(i);d+="M"+(X[k]+p.x+4)+" "+(BY+p.y-4)+"h0"}return d?'<path d="'+d+'" stroke="'+c+'" stroke-width="6.6" stroke-linecap="round" opacity="'+o+'"/>':""};
+function draw(){const C=counts(fix),R=rates(fix);let s='<rect width="1280" height="720" fill="#06053a"/><circle cx="1180" cy="60" r="260" fill="#ff9500" opacity=".07"/>';
+for(let k=0;k<4;k++){const n=arrived(k,fix,t),next=k<3?C[k+1]:0,gone=k<3?ez((t-startOf(k+1))/.5):0;s+='<path d="M'+(X[k]-6)+" "+(BY+6)+" h"+(PER_ROW*GAP+10)+'" stroke="#fff" stroke-width="2" opacity=".25"/>';const go=Math.min(n,k<3?next:n);s+=dots(k,0,go,k===3?"#ffd166":"#ff9500",1)+dots(k,go,n,"#ffffff",k<3?(1-gone*.78).toFixed(2):1);const o=ez((t-startOf(k)-(k?.5:0))/.3);s+=tx(X[k]+112,BY+48,COLUMNS[k],24,500,"#c9c8ee","middle",ez(t/.4))+tx(X[k]+112,BY+100,n.toLocaleString("en-IN"),k===3?56:44,700,k===3?"#ffd166":"#fff","middle",o)}
+for(let k=1;k<4;k++){const q=(t-startOf(k))/1.3,st=STEPS[k-1],hot=st.id===fix,cx=X[k]-40;if(q>0&&q<1){const n=C[k],m=Math.min(n,90);for(let j=0;j<m;j++){const i=Math.floor(j*n/m),u=cl((t-startOf(k)-(j/m)*.7)/.5);if(u<=0||u>=1)continue;const p=spot(i),x0=X[k-1]+p.x+4,x1=X[k]+p.x+4,y=BY+p.y-4;s+='<circle cx="'+(x0+(x1-x0)*u).toFixed(1)+'" cy="'+(y-Math.sin(Math.PI*u)*90).toFixed(1)+'" r="4" fill="#ffb84d"/>'}}
+const o=ez((t-startOf(k)+.3)/.4);s+='<g opacity="'+o.toFixed(2)+'"><rect x="'+(cx-46)+'" y="112" width="92" height="50" rx="25" fill="'+(hot?"#ff9500":"#1b1a5e")+'" stroke="'+(hot?"#fff":"#4a49a0")+'" stroke-width="2.5"/>'+tx(cx,146,pct(R[k-1]),27,700,hot?"#06053a":"#fff","middle")+tx(cx,96,hot?"was "+pct(st.rate):st.name,18,500,hot?"#ffd166":"#c9c8ee","middle")+"</g>"}
+const e=ez((t-BEATS.line)/.5),r=orders(fix),base=orders(null);if(e>0)s+='<g opacity="'+e.toFixed(2)+'" transform="translate(0 '+((1-e)*26).toFixed(1)+')">'+(fix?'<rect x="640" y="200" width="580" height="196" rx="20" fill="#ff9500"/>'+tx(930,268,base+" orders became "+r+".",44,700,"#06053a","middle")+tx(930,318,fix==="order"?"But it needs a perfect 100%.":fix==="cart"?"And 20% is still a modest goal.":"But 80% is already very high.",30,500,"#06053a","middle")+tx(930,366,fix==="cart"?"Start here.":"Is that realistic?",32,700,"#06053a","middle"):'<rect x="640" y="200" width="580" height="196" rx="20" fill="#1b1a5e" stroke="#4a49a0" stroke-width="2.5"/>'+tx(930,284,"You can double one step.",42,700,"#fff","middle")+tx(930,340,"Which one gives the most orders?",32,500,"#ffd166","middle"))+"</g>";
+g("as").innerHTML=s;g("ap").textContent=on?"Pause":"Play";if(on)g("am").value=t/LENGTH*1000}
+function say(){const r=orders(fix),st=STEPS.find(x=>x.id===fix);g("ao").innerHTML=fix?ok(st.name+": "+pct(st.rate)+" to "+pct(rates(fix)[STEPS.indexOf(st)])+". Orders: 20 to "+r+".")+" "+(fix==="cart"?"This step has the most room to grow.":"The same total as the other steps."):"1,000 visitors become 20 orders. Which step would you double?";document.querySelectorAll("[data-f]").forEach(b=>{const x=(b.dataset.f||null)===fix;b.setAttribute("aria-pressed",x);b.style.outline=x?"3px solid #0b0a2e":"none"})}
+function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=LENGTH){t=LENGTH;on=false}draw();if(on)raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=x=>{stop();on=true;first=false;t=x;t0=performance.now()-x*1000;raf=requestAnimationFrame(step)};
+g("ab").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;fix=b.dataset.f||null;say();go(0);draw()});g("am").addEventListener("input",()=>{stop();t=+g("am").value/1000*LENGTH;draw()});g("ap").addEventListener("click",()=>{if(on)stop();else go(first||t>=LENGTH-.05?0:t);draw()});say();draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor · Gurugram, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Two years, plainly</h3><p>I have 2 years of experience, covering both video editing and motion graphics.</p></div><div class="card"><h3>The tools in your post</h3><p>I work in Premiere Pro and After Effects, and I use Photoshop and Illustrator.</p></div><div class="card"><h3>Many versions per ad</h3><p>I work at Yatri Media, a UGC and video editing agency where each ad gets 20 to 50 versions to test hooks and keep the winners.</p></div><div class="card"><h3>Gurugram works</h3><p>I live in Mumbai. I can move to Gurugram and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one lesson to animate.</h2><p>Full-time, on-site in Gurugram.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor%20at%20Altera Institute">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Altera_Institute_Video_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Altera Institute. Colours and type follow <a href="https://alterainstitute.com/" rel="noopener nofollow">Altera Institute’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
