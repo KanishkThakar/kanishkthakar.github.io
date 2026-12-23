@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>You typed Pune. It shows Patna: a concept for Infocusp</title><meta name="description" content="Type a city and watch an old answer push out the right one.">
+<meta property="og:title" content="You typed Pune. It shows Patna: a concept for Infocusp"><meta property="og:description" content="Type a city and watch an old answer push out the right one."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f7f7f8;color:#1a1a1a;font-family:Poppins,Inter,system-ui,-apple-system,sans-serif}.note{background:#1a1a1a;color:#fff}h1{font-weight:700;letter-spacing:-.03em}h1+p{color:#5c5c60}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #1a1a1a;border-radius:12px;background:#fff;color:#1a1a1a}
+label{display:block;font-weight:600;margin:0 0 18px}label input{display:block;width:100%;max-width:420px;font:inherit;font-weight:400;font-size:21px;padding:12px 16px;margin:6px 0 0;border:1px solid #6d6d73;border-radius:12px;background:#fff;color:#1a1a1a}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:700px){.g{grid-template-columns:1fr}}.g section{min-width:0;background:#fff;border-radius:16px;padding:18px 20px;min-height:176px;box-shadow:inset 0 0 0 1px #dedee3}.g h2{margin:0;font-size:16px;font-weight:600;color:#5c5c60}.r{margin:2px 0 10px;font-size:22px;font-weight:700}.r.bad{color:#b3261e}.r.ok{color:#17663a}ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}li{border:1px solid #dedee3;border-radius:99px;padding:6px 15px}ul.old li{color:#6d6d73}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://www.infocusp.com/">Infocusp</a>. The slow server is made up and runs in this page.</header>
+<main><h1>You typed Pune. It shows Patna.</h1><p>Every letter you type asks the server a question. Short words match more cities, so their answers take longer and can arrive last.</p>
+<div class="b" id="e"></div><label for="i">Search for a city<input id="i" type="search" autocomplete="off" spellcheck="false" maxlength="20"></label>
+<div class="g"><section><h2>Show every answer as it arrives</h2><p class="r" id="ar"></p><ul id="al"></ul></section><section><h2>Show only the latest answer</h2><p class="r" id="br"></p><ul id="bl"></ul></section></div><p id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p></main>
+<script>(function(){
+
+class LiveSearch    {
+  view          = { typed: '', shown: [], waiting: false, failed: false };
+          turn = 0;
+          stop                         = null;
+          look                                                     ;
+          changed                         ;
+  constructor(look                                                     , changed                          = () => {}) { this.look = look; this.changed = changed; }
+  async type(text        )                {
+    const typed = text.trim(), mine = ++this.turn;
+    this.stop?.abort();                                           
+    if (!typed) { this.set({ typed, shown: [], waiting: false, failed: false }); return; }
+    this.stop = new AbortController();
+    this.set({ typed, shown: this.view.shown, waiting: true, failed: false });  
+    try {
+      const shown = await this.look(typed, this.stop.signal);
+      if (mine === this.turn) this.set({ typed, shown, waiting: false, failed: false });
+    } catch {
+      if (mine === this.turn) this.set({ typed, shown: [], waiting: false, failed: true });
+    }
+  }
+          set(v         )       { this.view = v; this.changed(v); }
+}
+class SimpleSearch    {
+  view          = { typed: '', shown: [], waiting: false, failed: false };
+          look                                ;         changed                         ;
+  constructor(look                                , changed                          = () => {}) { this.look = look; this.changed = changed; }
+  async type(text        )                {
+    const typed = text.trim(); this.view = { ...this.view, typed };
+    const shown = typed ? await this.look(typed) : [];
+    this.view = { ...this.view, shown }; this.changed(this.view);
+  }
+}
+const CITIES = 'Agra,Ahmedabad,Aurangabad,Bengaluru,Bhopal,Bhubaneswar,Chandigarh,Chennai,Coimbatore,Dehradun,Delhi,Guwahati,Hyderabad,Indore,Jaipur,Kanpur,Kochi,Kolkata,Lucknow,Ludhiana,Madurai,Mangaluru,Mumbai,Mysuru,Nagpur,Nashik,Panaji,Panipat,Patiala,Patna,Prayagraj,Puducherry,Pune,Puri,Raipur,Rajkot,Ranchi,Surat,Thane,Udaipur,Vadodara,Varanasi'.split(',');
+const match = (text        )           => CITIES.filter(c => c.toLowerCase().startsWith(text.toLowerCase()));
+
+var q=function(i){return document.getElementById(i)},open={a:0,b:0},timers=[];
+function ask(k,text){open[k]++;return new Promise(function(r){setTimeout(function(){open[k]--;r(match(text))},150+110*match(text).length)})}
+function draw(k,view){var l=q(k+'l'),want=match(q('i').value.trim()),typed=q('i').value.trim(),r=q(k+'r'),same=view.shown.join()===(typed?want:[]).join();l.textContent='';view.shown.forEach(function(c){var li=document.createElement('li');li.textContent=c;l.appendChild(li)});l.className=view.waiting?'old':'';
+var busy=k==='a'?open.a>0:view.waiting;r.className='r';if(!typed){r.textContent=view.shown.length?'':'Waiting for you';return}if(busy){r.textContent='Searching…';return}r.textContent=same?(want.length?'Right list':'No city found'):'Wrong list';r.className='r '+(same?'ok':'bad');if(k==='b')q('live').textContent=view.shown.length+' found for '+typed}
+var A=new SimpleSearch(function(t){return ask('a',t)},function(v){draw('a',v)}),Z=new LiveSearch(function(t){return ask('b',t)},function(v){draw('b',v)});
+function typed(){var v=q('i').value;A.type(v);Z.type(v);draw('a',A.view)}
+q('i').addEventListener('input',typed);
+function auto(word){timers.forEach(clearTimeout);timers=[];q('i').value='';typed();word.split('').forEach(function(_,n){timers.push(setTimeout(function(){q('i').value=word.slice(0,n+1);typed()},700+130*n))})}
+['Pune','Raipur','Mumbai'].forEach(function(w){var b=document.createElement('button');b.type='button';b.textContent='Type “'+w+'” for me';b.addEventListener('click',function(){auto(w)});q('e').appendChild(b)});auto('Pune')})();</script></body></html>
