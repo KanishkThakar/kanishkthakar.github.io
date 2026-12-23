@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>One price, two halves: a concept for Rapida</title><meta name="description" content="Type what a voice agent wants to say, and see the pieces its voice is given.">
+<meta property="og:title" content="One price, two halves: a concept for Rapida"><meta property="og:description" content="Type what a voice agent wants to say, and see the pieces its voice is given."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fcfcfc;color:#171717;font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#171717;color:#fff}h1{font-weight:600;letter-spacing:-.035em}h1+p{color:#5c5c5c}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #171717;border-radius:10px;background:#fff;color:#171717}button[aria-pressed=true]{background:#1257e6;border-color:#1257e6;color:#fff}
+label.i{display:block;font-weight:600}label.i input{display:block;width:100%;font:inherit;font-weight:400;font-size:20px;padding:13px 15px;margin:6px 0 14px;border:1px solid #6b6b6b;border-radius:10px;background:#fff;color:#171717}label.c{display:flex;gap:11px;align-items:center;margin:0 0 20px;min-height:44px}label.c input{width:22px;height:22px;accent-color:#1257e6;flex:none}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.g{grid-template-columns:1fr}}.g section{min-width:0;border:1px solid #d4d4d4;border-radius:18px;padding:18px 20px;background:#fff}.g section.n{border-color:#1257e6}.g h2{margin:0 0 12px;font-size:17px;font-weight:600}.g ol{list-style:none;margin:0;padding:0;display:grid;gap:9px;justify-items:start}.g li{background:#ececec;border-radius:16px 16px 16px 4px;padding:10px 15px;font-size:20px;line-height:1.35;overflow-wrap:anywhere;max-width:100%}.n li{background:#1257e6;color:#fff}.g p{margin:12px 0 0;color:#4d4d4d}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with <a href="https://rapida.ai/">Rapida</a>. “Today” copies what <a href="https://github.com/rapidaai/voice-ai/blob/52c65bf9faf9aa1cd7e08b5aebe718ee8190001b/api/assistant-api/internal/processor/output/aggregator/text_aggregator.go">their open-source code</a> does. No calls are made.</header>
+<main><h1>One price, two halves</h1><p>A voice agent’s reply arrives bit by bit and is cut into sentences for the voice. The dot in a price isn’t the end of a sentence.</p>
+<div class="b" role="group" aria-label="Examples" id="e"></div>
+<label class="i" for="i">The agent wants to say<input id="i" autocomplete="off" spellcheck="false" maxlength="140"></label>
+<label class="c"><input type="checkbox" id="k" checked>Use the pronunciation rules for prices and times</label>
+<div class="g" aria-live="polite"><section><h2>Today, the voice is given</h2><ol id="a"></ol><p id="p"></p></section><section class="n"><h2>With the fix</h2><ol id="z"></ol><p id="r"></p></section></div></main>
+<script>(function(){
+
+const MARKS = '.!?|;:…。．।۔';
+const digit = (c        ) => /\p{Nd}/u.test(c), letter = (c        ) => /\p{L}/u.test(c), small = (c        ) => /\p{Ll}/u.test(c);
+function ends(text        , i        )          {
+  if (text[i] !== '.' && text[i] !== ':') return true;
+  const before = text[i - 1] ?? '', after = text[i + 1];
+  if (after === undefined) return !digit(before);
+  if (digit(before) && digit(after)) return false;
+  return !(text[i] === '.' && letter(before) && small(after));
+}
+function cut(tokens          , today = false)           {
+  const out           = []; let held = '';
+  for (const token of tokens) {
+    held += token;
+    let last = -1;
+    for (let i = 0; i < held.length; i++) if (MARKS.includes(held[i]) && (today || ends(held, i))) last = i;
+    if (last >= 0) { out.push(held.slice(0, last + 1)); held = held.slice(last + 1); }
+  }
+  if (held) out.push(held);
+  return out;
+}
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+function inWords(n        )         {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+  const [size, name] = n < 1000 ? [100, ' hundred'] : n < 1e6 ? [1000, ' thousand'] : [1e6, ' million'], rest = n % size;
+  return inWords(Math.floor(n / size)) + name + (rest ? ' ' + inWords(rest) : '');
+}
+function pronounce(piece        )         {
+  return piece
+    .replace(/\$([0-9,]+)\.(\d{2})/g, (_, a, b) => `${inWords(Number(a.replaceAll(',', '')))} dollars and ${inWords(Number(b))} cents`)
+    .replace(/(\d{1,2}):(\d{2})/g, (m, h, min) => h > 23 || min > 59 ? m : `${h % 12 || 12}:${min} ${h < 12 ? 'AM' : 'PM'}`);
+}
+const speak = (tokens          , rules         , today = false) => cut(tokens, today).map(p => rules ? pronounce(p) : p);
+
+var X=[['A price','The plan costs $1,299.50 a year. Shall I set it up?'],['A time','Your appointment is at 10:30 tomorrow.'],['A distance','The clinic is 3.5 kilometres away.'],['A website','Please visit rapida.ai to sign up.'],['Plain words','Thank you for calling. How can I help?']],q=function(i){return document.getElementById(i)},B=[];
+function tokens(s){return s.match(/\.\p{Ll}{2,}|\s*[\p{L}\p{M}]+|\s*\p{N}{1,3}|\s*[^\s\p{L}\p{N}]|\s+/gu)||[]}
+function show(id,l){var o=q(id);o.textContent='';l.forEach(function(x){if(!x.trim())return;var e=document.createElement('li');e.textContent=x.trim();o.appendChild(e)})}
+function go(){var s=q('i').value,t=tokens(s),k=q('k').checked,a=speak(t,k,true),z=speak(t,k),raw=cut(t,true).length,fix=cut(t).length,bad=raw>fix;show('a',a);show('z',z);
+q('p').textContent=!s.trim()?'':bad?(k&&/\$\d|\d:\d/.test(s)?'The price and time rules never see the whole number, so they can’t help.':'Some voice services join pieces again, so a caller may not notice this one.'):'Nothing is cut in the wrong place.';
+q('r').textContent=!s.trim()?'':bad?'It waits for the next bit of text before deciding.':'The same pieces, at the same moment.';if(/\d[.:]\s*$/.test(s)&&!bad)q('r').textContent='The last piece waits until the reply ends.';
+B.forEach(function(b,n){b.setAttribute('aria-pressed',String(s===X[n][1]))})}
+X.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.addEventListener('click',function(){q('i').value=x[1];go()});q('e').appendChild(b);B.push(b)});q('i').addEventListener('input',go);q('k').addEventListener('change',go);B[0].click()})();</script></body></html>
