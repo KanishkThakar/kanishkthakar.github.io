@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>A reply that survives the tunnel: a concept for Rumik AI</title><meta name="description" content="Cut the signal while a reply is arriving. See it carry on from the same word.">
+<meta property="og:title" content="A reply that survives the tunnel: a concept for Rumik AI"><meta property="og:description" content="Cut the signal while a reply is arriving. See it carry on from the same word."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f4f2ee;color:#17151a;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#17151a;color:#f4f2ee}h1{font-weight:650;letter-spacing:-.025em}h1+p{color:#55505c}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #17151a;border-radius:999px;background:#fff;color:#17151a}#net{background:#17151a;color:#fff}#net[aria-pressed=true]{background:#a4320f;border-color:#a4320f}
+.p{background:#fff;border:1px solid #d8d3ca;border-radius:26px;padding:0;overflow:hidden}.t{display:flex;justify-content:space-between;gap:12px;padding:13px 20px;border-bottom:1px solid #e6e2da;font-weight:600}.t span:last-child{color:#23663a}.off .t span:last-child{color:#a4320f}#log{height:290px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}#log p{margin:0;max-width:84%;padding:11px 15px;border-radius:18px;overflow-wrap:anywhere}#log .u{align-self:flex-end;background:#17151a;color:#fff;border-bottom-right-radius:5px}#log .r{background:#efece6;border-bottom-left-radius:5px}#log small{align-self:flex-end;color:#55505c;font-size:15px}#log .w{border:1px dashed #a4320f}
+form{display:flex;gap:9px;padding:13px;border-top:1px solid #e6e2da}input{flex:1;min-width:0;font:inherit;padding:11px 15px;border:1px solid #6f6976;border-radius:999px;background:#fff;color:#17151a}.v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.k{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.k div{border-top:3px solid #17151a;padding-top:8px}.k b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Rumik AI. Their real site is <a href="https://rumik.ai/">rumik.ai</a>. The replies are written in advance.</header>
+<main><h1>The train enters a tunnel</h1><p>Send a message, then cut the signal halfway through the reply.</p>
+<div class="b"><button type="button" id="net" aria-pressed="false">Cut the signal</button><button type="button" id="close">Close and reopen the app</button></div>
+<div class="p" id="ph"><div class="t"><span>Chat</span><span id="st" role="status">Online</span></div><div id="log" tabindex="0" aria-label="Messages"></div><form id="f"><label class="v" for="q">Message</label><input id="q" autocomplete="off" maxlength="120" placeholder="Message"><button type="submit">Send</button></form></div>
+<div class="k"><div><b id="k1">0</b>words written by carrying on</div><div><b id="k2">0</b>words if it started again each time</div></div></main>
+<script>(function(){
+
+/** Saved on the phone, so it survives the app closing. */
+/** Ask for the reply to a message, starting after `from` words. Throws when the signal drops. */
+class Chat {
+          running                       = null;
+          again = false;
+          store       ;
+          ask     ;
+          changed            ;
+  constructor(store       , ask     , changed             = () => {}) {
+    this.store = store;
+    this.ask = ask;
+    this.changed = changed;
+  }
+  bubbles()           {
+    try {
+      const saved = JSON.parse(this.store.read() ?? '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+          save(id        , change                     )       {
+    const all = this.bubbles(), b = all.find(x => x.id === id);
+    if (b) change(b);
+    this.store.write(JSON.stringify(all));
+    this.changed();
+  }
+  /** Works with no signal. The message waits on the phone. */
+  say(id        , text        )       {
+    const all = this.bubbles();
+    if (all.some(b => b.id === id)) return;
+    this.store.write(JSON.stringify([...all, { id, text, reply: [], done: false }]));
+    this.changed();
+  }
+  /** Call when the app opens or the signal returns. Messages are answered in the order they were sent. */
+  sync()                {
+    this.again = true;
+    this.running ??= this.loop().finally(() => { this.running = null; if (this.again) return this.sync(); });
+    return this.running;
+  }
+          async loop()                {
+    while (this.again) { this.again = false; await this.run(); }
+  }
+          async run()                {
+    for (let b = this.bubbles().find(x => !x.done); b; b = this.bubbles().find(x => !x.done)) {
+      const id = b.id;
+      try {
+        for await (const word of this.ask(id, b.text, b.reply.length)) this.save(id, x => x.reply.push(word));
+      } catch {
+        return;
+      }
+      this.save(id, x => { x.done = true; });
+    }
+  }
+}
+/** The server's half: one message number gets one reply, written once and read from any word. */
+class Brain {
+  written = 0;
+          replies = new Map                  ();
+          think                            ;
+  constructor(think                            ) {
+    this.think = think;
+  }
+  from(id        , text        , start        )           {
+    if (!this.replies.has(id)) {
+      const reply = this.think(text);
+      this.written += reply.length;
+      this.replies.set(id, reply);
+    }
+    return this.replies.get(id) .slice(start);
+  }
+}
+
+var R=['Okay, picture this. A tiny tea stall at the last station, rain on the tin roof, and the best ginger chai you have ever had. You would miss the next train on purpose.','Honestly? I would start with the song you skip because it feels too obvious. It is obvious for a reason. Play it loud, then tell me I was wrong.','Three small things today: drink water, reply to that one message you keep avoiding, and look at the sky once. That already counts as a good day.'],nR=0;
+var g=function(i){return document.getElementById(i)},online=true,text=null,n=0,again=0,gen=0,slow=matchMedia('(prefers-reduced-motion:reduce)').matches?15:95,disk={read:function(){return text},write:function(t){text=t}},brain=new Brain(function(){return R[nR++%R.length].split(' ')}),chat;
+function nap(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function* ask(id,t,from){if(!online)throw 0;var me=gen,rest=brain.from(id,t,from);again+=from;await nap(slow*3);for(var w of rest){if(!online||me!==gen)throw 0;yield w;await nap(slow)}if(me!==gen)throw 0}
+function open(){gen++;chat=new Chat(disk,ask,draw);draw();if(online)chat.sync()}
+function draw(){var l=g('log'),low=l.scrollHeight-l.scrollTop-l.clientHeight<60;l.textContent='';chat.bubbles().forEach(function(b){var u=document.createElement('p');u.className='u';u.textContent=b.text;l.appendChild(u);if(!b.reply.length&&!online){var s=document.createElement('small');s.textContent='Saved. It’ll go when the signal is back.';l.appendChild(s)}if(b.reply.length){var r=document.createElement('p');r.className='r'+(!b.done&&!online?' w':'');r.textContent=b.reply.join(' ')+(b.done?'':' …');l.appendChild(r)}});if(low)l.scrollTop=l.scrollHeight;g('k1').textContent=brain.written;g('k2').textContent=brain.written+again}
+g('net').addEventListener('click',function(){online=!online;g('net').textContent=online?'Cut the signal':'Bring the signal back';g('net').setAttribute('aria-pressed',String(!online));g('ph').className='p'+(online?'':' off');g('st').textContent=online?'Online':'No signal';draw();if(online)setTimeout(function(){chat.sync()},slow+20)});
+g('close').addEventListener('click',open);g('f').addEventListener('submit',function(e){e.preventDefault();var t=g('q').value.trim();if(!t)return;g('q').value='';chat.say('m'+(++n),t);g('log').scrollTop=1e6;if(online)chat.sync()});open();chat.say('m'+(++n),'tell me something nice');chat.sync()})();</script></body></html>
