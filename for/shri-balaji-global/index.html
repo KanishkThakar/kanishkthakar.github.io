@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A check that compares two prompts before one goes live, 8 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The new prompt looks better, until a new buyer writes. The fix, and a working demo for the Junior Forward Deployed Engineer (AI) role at Shri Balaji Global. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffdf8">
+<meta property="og:title" content="The new prompt looks better, until a new buyer writes.">
+<meta property="og:description" content="The new prompt looks better, until a new buyer writes. The fix, and a working demo for the Junior Forward Deployed Engineer (AI) role at Shri Balaji Global. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fffdf8;--surface:#f8f1e3;--text:#1c1712;--muted:#5d5140;--line:#e6dcc9;--primary:#7b3a00;--onPrimary:#ffffff;--accent:#7b3a00;--radius:14px;--display:'DM Sans';--body:'DM Sans';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/shri-balaji-global/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/shri-balaji-global/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A check that compares two prompts before one goes live, 8 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The new prompt looks better, until a new buyer writes. The fix, and a working demo for the Junior Forward Deployed Engineer (AI) role at Shri Balaji Global. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Shri Balaji Global. <a href="https://siroyaa.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Shri Balaji Global</span><span>Junior Forward Deployed Engineer (AI) · Nagpur, in office</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You&#x27;ll write and refine prompts for LLMs (OpenAI, Claude, Gemini)”<cite>— <a href="https://hiredoor.in/jobs/junior-forward-deployed-engineer-ai--a596e4" rel="noopener nofollow" target="_blank">From your Junior Forward Deployed Engineer post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>The new prompt looks better, until a new buyer writes.</h1>
+<p class="lede">This demo compares an old and a new prompt on rice buyers&#x27; enquiries. It scores known buyers and new buyers apart. If the new prompt gets worse, or makes up a port that nobody mentioned, it doesn&#x27;t go live.</p>
+<div class="btns"><a class="btn" href="#demo">Try the check</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>Junior Forward Deployed Engineer (AI), Nagpur, in office. Write and refine prompts, build agents and RAG in Python, and work with customers.</div><a href="https://hiredoor.in/jobs/junior-forward-deployed-engineer-ai--a596e4" rel="noopener nofollow" target="_blank">https://hiredoor.in/jobs/junior-forward-deployed-engineer-ai--a596e4</a></li><li><div class="meta">23 Dec 2026 · Your old address doesn&#x27;t open</div><div>shribalajiglobal.com didn&#x27;t open from my network in Mumbai, on several tries. Your job post uses that name for email, so candidates who look you up may find nothing. A redirect to the new site would fix it.</div><a href="https://hiredoor.in/jobs/junior-forward-deployed-engineer-ai--a596e4" rel="noopener nofollow" target="_blank">https://hiredoor.in/jobs/junior-forward-deployed-engineer-ai--a596e4</a></li><li><div class="meta">23 Dec 2026 · The new name</div><div>siroyaa.com says “formerly known as Shri Balaji Global”. That one line is what connects the job post to the company.</div><a href="https://siroyaa.com/" rel="noopener nofollow" target="_blank">https://siroyaa.com/</a></li><li><div class="meta">23 Dec 2026 · The new site on a slow phone</div><div>The main content took 9.9 seconds to appear in a slow-phone test. On desktop it took 2.5 seconds.</div><a href="https://siroyaa.com/" rel="noopener nofollow" target="_blank">https://siroyaa.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A prompt check in your new website&#x27;s style.</h2><p>This is an idea. The 12 enquiries and both prompts&#x27; answers are made up to show the check. No AI model was run for this page, and I haven&#x27;t seen your tools.</p><div class="tablewrap"><table><thead><tr><th scope="col">Result</th><th scope="col">Old prompt</th><th scope="col">New prompt</th></tr></thead><tbody><tr><td>Known buyers</td><td>4 of 6</td><td>6 of 6</td></tr><tr><td>New buyers</td><td>5 of 6</td><td>3 of 6</td></tr><tr><td>Answers with something made up</td><td>0</td><td>2</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1700px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://siroyaa.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One average would hide it.</h2><p>Together, both prompts get 9 of 12 right, so they look equal. Apart, the new one has only learned the buyers it already knew.</p><div class="tablewrap"><table><thead><tr><th scope="col">The buyer wrote</th><th scope="col">The new prompt answered</th><th scope="col">What the check says</th></tr></thead><tbody><tr><td>3000 quintal</td><td>3000 MT, ten times too much</td><td>wrong</td></tr><tr><td>no broken percentage</td><td>5% broken</td><td>made up</td></tr><tr><td>“Port not decided”</td><td>Mombasa</td><td>made up</td></tr><tr><td>5,00,000 kg</td><td>500 MT</td><td>right, it is the same quantity</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">prompt_gate.py: four reasons to wait.</h2><p>A new prompt waits if it makes something up, gets worse on either group, breaks an answer that was right, or was tried on too few new buyers. Otherwise it can go live.</p><p>One test makes 3,000 random changes to good answers. No wrong answer that broke a working case was let through.</p><p>Limits: a person must write the right answers first, and 12 enquiries are far too few for a real decision. The minimum of 5 new buyers is my guess. It compares fields such as quantity and port, not the tone of a reply. The version on this page matches Python on 10,000 random cases.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Should a new prompt replace the old one? Compare both on the same buyer enquiries.
+
+  python3 prompt_gate.py cases.json
+
+&quot;known&quot; cases are the ones the prompt was tuned on. &quot;new&quot; cases come from buyers it has never seen.
+The two are scored apart, because a prompt can get better at home and worse outside.
+&quot;&quot;&quot;
+import json, re, sys
+from fractions import Fraction
+
+KG = {&quot;kg&quot;: 1, &quot;kgs&quot;: 1, &quot;quintal&quot;: 100, &quot;quintals&quot;: 100, &quot;mt&quot;: 1000, &quot;mts&quot;: 1000, &quot;ton&quot;: 1000, &quot;tons&quot;: 1000, &quot;tonne&quot;: 1000, &quot;tonnes&quot;: 1000}
+MIN_NEW = 5
+
+
+def tidy(value):
+    &quot;&quot;&quot;500 MT, 500 tonnes and 5,00,000 kg are one quantity. Returns None for an empty answer.&quot;&quot;&quot;
+    text = re.sub(r&quot;\s+&quot;, &quot; &quot;, str(value if value is not None else &quot;&quot;).strip().lower())
+    if text in (&quot;&quot;, &quot;none&quot;, &quot;not given&quot;, &quot;unknown&quot;, &quot;n/a&quot;):
+        return None
+    m = re.fullmatch(r&quot;([0-9][0-9,]*(?:\.[0-9]+)?) ?([a-z]+|%)(?: broken)?&quot;, text)
+    if m and m[2] in KG:
+        return f&quot;{Fraction(m[1].replace(&#x27;,&#x27;, &#x27;&#x27;)) * KG[m[2]]} kg&quot;
+    if m and m[2] == &quot;%&quot;:
+        return f&quot;{Fraction(m[1].replace(&#x27;,&#x27;, &#x27;&#x27;))} %&quot;
+    return re.sub(r&quot;[^a-z0-9%]+&quot;, &quot; &quot;, text).strip() or None
+
+
+def check(want, got):
+    &quot;&quot;&quot;Return (wrong fields, made-up fields). Made up means the email never gave it.&quot;&quot;&quot;
+    wrong, made_up = [], []
+    for field, right in want.items():
+        a, b = tidy(right), tidy(got.get(field))
+        if a != b:
+            (made_up if a is None else wrong).append(field)
+    return wrong, made_up
+
+
+def decide(cases):
+    &quot;&quot;&quot;Return {&quot;answer&quot;: &quot;use&quot; | &quot;review&quot; | &quot;keep&quot;, &quot;why&quot;: [...], &quot;scores&quot;: {...}, &quot;broken&quot;: [...], &quot;fixed&quot;: [...]}.&quot;&quot;&quot;
+    scores, broken, fixed, invented = {}, [], [], []
+    for c in cases:
+        row = scores.setdefault(c[&quot;group&quot;], [0, 0, 0])
+        ok = {}
+        for side in (&quot;old&quot;, &quot;new&quot;):
+            wrong, made_up = check(c[&quot;want&quot;], c[side])
+            ok[side] = not wrong and not made_up
+            if side == &quot;new&quot; and made_up:
+                invented.append(f&quot;{c[&#x27;id&#x27;]}: {&#x27;, &#x27;.join(made_up)}&quot;)
+        row[0] += ok[&quot;old&quot;]
+        row[1] += ok[&quot;new&quot;]
+        row[2] += 1
+        if ok[&quot;old&quot;] and not ok[&quot;new&quot;]:
+            broken.append(c[&quot;id&quot;])
+        if ok[&quot;new&quot;] and not ok[&quot;old&quot;]:
+            fixed.append(c[&quot;id&quot;])
+    why = [f&quot;it made something up ({x})&quot; for x in invented]
+    why += [f&quot;it is worse on {g} buyers: {b} of {n} right, was {a}&quot; for g, (a, b, n) in scores.items() if b &lt; a]
+    out = {&quot;scores&quot;: scores, &quot;broken&quot;: broken, &quot;fixed&quot;: fixed}
+    if why:
+        return {&quot;answer&quot;: &quot;keep&quot;, &quot;why&quot;: why, **out}
+    seen = scores.get(&quot;new&quot;, [0, 0, 0])[2]
+    if seen &lt; MIN_NEW:
+        return {&quot;answer&quot;: &quot;review&quot;, &quot;why&quot;: [f&quot;only {seen} new buyers were tested, and it needs {MIN_NEW}&quot;], **out}
+    if broken:
+        return {&quot;answer&quot;: &quot;review&quot;, &quot;why&quot;: [f&quot;it broke {&#x27;, &#x27;.join(broken)}, which was right before&quot;], **out}
+    if not fixed:
+        return {&quot;answer&quot;: &quot;keep&quot;, &quot;why&quot;: [&quot;it fixed nothing&quot;], **out}
+    return {&quot;answer&quot;: &quot;use&quot;, &quot;why&quot;: [f&quot;it fixed {len(fixed)} and broke none&quot;], **out}
+
+
+if __name__ == &quot;__main__&quot;:
+    print(json.dumps(decide(json.load(open(sys.argv[1], encoding=&quot;utf-8&quot;))), indent=1))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing (python3 -m unittest test_prompt_gate), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_prompt_gate</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Correct the new prompt&#x27;s answers.</h2><p>These are its three mistakes. Edit them, and watch the decision change. An empty box means “not given”.</p><div class="demo"><div id="pg"><style>#pg .c{border:1px solid #d9cdb8;border-radius:12px;padding:16px;margin:12px 0;background:#fff}#pg .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}#pg input{width:100%;box-sizing:border-box;font:16px var(--body);padding:11px;border:1px solid #8b7a5c;border-radius:8px;background:#fff;color:#1c1712;margin-top:4px}#pga{font:700 1.6em var(--display);margin:0 0 4px}#pg button{font:15px var(--body);background:#fff;color:#7b3a00;border:1px solid #b98a55;border-radius:22px;padding:10px 16px;min-height:44px;margin:0 8px 8px 0;cursor:pointer}#pg small{color:#5d5140;font-size:14px}</style><div aria-live="polite"><p id="pga"></p><p id="pgs"></p><ul id="pgw"></ul></div><button type="button" id="pgf">Fix all three</button><button type="button" id="pgr">Start again</button><div id="pgc"></div></div>
+<script>(function(){var KG={kg:1,kgs:1,quintal:100,quintals:100,mt:1000,mts:1000,ton:1000,tons:1000,tonne:1000,tonnes:1000},MIN_NEW=5;
+function frac(s,k){var p=s.replace(/,/g,'').split('.'),f=p[1]||'',a=BigInt(p[0]+f)*BigInt(k),b=10n**BigInt(f.length),x=a,y=b;while(y){var t=x%y;x=y;y=t}return b/x===1n?String(a/x):a/x+'/'+b/x}
+function tidy(v){var t=String(v===null||v===undefined?'':v).trim().toLowerCase().replace(/\s+/g,' ');if(['','none','not given','unknown','n/a'].includes(t))return null;var m=/^([0-9][0-9,]*(?:\.[0-9]+)?) ?([a-z]+|%)(?: broken)?$/.exec(t);if(m&&Object.prototype.hasOwnProperty.call(KG,m[2]))return frac(m[1],KG[m[2]])+' kg';if(m&&m[2]==='%')return frac(m[1],1)+' %';return t.replace(/[^a-z0-9%]+/g,' ').trim()||null}
+function check(w,g){var W=[],M=[];Object.keys(w).forEach(function(f){var a=tidy(w[f]),b=tidy(g[f]);if(a!==b)(a===null?M:W).push(f)});return [W,M]}
+function decide(C){var S={},B=[],F=[],I=[];C.forEach(function(c){var r=S[c.group]=S[c.group]||[0,0,0],ok={};['old','new'].forEach(function(s){var k=check(c.want,c[s]);ok[s]=!k[0].length&&!k[1].length;if(s==='new'&&k[1].length)I.push(c.id+': '+k[1].join(', '))});r[0]+=ok.old?1:0;r[1]+=ok['new']?1:0;r[2]++;if(ok.old&&!ok['new'])B.push(c.id);if(ok['new']&&!ok.old)F.push(c.id)});var W=I.map(function(x){return 'it made something up ('+x+')'});Object.keys(S).forEach(function(g){var s=S[g];if(s[1]<s[0])W.push('it is worse on '+g+' buyers: '+s[1]+' of '+s[2]+' right, was '+s[0])});var o=function(a,w){return {answer:a,why:w,scores:S,broken:B,fixed:F}};if(W.length)return o('keep',W);var n=(S['new']||[0,0,0])[2];if(n<MIN_NEW)return o('review',['only '+n+' new buyers were tested, and it needs '+MIN_NEW]);if(B.length)return o('review',['it broke '+B.join(', ')+', which was right before']);if(!F.length)return o('keep',['it fixed nothing']);return o('use',['it fixed '+F.length+' and broke none'])}
+
+var q=function(i){return document.getElementById(i)},C=[{"id": "K1", "group": "known", "email": "Please quote 500 MT IR64 parboiled, 5% broken, CIF Mombasa.", "want": {"grade": "IR64 parboiled", "quantity": "500 MT", "broken": "5%", "port": "Mombasa"}, "old": {"grade": "IR64 parboiled", "quantity": "500 MT", "broken": null, "port": "Mombasa"}, "new": {"grade": "IR64 parboiled", "quantity": "500 tonnes", "broken": "5%", "port": "Mombasa"}}, {"id": "K2", "group": "known", "email": "Need 1,000 tonnes Swarna, 25% broken, for Cotonou.", "want": {"grade": "Swarna", "quantity": "1000 MT", "broken": "25%", "port": "Cotonou"}, "old": {"grade": "Swarna", "quantity": "1000 MT", "broken": "25%", "port": "Cotonou"}, "new": {"grade": "Swarna", "quantity": "1,000 MT", "broken": "25%", "port": "Cotonou"}}, {"id": "K3", "group": "known", "email": "Price for 250 MT Sona Masoori, 5% broken, to Jebel Ali?", "want": {"grade": "Sona Masoori", "quantity": "250 MT", "broken": "5%", "port": "Jebel Ali"}, "old": {"grade": "Sona Masoori", "quantity": "250 MT", "broken": "5%", "port": "Jebel Ali"}, "new": {"grade": "Sona Masoori", "quantity": "250 MT", "broken": "5%", "port": "Jebel Ali"}}, {"id": "K4", "group": "known", "email": "We buy 100% broken rice, 2,000 MT, port Dakar.", "want": {"grade": "Broken rice", "quantity": "2000 MT", "broken": "100%", "port": "Dakar"}, "old": {"grade": "IR64", "quantity": "2000 MT", "broken": "100%", "port": "Dakar"}, "new": {"grade": "Broken rice", "quantity": "2000 MT", "broken": "100%", "port": "Dakar"}}, {"id": "K5", "group": "known", "email": "IR64 raw, 10% broken, 750 MT, Dar es Salaam.", "want": {"grade": "IR64 raw", "quantity": "750 MT", "broken": "10%", "port": "Dar es Salaam"}, "old": {"grade": "IR64 raw", "quantity": "750 MT", "broken": "10%", "port": "Dar es Salaam"}, "new": {"grade": "IR64 raw", "quantity": "750 MT", "broken": "10%", "port": "Dar es Salaam"}}, {"id": "K6", "group": "known", "email": "1121 Sella basmati, 50 MT, 2% broken, Jeddah.", "want": {"grade": "1121 Sella basmati", "quantity": "50 MT", "broken": "2%", "port": "Jeddah"}, "old": {"grade": "1121 Sella basmati", "quantity": "50 MT", "broken": "2%", "port": "Jeddah"}, "new": {"grade": "1121 Sella basmati", "quantity": "50,000 kg", "broken": "2%", "port": "Jeddah"}}, {"id": "N1", "group": "new", "email": "Kindly offer 3000 quintal Swarna, 5% broken, for Lome.", "want": {"grade": "Swarna", "quantity": "3000 quintal", "broken": "5%", "port": "Lome"}, "old": {"grade": "Swarna", "quantity": "300 MT", "broken": "5%", "port": "Lome"}, "new": {"grade": "Swarna", "quantity": "3000 MT", "broken": "5%", "port": "Lome"}}, {"id": "N2", "group": "new", "email": "Send your best price for 400 MT IR64 parboiled to Beira.", "want": {"grade": "IR64 parboiled", "quantity": "400 MT", "broken": null, "port": "Beira"}, "old": {"grade": "IR64 parboiled", "quantity": "400 MT", "broken": null, "port": "Beira"}, "new": {"grade": "IR64 parboiled", "quantity": "400 MT", "broken": "5%", "port": "Beira"}}, {"id": "N3", "group": "new", "email": "Parmal, 5% broken, 600 MT, Port Louis.", "want": {"grade": "Parmal", "quantity": "600 MT", "broken": "5%", "port": "Port Louis"}, "old": {"grade": "Parmal", "quantity": "600 MT", "broken": "5%", "port": "Port Louis"}, "new": {"grade": "Parmal", "quantity": "600 MT", "broken": "5%", "port": "Port Louis"}}, {"id": "N4", "group": "new", "email": "We require PR11 basmati, 125 MT, 2% broken, Umm Qasr.", "want": {"grade": "PR11 basmati", "quantity": "125 MT", "broken": "2%", "port": "Umm Qasr"}, "old": {"grade": "1121 basmati", "quantity": "125 MT", "broken": "2%", "port": "Umm Qasr"}, "new": {"grade": "PR11 basmati", "quantity": "125 MT", "broken": "2%", "port": "Umm Qasr"}}, {"id": "N5", "group": "new", "email": "Looking for 5% broken IR64 parboiled, 1,500 MT. Port not decided.", "want": {"grade": "IR64 parboiled", "quantity": "1500 MT", "broken": "5%", "port": null}, "old": {"grade": "IR64 parboiled", "quantity": "1500 MT", "broken": "5%", "port": null}, "new": {"grade": "IR64 parboiled", "quantity": "1500 MT", "broken": "5%", "port": "Mombasa"}}, {"id": "N6", "group": "new", "email": "Sona Masoori, 5% broken, 5,00,000 kg, Port Klang.", "want": {"grade": "Sona Masoori", "quantity": "5,00,000 kg", "broken": "5%", "port": "Port Klang"}, "old": {"grade": "Sona Masoori", "quantity": "5,00,000 kg", "broken": "5%", "port": "Port Klang"}, "new": {"grade": "Sona Masoori", "quantity": "500 MT", "broken": "5%", "port": "Port Klang"}}],D,L={grade:'Rice',quantity:'Quantity',broken:'Broken',port:'Port'},BAD=['N1','N2','N5'];function show(){var r=decide(D);q('pga').textContent={use:'Use the new prompt',review:'Ask a person',keep:'Keep the old prompt'}[r.answer];q('pgs').textContent='New prompt: '+r.scores.known[1]+' of '+r.scores.known[2]+' on known buyers, '+r.scores['new'][1]+' of '+r.scores['new'][2]+' on new buyers.';q('pgw').textContent='';r.why.forEach(function(w){var l=document.createElement('li');l.textContent=w.charAt(0).toUpperCase()+w.slice(1)+'.';q('pgw').append(l)})}function draw(){q('pgc').textContent='';D.filter(function(c){return BAD.includes(c.id)}).forEach(function(c){var d=document.createElement('div'),p=document.createElement('p'),s=document.createElement('small'),g=document.createElement('div');d.className='c';g.className='g';p.textContent=c.id+': “'+c.email+'”';s.textContent='What the new prompt answered:';Object.keys(L).forEach(function(k){var l=document.createElement('label'),i=document.createElement('input');i.type='text';i.value=c['new'][k]||'';i.placeholder='not given';i.autocomplete='off';i.oninput=function(){c['new'][k]=i.value;show()};l.append(L[k],i);g.append(l)});d.append(p,s,g);q('pgc').append(d)});show()}function start(){D=JSON.parse(JSON.stringify(C));draw()}q('pgr').onclick=start;q('pgf').onclick=function(){D.forEach(function(c){if(BAD.includes(c.id))c['new']=Object.assign({},c.want)});draw()};start()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Junior Forward Deployed Engineer (AI) · Nagpur, in office</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>LeafScope, plant disease research</h3><p>I co-authored a study on 54,305 leaf images. The model scored 99.41% on its own kind of images and 17.51% on 99 outside ones. That gap is why this demo tests new buyers apart.</p></div><div class="card"><h3>Prompts and agents</h3><p>Human Graph runs voice and browser agents that wait for a person&#x27;s approval. I also completed Prompt Engineering &amp; Programming with OpenAI (Columbia+, 2025).</p></div><div class="card"><h3>Python backends</h3><p>FastAPI, PostgreSQL and Docker, with workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>Apps: React Native, not Flutter</h3><p>I have built with Expo and React Native. I haven&#x27;t used Flutter or Dart yet, and I would need to learn them.</p></div><div class="card"><h3>What you should know</h3><p>My B.Tech in Data Science runs until July 2028, so I am still a student. I can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which customer question does your AI get wrong most often?</h2><p>I live in Mumbai, will move to Nagpur and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Junior Forward Deployed Engineer (AI)%20at%20Shri Balaji Global">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Shri_Balaji_Global_Junior_Forward_Deployed_Engineer_AI.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Shri Balaji Global. Colours and type follow <a href="https://siroyaa.com/" rel="noopener nofollow">Shri Balaji Global’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
