@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>One tap, one parcel: a concept for Truemeds</title><meta name="description" content="Place an order on a weak signal. See what the shop packs, with and without an order number.">
+<meta property="og:title" content="One tap, one parcel: a concept for Truemeds"><meta property="og:description" content="Place an order on a weak signal. See what the shop packs, with and without an order number."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f3f8f7;color:#12302c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#0c3b36;color:#fff}h1{font-weight:750;letter-spacing:-.02em}h1+p{color:#45605c}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #0b6b60;border-radius:12px;background:#fff;color:#0b6b60}button[aria-pressed=true]{background:#d8efeb;font-weight:650}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:560px){.g{gap:10px}}.c{background:#fff;border:1px solid #c9dcd9;border-radius:22px;padding:18px;display:flex;flex-direction:column}.c h2{font-size:18px;margin:0 0 12px;line-height:1.25;min-height:2.5em}.s{font-size:16px;color:#45605c;min-height:3em;margin:0 0 12px}.k{display:flex;flex-wrap:wrap;gap:7px;min-height:52px;margin-top:6px}.k i{width:46px;height:46px;border-radius:8px;background:linear-gradient(90deg,transparent 42%,#e9c98d 42% 58%,transparent 58%),#b9812f}.k i+i{outline:3px solid #b42318;outline-offset:1px}.t{font-weight:650;margin:10px 0 0;min-height:3em}
+#go{display:block;width:100%;background:#0b6b60;color:#fff;font-size:20px;font-weight:650;padding:15px;margin:0 0 16px}#go:disabled{opacity:.6}h3{font-size:16px;margin:0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Truemeds. The job is listed <a href="https://interndoor.com/jobs/truemeds-sde-1-react-native-developer-4493810905">on InternDoor</a>. The shop is made up.</header>
+<main><h1>One tap, one parcel</h1><p>The signal drops just as the order goes through. Did it work? The app can’t tell, so it tries again.</p>
+<div class="b" role="group" aria-label="What goes wrong"><button type="button">Good signal</button><button type="button">The reply gets lost</button><button type="button">The order gets lost</button><button type="button">The app closes</button></div>
+<button type="button" id="go">Place order: soap and a comb</button>
+<div class="g" aria-live="polite"><section class="c"><h2>Plain retry</h2><p class="s" id="as"></p><h3>The shop packs</h3><div class="k" id="ak" aria-hidden="true"></div><p class="t" id="at"></p></section><section class="c"><h2>With an order number</h2><p class="s" id="bs"></p><h3>The shop packs</h3><div class="k" id="bk" aria-hidden="true"></div><p class="t" id="bt"></p></section></div></main>
+<script>(function(){
+
+/** Saved on the phone, so it survives the app closing. In React Native this could be AsyncStorage. */
+/** Resolves when the shop's reply arrives. Throws if the request or the reply is lost. */
+class Outbox {
+          busy                       = null;
+          store       ;
+          send      ;
+  constructor(store       , send      ) {
+    this.store = store;
+    this.send = send;
+  }
+  waiting()          {
+    try {
+      const saved = JSON.parse(this.store.read() ?? '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+  /** Tapping twice with the same number adds one order. */
+  add(order       )       {
+    const now = this.waiting();
+    if (!now.some(o => o.id === order.id)) this.store.write(JSON.stringify([...now, order]));
+  }
+  /** Call when the app opens or the signal returns. Only one run at a time. */
+  flush()                {
+    this.busy ??= this.run().finally(() => { this.busy = null; });
+    return this.busy;
+  }
+          async run()                {
+    for (let next = this.waiting()[0]; next; next = this.waiting()[0]) {
+      try {
+        await this.send(next);
+      } catch {
+        return;
+      }
+      this.store.write(JSON.stringify(this.waiting().filter(o => o.id !== next.id)));
+    }
+  }
+}
+/** The shop's half of the promise: the same number is never packed twice. */
+class Shop {
+  packed = new Map               ();
+  receive(order       )       {
+    if (!this.packed.has(order.id)) this.packed.set(order.id, order);
+  }
+}
+
+var g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button')),mode='The reply gets lost',turn=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function wait(ms){return new Promise(function(r){setTimeout(r,still?0:ms)})}
+function draw(k,say,n,end){g(k+'s').textContent=say;var b=g(k+'k');b.textContent='';for(var i=0;i<n;i++)b.appendChild(document.createElement('i'));g(k+'t').textContent=end||''}
+function plan(){return{'Good signal':['ok'],'The reply gets lost':['noreply','noreply','ok'],'The order gets lost':['lost','ok'],'The app closes':['closed','ok']}[mode].slice()}
+function said(s){return{ok:'The shop replied. Order placed.',noreply:'No reply. Trying again.',lost:'The order didn’t get out. Trying again.',closed:'The app closed before the reply.'}[s]}
+function done(n){return n===1?'One parcel':n?n+' parcels for one order':'Nothing. The customer is still waiting'}
+async function plain(me){var n=0,P=plan();for(var i=0;i<P.length;i++){if(P[i]==='closed'){n++;draw('a',said('closed')+' It opens with no memory of the order, so the customer taps again.',n);await wait(1300);if(me!==turn)return;continue}if(P[i]!=='lost')n++;draw('a',said(P[i]),n);await wait(900);if(me!==turn)return}draw('a',said('ok'),n,done(n))}
+async function safe(me){var text=null,shop=new Shop(),P=plan(),last='',disk={read:function(){return text},write:function(t){text=t}},send=async function(o){var s=P.shift()||'ok';last=s;if(s==='lost')throw 0;shop.receive(o);if(s!=='ok')throw 0},id='K'+(1000+turn),box=new Outbox(disk,send);box.add({id:id,items:['Soap','Comb']});for(var i=0;i<6&&box.waiting().length;i++){await box.flush();draw('b',last==='closed'?said('closed')+' It opens and finds order '+id+' still saved.':last==='ok'?said('ok'):said(last)+' Same number: '+id+'.',shop.packed.size);await wait(last==='closed'?1300:900);if(me!==turn)return;if(last==='closed')box=new Outbox(disk,send)}draw('b',said('ok'),shop.packed.size,done(shop.packed.size))}
+async function go(){var me=++turn;g('go').disabled=true;draw('a','Sending…',0);draw('b','Saved on the phone. Sending…',0);await wait(500);if(me!==turn)return;await Promise.all([plain(me),safe(me)]);if(me===turn)g('go').disabled=false}
+function pick(x){mode=x;B.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===x)});go()}
+B.forEach(function(b){b.addEventListener('click',function(){pick(b.textContent)})});g('go').addEventListener('click',go);pick(mode)})();</script></body></html>
