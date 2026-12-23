@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Creative page header and gallery, rebuilt (unofficial concept)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;color:#0d1430;background:#fff}
+.note{margin:0;padding:10px 20px;background:#0d1430;color:#fff;font-size:14px}.note a{color:#fff}
+header{background:#1740c7;padding:16px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.logo{flex:none;color:#fff;font-weight:800;font-size:24px;letter-spacing:.02em;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav span,.tab{display:inline-block;padding:10px 18px;border-radius:99px;background:#fff;color:#0d1430}nav .on{background:#0d1430;color:#fff}
+.talk{border:2px solid #fff;color:#fff;border-radius:8px;padding:8px 18px}
+main{padding:26px clamp(16px,4vw,48px) 36px}h1{font-size:clamp(24px,4vw,34px);margin:0 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}button.tab{border:0;font:inherit;cursor:pointer;background:#e8edfc;min-height:44px}button.tab[aria-pressed=true]{background:#1740c7;color:#fff}button:focus-visible{outline:3px solid #ff9d1c;outline-offset:2px}
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.grid li{aspect-ratio:1;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-weight:700;font-size:19px;line-height:1.25}.grid small{font-weight:500;font-size:14px}.grid [hidden]{display:none}
+</style></head><body>
+<p class="note">Unofficial concept by Kanishk Thakar, not affiliated with 367 Agency. <a href="https://www.367.agency/creative" rel="noopener nofollow">See the real page</a></p>
+<header><span class="logo">367</span><nav aria-label="Main"><span>How We Work</span><span class="on">Creative</span><span>Join Us</span><span>The Team</span><span>AMA</span></nav><span class="talk">Let's Talk</span></header>
+<main><h1>Creative</h1><div class="tabs"><button class="tab" type="button" data-k="" aria-pressed="true">All</button><button class="tab" type="button" data-k="b" aria-pressed="false">Banner Ads</button><button class="tab" type="button" data-k="v" aria-pressed="false">Video Ads</button><button class="tab" type="button" data-k="u" aria-pressed="false">UGC Ads</button></div>
+<ul class="grid"><li data-k="b" style="background:#8a4b12">Tea protein<small>Banner</small></li><li data-k="b" style="background:#a03f2c">Acne marks<small>Banner</small></li><li data-k="v" style="background:#1f6a72">Dog food<small>Video</small></li><li data-k="u" style="background:#7a2230">Nut spreads<small>UGC</small></li><li data-k="v" style="background:#51307d">Used cars<small>Video</small></li><li data-k="b" style="background:#2b4a8c">Dog toys<small>Banner</small></li><li data-k="u" style="background:#17694c">Gut health<small>UGC</small></li><li data-k="v" style="background:#8a1f5c">AR cricket<small>Video</small></li></ul></main>
+<script>document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.grid li').forEach(l=>{l.hidden=!!b.dataset.k&&l.dataset.k!==b.dataset.k})})</script>
+</body></html>
