@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a scan breaks the laws of physics · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The scan says 1833 amps. Physics says 1333. The fix, and a working demo for the Software Engineer Intern role at Omterra (Siemens Energy). Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The scan says 1833 amps. Physics says 1333.">
+<meta property="og:description" content="The scan says 1833 amps. Physics says 1333. The fix, and a working demo for the Software Engineer Intern role at Omterra (Siemens Energy). Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3ecfb;--text:#3b0a5c;--muted:#5d4170;--line:#d9c8ea;--primary:#5b1f9c;--onPrimary:#ffffff;--accent:#5b1f9c;--radius:16px;--display:'Figtree';--body:'Figtree';--mono:'IBM Plex Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/omterra/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/omterra/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="When a scan breaks the laws of physics · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The scan says 1833 amps. Physics says 1333. The fix, and a working demo for the Software Engineer Intern role at Omterra (Siemens Energy). Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Omterra (Siemens Energy). <a href="https://www.omterra.com/global/en/home.html" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Omterra (Siemens Energy)</span><span>Software Engineer Intern · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“digitization of legacy and scanned data”<cite>— <a href="https://hiredoor.in/jobs/software-engineer-intern-d8b426" rel="noopener nofollow" target="_blank">Software Engineer Intern post, Dec 2026</a></cite></blockquote>
+<h1>The scan says 1833 amps. Physics says 1333.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Omterra or Siemens Energy. A transformer’s plate lists its power, voltages and currents. They must obey one formula, so a scanned plate can check itself. This demo spots the value that doesn’t fit, suggests a digit only when exactly one fix works, and otherwise sends the scan to a person. Your team may already do this.</p>
+<div class="btns"><a class="btn" href="#demo">Try a scanned plate</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · It fixed 82% of single look-alike mistakes</div><div>That’s 2,467 of 3,000 made-up plates with one digit misread, such as a 3 read as an 8. It made no wrong fixes there.</div><a href="https://kanishkthakar.github.io/for/omterra/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/omterra/</a></li><li><div class="meta">23 Dec 2026 · It missed 15%, all of them tiny</div><div>Those were last-digit slips that changed a value by 0.4% at most, too small for the formula to notice.</div><a href="https://kanishkthakar.github.io/for/omterra/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/omterra/</a></li><li><div class="meta">23 Dec 2026 · Two mistakes on one plate can fool it</div><div>In 20% of those cases, it suggested a fix that still left something wrong. A person should approve every fix.</div><a href="https://kanishkthakar.github.io/for/omterra/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/omterra/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else was checked.</h2><p>Only public pages were read, about one request a second. No form was filled in.</p><p>The old siemens-energy.com address forwards to omterra.com correctly. Your site also says that emails from the old addresses are still genuine, which is helpful.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>India page</td><td>The old India home page now opens the global one, and omterra.com/in/en/home.html answers 404</td><td>Forward it to an India page, or say where Indian visitors should go</td></tr><tr><td>Picture sizes</td><td>One photo on the home page is about 1 MB, and another is 977 KB</td><td>Save them as WebP or AVIF at the size shown</td></tr><tr><td>Keyboard use</td><td>One scrolling area can’t be reached with the keyboard</td><td>Make it focusable</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">plate.ts: let the plate check itself.</h2><p>Current equals power divided by 1.732 times the voltage. The check runs on both sides of the transformer. If only one side fails, the mistake is on that side. If both fail, the rated power is the first suspect.</p><p>It keeps both readings of “1.250”, which means 1250 on a German plate and 1.25 on a British one, and lets the formula choose. It covers three-phase, two-winding transformers with usual voltages. The plates are made up, and real ones are rounded less neatly.</p>
+<pre><code>// Check a scanned transformer plate against physics: amps = kVA x 1000 / (1.732 x volts), on both sides.
+export type Plate = { kva: string; hv: string; lv: string; hvAmps: string; lvAmps: string };
+export type Field = keyof Plate;
+export type Fix = { field: Field; from: string; to: string };
+export type Result = { verdict: &#x27;agrees&#x27; | &#x27;one fix fits&#x27; | &#x27;look again&#x27;; why: string; fixes: Fix[]; suspects: Field[]; values?: Record&lt;Field, number&gt; };
+
+export const NAME: Record&lt;Field, string&gt; = { kva: &#x27;rated power&#x27;, hv: &#x27;high voltage&#x27;, lv: &#x27;low voltage&#x27;, hvAmps: &#x27;high-voltage current&#x27;, lvAmps: &#x27;low-voltage current&#x27; };
+const FIELDS: Field[] = [&#x27;kva&#x27;, &#x27;hv&#x27;, &#x27;lv&#x27;, &#x27;hvAmps&#x27;, &#x27;lvAmps&#x27;];
+const KVA = [25, 50, 63, 100, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150]; // usual sizes
+const VOLTS = [380, 400, 415, 433, 440, 690, 3300, 6600, 10000, 11000, 20000, 22000, 33000, 66000];
+const LOOKS: Record&lt;string, string&gt; = { &#x27;0&#x27;: &#x27;689&#x27;, &#x27;1&#x27;: &#x27;74&#x27;, &#x27;2&#x27;: &#x27;7&#x27;, &#x27;3&#x27;: &#x27;85&#x27;, &#x27;4&#x27;: &#x27;19&#x27;, &#x27;5&#x27;: &#x27;63&#x27;, &#x27;6&#x27;: &#x27;580&#x27;, &#x27;7&#x27;: &#x27;12&#x27;, &#x27;8&#x27;: &#x27;360&#x27;, &#x27;9&#x27;: &#x27;40&#x27; };
+
+// &quot;1.250&quot; is 1250 on a German plate and 1.25 on a British one, so keep both readings
+export function readings(s: string): number[] {
+  const t = s.trim().replace(/\s/g, &#x27;&#x27;);
+  if (!/^\d+([.,]\d+)*$/.test(t)) return [];
+  const parts = t.split(/[.,]/), out = new Set&lt;number&gt;();
+  if (parts.length === 1) out.add(+t);
+  else { if (parts.slice(1).every(p =&gt; p.length === 3)) out.add(+parts.join(&#x27;&#x27;)); out.add(+(parts.slice(0, -1).join(&#x27;&#x27;) + &#x27;.&#x27; + parts.at(-1))); }
+  return [...out].filter(n =&gt; n &gt; 0);
+}
+const decimals = (s: string) =&gt; { const m = s.trim().match(/[.,](\d+)$/); return m ? m[1].length : 0; };
+// The current must match to within 0.3%, plus the rounding on the plate
+function law(kva: number, volts: number, amps: number, text: string): boolean {
+  const want = kva * 1000 / (Math.sqrt(3) * volts);
+  // &quot;1.333&quot; read as 1333 is rounded to whole amps; &quot;7.00&quot; is rounded to hundredths
+  const whole = amps === +text.replace(/\D/g, &#x27;&#x27;), round = whole ? 0.5 : 0.5 / 10 ** decimals(text);
+  return Math.abs(amps - want) &lt;= 0.003 * want + round;
+}
+function solve(p: Plate): Record&lt;Field, number&gt; | undefined {
+  for (const kva of readings(p.kva)) for (const hv of readings(p.hv)) for (const lv of readings(p.lv)) {
+    if (hv &lt;= lv) continue;
+    for (const a of readings(p.hvAmps)) if (law(kva, hv, a, p.hvAmps)) for (const b of readings(p.lvAmps)) if (law(kva, lv, b, p.lvAmps)) return { kva, hv, lv, hvAmps: a, lvAmps: b };
+  }
+}
+const side = (p: Plate, v: Field, a: Field) =&gt; readings(p.kva).some(k =&gt; readings(p[v]).some(x =&gt; readings(p[a]).some(y =&gt; law(k, x, y, p[a]))));
+
+export function check(p: Plate): Result {
+  const blank = FIELDS.filter(f =&gt; !readings(p[f]).length);
+  if (blank.length) return { verdict: &#x27;look again&#x27;, why: `Couldn’t read the ${blank.map(f =&gt; NAME[f]).join(&#x27; or the &#x27;)}.`, fixes: [], suspects: blank };
+  const values = solve(p);
+  if (values) return { verdict: &#x27;agrees&#x27;, why: &#x27;Power, voltage and current agree on both sides.&#x27;, fixes: [], suspects: [], values };
+  const hvOk = side(p, &#x27;hv&#x27;, &#x27;hvAmps&#x27;), lvOk = side(p, &#x27;lv&#x27;, &#x27;lvAmps&#x27;);
+  const suspects: Field[] = hvOk &amp;&amp; !lvOk ? [&#x27;lv&#x27;, &#x27;lvAmps&#x27;] : lvOk &amp;&amp; !hvOk ? [&#x27;hv&#x27;, &#x27;hvAmps&#x27;] : [&#x27;kva&#x27;];
+  // Change one digit to one it&#x27;s often mistaken for, and keep only what obeys the law
+  const fixes: Fix[] = [];
+  const odd = suspects.find(f =&gt; (f === &#x27;hv&#x27; || f === &#x27;lv&#x27;) &amp;&amp; !readings(p[f]).some(v =&gt; VOLTS.includes(v))); // an unusual voltage is the likelier mistake
+  for (const f of odd ? [odd] : suspects) for (let i = 0; i &lt; p[f].length; i++) for (const d of LOOKS[p[f][i]] ?? &#x27;&#x27;) {
+    const to = p[f].slice(0, i) + d + p[f].slice(i + 1), v = solve({ ...p, [f]: to });
+    if (!v || (f === &#x27;kva&#x27; &amp;&amp; !KVA.includes(v.kva)) || ((f === &#x27;hv&#x27; || f === &#x27;lv&#x27;) &amp;&amp; !VOLTS.includes(v[f]))) continue;
+    fixes.push({ field: f, from: p[f], to });
+  }
+  const where = suspects.map(f =&gt; NAME[f]).join(&#x27; or &#x27;);
+  if (fixes.length === 1) return { verdict: &#x27;one fix fits&#x27;, why: `The ${NAME[fixes[0].field]} is probably ${fixes[0].to}, not ${fixes[0].from}.`, fixes, suspects };
+  return { verdict: &#x27;look again&#x27;, why: !hvOk &amp;&amp; !lvOk ? &#x27;Neither side agrees. Check the rated power first.&#x27; : `Check the ${where} on the scan.`, fixes, suspects };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test plate.test.ts &amp;&amp; node compare.ts 70712
+✔ a plate that obeys the law agrees
+✔ 1833 A is corrected to 1333 A
+✔ a wrong high voltage is found
+✔ a wrong rated power upsets both sides
+✔ German and British plates both work
+✔ 1.250 keeps both readings
+✔ 7.00 A does not hide a 6% error
+✔ an unusual voltage is suspected before the current
+✔ a smudge is reported, not guessed
+✔ 3,000 correct plates are never questioned
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+Read correctly: 3000 of 3000 (100.0%) agree
+One look-alike digit wrong: right fix 2467 of 3000 (82.2%), sent to a person 93 of 3000 (3.1%), wrong fix 0 of 3000 (0.0%), not noticed 440 of 3000 (14.7%), largest of those 0.4% off
+One digit wrong at random: right fix 637 of 3000 (21.2%), sent to a person 1763 of 3000 (58.8%), wrong fix 65 of 3000 (2.2%), not noticed 535 of 3000 (17.8%), largest of those 0.4% off
+Two look-alike digits wrong: right fix 20 of 3000 (0.7%), sent to a person 2313 of 3000 (77.1%), wrong fix 599 of 3000 (20.0%), not noticed 68 of 3000 (2.3%), largest of those 20.0% off</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;print(1000*1000/(3**.5*433))&quot;
+# 1000 kVA at 433 V: about 1333 amps</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Try each plate, or change a digit yourself.</p><div class="demo"><div id="om"><style>#om button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#om iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:10px;background:#fff}#omO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="omA" aria-pressed="false">Section today</button> <button type="button" id="omB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="omO" hidden><div><p>The internship post asks for someone to “help digitize legacy and scanned data”. A scanner can turn 1333 into 1833 with no warning. The post doesn’t say how readings are checked today.</p></div></div>
+<div id="omN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="omT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('omO').hidden=n;q('omN').hidden=!n;q('omA').setAttribute('aria-pressed',!n);q('omB').setAttribute('aria-pressed',n);q('omT').textContent=n?"Rebuilt: the plate checks itself.":"Today: the post names the task, not the check."}q('omA').addEventListener('click',function(){show(false)});q('omB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer Intern · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a B.Tech Data Science student in Mumbai, 2028 batch, with a diploma in electronics.</p><div class="cards"><div class="card"><h3>Reading scans, with proof kept</h3><p>NyayaLens AI and Metrology: OCR checks on package labels that keep the image evidence and confidence, so a person can review them.</p></div><div class="card"><h3>Electronics first</h3><p>I finished a diploma in electronics in June 2025, Grade A, before starting Data Science.</p></div><div class="card"><h3>Machine learning, reported honestly</h3><p>LeafScope, a manuscript I co-authored: 99.41% on its own test set and 17.51% on outside photos. We report both.</p></div><div class="card"><h3>Finding a workable plan</h3><p>NMIMS Exam Timetable Generator: Python and OR-Tools, turning exam rules into a timetable.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Got a scan that’s hard to read?</h2><p>I can start immediately and move to Vadodara.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer Intern%20at%20Omterra (Siemens Energy)">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Omterra_Software_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Omterra (Siemens Energy). Colours and type follow <a href="https://www.omterra.com/global/en/home.html" rel="noopener nofollow">Omterra (Siemens Energy)’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

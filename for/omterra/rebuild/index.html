@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Does this scanned plate add up? A concept for Omterra</title><meta name="description" content="Enter what a scanner read from a transformer plate and see which value looks wrong.">
+<meta property="og:title" content="Does this scanned plate add up? A concept for Omterra"><meta property="og:description" content="Enter what a scanner read from a transformer plate and see which value looks wrong."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#fff;color:#3b0a5c;font-family:system-ui,-apple-system,Arial,sans-serif}.note{background:#4a1f7d;color:#fff}h1{font-weight:500}h1+p{color:#5d4170}
+.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}button{font:inherit;padding:10px 20px;border:1px solid #7a35c4;border-radius:30px;background:#fff;color:#5b1f9c;cursor:pointer}button[aria-pressed=true]{background:#5b1f9c;color:#fff}:focus-visible{outline:3px solid #5b1f9c;outline-offset:2px}
+.p{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;background:#f3ecfb;border-radius:18px;padding:22px}label{font-weight:600}input{display:block;font:inherit;font-size:21px;font-variant-numeric:tabular-nums;width:100%;padding:10px 14px;margin-top:5px;border:2px solid #8f7aa6;border-radius:10px;background:#fff;color:#3b0a5c}input.s{border-color:#c02a2a;background:#fff2f1}
+.r{border-radius:18px;padding:22px;margin-top:16px;background:#4a1f7d;color:#fff}.r.ok{background:#1b6b41}.r h2{font-size:clamp(24px,4.4vw,32px);font-weight:500;line-height:1.15;margin:0 0 4px}.r p{margin:0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Omterra or Siemens Energy. Their real site is <a href="https://www.omterra.com/global/en/home.html">omterra.com</a>. These plates are made up.</header>
+<main><h1>Does this plate add up?</h1><p>On a three-phase transformer, power, voltage and current must agree. If a scanner misreads one digit, they stop agreeing.</p>
+<div class="b" role="group" aria-label="Example plates"><button type="button">Clean scan</button><button type="button">A 3 read as 8</button><button type="button">Wrong voltage</button><button type="button">German plate</button><button type="button">Two mistakes</button><button type="button">Smudged</button></div>
+<div class="p"><label>Rated power, kVA<input id="kva" inputmode="decimal" autocomplete="off"></label><label>High voltage, V<input id="hv" inputmode="decimal" autocomplete="off"></label><label>Low voltage, V<input id="lv" inputmode="decimal" autocomplete="off"></label><label>High-voltage current, A<input id="hvAmps" inputmode="decimal" autocomplete="off"></label><label>Low-voltage current, A<input id="lvAmps" inputmode="decimal" autocomplete="off"></label></div>
+<div class="r" id="r" aria-live="polite"><h2 id="h"></h2><p id="w"></p></div></main>
+<script>(function(){
+
+const NAME                        = { kva: 'rated power', hv: 'high voltage', lv: 'low voltage', hvAmps: 'high-voltage current', lvAmps: 'low-voltage current' };
+const FIELDS          = ['kva', 'hv', 'lv', 'hvAmps', 'lvAmps'];
+const KVA = [25, 50, 63, 100, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150];
+const VOLTS = [380, 400, 415, 433, 440, 690, 3300, 6600, 10000, 11000, 20000, 22000, 33000, 66000];
+const LOOKS                         = { '0': '689', '1': '74', '2': '7', '3': '85', '4': '19', '5': '63', '6': '580', '7': '12', '8': '360', '9': '40' };
+function readings(s        )           {
+  const t = s.trim().replace(/\s/g, '');
+  if (!/^\d+([.,]\d+)*$/.test(t)) return [];
+  const parts = t.split(/[.,]/), out = new Set        ();
+  if (parts.length === 1) out.add(+t);
+  else { if (parts.slice(1).every(p => p.length === 3)) out.add(+parts.join('')); out.add(+(parts.slice(0, -1).join('') + '.' + parts.at(-1))); }
+  return [...out].filter(n => n > 0);
+}
+const decimals = (s        ) => { const m = s.trim().match(/[.,](\d+)$/); return m ? m[1].length : 0; };
+function law(kva        , volts        , amps        , text        )          {
+  const want = kva * 1000 / (Math.sqrt(3) * volts);
+  const whole = amps === +text.replace(/\D/g, ''), round = whole ? 0.5 : 0.5 / 10 ** decimals(text);
+  return Math.abs(amps - want) <= 0.003 * want + round;
+}
+function solve(p       )                                    {
+  for (const kva of readings(p.kva)) for (const hv of readings(p.hv)) for (const lv of readings(p.lv)) {
+    if (hv <= lv) continue;
+    for (const a of readings(p.hvAmps)) if (law(kva, hv, a, p.hvAmps)) for (const b of readings(p.lvAmps)) if (law(kva, lv, b, p.lvAmps)) return { kva, hv, lv, hvAmps: a, lvAmps: b };
+  }
+}
+const side = (p       , v       , a       ) => readings(p.kva).some(k => readings(p[v]).some(x => readings(p[a]).some(y => law(k, x, y, p[a]))));
+function check(p       )         {
+  const blank = FIELDS.filter(f => !readings(p[f]).length);
+  if (blank.length) return { verdict: 'look again', why: `Couldn’t read the ${blank.map(f => NAME[f]).join(' or the ')}.`, fixes: [], suspects: blank };
+  const values = solve(p);
+  if (values) return { verdict: 'agrees', why: 'Power, voltage and current agree on both sides.', fixes: [], suspects: [], values };
+  const hvOk = side(p, 'hv', 'hvAmps'), lvOk = side(p, 'lv', 'lvAmps');
+  const suspects          = hvOk && !lvOk ? ['lv', 'lvAmps'] : lvOk && !hvOk ? ['hv', 'hvAmps'] : ['kva'];
+  const fixes        = [];
+  const odd = suspects.find(f => (f === 'hv' || f === 'lv') && !readings(p[f]).some(v => VOLTS.includes(v)));
+  for (const f of odd ? [odd] : suspects) for (let i = 0; i < p[f].length; i++) for (const d of LOOKS[p[f][i]] ?? '') {
+    const to = p[f].slice(0, i) + d + p[f].slice(i + 1), v = solve({ ...p, [f]: to });
+    if (!v || (f === 'kva' && !KVA.includes(v.kva)) || ((f === 'hv' || f === 'lv') && !VOLTS.includes(v[f]))) continue;
+    fixes.push({ field: f, from: p[f], to });
+  }
+  const where = suspects.map(f => NAME[f]).join(' or ');
+  if (fixes.length === 1) return { verdict: 'one fix fits', why: `The ${NAME[fixes[0].field]} is probably ${fixes[0].to}, not ${fixes[0].from}.`, fixes, suspects };
+  return { verdict: 'look again', why: !hvOk && !lvOk ? 'Neither side agrees. Check the rated power first.' : `Check the ${where} on the scan.`, fixes, suspects };
+}
+
+var X={"Clean scan":{"kva":"1000","hv":"11000","lv":"433","hvAmps":"52.49","lvAmps":"1333"},"A 3 read as 8":{"kva":"1000","hv":"11000","lv":"433","hvAmps":"52.49","lvAmps":"1833"},"Wrong voltage":{"kva":"1000","hv":"17000","lv":"433","hvAmps":"52.49","lvAmps":"1333"},"German plate":{"kva":"1.250","hv":"20.000","lv":"400","hvAmps":"36,08","lvAmps":"1.804"},"Two mistakes":{"kva":"1000","hv":"17000","lv":"433","hvAmps":"52.49","lvAmps":"1833"},"Smudged":{"kva":"1000","hv":"11000","lv":"4?3","hvAmps":"52.49","lvAmps":"1333"}},g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button')),H={agrees:'It adds up','one fix fits':'One digit looks wrong','look again':'Look at the scan again'};
+function run(){var p={};FIELDS.forEach(function(f){p[f]=g(f).value});var c=check(p);g('h').textContent=H[c.verdict];g('w').textContent=c.why;g('r').className='r'+(c.verdict==='agrees'?' ok':'');FIELDS.forEach(function(f){var bad=(c.fixes.length===1?[c.fixes[0].field]:c.suspects).indexOf(f)>=0;g(f).className=bad?'s':'';g(f).setAttribute('aria-invalid',bad)});B.forEach(function(b){var x=X[b.textContent];b.setAttribute('aria-pressed',FIELDS.every(function(f){return x[f]===p[f]}))})}
+B.forEach(function(b){b.addEventListener('click',function(){FIELDS.forEach(function(f){g(f).value=X[b.textContent][f]});run()})});FIELDS.forEach(function(f){g(f).addEventListener('input',run)});B[1].click()})();</script></body></html>
