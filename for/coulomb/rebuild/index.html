@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>From a whole pack to one cell: a concept for Coulomb AI</title><meta name="description" content="A day of readings from a 96-cell battery pack, and a likely reason for the odd one out.">
+<meta property="og:title" content="From a whole pack to one cell: a concept for Coulomb AI"><meta property="og:description" content="A day of readings from a 96-cell battery pack, and a likely reason for the odd one out."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#120524;color:#fff;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}.note{background:#fff;color:#120524}h1{font-weight:300;letter-spacing:-.02em}h1 b{font-weight:700}h1+p{color:#c9c0d8}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #8b80a6;border-radius:99px;background:transparent;color:#fff}button[aria-pressed=true]{background:#3be0d8;border-color:#3be0d8;color:#120524}
+.r{padding:18px 0 16px;border-top:1px solid #4a3d66}.r h2{margin:0 0 4px;font-size:clamp(25px,5.6vw,34px);line-height:1.15;font-weight:700}.r p{margin:0;color:#ded8e8;max-width:62ch}
+.g{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:0 0 20px}.g button{border-radius:5px;border:1px solid transparent;padding:0;height:34px;font-size:13px;color:#fff}.g button[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px;border-color:#120524}@media(max-width:640px){.g{grid-template-columns:repeat(8,1fr)}.g button{height:30px}}
+canvas{display:block;width:100%;height:250px;margin:0 0 6px}.k{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 14px;font-size:16px;color:#ded8e8}.k i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:7px;background:#3be0d8}.k i.m{background:#a79bc4}#q{font-size:18px;margin:0 0 12px}.b{margin:0 0 12px}#f{font-size:15px;color:#c9c0d8;margin:14px 0 0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with Coulomb AI. Their real page is <a href="https://coulomb.ai/BatteryObservabilityPlatform">Battery Observability Platform</a>. The battery and its data are made up.</header>
+<main><h1>Which of <b>96 cells</b> is it?</h1><p>One day in an electric car, with a reading from every cell each ten seconds.</p>
+<div class="b" role="group" aria-label="Examples" id="e"><button type="button">Weak joint</button><button type="button">Low charge</button><button type="button">Loose wire</button><button type="button">Healthy</button></div>
+<div class="r" aria-live="polite"><h2 id="h"></h2><p id="y"></p></div>
+<div class="g" id="g" role="group" aria-label="Cells, brighter means further from the rest"></div>
+<div class="b" role="group" aria-label="How the chart is drawn" id="d"><button type="button">Keep every dip</button><button type="button">Average</button></div>
+<p id="q" aria-live="polite"></p><canvas id="c" role="img"></canvas><p class="k"><span><i></i><span id="n"></span></span><span><i class="m"></i>Middle of the pack</span></p>
+<p id="f"></p></main>
+<script>(function(){
+
+const LIMITS = { ohm: 0.00015, offset: 0.012, spike: 0.005, mirror: -0.8 };
+function minmax(v              , width        )               {
+  const out = new Float32Array(width * 2), step = v.length / width;
+  for (let x = 0; x < width; x++) {
+    const from = Math.floor(x * step), to = Math.max(from + 1, Math.floor((x + 1) * step));
+    let lo = Infinity, hi = -Infinity;
+    for (let k = from; k < to; k++) { if (v[k] < lo) lo = v[k]; if (v[k] > hi) hi = v[k]; }
+    out[x * 2] = lo; out[x * 2 + 1] = hi;
+  }
+  return out;
+}
+function average(v              , width        )               {
+  const out = new Float32Array(width), step = v.length / width;
+  for (let x = 0; x < width; x++) {
+    const from = Math.floor(x * step), to = Math.max(from + 1, Math.floor((x + 1) * step));
+    let sum = 0;
+    for (let k = from; k < to; k++) sum += v[k];
+    out[x] = sum / (to - from);
+  }
+  return out;
+}
+function median(p      )               {
+  const m = new Float32Array(p.t), row = new Float32Array(p.n);
+  for (let k = 0; k < p.t; k++) {
+    for (let c = 0; c < p.n; c++) row[c] = p.v[c * p.t + k];
+    row.sort(); m[k] = p.n % 2 ? row[p.n >> 1] : (row[p.n / 2 - 1] + row[p.n / 2]) / 2;
+  }
+  return m;
+}
+function fit(p      , m              ) {
+  let si = 0, sii = 0;
+  for (let k = 0; k < p.t; k++) { si += p.i[k]; sii += p.i[k] * p.i[k]; }
+  const den = p.t * sii - si * si, ohm = new Float64Array(p.n), offset = new Float64Array(p.n), rest                 = [];
+  for (let c = 0; c < p.n; c++) {
+    let sd = 0, sid = 0;
+    for (let k = 0; k < p.t; k++) { const d = p.v[c * p.t + k] - m[k]; sd += d; sid += d * p.i[k]; }
+    const slope = den > 0 ? (p.t * sid - si * sd) / den : 0;
+    ohm[c] = -slope; offset[c] = (sd - slope * si) / p.t;
+    const r = new Float32Array(p.t);
+    for (let k = 0; k < p.t; k++) r[k] = p.v[c * p.t + k] - m[k] - offset[c] - slope * p.i[k];
+    rest.push(r);
+  }
+  return { ohm, offset, rest };
+}
+function find(p      , m = median(p), lim = LIMITS)          {
+  const f = fit(p, m), low = (c        ) => { let x = Infinity; for (let k = 0; k < p.t; k++) x = Math.min(x, p.v[c * p.t + k]); return x; };
+  const make = (cell        , cause                  )          => ({ cell, cause, ohm: f.ohm[cell], offset: f.offset[cell], lowest: low(cell) });
+  let wire = -1, big = 0;
+  for (let c = 0; c + 1 < p.n; c++) {
+    let ab = 0, aa = 0, bb = 0; const a = f.rest[c], b = f.rest[c + 1];
+    for (let k = 0; k < p.t; k++) { ab += a[k] * b[k]; aa += a[k] * a[k]; bb += b[k] * b[k]; }
+    const size = Math.sqrt(Math.min(aa, bb) / p.t);
+    if (size > lim.spike && size > big && ab / Math.sqrt(aa * bb) < lim.mirror) { wire = c; big = size; }
+  }
+  if (wire >= 0) return make(wire, 'wire');
+  let r = 0, o = 0;
+  for (let c = 1; c < p.n; c++) { if (f.ohm[c] > f.ohm[r]) r = c; if (f.offset[c] < f.offset[o]) o = c; }
+  const joint = f.ohm[r] / lim.ohm, charge = -f.offset[o] / lim.offset;
+  if (Math.max(joint, charge) <= 1) return make(r, 'none');
+  return joint >= charge ? make(r, 'joint') : make(o, 'charge');
+}
+
+
+function rng(s        ) { return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const ocv = (s        ) => 3.35 + 0.75 * s + 0.09 * Math.sin(5 * s);
+function day(seed        , fault       , n = 96, t = 8640)       {
+  const u = rng(seed), g = () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u());
+  const i = new Float32Array(t), v = new Float32Array(n * t), capacity = 150 * 3600, soc = new Float64Array(t);
+  const trips = [[7.5 + u(), 0.9], [12.5 + u(), 0.6], [18 + u(), 1.1]], plug = 21.5 + u();
+  let s = 0.88, hard = 0, amp = 0;
+  for (let k = 0; k < t; k++) {
+    const h = k / 360, driving = trips.some(([a, d]) => h >= a && h < a + d);
+    if (driving) {
+      if (hard > 0) hard--; else { const x = u(); if (x < 0.035) { hard = 1 + Math.floor(u() * 2); amp = 190 + 90 * u(); } else amp = x < 0.2 ? -60 * u() : x < 0.35 ? 0 : 20 + 70 * u(); }
+      i[k] = amp;
+    } else { hard = 0; i[k] = h >= plug && s < 0.9 ? -45 : 0; }
+    s -= i[k] * 10 / capacity; soc[k] = s;
+  }
+  for (let c = 0; c < n; c++) {
+    const r = 0.0009 * (1 + 0.04 * g()) + (fault.cause === 'joint' && fault.cell === c ? fault.size : 0);
+    const ds = 0.002 * g() - (fault.cause === 'charge' && fault.cell === c ? fault.size : 0);
+    for (let k = 0; k < t; k++) v[c * t + k] = ocv(soc[k] + ds) - i[k] * r + 0.0008 * g();
+  }
+  if (fault.cause === 'wire') for (let k = 0; k < t; k++) if (u() < (Math.abs(i[k]) > 1 ? 0.06 : 0.004)) {
+    const x = fault.size * (0.4 + 0.6 * u()); v[fault.cell * t + k] -= x; v[(fault.cell + 1) * t + k] += x;
+  }
+  for (let k = 0; k < v.length; k++) v[k] = Math.round(v[k] * 1000) / 1000;
+  return { n, t, v, i };
+}
+
+var q=function(i){return document.getElementById(i)},E=[].slice.call(q('e').children),D=[].slice.call(q('d').children),X=[{cause:'joint',cell:40,size:.0008},{cause:'charge',cell:22,size:.05},{cause:'wire',cell:60,size:.3},{cause:'none',cell:0,size:0}],pack,mid,res,far,cell,avg=false,C=[];
+for(var i=0;i<96;i++){var b=document.createElement('button');b.type='button';b.textContent=i+1;(function(k){b.addEventListener('click',function(){cell=k;draw()})})(i);q('g').appendChild(b);C.push(b)}
+function one(k){return pack.v.subarray(k*pack.t,(k+1)*pack.t)}function low(a){var x=Infinity;for(var k=0;k<a.length;k++)if(a[k]<x)x=a[k];return x}
+function load(n){E.forEach(function(b,k){b.setAttribute('aria-pressed',String(k===n))});pack=day(21+n,X[n]);var t=performance.now();mid=median(pack);res=find(pack,mid);t=performance.now()-t;
+far=C.map(function(_,c){var x=0,a=one(c);for(var k=0;k<pack.t;k++)x=Math.max(x,Math.abs(a[k]-mid[k]));return x});cell=res.cell;var N=cell+1,mv=Math.round(-res.offset*1000);
+q('h').textContent={joint:'Cell '+N+': check its connection',charge:'Cell '+N+' holds less charge',wire:'Cells '+N+' and '+(N+1)+' are fine. Check the wire',none:'No cell stands out'}[res.cause];
+q('y').textContent={joint:'It drops when the motor pulls hard and rises while charging. That fits about '+(res.ohm*1000).toFixed(1)+' milliohms of extra resistance.',charge:'It sits about '+mv+' millivolts below the rest all day, even when parked.',wire:'When one reads low, the other reads high by the same amount. That points to the sense wire they share.',none:'All 96 cells stay within '+Math.ceil(Math.max.apply(0,far)*1000)+' millivolts of the middle, even under load.'}[res.cause];
+q('f').textContent=pack.v.length.toLocaleString('en')+' readings checked in '+Math.max(1,Math.round(t))+' ms on this device.';draw()}
+function draw(){var top=Math.max(.12,Math.max.apply(0,far));C.forEach(function(b,k){var a=Math.min(1,far[k]/top);b.style.background='rgb('+Math.round(52+a*160)+','+Math.round(36+a*24)+','+Math.round(84+a*40)+')';b.setAttribute('aria-pressed',String(k===cell));b.setAttribute('aria-label','Cell '+(k+1)+', up to '+Math.round(far[k]*1000)+' millivolts from the middle')});
+D.forEach(function(b,k){b.setAttribute('aria-pressed',String(avg===(k===1)))});
+var c=q('c'),r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight,L=44,W=Math.max(40,Math.floor(w-L));c.width=w*r;c.height=h*r;var x=c.getContext('2d');x.scale(r,r);var a=one(cell),lo=Math.min(low(a),low(mid)),hi=-Infinity;for(var k=0;k<a.length;k++)hi=Math.max(hi,a[k],mid[k]);lo=Math.floor(lo*5)/5;hi=Math.ceil(hi*5)/5;
+var Y=function(v){return 8+(hi-v)/(hi-lo)*(h-36)};x.font='13px Roboto,system-ui,sans-serif';x.fillStyle='#c9c0d8';x.strokeStyle='#3a2d55';x.lineWidth=1;var st=hi-lo>.9?.4:.2;for(var v=lo;v<=hi+.001;v+=st){x.fillText(v.toFixed(1)+' V',0,Y(v)+4);x.beginPath();x.moveTo(L,Y(v));x.lineTo(w,Y(v));x.stroke()}
+[6,12,18].forEach(function(t){x.fillText(t+':00',L+W*t/24-14,h-4)});
+function line(s,col){x.strokeStyle=col;x.lineWidth=1.4;x.beginPath();if(avg){var m=average(s,W);for(var p=0;p<W;p++)x.lineTo(L+p+.5,Y(m[p]));x.stroke();return low(m)}var m=minmax(s,W);for(var p=0;p<W;p++){x.lineTo(L+p+.5,Y(m[p*2+1]));x.lineTo(L+p+.5,Y(m[p*2])+.7)}x.stroke();return low(m)}
+var seen=line(a,'#3be0d8');line(mid,'#a79bc4');var real=low(a);q('n').textContent='Cell '+(cell+1);
+q('q').textContent=avg&&real<seen-.02?'Average hides it: cell '+(cell+1)+' really fell to '+real.toFixed(2)+' V, but the line stops at '+seen.toFixed(2)+' V.':'Lowest point of cell '+(cell+1)+': '+real.toFixed(2)+' V.';c.setAttribute('aria-label','Voltage of cell '+(cell+1)+' over the day, lowest '+real.toFixed(2)+' volts')}
+E.forEach(function(b,k){b.addEventListener('click',function(){load(k)})});D.forEach(function(b,k){b.addEventListener('click',function(){avg=k===1;draw()})});var z;addEventListener('resize',function(){clearTimeout(z);z=setTimeout(draw,120)});load(0)})();</script></body></html>

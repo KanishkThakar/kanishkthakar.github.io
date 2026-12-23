@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which of 96 cells is it? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One cell fell to 3.06 V. An averaged chart shows 3.41 V. The fix, and a working demo for the Frontend Web Developer role at Coulomb AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120524">
+<meta property="og:title" content="One cell fell to 3.06 V. An averaged chart shows 3.41 V.">
+<meta property="og:description" content="One cell fell to 3.06 V. An averaged chart shows 3.41 V. The fix, and a working demo for the Frontend Web Developer role at Coulomb AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#120524;--surface:#1c0d33;--text:#ffffff;--muted:#c9c0d8;--line:#4a3d66;--primary:#3be0d8;--onPrimary:#120524;--accent:#3be0d8;--radius:12px;--display:'Roboto';--body:'Roboto';--mono:'Roboto Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/coulomb/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/coulomb/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Which of 96 cells is it? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One cell fell to 3.06 V. An averaged chart shows 3.41 V. The fix, and a working demo for the Frontend Web Developer role at Coulomb AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Coulomb AI. <a href="https://coulomb.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Coulomb AI</span><span>Frontend Web Developer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Easily navigate from high-level analytics to cell-level details”<cite>— <a href="https://coulomb.ai/BatteryObservabilityPlatform" rel="noopener nofollow" target="_blank">coulomb.ai, read 23 Dec 2026</a></cite></blockquote>
+<h1>One cell fell to 3.06 V. An averaged chart shows 3.41 V.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Coulomb AI. A day of data from a 96-cell pack is 829,440 readings, and a phone chart is about 340 pixels wide. If each pixel is an average, short dips under load disappear. This demo keeps them, then points to the cell and a likely reason. The battery is made up.</p>
+<div class="btns"><a class="btn" href="#demo">Find the cell</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · All 829,440 readings checked in 26 ms</div><div>Measured on one Mac, in Node. The demo shows the time on your own device.</div><a href="https://kanishkthakar.github.io/for/coulomb/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/coulomb/</a></li><li><div class="meta">23 Dec 2026 · The careers form hides itself when sending fails</div><div>Its code hides the form on an error, so an applicant can’t see their answers or press Submit again.</div><a href="https://coulomb.ai/JoinUs/FrontendWebDeveloper" rel="noopener nofollow" target="_blank">https://coulomb.ai/JoinUs/FrontendWebDeveloper</a></li><li><div class="meta">23 Dec 2026 · The home page sends one 3.1 MB script</div><div>That’s the compressed size. It includes 11 pictures stored as text inside the code.</div><a href="https://coulomb.ai/" rel="noopener nofollow" target="_blank">https://coulomb.ai/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What else was seen on the site.</h2><p>Eight public pages were read on 23 December 2026. These are the ones worth fixing first.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Today</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Home page on a phone</td><td>At 390 pixels wide, the page is 500 wide, so it scrolls sideways</td><td>Let the wide sections shrink</td></tr><tr><td>Failed application</td><td>The form disappears behind an error picture</td><td>Keep the form and its answers, with a “try again” button</td></tr><tr><td>Home page script</td><td>3.1 MB, with pictures inside</td><td>Load the animations as separate files, when they’re needed</td></tr><tr><td>Search results</td><td>None of the eight pages has a description</td><td>Write one line for each</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">cells.ts: keep the dip, then find the reason.</h2><p>Each cell’s gap to the middle of the pack is split in two: a part that grows with current, which suggests resistance, and a part that doesn’t, which suggests charge. If two neighbours move in opposite directions by the same amount, it blames the wire they share.</p><p>It got all 400 test packs right, but the same made-up battery model produced the data, so real packs will be harder. It looks for one fault at a time and ignores temperature and ageing.</p>
+<pre><code>// From a day of pack data to one cell, and a likely reason. Voltages in volts, current in amps (positive when driving).
+export type Pack = { n: number, t: number, v: Float32Array, i: Float32Array }; // v[cell * t + step]
+export type Finding = { cell: number, cause: &#x27;none&#x27; | &#x27;joint&#x27; | &#x27;charge&#x27; | &#x27;wire&#x27;, ohm: number, offset: number, lowest: number };
+export const LIMITS = { ohm: 0.00015, offset: 0.012, spike: 0.005, mirror: -0.8 };
+
+// One lowest and one highest value per pixel, so a ten-second dip is still drawn on a whole-day chart.
+export function minmax(v: Float32Array, width: number): Float32Array {
+  const out = new Float32Array(width * 2), step = v.length / width;
+  for (let x = 0; x &lt; width; x++) {
+    const from = Math.floor(x * step), to = Math.max(from + 1, Math.floor((x + 1) * step));
+    let lo = Infinity, hi = -Infinity;
+    for (let k = from; k &lt; to; k++) { if (v[k] &lt; lo) lo = v[k]; if (v[k] &gt; hi) hi = v[k]; }
+    out[x * 2] = lo; out[x * 2 + 1] = hi;
+  }
+  return out;
+}
+
+// The usual shortcut, for comparison: one average per pixel.
+export function average(v: Float32Array, width: number): Float32Array {
+  const out = new Float32Array(width), step = v.length / width;
+  for (let x = 0; x &lt; width; x++) {
+    const from = Math.floor(x * step), to = Math.max(from + 1, Math.floor((x + 1) * step));
+    let sum = 0;
+    for (let k = from; k &lt; to; k++) sum += v[k];
+    out[x] = sum / (to - from);
+  }
+  return out;
+}
+
+export function median(p: Pack): Float32Array {
+  const m = new Float32Array(p.t), row = new Float32Array(p.n);
+  for (let k = 0; k &lt; p.t; k++) {
+    for (let c = 0; c &lt; p.n; c++) row[c] = p.v[c * p.t + k];
+    row.sort(); m[k] = p.n % 2 ? row[p.n &gt;&gt; 1] : (row[p.n / 2 - 1] + row[p.n / 2]) / 2;
+  }
+  return m;
+}
+
+// Each cell&#x27;s gap to the pack median is split into a part that grows with current (resistance) and a part that doesn&#x27;t (charge).
+export function fit(p: Pack, m: Float32Array) {
+  let si = 0, sii = 0;
+  for (let k = 0; k &lt; p.t; k++) { si += p.i[k]; sii += p.i[k] * p.i[k]; }
+  const den = p.t * sii - si * si, ohm = new Float64Array(p.n), offset = new Float64Array(p.n), rest: Float32Array[] = [];
+  for (let c = 0; c &lt; p.n; c++) {
+    let sd = 0, sid = 0;
+    for (let k = 0; k &lt; p.t; k++) { const d = p.v[c * p.t + k] - m[k]; sd += d; sid += d * p.i[k]; }
+    const slope = den &gt; 0 ? (p.t * sid - si * sd) / den : 0;
+    ohm[c] = -slope; offset[c] = (sd - slope * si) / p.t;
+    const r = new Float32Array(p.t);
+    for (let k = 0; k &lt; p.t; k++) r[k] = p.v[c * p.t + k] - m[k] - offset[c] - slope * p.i[k];
+    rest.push(r);
+  }
+  return { ohm, offset, rest };
+}
+
+export function find(p: Pack, m = median(p), lim = LIMITS): Finding {
+  const f = fit(p, m), low = (c: number) =&gt; { let x = Infinity; for (let k = 0; k &lt; p.t; k++) x = Math.min(x, p.v[c * p.t + k]); return x; };
+  const make = (cell: number, cause: Finding[&#x27;cause&#x27;]): Finding =&gt; ({ cell, cause, ohm: f.ohm[cell], offset: f.offset[cell], lowest: low(cell) });
+  // A loose sense wire moves two neighbours by the same amount in opposite directions. Their sum stays right, so neither cell is at fault.
+  let wire = -1, big = 0;
+  for (let c = 0; c + 1 &lt; p.n; c++) {
+    let ab = 0, aa = 0, bb = 0; const a = f.rest[c], b = f.rest[c + 1];
+    for (let k = 0; k &lt; p.t; k++) { ab += a[k] * b[k]; aa += a[k] * a[k]; bb += b[k] * b[k]; }
+    const size = Math.sqrt(Math.min(aa, bb) / p.t);
+    if (size &gt; lim.spike &amp;&amp; size &gt; big &amp;&amp; ab / Math.sqrt(aa * bb) &lt; lim.mirror) { wire = c; big = size; }
+  }
+  if (wire &gt;= 0) return make(wire, &#x27;wire&#x27;);
+  let r = 0, o = 0;
+  for (let c = 1; c &lt; p.n; c++) { if (f.ohm[c] &gt; f.ohm[r]) r = c; if (f.offset[c] &lt; f.offset[o]) o = c; }
+  const joint = f.ohm[r] / lim.ohm, charge = -f.offset[o] / lim.offset;
+  if (Math.max(joint, charge) &lt;= 1) return make(r, &#x27;none&#x27;);
+  return joint &gt;= charge ? make(r, &#x27;joint&#x27;) : make(o, &#x27;charge&#x27;);
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test cells.test.ts; node compare.ts
+✔ every dip survives: lowest and highest match the raw data at any width
+✔ one short dip is kept by minmax and hidden by averaging
+✔ a chart wider than the data still has a value in every pixel
+✔ median of an even number of cells
+✔ a weak joint is found, with its resistance
+✔ a cell with less charge is found
+✔ a loose sense wire is not blamed on the cell, even at either end of the pack
+✔ a healthy pack raises nothing
+✔ a parked day with no current at all does not break the sums
+ℹ pass 9
+ℹ fail 0
+
+$ node compare.ts
+none    100/100 right {}
+joint   100/100 right {}
+charge  100/100 right {}
+wire    100/100 right {}
+readings 829440 find ms 26 lowest raw 3.06 minmax 340 px 3.06 average 340 px 3.41</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>curl -s --compressed -o /dev/null -w &quot;%{size_download}\n&quot; https://coulomb.ai/_next/static/chunks/pages/index-f559c572b7b1b1c6.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Pick a fault, tap a cell, then switch the chart to “Average”.</p><div class="demo"><div id="co"><style>#co button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#co iframe{width:100%;height:1120px;border:1px solid var(--line);border-radius:10px;background:#fff}#coO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="coA" aria-pressed="false">Section today</button> <button type="button" id="coB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="coO" hidden><div><p>On 23 Dec 2026, the “Faster Root Cause Analysis” part of <a href="https://coulomb.ai/BatteryObservabilityPlatform">coulomb.ai</a> was a paragraph and a picture. It says people can go “from high-level analytics to cell-level details”. The product itself wasn’t tested.</p></div></div>
+<div id="coN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="coT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('coO').hidden=n;q('coN').hidden=!n;q('coA').setAttribute('aria-pressed',!n);q('coB').setAttribute('aria-pressed',n);q('coT').textContent=n?"Demo: a visitor can try it.":"Today: the page describes it."}q('coA').addEventListener('click',function(){show(false)});q('coB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Frontend Web Developer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with a diploma in electronics. I’ve been building software for two years.</p><div class="cards"><div class="card"><h3>Apps for clients</h3><p>At Taiuo Tech I built with FastAPI, React, Next.js and Expo for clients in the US.</p></div><div class="card"><h3>Data people can use</h3><p>My NMIMS Exam Timetable Generator has a React front end over a Python solver.</p></div><div class="card"><h3>Data science</h3><p>Thermal Comfort Forecasting compares 11 models. LeafScope, which I co-wrote, reports its weak result next to its strong one.</p></div><div class="card"><h3>What I would be learning</h3><p>D3 and Svelte, and how your customers read battery data day to day.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want this on one of your real screens?</h2><p>I can start immediately and move to Bengaluru.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frontend Web Developer%20at%20Coulomb AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Coulomb_AI_Frontend_Web_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Coulomb AI. Colours and type follow <a href="https://coulomb.ai/" rel="noopener nofollow">Coulomb AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
