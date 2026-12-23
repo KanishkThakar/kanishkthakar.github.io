@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoken budgets in Hindi, Gujarati and English, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Dedh crore” is 1,50,00,000. “Bhej do” is not 2. The fix, and a working demo for the Voice AI Engineer role at Rana AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“Dedh crore” is 1,50,00,000. “Bhej do” is not 2.">
+<meta property="og:description" content="“Dedh crore” is 1,50,00,000. “Bhej do” is not 2. The fix, and a working demo for the Voice AI Engineer role at Rana AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#eff5f5;--text:#0a1216;--muted:#4b5a60;--line:#d3dede;--primary:#07525a;--onPrimary:#ffffff;--accent:#07626b;--radius:16px;--display:'Space Grotesk';--body:'Inter';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ranaai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ranaai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Spoken budgets in Hindi, Gujarati and English, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Dedh crore” is 1,50,00,000. “Bhej do” is not 2. The fix, and a working demo for the Voice AI Engineer role at Rana AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Rana AI. <a href="https://ranaai.in/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Rana AI</span><span>Voice AI Engineer · Fully remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“structured detail-extraction (budget, timeline, intent, appointment time)”<cite>— <a href="https://ranaai.in/careers/voice-ai-engineer" rel="noopener nofollow" target="_blank">From the responsibilities in your job post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>“Dedh crore” is 1,50,00,000. “Bhej do” is not 2.</h1>
+<p class="lede">Your agents pull the budget out of a call. This demo reads budgets the way people say them in Hindi, Gujarati and English, and asks when the unit is missing.</p>
+<div class="btns"><a class="btn" href="#demo">Say a budget</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>Voice AI Engineer, fully remote, ₹7–10 LPA, 1 to 3 years: turn-taking, interruptions, code-switching, tool calling and evaluation.</div><a href="https://ranaai.in/careers/voice-ai-engineer" rel="noopener nofollow" target="_blank">https://ranaai.in/careers/voice-ai-engineer</a></li><li><div class="meta">24 Dec 2026 · Hinglish on your home page</div><div>The caller in your clinic example says “kal Dr. Sharma available hain?”. The demo expects the same mix of Hindi and English.</div><a href="https://ranaai.in/" rel="noopener nofollow" target="_blank">https://ranaai.in/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Eight callers, one lead card, in your website&#x27;s style.</h2><p>The callers are made up. I haven&#x27;t measured how Rana handles these sentences today.</p><div class="tablewrap"><table><thead><tr><th scope="col">The caller says</th><th scope="col">On the card</th></tr></thead><tbody><tr><td>dedh crore</td><td>₹1.5 crore</td></tr><tr><td>saadhe teen lakh</td><td>₹3.5 lakh</td></tr><tr><td>do teen lakh ke beech</td><td>₹2 lakh to ₹3 lakh</td></tr><tr><td>mane sava lakh nu budget che</td><td>₹1.25 lakh</td></tr><tr><td>paune do crore</td><td>₹1.75 crore</td></tr><tr><td>bas pachaas samajh lo</td><td>asks: thousand, lakh or crore?</td></tr><tr><td>details bhej do please</td><td>no amount, because this “do” means “give”</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1050px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://ranaai.in/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A wrong budget sends the lead to the wrong person.</h2><p>If “sava do lakh” becomes 2 lakh, nobody notices. If “pachaas” becomes 50 lakh, a cold lead turns hot. So the demo writes a number only when there is one clear reading.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">budget.py: a check behind the model.</h2><p>A language model can carry the conversation. This would run as a small tool that turns the caller&#x27;s words into a number, or into a question.</p><p>One test says 4,000 random amounts with sava, paune and saadhe, and every one comes back right.</p><p>Limits: it reads Hindi and Gujarati in Latin letters, not in their own scripts, and it knows about 25 numbers rather than all of 1 to 99. Spellings differ, so your transcripts would add more. It works on text, so a word that speech recognition gets wrong stays wrong. The version on this page matches Python on 8,000 random sentences.</p>
+<pre><code>&quot;&quot;&quot;The caller says a budget in Hindi, Gujarati or English. Write down the number, or ask.
+
+Indian speech has its own fractions: dedh 1.5, dhai 2.5, sava 1.25 (sava do is 2.25), paune do 1.75, saadhe teen 3.5.
+&quot;do teen lakh&quot; is a range, 2 to 3 lakh. &quot;do&quot; can also mean &quot;give&quot;, so a number without a unit is never guessed.
+Amounts are whole rupees.
+&quot;&quot;&quot;
+import re
+
+ONES = {w: i for i, ws in {1: &quot;ek one&quot;, 2: &quot;do be two&quot;, 3: &quot;teen tran three&quot;, 4: &quot;char chaar four&quot;, 5: &quot;paanch panch five&quot;, 6: &quot;chhe chhah chha six&quot;, 7: &quot;saat sat seven&quot;, 8: &quot;aath aanth eight&quot;,
+                           9: &quot;nau nav nine&quot;, 10: &quot;das dus ten&quot;, 12: &quot;barah baar twelve&quot;, 15: &quot;pandrah pandar fifteen&quot;, 20: &quot;bees vees twenty&quot;, 25: &quot;pachees pachis twenty-five&quot;, 30: &quot;tees trees thirty&quot;,
+                           40: &quot;chalis chaalis forty&quot;, 50: &quot;pachaas pachas fifty&quot;, 60: &quot;saath-saath saith sixty&quot;, 75: &quot;pachattar seventy-five&quot;, 80: &quot;assi eighty&quot;, 90: &quot;nabbe nevu ninety&quot;}.items() for w in ws.split()}
+WHOLE = {&quot;dedh&quot;: 150, &quot;dodh&quot;: 150, &quot;dhai&quot;: 250, &quot;adhai&quot;: 250, &quot;adhi&quot;: 250}                  # a full number by itself
+PART = {&quot;sava&quot;: 25, &quot;savva&quot;: 25, &quot;paune&quot;: -25, &quot;pona&quot;: -25, &quot;saadhe&quot;: 50, &quot;sadhe&quot;: 50, &quot;sada&quot;: 50, &quot;saada&quot;: 50}   # added to the next number
+UNIT = {&quot;sau&quot;: 100, &quot;so&quot;: 100, &quot;hundred&quot;: 100, &quot;hazaar&quot;: 1000, &quot;hazar&quot;: 1000, &quot;hajar&quot;: 1000, &quot;thousand&quot;: 1000, &quot;k&quot;: 1000,
+        &quot;lakh&quot;: 100000, &quot;lakhs&quot;: 100000, &quot;lac&quot;: 100000, &quot;lacs&quot;: 100000, &quot;crore&quot;: 10000000, &quot;crores&quot;: 10000000, &quot;karod&quot;: 10000000, &quot;cr&quot;: 10000000}
+JOIN = {&quot;se&quot;, &quot;thi&quot;, &quot;to&quot;, &quot;ya&quot;, &quot;ke&quot;}
+
+
+def words(text):
+    return re.findall(r&quot;[0-9]+(?:\.[0-9]{1,2})?|[a-z]+(?:-[a-z]+)?&quot;, text.lower().replace(&quot;,&quot;, &quot;&quot;))
+
+
+def value(w, i):
+    &quot;&quot;&quot;The number starting at word i, times 100, and how many words it used.&quot;&quot;&quot;
+    t = w[i]
+    if re.match(&quot;^[0-9]&quot;, t):
+        a, _, b = t.partition(&quot;.&quot;)
+        return int(a) * 100 + int((b + &quot;00&quot;)[:2]), 1
+    if t in PART:
+        if i + 1 &lt; len(w) and w[i + 1] in ONES:
+            return ONES[w[i + 1]] * 100 + PART[t], 2
+        if i + 1 &lt; len(w) and w[i + 1] in UNIT and PART[t] != 50:
+            return 100 + PART[t], 1                                       # &quot;sava lakh&quot; is 1.25 lakh, &quot;pona lakh&quot; is 0.75
+        return None, 1
+    return (WHOLE[t], 1) if t in WHOLE else (ONES[t] * 100, 1) if t in ONES else (None, 1)
+
+
+def rupees(n):
+    if n % 100000 == 0 and n &lt; 10000000 and n:
+        return f&quot;₹{n // 100000} lakh&quot;
+    for size, name in ((10000000, &quot;crore&quot;), (100000, &quot;lakh&quot;)):
+        if n &gt;= size and n % (size // 100) == 0:
+            return &quot;₹&quot; + re.sub(r&quot;\.?0+$&quot;, &quot;&quot;, f&quot;{n // size}.{n % size // (size // 100):02d}&quot;) + &quot; &quot; + name
+    s = str(n)
+    return &quot;₹&quot; + (re.sub(&quot;(?&lt;=[0-9])(?=(?:[0-9]{2})+$)&quot;, &quot;,&quot;, s[:-3]) + &quot;,&quot; if len(s) &gt; 3 else &quot;&quot;) + s[-3:]
+
+
+def budget(text):
+    w, i, found, loose = words(text), 0, [], False
+    while i &lt; len(w):
+        a, n = value(w, i)
+        if a is None:
+            i += 1
+            continue
+        j = i + n
+        if j &lt; len(w) and w[j] in UNIT:                                   # one amount, perhaps in two parts: &quot;ek lakh bees hazaar&quot;
+            total, unit = a * UNIT[w[j]] // 100, UNIT[w[j]]
+            j += 1
+            while j &lt; len(w):
+                b, m = value(w, j)
+                if b is None or j + m &gt;= len(w) or UNIT.get(w[j + m], unit) &gt;= unit:
+                    break
+                unit = UNIT[w[j + m]]
+                total, j = total + b * unit // 100, j + m + 1
+            found.append((total, total))
+        else:
+            k = j + 1 if j &lt; len(w) and w[j] in JOIN else j               # &quot;do se teen lakh&quot;, &quot;do teen lakh&quot;
+            b, m = value(w, k) if k &lt; len(w) else (None, 1)
+            if b is not None and b &gt; a and k + m &lt; len(w) and w[k + m] in UNIT:
+                u = UNIT[w[k + m]]
+                found.append((a * u // 100, b * u // 100))
+                j = k + m + 1
+            elif w[i] != &quot;do&quot; and w[i] != &quot;to&quot;:
+                loose = True                                              # &quot;pachaas&quot;: thousand or lakh?
+        i = j
+    if len(found) == 1:
+        low, high = found[0]
+        return {&quot;state&quot;: &quot;ok&quot;, &quot;low&quot;: low, &quot;high&quot;: high, &quot;say&quot;: rupees(low) if low == high else f&quot;{rupees(low)} to {rupees(high)}&quot;}
+    if found:
+        return {&quot;state&quot;: &quot;ask&quot;, &quot;low&quot;: None, &quot;high&quot;: None, &quot;say&quot;: &quot;Two amounts heard: &quot; + &quot; and &quot;.join(rupees(a) if a == b else f&quot;{rupees(a)} to {rupees(b)}&quot; for a, b in found) + &quot;. Ask which one&quot;}
+    return {&quot;state&quot;: &quot;ask&quot;, &quot;low&quot;: None, &quot;high&quot;: None, &quot;say&quot;: &quot;A number without a unit. Ask: thousand, lakh or crore?&quot; if loose else &quot;No amount yet. Ask for the budget&quot;}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_budget), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_budget</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Say yours.</h2><p>Type it the way you would say it. It runs in your browser and nothing is sent.</p><div class="demo"><div id="rb"><style>#rb input{width:100%;box-sizing:border-box;font:18px/1.5 var(--body);padding:13px 16px;border:1px solid #6d7a80;border-radius:14px;background:#fff;color:#0a1216;margin-top:5px}#rb .bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#rb button{font:15px var(--body);background:#fff;color:#0a1216;border:1px solid #6d7a80;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;text-align:left}#rb .tt{font:600 1.5em var(--display);margin:20px 0 4px;overflow-wrap:anywhere}</style><label>What the caller says, in Hindi, Gujarati or English<input id="rbt" autocomplete="off" spellcheck="false"></label><div class="bs" id="rbs"></div><div aria-live="polite"><p class="tt" id="rbh"></p><p id="rbn"></p></div></div>
+<script>(function(){var ONES={"ek": 1, "one": 1, "do": 2, "be": 2, "two": 2, "teen": 3, "tran": 3, "three": 3, "char": 4, "chaar": 4, "four": 4, "paanch": 5, "panch": 5, "five": 5, "chhe": 6, "chhah": 6, "chha": 6, "six": 6, "saat": 7, "sat": 7, "seven": 7, "aath": 8, "aanth": 8, "eight": 8, "nau": 9, "nav": 9, "nine": 9, "das": 10, "dus": 10, "ten": 10, "barah": 12, "baar": 12, "twelve": 12, "pandrah": 15, "pandar": 15, "fifteen": 15, "bees": 20, "vees": 20, "twenty": 20, "pachees": 25, "pachis": 25, "twenty-five": 25, "tees": 30, "trees": 30, "thirty": 30, "chalis": 40, "chaalis": 40, "forty": 40, "pachaas": 50, "pachas": 50, "fifty": 50, "saath-saath": 60, "saith": 60, "sixty": 60, "pachattar": 75, "seventy-five": 75, "assi": 80, "eighty": 80, "nabbe": 90, "nevu": 90, "ninety": 90},WHOLE={"dedh": 150, "dodh": 150, "dhai": 250, "adhai": 250, "adhi": 250},PART={"sava": 25, "savva": 25, "paune": -25, "pona": -25, "saadhe": 50, "sadhe": 50, "sada": 50, "saada": 50},UNIT={"sau": 100, "so": 100, "hundred": 100, "hazaar": 1000, "hazar": 1000, "hajar": 1000, "thousand": 1000, "k": 1000, "lakh": 100000, "lakhs": 100000, "lac": 100000, "lacs": 100000, "crore": 10000000, "crores": 10000000, "karod": 10000000, "cr": 10000000},JOIN=["ke", "se", "thi", "to", "ya"];
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+function words(t){return t.toLowerCase().replace(/,/g,"").match(/[0-9]+(?:\.[0-9]{1,2})?|[a-z]+(?:-[a-z]+)?/g)||[]}
+function value(w,i){var t=w[i],x=w[i+1];if(/^[0-9]/.test(t)){var p=t.split(".");return[+p[0]*100+ +((p[1]||"")+"00").slice(0,2),1]}if(has(PART,t)){if(i+1<w.length&&has(ONES,x))return[ONES[x]*100+PART[t],2];if(i+1<w.length&&has(UNIT,x)&&PART[t]!==50)return[100+PART[t],1];return[null,1]}return has(WHOLE,t)?[WHOLE[t],1]:has(ONES,t)?[ONES[t]*100,1]:[null,1]}
+function rupees(n){if(n%1e5===0&&n<1e7&&n)return"₹"+n/1e5+" lakh";var z=[[1e7,"crore"],[1e5,"lakh"]];for(var i=0;i<2;i++){var s=z[i][0];if(n>=s&&n%(s/100)===0)return"₹"+(Math.floor(n/s)+"."+("0"+Math.floor(n%s/(s/100))).slice(-2)).replace(/\.?0+$/,"")+" "+z[i][1]}var q=String(n);return"₹"+(q.length>3?q.slice(0,-3).replace(/(\d)(?=(?:\d{2})+$)/g,"$1,")+",":"")+q.slice(-3)}
+function budget(text){var w=words(text),i=0,F=[],loose=false,f=Math.floor;while(i<w.length){var v=value(w,i),a=v[0],j,b;if(a===null){i++;continue}j=i+v[1];if(j<w.length&&has(UNIT,w[j])){var u=UNIT[w[j]],t=f(a*u/100);j++;while(j<w.length){b=value(w,j);if(b[0]===null||j+b[1]>=w.length||!has(UNIT,w[j+b[1]])||UNIT[w[j+b[1]]]>=u)break;u=UNIT[w[j+b[1]]];t+=f(b[0]*u/100);j+=b[1]+1}F.push([t,t])}else{var k=j<w.length&&JOIN.indexOf(w[j])>=0?j+1:j;b=k<w.length?value(w,k):[null,1];if(b[0]!==null&&b[0]>a&&k+b[1]<w.length&&has(UNIT,w[k+b[1]])){var y=UNIT[w[k+b[1]]];F.push([f(a*y/100),f(b[0]*y/100)]);j=k+b[1]+1}else if(w[i]!=="do"&&w[i]!=="to")loose=true}i=j}var show=function(p){return p[0]===p[1]?rupees(p[0]):rupees(p[0])+" to "+rupees(p[1])};if(F.length===1)return{state:"ok",low:F[0][0],high:F[0][1],say:show(F[0])};if(F.length)return{state:"ask",low:null,high:null,say:"Two amounts heard: "+F.map(show).join(" and ")+". Ask which one"};return{state:"ask",low:null,high:null,say:loose?"A number without a unit. Ask: thousand, lakh or crore?":"No amount yet. Ask for the budget"}}
+var C=["budget dedh crore tak hai", "saadhe teen lakh, usse zyada nahi", "do teen lakh ke beech", "mane sava lakh nu budget che", "paune do crore, 2 BHK chahiye", "ek lakh bees hazaar per month", "bas pachaas samajh lo", "details bhej do please"];
+var q=function(i){return document.getElementById(i)};function run(){var r=budget(q('rbt').value);q('rbh').textContent=r.say+(/[?]$/.test(r.say)?'':'.');q('rbn').textContent=r.state==='ok'?'Written to the lead card as '+(r.low===r.high?r.low:r.low+' to '+r.high)+'.':'Nothing is written until the caller answers.'}C.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){q('rbt').value=t;run()};q('rbs').append(b)});q('rbt').value=C[0];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Voice AI Engineer · Fully remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>A voice system in three languages</h3><p>Soul Yatri Voice is my speech-to-speech prototype in English, Hindi and Gujarati. It runs on the device.</p></div><div class="card"><h3>Turn-taking and interruptions</h3><p>My voice prototypes for Soul Yatri cover streaming speech recognition, turn detection, interruption handling and memory.</p></div><div class="card"><h3>Agents that act, with approval</h3><p>Human Graph connects voice agents to browser actions, with a person approving steps.</p></div><div class="card"><h3>I can judge the calls</h3><p>I speak Hindi, Gujarati and English. I don&#x27;t speak Telugu.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years in software, with FastAPI work for US clients. My voice projects are prototypes, not live phone lines. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which word costs you the most calls?</h2><p>I can start immediately, fully remote from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Voice AI Engineer%20at%20Rana AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Rana_AI_Voice_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Rana AI. Colours and type follow <a href="https://ranaai.in/" rel="noopener nofollow">Rana AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
