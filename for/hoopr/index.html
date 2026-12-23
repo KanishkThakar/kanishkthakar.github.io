@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat cuts that keep every word whole, 5 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Cut on the beat. Never in the middle of a word. The fix, and a working demo for the AI Engineer (SDE-1) role at Hoopr. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0e10">
+<meta property="og:title" content="Cut on the beat. Never in the middle of a word.">
+<meta property="og:description" content="Cut on the beat. Never in the middle of a word. The fix, and a working demo for the AI Engineer (SDE-1) role at Hoopr. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#0e0e10;--surface:#17161a;--text:#f2efe9;--muted:#b8b4ae;--line:#2e2c33;--primary:#ff5c80;--onPrimary:#16080c;--accent:#ff5c80;--radius:14px;--display:'Manrope';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/hoopr/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/hoopr/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Beat cuts that keep every word whole, 5 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Cut on the beat. Never in the middle of a word. The fix, and a working demo for the AI Engineer (SDE-1) role at Hoopr. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Hoopr. <a href="https://hoopr.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Hoopr</span><span>AI Engineer (SDE-1) · Mumbai, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build AI-powered video editing capabilities, including automated cuts, scene detection, intelligent transitions, beat synchronisation”<cite>— <a href="https://hoopr.ai/careers/sde-1-mumbai" rel="noopener nofollow" target="_blank">From your AI Engineer (SDE-1) post, seen 23 Dec 2026</a></cite></blockquote>
+<h1>Cut on the beat. Never in the middle of a word.</h1>
+<p class="lede">A cut on every beat is easy, and it often chops a sentence. An editor waits for the next beat between two words. This demo does the same, and it picks the best set of cuts for the whole video.</p>
+<div class="btns"><a class="btn" href="#demo">Move the beat</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 23 Dec 2026</p><ul class="evidence"><li><div class="meta">23 Dec 2026 · The role</div><div>AI Engineer (SDE-1), Mumbai, up to 2 years. Automated cuts, beat sync, captions, and matching creators with songs.</div><a href="https://hoopr.ai/careers/sde-1-mumbai" rel="noopener nofollow" target="_blank">https://hoopr.ai/careers/sde-1-mumbai</a></li><li><div class="meta">23 Dec 2026 · The job page asks for a designer</div><div>Under “What we&#x27;re looking for”, the AI Engineer page lists UI/UX design, typography and Figma. It looks like text from another job, and it may turn good engineers away.</div><a href="https://hoopr.ai/careers/sde-1-mumbai" rel="noopener nofollow" target="_blank">https://hoopr.ai/careers/sde-1-mumbai</a></li><li><div class="meta">23 Dec 2026 · The brands link is broken</div><div>“For Brands” on your home page leads to hooprbrandsolutions.com, which says “Site not found” (404).</div><a href="https://hoopr.ai/" rel="noopener nofollow" target="_blank">https://hoopr.ai/</a></li><li><div class="meta">23 Dec 2026 · On a slow phone</div><div>The home page&#x27;s main content took 10 seconds to appear in a slow-phone test.</div><a href="https://hoopr.ai/" rel="noopener nofollow" target="_blank">https://hoopr.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">An auto-edit screen in your website&#x27;s style.</h2><p>This is an idea, and I haven&#x27;t seen your editor from the inside. The clip is a made-up list of word times, not a real video. The play button makes a simple beat in your browser, with a higher sound at each cut.</p><div class="tablewrap"><table><thead><tr><th scope="col">The song</th><th scope="col">This demo&#x27;s cuts, no word chopped</th><th scope="col">Chopped by a cut on every fourth beat</th></tr></thead><tbody><tr><td>Slow, 78 beats a minute</td><td>3 of 4 on the beat, 1 between two words</td><td>3 words</td></tr><tr><td>Steady, 96 beats a minute</td><td>5 of 5 on the beat</td><td>5 words</td></tr><tr><td>Fast, 128 beats a minute</td><td>6 of 6 on the beat</td><td>5 words</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1750px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://hoopr.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What an editor does without thinking.</h2><p>Each choice is a small rule in the code.</p><div class="tablewrap"><table><thead><tr><th scope="col">The moment</th><th scope="col">A simple beat cutter</th><th scope="col">This demo</th></tr></thead><tbody><tr><td>The beat falls inside a word</td><td>cuts the word</td><td>waits for another beat</td></tr><tr><td>Two good beats are close together</td><td>cuts twice</td><td>keeps the shot above a shortest length</td></tr><tr><td>A long sentence covers every beat</td><td>cuts it anyway</td><td>cuts between two words, and says it is off the beat</td></tr><tr><td>The first beat of a bar is free</td><td>treats all beats the same</td><td>prefers it, when the pace still fits</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">beat_cut.py: the best cuts for the whole clip.</h2><p>It looks at every allowed place and finds the set with the lowest total cost (dynamic programming). So one early cut never spoils the ones after it.</p><p>One test tries every possible set of cuts on 150 short clips. The demo&#x27;s answer was as good as the best one each time. In 1,500 longer clips, it never cut a word or broke the shot limits.</p><p>Limits: it needs word times and a steady beat, so speech recognition and beat detection come first. It doesn&#x27;t look at the picture, so it can&#x27;t see a gesture or a camera move. The costs are my own guess and need real edits to tune them. The version on this page matches Python on 5,000 random clips.</p>
+<pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Choose where to cut a short video: on the beat, at the pace you want, and never in the middle of a word.
+
+  python3 beat_cut.py clip.json
+
+Cutting on every beat is easy, and it often chops a sentence. An editor waits for the next beat that falls
+between two words. This finds the best set of cuts for the whole clip, not one cut at a time.
+All times are whole milliseconds.
+&quot;&quot;&quot;
+import json, sys
+
+OFF_BAR, OFF_BEAT = 300, 3000   # the cost of a beat that doesn&#x27;t start a bar, and of a cut that isn&#x27;t on a beat
+
+
+def spots(clip):
+    &quot;&quot;&quot;Every place where a cut is allowed: {time: &quot;bar&quot; | &quot;beat&quot; | &quot;gap&quot;}.&quot;&quot;&quot;
+    length, bpm, words = clip[&quot;length&quot;], clip[&quot;bpm&quot;], clip[&quot;words&quot;]
+    inside = lambda t: any(a &lt; t &lt; b for a, b in words)
+    out, k = {}, 0
+    while True:
+        t = (clip[&quot;first_beat&quot;] * bpm + k * 60000) // bpm
+        if t &gt;= length:
+            break
+        if t &gt; 0 and not inside(t):
+            out[t] = &quot;beat&quot; if k % 4 else &quot;bar&quot;
+        k += 1
+    edges = sorted(words)
+    for (_, a), (b, _) in zip(edges, edges[1:]):
+        if b &gt; a:
+            out.setdefault((a + b) // 2, &quot;gap&quot;)
+    return {t: out[t] for t in sorted(out) if not inside(t)}
+
+
+def cost(shot, pace, kind):
+    return (shot - pace) ** 2 // 1000 + {&quot;bar&quot;: 0, &quot;beat&quot;: OFF_BAR, &quot;gap&quot;: OFF_BEAT}[kind]
+
+
+def cuts(clip):
+    &quot;&quot;&quot;Return [[time, kind], ...], or None if no set of cuts fits the shortest and longest shot.&quot;&quot;&quot;
+    kinds = spots(clip)
+    points = [0, *kinds, clip[&quot;length&quot;]]
+    best = {0: (0, None)}
+    for i, t in enumerate(points[1:], 1):
+        kind = kinds.get(t, &quot;bar&quot;)   # the end of the clip costs nothing extra
+        for s in points[:i]:
+            if s in best and clip[&quot;shortest&quot;] &lt;= t - s &lt;= clip[&quot;longest&quot;]:
+                c = best[s][0] + cost(t - s, clip[&quot;pace&quot;], kind)
+                if t not in best or c &lt; best[t][0]:
+                    best[t] = (c, s)
+    if clip[&quot;length&quot;] not in best:
+        return None
+    path, t = [], best[clip[&quot;length&quot;]][1]
+    while t:
+        path.append([t, kinds[t]])
+        t = best[t][1]
+    return path[::-1]
+
+
+if __name__ == &quot;__main__&quot;:
+    clip = json.load(open(sys.argv[1], encoding=&quot;utf-8&quot;))
+    found = cuts(clip)
+    if found is None:
+        print(&quot;No set of cuts fits. Allow shorter or longer shots.&quot;)
+    for t, kind in found or []:
+        print(f&quot;{t / 1000:.2f} s  {({&#x27;bar&#x27;: &#x27;on the first beat of a bar&#x27;, &#x27;beat&#x27;: &#x27;on a beat&#x27;, &#x27;gap&#x27;: &#x27;between two words, not on a beat&#x27;})[kind]}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">5 passing (python3 -m unittest test_beat_cut), 23 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_beat_cut</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change the music.</h2><p>Move the speed and the shot length. Turn your sound on if you want to hear it.</p><div class="demo"><div id="bc"><style>#bct{position:relative;height:96px;border-radius:12px;overflow:hidden;background:#232127}#bct i{position:absolute;top:0;bottom:0}#bct .w{top:34px;bottom:14px;background:#7d7884;border-radius:3px}#bct .b{width:1px;background:#8f8a97;bottom:70px}#bct .f{width:2px;background:#f2efe9;bottom:64px}#bct .c{width:3px;margin-left:-1px;background:#ff5c80}#bct .gap{background:#e08a00}#bc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:16px}#bc input[type=range]{width:100%;height:32px;accent-color:#ff5c80}#bca{font:700 1.35em var(--display);margin:16px 0 4px}#bc button{font:600 15px var(--body);background:#ff5c80;color:#16080c;border:0;border-radius:26px;padding:12px 20px;min-height:44px;cursor:pointer;margin-top:12px}#bc small{color:var(--muted);font-size:14px}</style><div id="bct" role="img" aria-label="Timeline with spoken words, beats and cuts"></div><small>Grey blocks are spoken words. Short lines are beats, and long pink lines are cuts.</small><div class="g"><label>Music speed: <b id="bc1"></b><input type="range" id="bcb" min="70" max="160" value="96"></label><label>Length of a shot: about <b id="bc2"></b><input type="range" id="bcp" min="1000" max="4000" step="250" value="2500"></label></div><p id="bca" aria-live="polite"></p><p id="bcl"></p><button type="button" id="bcs">Play the beat and cuts</button></div>
+<script>(function(){var OFF_BAR=300,OFF_BEAT=3000;
+function spots(c){var n=c.length,w=c.words,ins=function(t){return w.some(function(x){return x[0]<t&&t<x[1]})},o=new Map();for(var k=0;;k++){var t=Math.floor((c.first_beat*c.bpm+k*60000)/c.bpm);if(t>=n)break;if(t>0&&!ins(t))o.set(t,k%4?'beat':'bar')}var e=w.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});for(var i=0;i+1<e.length;i++){var a=e[i][1],b=e[i+1][0];if(b>a){var m=Math.floor((a+b)/2);if(!o.has(m))o.set(m,'gap')}}return Array.from(o).filter(function(x){return !ins(x[0])}).sort(function(a,b){return a[0]-b[0]})}
+function cost(s,p,k){return Math.floor((s-p)*(s-p)/1000)+{bar:0,beat:OFF_BAR,gap:OFF_BEAT}[k]}
+function cuts(c){var K=spots(c),kind=new Map(K),P=[0].concat(K.map(function(x){return x[0]}),[c.length]),best=new Map([[0,[0,null]]]);for(var i=1;i<P.length;i++){var t=P[i],k=kind.get(t)||'bar';for(var j=0;j<i;j++){var s=P[j];if(best.has(s)&&c.shortest<=t-s&&t-s<=c.longest){var v=best.get(s)[0]+cost(t-s,c.pace,k);if(!best.has(t)||v<best.get(t)[0])best.set(t,[v,s])}}}if(!best.has(c.length))return null;var path=[],t=best.get(c.length)[1];while(t){path.push([t,kind.get(t)]);t=best.get(t)[1]}return path.reverse()}
+function line(el,c,r){el.textContent='';var pc=function(t){return t/c.length*100+'%'},add=function(k,l,w){var e=document.createElement('i');e.className=k;e.style.left=pc(l);if(w)e.style.width=pc(w);el.append(e);return e};c.words.forEach(function(w){add('w',w[0],w[1]-w[0])});for(var k=0;;k++){var t=Math.floor((c.first_beat*c.bpm+k*60000)/c.bpm);if(t>=c.length)break;add(k%4?'b':'b f',t)}(r||[]).forEach(function(x){add('c '+x[1],x[0])})}
+function player(btn,get){var A,stop=null;btn.onclick=function(){if(stop){stop();return}var X=window.AudioContext||window.webkitAudioContext;if(!X)return;A=A||new X();if(A.resume)A.resume();var c=get(),r=cuts(c)||[],g=A.createGain(),t0=A.currentTime+.08,hit=function(t,f,v,d){var o=A.createOscillator(),e=A.createGain();o.frequency.value=f;e.gain.setValueAtTime(v,t0+t/1000);e.gain.exponentialRampToValueAtTime(.001,t0+t/1000+d);o.connect(e);e.connect(g);o.start(t0+t/1000);o.stop(t0+t/1000+d)};g.gain.value=.5;g.connect(A.destination);for(var k=0;;k++){var t=Math.floor((c.first_beat*c.bpm+k*60000)/c.bpm);if(t>=c.length)break;hit(t,k%4?180:120,.5,.12)}r.forEach(function(x){hit(x[0],1300,.45,.2)});btn.textContent='Stop';var id=setTimeout(function(){stop&&stop()},c.length+300);stop=function(){clearTimeout(id);g.disconnect();stop=null;btn.textContent='Play the beat and cuts'}}}
+var q=function(i){return document.getElementById(i)},C={"length": 15000, "bpm": 96, "first_beat": 200, "pace": 2500, "shortest": 900, "longest": 4500, "words": [[300, 620], [660, 1010], [1050, 1720], [2300, 2590], [2620, 3180], [3220, 3480], [3500, 4120], [4900, 5240], [5260, 5910], [5950, 6420], [7000, 7310], [7340, 8020], [8060, 8390], [8420, 9150], [9900, 10240], [10280, 10930], [10960, 11480], [12200, 12640], [12680, 13350], [13390, 14100]]};function get(){return Object.assign({},C,{bpm:+q('bcb').value,pace:+q('bcp').value,longest:Math.max(4500,+q('bcp').value+2000)})}function run(){var c=get(),r=cuts(c),n=(r||[]).filter(function(x){return x[1]!=='gap'}).length;q('bc1').textContent=c.bpm+' beats a minute';q('bc2').textContent=c.pace/1000+' seconds';line(q('bct'),c,r);q('bca').textContent=r?r.length+' cuts, '+n+' on the beat, none inside a word':'No set of cuts fits';q('bcl').textContent=r?'Cuts at '+r.map(function(x){return (x[0]/1000).toFixed(2)+' s'}).join(', ')+'.':'Try a different speed or shot length.'}q('bcb').oninput=q('bcp').oninput=run;player(q('bcs'),get);run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer (SDE-1) · Mumbai, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I edit videos and I build AI tools, both in Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>I edit</h3><p>I edited the short film The Weight of Silence, and I make short-form videos.</p></div><div class="card"><h3>Speech and audio</h3><p>Soul Yatri Voice is a speech-to-speech system for English, Hindi and Gujarati that runs on the device.</p></div><div class="card"><h3>Models, measured honestly</h3><p>I co-authored LeafScope, an image study with PyTorch. The model scored 99.41% on its own kind of images and 17.51% on outside ones, and the study reports both.</p></div><div class="card"><h3>Backends</h3><p>Python, FastAPI, PostgreSQL and Docker, with workflows for US clients at Taiuo Tech.</p></div><div class="card"><h3>What you should know</h3><p>I have about 2 years of building software, and my B.Tech in Data Science runs until July 2028. I haven&#x27;t built a recommendation system at work yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Can I try this on ten real reels?</h2><p>I live in Mumbai, can work from your office and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer (SDE-1)%20at%20Hoopr">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Hoopr_AI_Engineer_SDE_1.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 23 Dec 2026. Not affiliated with Hoopr. Colours and type follow <a href="https://hoopr.ai/" rel="noopener nofollow">Hoopr’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
