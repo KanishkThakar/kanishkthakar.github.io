@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Why is this invoice too high? A concept for ProcWing AI</title><meta name="description" content="Open an invoice and see what to pay, what to question, and the message to send.">
+<meta property="og:title" content="Why is this invoice too high? A concept for ProcWing AI"><meta property="og:description" content="Open an invoice and see what to pay, what to question, and the message to send."><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.note{padding:12px 20px;font-size:15px}.note a{color:inherit}main{max-width:920px;margin:0 auto;padding:34px 20px}h1{font-size:clamp(28px,5vw,42px);line-height:1.13;letter-spacing:-.02em;margin:0 0 8px}h1+p{margin:0 0 22px;max-width:62ch}body{background:#f7f8fb;color:#14171c;font-family:"Hanken Grotesk",system-ui,sans-serif}.note{background:#14171c;color:#fff}h1{font-family:Spectral,Georgia,serif;font-weight:600}h1+p{color:#4a5160}button{font:inherit;padding:10px 18px;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:2px}.b{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}button{border:1px solid #1f55cf;border-radius:8px;background:#fff;color:#1b4bb8}button[aria-pressed=true]{background:#1b4bb8;color:#fff}
+.c{background:#fff;border:1px solid #d9dee8;border-radius:14px;padding:22px}.m{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 16px}.m div{border-left:4px solid #b9c3d6;padding-left:13px}.m .p{border-color:#1f7a4d}.m .q{border-color:#c2570c}.m span{display:block;color:#4a5160;font-size:15px}.m b{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #d9dee8;padding:11px 0}li b{white-space:nowrap;font-variant-numeric:tabular-nums}.l{background:#eef3ff;border-radius:12px;padding:16px 18px;margin-top:14px}.l small{display:block;font-size:15px;color:#4a5160;margin-bottom:4px}.l p{margin:0}</style></head>
+<body><header class="note">Unofficial concept by Kanishk Thakar, not affiliated with ProcWing AI. The real product is at <a href="https://procwing.ai/">procwing.ai</a>. This order is made up, and no message is sent.</header>
+<main><h1>Why is this invoice too high?</h1><p>Order 4821 is for 40 steel racks and 100 crates. Pick the invoice that arrived.</p>
+<div class="b" role="group" aria-label="Invoices"><button type="button">Price went up</button><button type="button">40 crates missing</button><button type="button">Billed before</button><button type="button">Surprise freight</button><button type="button">Three at once</button><button type="button">All correct</button></div>
+<div class="c" aria-live="polite"><div class="m"><div><span>Invoice says</span><b id="t"></b></div><div class="p"><span>Pay now</span><b id="p"></b></div><div class="q"><span>Ask about</span><b id="q"></b></div></div><ul id="l"></ul><div class="l"><small id="lh"></small><p id="lt"></p></div></div></main>
+<script>(function(){
+
+const rupees = (p        ) => (p < 0 ? '-' : '') + '₹' + (Math.abs(Math.round(p)) / 100).toLocaleString('en-IN', { minimumFractionDigits: Math.round(p) % 100 ? 2 : 0 });
+function match(order       , delivered                        , billed                        , inv         , paidNos           = [])         {
+  if (paidNos.includes(inv.no)) return { decision: 'hold', pay: 0, gap: inv.total, parts: [], say: `Invoice ${inv.no} has been paid before.` };
+  const parts         = [], tax = (n        ) => n * (100 + inv.gst) / 100;
+  const add = (why             , item        , amount        , say        ) => { if (amount) parts.push({ why, item, amount, say }); };
+  let agreed = 0, sum = 0;
+  for (const l of inv.lines) {
+    sum += l.qty * l.price;
+    const o = order.lines.find(x => x.item === l.item);
+    if (!o) { add('not ordered', l.item, tax(l.qty * l.price), `${l.item} isn’t on the order.`); continue; }
+    const came = delivered[l.item] ?? 0, before = billed[l.item] ?? 0;
+    const missing = Math.min(l.qty, Math.max(0, before + l.qty - came));
+    const twice = Math.min(missing, Math.max(0, came > 0 ? Math.min(before, came) : 0)), late = missing - twice, ok = l.qty - missing;
+    add('price', l.item, tax(ok * (l.price - o.price)), `${l.item}: ${rupees(l.price)} each, but ${rupees(o.price)} was agreed.`);
+    add('already billed', l.item, tax(twice * l.price), `${l.item}: ${twice} were on an earlier invoice.`);
+    add('not delivered', l.item, tax(late * l.price), `${l.item}: ${late} haven’t arrived.`);
+    agreed += ok * o.price;
+  }
+  add('GST rate', 'GST', agreed * (inv.gst - order.gst) / 100, `GST is ${inv.gst}%, but the order says ${order.gst}%.`);
+  let charges = 0, allowed = 0;
+  for (const [name, n] of Object.entries(inv.charges ?? {})) { const a = Math.min(n, order.charges?.[name] ?? 0); charges += n; allowed += a; add('extra charge', name, n - a, a ? `${name} is ${rupees(n)}, but ${rupees(a)} was agreed.` : `${name} wasn’t agreed.`); }
+  const pay = agreed * (100 + order.gst) / 100 + allowed, slip = inv.total - (sum * (100 + inv.gst) / 100 + charges);
+  if (Math.abs(slip) >= 100) add('adding up', 'Total', slip, `The invoice’s own total is off by ${rupees(slip)}.`);
+  const gap = inv.total - pay;
+  if (Math.abs(gap) < 100) return { decision: 'pay', pay: inv.total, gap: 0, parts: [], say: 'It matches the order and the delivery.' };
+  if (gap < 0) return { decision: 'pay', pay: inv.total, gap, parts, say: `It’s ${rupees(-gap)} less than agreed. Pay it, and tell the supplier.` };
+  return { decision: 'pay part', pay, gap, parts, say: `Pay ${rupees(pay)} now. Ask about ${rupees(gap)}.` };
+}
+const letter = (order       , inv         , a        ) => a.decision !== 'pay part' ? '' :
+  `Hello, thank you for invoice ${inv.no} on order ${order.no}. ${a.parts.map(p => p.say).join(' ')} We can pay ${rupees(a.pay)} now. Could you send a corrected invoice, or explain the ${rupees(a.gap)}?`;
+
+var O={"no":"4821","gst":18,"lines":[{"item":"Steel racks","qty":40,"price":620000},{"item":"Crates","qty":100,"price":31000}]},X={"Price went up":[{"Steel racks":40,"Crates":100},{},{"no":"INV-1093","gst":18,"lines":[{"item":"Steel racks","qty":40,"price":651000},{"item":"Crates","qty":100,"price":31000}],"charges":{},"total":34385200}],"40 crates missing":[{"Steel racks":40,"Crates":60},{},{"no":"INV-1093","gst":18,"lines":[{"item":"Steel racks","qty":40,"price":620000},{"item":"Crates","qty":100,"price":31000}],"charges":{},"total":32922000}],"Billed before":[{"Steel racks":40,"Crates":100},{"Crates":100},{"no":"INV-1093","gst":18,"lines":[{"item":"Steel racks","qty":40,"price":620000},{"item":"Crates","qty":100,"price":31000}],"charges":{},"total":32922000}],"Surprise freight":[{"Steel racks":40,"Crates":100},{},{"no":"INV-1093","gst":18,"lines":[{"item":"Steel racks","qty":40,"price":620000},{"item":"Crates","qty":100,"price":31000}],"charges":{"Freight":350000},"total":33272000}],"Three at once":[{"Steel racks":40,"Crates":90},{},{"no":"INV-1093","gst":18,"lines":[{"item":"Steel racks","qty":40,"price":651000},{"item":"Crates","qty":100,"price":31000}],"charges":{"Freight":350000},"total":34735200}],"All correct":[{"Steel racks":40,"Crates":100},{},{"no":"INV-1093","gst":18,"lines":[{"item":"Steel racks","qty":40,"price":620000},{"item":"Crates","qty":100,"price":31000}],"charges":{},"total":32922000}]},g=function(i){return document.getElementById(i)},B=[].slice.call(document.querySelectorAll('.b button'));
+function run(k){var c=X[k],a=match(O,c[0],c[1],c[2]),u=g('l');g('t').textContent=rupees(c[2].total);g('p').textContent=rupees(a.pay);g('q').textContent=rupees(a.gap);u.textContent='';a.parts.forEach(function(p){var e=document.createElement('li'),s=document.createElement('span'),b=document.createElement('b');s.textContent=p.say;b.textContent=rupees(p.amount);e.appendChild(s);e.appendChild(b);u.appendChild(e)});var m=letter(O,c[2],a);g('lh').textContent=m?'Draft for a person to check and send':'No message needed';g('lt').textContent=m||a.say;B.forEach(function(b){b.setAttribute('aria-pressed',b.textContent===k)})}
+B.forEach(function(b){b.addEventListener('click',function(){run(b.textContent)})});run('Price went up')})();</script></body></html>
