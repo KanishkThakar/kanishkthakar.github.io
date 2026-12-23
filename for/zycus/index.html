@@ -88,14 +88,14 @@ SURE, LOW, UNUSUAL = 0.80, 0.02, 0.10   # needed to name a bird; the score for a
 
 def combine(sighting, birds):
     &quot;&quot;&quot;Return {bird: share}, from the photo, the call and the month. The shares add up to 1.&quot;&quot;&quot;
-    raw = {}
+    raw, total = {}, 0.0
     for name, b in birds.items():
         x = 1.0
         for source in (&quot;photo&quot;, &quot;call&quot;):
             if sighting.get(source):
                 x *= max(sighting[source].get(name, 0.0), LOW)
         raw[name] = x if sighting[&quot;month&quot;] in b[&quot;months&quot;] else x * UNUSUAL
-    total = sum(raw.values())
+        total += raw[name]
     return {name: x / total for name, x in raw.items()}
 
 
