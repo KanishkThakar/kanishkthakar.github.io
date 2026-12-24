@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A reel that loops with no join, 7 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Whoa. Play that again. Actually, it already did. The fix, and a working demo for the Video Editor role at Bleqk Media. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Whoa. Play that again. Actually, it already did.">
+<meta property="og:description" content="Whoa. Play that again. Actually, it already did. The fix, and a working demo for the Video Editor role at Bleqk Media. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f8fd;--text:#14181f;--muted:#5a5a60;--line:#d9e4f5;--primary:#0b57d0;--onPrimary:#ffffff;--accent:#116dff;--radius:8px;--display:'Oswald';--body:'Quicksand';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/bleqk-media/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/bleqk-media/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A reel that loops with no join, 7 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Whoa. Play that again. Actually, it already did. The fix, and a working demo for the Video Editor role at Bleqk Media. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Bleqk Media. <a href="https://www.bleqk.media/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Bleqk Media</span><span>Video Editor · Jagatpur, Ahmedabad, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Enhance video content with special effects, transitions, and music”<cite>— <a href="https://www.bleqk.media/career" rel="noopener nofollow" target="_blank">Bleqk Media, Video Editor post, read 24 Dec 2026</a></cite></blockquote>
+<h1>Whoa. Play that again. Actually, it already did.</h1>
+<p class="lede">Your site promises edits that make people say &quot;Whoa. Play that again.&quot; This is a demo made for this application with AI coding tools, and it takes that line literally. The camera dives into a phone, the phone shows the same reel, and four seconds later you are back where you started.</p>
+<div class="btns"><a class="btn" href="#demo">Find the join</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri. Long-form</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · Your Video Editing page</div><div>&quot;something that makes people stop, feel, and say, Whoa. Play that again.&quot;</div><a href="https://www.bleqk.media/service/video-editing" rel="noopener nofollow" target="_blank">https://www.bleqk.media/service/video-editing</a></li><li><div class="meta">24 Dec 2026 · Your careers page</div><div>Video Editor, at least 1 year of experience.</div><a href="https://www.bleqk.media/career" rel="noopener nofollow" target="_blank">https://www.bleqk.media/career</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The page that sells video editing has no video.</h2><p>On 24 December 2026 your Video Editing page had a great opening line, a drawing of an editing screen, and no edited video. The portfolio page listed 21 clients without a video either. One looping reel in place of the drawing would prove the promise in four seconds.</p><p>A small one: the footer already says &quot;Copyright 2027&quot;, a week early.</p><div class="tablewrap"><table><thead><tr><th scope="col">On your Video Editing page</th><th scope="col">Now</th><th scope="col">With a loop</th></tr></thead><tbody><tr><td>What moves</td><td>Nothing I could find</td><td>The reel itself</td></tr><tr><td>Time to prove the promise</td><td>A paragraph</td><td>4 seconds</td></tr><tr><td>When it ends</td><td>Not applicable</td><td>It does not</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">playagain.js: view() and inside().</h2><p>The phone screen has exactly the same shape as the reel, and the camera dives towards the one point that never moves. The tests check that the last frame and the first frame match to a thousandth of a pixel.</p><p>The scene is drawn. With a real shoot I would film a phone lying flat, track its four corners and put the clip on its own screen. The maths stays the same.</p>
+<pre><code>&#x27;use strict&#x27;;
+// A reel with no last frame. The camera dives into a phone that shows the same reel, so the end is the beginning.
+const LOOP = 4, PLAYS = 3, LENGTH = LOOP * PLAYS;
+const W = 1080, H = 1920, K = 0.3;
+// Top left corner of the phone screen inside the scene. The screen has the same shape as the reel.
+const SCREEN = { x: 392, y: 640, w: W * K, h: H * K };
+// The one point that stays still during the dive.
+const FIX = { x: SCREEN.x / (1 - K), y: SCREEN.y / (1 - K) };
+const part = t =&gt; { const u = (t % LOOP) / LOOP; return u; };
+const zoom = t =&gt; Math.pow(1 / K, part(t));
+// Where a point of the scene lands on the viewer&#x27;s screen.
+const view = (p, t) =&gt; { const z = zoom(t); return { x: FIX.x + (p.x - FIX.x) * z, y: FIX.y + (p.y - FIX.y) * z }; };
+// The same point, one phone deeper.
+const inside = p =&gt; ({ x: SCREEN.x + p.x * K, y: SCREEN.y + p.y * K });
+// Every small movement in the scene must also repeat with the loop, or the join would show.
+const wave = (t, n, shift) =&gt; Math.sin(2 * Math.PI * (n * part(t) + (shift || 0)));
+const play = t =&gt; Math.min(PLAYS, Math.floor(t / LOOP + 1e-9) + 1);
+module.exports = { LOOP, PLAYS, LENGTH, W, H, K, SCREEN, FIX, part, zoom, view, inside, wave, play };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (node --test playagain.test.js), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test playagain.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try to find where it starts again.</h2><p>Press Play, or drag slowly past one third.</p><div class="demo"><div><p id="zo" aria-live="polite"></p><p><button type="button" id="zp">Play</button></p><svg id="zs" viewBox="0 0 1080 1920" role="img" aria-label="A reel that dives into a phone and loops" style="width:100%;max-width:380px;display:block;border-radius:18px;background:#6f4526"></svg><p><label>Moment <input id="zm" type="range" min="0" max="1000" value="190" style="width:100%;max-width:380px"></label></p></div>
+<script>
+(function(){
+const LOOP = 4, PLAYS = 3, LENGTH = LOOP * PLAYS;
+const W = 1080, H = 1920, K = 0.3;
+const SCREEN = { x: 392, y: 640, w: W * K, h: H * K };
+const FIX = { x: SCREEN.x / (1 - K), y: SCREEN.y / (1 - K) };
+const part = t => { const u = (t % LOOP) / LOOP; return u; };
+const zoom = t => Math.pow(1 / K, part(t));
+const view = (p, t) => { const z = zoom(t); return { x: FIX.x + (p.x - FIX.x) * z, y: FIX.y + (p.y - FIX.y) * z }; };
+const inside = p => ({ x: SCREEN.x + p.x * K, y: SCREEN.y + p.y * K });
+const wave = (t, n, shift) => Math.sin(2 * Math.PI * (n * part(t) + (shift || 0)));
+const play = t => Math.min(PLAYS, Math.floor(t / LOOP + 1e-9) + 1);
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let t=2.3,on=false,t0=0,raf=0,first=true;const F='font-family="Oswald,sans-serif"';const tx=(x,y,s,z,w,f,a,o,e)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" '+F+' font-size="'+z.toFixed(1)+'" font-weight="'+w+'" fill="'+f+'" text-anchor="'+(a||"middle")+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+'>'+s+"</text>";const rr=(x,y,w,h,r,f,o,e)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+r+'" fill="'+f+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+"/>";
+
+const circ=(x,y,r,f,e)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" '+(e||"")+"/>";
+function flower(x,y,r){let s="";for(let k=0;k<14;k++)s+='<ellipse cx="'+x+'" cy="'+(y-r*.68)+'" rx="'+r*.24+'" ry="'+r*.42+'" fill="'+(k%2?"#f59e0b":"#fbbf24")+'" transform="rotate('+(k*25.7).toFixed(1)+" "+x+" "+y+')"/>';for(let k=0;k<9;k++)s+='<ellipse cx="'+x+'" cy="'+(y-r*.34)+'" rx="'+r*.2+'" ry="'+r*.3+'" fill="#ea7a0c" transform="rotate('+k*40+" "+x+" "+y+')"/>';return s+circ(x,y,r*.18,"#b45309")}
+function table(z){let s=rr(0,0,1080,1920,0,"#8a5632");for(let k=0;k<8;k++)s+=rr(k*140,0,5,1920,0,"#6f4526")+rr(k*140+50,0,2,1920,0,"#7b4c2b");
+s+=circ(205,430,150,"#5f3a20",'opacity=".5"')+circ(195,415,142,"#e9eef2")+circ(195,415,104,"#fff")+circ(195,415,86,"#b9712f")+circ(195,415,70,"#cf8a45");[0,1,2].forEach(k=>{const w=wave(z,1,k/3);s+='<path d="M'+(150+k*46)+" 400C"+(120+k*46+30*w).toFixed(1)+" 320 "+(190+k*46-30*w).toFixed(1)+" 270 "+(150+k*46+18*w).toFixed(1)+' 190" stroke="#fff" stroke-width="15" fill="none" stroke-linecap="round" opacity="'+(.26+.12*w).toFixed(3)+'"/>'});
+s+=flower(900,330,120)+flower(800,480,84)+flower(975,510,70);
+s+='<g transform="rotate(-9 190 1480)">'+rr(20,1290,330,430,16,"#f8f3e6")+rr(20,1290,46,430,10,"#116dff")+[0,1,2,3,4,5].map(k=>rr(96,1360+k*56,k%2?170:220,10,5,"#c9bfa6")).join("")+"</g>"+'<g transform="rotate(24 300 1300)">'+rr(290,1180,24,330,12,"#f59e0b")+'<path d="M290 1510L302 1552L314 1510Z" fill="#f3d9b1"/></g>';
+s+=circ(885,1590,170,"#5f3a20",'opacity=".45"')+circ(875,1575,164,"#f1f5f4")+circ(875,1575,128,"#dfe7e5")+[[820,1540,-12],[925,1590,18]].map(q=>'<path d="M'+q[0]+" "+(q[1]-66)+"L"+(q[0]+72)+" "+(q[1]+48)+"L"+(q[0]-72)+" "+(q[1]+48)+'Z" fill="#d08a3a" stroke="#b06d24" stroke-width="8" stroke-linejoin="round" transform="rotate('+q[2]+" "+q[0]+" "+q[1]+')"/>').join("");
+const p=SCREEN;s+=rr(p.x-8,p.y-24,p.w+44,p.h+72,54,"#3a2415",.5)+rr(p.x-22,p.y-36,p.w+44,p.h+72,52,"#111418")+rr(p.x-22,p.y-36,p.w+44,p.h+72,52,"none",1,'stroke="#3b424c" stroke-width="5"')+rr(p.x+p.w/2-34,p.y-23,68,11,6,"#2a3038");return s}
+function nest(z,n){let s=table(z);if(n>0)s+='<svg x="'+SCREEN.x+'" y="'+SCREEN.y+'" width="'+SCREEN.w+'" height="'+SCREEN.h+'" viewBox="0 0 1080 1920">'+nest(z,n-1)+"</svg>";else s+=rr(SCREEN.x,SCREEN.y,SCREEN.w,SCREEN.h,0,"#8a5632");return s}
+function draw(){const z=zoom(t),n=play(t);let s='<g transform="translate('+(FIX.x*(1-z)).toFixed(3)+" "+(FIX.y*(1-z)).toFixed(3)+") scale("+z.toFixed(5)+')">'+nest(t,4)+"</g>";
+s+=rr(0,0,1080,250,0,"#0b0f16",.78)+tx(540,120,"WHOA. PLAY THAT AGAIN.",92,700,"#fff")+tx(540,205,n===1?"It will. By itself.":n===2?"It did. Did you see the join?":"And again. There is no join.",54,500,"#8fbcff");
+s+=rr(0,1740,1080,180,0,"#0b0f16",.78)+[1,2,3].map(k=>rr(90+(k-1)*310,1800,280,22,11,"#fff",.25)+rr(90+(k-1)*310,1800,280*Math.max(0,Math.min(1,t/LOOP-(k-1))),22,11,"#116dff")).join("")+tx(540,1880,"Play "+n+" of "+PLAYS,46,600,"#fff");
+g("zs").innerHTML=s;g("zp").textContent=on?"Pause":"Play";g("zo").innerHTML=ok("Play "+n+" of "+PLAYS+".")+" Zoom "+z.toFixed(2)+"x. The frame at 4 seconds is the frame at 0.";if(on)g("zm").value=t/LENGTH*1000}
+function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=LENGTH){t=LENGTH;on=false}draw();if(on)raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=x=>{stop();on=true;first=false;t=x;t0=performance.now()-x*1000;raf=requestAnimationFrame(step)};
+g("zm").addEventListener("input",()=>{stop();t=+g("zm").value/1000*LENGTH;draw()});g("zp").addEventListener("click",()=>{if(on)stop();else go(first||t>=LENGTH-.05?0:t);draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor · Jagatpur, Ahmedabad, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Short-form that travelled</h3><p>My most-viewed reel edit, on @lucknowiinjapan, has about 293k views.</p></div><div class="card"><h3>Your tool list</h3><p>I have 2 years of experience in video editing and motion graphics, in Premiere Pro, CapCut and After Effects.</p></div><div class="card"><h3>Many versions per ad</h3><p>I work at Yatri Media, a UGC and video editing agency where each ad gets 20 to 50 versions to test hooks and keep the winners.</p></div><div class="card"><h3>Gujarati speaker, ready to move</h3><p>I speak Gujarati, Hindi and English. I live in Mumbai, can move to Ahmedabad and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one client people scroll past.</h2><p>Full-time, in your Ahmedabad office.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor%20at%20Bleqk Media">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Bleqk_Media_Video_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Bleqk Media. Colours and type follow <a href="https://www.bleqk.media/" rel="noopener nofollow">Bleqk Media’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
