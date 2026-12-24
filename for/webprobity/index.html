@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>which totals an assistant should refuse, 3 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Two totals were allowed. Together they are Neha&#x27;s salary. The fix, and a working demo for the AI Solutions Engineer role at Webprobity. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Two totals were allowed. Together they are Neha&#x27;s salary.">
+<meta property="og:description" content="Two totals were allowed. Together they are Neha&#x27;s salary. The fix, and a working demo for the AI Solutions Engineer role at Webprobity. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f3fb;--text:#1f0a3c;--muted:#5b4b72;--line:#e3dcec;--primary:#1f0a3c;--onPrimary:#ffffff;--accent:#5a2ca0;--radius:16px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/webprobity/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/webprobity/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="which totals an assistant should refuse, 3 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Two totals were allowed. Together they are Neha&#x27;s salary. The fix, and a working demo for the AI Solutions Engineer role at Webprobity. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Webprobity. <a href="https://webprobity.com/services/llm-development" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Webprobity</span><span>AI Solutions Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Only what you allow. Access follows each user&#x27;s role”<cite>— <a href="https://webprobity.com/services/llm-development" rel="noopener nofollow" target="_blank">Your answer to “Can it see private data?”, seen 24 Dec 2026</a></cite></blockquote>
+<h1>Two totals were allowed. Together they are Neha&#x27;s salary.</h1>
+<p class="lede">A role can block one person&#x27;s pay and still allow team totals. Take last month&#x27;s total from this month&#x27;s, and the new joiner&#x27;s pay is left. This demo spots that before the assistant answers, without looking at any figure.</p>
+<div class="btns"><a class="btn" href="#demo">Check a chat</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>AI Solutions Engineer, full-time, remote. The listing gives no years, tools or pay.</div><a href="https://webprobity.com/careers" rel="noopener nofollow" target="_blank">https://webprobity.com/careers</a></li><li><div class="meta">24 Dec 2026 · What you build</div><div>Models connected to documents, ERP and CRM, with limits on what they can see and do.</div><a href="https://webprobity.com/services/llm-development" rel="noopener nofollow" target="_blank">https://webprobity.com/services/llm-development</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Four short chats.</h2><p>The people and questions are made up. I haven&#x27;t seen how your assistants handle totals.</p><div class="tablewrap"><table><thead><tr><th scope="col">Chat</th><th scope="col">Where it stops</th></tr></thead><tbody><tr><td>The same team, before and after Neha</td><td>Second total: shows Neha</td></tr><tr><td>Three totals of two people each</td><td>Third total: shows all three</td></tr><tr><td>Vikram asks for a total of two, himself included</td><td>Second total: shows Farhan</td></tr><tr><td>Two teams and the whole office</td><td>Nowhere. All three are safe</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:940px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://webprobity.com/services/llm-development" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Every question was fine alone.</h2><p>Three pairs look harmless. Together they are three equations with three unknowns, so all three salaries come out. A rule that checks one question at a time can&#x27;t see that. The assistant has to remember what it already told this person.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">totals.py: 1,500 random chats, checked a second way.</h2><p>The tests work out every refusal again with exact fractions and a different method.</p><p>Limits: it covers totals only, and averages when the head count is known. It doesn&#x27;t catch near guesses, or two colleagues who compare notes. The version on this page matches Python on 8,000 random chats.</p>
+<pre><code>&quot;&quot;&quot;An assistant may answer totals but never one person&#x27;s figure. Which totals give someone away?
+
+Line: question | names in the total (commas)        Optional first line: asked by: NAME   (that person already knows their own figure)
+Each total is one equation. A question is refused when it and the earlier answers together would fix a single person&#x27;s figure.
+No figures are needed to decide this.
+&quot;&quot;&quot;
+import re
+from math import gcd
+
+
+def tidy(v):
+    g = 0
+    for x in v.values():
+        g = gcd(g, x)
+    return {k: x // g for k, x in v.items() if x}
+
+
+def minus(v, row, p):
+    &quot;&quot;&quot;v with column p removed, using a row that has p.&quot;&quot;&quot;
+    out = {k: v.get(k, 0) * row[p] - row.get(k, 0) * v[p] for k in {**v, **row}}
+    return tidy(out) if any(out.values()) else {}
+
+
+def add(rows, names):
+    &quot;&quot;&quot;rows: {pivot name: row}. Every pivot appears in its own row only.&quot;&quot;&quot;
+    v = {n: 1 for n in names}
+    for p in rows:
+        if v.get(p):
+            v = minus(v, rows[p], p)
+    if not v:
+        return rows
+    new = min(v)
+    return {**{p: minus(r, v, new) if r.get(new) else r for p, r in rows.items()}, new: v}
+
+
+def check(text):
+    rows, asks, bad, asker = {}, [], [], None
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        m = re.fullmatch(r&quot; *asked by: *([^|,]*[^|, ]) *&quot;, line)
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        names = sorted({n.strip(&quot; &quot;) for n in c[-1].split(&quot;,&quot;) if n.strip(&quot; &quot;)})
+        if not line.strip(&quot; &quot;):
+            continue
+        if m and asker is None and not asks:
+            asker = m[1]
+            rows = add(rows, [asker])
+        elif len(c) != 2 or not c[0] or not names:
+            bad.append(line)
+        else:
+            after = add(rows, names)
+            shown = sorted(p for p, r in after.items() if len(r) == 1 and p != asker)
+            asks.append({&quot;question&quot;: c[0], &quot;names&quot;: names, &quot;answer&quot;: not shown, &quot;shows&quot;: shown})
+            rows = rows if shown else after
+    return {&quot;asks&quot;: asks, &quot;refused&quot;: sum(1 for a in asks if not a[&quot;answer&quot;]), &quot;asker&quot;: asker, &quot;bad&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">3 passing (python3 -m unittest test_totals), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_totals</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try to get one name out.</h2><p>Edit the questions. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7688;border-radius:8px;background:#fff;color:#111827;margin:4px 0 10px;overflow:auto}#rb button{font:600 15px var(--body);background:#1f0a3c;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Question, then the names in the total<textarea id="rbt" spellcheck="false"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){function check(text){var cut=function(s){return s.replace(/^ +| +$/g,'')},cmp=function(a,b){return a<b?-1:a>b?1:0},gcd=function(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a};
+var minus=function(v,r,p){var o=new Map(),g=0;new Set([...v.keys(),...r.keys()]).forEach(function(k){var x=(v.get(k)||0)*r.get(p)-(r.get(k)||0)*v.get(p);if(x){o.set(k,x);g=gcd(g,x)}});o.forEach(function(x,k){o.set(k,x/g)});return o};
+var add=function(rows,names){var v=new Map(names.map(function(n){return[n,1]}));rows.forEach(function(r,p){if(v.get(p))v=minus(v,r,p)});if(!v.size)return rows;var n=[...v.keys()].sort(cmp)[0],out=new Map();rows.forEach(function(r,p){out.set(p,r.get(n)?minus(r,v,n):r)});out.set(n,v);return out};
+var rows=new Map(),asks=[],bad=[],asker=null;text.split(/\r?\n/).forEach(function(line){var m=/^ *asked by: *([^|,]*[^|, ]) *$/.exec(line),c=line.split('|').map(cut),names=[...new Set(c[c.length-1].split(',').map(cut).filter(Boolean))].sort(cmp);if(!cut(line))return;
+if(m&&asker===null&&!asks.length){asker=m[1];rows=add(rows,[asker])}else if(c.length!==2||!c[0]||!names.length)bad.push(line);
+else{var after=add(rows,names),shown=[];after.forEach(function(r,p){if(r.size===1&&p!==asker)shown.push(p)});shown.sort(cmp);asks.push({question:c[0],names:names,answer:!shown.length,shows:shown});if(!shown.length)rows=after}});
+return{asks:asks,refused:asks.filter(function(a){return!a.answer}).length,asker:asker,bad:bad}}
+var S={"Two totals": "Sales team, this month | Asha, Vikram, Neha, Imran\nSales team, before Neha joined | Asha, Vikram, Imran", "Three pairs": "North region | Asha, Vikram\nEast region | Vikram, Neha\nKey accounts | Asha, Neha", "Asked by a colleague": "asked by: Vikram\nSales team | Asha, Vikram, Neha, Imran\nDesign pair | Vikram, Farhan", "Nothing given away": "Sales team | Asha, Vikram, Neha, Imran\nDesign team | Farhan, Kavya, Rohan\nWhole office | Asha, Vikram, Neha, Imran, Farhan, Kavya, Rohan, Meera, Sana"},K=Object.keys(S);var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){q('rbl').textContent='';var r=check(q('rbt').value);q('rbs').textContent=r.refused+' of '+r.asks.length+' refused.';r.asks.forEach(function(a){li(a.question+': '+(a.answer?'safe to answer.':'refused, it would show '+a.shows.join(', ')+'.'))});r.bad.forEach(function(x){li('Can’t read: '+x)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Solutions Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Client work</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native, for clients in the US.</p></div><div class="card"><h3>Agents that ask first</h3><p>My project Human Graph turns spoken requests into browser and file actions, and asks for approval.</p></div><div class="card"><h3>I know the client&#x27;s side</h3><p>I was Head of Operations at Go Shoonya for almost three years, and I run finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t connected a model to an ERP or CRM, or used a vector database, in client work. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What can your assistants add up?</h2><p>I work remotely from Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Solutions Engineer%20at%20Webprobity">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Webprobity_AI_Solutions_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Webprobity. Colours and type follow <a href="https://webprobity.com/" rel="noopener nofollow">Webprobity’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
