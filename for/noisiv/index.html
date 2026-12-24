@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>checking who can open what after a rule change, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“own” became “all”. Now one client can open another client&#x27;s invoice. The fix, and a working demo for the Full-Stack Developer role at Noisiv Consulting. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“own” became “all”. Now one client can open another client&#x27;s invoice.">
+<meta property="og:description" content="“own” became “all”. Now one client can open another client&#x27;s invoice. The fix, and a working demo for the Full-Stack Developer role at Noisiv Consulting. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f3fc;--text:#2a1456;--muted:#5a4a78;--line:#ddd3ea;--primary:#4b258b;--onPrimary:#ffffff;--accent:#4b258b;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/noisiv/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/noisiv/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="checking who can open what after a rule change, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“own” became “all”. Now one client can open another client&#x27;s invoice. The fix, and a working demo for the Full-Stack Developer role at Noisiv Consulting. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Noisiv Consulting. <a href="https://noisivconsulting.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Noisiv Consulting</span><span>Full-Stack Developer · Remote in India</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build web applications, client portals, and internal tools.”<cite>— <a href="https://noisivconsulting.com/career" rel="noopener nofollow" target="_blank">From your Full-Stack Developer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>“own” became “all”. Now one client can open another client&#x27;s invoice.</h1>
+<p class="lede">This demo takes a client portal&#x27;s access rules before and after an edit. It checks every person against every record and lists each door that opened or closed.</p>
+<div class="btns"><a class="btn" href="#demo">Edit a rule</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>Full-Stack Developer, remote in India, 2 to 5 years, Rs 10 to 14 lakh a year. Next.js, TypeScript, cloud-native.</div><a href="https://noisivconsulting.com/career" rel="noopener nofollow" target="_blank">https://noisivconsulting.com/career</a></li><li><div class="meta">24 Dec 2026 · How you hire</div><div>“we value engineering judgment over framework loyalty”</div><a href="https://noisivconsulting.com/career" rel="noopener nofollow" target="_blank">https://noisivconsulting.com/career</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Three small edits, three different results.</h2><p>The portal, clients and rules are made up. I haven&#x27;t seen or tested any portal of yours.</p><div class="tablewrap"><table><thead><tr><th scope="col">The edit</th><th scope="col">What changed</th></tr></thead><tbody><tr><td>client, read, invoice: own to all</td><td>2 invoices open to the wrong client</td></tr><tr><td>writers may read reports</td><td>2 doors opened, none to the wrong client</td></tr><tr><td>accounts, read, invoice: deleted</td><td>2 doors closed, though editing still works</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://noisivconsulting.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The third edit is the odd one.</h2><p>After the deletion, the accounts person can still change an invoice but not open it. Nobody would write that on purpose. A list of what changed makes it easy to see, before it reaches a client.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">who.py: no rule means no access.</h2><p>The tests compare 1,500 random portals in both directions: what opens one way must close the other way. Another 1,500 check that “own” never crosses between clients.</p><p>Limits: rules can only allow, never forbid, and each person belongs to one client. It checks the rules on paper. The portal&#x27;s own server still has to enforce them. The version on this page matches Python on 8,000 random pairs.</p>
+<pre><code>&quot;&quot;&quot;Someone edits one permission rule in a client portal. Who can now open what?
+
+rule | role | action | kind | own or all
+person | name | role | client (or - for staff)
+record | id | kind | client
+Compares two sets of rules over every person and record, and lists each door that opened or closed.
+&quot;own&quot; means the record belongs to the person&#x27;s own client. No matching rule means no access.
+&quot;&quot;&quot;
+import re
+
+ACTIONS = (&quot;read&quot;, &quot;edit&quot;)
+
+
+def parse(text):
+    out = {&quot;rules&quot;: [], &quot;people&quot;: [], &quot;records&quot;: [], &quot;bad&quot;: []}
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if not line.strip(&quot; &quot;):
+            continue
+        if len(c) == 5 and c[0] == &quot;rule&quot; and all(c) and c[2] in ACTIONS and c[4] in (&quot;own&quot;, &quot;all&quot;):
+            out[&quot;rules&quot;].append(c[1:])
+        elif len(c) == 4 and c[0] == &quot;person&quot; and all(c):
+            out[&quot;people&quot;].append(c[1:])
+        elif len(c) == 4 and c[0] == &quot;record&quot; and all(c) and c[3] != &quot;-&quot;:
+            out[&quot;records&quot;].append(c[1:])
+        else:
+            out[&quot;bad&quot;].append(line)
+    return out
+
+
+def may(rules, person, action, record):
+    &quot;&quot;&quot;The number of the first rule that allows it, counted from 1, or 0.&quot;&quot;&quot;
+    _, role, client = person
+    _, kind, owner = record
+    for i, (r, a, k, scope) in enumerate(rules):
+        if r == role and a == action and k == kind and (scope == &quot;all&quot; or client == owner):
+            return i + 1
+    return 0
+
+
+def check(before, after):
+    old, new = parse(before), parse(after)
+    out = {&quot;opened&quot;: [], &quot;closed&quot;: [], &quot;crossing&quot;: 0, &quot;same&quot;: 0, &quot;bad&quot;: old[&quot;bad&quot;] + new[&quot;bad&quot;]}
+    for p in new[&quot;people&quot;]:
+        for a in ACTIONS:
+            for r in new[&quot;records&quot;]:
+                x, y = may(old[&quot;rules&quot;], p, a, r), may(new[&quot;rules&quot;], p, a, r)
+                other = p[2] != &quot;-&quot; and p[2] != r[2]
+                out[&quot;crossing&quot;] += bool(y and other)
+                if bool(x) == bool(y):
+                    out[&quot;same&quot;] += 1
+                else:
+                    out[&quot;opened&quot; if y else &quot;closed&quot;].append({&quot;who&quot;: p[0], &quot;action&quot;: a, &quot;record&quot;: r[0], &quot;owner&quot;: r[2], &quot;other&quot;: other, &quot;rule&quot;: y or x})
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_who), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_who</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a rule.</h2><p>Use made-up names only. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7688;border-radius:8px;background:#fff;color:#111827;margin:4px 0 10px;overflow:auto}#rb button{font:600 15px var(--body);background:#4b258b;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>The new rules, people and records<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){var ACTIONS=['read','edit'];
+function parse(text){var out={rules:[],people:[],records:[],bad:[]},cut=function(s){return s.replace(/^ +| +$/g,'')};text.split(/\r?\n/).forEach(function(line){var c=line.split('|').map(cut),full=c.every(Boolean);if(!cut(line))return;if(c.length===5&&c[0]==='rule'&&full&&ACTIONS.indexOf(c[2])>=0&&(c[4]==='own'||c[4]==='all'))out.rules.push(c.slice(1));else if(c.length===4&&c[0]==='person'&&full)out.people.push(c.slice(1));else if(c.length===4&&c[0]==='record'&&full&&c[3]!=='-')out.records.push(c.slice(1));else out.bad.push(line)});return out}
+function may(rules,p,a,r){for(var i=0;i<rules.length;i++){var x=rules[i];if(x[0]===p[1]&&x[1]===a&&x[2]===r[1]&&(x[3]==='all'||p[2]===r[2]))return i+1}return 0}
+function check(before,after){var old=parse(before),now=parse(after),out={opened:[],closed:[],crossing:0,same:0,bad:old.bad.concat(now.bad)};now.people.forEach(function(p){ACTIONS.forEach(function(a){now.records.forEach(function(r){var x=may(old.rules,p,a,r),y=may(now.rules,p,a,r),other=p[2]!=='-'&&p[2]!==r[2];if(y&&other)out.crossing++;if(!x===!y)out.same++;else out[y?'opened':'closed'].push({who:p[0],action:a,record:r[0],owner:r[2],other:other,rule:y||x})})})});return out}
+var S={"before": "rule | client | read | invoice | own\nrule | client | read | report | own\nrule | writer | edit | report | all\nrule | accounts | read | invoice | all\nrule | accounts | edit | invoice | all\nperson | Asha (client) | client | Lotus Clinic\nperson | Ravi (client) | client | Blue Kite\nperson | Meera (writer) | writer | -\nperson | Imran (accounts) | accounts | -\nrecord | Invoice 101 | invoice | Lotus Clinic\nrecord | Invoice 102 | invoice | Blue Kite\nrecord | Report July | report | Lotus Clinic\nrecord | Report August | report | Blue Kite", "One word changed": "rule | client | read | invoice | all\nrule | client | read | report | own\nrule | writer | edit | report | all\nrule | accounts | read | invoice | all\nrule | accounts | edit | invoice | all\nperson | Asha (client) | client | Lotus Clinic\nperson | Ravi (client) | client | Blue Kite\nperson | Meera (writer) | writer | -\nperson | Imran (accounts) | accounts | -\nrecord | Invoice 101 | invoice | Lotus Clinic\nrecord | Invoice 102 | invoice | Blue Kite\nrecord | Report July | report | Lotus Clinic\nrecord | Report August | report | Blue Kite", "Writers can read too": "rule | client | read | invoice | own\nrule | client | read | report | own\nrule | writer | edit | report | all\nrule | accounts | read | invoice | all\nrule | accounts | edit | invoice | all\nrule | writer | read | report | all\nperson | Asha (client) | client | Lotus Clinic\nperson | Ravi (client) | client | Blue Kite\nperson | Meera (writer) | writer | -\nperson | Imran (accounts) | accounts | -\nrecord | Invoice 101 | invoice | Lotus Clinic\nrecord | Invoice 102 | invoice | Blue Kite\nrecord | Report July | report | Lotus Clinic\nrecord | Report August | report | Blue Kite", "A rule was deleted": "rule | client | read | invoice | own\nrule | client | read | report | own\nrule | writer | edit | report | all\nrule | accounts | edit | invoice | all\nperson | Asha (client) | client | Lotus Clinic\nperson | Ravi (client) | client | Blue Kite\nperson | Meera (writer) | writer | -\nperson | Imran (accounts) | accounts | -\nrecord | Invoice 101 | invoice | Lotus Clinic\nrecord | Invoice 102 | invoice | Blue Kite\nrecord | Report July | report | Lotus Clinic\nrecord | Report August | report | Blue Kite"},K=Object.keys(S).slice(1);function door(d){return d.who+' can '+(d.action==='read'?'open ':'change ')+d.record+' ('+d.owner+')'}var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){q('rbl').textContent='';var r=check(S.before,q('rbt').value);q('rbs').textContent=!r.opened.length&&!r.closed.length?'Nobody’s access changed':r.opened.length+' opened, '+r.closed.length+' closed';r.opened.forEach(function(d){li((d.other?'Opened, another client’s record: ':'Opened: ')+door(d)+', by rule '+d.rule)});r.closed.forEach(function(d){li('Closed: '+door(d)+' no longer')});if(r.crossing)li(r.crossing+' doors now lead to another client’s records');r.bad.forEach(function(b){li('Could not read: '+b)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-Stack Developer · Remote in India</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Next.js for clients</h3><p>At Taiuo Tech I work on client projects in Next.js, FastAPI and React Native, for clients in the US.</p></div><div class="card"><h3>Both sides of a client call</h3><p>I was Head of Operations at Go Shoonya for almost three years, and I run finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>AI in the work</h3><p>I use Claude Code and Cursor every day. My project Human Graph turns spoken requests into browser and file actions.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>You ask for 2 to 5 years, and I have about 2 in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which rule in your portals changes most often?</h2><p>I can work remotely, come to New Delhi each quarter and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-Stack Developer%20at%20Noisiv Consulting">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Noisiv_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Noisiv Consulting. Colours and type follow <a href="https://noisivconsulting.com/" rel="noopener nofollow">Noisiv Consulting’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
