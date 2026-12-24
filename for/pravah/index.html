@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>meter readings that don&#x27;t add up, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Is 26% of the power lost, or is one house on the wrong transformer? The fix, and a working demo for the Forward Deployed Engineer role at Pravah. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdfcf9">
+<meta property="og:title" content="Is 26% of the power lost, or is one house on the wrong transformer?">
+<meta property="og:description" content="Is 26% of the power lost, or is one house on the wrong transformer? The fix, and a working demo for the Forward Deployed Engineer role at Pravah. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fdfcf9;--surface:#f4f1ea;--text:#17140f;--muted:#5f594f;--line:#e2ded5;--primary:#17140f;--onPrimary:#ffffff;--accent:#4b478f;--radius:4px;--display:'Geist';--body:'Inter';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/pravah/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/pravah/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="meter readings that don&#x27;t add up, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Is 26% of the power lost, or is one house on the wrong transformer? The fix, and a working demo for the Forward Deployed Engineer role at Pravah. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Pravah. <a href="https://www.pravah.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Pravah</span><span>Forward Deployed Engineer · Bengaluru, New Delhi, Vadodara, Jaipur or Visakhapatnam</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“the patience to figure out why they’re messy”<cite>— <a href="https://jobs.ashbyhq.com/pravah/1e002f56-0b3c-4908-9bee-fb94215bfead" rel="noopener nofollow" target="_blank">From your Forward Deployed Engineer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>Is 26% of the power lost, or is one house on the wrong transformer?</h1>
+<p class="lede">This demo compares a transformer&#x27;s meter with its customers&#x27; meters. When they disagree, it tries every single wrong record and lists the ones that would explain the gap, so someone knows which house to visit.</p>
+<div class="btns"><a class="btn" href="#demo">Try a village</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Nov 2026 · Mycelium</div><div>“a field change does not automatically update the network model”: your post on building one model for distribution grids.</div><a href="https://www.pravah.com/blog/mycelium" rel="noopener nofollow" target="_blank">https://www.pravah.com/blog/mycelium</a></li><li><div class="meta">24 Dec 2026 · The role</div><div>Three openings, embedded with DISCOMs, working on SCADA, smart-meter, GIS and billing data.</div><a href="https://jobs.ashbyhq.com/pravah/1e002f56-0b3c-4908-9bee-fb94215bfead" rel="noopener nofollow" target="_blank">https://jobs.ashbyhq.com/pravah/1e002f56-0b3c-4908-9bee-fb94215bfead</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">A short list for a site visit.</h2><p>The villages and readings are made up. I haven&#x27;t seen how your team checks network records.</p><div class="tablewrap"><table><thead><tr><th scope="col">What the readings show</th><th scope="col">What the demo lists</th></tr></thead><tbody><tr><td>T1 is 26.3% short, T2 bills more than it gets</td><td>House 3 or House 5 is really on T1</td></tr><tr><td>One transformer is 73% short</td><td>A factor of 10 on House 1, or 20 on the pump</td></tr><tr><td>A meter went from 99880 to 17</td><td>It passed 99999: 137 units</td></tr><tr><td>The same reading twice</td><td>An empty house or a stuck meter</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.pravah.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why it lists two houses, not one.</h2><p>In the second village, moving House 3 or House 5 both fit the numbers. Picking one would be a guess, so it names both. A second month of readings would usually separate them.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">feeder.py: tries every single change.</h2><p>The tests plant one wrong record in 600 made-up networks and check that it is always on the list when a transformer falls outside the band. Another test applies every suggestion and checks that the numbers then add up.</p><p>Limits: it looks for one mistake at a time, treats 2% to 8% loss as normal (my assumption, change it), and ignores rooftop solar. It can&#x27;t tell theft from a wrong record. The version on this page matches Python on 8,000 random networks.</p>
+<pre><code>&quot;&quot;&quot;The transformer&#x27;s meter and its customers&#x27; meters disagree. Which single wrong record would explain it?
+
+Row: transformer | meter | previous reading | reading now | multiplying factor. The transformer&#x27;s own meter is called &quot;supply&quot;.
+Every single change is tried: move one customer to another transformer, change one factor, let one meter roll over.
+A change is listed only if it brings every transformer inside the loss band. More than one can fit, so it is a list for a site visit.
+&quot;&quot;&quot;
+import re
+
+BAND = (2, 8)
+FACTORS = [1, 10, 20, 40, 60, 80]
+
+
+def fits(supply, used, band=BAND):
+    return supply &gt; 0 and band[0] * supply &lt;= 100 * (supply - used) &lt;= band[1] * supply
+
+
+def check(text, band=BAND):
+    rows, bad, seen = [], [], set()
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        c = [x.strip(&quot; \t&quot;) for x in line.split(&quot;|&quot;)]
+        if not line.strip(&quot; \t&quot;):
+            continue
+        ok = len(c) == 5 and c[0] and c[1] and all(re.match(r&quot;^[0-9]{1,7}$&quot;, x) for x in c[2:3]) and re.match(r&quot;^[0-9]{0,7}$&quot;, c[3]) and re.match(r&quot;^[0-9]{1,3}$&quot;, c[4])
+        key = c[0] + &quot;|supply&quot; if ok and c[1] == &quot;supply&quot; else c[1] if ok else &quot;&quot;
+        if not ok or key in seen or int(c[4]) == 0:
+            bad.append(line)
+            continue
+        seen.add(key)
+        rows.append({&quot;t&quot;: c[0], &quot;m&quot;: c[1], &quot;a&quot;: int(c[2]), &quot;b&quot;: int(c[3]) if c[3] else None, &quot;f&quot;: int(c[4]), &quot;digits&quot;: len(c[2])})
+    supply = {r[&quot;t&quot;]: r for r in rows if r[&quot;m&quot;] == &quot;supply&quot; and r[&quot;b&quot;] is not None and r[&quot;b&quot;] &gt; r[&quot;a&quot;]}
+    homes = [r for r in rows if r[&quot;m&quot;] != &quot;supply&quot; and r[&quot;t&quot;] in supply]
+    names = [r[&quot;t&quot;] for r in rows if r[&quot;m&quot;] == &quot;supply&quot; and r[&quot;t&quot;] in supply]
+    flags = [r[&quot;t&quot;] + &quot;: its own meter has no usable reading, so it can&#x27;t be checked&quot; for r in rows if r[&quot;m&quot;] == &quot;supply&quot; and r[&quot;t&quot;] not in supply]
+    flags += [r[&quot;m&quot;] + &quot;: no transformer reading for &quot; + r[&quot;t&quot;] for r in rows if r[&quot;m&quot;] != &quot;supply&quot; and r[&quot;t&quot;] not in supply]
+    units = lambda r: (r[&quot;b&quot;] - r[&quot;a&quot;]) * r[&quot;f&quot;] if r[&quot;b&quot;] is not None and r[&quot;b&quot;] &gt;= r[&quot;a&quot;] else 0
+    for r in homes:
+        if r[&quot;b&quot;] is None:
+            flags.append(r[&quot;m&quot;] + &quot;: reading missing, counted as 0&quot;)
+        elif r[&quot;b&quot;] &lt; r[&quot;a&quot;]:
+            flags.append(r[&quot;m&quot;] + &quot;: reading went backwards, counted as 0&quot;)
+        elif r[&quot;b&quot;] == r[&quot;a&quot;]:
+            flags.append(r[&quot;m&quot;] + &quot;: same reading twice, so an empty house or a stuck meter&quot;)
+    given = {t: units(supply[t]) for t in names}
+    used = {t: sum(units(r) for r in homes if r[&quot;t&quot;] == t) for t in names}
+
+    def works(g, u):
+        return all(fits(g[t], u[t], band) for t in names)
+
+    out = [{&quot;t&quot;: t, &quot;supply&quot;: given[t], &quot;used&quot;: used[t], &quot;loss&quot;: (given[t] - used[t]) * 1000 // given[t], &quot;ok&quot;: fits(given[t], used[t], band)} for t in names]
+    fixes = []
+    if names and not works(given, used):
+        for r in homes:
+            n, t = units(r), r[&quot;t&quot;]
+            for o in names:
+                if n and o != t and works(given, {**used, t: used[t] - n, o: used[o] + n}):
+                    fixes.append(r[&quot;m&quot;] + &quot; is really fed by &quot; + o + &quot;, not &quot; + t)
+            for f in FACTORS:
+                if n and f != r[&quot;f&quot;] and works(given, {**used, t: used[t] - n + n // r[&quot;f&quot;] * f}):
+                    fixes.append(r[&quot;m&quot;] + &quot;&#x27;s factor is &quot; + str(f) + &quot;, not &quot; + str(r[&quot;f&quot;]))
+            if r[&quot;b&quot;] is not None and r[&quot;b&quot;] &lt; r[&quot;a&quot;]:
+                n = (r[&quot;b&quot;] + 10 ** r[&quot;digits&quot;] - r[&quot;a&quot;]) * r[&quot;f&quot;]
+                if works(given, {**used, t: used[t] + n}):
+                    fixes.append(r[&quot;m&quot;] + &quot;&#x27;s meter passed &quot; + &quot;9&quot; * r[&quot;digits&quot;] + &quot; and started again: &quot; + str(n) + &quot; units&quot;)
+        for t in names:
+            for f in FACTORS:
+                if f != supply[t][&quot;f&quot;] and works({**given, t: given[t] // supply[t][&quot;f&quot;] * f}, used):
+                    fixes.append(t + &quot;&#x27;s own factor is &quot; + str(f) + &quot;, not &quot; + str(supply[t][&quot;f&quot;]))
+    return {&quot;transformers&quot;: out, &quot;fixes&quot;: fixes, &quot;flags&quot;: flags, &quot;bad&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_feeder), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_feeder</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a reading.</h2><p>Use made-up readings only. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:270px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #7a756b;border-radius:4px;background:#fff;color:#17140f;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#17140f;color:#fff;border:0;border-radius:4px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Transformer, meter, previous reading, reading now, multiplying factor<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){var BAND=[2,8],FACTORS=[1,10,20,40,60,80];
+function fits(s,u,b){return s>0&&b[0]*s<=100*(s-u)&&100*(s-u)<=b[1]*s}
+function check(text,band){band=Array.isArray(band)?band:BAND;var rows=[],bad=[],seen=new Set(),cut=function(x){return x.replace(/^[ \t]+|[ \t]+$/g,'')};
+text.split(/\r?\n/).forEach(function(line){var c=line.split('|').map(cut);if(!cut(line))return;var ok=c.length===5&&c[0]&&c[1]&&/^[0-9]{1,7}$/.test(c[2])&&/^[0-9]{0,7}$/.test(c[3])&&/^[0-9]{1,3}$/.test(c[4]),key=ok?(c[1]==='supply'?c[0]+'|supply':c[1]):'';if(!ok||seen.has(key)||+c[4]===0){bad.push(line);return}seen.add(key);rows.push({t:c[0],m:c[1],a:+c[2],b:c[3]?+c[3]:null,f:+c[4],digits:c[2].length})});
+var S=new Map();rows.forEach(function(r){if(r.m==='supply'&&r.b!==null&&r.b>r.a)S.set(r.t,r)});
+var homes=rows.filter(function(r){return r.m!=='supply'&&S.has(r.t)}),names=Array.from(S.keys()),flags=[];
+rows.forEach(function(r){if(r.m==='supply'&&!S.has(r.t))flags.push(r.t+": its own meter has no usable reading, so it can't be checked")});
+rows.forEach(function(r){if(r.m!=='supply'&&!S.has(r.t))flags.push(r.m+': no transformer reading for '+r.t)});
+var units=function(r){return r.b!==null&&r.b>=r.a?(r.b-r.a)*r.f:0};
+homes.forEach(function(r){if(r.b===null)flags.push(r.m+': reading missing, counted as 0');else if(r.b<r.a)flags.push(r.m+': reading went backwards, counted as 0');else if(r.b===r.a)flags.push(r.m+': same reading twice, so an empty house or a stuck meter')});
+var G=new Map(),U=new Map();names.forEach(function(t){G.set(t,units(S.get(t)));U.set(t,0)});homes.forEach(function(r){U.set(r.t,U.get(r.t)+units(r))});
+var works=function(g,u){return names.every(function(t){return fits(g.get(t),u.get(t),band)})},put=function(m,t,v){var n=new Map(m);n.set(t,v);return n};
+var out=names.map(function(t){var g=G.get(t),u=U.get(t);return{t:t,supply:g,used:u,loss:Math.floor((g-u)*1000/g),ok:fits(g,u,band)}}),fixes=[];
+if(names.length&&!works(G,U)){homes.forEach(function(r){var n=units(r),t=r.t;names.forEach(function(o){if(n&&o!==t&&works(G,put(put(U,t,U.get(t)-n),o,U.get(o)+n)))fixes.push(r.m+' is really fed by '+o+', not '+t)});FACTORS.forEach(function(f){if(n&&f!==r.f&&works(G,put(U,t,U.get(t)-n+n/r.f*f)))fixes.push(r.m+"'s factor is "+f+', not '+r.f)});if(r.b!==null&&r.b<r.a){n=(r.b+Math.pow(10,r.digits)-r.a)*r.f;if(works(G,put(U,t,U.get(t)+n)))fixes.push(r.m+"'s meter passed "+'9'.repeat(r.digits)+' and started again: '+n+' units')}});
+names.forEach(function(t){FACTORS.forEach(function(f){if(f!==S.get(t).f&&works(put(G,t,G.get(t)/S.get(t).f*f),U))fixes.push(t+"'s own factor is "+f+', not '+S.get(t).f)})})}
+return{transformers:out,fixes:fixes,flags:flags,bad:bad}}
+var S={"Everything adds up": "T1 | supply | 20410 | 21410 | 1\nT1 | House 1 | 5120 | 5302 | 1\nT1 | House 2 | 8033 | 8170 | 1\nT1 | House 3 | 1200 | 1415 | 1\nT1 | Shop | 9911 | 10329 | 1\nT2 | supply | 7700 | 8900 | 1\nT2 | House 4 | 3305 | 3481 | 1\nT2 | House 5 | 6120 | 6349 | 1\nT2 | House 6 | 450 | 691 | 1\nT2 | Flour mill | 2010 | 2492 | 1", "Two transformers disagree": "T1 | supply | 20410 | 21410 | 1\nT1 | House 1 | 5120 | 5302 | 1\nT1 | House 2 | 8033 | 8170 | 1\nT1 | Shop | 9911 | 10329 | 1\nT2 | supply | 7700 | 8900 | 1\nT2 | House 3 | 1200 | 1415 | 1\nT2 | House 4 | 3305 | 3481 | 1\nT2 | House 5 | 6120 | 6349 | 1\nT2 | House 6 | 450 | 691 | 1\nT2 | Flour mill | 2010 | 2492 | 1", "Looks like 73% loss": "T1 | supply | 310 | 560 | 10\nT1 | House 1 | 5120 | 5302 | 1\nT1 | House 2 | 8033 | 8170 | 1\nT1 | House 3 | 1200 | 1415 | 1\nT1 | Pump | 881 | 971 | 1\nT1 | House 7 | 4410 | 4460 | 1", "A meter ran backwards": "T1 | supply | 20410 | 21410 | 1\nT1 | House 1 | 5120 | 5302 | 1\nT1 | House 2 | 99880 | 17 | 1\nT1 | House 3 | 1200 | 1415 | 1\nT1 | Shop | 9911 | 10329 | 1\nT1 | House 8 | 640 | 640 | 1"},K=Object.keys(S);
+var q=function(i){return document.getElementById(i)},li=function(t){var l=document.createElement('li');l.textContent=t;q('rbl').append(l)};function run(){var r=check(q('rbt').value),off=r.transformers.filter(function(t){return !t.ok}).length;q('rbl').textContent='';q('rbs').textContent=!r.transformers.length?'Add a transformer with a supply reading.':!off?'Every transformer adds up':r.fixes.length?r.fixes.length+(r.fixes.length===1?' record':' records')+' could explain it':'No single record explains it';r.transformers.forEach(function(t){li(t.t+': '+t.supply+' units in, '+t.used+' billed, '+(t.loss/10).toFixed(1)+'% missing')});r.fixes.forEach(function(f){li('Check: '+f)});r.flags.forEach(li);if(r.bad.length)li('Could not read: '+r.bad.join('; '))}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[1]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Bengaluru, New Delhi, Vadodara, Jaipur or Visakhapatnam</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Electrical first, then data</h3><p>My 2025 diploma is in electrical, electronics and communications engineering. My B.Tech in Data Science runs until July 2028.</p></div><div class="card"><h3>Software for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, for clients in the US.</p></div><div class="card"><h3>Time with operations teams</h3><p>I was Head of Operations at Go Shoonya for almost three years, and I run finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>What I don&#x27;t know yet</h3><p>I haven&#x27;t worked with a DISCOM, GIS tools or GCP in production. I&#x27;d learn them on the job.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which records are wrong most often at your DISCOMs?</h2><p>I can relocate, travel at short notice and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20Pravah">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Pravah_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Pravah. Colours and type follow <a href="https://www.pravah.com/" rel="noopener nofollow">Pravah’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
