@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>finding which step to automate first, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Automate five of six steps, and the customer still waits 26 hours. The fix, and a working demo for the AI Automation Engineer role at Comet Lab. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Automate five of six steps, and the customer still waits 26 hours.">
+<meta property="og:description" content="Automate five of six steps, and the customer still waits 26 hours. The fix, and a working demo for the AI Automation Engineer role at Comet Lab. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#06070b;--surface:#0d0f14;--text:#f1f3f7;--muted:#aab3c2;--line:#262c38;--primary:#85d6a0;--onPrimary:#06070b;--accent:#85d6a0;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/comet-lab/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/comet-lab/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="finding which step to automate first, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Automate five of six steps, and the customer still waits 26 hours. The fix, and a working demo for the AI Automation Engineer role at Comet Lab. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Comet Lab. <a href="https://cometlab.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Comet Lab</span><span>AI Automation Engineer · Goregaon, Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“you can map a process end-to-end before you automate it”<cite>— <a href="https://cometlab.ai/careers/ai-automation-engineer/" rel="noopener nofollow" target="_blank">From your AI Automation Engineer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>Automate five of six steps, and the customer still waits 26 hours.</h1>
+<p class="lede">This demo takes a process step by step and gives two answers: which step saves the most work, and which one makes the customer wait less. They are often different steps.</p>
+<div class="btns"><a class="btn" href="#demo">Map a process</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">Sept 2026 · The role</div><div>Audit how work gets done across departments, then rebuild it. On-site in Goregaon.</div><a href="https://cometlab.ai/careers/ai-automation-engineer/" rel="noopener nofollow" target="_blank">https://cometlab.ai/careers/ai-automation-engineer/</a></li><li><div class="meta">24 Dec 2026 · The AI Audit</div><div>Your site describes it as “Where AI pays off, and what to do first.”</div><a href="https://cometlab.ai/" rel="noopener nofollow" target="_blank">https://cometlab.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Quote to customer: 40 hours, 26 of them one decision.</h2><p>The processes and times are made up. I haven&#x27;t seen how your AI Audit works.</p><div class="tablewrap"><table><thead><tr><th scope="col">180 quotes a month</th><th scope="col">Answer</th></tr></thead><tbody><tr><td>Step that saves the most work</td><td>Make the PDF quote: 42 hours a month</td></tr><tr><td>Step that cuts the longest wait</td><td>Send and set a reminder: 7 h 4 min a quote</td></tr><tr><td>Every rules step automated</td><td>The discount still takes 26 h 5 min</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1150px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://cometlab.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The slow step isn&#x27;t one to automate.</h2><p>Five minutes of thinking waits 26 hours for one person. A limit such as “under 5%, the salesperson decides” might help the customer more than any tool, so I&#x27;d ask about that first.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">first.py: compares every step.</h2><p>The tests check 3,000 random processes: no other rules step saves more work or cuts more time, and a judgement step is never offered.</p><p>Limits: it counts an automated step as taking no time, treats steps as one after another, and needs honest numbers from the people who do the work. It doesn&#x27;t price the build. The version on this page matches Python on 8,000 random processes.</p>
+<pre><code>&quot;&quot;&quot;Which step of a process should be automated first, and what will really change?
+
+First line: volume | jobs a month
+Then, in order: step | minutes of work per job | hours it waits before starting | people doing it | kind
+kind: rules (the same input always gives the same answer) or judgement
+
+Two different answers: the step that saves the most hours, and the step that makes the customer wait least.
+Assumes 160 working hours a month per person. &quot;After&quot; counts an automated step as 0 minutes with no queue; a judgement step is never offered.
+&quot;&quot;&quot;
+import re
+
+HOURS = 160
+
+
+def check(text):
+    out = {&quot;volume&quot;: 0, &quot;steps&quot;: [], &quot;hours&quot;: 0, &quot;work&quot;: 0, &quot;wait&quot;: 0, &quot;saves&quot;: None, &quot;faster&quot;: None, &quot;left&quot;: 0, &quot;stuck&quot;: [], &quot;bad&quot;: []}
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if not line.strip(&quot; &quot;):
+            continue
+        if len(c) == 2 and c[0] == &quot;volume&quot; and re.match(r&quot;^[0-9]{1,5}$&quot;, c[1]) and int(c[1]) and not out[&quot;volume&quot;]:
+            out[&quot;volume&quot;] = int(c[1])
+        elif len(c) == 5 and c[0] and all(re.match(r&quot;^[0-9]{1,4}$&quot;, x) for x in c[1:4]) and int(c[3]) and c[4] in (&quot;rules&quot;, &quot;judgement&quot;):
+            out[&quot;steps&quot;].append({&quot;step&quot;: c[0], &quot;minutes&quot;: int(c[1]), &quot;wait&quot;: int(c[2]), &quot;people&quot;: int(c[3]), &quot;kind&quot;: c[4]})
+        else:
+            out[&quot;bad&quot;].append(line)
+    v, steps = out[&quot;volume&quot;], out[&quot;steps&quot;]
+    for s in steps:
+        s[&quot;month&quot;] = s[&quot;minutes&quot;] * v          # minutes of work a month
+        s[&quot;busy&quot;] = s[&quot;month&quot;] * 100 // (s[&quot;people&quot;] * HOURS * 60)
+        if s[&quot;busy&quot;] &gt; 100:
+            out[&quot;stuck&quot;].append(s[&quot;step&quot;])
+    out[&quot;work&quot;] = sum(s[&quot;minutes&quot;] for s in steps)
+    out[&quot;wait&quot;] = sum(s[&quot;wait&quot;] for s in steps)
+    out[&quot;hours&quot;] = sum(s[&quot;month&quot;] for s in steps) // 60
+    out[&quot;left&quot;] = sum(s[&quot;wait&quot;] * 60 + s[&quot;minutes&quot;] for s in steps if s[&quot;kind&quot;] == &quot;judgement&quot;)  # with every rules step automated
+    can = [s for s in steps if s[&quot;kind&quot;] == &quot;rules&quot;]
+    if v and can:
+        a = max(can, key=lambda s: s[&quot;month&quot;])
+        b = max(can, key=lambda s: s[&quot;wait&quot;] * 60 + s[&quot;minutes&quot;])
+        out[&quot;saves&quot;] = {&quot;step&quot;: a[&quot;step&quot;], &quot;hours&quot;: a[&quot;month&quot;] // 60}
+        out[&quot;faster&quot;] = {&quot;step&quot;: b[&quot;step&quot;], &quot;minutes&quot;: b[&quot;wait&quot;] * 60 + b[&quot;minutes&quot;], &quot;of&quot;: out[&quot;wait&quot;] * 60 + out[&quot;work&quot;]}
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_first), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_first</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a step.</h2><p>Use made-up numbers only. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:220px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #66728a;border-radius:10px;background:#0d0f14;color:#f1f3f7;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#85d6a0;color:#06070b;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Step, minutes of work, hours waiting, people, rules or judgement<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){var HOURS=160;
+function check(text){var out={volume:0,steps:[],hours:0,work:0,wait:0,saves:null,faster:null,left:0,stuck:[],bad:[]},cut=function(s){return s.replace(/^ +| +$/g,'')},F=Math.floor;
+text.split(/\r?\n/).forEach(function(line){var c=line.split('|').map(cut);if(!cut(line))return;if(c.length===2&&c[0]==='volume'&&/^[0-9]{1,5}$/.test(c[1])&&+c[1]&&!out.volume)out.volume=+c[1];else if(c.length===5&&c[0]&&c.slice(1,4).every(function(x){return /^[0-9]{1,4}$/.test(x)})&&+c[3]&&(c[4]==='rules'||c[4]==='judgement'))out.steps.push({step:c[0],minutes:+c[1],wait:+c[2],people:+c[3],kind:c[4]});else out.bad.push(line)});
+var v=out.volume,sum=function(k){return out.steps.reduce(function(n,s){return n+s[k]},0)},top=function(a,f){return a.reduce(function(m,s){return m===null||f(s)>f(m)?s:m},null)},age=function(s){return s.wait*60+s.minutes},month=function(s){return s.month};
+out.steps.forEach(function(s){s.month=s.minutes*v;s.busy=F(s.month*100/(s.people*HOURS*60));if(s.busy>100)out.stuck.push(s.step)});out.work=sum('minutes');out.wait=sum('wait');out.hours=F(sum('month')/60);
+out.steps.forEach(function(s){if(s.kind==='judgement')out.left+=age(s)});var can=out.steps.filter(function(s){return s.kind==='rules'});if(v&&can.length){var a=top(can,month),b=top(can,age);out.saves={step:a.step,hours:F(a.month/60)};out.faster={step:b.step,minutes:age(b),of:out.wait*60+out.work}}return out}
+var S={"Quote to customer": "volume | 180\nRead the enquiry email | 6 | 3 | 2 | rules\nCopy details into the CRM | 9 | 1 | 2 | rules\nCheck price and stock | 12 | 2 | 1 | rules\nDecide the discount | 5 | 26 | 1 | judgement\nMake the PDF quote | 14 | 1 | 2 | rules\nSend and set a reminder | 4 | 7 | 2 | rules", "Supplier bill to payment": "volume | 420\nDownload from email | 3 | 5 | 1 | rules\nType into accounts | 8 | 9 | 1 | rules\nMatch to purchase order | 7 | 4 | 1 | rules\nSolve a mismatch | 25 | 30 | 2 | judgement\nApprove | 2 | 40 | 1 | judgement\nPay on the due date | 3 | 2 | 1 | rules", "New employee": "volume | 12\nCollect documents | 20 | 30 | 1 | rules\nCheck documents | 15 | 6 | 1 | judgement\nMake accounts | 25 | 18 | 1 | rules\nOrder the laptop | 10 | 72 | 1 | rules\nFirst-day plan | 30 | 4 | 1 | judgement"},K=Object.keys(S);function t(m){var h=Math.floor(m/60);return h?h+' h'+(m%60?' '+m%60+' min':''):m+' min'}
+var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){var r=check(q('rbt').value);q('rbl').textContent='';q('rbs').textContent=!r.volume?'Add a line such as: volume | 180':r.saves?'One job takes '+t(r.faster.of)+' from start to end':'No step runs on fixed rules, so nothing is offered.';if(r.saves){li('Saves the most work: '+r.saves.step+', '+r.saves.hours+' hours a month');li('Cuts the longest wait: '+r.faster.step+', '+t(r.faster.minutes)+' off every job');li('With every rules step automated, a job still takes '+t(r.left)+' of waiting and decisions')}r.stuck.forEach(function(s){li(s+' has more work than its people can finish in a month')});r.bad.forEach(function(b){li('Could not read: '+b)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Automation Engineer · Goregaon, Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Borivali. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>I&#x27;ve run the process side</h3><p>I was Head of Operations at Go Shoonya for almost three years, and I run finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>Shipped with coding agents</h3><p>I use Claude Code and Cursor every day. Claude Cursor, my public tool, shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>Software for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, for clients in the US.</p></div><div class="card"><h3>What I don&#x27;t know yet</h3><p>I haven&#x27;t used n8n, Make or Zapier at work. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which department is hardest to audit?</h2><p>I live in Borivali, so Goregaon is close, and I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Automation Engineer%20at%20Comet Lab">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Comet_Lab_AI_Automation_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Comet Lab. Colours and type follow <a href="https://cometlab.ai/" rel="noopener nofollow">Comet Lab’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
