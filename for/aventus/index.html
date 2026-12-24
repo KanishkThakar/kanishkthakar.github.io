@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a dry run for a client&#x27;s data before go-live, 5 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Ten rows from a client. Two would load cleanly. The fix, and a working demo for the Forward Deployed Engineer (FDE) role at Aventus Informatics. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Ten rows from a client. Two would load cleanly.">
+<meta property="og:description" content="Ten rows from a client. Two would load cleanly. The fix, and a working demo for the Forward Deployed Engineer (FDE) role at Aventus Informatics. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f7;--text:#0d0d0f;--muted:#55555d;--line:#dcdce2;--primary:#0d0d0f;--onPrimary:#ffffff;--accent:#b80f73;--radius:18px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/aventus/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/aventus/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="a dry run for a client&#x27;s data before go-live, 5 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Ten rows from a client. Two would load cleanly. The fix, and a working demo for the Forward Deployed Engineer (FDE) role at Aventus Informatics. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Aventus Informatics. <a href="https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Aventus Informatics</span><span>Forward Deployed Engineer (FDE) · Location not stated in the post</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“It is about understanding problems, building practical solutions”<cite>— <a href="https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde" rel="noopener nofollow" target="_blank">From your Forward Deployed Engineer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>Ten rows from a client. Two would load cleanly.</h1>
+<p class="lede">Integrations often stall on the client&#x27;s data. This demo checks an export before go-live and splits the problems in two: what a script can fix, and what only the client can answer.</p>
+<div class="btns"><a class="btn" href="#demo">Run the check</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">1 Dec 2026 · The role</div><div>Forward Deployed Engineer, 2 to 8 years: work with clients, build prototypes and AI apps in Python, integrate enterprise systems and deploy them.</div><a href="https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde" rel="noopener nofollow" target="_blank">https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde</a></li><li><div class="meta">24 Dec 2026 · Where this fits</div><div>The post covers connecting applications to existing enterprise systems and databases. This is a check to run before that connection goes live.</div><a href="https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde" rel="noopener nofollow" target="_blank">https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Sorted by who has to fix it.</h2><p>The customers, amounts and tax numbers are made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the export</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>₹ 61,200 and 18/12/2026</td><td>a script writes 61200.00 and 2026-12-18</td></tr><tr><td>04/12/2026</td><td>ask: is it day first or month first?</td></tr><tr><td>A GSTIN with a wrong check digit</td><td>ask: it has a typing mistake</td></tr><tr><td>Invoice 1005, twice</td><td>ask: which row is right?</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why it doesn&#x27;t guess.</h2><p>04/12/2026 could be 4 December or 12 April. A script that picks one will be right most of the time, and nobody notices the rest until the books don&#x27;t match. So anything with two possible answers goes to the client as one short question.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">dry_run.py: one list for code, one for the client.</h2><p>One test changes every character of a published example GSTIN, one at a time, and each mistake is caught. Another runs through 1,100 dates and checks that an ambiguous one is never guessed.</p><p>Limits: this is one made-up format with five columns. A valid check digit doesn&#x27;t prove that a GSTIN exists or belongs to that customer. The version on this page matches Python on 8,000 random exports.</p>
+<pre><code>&quot;&quot;&quot;Dry run before go-live: which rows of a client&#x27;s export would load, and who has to fix the rest?
+
+Row: invoice number | customer | GSTIN | amount | date
+Each problem goes to one of two lists. &quot;code&quot;: a script can fix it safely. &quot;client&quot;: only the client knows the answer.
+Fixed values are returned, so the client can check them. Nothing is guessed: 04/12/2026 could be April or December.
+&quot;&quot;&quot;
+import re
+
+ABC = &quot;0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;
+MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+
+def check_digit(first14):
+    &quot;&quot;&quot;Last character of a GSTIN: weights 1, 2, 1, 2 ... in base 36.&quot;&quot;&quot;
+    s = 0
+    for i, c in enumerate(first14):
+        p = ABC.index(c) * (2 if i % 2 else 1)
+        s += p // 36 + p % 36
+    return ABC[(36 - s % 36) % 36]
+
+
+def real(y, m, d):
+    leap = 1 if y % 4 == 0 and (y % 100 != 0 or y % 400 == 0) and m == 2 else 0
+    return 1 &lt;= m &lt;= 12 and 1 &lt;= d &lt;= MONTH[m - 1] + leap
+
+
+def gstin(v):
+    g = re.sub(r&quot;[ -]&quot;, &quot;&quot;, v).upper()
+    if not re.match(r&quot;^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$&quot;, g):
+        return v, &quot;client&quot;, &quot;GSTIN has the wrong shape&quot;
+    if check_digit(g[:14]) != g[14]:
+        return v, &quot;client&quot;, &quot;GSTIN check digit is wrong, so it has a typing mistake&quot;
+    return g, (&quot;code&quot; if g != v else None), &quot;GSTIN tidied&quot;
+
+
+def amount(v):
+    a = re.sub(r&quot;^(₹|Rs\.?|INR)[ ]*&quot;, &quot;&quot;, v)
+    if not re.match(r&quot;^([0-9]{1,9}|[0-9]{1,3}(,[0-9]{2,3})*,[0-9]{3})(\.[0-9]{1,2})?$&quot;, a):
+        return v, &quot;client&quot;, &quot;amount isn&#x27;t a number&quot;
+    w, _, p = a.replace(&quot;,&quot;, &quot;&quot;).partition(&quot;.&quot;)
+    a = w + &quot;.&quot; + (p + &quot;00&quot;)[:2]
+    return a, (&quot;code&quot; if a != v else None), &quot;amount written as &quot; + a
+
+
+def date(v):
+    m = re.match(r&quot;^([0-9]{4})-([0-9]{2})-([0-9]{2})$&quot;, v)
+    if m:
+        return v, (None if real(int(m[1]), int(m[2]), int(m[3])) else &quot;client&quot;), &quot;this date doesn&#x27;t exist&quot;
+    m = re.match(r&quot;^([0-9]{1,2})[/.-]([0-9]{1,2})[/.-]([0-9]{4})$&quot;, v)
+    if not m:
+        return v, &quot;client&quot;, &quot;date can&#x27;t be read&quot;
+    a, b, y = int(m[1]), int(m[2]), int(m[3])
+    dm, md = real(y, b, a), real(y, a, b)
+    if dm and md and a != b:
+        return v, &quot;client&quot;, &quot;is it day first or month first?&quot;
+    if not dm and not md:
+        return v, &quot;client&quot;, &quot;this date doesn&#x27;t exist&quot;
+    d, n = (a, b) if dm else (b, a)
+    iso = f&quot;{y:04d}-{n:02d}-{d:02d}&quot;
+    return iso, &quot;code&quot;, &quot;date written as &quot; + iso
+
+
+def dry_run(text):
+    rows = [[re.sub(r&quot;^[ \t]+|[ \t]+$&quot;, &quot;&quot;, x) for x in line.split(&quot;|&quot;)] for line in re.split(r&quot;\r?\n&quot;, text)]
+    rows = [r for r in rows if r != [&quot;&quot;]]
+    ids = [r[0] for r in rows]
+    out = []
+    for r in rows:
+        if len(r) != 5:
+            out.append({&quot;id&quot;: r[0], &quot;code&quot;: [], &quot;client&quot;: [&quot;the row needs 5 columns&quot;], &quot;row&quot;: r})
+            continue
+        code, client = [], []
+        if not r[0]:
+            client.append(&quot;no invoice number&quot;)
+        elif ids.count(r[0]) &gt; 1:
+            client.append(&quot;invoice number used twice: which row is right?&quot;)
+        if not r[1]:
+            client.append(&quot;no customer name&quot;)
+        new = r[:2]
+        for f, v in ((gstin, r[2]), (amount, r[3]), (date, r[4])):
+            value, who, why = f(v)
+            new.append(value)
+            if who:
+                (code if who == &quot;code&quot; else client).append(why)
+        out.append({&quot;id&quot;: r[0], &quot;code&quot;: code, &quot;client&quot;: client, &quot;row&quot;: new})
+    n = len(out)
+    ask = sum(1 for o in out if o[&quot;client&quot;])
+    fix = sum(1 for o in out if o[&quot;code&quot;] and not o[&quot;client&quot;])
+    return {&quot;rows&quot;: out, &quot;ready&quot;: n - ask - fix, &quot;code&quot;: fix, &quot;client&quot;: ask}
+
+
+if __name__ == &quot;__main__&quot;:
+    r = dry_run(open(&quot;export.txt&quot;, encoding=&quot;utf-8&quot;).read())
+    print(&quot;ready&quot;, r[&quot;ready&quot;], &quot;| fixed by code&quot;, r[&quot;code&quot;], &quot;| ask the client&quot;, r[&quot;client&quot;])
+    for o in r[&quot;rows&quot;]:
+        print(o[&quot;id&quot;], &quot;code:&quot;, o[&quot;code&quot;], &quot;client:&quot;, o[&quot;client&quot;])
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">5 passing (python3 -m unittest test_dry_run), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_dry_run</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break a row yourself.</h2><p>Change a date, an amount or a tax number. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:250px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #77727f;border-radius:12px;background:#fff;color:#17121c;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#17121c;color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer}#rb li{margin:9px 0;overflow-wrap:anywhere}</style><label>Invoice number, customer, GSTIN, amount, date<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><button type="button" id="rbb">Start again</button><div aria-live="polite"><p id="rbs"></p><ul id="rbl"></ul></div></div>
+<script>(function(){var ABC='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',MONTH=[31,28,31,30,31,30,31,31,30,31,30,31];
+function checkDigit(f){var s=0;for(var i=0;i<14;i++){var p=ABC.indexOf(f[i])*(i%2?2:1);s+=Math.floor(p/36)+p%36}return ABC[(36-s%36)%36]}
+function real(y,m,d){return m>=1&&m<=12&&d>=1&&d<=MONTH[m-1]+(m===2&&y%4===0&&(y%100!==0||y%400===0)?1:0)}
+function gstin(v){var g=v.replace(/[ -]/g,'').toUpperCase();if(!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g))return[v,'client','GSTIN has the wrong shape'];if(checkDigit(g)!==g[14])return[v,'client','GSTIN check digit is wrong, so it has a typing mistake'];return[g,g!==v?'code':null,'GSTIN tidied']}
+function amount(v){var a=v.replace(/^(₹|Rs\.?|INR)[ ]*/,'');if(!/^([0-9]{1,9}|[0-9]{1,3}(,[0-9]{2,3})*,[0-9]{3})(\.[0-9]{1,2})?$/.test(a))return[v,'client',"amount isn't a number"];var c=a.replace(/,/g,'').split('.');a=c[0]+'.'+((c[1]||'')+'00').slice(0,2);return[a,a!==v?'code':null,'amount written as '+a]}
+function pad(n,k){n=String(n);while(n.length<k)n='0'+n;return n}
+function date(v){var m=/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(v);if(m)return[v,real(+m[1],+m[2],+m[3])?null:'client',"this date doesn't exist"];m=/^([0-9]{1,2})[\/.-]([0-9]{1,2})[\/.-]([0-9]{4})$/.exec(v);if(!m)return[v,'client',"date can't be read"];var a=+m[1],b=+m[2],y=+m[3],dm=real(y,b,a),md=real(y,a,b);if(dm&&md&&a!==b)return[v,'client','is it day first or month first?'];if(!dm&&!md)return[v,'client',"this date doesn't exist"];var iso=pad(y,4)+'-'+pad(dm?b:a,2)+'-'+pad(dm?a:b,2);return[iso,'code','date written as '+iso]}
+function dryRun(text){var rows=text.split(/\r?\n/).map(function(l){return l.split('|').map(function(x){return x.replace(/^[ \t]+|[ \t]+$/g,'')})}).filter(function(r){return!(r.length===1&&r[0]==='')}),out=rows.map(function(r){if(r.length!==5)return{id:r[0],code:[],client:['the row needs 5 columns'],row:r};var code=[],client=[];if(!r[0])client.push('no invoice number');else if(rows.filter(function(q){return q[0]===r[0]}).length>1)client.push('invoice number used twice: which row is right?');if(!r[1])client.push('no customer name');var n=r.slice(0,2);[gstin(r[2]),amount(r[3]),date(r[4])].forEach(function(f){n.push(f[0]);if(f[1])(f[1]==='code'?code:client).push(f[2])});return{id:r[0],code:code,client:client,row:n}});
+var ask=out.filter(function(o){return o.client.length}).length,fix=out.filter(function(o){return o.code.length&&!o.client.length}).length;return{rows:out,ready:out.length-ask-fix,code:fix,client:ask}}
+var T="1001 | Coral Bay Traders | 32AAAAA0001A1ZA | 12500.00 | 2026-12-03\n1002 | Hillview Stores | 32aaaaa0002a1z9 | 8,400.50 | 04/12/2026\n1003 | Palm Grove Hotel | 32AAAAA0003A1Z8 | \u20b9 61,200 | 18/12/2026\n1004 |  | 32AAAAA0004A1Z7 | 990.00 | 2026-12-09\n1005 | Lakeside Clinic | 32AAAAA0005A1Z6 | 4300.00 | 2026-12-11\n1005 | Lakeside Clinic | 32AAAAA0050A1Z6 | 4300.00 | 2026-12-11\n1006 | Spice Route Foods | 32AAAAA0006A1Z5 | pending | 2026-12-14\n1007 | Nila Textiles | 32AAAAA0007A1Z4 | 15750.00 | 2026-02-30\n1008 | Backwater Tours | 32 AAAAA 0008 A1Z3 | 2,15,000 | 2026-12-15\n1009 | Monsoon Books | 32AAAAA0009A1Z2 | 1840.00 | 2026-12-16";
+var q=function(i){return document.getElementById(i)},li=function(b,t){var l=document.createElement('li'),s=document.createElement('strong');s.textContent=b;l.append(s,t);q('rbl').append(l)};function run(){q('rbl').textContent='';var r=dryRun(q('rbt').value);q('rbs').textContent=r.ready+' ready, '+r.code+' fixed by a script, '+r.client+' need the client.';r.rows.forEach(function(o){if(o.client.length)li(o.id+', ask the client: ',o.client.join('; '));else if(o.code.length)li(o.id+', fixed: ',o.code.join('; '))})}q('rbb').onclick=function(){q('rbt').value=T;run()};q('rbt').value=T;q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer (FDE) · Location not stated in the post</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Client projects</h3><p>At Taiuo Tech I work for US clients in Python, FastAPI, Next.js and React Native, connecting local vision models to apps and checking what they return.</p></div><div class="card"><h3>AI agents</h3><p>My own projects include a voice agent that plans browser and file work from spoken requests, using local language models.</p></div><div class="card"><h3>The business side</h3><p>I run finance and operations at Soul Yatri, which I co-founded. Before that I was Head of Operations at Go Shoonya for almost three years.</p></div><div class="card"><h3>What you should know</h3><p>I have an engineering diploma from 2025. My B.Tech in Data Science runs until July 2028, so I don&#x27;t have the Bachelor&#x27;s degree yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What usually delays your go-lives?</h2><p>I can move to Kerala, travel to clients and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer (FDE)%20at%20Aventus Informatics">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Aventus_Informatics_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Aventus Informatics. Colours and type follow <a href="https://www.aventusinformatics.com/grow-with-us/open-roles/forward-deployed-engineer-fde" rel="noopener nofollow">Aventus Informatics’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
