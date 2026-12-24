@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>resuming crashed agent runs, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An agent died in the middle of a refund. What is safe to run again? The fix, and a working demo for the Python AI Engineer, Autonomous Agents role at Fluid AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3efe6">
+<meta property="og:title" content="An agent died in the middle of a refund. What is safe to run again?">
+<meta property="og:description" content="An agent died in the middle of a refund. What is safe to run again? The fix, and a working demo for the Python AI Engineer, Autonomous Agents role at Fluid AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f3efe6;--surface:#ffffff;--text:#1a1a1a;--muted:#5d574c;--line:#d5cfc5;--primary:#1a1a1a;--onPrimary:#ffffff;--accent:#8a6d14;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/fluid-ai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/fluid-ai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="resuming crashed agent runs, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An agent died in the middle of a refund. What is safe to run again? The fix, and a working demo for the Python AI Engineer, Autonomous Agents role at Fluid AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Fluid AI. <a href="https://fluid.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Fluid AI</span><span>Python AI Engineer, Autonomous Agents · Remote in India</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You won&#x27;t be building one-off chatbots or simple AI applications.”<cite>— <a href="https://fluid.ai/careers/python-ai-engineer-autonomous-agents" rel="noopener nofollow" target="_blank">From your Python AI Engineer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>An agent died in the middle of a refund. What is safe to run again?</h1>
+<p class="lede">This demo reads a crashed run and sorts every step: skip it, run it, wait, or stop and look. It never repeats a payment or an email when nobody knows whether the first one went through.</p>
+<div class="btns"><a class="btn" href="#demo">Try a crashed run</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>Building the core agent platform in Python: orchestration, workflow engines and reliability. 0 to 5 years.</div><a href="https://fluid.ai/careers/python-ai-engineer-autonomous-agents" rel="noopener nofollow" target="_blank">https://fluid.ai/careers/python-ai-engineer-autonomous-agents</a></li><li><div class="meta">24 Dec 2026 · The product</div><div>Your site describes agents that act in banking, ERP and CRM systems, and calls the platform fully auditable.</div><a href="https://fluid.ai/" rel="noopener nofollow" target="_blank">https://fluid.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Every step gets one of four answers.</h2><p>The runs are made up. I haven&#x27;t seen how your platform resumes a run.</p><div class="tablewrap"><table><thead><tr><th scope="col">How the step ended</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Done, with a saved answer</td><td>skip it and use the answer</td></tr><tr><td>A read with no answer</td><td>run it again: it changes nothing</td></tr><tr><td>A write with a key, no answer</td><td>run it again: the other system ignores the repeat</td></tr><tr><td>A write without a key, no answer</td><td>stop and look: it may have happened</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1050px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://fluid.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One missing key stops three steps.</h2><p>In the first run, the refund has no key, so the CRM update and the customer email wait for a person. In the second run the only change is a key on the refund, and everything can go on by itself.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">resume_run.py: tested by crashing it 5,000 times.</h2><p>The main test simulates 5,000 random runs that die partway, sometimes just before a write reaches the other system and sometimes just after. After resuming, no write has happened twice.</p><p>Limits: it trusts the log, so a step marked done must really be done. The other system has to honour the key. It plans the next move but doesn&#x27;t run the steps. The version on this page matches Python on 8,000 random runs.</p>
+<pre><code>&quot;&quot;&quot;An agent run died halfway. For every step: already done, safe to run again, or stop and look?
+
+Row: step | what it does | needs | protection | state
+  what it does: read (changes nothing) or write (changes something outside, such as a payment or an email)
+  needs: steps that must finish first, separated by commas, or -
+  protection: key (the other system ignores a repeat with the same key) or -
+  state: done, started (no answer was saved), failed (the other system refused it) or new
+&quot;&quot;&quot;
+import re
+
+STATES = (&quot;done&quot;, &quot;started&quot;, &quot;failed&quot;, &quot;new&quot;)
+
+
+def check(text):
+    steps, bad = {}, []
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        if not line.strip(&quot; &quot;):
+            continue
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if len(c) != 5 or not c[0] or c[0] in steps or c[1] not in (&quot;read&quot;, &quot;write&quot;) or c[3] not in (&quot;key&quot;, &quot;-&quot;) or c[4] not in STATES:
+            bad.append(line)
+            continue
+        steps[c[0]] = {&quot;kind&quot;: c[1], &quot;needs&quot;: [] if c[2] == &quot;-&quot; else [x.strip(&quot; &quot;) for x in c[2].split(&quot;,&quot;)], &quot;key&quot;: c[3] == &quot;key&quot;, &quot;state&quot;: c[4]}
+    out = {&quot;steps&quot;: [], &quot;problems&quot;: [], &quot;bad&quot;: bad}
+    for n, s in steps.items():
+        for d in s[&quot;needs&quot;]:
+            if d not in steps:
+                out[&quot;problems&quot;].append(n + &quot; needs &quot; + d + &quot;, which isn&#x27;t in the run&quot;)
+            elif s[&quot;state&quot;] != &quot;new&quot; and steps[d][&quot;state&quot;] != &quot;done&quot;:
+                out[&quot;problems&quot;].append(n + &quot; ran before &quot; + d + &quot; was done&quot;)
+    ready, left = [], list(steps)
+    while True:
+        layer = [n for n in left if all(d in ready for d in steps[n][&quot;needs&quot;])]
+        if not layer:
+            break
+        ready += layer
+        left = [n for n in left if n not in layer]
+    loop = [n for n in left if all(d in steps for d in steps[n][&quot;needs&quot;])]
+    if loop and not any(d not in steps for n in left for d in steps[n][&quot;needs&quot;]):
+        out[&quot;problems&quot;].append(&quot;these steps wait for each other: &quot; + &quot;, &quot;.join(loop))
+    if out[&quot;problems&quot;] or bad:
+        return out
+    plan = {}
+    for n in ready:
+        s = steps[n]
+        stuck = [d for d in s[&quot;needs&quot;] if plan[d][0] in (&quot;look&quot;, &quot;wait&quot;)]
+        if s[&quot;state&quot;] == &quot;done&quot;:
+            plan[n] = (&quot;skip&quot;, &quot;done, use the saved answer&quot;)
+        elif s[&quot;state&quot;] == &quot;started&quot; and s[&quot;kind&quot;] == &quot;write&quot; and not s[&quot;key&quot;]:
+            plan[n] = (&quot;look&quot;, &quot;it may have happened, and a repeat would do it twice&quot;)
+        elif stuck:
+            plan[n] = (&quot;wait&quot;, &quot;waiting for &quot; + &quot;, &quot;.join(stuck))
+        elif s[&quot;state&quot;] == &quot;started&quot;:
+            plan[n] = (&quot;run&quot;, &quot;same key, so a repeat is ignored&quot; if s[&quot;kind&quot;] == &quot;write&quot; else &quot;it only reads&quot;)
+        else:
+            plan[n] = (&quot;run&quot;, &quot;the first try was refused, so nothing changed&quot; if s[&quot;state&quot;] == &quot;failed&quot; else &quot;not started yet&quot;)
+    out[&quot;steps&quot;] = [{&quot;step&quot;: n, &quot;do&quot;: plan[n][0], &quot;why&quot;: plan[n][1]} for n in steps]
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_resume_run), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_resume_run</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a step.</h2><p>Use made-up runs only. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #857d6d;border-radius:10px;background:#fff;color:#1a1a1a;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#1a1a1a;color:#fff;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Step, read or write, needs, key, state<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){var STATES=['done','started','failed','new'];
+function check(text){var steps=new Map(),bad=[],cut=function(s){return s.replace(/^ +| +$/g,'')};
+text.split(/\r?\n/).forEach(function(line){if(!cut(line))return;var c=line.split('|').map(cut);if(c.length!==5||!c[0]||steps.has(c[0])||['read','write'].indexOf(c[1])<0||['key','-'].indexOf(c[3])<0||STATES.indexOf(c[4])<0){bad.push(line);return}steps.set(c[0],{kind:c[1],needs:c[2]==='-'?[]:c[2].split(',').map(cut),key:c[3]==='key',state:c[4]})});
+var P=[],out={steps:[],problems:P,bad:bad};
+steps.forEach(function(s,n){s.needs.forEach(function(d){if(!steps.has(d))P.push(n+' needs '+d+", which isn't in the run");else if(s.state!=='new'&&steps.get(d).state!=='done')P.push(n+' ran before '+d+' was done')})});
+var ready=[],left=Array.from(steps.keys()),layer;for(;;){layer=left.filter(function(n){return steps.get(n).needs.every(function(d){return ready.indexOf(d)>=0})});if(!layer.length)break;ready=ready.concat(layer);left=left.filter(function(n){return layer.indexOf(n)<0})}
+var known=function(n){return steps.get(n).needs.every(function(d){return steps.has(d)})},loop=left.filter(known);if(loop.length&&left.every(known))P.push('these steps wait for each other: '+loop.join(', '));
+if(P.length||bad.length)return out;var plan=new Map();
+ready.forEach(function(n){var s=steps.get(n),stuck=s.needs.filter(function(d){return['look','wait'].indexOf(plan.get(d)[0])>=0}),r;
+if(s.state==='done')r=['skip','done, use the saved answer'];
+else if(s.state==='started'&&s.kind==='write'&&!s.key)r=['look','it may have happened, and a repeat would do it twice'];
+else if(stuck.length)r=['wait','waiting for '+stuck.join(', ')];
+else if(s.state==='started')r=['run',s.kind==='write'?'same key, so a repeat is ignored':'it only reads'];
+else r=['run',s.state==='failed'?'the first try was refused, so nothing changed':'not started yet'];plan.set(n,r)});
+steps.forEach(function(s,n){out.steps.push({step:n,do:plan.get(n)[0],why:plan.get(n)[1]})});return out}
+var S={"Refund agent, crashed": "Read complaint | read | - | - | done\nCheck the order | read | Read complaint | - | done\nSend refund | write | Check the order | - | started\nUpdate CRM | write | Send refund | key | new\nEmail the customer | write | Send refund | - | new\nSave a summary | write | Check the order | key | new", "Same run, with a key": "Read complaint | read | - | - | done\nCheck the order | read | Read complaint | - | done\nSend refund | write | Check the order | key | started\nUpdate CRM | write | Send refund | key | new\nEmail the customer | write | Send refund | - | new\nSave a summary | write | Check the order | key | new", "KYC agent, crashed": "Fetch documents | read | - | - | done\nRead PAN card | read | Fetch documents | - | started\nRead address proof | read | Fetch documents | - | done\nCompare names | read | Read PAN card, Read address proof | - | new\nRequest credit report | write | Compare names | - | new\nLog the visit | write | Fetch documents | key | failed", "Two agents, one deadlock": "Draft reply | read | Approve policy | - | new\nApprove policy | read | Draft reply | - | new\nRead ticket | read | - | - | done"},K=Object.keys(S);
+var q=function(i){return document.getElementById(i)},N={skip:'Skip',run:'Run',look:'Stop and look',wait:'Wait'},li=function(t){var l=document.createElement('li');l.textContent=t;q('rbl').append(l)};function run(){var r=check(q('rbt').value),k=r.steps.filter(function(s){return s.do==='look'}).length;q('rbl').textContent='';q('rbs').textContent=r.bad.length||r.problems.length?'This run can’t be resumed yet':!r.steps.length?'Add a step.':k?k+(k===1?' step needs':' steps need')+' a look before the run goes on':'Safe to resume';r.problems.forEach(li);r.bad.forEach(function(b){li('Could not read: '+b)});r.steps.forEach(function(s){li(N[s.do]+': '+s.step+', '+s.why)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Python AI Engineer, Autonomous Agents · Remote in India</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Agents</h3><p>My own project Human Graph turns spoken requests into browser and file actions that a person can follow step by step.</p></div><div class="card"><h3>Python for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, for clients in the US.</p></div><div class="card"><h3>Open source</h3><p>Claude Cursor is my public tool, made with Claude Code, that shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>What I don&#x27;t know yet</h3><p>I haven&#x27;t used LangGraph, CrewAI or Kubernetes at work. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What does your platform do when a write gets no answer?</h2><p>I&#x27;m in Mumbai and can start immediately, remotely or in your office.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Python AI Engineer, Autonomous Agents%20at%20Fluid AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Fluid_AI_Python_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Fluid AI. Colours and type follow <a href="https://fluid.ai/" rel="noopener nofollow">Fluid AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
