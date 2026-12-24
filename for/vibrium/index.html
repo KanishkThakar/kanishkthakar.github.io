@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>queue messages that arrive twice or late, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One payment link was asked for. The customer got two. The fix, and a working demo for the Full Stack Engineer, AI Voice Systems role at Vibrium. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="One payment link was asked for. The customer got two.">
+<meta property="og:description" content="One payment link was asked for. The customer got two. The fix, and a working demo for the Full Stack Engineer, AI Voice Systems role at Vibrium. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#eef4ff;--text:#1c1c1c;--muted:#5a5a5a;--line:#e5e7eb;--primary:#1f5fe0;--onPrimary:#ffffff;--accent:#1f5fe0;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/vibrium/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/vibrium/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="queue messages that arrive twice or late, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One payment link was asked for. The customer got two. The fix, and a working demo for the Full Stack Engineer, AI Voice Systems role at Vibrium. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Vibrium. <a href="https://www.vibrium.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Vibrium</span><span>Full Stack Engineer, AI Voice Systems · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build event-driven workflows using AWS Lambda and message queue-based architectures”<cite>— <a href="https://www.vibrium.ai/company/careers/" rel="noopener nofollow" target="_blank">From your AI Voice Systems role, seen 25 Dec 2026</a></cite></blockquote>
+<h1>One payment link was asked for. The customer got two.</h1>
+<p class="lede">A standard queue can deliver a message twice, or after a newer one. On a call that means two payment links, or an old booking over a new one. This demo decides which deliveries to carry out.</p>
+<div class="btns"><a class="btn" href="#demo">Try a queue</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · The role</div><div>Full Stack Engineer, AI Voice Systems, backend focus. Remote, full-time, 1 to 3 years. Python, Java, Lambda, queues, speech to text and text to speech.</div><a href="https://www.vibrium.ai/company/careers/" rel="noopener nofollow" target="_blank">https://www.vibrium.ai/company/careers/</a></li><li><div class="meta">25 Dec 2026 · What your agents do</div><div>Your home page shows a collections agent that works across voice, WhatsApp, SMS and email, where a repeated action reaches a real customer.</div><a href="https://www.vibrium.ai/" rel="noopener nofollow" target="_blank">https://www.vibrium.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Four queues.</h2><p>The calls are made up. I haven&#x27;t seen how your workflow engine handles repeats.</p><div class="tablewrap"><table><thead><tr><th scope="col">What the queue delivers</th><th scope="col">What should happen</th></tr></thead><tbody><tr><td>Monday&#x27;s booking, then Friday&#x27;s older one</td><td>Keep Monday</td></tr><tr><td>The same payment link message twice</td><td>Send one</td></tr><tr><td>The same request under a new id</td><td>Open one claim</td></tr><tr><td>Two callers mixed together</td><td>Carry out all four</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:900px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.vibrium.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Checking the message id isn&#x27;t enough.</h2><p>When a sender times out and tries again, the same request can come back under a new id. And a late message has never been seen before, so it looks fine. The place in the conversation catches both.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">once.py: 3,000 random queues, checked by looking back.</h2><p>The tests decide each delivery again by looking back over all the earlier ones, and get the same answer.</p><p>Limits: it keeps its notes in memory. With several workers, they belong in a database with a conditional write. It skips a late request even when it was about something else, so a real version should compare turns per topic. The version on this page matches Python on 8,000 random queues.</p>
+<pre><code>&quot;&quot;&quot;A queue can deliver a voice agent&#x27;s requests twice, or in the wrong order. Which ones should be carried out?
+
+message id | call | turn | what the agent asked for        one line per delivery, in the order they arrive
+Turn is the place in the conversation, so a higher turn is what the caller said later.
+&quot;&quot;&quot;
+import re
+
+
+def check(text):
+    ids, asked, latest, out, bad = {}, set(), {}, [], []
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        if not line.strip(&quot; &quot;):
+            continue
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if len(c) != 4 or not all(c) or not re.fullmatch(r&quot;[0-9]{1,4}&quot;, c[2]):
+            bad.append(line)
+            continue
+        mid, call, turn, want = c[0], c[1], int(c[2]), c[3]
+        if mid in ids and ids[mid] != (call, turn, want):
+            why = &quot;this id was used for something else&quot;
+        elif mid in ids:
+            why = &quot;same message again&quot;
+        elif (call, turn, want) in asked:
+            why = &quot;same request under a new id&quot;
+        elif turn &lt; latest.get(call, 0):
+            why = &quot;turn %d already happened&quot; % latest[call]
+        else:
+            why = &quot;&quot;
+            latest[call] = turn
+        ids.setdefault(mid, (call, turn, want))
+        asked.add((call, turn, want))
+        out.append({&quot;call&quot;: call, &quot;turn&quot;: turn, &quot;want&quot;: want, &quot;why&quot;: why})
+    return {&quot;out&quot;: out, &quot;done&quot;: sum(not o[&quot;why&quot;] for o in out), &quot;bad&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_once), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_once</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Deliver something twice.</h2><p>Move or repeat a line. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7688;border-radius:8px;background:#fff;color:#111827;margin:4px 0 10px;overflow:auto}#rb button{font:600 15px var(--body);background:#2c70f6;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Message id, call, turn, request. One line per delivery<textarea id="rbt" spellcheck="false"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){function check(text){var cut=function(s){return s.replace(/^ +| +$/g,'')},ids=new Map(),asked=new Set(),latest=new Map(),out=[],bad=[];text.split(/\r?\n/).forEach(function(line){if(!cut(line))return;var c=line.split('|').map(cut);if(c.length!==4||c.some(function(x){return!x})||!/^[0-9]{1,4}$/.test(c[2])){bad.push(line);return}
+var turn=+c[2],key=JSON.stringify([c[1],turn,c[3]]),last=latest.has(c[1])?latest.get(c[1]):0,why='';if(ids.has(c[0])&&ids.get(c[0])!==key)why='this id was used for something else';else if(ids.has(c[0]))why='same message again';else if(asked.has(key))why='same request under a new id';else if(turn<last)why='turn '+last+' already happened';else latest.set(c[1],turn);
+if(!ids.has(c[0]))ids.set(c[0],key);asked.add(key);out.push({call:c[1],turn:turn,want:c[3],why:why})});return{out:out,done:out.filter(function(o){return!o.why}).length,bad:bad}}
+var S={"Friday arrives last": "m1 | Asha | 2 | send the clinic address\nm3 | Asha | 6 | book Monday 10:30\nm2 | Asha | 4 | book Friday 17:00", "Payment link sent twice": "m1 | Rohan | 3 | SMS a payment link for 4,200 rupees\nm1 | Rohan | 3 | SMS a payment link for 4,200 rupees\nm2 | Rohan | 5 | mark as promised to pay", "Retried with a new id": "m1 | Farah | 4 | open a claim for the car\nm2 | Farah | 4 | open a claim for the car\nm3 | Farah | 7 | call back at 16:00", "Two callers, nothing wrong": "m1 | Asha | 2 | send the clinic address\nm2 | Rohan | 3 | SMS a payment link for 4,200 rupees\nm3 | Asha | 4 | book Friday 17:00\nm4 | Rohan | 5 | mark as promised to pay"},K=Object.keys(S);var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){q('rbl').textContent='';var r=check(q('rbt').value);q('rbs').textContent=r.done+' of '+r.out.length+' deliveries should be carried out.';r.out.forEach(function(o){li(o.call+', turn '+o.turn+', '+o.want+': '+(o.why?'skip, '+o.why:'do it')+'.')});r.bad.forEach(function(x){li('Can’t read: '+x)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full Stack Engineer, AI Voice Systems · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>A voice assistant of my own</h3><p>Soul Yatri Voice runs speech to speech on the device itself, in English, Hindi and Gujarati, and handles interruptions.</p></div><div class="card"><h3>Python for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native, for clients in the US.</p></div><div class="card"><h3>Expressive speech</h3><p>In my Expressive Multilingual Voice Lab I train small voice adapters for Hindi, and I&#x27;m still experimenting.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t used Java, AWS Lambda, SQS or DynamoDB at work. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What happens today when a message arrives twice?</h2><p>I can work remotely and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full Stack Engineer, AI Voice Systems%20at%20Vibrium">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Vibrium_Full_Stack_Engineer_AI_Voice_Systems.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Vibrium. Colours and type follow <a href="https://www.vibrium.ai/" rel="noopener nofollow">Vibrium’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
