@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>database moves checked value by value, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The row counts match. Did every value survive the move? The fix, and a working demo for the Forward Deployed Engineer role at ShellKode. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#02060e">
+<meta property="og:title" content="The row counts match. Did every value survive the move?">
+<meta property="og:description" content="The row counts match. Did every value survive the move? The fix, and a working demo for the Forward Deployed Engineer role at ShellKode. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#02060e;--surface:#0a1424;--text:#f2f6fa;--muted:#a9b8ca;--line:#1b2b42;--primary:#2dd4bf;--onPrimary:#02060e;--accent:#2dd4bf;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/shellkode/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/shellkode/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="database moves checked value by value, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The row counts match. Did every value survive the move? The fix, and a working demo for the Forward Deployed Engineer role at ShellKode. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with ShellKode. <a href="https://www.shellkode.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → ShellKode</span><span>Forward Deployed Engineer · Bengaluru or Coimbatore</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Send us what you’ve built.”<cite>— <a href="https://www.shellkode.com/careers/apply/" rel="noopener nofollow" target="_blank">From your careers page, seen 24 Dec 2026</a></cite></blockquote>
+<h1>The row counts match. Did every value survive the move?</h1>
+<p class="lede">After a database move, equal row counts can hide a clock that is 5 hours 30 minutes off, or a PIN code without its zero. This demo compares both tables and names the cause of every change.</p>
+<div class="btns"><a class="btn" href="#demo">Compare two tables</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · Forward deployed engineering</div><div>Your site says you hold the AWS Forward Deployed Engineering competency.</div><a href="https://www.shellkode.com/" rel="noopener nofollow" target="_blank">https://www.shellkode.com/</a></li><li><div class="meta">24 Dec 2026 · Database work</div><div>Database is one of your service lines, and DBMIQ is one of your two accelerators.</div><a href="https://www.shellkode.com/" rel="noopener nofollow" target="_blank">https://www.shellkode.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Same count, 23 changed values.</h2><p>The table is made up. I haven&#x27;t used DBMIQ, and I don&#x27;t know how it checks a move.</p><div class="tablewrap"><table><thead><tr><th scope="col">Before and after</th><th scope="col">Cause</th></tr></thead><tbody><tr><td>18:45 is now 13:15, on every row</td><td>the clock moved by 330 minutes</td></tr><tr><td>056001 is now 56001</td><td>leading zeros lost</td></tr><tr><td>1049.995 is now 1050.00</td><td>rounded to 2 decimals</td></tr><tr><td>empty text is now NULL</td><td>ask: some reports treat them differently</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1100px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.shellkode.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why some changes go to a person.</h2><p>true becoming 1 is the same value, so it is marked harmless. Empty text becoming NULL can be right or wrong, depending on who reads the table, so the demo asks. Anything it can&#x27;t explain is listed as “no known cause”, never hidden.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">moved.py: every changed value gets a cause.</h2><p>One test changes a digit in about 3,600 random numbers and checks that a different number is never called harmless. Others cover missing, new and repeated rows.</p><p>Limits: it reads small tables as plain comma-separated text, without commas inside values. A real move needs sampling or checksums first, because it compares every value. The version on this page matches Python on 8,000 random pairs of tables.</p>
+<pre><code>&quot;&quot;&quot;Row counts match after a database move. Did every value arrive with the same meaning?
+
+Two tables as CSV text, same header, first column is the key. A missing value is written NULL.
+Every changed cell gets a named cause or &quot;no known cause&quot;. Causes are grouped by column, with one example key.
+harmless: the same value written another way. fix: a known fault of the move. ask: a person has to look.
+&quot;&quot;&quot;
+import re
+
+def number(v):
+    m = re.match(r&quot;^(-?)([0-9]{1,9})(?:\.([0-9]{1,6}))?$&quot;, v)
+    if not m:
+        return None
+    n = int(m[2]) * 10 ** 6 + int(((m[3] or &quot;&quot;) + &quot;000000&quot;)[:6])
+    return (-n if m[1] else n, len(m[3] or &quot;&quot;))
+
+
+def minutes(v):
+    m = re.match(r&quot;^([0-9]{4})-([0-9]{2})-([0-9]{2})[ T]([0-9]{2}):([0-9]{2})(:[0-9]{2})?$&quot;, v)
+    if not m:
+        return None
+    y, mo, d = int(m[1]), int(m[2]), int(m[3])
+    if not (1 &lt;= mo &lt;= 12 and 1 &lt;= d &lt;= 31 and int(m[4]) &lt; 24 and int(m[5]) &lt; 60 and y &gt; 0):
+        return None
+    y -= mo &lt;= 2
+    days = 365 * y + y // 4 - y // 100 + y // 400 + (153 * (mo + (-3 if mo &gt; 2 else 9)) + 2) // 5 + d
+    return (days * 1440 + int(m[4]) * 60 + int(m[5]), m[6] or &quot;:00&quot;)
+
+
+def cause(a, b):
+    &quot;&quot;&quot;(kind, reason) for a value that was a and is now b.&quot;&quot;&quot;
+    if a == &quot;NULL&quot; and b == &quot;&quot; or a == &quot;&quot; and b == &quot;NULL&quot;:
+        return &quot;ask&quot;, &quot;empty text and NULL swapped&quot;
+    if a == &quot;NULL&quot; or b == &quot;NULL&quot;:
+        return (&quot;fix&quot;, &quot;zero date became NULL&quot;) if re.match(r&quot;^0000-00-00&quot;, a) else (&quot;ask&quot;, &quot;value became NULL&quot;) if b == &quot;NULL&quot; else (&quot;ask&quot;, &quot;NULL became a value&quot;)
+    x, y = number(a), number(b)
+    if x and y:
+        if x[0] == y[0]:
+            zeros = re.match(r&quot;^0[0-9]&quot;, a) and not re.match(r&quot;^0[0-9]&quot;, b)
+            return (&quot;fix&quot;, &quot;leading zeros lost&quot;) if zeros else (&quot;harmless&quot;, &quot;same number, written another way&quot;)
+        if y[1] &lt; x[1] and 2 * abs(x[0] - y[0]) &lt;= 10 ** (6 - y[1]):
+            return &quot;fix&quot;, &quot;rounded to &quot; + str(y[1]) + &quot; decimals&quot;
+        return &quot;ask&quot;, &quot;different number&quot;
+    if (a.lower(), b.lower()) in {(&quot;true&quot;, &quot;1&quot;), (&quot;1&quot;, &quot;true&quot;), (&quot;false&quot;, &quot;0&quot;), (&quot;0&quot;, &quot;false&quot;), (&quot;true&quot;, &quot;t&quot;), (&quot;false&quot;, &quot;f&quot;), (&quot;t&quot;, &quot;true&quot;), (&quot;f&quot;, &quot;false&quot;)}:
+        return &quot;harmless&quot;, &quot;true and false written another way&quot;
+    p, q = minutes(a), minutes(b)
+    if p and (b == a[:10] or q and a[:10] == b[:10] and b[11:16] == &quot;00:00&quot; and q[0] != p[0]):
+        return &quot;fix&quot;, &quot;time of day lost&quot;
+    if p and q:
+        if p[0] == q[0] and p[1] == q[1]:
+            return &quot;harmless&quot;, &quot;same time, written another way&quot;
+        if p[1] == q[1] and abs(q[0] - p[0]) &lt;= 840 and (q[0] - p[0]) % 15 == 0:
+            return &quot;fix&quot;, &quot;clock moved by &quot; + str(q[0] - p[0]) + &quot; minutes&quot;
+        return &quot;ask&quot;, &quot;different time&quot;
+    if a.rstrip(&quot; &quot;) == b.rstrip(&quot; &quot;):
+        return &quot;harmless&quot;, &quot;spaces at the end&quot;
+    if a.encode(&quot;utf-8&quot;).decode(&quot;latin-1&quot;) == b:
+        return &quot;fix&quot;, &quot;accents and other scripts garbled&quot;
+    if len(a) == len(b) and &quot;?&quot; in b and all(m == n or n == &quot;?&quot; and ord(m) &gt; 127 for m, n in zip(a, b)):
+        return &quot;fix&quot;, &quot;letters replaced by question marks&quot;
+    if b and a.startswith(b):
+        return &quot;fix&quot;, &quot;cut to &quot; + str(len(b)) + &quot; characters&quot;
+    return &quot;ask&quot;, &quot;no known cause&quot;
+
+
+def table(text):
+    rows = [line.split(&quot;,&quot;) for line in re.split(r&quot;\r?\n&quot;, text) if line.strip(&quot; &quot;)]
+    return (rows[0], rows[1:]) if rows else ([], [])
+
+
+def check(before, after):
+    (ha, ra), (hb, rb) = table(before), table(after)
+    out = {&quot;rows&quot;: [len(ra), len(rb)], &quot;problems&quot;: [], &quot;found&quot;: [], &quot;changed&quot;: 0}
+    if not ha or ha != hb:
+        out[&quot;problems&quot;].append(&quot;the column names differ&quot;)
+        return out
+    for name, rows in ((&quot;before&quot;, ra), (&quot;after&quot;, rb)):
+        seen = set()
+        for r in rows:
+            if len(r) != len(ha):
+                out[&quot;problems&quot;].append(name + &quot;: &quot; + r[0] + &quot; has &quot; + str(len(r)) + &quot; values, not &quot; + str(len(ha)))
+            if r[0] in seen:
+                out[&quot;problems&quot;].append(name + &quot;: &quot; + r[0] + &quot; appears twice&quot;)
+            seen.add(r[0])
+    if out[&quot;problems&quot;]:
+        return out
+    A, B, group = {r[0]: r for r in ra}, {r[0]: r for r in rb}, {}
+    out[&quot;problems&quot;] += [&quot;missing after the move: &quot; + k for k in A if k not in B] + [&quot;new after the move: &quot; + k for k in B if k not in A]
+    for k, r in A.items():
+        for i in range(1, len(ha)):
+            if k in B and r[i] != B[k][i]:
+                kind, why = cause(r[i], B[k][i])
+                out[&quot;changed&quot;] += 1
+                g = group.setdefault((ha[i], why), {&quot;column&quot;: ha[i], &quot;kind&quot;: kind, &quot;why&quot;: why, &quot;count&quot;: 0, &quot;key&quot;: k, &quot;was&quot;: r[i], &quot;now&quot;: B[k][i]})
+                g[&quot;count&quot;] += 1
+    out[&quot;found&quot;] = sorted(group.values(), key=lambda g: [&quot;ask&quot;, &quot;fix&quot;, &quot;harmless&quot;].index(g[&quot;kind&quot;]))
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_moved), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_moved</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a value.</h2><p>Use made-up data only. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:190px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #5f7590;border-radius:10px;background:#0a1424;color:#f2f6fa;margin:4px 0 14px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#2dd4bf;color:#02060e;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 10px 0}#rb li{margin:9px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Before the move<textarea id="rba" spellcheck="false" wrap="off"></textarea></label><label>After the move<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){function number(v){var m=/^(-?)([0-9]{1,9})(?:\.([0-9]{1,6}))?$/.exec(v);if(!m)return null;var d=m[3]||'',n=+m[2]*1e6+ +(d+'000000').slice(0,6);return[m[1]?-n:n,d.length]}
+function minutes(v){var m=/^([0-9]{4})-([0-9]{2})-([0-9]{2})[ T]([0-9]{2}):([0-9]{2})(:[0-9]{2})?$/.exec(v);if(!m)return null;var y=+m[1],o=+m[2],d=+m[3],F=Math.floor;if(o<1||o>12||d<1||d>31||+m[4]>23||+m[5]>59||y<1)return null;if(o<=2)y--;var days=365*y+F(y/4)-F(y/100)+F(y/400)+F((153*(o+(o>2?-3:9))+2)/5)+d;return[days*1440+ +m[4]*60+ +m[5],m[6]||':00']}
+var TF=['true|1','1|true','false|0','0|false','true|t','false|f','t|true','f|false'],ORDER=['ask','fix','harmless'];
+function cause(a,b){var cut=function(s){return s.replace(/ +$/,'')};
+if(a==='NULL'&&b===''||a===''&&b==='NULL')return['ask','empty text and NULL swapped'];
+if(a==='NULL'||b==='NULL')return /^0000-00-00/.test(a)?['fix','zero date became NULL']:b==='NULL'?['ask','value became NULL']:['ask','NULL became a value'];
+var x=number(a),y=number(b);if(x&&y){if(x[0]===y[0])return /^0[0-9]/.test(a)&&!/^0[0-9]/.test(b)?['fix','leading zeros lost']:['harmless','same number, written another way'];if(y[1]<x[1]&&2*Math.abs(x[0]-y[0])<=Math.pow(10,6-y[1]))return['fix','rounded to '+y[1]+' decimals'];return['ask','different number']}
+if(TF.indexOf(a.toLowerCase()+'|'+b.toLowerCase())>=0)return['harmless','true and false written another way'];
+var p=minutes(a),q=minutes(b);if(p&&(b===a.slice(0,10)||q&&a.slice(0,10)===b.slice(0,10)&&b.slice(11,16)==='00:00'&&q[0]!==p[0]))return['fix','time of day lost'];
+if(p&&q){if(p[0]===q[0]&&p[1]===q[1])return['harmless','same time, written another way'];if(p[1]===q[1]&&Math.abs(q[0]-p[0])<=840&&(q[0]-p[0])%15===0)return['fix','clock moved by '+(q[0]-p[0])+' minutes'];return['ask','different time']}
+if(cut(a)===cut(b))return['harmless','spaces at the end'];
+if(Array.from(new TextEncoder().encode(a),function(c){return String.fromCharCode(c)}).join('')===b)return['fix','accents and other scripts garbled'];
+var s=Array.from(a),t=Array.from(b);if(s.length===t.length&&b.indexOf('?')>=0&&s.every(function(m,i){return m===t[i]||t[i]==='?'&&m.codePointAt(0)>127}))return['fix','letters replaced by question marks'];
+if(b&&a.startsWith(b))return['fix','cut to '+t.length+' characters'];return['ask','no known cause']}
+function table(text){var r=text.split(/\r?\n/).filter(function(l){return l.replace(/^ +/,'')}).map(function(l){return l.split(',')});return r.length?[r[0],r.slice(1)]:[[],[]]}
+function check(before,after){var a=table(before),b=table(after),ha=a[0],hb=b[0],P=[],out={rows:[a[1].length,b[1].length],problems:P,found:[],changed:0};
+if(!ha.length||ha.length!==hb.length||ha.some(function(h,i){return h!==hb[i]})){P.push('the column names differ');return out}
+[['before',a[1]],['after',b[1]]].forEach(function(z){var seen=new Set();z[1].forEach(function(r){if(r.length!==ha.length)P.push(z[0]+': '+r[0]+' has '+r.length+' values, not '+ha.length);if(seen.has(r[0]))P.push(z[0]+': '+r[0]+' appears twice');seen.add(r[0])})});if(P.length)return out;
+var A=new Map(a[1].map(function(r){return[r[0],r]})),B=new Map(b[1].map(function(r){return[r[0],r]})),G=new Map();
+A.forEach(function(r,k){if(!B.has(k))P.push('missing after the move: '+k)});B.forEach(function(r,k){if(!A.has(k))P.push('new after the move: '+k)});
+A.forEach(function(r,k){if(!B.has(k))return;for(var i=1;i<ha.length;i++){var n=B.get(k)[i];if(r[i]===n)continue;var c=cause(r[i],n),id=JSON.stringify([ha[i],c[1]]);out.changed++;if(!G.has(id))G.set(id,{column:ha[i],kind:c[0],why:c[1],count:0,key:k,was:r[i],now:n});G.get(id).count++}});
+out.found=Array.from(G.values()).sort(function(m,n){return ORDER.indexOf(m.kind)-ORDER.indexOf(n.kind)});return out}
+var S={"before": "id,customer,pin,amount,due,paid_at,active\nC101,Jos\u00e9 Fernandes,400050,1049.995,2026-11-30,2026-11-04 18:45:00,true\nC102,Meera Iyer,056001,250.50,0000-00-00,2026-11-05 09:10:00,true\nC103,Farhan Qureshi,110025,88.125,2026-12-05,2026-11-05 23:50:00,false\nC104,\u0938\u0940\u092e\u093e \u091c\u094b\u0936\u0940,411038,1200.00,2026-12-08,NULL,true\nC105,Balasubramanian Venkataraghavan,600017,640.00,2026-12-09,2026-11-06 07:30:00,true\nC106,,302001,75.00,2026-12-10,2026-11-06 14:00:00,false", "Six rows in, six rows out": "id,customer,pin,amount,due,paid_at,active\nC101,Jos\u00c3\u00a9 Fernandes,400050,1050.00,2026-11-30,2026-11-04 13:15:00,1\nC102,Meera Iyer,56001,250.5,NULL,2026-11-05 03:40:00,1\nC103,Farhan Qureshi,110025,88.13,2026-12-05,2026-11-05 18:20:00,0\nC104,???? ????,411038,1200,2026-12-08,NULL,1\nC105,Balasubramanian Venka,600017,640,2026-12-09,2026-11-06 02:00:00,1\nC106,NULL,302001,75,2026-12-10,2026-11-06 08:30:00,0", "A clean move": "id,customer,pin,amount,due,paid_at,active\nC101,Jos\u00e9 Fernandes,400050,1049.995,2026-11-30,2026-11-04T18:45:00,1\nC102,Meera Iyer,056001,250.5,0000-00-00,2026-11-05 09:10,1\nC103,Farhan Qureshi,110025,88.125,2026-12-05,2026-11-05 23:50:00,0\nC104,\u0938\u0940\u092e\u093e \u091c\u094b\u0936\u0940,411038,1200,2026-12-08,NULL,1\nC105,Balasubramanian Venkataraghavan,600017,640,2026-12-09,2026-11-06 07:30:00,1\nC106,,302001,75,2026-12-10,2026-11-06 14:00:00,0"},K=Object.keys(S).slice(1);
+var q=function(i){return document.getElementById(i)},N={ask:'Ask a person',fix:'Fix the move',harmless:'Harmless'},li=function(t){var l=document.createElement('li');l.textContent=t;q('rbl').append(l)};function run(){var r=check(q('rba').value,q('rbt').value);q('rbl').textContent='';q('rbs').textContent=r.rows[0]+' rows before, '+r.rows[1]+' after, '+r.changed+' values changed';r.problems.forEach(li);r.found.forEach(function(g){li(N[g.kind]+', '+g.column+': '+g.why+' ('+g.count+'). '+g.key+': "'+g.was+'" is now "'+g.now+'"')})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rba').value=S.before;q('rbt').value=S[k];run()};q('rbb').append(b)});q('rba').value=S.before;q('rbt').value=S[K[0]];q('rba').oninput=q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Bengaluru or Coimbatore</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Software for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, for clients in the US.</p></div><div class="card"><h3>Agents</h3><p>My own project Human Graph turns spoken requests into browser and file actions that a person can follow step by step.</p></div><div class="card"><h3>Time with operations teams</h3><p>I was Head of Operations at Go Shoonya for almost three years, and I run finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>What I don&#x27;t know yet</h3><p>I haven&#x27;t run an AWS project for a client or moved a production database. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which change is hardest to spot after your moves?</h2><p>I can move to Bengaluru or Coimbatore, work at client sites and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20ShellKode">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_ShellKode_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with ShellKode. Colours and type follow <a href="https://www.shellkode.com/" rel="noopener nofollow">ShellKode’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
