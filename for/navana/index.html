@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>where a caller gets stuck in a call flow, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="He doesn&#x27;t have the receipt. The agent asks for it again, and again. The fix, and a working demo for the Agent Deployment Manager role at Navana.ai. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1313">
+<meta property="og:title" content="He doesn&#x27;t have the receipt. The agent asks for it again, and again.">
+<meta property="og:description" content="He doesn&#x27;t have the receipt. The agent asks for it again, and again. The fix, and a working demo for the Agent Deployment Manager role at Navana.ai. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#1f1313;--surface:#351c17;--text:#fff4ed;--muted:#d3c1b8;--line:#4a3431;--primary:#ff6d38;--onPrimary:#1f1313;--accent:#ff6d38;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/navana/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/navana/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="where a caller gets stuck in a call flow, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="He doesn&#x27;t have the receipt. The agent asks for it again, and again. The fix, and a working demo for the Agent Deployment Manager role at Navana.ai. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Navana.ai. <a href="https://navana.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Navana.ai</span><span>Agent Deployment Manager · Remote, Bengaluru based</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Ensure full readiness before going live”<cite>— <a href="https://app.notion.com/p/Agent-Deployment-Manager-2bd5dc59d0e580ea8dfce283bbc3602d" rel="noopener nofollow" target="_blank">From your Agent Deployment Manager role, seen 25 Dec 2026</a></cite></blockquote>
+<h1>He doesn&#x27;t have the receipt. The agent asks for it again, and again.</h1>
+<p class="lede">Test calls usually follow the happy path. This demo walks every path in a call flow and finds the caller who can&#x27;t get out, then tells you what to say to hear it yourself.</p>
+<div class="btns"><a class="btn" href="#demo">Walk a call flow</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · The role</div><div>Agent Deployment Manager, full-time, remote and Bengaluru based, 2 to 3 years. Agent workflows, prompts, edge-case testing and campaign launch.</div><a href="https://app.notion.com/p/Agent-Deployment-Manager-2bd5dc59d0e580ea8dfce283bbc3602d" rel="noopener nofollow" target="_blank">https://app.notion.com/p/Agent-Deployment-Manager-2bd5dc59d0e580ea8dfce283bbc3602d</a></li><li><div class="meta">25 Dec 2026 · Who your agents call</div><div>Your home page names banks, financial institutions and insurance, so the made-up flows are an EMI reminder, a loan offer and a policy renewal.</div><a href="https://navana.ai/" rel="noopener nofollow" target="_blank">https://navana.ai/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Four flows, three with a problem.</h2><p>The flows are made up. I haven&#x27;t seen how your platform stores them.</p><div class="tablewrap"><table><thead><tr><th scope="col">Flow</th><th scope="col">What a caller can run into</th></tr></thead><tbody><tr><td>EMI reminder, first draft</td><td>Three problems: silence, no receipt, and “call later”</td></tr><tr><td>EMI reminder, fixed</td><td>Nothing. Every caller reaches an end</td></tr><tr><td>Loan offer</td><td>“Not interested” brings the offer back</td></tr><tr><td>Policy renewal</td><td>“No” leads to a step with a different name</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1080px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://navana.ai/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A “no” can go in circles too.</h2><p>In the loan flow each step looks fine alone. Together, a customer who keeps saying “not interested” hears the first offer again on the third no. It&#x27;s hard to see in a list of steps and easy to hear on a call.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">flow.py: 3,000 random flows, walked the long way.</h2><p>The tests try every order of replies with separate code and find the same stuck steps. They also check that the replies it gives really lead there.</p><p>Limits: it checks where replies lead, not whether the agent understands them or says the right thing. An agent that writes its own lines still needs test calls. The version on this page matches Python on 8,000 random flows.</p>
+<pre><code>&quot;&quot;&quot;Walk a voice agent&#x27;s call flow before launch. Where does a caller get stuck?
+
+always: silence, call later                 replies that every question has to handle
+step | what the agent says | reply &gt; next step, reply &gt; next step
+step | what the agent says | end
+The call starts at the first step.
+&quot;&quot;&quot;
+import re
+
+NAME = re.compile(r&quot;[a-z0-9][a-z0-9 &#x27;-]*&quot;)
+
+
+def name(s):
+    s = re.sub(r&quot;[A-Z]&quot;, lambda m: chr(ord(m[0]) + 32), s.strip(&quot; &quot;))
+    return s if NAME.fullmatch(s) else None
+
+
+def check(text):
+    steps, always, bad = {}, [], []
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        if not line.strip(&quot; &quot;):
+            continue
+        rule = re.fullmatch(r&quot; *always:(.*)&quot;, line)
+        if rule:
+            words = [name(w) for w in rule[1].split(&quot;,&quot;)]
+            if None in words:
+                bad.append(line)
+            else:
+                always = words
+            continue
+        part = [p.strip(&quot; &quot;) for p in line.split(&quot;|&quot;)]
+        step, go = name(part[0]), {}
+        ok = len(part) == 3 and step and step not in steps and part[1]
+        if ok and part[2] != &quot;end&quot;:
+            for reply in part[2].split(&quot;,&quot;):
+                pair = [name(p) for p in reply.split(&quot;&gt;&quot;)]
+                if len(pair) != 2 or None in pair or pair[0] in go:
+                    ok = False
+                    break
+                go[pair[0]] = pair[1]
+        if ok:
+            steps[step] = go
+        else:
+            bad.append(line)
+
+    path, queue = {}, list(steps)[:1]          # shortest list of replies that reaches each step
+    for s in queue:
+        path.setdefault(s, [])
+        for reply, to in steps[s].items():
+            if to in steps and to not in path:
+                path[to] = path[s] + [reply]
+                queue.append(to)
+    out = {s for s in steps if not steps[s]}   # steps from which the call can still end
+    while True:
+        more = {s for s in steps if s not in out and any(t in out for t in steps[s].values())}
+        if not more:
+            break
+        out |= more
+
+    found, looped = [], set()
+    for s, go in steps.items():
+        if s not in path:
+            found.append({&quot;kind&quot;: &quot;never reached&quot;, &quot;step&quot;: s, &quot;reply&quot;: &quot;&quot;, &quot;path&quot;: []})
+            continue
+        for reply, to in go.items():
+            if to not in steps:
+                found.append({&quot;kind&quot;: &quot;no such step&quot;, &quot;step&quot;: s, &quot;reply&quot;: reply, &quot;path&quot;: path[s] + [reply]})
+        for reply in always:
+            if go and reply not in go:
+                found.append({&quot;kind&quot;: &quot;no answer&quot;, &quot;step&quot;: s, &quot;reply&quot;: reply, &quot;path&quot;: path[s] + [reply]})
+        if s not in out:
+            found.append({&quot;kind&quot;: &quot;can never end&quot;, &quot;step&quot;: s, &quot;reply&quot;: &quot;&quot;, &quot;path&quot;: path[s]})
+        for reply in go:                       # the same reply every time comes back here
+            ring, at = [s], go[reply]
+            while at in steps and at not in ring and reply in steps[at]:
+                ring.append(at)
+                at = steps[at][reply]
+            if at == s and (reply, s) not in looped:
+                looped |= {(reply, r) for r in ring}
+                found.append({&quot;kind&quot;: &quot;goes in circles&quot;, &quot;step&quot;: s, &quot;reply&quot;: reply, &quot;path&quot;: path[s] + [reply] * len(ring)})
+    return {&quot;steps&quot;: len(steps), &quot;reached&quot;: len(path), &quot;found&quot;: found, &quot;bad&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_flow), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_flow</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break it yourself.</h2><p>Change where a reply leads. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7688;border-radius:8px;background:#fff;color:#111827;margin:4px 0 10px;overflow:auto}#rb button{font:600 15px var(--body);background:#a83a0c;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Step, what the agent says, replies and where they lead<textarea id="rbt" spellcheck="false"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){function check(text){var cut=function(s){return s.replace(/^ +| +$/g,'')},name=function(s){s=cut(s).replace(/[A-Z]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+32)});return /^[a-z0-9][a-z0-9 '-]*$/.test(s)?s:null},steps=new Map(),always=[],bad=[];
+text.split(/\r?\n/).forEach(function(line){if(!cut(line))return;var rule=/^ *always:(.*)$/.exec(line);if(rule){var w=rule[1].split(',').map(name);if(w.indexOf(null)>=0)bad.push(line);else always=w;return}
+var part=line.split('|').map(cut),step=name(part[0]),go=new Map(),ok=part.length===3&&step&&!steps.has(step)&&part[1];if(ok&&part[2]!=='end')part[2].split(',').forEach(function(r){if(!ok)return;var p=r.split('>').map(name);if(p.length!==2||p.indexOf(null)>=0||go.has(p[0]))ok=false;else go.set(p[0],p[1])});if(ok)steps.set(step,go);else bad.push(line)});
+var path=new Map(),all=Array.from(steps.keys()),queue=all.slice(0,1);if(queue.length)path.set(queue[0],[]);for(var i=0;i<queue.length;i++)steps.get(queue[i]).forEach(function(to,reply){if(steps.has(to)&&!path.has(to)){path.set(to,path.get(queue[i]).concat(reply));queue.push(to)}});
+var out=new Set(all.filter(function(s){return!steps.get(s).size})),n=-1;while(n!==out.size){n=out.size;all.forEach(function(s){steps.get(s).forEach(function(t){if(out.has(t))out.add(s)})})}
+var found=[],looped=new Set(),add=function(k,s,r,p){found.push({kind:k,step:s,reply:r,path:p})};steps.forEach(function(go,s){if(!path.has(s))return add('never reached',s,'',[]);var p=path.get(s);go.forEach(function(to,r){if(!steps.has(to))add('no such step',s,r,p.concat(r))});always.forEach(function(r){if(go.size&&!go.has(r))add('no answer',s,r,p.concat(r))});if(!out.has(s))add('can never end',s,'',p);
+go.forEach(function(to,r){var ring=[s],at=to;while(steps.has(at)&&ring.indexOf(at)<0&&steps.get(at).has(r)){ring.push(at);at=steps.get(at).get(r)}if(at===s&&!looped.has(r+'|'+s)){ring.forEach(function(x){looped.add(r+'|'+x)});add('goes in circles',s,r,p.concat(ring.map(function(){return r})))}})});
+return{steps:steps.size,reached:path.size,found:found,bad:bad}}
+var SAY={'goes in circles':function(f){return'“'+f.reply+'” each time brings the caller back here'},'can never end':function(){return'no reply leads to an end'},'no answer':function(f){return'nothing planned for “'+f.reply+'”'},'no such step':function(f){return'“'+f.reply+'” leads to a step that isn’t there'},'never reached':function(){return'no caller can get here'}};var S={"EMI reminder, first draft": "always: silence, call later\nstart | Namaste, kya main Rahul ji se baat kar rahi hoon? | yes > due, wrong person > sorry, call later > later, silence > start\ndue | Aapki 4,200 rupaye ki EMI 5 tareekh ko due hai. Kya aap tab tak bhar denge? | yes > thanks, already paid > proof, silence > bye\nproof | Payment ka reference number bataiye. | number > thanks, call later > later, silence > bye, don't have it > proof\nsorry | Maaf kijiye, galat number lag gaya. | end\nlater | Theek hai, hum kal phir call karenge. | end\nthanks | Dhanyavaad, aapka din shubh ho. | end\nbye | Aawaaz nahi aa rahi, hum baad mein call karenge. | end", "EMI reminder, fixed": "always: silence, call later\nstart | Namaste, kya main Rahul ji se baat kar rahi hoon? | yes > due, wrong person > sorry, call later > later, silence > hello\nhello | Hello, kya aap mujhe sun paa rahe hain? | yes > due, wrong person > sorry, call later > later, silence > bye\ndue | Aapki 4,200 rupaye ki EMI 5 tareekh ko due hai. Kya aap tab tak bhar denge? | yes > thanks, already paid > proof, call later > later, silence > bye\nproof | Payment ka reference number bataiye. | number > thanks, don't have it > team, call later > later, silence > bye\nteam | Koi baat nahi, hamari team check karke aapko message karegi. | end\nsorry | Maaf kijiye, galat number lag gaya. | end\nlater | Theek hai, hum kal phir call karenge. | end\nthanks | Dhanyavaad, aapka din shubh ho. | end\nbye | Aawaaz nahi aa rahi, hum baad mein call karenge. | end", "Loan offer that won't take no": "always: not interested\nstart | Aapke liye 2 lakh ka pre-approved loan hai. Kya aap jaanna chahenge? | yes > details, not interested > rate\nrate | Byaaj sirf 11 percent se shuru hai. Ek baar sun lijiye? | yes > details, not interested > fee\nfee | Is hafte processing fee bhi maaf hai. Ab batayein? | yes > details, not interested > start\ndetails | Hamare advisor aapko aaj call karenge. | end", "Policy renewal, wrong step name": "always: call later\nstart | Aapki health policy 12 January ko khatam ho rahi hai. Kya renew karna chahenge? | yes > link, change nominee > nominee, call later > later\nlink | Humne payment link SMS kar diya hai. Mila kya? | yes > done, no > resend, call later > later\nresend sms | Link dobara bhej diya hai. | end\nnominee | Nominee badalne ke liye branch team aapko call karegi. | end\nlater | Theek hai, kal baat karte hain. | end\ndone | Dhanyavaad. | end"},K=Object.keys(S);var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){q('rbl').textContent='';var r=check(q('rbt').value);q('rbs').textContent=r.found.length?r.found.length+(r.found.length===1?' place':' places')+' to fix before launch.':r.steps?'Every caller can reach an end.':'Add a step.';r.found.forEach(function(f){li('Step “'+f.step+'”: '+SAY[f.kind](f)+'.'+(f.path.length?' To hear it, say: '+f.path.join(', ')+'.':''))});r.bad.forEach(function(x){li('Can’t read: '+x)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Agent Deployment Manager · Remote, Bengaluru based</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Operations first</h3><p>I was Head of Operations at Go Shoonya from September 2022 to July 2025. I speak English, Hindi and Gujarati.</p></div><div class="card"><h3>A voice assistant of my own</h3><p>Soul Yatri Voice runs speech to speech on the device itself, in English, Hindi and Gujarati, and handles interruptions.</p></div><div class="card"><h3>Software for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native, for clients in the US.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t launched a calling campaign for a bank or an insurer. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which reply breaks your flows most often?</h2><p>I can move to Bengaluru and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Agent Deployment Manager%20at%20Navana.ai">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Navana_Agent_Deployment_Manager.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Navana.ai. Colours and type follow <a href="https://navana.ai/" rel="noopener nofollow">Navana.ai’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
