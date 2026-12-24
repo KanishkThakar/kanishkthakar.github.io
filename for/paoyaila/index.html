@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>when an interview avatar may speak, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“My biggest challenge was um…” Don’t interrupt. The fix, and a working demo for the AI Developer / AI Developer (Intern) role at Paoyaila. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“My biggest challenge was um…” Don’t interrupt.">
+<meta property="og:description" content="“My biggest challenge was um…” Don’t interrupt. The fix, and a working demo for the AI Developer / AI Developer (Intern) role at Paoyaila. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f0f9e6;--text:#22042d;--muted:#5b4365;--line:#ddd0e3;--primary:#5d1f6b;--onPrimary:#ffffff;--accent:#5d1f6b;--radius:22px;--display:'Plus Jakarta Sans';--body:'Plus Jakarta Sans';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/paoyaila/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/paoyaila/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="when an interview avatar may speak, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“My biggest challenge was um…” Don’t interrupt. The fix, and a working demo for the AI Developer / AI Developer (Intern) role at Paoyaila. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Paoyaila. <a href="https://paoyaila.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Paoyaila</span><span>AI Developer / AI Developer (Intern) · Kochi, hybrid or remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Generative AI, Conversational AI, 3D Avatar technology, and enterprise HR automation”<cite>— <a href="https://infopark.in/jobs/paoyaila-animation-studios-llp/ai-developer-ai-developer-intern" rel="noopener nofollow" target="_blank">From your AI Developer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>“My biggest challenge was um…” Don’t interrupt.</h1>
+<p class="lede">A talking avatar has to know when someone has finished. This demo looks at the last words before a pause, and waits longer when the sentence sounds open.</p>
+<div class="btns"><a class="btn" href="#demo">Try the pauses</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>AI Developer or intern, 0 to 3+ years: agents, speech and language pipelines, avatars and real-time integrations, with Python and FastAPI.</div><a href="https://infopark.in/jobs/paoyaila-animation-studios-llp/ai-developer-ai-developer-intern" rel="noopener nofollow" target="_blank">https://infopark.in/jobs/paoyaila-animation-studios-llp/ai-developer-ai-developer-intern</a></li><li><div class="meta">24 Dec 2026 · The studio</div><div>Animation, AI video, games and AR/VR at Infopark, Kochi, together with enterprise software such as HR systems.</div><a href="https://paoyaila.com/" rel="noopener nofollow" target="_blank">https://paoyaila.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The same ten pauses, two ways.</h2><p>The interview is made up, and I haven&#x27;t seen your platform.</p><div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col">Plain 0.7 s timer</th><th scope="col">Reads the last words</th></tr></thead><tbody><tr><td>Cuts the candidate off</td><td>6 times</td><td>1 time</td></tr><tr><td>Wait before a real reply</td><td>0.70 seconds</td><td>0.63 seconds on average</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1300px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://paoyaila.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The one it still gets wrong.</h2><p>“I speak English and Hindi” sounds complete, but the candidate went on after a second. Words alone can&#x27;t show that. The tone of voice can, so in a real avatar I&#x27;d add pitch and check it on recorded interviews.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">let_them_finish.py: three waiting times.</h2><p>A finished sentence gets half a second, an unclear one 0.9 seconds, and one that ends on “and”, “um” or a comma gets two. A test tries 500 random pauses under two seconds after an open word, and the avatar never cuts in.</p><p>Limits: ten made-up pauses show the idea and prove nothing about real interviews. The word list is English only, and it needs punctuation from the speech recogniser. The version on this page matches Python on 8,000 random logs.</p>
+<pre><code>&quot;&quot;&quot;When may the avatar speak? Wait longer when the candidate&#x27;s last words sound unfinished.
+
+Row: pause in seconds | what the candidate has said since the last question | did they go on? yes or no
+A fixed timer treats every pause alike. This one reads the words before the pause:
+finished sentence 0.5 s, unclear 0.9 s, ends on a filler or a joining word 2 s.
+&quot;&quot;&quot;
+import re
+
+FIXED = 700                                     # milliseconds, the plain timer to compare with
+OPEN = set(&quot;and but so because or if when then that which with of to for from in on at by about the a an my our your his her their is was are were have had um uh er hmm like well&quot;.split())
+
+
+def wait(words):
+    w = re.findall(r&quot;[a-z&#x27;]+&quot;, words.lower())
+    if not w or w[-1] in OPEN or re.search(r&quot;[,:;-][ ]*$&quot;, words):
+        return 2000
+    return 500 if re.search(r&quot;[.?!][\&quot;&#x27;]?[ ]*$&quot;, words) else 900
+
+
+def run(text):
+    rows, bad = [], []
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        c = [re.sub(r&quot;^[ \t]+|[ \t]+$&quot;, &quot;&quot;, x) for x in line.split(&quot;|&quot;)]
+        if c == [&quot;&quot;]:
+            continue
+        if len(c) != 3 or not re.match(r&quot;^[0-9]{1,2}(\.[0-9]{1,3})?$&quot;, c[0]) or c[2].lower() not in (&quot;yes&quot;, &quot;no&quot;):
+            bad.append(re.sub(r&quot;^[ \t]+|[ \t]+$&quot;, &quot;&quot;, line))
+            continue
+        s, _, f = c[0].partition(&quot;.&quot;)
+        ms, on, w = int(s) * 1000 + int((f + &quot;000&quot;)[:3]), c[2].lower() == &quot;yes&quot;, wait(c[1])
+        rows.append({&quot;said&quot;: c[1], &quot;pause&quot;: ms, &quot;went_on&quot;: on, &quot;wait&quot;: w, &quot;speaks&quot;: ms &gt;= w, &quot;cuts_in&quot;: on and ms &gt;= w, &quot;timer_cuts_in&quot;: on and ms &gt;= FIXED})
+    ends = [r[&quot;wait&quot;] for r in rows if not r[&quot;went_on&quot;] and r[&quot;speaks&quot;]]
+    return {&quot;rows&quot;: rows, &quot;cuts&quot;: sum(r[&quot;cuts_in&quot;] for r in rows), &quot;timer_cuts&quot;: sum(r[&quot;timer_cuts_in&quot;] for r in rows),
+            &quot;reply_ms&quot;: sum(ends) // len(ends) if ends else None, &quot;bad&quot;: bad}
+
+
+if __name__ == &quot;__main__&quot;:
+    r = run(open(&quot;pauses.txt&quot;, encoding=&quot;utf-8&quot;).read())
+    for x in r[&quot;rows&quot;]:
+        print(x[&quot;pause&quot;], x[&quot;wait&quot;], &quot;CUTS IN&quot; if x[&quot;cuts_in&quot;] else &quot;speaks&quot; if x[&quot;speaks&quot;] else &quot;waits&quot;, &quot;|&quot;, x[&quot;said&quot;])
+    print(&quot;cuts in:&quot;, r[&quot;cuts&quot;], &quot;| plain timer:&quot;, r[&quot;timer_cuts&quot;], &quot;| average reply:&quot;, r[&quot;reply_ms&quot;], &quot;ms, timer:&quot;, FIXED)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_let_them_finish), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_let_them_finish</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Write your own pauses.</h2><p>Change the words or the length of a pause. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:270px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #77727f;border-radius:12px;background:#fff;color:#17121c;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#5d1f6b;color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer}#rb li{margin:9px 0;overflow-wrap:anywhere}</style><label>Pause in seconds, what was said, did they go on: yes or no<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><button type="button" id="rbb">Start again</button><div aria-live="polite"><p id="rbs"></p><ul id="rbl"></ul></div></div>
+<script>(function(){var FIXED=700,OPEN='and but so because or if when then that which with of to for from in on at by about the a an my our your his her their is was are were have had um uh er hmm like well'.split(' ');
+function wait(s){var w=s.toLowerCase().match(/[a-z']+/g)||[];if(!w.length||OPEN.indexOf(w[w.length-1])>=0||/[,:;-][ ]*$/.test(s))return 2000;return/[.?!]["']?[ ]*$/.test(s)?500:900}
+function runLog(text){var rows=[],bad=[],t=function(x){return x.replace(/^[ \t]+|[ \t]+$/g,'')};text.split(/\r?\n/).forEach(function(l){var c=l.split('|').map(t);if(c.length===1&&c[0]==='')return;if(c.length!==3||!/^[0-9]{1,2}(\.[0-9]{1,3})?$/.test(c[0])||['yes','no'].indexOf(c[2].toLowerCase())<0){bad.push(t(l));return}var p=c[0].split('.'),ms=+p[0]*1000+ +((p[1]||'')+'000').slice(0,3),on=c[2].toLowerCase()==='yes',w=wait(c[1]);rows.push({said:c[1],pause:ms,went_on:on,wait:w,speaks:ms>=w,cuts_in:on&&ms>=w,timer_cuts_in:on&&ms>=FIXED})});
+var e=rows.filter(function(r){return!r.went_on&&r.speaks}).map(function(r){return r.wait}),n=function(k){return rows.filter(function(r){return r[k]}).length};return{rows:rows,cuts:n('cuts_in'),timer_cuts:n('timer_cuts_in'),reply_ms:e.length?Math.floor(e.reduce(function(a,b){return a+b},0)/e.length):null,bad:bad}}
+var T="0.9 | I worked at a hotel for three years, and | yes\n0.4 | I managed the front desk. | yes\n1.4 | My biggest challenge was um | yes\n0.8 | One night we had forty guests and | yes\n2.6 | So I called the manager and we found them rooms nearby. | no\n1.1 | Because | yes\n2.2 | Yes, that's right. | no\n0.8 | I also learned to | yes\n1.0 | I speak English and Hindi | yes\n2.4 | I can start next month | no";
+var q=function(i){return document.getElementById(i)},li=function(b,t){var l=document.createElement('li'),s=document.createElement('strong');s.textContent=b;l.append(s,t);q('rbl').append(l)};function run(){q('rbl').textContent='';var r=runLog(q('rbt').value);q('rbs').textContent='Cuts the candidate off '+r.cuts+(r.cuts===1?' time':' times')+'. A plain 0.7 second timer: '+r.timer_cuts+'.'+(r.reply_ms===null?'':' Average wait before a reply: '+(r.reply_ms/1000).toFixed(2)+' seconds.');r.rows.forEach(function(x){li((x.cuts_in?'Cuts in':x.speaks?'Speaks':'Waits')+': ','“'+x.said+'” paused '+x.pause/1000+' s, waits up to '+x.wait/1000+' s')});if(r.bad.length)li('Could not read: ',r.bad.join('; '))}q('rbb').onclick=function(){q('rbt').value=T;run()};q('rbt').value=T;q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Developer / AI Developer (Intern) · Kochi, hybrid or remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Voice assistants</h3><p>My own projects include an on-device assistant in English, Hindi and Gujarati, with interruption handling and session memory.</p></div><div class="card"><h3>Client projects</h3><p>At Taiuo Tech I work for US clients in Python, FastAPI, Next.js and React Native, connecting local vision models to apps and checking what they return.</p></div><div class="card"><h3>I edit video too</h3><p>2 to 3 years in Premiere Pro, DaVinci Resolve and After Effects, including creator reels.</p></div><div class="card"><h3>What you should know</h3><p>I have an engineering diploma from 2025. My B.Tech in Data Science runs until July 2028, so I don&#x27;t have the Bachelor&#x27;s degree yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">How does your avatar decide when to talk?</h2><p>I can work remotely or move to Kochi, and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Developer / AI Developer (Intern)%20at%20Paoyaila">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Paoyaila_AI_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Paoyaila. Colours and type follow <a href="https://paoyaila.com/" rel="noopener nofollow">Paoyaila’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
