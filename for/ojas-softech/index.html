@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Hindi topic bar for rashifal videos, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One template. Twelve rashis. Nobody gets lost. The fix, and a working demo for the Video Editor and Podcast Editor role at OJAS Softech (AstroSage). Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="One template. Twelve rashis. Nobody gets lost.">
+<meta property="og:description" content="One template. Twelve rashis. Nobody gets lost. The fix, and a working demo for the Video Editor and Podcast Editor role at OJAS Softech (AstroSage). Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fff9f1;--text:#241a10;--muted:#5a5a60;--line:#f1e0c8;--primary:#a04a00;--onPrimary:#ffffff;--accent:#c05a00;--radius:8px;--display:'Mukta';--body:'Mukta';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ojas-softech/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ojas-softech/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A Hindi topic bar for rashifal videos, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One template. Twelve rashis. Nobody gets lost. The fix, and a working demo for the Video Editor and Podcast Editor role at OJAS Softech (AstroSage). Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with OJAS Softech (AstroSage). <a href="https://www.ojassoft.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → OJAS Softech (AstroSage)</span><span>Video Editor and Podcast Editor · Noida, full-time</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Video Editor / Podcast Editor”<cite>— <a href="https://www.ojassoft.com/career.asp" rel="noopener nofollow" target="_blank">OJAS Softech (AstroSage), Video Editor and Podcast Editor post, read 24 Dec 2026</a></cite></blockquote>
+<h1>One template. Twelve rashis. Nobody gets lost.</h1>
+<p class="lede">You make the same video twelve times, once for every sign. This is a demo made for this application with AI coding tools: a Hindi template where you change the sign and the name, symbol, colour and chapter list all follow. The viewer can always see the topic and what comes next.</p>
+<div class="btns"><a class="btn" href="#demo">Pick any rashi</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri. Long-form</td><td>Editor</td></tr><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · Your video of 23 December</div><div>मीन राशि 2027, exactly 15 minutes long, on a channel with about 14.8 lakh subscribers.</div><a href="https://www.youtube.com/watch?v=p4JxYVQYj-g" rel="noopener nofollow" target="_blank">https://www.youtube.com/watch?v=p4JxYVQYj-g</a></li><li><div class="meta">24 Dec 2026 · Your careers page</div><div>Video Editor / Podcast Editor, 2 to 5 years.</div><a href="https://www.ojassoft.com/career.asp" rel="noopener nofollow" target="_blank">https://www.ojassoft.com/career.asp</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Fifteen minutes, and no way to jump to career.</h2><p>On 24 December 2026 I looked at four of your new 2027 rashifal videos: मीन, कुंभ, मकर and वृश्चिक. They run from 12 to 15 minutes, and none of them had YouTube chapters. Someone who only wants career or love has to guess where it starts.</p><p>In stills from the first 30 seconds of two of them, the background, title and layout stay the same. Besides the speaker, I saw only a turning zodiac symbol and a name strip. A topic bar would give the eye something new at the right moments, and it tells people why they should stay.</p><div class="tablewrap"><table><thead><tr><th scope="col">Video</th><th scope="col">Length</th><th scope="col">Chapters</th></tr></thead><tbody><tr><td>मीन राशि 2027</td><td>15:00</td><td>None</td></tr><tr><td>कुंभ राशि 2027</td><td>15:19</td><td>None</td></tr><tr><td>मकर राशि 2027</td><td>14:31</td><td>None</td></tr><tr><td>वृश्चिक राशि 2027</td><td>12:12</td><td>None</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">rashibar.js: SIGNS, spin() and chapters().</h2><p>One list of signs and one list of topics drive everything, so twelve videos stay consistent and a correction is made once. chapters() also writes the text to paste under each video.</p><p>The topic times here are sample times, not taken from your videos. In real work I would mark them while cutting, which takes a minute per video.</p>
+<pre><code>&#x27;use strict&#x27;;
+// One template for twelve videos. Change the sign and everything follows. The viewer always knows the topic and what comes next.
+const FIRST = 2, EACH = 2.3;
+const SIGNS = [[&#x27;मेष&#x27;, &#x27;Aries&#x27;, &#x27;♈&#x27;], [&#x27;वृषभ&#x27;, &#x27;Taurus&#x27;, &#x27;♉&#x27;], [&#x27;मिथुन&#x27;, &#x27;Gemini&#x27;, &#x27;♊&#x27;], [&#x27;कर्क&#x27;, &#x27;Cancer&#x27;, &#x27;♋&#x27;], [&#x27;सिंह&#x27;, &#x27;Leo&#x27;, &#x27;♌&#x27;], [&#x27;कन्या&#x27;, &#x27;Virgo&#x27;, &#x27;♍&#x27;], [&#x27;तुला&#x27;, &#x27;Libra&#x27;, &#x27;♎&#x27;], [&#x27;वृश्चिक&#x27;, &#x27;Scorpio&#x27;, &#x27;♏&#x27;], [&#x27;धनु&#x27;, &#x27;Sagittarius&#x27;, &#x27;♐&#x27;], [&#x27;मकर&#x27;, &#x27;Capricorn&#x27;, &#x27;♑&#x27;], [&#x27;कुंभ&#x27;, &#x27;Aquarius&#x27;, &#x27;♒&#x27;], [&#x27;मीन&#x27;, &#x27;Pisces&#x27;, &#x27;♓&#x27;]];
+// The four elements repeat around the wheel, so colour comes from the sign and not from taste.
+const COLOURS = [&#x27;#ff7a4d&#x27;, &#x27;#8fd16a&#x27;, &#x27;#ffd166&#x27;, &#x27;#5cc8ff&#x27;], ELEMENTS = [&#x27;Fire&#x27;, &#x27;Earth&#x27;, &#x27;Air&#x27;, &#x27;Water&#x27;];
+const colour = i =&gt; COLOURS[i % 4], element = i =&gt; ELEMENTS[i % 4];
+// Sample times in seconds for a 14:40 video.
+const TOPICS = [[&#x27;करियर&#x27;, &#x27;Career&#x27;, 70, 260], [&#x27;धन&#x27;, &#x27;Money&#x27;, 260, 425], [&#x27;प्रेम&#x27;, &#x27;Love&#x27;, 425, 590], [&#x27;सेहत&#x27;, &#x27;Health&#x27;, 590, 730], [&#x27;उपाय&#x27;, &#x27;Remedies&#x27;, 730, 880]];
+const TOTAL = 880, LAST = FIRST + TOPICS.length * EACH, LENGTH = LAST + 2.6;
+const clamp = x =&gt; Math.min(1, Math.max(0, x));
+const smooth = x =&gt; { x = clamp(x); return x * x * (3 - 2 * x); };
+const clock = s =&gt; Math.floor(s / 60) + &#x27;:&#x27; + String(Math.round(s % 60)).padStart(2, &#x27;0&#x27;);
+const index = t =&gt; t &lt; FIRST ? -1 : t &gt;= LAST ? TOPICS.length : Math.floor((t - FIRST) / EACH + 1e-9);
+const local = t =&gt; t - FIRST - Math.max(0, Math.min(TOPICS.length - 1, index(t))) * EACH;
+// Where the long video would be at this moment of the preview.
+const videoTime = t =&gt; { const i = index(t); if (i &lt; 0) return 70 * clamp(t / FIRST); if (i &gt;= TOPICS.length) return TOTAL; const p = TOPICS[i]; return p[2] + (p[3] - p[2]) * clamp(local(t) / EACH); };
+// Degrees to turn the wheel so that the chosen sign sits exactly at the top.
+const spin = i =&gt; -i * 30;
+const place = (k, turn, r) =&gt; { const a = (k * 30 + turn - 90) * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; };
+const chapters = i =&gt; [&#x27;0:00 &#x27; + SIGNS[i][0] + &#x27; राशि 2027&#x27;].concat(TOPICS.map(p =&gt; clock(p[2]) + &#x27; &#x27; + p[0]));
+module.exports = { FIRST, EACH, SIGNS, colour, element, TOPICS, TOTAL, LAST, LENGTH, clamp, smooth, clock, index, local, videoTime, spin, place, chapters };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test rashibar.test.js), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test rashibar.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change the rashi while it plays.</h2><p>Pick a sign, then press Play or drag the slider.</p><div class="demo"><div><p><label>Rashi <select id="zr"></select></label></p><p id="zo" aria-live="polite"></p><p><button type="button" id="zp">Play</button></p><svg id="zs" viewBox="0 0 1080 1920" role="img" aria-label="A Hindi rashifal template with a topic bar" style="width:100%;max-width:380px;display:block;border-radius:18px;background:#1c0f2e"></svg><p><label>Moment <input id="zm" type="range" min="0" max="1000" value="330" style="width:100%;max-width:380px"></label></p></div>
+<script>
+(function(){
+const FIRST = 2, EACH = 2.3;
+const SIGNS = [['मेष', 'Aries', '♈'], ['वृषभ', 'Taurus', '♉'], ['मिथुन', 'Gemini', '♊'], ['कर्क', 'Cancer', '♋'], ['सिंह', 'Leo', '♌'], ['कन्या', 'Virgo', '♍'], ['तुला', 'Libra', '♎'], ['वृश्चिक', 'Scorpio', '♏'], ['धनु', 'Sagittarius', '♐'], ['मकर', 'Capricorn', '♑'], ['कुंभ', 'Aquarius', '♒'], ['मीन', 'Pisces', '♓']];
+const COLOURS = ['#ff7a4d', '#8fd16a', '#ffd166', '#5cc8ff'], ELEMENTS = ['Fire', 'Earth', 'Air', 'Water'];
+const colour = i => COLOURS[i % 4], element = i => ELEMENTS[i % 4];
+const TOPICS = [['करियर', 'Career', 70, 260], ['धन', 'Money', 260, 425], ['प्रेम', 'Love', 425, 590], ['सेहत', 'Health', 590, 730], ['उपाय', 'Remedies', 730, 880]];
+const TOTAL = 880, LAST = FIRST + TOPICS.length * EACH, LENGTH = LAST + 2.6;
+const clamp = x => Math.min(1, Math.max(0, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const clock = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+const index = t => t < FIRST ? -1 : t >= LAST ? TOPICS.length : Math.floor((t - FIRST) / EACH + 1e-9);
+const local = t => t - FIRST - Math.max(0, Math.min(TOPICS.length - 1, index(t))) * EACH;
+const videoTime = t => { const i = index(t); if (i < 0) return 70 * clamp(t / FIRST); if (i >= TOPICS.length) return TOTAL; const p = TOPICS[i]; return p[2] + (p[3] - p[2]) * clamp(local(t) / EACH); };
+const spin = i => -i * 30;
+const place = (k, turn, r) => { const a = (k * 30 + turn - 90) * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; };
+const chapters = i => ['0:00 ' + SIGNS[i][0] + ' राशि 2027'].concat(TOPICS.map(p => clock(p[2]) + ' ' + p[0]));
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let t=5.4,on=false,t0=0,raf=0,first=true,sg=11,turn=-330;const F='font-family="Mukta,\'Noto Sans Devanagari\',\'Kohinoor Devanagari\',\'Nirmala UI\',sans-serif"';const tx=(x,y,s,z,w,f,a,o,e)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" '+F+' font-size="'+z.toFixed(1)+'" font-weight="'+w+'" fill="'+f+'" text-anchor="'+(a||"middle")+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+'>'+s+"</text>";const rr=(x,y,w,h,r,f,o,e)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+r+'" fill="'+f+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+"/>";
+
+g("zr").innerHTML=SIGNS.map((q,i)=>'<option value="'+i+'"'+(i===sg?" selected":"")+">"+q[0]+" ("+q[1]+")</option>").join("");
+const ICON=[c=>'<rect x="-62" y="-30" width="124" height="88" rx="14" fill="'+c+'"/><path d="M-24 -30V-56H24V-30" fill="none" stroke="'+c+'" stroke-width="13"/><path d="M-62 6H62" stroke="#1c0f2e" stroke-width="9"/>',
+c=>'<circle r="62" fill="'+c+'"/><path d="M-26 -34H28M-26 -12H28M-26 -34H-6C24 -34 24 10 -6 10H-26L18 44" fill="none" stroke="#1c0f2e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>',
+c=>'<path d="M0 58C-90 -4 -62 -66 -28 -60C-10 -58 0 -40 0 -34C0 -40 10 -58 28 -60C62 -66 90 -4 0 58Z" fill="'+c+'"/>',
+c=>'<path d="M-20 -62H20V-20H62V20H20V62H-20V20H-62V-20H-20Z" fill="'+c+'"/>',
+c=>'<path d="M0 -70C32 -30 34 -6 0 16C-34 -6 -32 -30 0 -70Z" fill="'+c+'"/><path d="M-70 26H70C62 62 32 66 0 66S-62 62 -70 26Z" fill="'+c+'"/>'];
+function draw(){const i=index(t),S=SIGNS[sg],c=colour(sg),v=videoTime(t);let s='<defs><radialGradient id="zv" cx=".5" cy=".3"><stop offset="0" stop-color="#3b1f5c"/><stop offset="1" stop-color="#1c0f2e"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#zv)"/>'+Array.from({length:50},(_,k)=>'<circle cx="'+(k*383)%1080+'" cy="'+(k*617)%1500+'" r="'+(1.5+k%3)+'" fill="#fff" opacity="'+(.3+.25*Math.sin(t*2+k)).toFixed(2)+'"/>').join("");
+s+='<g transform="translate(540 560)"><circle r="400" fill="none" stroke="#e8c07a" stroke-width="5"/><circle r="290" fill="#241339" stroke="#e8c07a" stroke-width="5"/>';
+SIGNS.forEach((q,k)=>{const p=place(k,turn,345),me=k===sg;if(me)s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="54" fill="'+c+'"/>';s+=tx(p[0],p[1]+22,q[2]+"\uFE0E",me?66:56,700,me?"#1c0f2e":"#e8c07a")});
+s+=tx(0,-10,S[0],S[0].length>5?150:176,800,"#fff")+tx(0,90,"राशिफल 2027",80,700,c)+tx(0,170,S[1],50,500,"#cbb8e6")+"</g>";
+if(i<0||i>4){const p=smooth((t-(i>4?LAST:-1))/.4);s+=tx(540,1175,i<0?"पाँच विषय.":"अपना विषय चुनिए.",104,800,"#fff","middle",p)+tx(540,1290,i<0?"Five topics, one video":"Jump straight to yours",60,500,"#cbb8e6","middle",p)}
+else{const p=smooth(local(t)/.35),q=TOPICS[i];s+='<g opacity="'+p.toFixed(3)+'" transform="translate('+((1-p)*90).toFixed(1)+' 0)">'+rr(80,1060,920,270,44,"#2f1a4a",1,'stroke="'+c+'" stroke-width="6"')+'<g transform="translate(220 1195)">'+ICON[i](c)+"</g>"+tx(350,1210,q[0],132,800,"#fff","start")+tx(352,1285,q[1]+", from "+clock(q[2]),50,500,"#cbb8e6","start")+"</g>"}
+const X=q=>80+q/TOTAL*920;s+=rr(80,1440,X(70)-86,46,14,"#5b4579");TOPICS.forEach((q,k)=>{const a=X(q[2]),w=X(q[3])-a-6;s+=rr(a,1440,w,46,14,"#5b4579")+(v>q[2]?rr(a,1440,w*Math.min(1,(v-q[2])/(q[3]-q[2])),46,14,c):"")+tx(a+w/2,1550,q[0],50,700,k===i?c:"#fff")+tx(a+w/2,1605,clock(q[2]),38,500,"#cbb8e6")});
+s+='<path d="M'+X(v).toFixed(1)+' 1428l-20 -32h40Z" fill="#fff"/>'+tx(540,1735,i>=0&&i<4?"आगे: "+TOPICS[i+1][0]+", "+clock(TOPICS[i+1][2]):i<0?"आगे: "+TOPICS[0][0]+", "+clock(TOPICS[0][2]):"कुल समय "+clock(TOTAL),62,700,"#fff")+tx(540,1830,clock(v)+" / "+clock(TOTAL),50,500,"#cbb8e6");
+g("zs").innerHTML=s;g("zp").textContent=on?"Pause":"Play";g("zo").innerHTML=ok(S[0]+" ("+S[1]+"), "+element(sg).toLowerCase()+" sign.")+" "+(i>=0&&i<5?"Topic: "+TOPICS[i][1]+".":"Five topics, 14:40 in all.");if(on)g("zm").value=t/LENGTH*1000}
+g("zr").addEventListener("change",()=>{sg=+g("zr").value;const a=turn,b=spin(sg),d=((b-a)%360+540)%360-180,z0=performance.now();(function go2(z){const k=smooth((z-z0)/600);turn=a+d*k;draw();if(k<1)requestAnimationFrame(go2)})(z0)});
+function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=LENGTH){t=LENGTH;on=false}draw();if(on)raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=x=>{stop();on=true;first=false;t=x;t0=performance.now()-x*1000;raf=requestAnimationFrame(step)};
+g("zm").addEventListener("input",()=>{stop();t=+g("zm").value/1000*LENGTH;draw()});g("zp").addEventListener("click",()=>{if(on)stop();else go(first||t>=LENGTH-.05?0:t);draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor and Podcast Editor · Noida, full-time</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Hindi, Gujarati and English</h3><p>I speak all three, so I can cut a Hindi talk to the meaning and not only to the pauses.</p></div><div class="card"><h3>Your formats</h3><p>I have 2 years of experience in video editing and motion graphics, in Premiere Pro, After Effects and DaVinci Resolve.</p></div><div class="card"><h3>Longer stories too</h3><p>I edited The Weight of Silence, a 9:45 Soul Yatri short film on mental health.</p></div><div class="card"><h3>Ready to move</h3><p>I live in Mumbai. I can move to Noida and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one rashi and I will do all twelve.</h2><p>Full-time, in your Noida office.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor and Podcast Editor%20at%20OJAS Softech (AstroSage)">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_OJAS_Softech_Video_Editor_and_Podcast_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with OJAS Softech (AstroSage). Colours and type follow <a href="https://www.ojassoft.com/" rel="noopener nofollow">OJAS Softech (AstroSage)’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
