@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>testing a forecast against a simple rival, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The forecast looks sensible. Copying last week is nine times closer. The fix, and a working demo for the AI Engineer role at NextAstra. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The forecast looks sensible. Copying last week is nine times closer.">
+<meta property="og:description" content="The forecast looks sensible. Copying last week is nine times closer. The fix, and a working demo for the AI Engineer role at NextAstra. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f7fb;--text:#0f1d3a;--muted:#4c5872;--line:#d8deea;--primary:#142f66;--onPrimary:#ffffff;--accent:#142f66;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/nextastra/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/nextastra/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="testing a forecast against a simple rival, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The forecast looks sensible. Copying last week is nine times closer. The fix, and a working demo for the AI Engineer role at NextAstra. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with NextAstra. <a href="https://nextastra.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → NextAstra</span><span>AI Engineer · Hinjawadi, Pune</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“identify patterns, forecast trends, and make fast, data-driven decisions”<cite>— <a href="https://nextastra.com/" rel="noopener nofollow" target="_blank">From your home page, seen 24 Dec 2026</a></cite></blockquote>
+<h1>The forecast looks sensible. Copying last week is nine times closer.</h1>
+<p class="lede">This demo scores a sales forecast against the simplest possible rival, the same day last week. A model that can&#x27;t beat that isn&#x27;t ready for a client.</p>
+<div class="btns"><a class="btn" href="#demo">Score a forecast</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>AI Engineer, 2+ years, with resumes by email. Your office is in Hinjawadi, Pune.</div><a href="https://nextastra.com/career/" rel="noopener nofollow" target="_blank">https://nextastra.com/career/</a></li><li><div class="meta">24 Dec 2026 · The service</div><div>Your site offers data analytics and forecasting next to generative and agentic AI.</div><a href="https://nextastra.com/" rel="noopener nofollow" target="_blank">https://nextastra.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Three forecasts for one shop.</h2><p>The shop and its sales are made up. I haven&#x27;t seen a NextAstra model.</p><div class="tablewrap"><table><thead><tr><th scope="col">Forecast</th><th scope="col">Units wrong over three weeks</th></tr></thead><tbody><tr><td>A smooth seven-day average</td><td>1,583 against 172 for last week: not ready</td></tr><tr><td>A careful model</td><td>96 against 172: better</td></tr><tr><td>The same model, festival weekend</td><td>237 against 665: much better</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1080px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://nextastra.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The gain shows up on unusual days.</h2><p>Over three normal weeks, the careful model is 76 units closer than last week&#x27;s numbers. With a festival in the last week, it is 428 closer, because last week can&#x27;t know about a festival. That is where a client gets value, so I&#x27;d test those days separately.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">better.py: whole numbers, same days for both.</h2><p>The tests check 1,000 random shops where the “model” just copies last week: it must never be called better. With less than two weeks of data, it gives no answer.</p><p>Limits: it assumes a weekly pattern and treats every unit of error as equally costly. Three weeks is a short trial, and a small win could be luck. The version on this page matches Python on 8,000 random shops.</p>
+<pre><code>&quot;&quot;&quot;Is the forecast better than simply repeating last week?
+
+Row: day | what happened | what the model said     in order, one row a day, at least 14 days
+The simple rival says: the same as seven days ago. Both are scored on the same days, from the eighth day on.
+&quot;&quot;&quot;
+import re
+
+WEEK = 7
+
+
+def check(text):
+    days, bad = [], []
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if not line.strip(&quot; &quot;):
+            continue
+        if len(c) == 3 and c[0] and re.match(r&quot;^[0-9]{1,6}$&quot;, c[1]) and re.match(r&quot;^[0-9]{1,6}$&quot;, c[2]):
+            days.append((c[0], int(c[1]), int(c[2])))
+        else:
+            bad.append(line)
+    out = {&quot;days&quot;: len(days), &quot;model&quot;: 0, &quot;week&quot;: 0, &quot;total&quot;: 0, &quot;lean&quot;: 0, &quot;wins&quot;: 0, &quot;worst&quot;: None, &quot;better&quot;: None, &quot;bad&quot;: bad}
+    if bad or len(days) &lt; 2 * WEEK:
+        return out
+    miss = {}
+    for i in range(WEEK, len(days)):
+        name, real, said = days[i]
+        a, b = abs(real - said), abs(real - days[i - WEEK][1])
+        out[&quot;model&quot;] += a
+        out[&quot;week&quot;] += b
+        out[&quot;total&quot;] += real
+        out[&quot;lean&quot;] += said - real
+        out[&quot;wins&quot;] += a &lt; b
+        miss.setdefault(name, []).append(a)
+    out[&quot;better&quot;] = out[&quot;model&quot;] &lt; out[&quot;week&quot;]
+    worst = None
+    for name, m in miss.items():
+        if worst is None or sum(m) * len(miss[worst]) &gt; sum(miss[worst]) * len(m):
+            worst = name
+    out[&quot;worst&quot;] = {&quot;day&quot;: worst, &quot;miss&quot;: sum(miss[worst]) // len(miss[worst])}
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_better), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_better</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a day.</h2><p>Use made-up sales only. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7688;border-radius:8px;background:#fff;color:#111827;margin:4px 0 10px;overflow:auto}#rb button{font:600 15px var(--body);background:#142f66;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Day, what happened, what the model said<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){var WEEK=7;
+function check(text){var days=[],bad=[],cut=function(s){return s.replace(/^ +| +$/g,'')};text.split(/\r?\n/).forEach(function(line){var c=line.split('|').map(cut);if(!cut(line))return;if(c.length===3&&c[0]&&/^[0-9]{1,6}$/.test(c[1])&&/^[0-9]{1,6}$/.test(c[2]))days.push([c[0],+c[1],+c[2]]);else bad.push(line)});
+var out={days:days.length,model:0,week:0,total:0,lean:0,wins:0,worst:null,better:null,bad:bad};if(bad.length||days.length<2*WEEK)return out;var miss=new Map(),worst=null,sum=function(a){return a.reduce(function(x,y){return x+y},0)};
+for(var i=WEEK;i<days.length;i++){var d=days[i],a=Math.abs(d[1]-d[2]),b=Math.abs(d[1]-days[i-WEEK][1]);out.model+=a;out.week+=b;out.total+=d[1];out.lean+=d[2]-d[1];if(a<b)out.wins++;if(!miss.has(d[0]))miss.set(d[0],[]);miss.get(d[0]).push(a)}
+out.better=out.model<out.week;miss.forEach(function(m,name){if(worst===null||sum(m)*miss.get(worst).length>sum(miss.get(worst))*m.length)worst=name});out.worst={day:worst,miss:Math.floor(sum(miss.get(worst))/miss.get(worst).length)};return out}
+var S={"A smooth line": "Mon | 210 | 230\nTue | 198 | 210\nWed | 205 | 204\nThu | 220 | 204\nFri | 290 | 208\nSat | 410 | 225\nSun | 380 | 256\nMon | 214 | 273\nTue | 201 | 274\nWed | 199 | 274\nThu | 226 | 273\nFri | 301 | 274\nSat | 421 | 276\nSun | 371 | 277\nMon | 208 | 276\nTue | 205 | 275\nWed | 211 | 276\nThu | 219 | 278\nFri | 296 | 277\nSat | 415 | 276\nSun | 388 | 275\nMon | 217 | 277\nTue | 203 | 279\nWed | 204 | 278\nThu | 231 | 277\nFri | 305 | 279\nSat | 432 | 280\nSun | 379 | 283", "A careful model": "Mon | 210 | 213\nTue | 198 | 194\nWed | 205 | 210\nThu | 220 | 214\nFri | 290 | 293\nSat | 410 | 406\nSun | 380 | 385\nMon | 214 | 208\nTue | 201 | 204\nWed | 199 | 195\nThu | 226 | 231\nFri | 301 | 295\nSat | 421 | 424\nSun | 371 | 367\nMon | 208 | 213\nTue | 205 | 199\nWed | 211 | 214\nThu | 219 | 215\nFri | 296 | 301\nSat | 415 | 409\nSun | 388 | 391\nMon | 217 | 213\nTue | 203 | 208\nWed | 204 | 198\nThu | 231 | 234\nFri | 305 | 301\nSat | 432 | 437\nSun | 379 | 373", "Festival weekend": "Mon | 210 | 213\nTue | 198 | 194\nWed | 205 | 210\nThu | 220 | 214\nFri | 290 | 293\nSat | 410 | 406\nSun | 380 | 385\nMon | 214 | 208\nTue | 201 | 204\nWed | 199 | 195\nThu | 226 | 231\nFri | 301 | 295\nSat | 421 | 424\nSun | 371 | 367\nMon | 208 | 213\nTue | 205 | 199\nWed | 211 | 214\nThu | 219 | 215\nFri | 296 | 301\nSat | 415 | 409\nSun | 388 | 391\nMon | 217 | 213\nTue | 203 | 208\nWed | 204 | 198\nThu | 231 | 234\nFri | 640 | 560\nSat | 590 | 520\nSun | 379 | 373"},K=Object.keys(S);var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){q('rbl').textContent='';var r=check(q('rbt').value);q('rbs').textContent=r.better===null?'Add at least 14 days.':r.better?'The model beats last week’s numbers':'Last week’s numbers are as good or better';if(r.better!==null){li('Model: '+r.model+' units wrong in total');li('Same day last week: '+r.week+' units wrong in total');li('The model was closer on '+r.wins+' of '+(r.days-7)+' days');li('Hardest day for the model: '+r.worst.day+', '+r.worst.miss+' units wrong on average');li(r.lean===0?'It leans neither way':'Overall it guessed '+Math.abs(r.lean)+' units too '+(r.lean>0?'high':'low'))}r.bad.forEach(function(b){li('Could not read: '+b)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer · Hinjawadi, Pune</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Software for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, for clients in the US.</p></div><div class="card"><h3>Vision and speech</h3><p>NyayaLens reads package labels with OCR and OpenCV. Soul Yatri Voice runs speech in English, Hindi and Gujarati on the device itself.</p></div><div class="card"><h3>The business side</h3><p>I run finance and operations at Soul Yatri, which I co-founded, and was Head of Operations at Go Shoonya for almost three years.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t put a forecasting model into production. You ask for 2+ years, and I have about 2 in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What do you compare a client&#x27;s first model with?</h2><p>I can move to Pune and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer%20at%20NextAstra">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_NextAstra_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with NextAstra. Colours and type follow <a href="https://nextastra.com/" rel="noopener nofollow">NextAstra’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
