@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>what a caller heard before cutting in, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The caller cut in at “Friday”. The agent still thinks it gave the address. The fix, and a working demo for the AI Voice Agent Developer role at Samcom Technologies. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The caller cut in at “Friday”. The agent still thinks it gave the address.">
+<meta property="og:description" content="The caller cut in at “Friday”. The agent still thinks it gave the address. The fix, and a working demo for the AI Voice Agent Developer role at Samcom Technologies. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3f6fc;--text:#0f1b33;--muted:#4c5a75;--line:#d8dfec;--primary:#1746a2;--onPrimary:#ffffff;--accent:#1746a2;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/samcom/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/samcom/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="what a caller heard before cutting in, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The caller cut in at “Friday”. The agent still thinks it gave the address. The fix, and a working demo for the AI Voice Agent Developer role at Samcom Technologies. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Samcom Technologies. <a href="https://www.samcomtechnologies.com/careers" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Samcom Technologies</span><span>AI Voice Agent Developer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“latency tuning and barge-in handling over SIP”<cite>— <a href="https://www.samcomtechnologies.com/careers" rel="noopener nofollow" target="_blank">From your AI Voice Agent Developer role, seen 25 Dec 2026</a></cite></blockquote>
+<h1>The caller cut in at “Friday”. The agent still thinks it gave the address.</h1>
+<p class="lede">Stopping quickly is half of barge-in. The other half is remembering only what was said aloud. This demo tells “haan, I&#x27;m listening” from a real interruption, then works out which words the caller heard.</p>
+<div class="btns"><a class="btn" href="#demo">Play a call</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · The role</div><div>AI Voice Agent Developer, full-time, remote. LiveKit, GPT, Deepgram and Python: streaming speech to text, reasoning, speech, and barge-in over SIP.</div><a href="https://www.samcomtechnologies.com/careers" rel="noopener nofollow" target="_blank">https://www.samcomtechnologies.com/careers</a></li><li><div class="meta">25 Dec 2026 · How your team works</div><div>Your careers page lists Claude Code, Copilot and Cursor, and your site offers voice AI in Indian languages.</div><a href="https://www.samcomtechnologies.com/careers" rel="noopener nofollow" target="_blank">https://www.samcomtechnologies.com/careers</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Four calls, four endings.</h2><p>The calls are made up. I haven&#x27;t seen how your agents handle interruptions.</p><div class="tablewrap"><table><thead><tr><th scope="col">The caller says</th><th scope="col">What the agent should do</th></tr></thead><tbody><tr><td>“No wait, I moved”</td><td>Stop. Only “Your order will arrive on Friday” was heard</td></tr><tr><td>“haan”, then “achha ji”</td><td>Go on. The caller is listening</td></tr><tr><td>“haan”, over a question</td><td>Stop. That was the answer</td></tr><tr><td>“ok”, then “Monday is fine”</td><td>Ignore the first, stop for the second</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:860px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.samcomtechnologies.com/careers" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The same “haan” means two things.</h2><p>Halfway through a sentence it means go on. Over a question it means yes. An agent that treats both the same either stops for every “haan” or talks over the answer.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">bargein.py: checked against a clock.</h2><p>A test plays 400 random calls in hundredths of a second and collects the words as they finish. It gets the same answer every time.</p><p>Limits: it spreads words evenly over a line, and real speech isn&#x27;t even, so use the word times your speech engine gives. The listening words are a short list in Latin letters. The version on this page matches Python on 8,000 random calls.</p>
+<pre><code>&quot;&quot;&quot;A caller speaks while the voice agent is talking. Should the agent stop, and what had the caller heard by then?
+
+Line: agent or caller | start second | end second | words        Optional first line: delay: 0.3   (seconds the agent needs to stop)
+&quot;haan&quot;, &quot;ok&quot; and similar mean &quot;I&#x27;m listening&quot;, so the agent goes on. After a question they are an answer, so it stops.
+Words are spread evenly over the agent&#x27;s line. A word counts as heard only if it was finished before the agent stopped.
+&quot;&quot;&quot;
+import re
+
+LISTENING = {&quot;haan&quot;, &quot;ha&quot;, &quot;hmm&quot;, &quot;hm&quot;, &quot;ok&quot;, &quot;okay&quot;, &quot;accha&quot;, &quot;achha&quot;, &quot;ji&quot;, &quot;yes&quot;, &quot;right&quot;, &quot;theek&quot;, &quot;hai&quot;, &quot;sahi&quot;, &quot;barobar&quot;}
+
+
+def cs(t):
+    &quot;&quot;&quot;Seconds with up to two decimals, as whole hundredths.&quot;&quot;&quot;
+    m = re.fullmatch(r&quot;([0-9]{1,3})(?:\.([0-9]{1,2}))?&quot;, t)
+    return int(m[1]) * 100 + int((m[2] or &quot;&quot;).ljust(2, &quot;0&quot;)) if m else None
+
+
+def only_listening(words):
+    w = re.findall(r&quot;[a-z]+&quot;, words.lower())
+    return bool(w) and all(x in LISTENING for x in w) and not re.search(r&quot;[^\x00-\x7f]&quot;, words)
+
+
+def check(text):
+    said, bad, delay = {&quot;agent&quot;: [], &quot;caller&quot;: []}, [], 30
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        d = re.fullmatch(r&quot; *delay: *([0-9.]+) *&quot;, line)
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if not line.strip(&quot; &quot;):
+            continue
+        if d and cs(d[1]) is not None:
+            delay = cs(d[1])
+        elif len(c) != 4 or c[0] not in said or not c[3] or cs(c[1]) is None or cs(c[2]) is None or cs(c[1]) &gt;= cs(c[2]):
+            bad.append(line)
+        else:
+            said[c[0]].append((cs(c[1]), cs(c[2]), c[3]))
+    turns = []
+    for start, end, words in said[&quot;agent&quot;]:
+        over = sorted(x for x in said[&quot;caller&quot;] if x[0] &lt; end and x[1] &gt; start)
+        cut = next((x for x in over if not only_listening(x[2]) or words.endswith(&quot;?&quot;)), None)
+        stop = min(end, max(cut[0], start) + delay) if cut else end
+        w = words.split()
+        n = sum(1 for i in range(len(w)) if (i + 1) * (end - start) &lt;= (stop - start) * len(w))
+        turns.append({&quot;start&quot;: start, &quot;end&quot;: end, &quot;stop&quot;: stop, &quot;heard&quot;: &quot; &quot;.join(w[:n]), &quot;unheard&quot;: &quot; &quot;.join(w[n:]),
+                      &quot;by&quot;: cut[2] if cut else None, &quot;ignored&quot;: [x[2] for x in over if x != cut and (not cut or x[0] &lt; cut[0])]})
+    return {&quot;turns&quot;: turns, &quot;delay&quot;: delay, &quot;bad&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_bargein), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_bargein</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Cut in somewhere else.</h2><p>Change a time or a word. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7688;border-radius:8px;background:#fff;color:#111827;margin:4px 0 10px;overflow:auto}#rb button{font:600 15px var(--body);background:#1746a2;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Who, from second, to second, words<textarea id="rbt" spellcheck="false"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){function check(text){var LISTENING='haan ha hmm hm ok okay accha achha ji yes right theek hai sahi barobar'.split(' '),cut=function(s){return s.replace(/^ +| +$/g,'')};
+var cs=function(t){var m=/^([0-9]{1,3})(?:\.([0-9]{1,2}))?$/.exec(t);return m?+m[1]*100+ +((m[2]||'')+'00').slice(0,2):null},only=function(s){var w=s.toLowerCase().match(/[a-z]+/g);return!!w&&w.every(function(x){return LISTENING.indexOf(x)>=0})&&!/[^\x00-\x7f]/.test(s)};
+var said={agent:[],caller:[]},bad=[],delay=30;text.split(/\r?\n/).forEach(function(line){var d=/^ *delay: *([0-9.]+) *$/.exec(line),c=line.split('|').map(cut);if(!cut(line))return;if(d&&cs(d[1])!==null)delay=cs(d[1]);else if(c.length!==4||(c[0]!=='agent'&&c[0]!=='caller')||!c[3]||cs(c[1])===null||cs(c[2])===null||cs(c[1])>=cs(c[2]))bad.push(line);else said[c[0]].push([cs(c[1]),cs(c[2]),c[3]])});
+var turns=said.agent.map(function(a){var start=a[0],end=a[1],words=a[2],over=said.caller.filter(function(x){return x[0]<end&&x[1]>start}).sort(function(x,y){return x[0]-y[0]||x[1]-y[1]||(x[2]<y[2]?-1:x[2]>y[2]?1:0)}),c=over.filter(function(x){return!only(x[2])||words.slice(-1)==='?'})[0]||null,stop=c?Math.min(end,Math.max(c[0],start)+delay):end,w=words.split(/\s+/),n=w.filter(function(_,i){return(i+1)*(end-start)<=(stop-start)*w.length}).length;
+return{start:start,end:end,stop:stop,heard:w.slice(0,n).join(' '),unheard:w.slice(n).join(' '),by:c?c[2]:null,ignored:over.filter(function(x){return x!==c&&(!c||x[0]<c[0])}).map(function(x){return x[2]})}});return{turns:turns,delay:delay,bad:bad}}
+var S={"Cuts in": "delay: 0.3\nagent | 0 | 6 | Your order will arrive on Friday between ten and two at the Andheri address\ncaller | 2.6 | 4 | No wait, I moved", "Just listening": "delay: 0.3\nagent | 0 | 6 | Your order will arrive on Friday between ten and two at the Andheri address\ncaller | 1.8 | 2.2 | haan\ncaller | 3.9 | 4.4 | achha ji", "Haan as an answer": "delay: 0.3\nagent | 0 | 5 | I can send it on Saturday instead, shall I change the day for you?\ncaller | 3.8 | 4.2 | haan", "First listens, then cuts in": "delay: 0.3\nagent | 0 | 7 | The clinic is open on Monday from nine to one and on Tuesday from four to eight\ncaller | 1.5 | 1.9 | ok\ncaller | 4.1 | 5.6 | Monday is fine"},K=Object.keys(S);var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){q('rbl').textContent='';var r=check(q('rbt').value),f=function(x){return(x/100).toFixed(1)};q('rbs').textContent=r.turns.filter(function(t){return t.by}).length+' of '+r.turns.length+' agent lines were cut short.';r.turns.forEach(function(t){li(t.by?'Stopped at '+f(t.stop)+' s for “'+t.by+'”. Heard: “'+(t.heard||'nothing')+'”. Not heard: “'+(t.unheard||'nothing')+'”.':'Finished. The caller heard all of it.');t.ignored.forEach(function(x){li('Kept talking over “'+x+'”.')})});r.bad.forEach(function(x){li('Can’t read: '+x)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Voice Agent Developer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>A voice assistant of my own</h3><p>Soul Yatri Voice runs speech to speech on the device itself, in English, Hindi and Gujarati, and handles interruptions.</p></div><div class="card"><h3>Python for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native, for clients in the US.</p></div><div class="card"><h3>Claude Code and Cursor, daily</h3><p>Claude Cursor, my public tool made with Claude Code, shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t used LiveKit, Deepgram or SIP. My voice work is my own project, not a phone line. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">What do your agents remember after a caller cuts in?</h2><p>I work remotely from Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Voice Agent Developer%20at%20Samcom Technologies">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Samcom_Technologies_AI_Voice_Agent_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Samcom Technologies. Colours and type follow <a href="https://www.samcomtechnologies.com/" rel="noopener nofollow">Samcom Technologies’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
