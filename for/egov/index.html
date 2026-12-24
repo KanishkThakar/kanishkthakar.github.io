@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scoring an AI that sorts complaints, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An open manhole is on your complaint list twice. Which answer is right? The fix, and a working demo for the AI Engineer, Innovation Lab role at eGov Foundation. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="An open manhole is on your complaint list twice. Which answer is right?">
+<meta property="og:description" content="An open manhole is on your complaint list twice. Which answer is right? The fix, and a working demo for the AI Engineer, Innovation Lab role at eGov Foundation. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#e6f2fa;--text:#0e165d;--muted:#475069;--line:#c9dbe8;--primary:#0e165d;--onPrimary:#ffffff;--accent:#1268a6;--radius:14px;--display:'DM Sans';--body:'DM Sans';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/egov/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/egov/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="scoring an AI that sorts complaints, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An open manhole is on your complaint list twice. Which answer is right? The fix, and a working demo for the AI Engineer, Innovation Lab role at eGov Foundation. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with eGov Foundation. <a href="https://docs.digit.org/complaints-management/access/pgr-functional-specifications/complaint-types-list" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → eGov Foundation</span><span>AI Engineer, Innovation Lab · Bengaluru</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Help design and run evaluations of prototypes for quality, reliability and latency”<cite>— <a href="https://fossunited.org/jobs/1ojs3cbklt" rel="noopener nofollow" target="_blank">From your AI Engineer post, seen 25 Dec 2026</a></cite></blockquote>
+<h1>An open manhole is on your complaint list twice. Which answer is right?</h1>
+<p class="lede">If an AI sorts complaints into your published types, a test sheet with one right answer per line will mark some sensible answers wrong. This demo scores by language and keeps those cases apart.</p>
+<div class="btns"><a class="btn" href="#demo">Score ten complaints</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">15 Dec 2026 · The role</div><div>AI Engineer, 0 to 2 years. Prototypes with foundation models, evaluations, and reusable test harnesses for the Lab.</div><a href="https://fossunited.org/jobs/1ojs3cbklt" rel="noopener nofollow" target="_blank">https://fossunited.org/jobs/1ojs3cbklt</a></li><li><div class="meta">25 Dec 2026 · Your complaint list</div><div>“Manhole cover missing or broken” is under Roads &amp; Footpaths. “Sewage main hole cover missing or broken” is under Water &amp; Sewerage.</div><a href="https://docs.digit.org/complaints-management/access/pgr-functional-specifications/complaint-types-list" rel="noopener nofollow" target="_blank">https://docs.digit.org/complaints-management/access/pgr-functional-specifications/complaint-types-list</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">One complaint, two groups.</h2><p>The list can be changed for each city, so yours may already differ. I haven&#x27;t seen how the Lab sorts complaints, or whether it does. The complaints are made up.</p><div class="tablewrap"><table><thead><tr><th scope="col">Complaint</th><th scope="col">Where it fits on the list</th></tr></thead><tbody><tr><td>Missing manhole cover</td><td>Roads &amp; Footpaths, or Water &amp; Sewerage</td></tr><tr><td>Overflowing gutter</td><td>Drains, or Water &amp; Sewerage</td></tr><tr><td>No water in the tap</td><td>Water &amp; Sewerage</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:930px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://docs.digit.org/complaints-management/access/pgr-functional-specifications/complaint-types-list" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Seven out of ten, and only one bad miss.</h2><p>On the made-up sheet, three answers miss. Two of them picked the list&#x27;s other name for the same problem. One sent “no water” to “waterlogged road”, which is the miss to fix.</p><p>Three Gujarati lines also prove very little. One right out of three could mean a true score anywhere from 6% to 79%.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">sorter.py: scores by language, with a range.</h2><p>The tests check the range against its own definition for every score up to 59 complaints, and count 2,000 random sheets a second way.</p><p>Limits: no AI runs on this page, and it knows two pairs of overlapping types. The version on this page matches Python on 8,000 random sheets. Complaint types: DIGIT docs, eGov Foundation, CC BY 4.0.</p>
+<pre><code>&quot;&quot;&quot;Score an AI that sorts citizen complaints into eGov&#x27;s published complaint types.
+
+Line: language | complaint | right type | AI&#x27;s answer        (&quot;ask a person&quot; is a valid answer)
+right   same type                twin   the other name for the same problem on the list
+near    wrong type, right group  wrong  wrong group          asked  handed to a person
+Types: DIGIT docs, Complaint Types List, eGov Foundation, CC BY 4.0 (&quot;Others&quot; left out).
+&quot;&quot;&quot;
+import re
+
+TYPES = {
+    &quot;Streetlights&quot;: [&quot;Streetlight not working&quot;, &quot;Installation of new street light&quot;],
+    &quot;Garbage&quot;: [&quot;Garbage needs to be cleared&quot;, &quot;Burning of garbage&quot;, &quot;Damaged garbage bin&quot;, &quot;Non-sweeping of road&quot;, &quot;Congress grass-cutting&quot;],
+    &quot;Drains&quot;: [&quot;Overflowing/Blocked drain&quot;, &quot;Cleaning of drains&quot;, &quot;Water entered house rainy season&quot;],
+    &quot;Water &amp; Sewerage&quot;: [&quot;Illegal discharge of sewage&quot;, &quot;Block/overflowing sewage&quot;, &quot;Shortage of water&quot;, &quot;Dirty water supply&quot;, &quot;Broken water pipe/leakage&quot;, &quot;Water pressure is very less&quot;, &quot;No water supply&quot;, &quot;Sewage main hole cover missing or broken&quot;],
+    &quot;Roads &amp; Footpaths&quot;: [&quot;Damaged road&quot;, &quot;Waterlogged road&quot;, &quot;Manhole cover missing or broken&quot;, &quot;Damaged/Blocked footpath&quot;, &quot;Construction material lying on road&quot;],
+    &quot;Animals&quot;: [&quot;Stray animals&quot;, &quot;Dead animals&quot;],
+}
+TWINS = [{&quot;Manhole cover missing or broken&quot;, &quot;Sewage main hole cover missing or broken&quot;}, {&quot;Overflowing/Blocked drain&quot;, &quot;Block/overflowing sewage&quot;}]
+GROUP = {t: g for g, ts in TYPES.items() for t in ts}
+
+
+def span(k, n):
+    &quot;&quot;&quot;Wilson 95% range, in whole percent: where the true score could be after n complaints.&quot;&quot;&quot;
+    z, p = 1.96, k / n
+    mid, half = p + z * z / (2 * n), z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5
+    return [int(100 * x / (1 + z * z / n) + 0.5) for x in (max(0, mid - half), mid + half)]
+
+
+def check(text):
+    rows, langs, bad = [], {}, []
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if not line.strip(&quot; &quot;):
+            continue
+        if len(c) != 4 or not all(c) or c[2] not in GROUP or c[3] not in GROUP and c[3] != &quot;ask a person&quot;:
+            bad.append(line)
+            continue
+        lang, said, want, got = c
+        r = &quot;asked&quot; if got == &quot;ask a person&quot; else &quot;right&quot; if got == want else &quot;twin&quot; if {want, got} in TWINS else &quot;near&quot; if GROUP[got] == GROUP[want] else &quot;wrong&quot;
+        rows.append({&quot;said&quot;: said, &quot;want&quot;: want, &quot;got&quot;: got, &quot;result&quot;: r})
+        langs.setdefault(lang, []).append(r)
+    return {&quot;rows&quot;: rows, &quot;langs&quot;: [{&quot;name&quot;: l, &quot;n&quot;: len(v), &quot;right&quot;: v.count(&quot;right&quot;), &quot;twin&quot;: v.count(&quot;twin&quot;), &quot;span&quot;: span(v.count(&quot;right&quot;), len(v))} for l, v in langs.items()], &quot;bad&quot;: bad}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_sorter), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_sorter</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change an answer.</h2><p>Edit any line. Nothing leaves your browser.</p><div class="demo"><div id="so"><style>#so textarea{width:100%;box-sizing:border-box;min-height:270px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #5b6b86;border-radius:12px;background:#fff;color:#0e165d;margin:4px 0 10px;overflow:auto}#so button{font:600 15px var(--body);background:#0e165d;color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#so li{margin:8px 0;overflow-wrap:anywhere}</style><div id="sob"></div><label>Language, complaint, right type, AI’s answer<textarea id="sot" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="sos"></strong></p><ul id="sol"></ul></div></div>
+<script>(function(){var TYPES={"Streetlights":["Streetlight not working","Installation of new street light"],"Garbage":["Garbage needs to be cleared","Burning of garbage","Damaged garbage bin","Non-sweeping of road","Congress grass-cutting"],"Drains":["Overflowing/Blocked drain","Cleaning of drains","Water entered house rainy season"],"Water & Sewerage":["Illegal discharge of sewage","Block/overflowing sewage","Shortage of water","Dirty water supply","Broken water pipe/leakage","Water pressure is very less","No water supply","Sewage main hole cover missing or broken"],"Roads & Footpaths":["Damaged road","Waterlogged road","Manhole cover missing or broken","Damaged/Blocked footpath","Construction material lying on road"],"Animals":["Stray animals","Dead animals"]},TWINS=[["Manhole cover missing or broken","Sewage main hole cover missing or broken"],["Overflowing/Blocked drain","Block/overflowing sewage"]],GROUP=new Map();Object.keys(TYPES).forEach(function(g){TYPES[g].forEach(function(t){GROUP.set(t,g)})});
+function span(k,n){var z=1.96,p=k/n,mid=p+z*z/(2*n),half=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return[Math.max(0,mid-half),mid+half].map(function(x){return Math.floor(100*x/(1+z*z/n)+.5)})}
+function check(text){var rows=[],langs=new Map(),bad=[],cut=function(s){return s.replace(/^ +| +$/g,'')};text.split(/\r?\n/).forEach(function(line){var c=line.split('|').map(cut);if(!cut(line))return;if(c.length!=4||!c.every(Boolean)||!GROUP.has(c[2])||!GROUP.has(c[3])&&c[3]!='ask a person'){bad.push(line);return}var w=c[2],g=c[3],r=g=='ask a person'?'asked':g==w?'right':TWINS.some(function(t){return t.indexOf(w)>=0&&t.indexOf(g)>=0})?'twin':GROUP.get(g)==GROUP.get(w)?'near':'wrong';rows.push({said:c[1],want:w,got:g,result:r});if(!langs.has(c[0]))langs.set(c[0],[]);langs.get(c[0]).push(r)});var o=[];langs.forEach(function(v,l){var n=function(k){return v.filter(function(x){return x==k}).length};o.push({name:l,n:v.length,right:n('right'),twin:n('twin'),span:span(n('right'),v.length)})});return{rows:rows,langs:o,bad:bad}}
+var S={"Ten complaints": "English | No street light near the school | Streetlight not working | Streetlight not working\nEnglish | Garbage has not been collected | Garbage needs to be cleared | Garbage needs to be cleared\nEnglish | The road outside my house is broken | Damaged road | Damaged road\nEnglish | Pipe is leaking on the main road | Broken water pipe/leakage | Broken water pipe/leakage\nHindi | सड़क की बत्ती नहीं जल रही | Streetlight not working | Streetlight not working\nHindi | मैनहोल का ढक्कन गायब है | Manhole cover missing or broken | Sewage main hole cover missing or broken\nHindi | नल में गंदा पानी आ रहा है | Dirty water supply | Dirty water supply\nGujarati | કચરો ઉપાડ્યો નથી | Garbage needs to be cleared | Garbage needs to be cleared\nGujarati | ગટર ઊભરાય છે | Overflowing/Blocked drain | Block/overflowing sewage\nGujarati | પાણી આવતું નથી | No water supply | Waterlogged road", "It asks when unsure": "Hindi | मैनहोल का ढक्कन गायब है | Manhole cover missing or broken | ask a person\nGujarati | ગટર ઊભરાય છે | Overflowing/Blocked drain | ask a person\nGujarati | પાણી આવતું નથી | No water supply | No water supply\nEnglish | Water comes, but very slowly | Water pressure is very less | Shortage of water"},q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('sol').append(l)};function run(){q('sol').textContent='';var r=check(q('sot').value),n=function(k){return r.rows.filter(function(x){return x.result==k}).length};q('sos').textContent=n('right')+' of '+r.rows.length+' right. '+n('twin')+(n('twin')==1?' answer uses':' answers use')+' the other name on the list, and '+n('asked')+(n('asked')==1?' was':' were')+' passed to a person.';r.langs.forEach(function(l){li(l.name+': '+l.right+' of '+l.n+' right. The true score could be anywhere from '+l.span[0]+'% to '+l.span[1]+'%.')});r.rows.forEach(function(x){if(x.result=='near')li('Right group, wrong type: “'+x.said+'” went to '+x.got+'.');if(x.result=='wrong')li('Wrong group: “'+x.said+'” went to '+x.got+'.');if(x.result=='twin')li('Same problem, other name: “'+x.said+'” went to '+x.got+'.')});r.bad.forEach(function(x){li('Can’t read: '+x)})}Object.keys(S).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('sot').value=S[k];run()};q('sob').append(b)});q('sot').value=S['Ten complaints'];q('sot').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer, Innovation Lab · Bengaluru</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>AI with checks around it</h3><p>At Taiuo Tech I work on skin-analysis software in FastAPI, Next.js and Expo. It checks the photo before the model runs, and checks the model&#x27;s answer after.</p></div><div class="card"><h3>Three languages</h3><p>My project Soul Yatri Voice is a speech assistant that runs locally in English, Hindi and Gujarati. I speak all three.</p></div><div class="card"><h3>Open source</h3><p>Claude Cursor, my public repo made with Claude Code, shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t used Java or a vector database at work. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Does the Lab already have a test sheet in more than one language?</h2><p>I can move to Bengaluru and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer, Innovation Lab%20at%20eGov Foundation">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_eGov_Foundation_AI_Engineer_Innovation_Lab.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with eGov Foundation. Colours and type follow <a href="https://egov.org.in/" rel="noopener nofollow">eGov Foundation’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
