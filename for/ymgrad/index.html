@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A countdown map drawn from real distances, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Nine places. Nobody gets lost on the way. The fix, and a working demo for the Video Editor role at YMGrad. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Nine places. Nobody gets lost on the way.">
+<meta property="og:description" content="Nine places. Nobody gets lost on the way. The fix, and a working demo for the Video Editor role at YMGrad. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Open+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fdfaf1;--text:#22303a;--muted:#5a5a60;--line:#eee3c4;--primary:#8a5a00;--onPrimary:#ffffff;--accent:#b27400;--radius:8px;--display:'Montserrat';--body:'Open Sans';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/ymgrad/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/ymgrad/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A countdown map drawn from real distances, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Nine places. Nobody gets lost on the way. The fix, and a working demo for the Video Editor role at YMGrad. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with YMGrad. <a href="https://ymgrad.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → YMGrad</span><span>Video Editor · Okhla, New Delhi, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Video Editing”<cite>— <a href="https://ymgrad.com/careers" rel="noopener nofollow" target="_blank">YMGrad, Video Editor post, read 24 Dec 2026</a></cite></blockquote>
+<h1>Nine places. Nobody gets lost on the way.</h1>
+<p class="lede">Your newest video counts down nine places to study AI. This is a demo made for this application with AI coding tools: a short vertical countdown of nine study cities, nearest to farthest from Delhi. Every stop has a name, a number and a place on the list that stays on screen.</p>
+<div class="btns"><a class="btn" href="#demo">Nine study cities from Delhi</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri. Long-form</td><td>Editor</td></tr><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · Your video of 23 December</div><div>A nine-place countdown, 9:59 long, with about 3,100 views when I looked.</div><a href="https://www.youtube.com/watch?v=molNvvJrRzw" rel="noopener nofollow" target="_blank">https://www.youtube.com/watch?v=molNvvJrRzw</a></li><li><div class="meta">24 Dec 2026 · Your careers page</div><div>Video Editing for YouTube is one of the open positions.</div><a href="https://ymgrad.com/careers" rel="noopener nofollow" target="_blank">https://ymgrad.com/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Nine chapters, and none of them says where.</h2><p>On 24 December 2026 I read the YouTube chapters of that video. The nine places are listed as &quot;#9&quot;, &quot;#8&quot;, &quot;#7&quot; and so on, with no names. A viewer who only cares about one university cannot jump to it, and the names are missing from the one list YouTube shows under the video.</p><p>The video from 21 December has a smaller slip. Its first chapter shows as &quot;&lt;Untitled Chapter 1&gt;&quot; for the first 30 seconds, because the description has no line that starts at 0:00. Both can be fixed in the description in two minutes, with no new edit.</p><div class="tablewrap"><table><thead><tr><th scope="col">Chapter</th><th scope="col">Now</th><th scope="col">Better</th></tr></thead><tbody><tr><td>0:43</td><td>#9</td><td>#9 and the name of the university</td></tr><tr><td>7:13</td><td>#1</td><td>#1 and the name of the university</td></tr><tr><td>0:00, in the 21 December video</td><td>&lt;Untitled Chapter 1&gt;</td><td>What the 72% figure means</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">ninestops.js: STOPS and view().</h2><p>The order is sorted from the distances themselves, so the list can never be out of order. The globe always turns to the middle of the current route, which keeps Delhi and the city both in sight.</p><p>The nine cities here are sample choices, not the list from your video. Distances are straight-line, not flight paths, and I would print that under the map in a real episode.</p>
+<pre><code>&#x27;use strict&#x27;;
+// A countdown that never loses the viewer. Nine study cities, nearest to farthest from Delhi, each one named and measured.
+const FIRST = 2.2, STOP = 1.25, KM = 6371, HOME = [&#x27;Delhi&#x27;, 28.61, 77.21];
+const CITIES = [[&#x27;Singapore&#x27;, 1.35, 103.82], [&#x27;London&#x27;, 51.51, -0.13], [&#x27;Munich&#x27;, 48.14, 11.58], [&#x27;Boston&#x27;, 42.36, -71.06], [&#x27;Toronto&#x27;, 43.65, -79.38], [&#x27;Zurich&#x27;, 47.37, 8.54], [&#x27;Edinburgh&#x27;, 55.95, -3.19], [&#x27;Pittsburgh&#x27;, 40.44, -79.99], [&#x27;Stanford&#x27;, 37.43, -122.17]];
+const clamp = x =&gt; Math.min(1, Math.max(0, x));
+const smooth = x =&gt; { x = clamp(x); return x * x * (3 - 2 * x); };
+const rad = d =&gt; d * Math.PI / 180;
+const vec = (la, lo) =&gt; [Math.cos(rad(la)) * Math.cos(rad(lo)), Math.cos(rad(la)) * Math.sin(rad(lo)), Math.sin(rad(la))];
+const angle = (a, b) =&gt; Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+const km = c =&gt; Math.round(KM * angle(vec(HOME[1], HOME[2]), vec(c[1], c[2])));
+// The order comes from the distances, so the list cannot be out of order.
+const STOPS = CITIES.map(c =&gt; ({ n: c[0], v: vec(c[1], c[2]), km: km(c) })).sort((a, b) =&gt; a.km - b.km);
+const LAST = FIRST + STOPS.length * STOP, LENGTH = LAST + 2.8;
+const stopAt = t =&gt; t &lt; FIRST ? -1 : Math.min(STOPS.length - 1, Math.floor((t - FIRST) / STOP + 1e-9));
+const place = i =&gt; STOPS.length - i;
+const start = i =&gt; FIRST + i * STOP;
+const fly = t =&gt; { const i = stopAt(t); return i &lt; 0 ? 0 : smooth((t - start(i)) / 0.6); };
+// A point part of the way along the shortest route.
+const along = (a, b, k) =&gt; { const w = angle(a, b), s = Math.sin(w); return s &lt; 1e-9 ? a : a.map((v, i) =&gt; (Math.sin((1 - k) * w) * v + Math.sin(k * w) * b[i]) / s); };
+// The globe always looks at the middle of the current route, and turns there smoothly.
+const D = vec(HOME[1], HOME[2]);
+const middle = i =&gt; i &lt; 0 ? D : along(D, STOPS[i].v, 0.5);
+const view = t =&gt; { const i = stopAt(t); return i &lt; 0 ? D : along(middle(i - 1), middle(i), fly(t)); };
+module.exports = { FIRST, STOP, HOME, CITIES, STOPS, LAST, LENGTH, clamp, smooth, vec, angle, km, stopAt, place, start, fly, along, D, middle, view };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test ninestops.test.js), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test ninestops.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Drag through the nine stops.</h2><p>Press Play, or drag the slider.</p><div class="demo"><div><p id="zo" aria-live="polite"></p><p><button type="button" id="zp">Play</button></p><svg id="zs" viewBox="0 0 1080 1920" role="img" aria-label="A globe counting down nine study cities from Delhi" style="width:100%;max-width:380px;display:block;border-radius:18px;background:#16222c"></svg><p><label>Moment <input id="zm" type="range" min="0" max="1000" value="620" style="width:100%;max-width:380px"></label></p></div>
+<script>
+(function(){
+const FIRST = 2.2, STOP = 1.25, KM = 6371, HOME = ['Delhi', 28.61, 77.21];
+const CITIES = [['Singapore', 1.35, 103.82], ['London', 51.51, -0.13], ['Munich', 48.14, 11.58], ['Boston', 42.36, -71.06], ['Toronto', 43.65, -79.38], ['Zurich', 47.37, 8.54], ['Edinburgh', 55.95, -3.19], ['Pittsburgh', 40.44, -79.99], ['Stanford', 37.43, -122.17]];
+const clamp = x => Math.min(1, Math.max(0, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const rad = d => d * Math.PI / 180;
+const vec = (la, lo) => [Math.cos(rad(la)) * Math.cos(rad(lo)), Math.cos(rad(la)) * Math.sin(rad(lo)), Math.sin(rad(la))];
+const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+const km = c => Math.round(KM * angle(vec(HOME[1], HOME[2]), vec(c[1], c[2])));
+const STOPS = CITIES.map(c => ({ n: c[0], v: vec(c[1], c[2]), km: km(c) })).sort((a, b) => a.km - b.km);
+const LAST = FIRST + STOPS.length * STOP, LENGTH = LAST + 2.8;
+const stopAt = t => t < FIRST ? -1 : Math.min(STOPS.length - 1, Math.floor((t - FIRST) / STOP + 1e-9));
+const place = i => STOPS.length - i;
+const start = i => FIRST + i * STOP;
+const fly = t => { const i = stopAt(t); return i < 0 ? 0 : smooth((t - start(i)) / 0.6); };
+const along = (a, b, k) => { const w = angle(a, b), s = Math.sin(w); return s < 1e-9 ? a : a.map((v, i) => (Math.sin((1 - k) * w) * v + Math.sin(k * w) * b[i]) / s); };
+const D = vec(HOME[1], HOME[2]);
+const middle = i => i < 0 ? D : along(D, STOPS[i].v, 0.5);
+const view = t => { const i = stopAt(t); return i < 0 ? D : along(middle(i - 1), middle(i), fly(t)); };
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let t=10,on=false,t0=0,raf=0,first=true;const F='font-family="Montserrat,sans-serif"';const tx=(x,y,s,z,w,f,a,o,e)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" '+F+' font-size="'+z.toFixed(1)+'" font-weight="'+w+'" fill="'+f+'" text-anchor="'+(a||"middle")+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+'>'+s+"</text>";const rr=(x,y,w,h,r,f,o,e)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+r+'" fill="'+f+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+"/>";
+
+const CX=540,CY=850,RR=420;
+function cam(v){const la=Math.asin(v[2]),lo=Math.atan2(v[1],v[0]);return q=>{const x=q[0]*Math.cos(lo)+q[1]*Math.sin(lo),y=-q[0]*Math.sin(lo)+q[1]*Math.cos(lo),z=q[2];return [CX+y*RR,CY-(z*Math.cos(la)-x*Math.sin(la))*RR,x*Math.cos(la)+z*Math.sin(la)]}}
+function path(c,pts){let d="",pen=false;pts.forEach(q=>{const p=c(q);if(p[2]<0){pen=false;return}d+=(pen?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);pen=true});return d}
+function draw(){const i=stopAt(t),c=cam(view(t)),e=t>=LAST,k=fly(t);let s='<defs><radialGradient id="zb" cx=".38" cy=".32"><stop offset="0" stop-color="#2f6f8f"/><stop offset="1" stop-color="#163848"/></radialGradient></defs>'+rr(0,0,1080,1920,0,"#16222c")+tx(540,180,i<0?"Nine places":e?"Nine places,":"#"+place(i),e||i<0?96:130,900,"#fff")+tx(540,315,i<0?"to study AI":e?"all named.":STOPS[i].n,e||i<0?96:116,900,"#ffcf33");
+s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+RR+'" fill="url(#zb)"/>';let g1="";for(let a=-60;a<=60;a+=30)g1+=path(c,Array.from({length:73},(_,j)=>vec(a,j*5-180)));for(let o=-180;o<180;o+=30)g1+=path(c,Array.from({length:35},(_,j)=>vec(j*5-85,o)));s+='<path d="'+g1+'" stroke="#fff" stroke-opacity=".2" stroke-width="3" fill="none"/>';
+STOPS.forEach((q,j)=>{if(j>i)return;const cur=j===i&&!e,n=cur?k:1,d=path(c,Array.from({length:41},(_,m)=>along(D,q.v,m/40*n)));s+='<path d="'+d+'" stroke="'+(cur?"#ffcf33":"#8fb6c9")+'" stroke-width="'+(cur?11:5)+'" stroke-opacity="'+(cur?1:.55)+'" fill="none" stroke-linecap="round"/>';const p=c(q.v);if(p[2]>0&&(j<i||k>.9||e))s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(cur?17:9)+'" fill="'+(cur?"#ffcf33":"#cfe3ec")+'"/>'});
+const h=c(D);if(h[2]>0)s+='<circle cx="'+h[0].toFixed(1)+'" cy="'+h[1].toFixed(1)+'" r="18" fill="#ff6b4a" stroke="#fff" stroke-width="6"/>'+tx(h[0],h[1]+64,"Delhi",42,800,"#fff");
+if(i>=0&&!e)s+=tx(540,1385,Math.round(STOPS[i].km*k).toLocaleString("en-IN")+" km from Delhi",60,800,"#fff");else s+=tx(540,1385,e?"Nearest to farthest from Delhi":"Nearest to farthest, from Delhi",48,700,"#cfe3ec");
+STOPS.forEach((q,j)=>{const x=60+(j%3)*325,y=1450+Math.floor(j/3)*122,seen=j<=i,cur=j===i&&!e;s+=rr(x,y,310,104,20,cur?"#ffcf33":seen?"#2b4452":"#1e2f3b")+tx(x+24,y+66,String(place(j)),46,900,cur?"#16222c":seen?"#ffcf33":"#4a6472","start");if(seen)s+=tx(x+70,y+64,q.n,36,700,cur?"#16222c":"#fff","start")});
+g("zs").innerHTML=s;g("zp").textContent=on?"Pause":"Play";g("zo").innerHTML=ok(i<0?"Nine cities, sorted by distance from Delhi.":"Number "+place(i)+": "+STOPS[i].n+", "+STOPS[i].km.toLocaleString("en-IN")+" km.")+" Straight-line distances.";if(on)g("zm").value=t/LENGTH*1000}
+function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=LENGTH){t=LENGTH;on=false}draw();if(on)raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=x=>{stop();on=true;first=false;t=x;t0=performance.now()-x*1000;raf=requestAnimationFrame(step)};
+g("zm").addEventListener("input",()=>{stop();t=+g("zm").value/1000*LENGTH;draw()});g("zp").addEventListener("click",()=>{if(on)stop();else go(first||t>=LENGTH-.05?0:t);draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor · Okhla, New Delhi, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Your form’s tool list</h3><p>I have 2 years of experience in video editing and motion graphics in Premiere Pro and After Effects, and 2 in Photoshop.</p></div><div class="card"><h3>Long videos</h3><p>I edited The Weight of Silence, a 9:45 Soul Yatri short film. Your recent videos are about the same length.</p></div><div class="card"><h3>Short-form that travelled</h3><p>My most-viewed reel edit, on @lucknowiinjapan, has about 293k views.</p></div><div class="card"><h3>Ready to move</h3><p>I live in Mumbai. I can move to Delhi and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one list video and its nine names.</h2><p>Full-time, in your Okhla office.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor%20at%20YMGrad">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_YMGrad_Video_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with YMGrad. Colours and type follow <a href="https://ymgrad.com/" rel="noopener nofollow">YMGrad’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
