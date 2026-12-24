@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>streaming AI text without flicker, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Why does the AI answer jump while you read it? The fix, and a working demo for the Next.js / AI Frontend Developer role at Boppo Technologies. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f9fc">
+<meta property="og:title" content="Why does the AI answer jump while you read it?">
+<meta property="og:description" content="Why does the AI answer jump while you read it? The fix, and a working demo for the Next.js / AI Frontend Developer role at Boppo Technologies. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f7f9fc;--surface:#ffffff;--text:#172033;--muted:#4d5a70;--line:#d5dde9;--primary:#0456b4;--onPrimary:#ffffff;--accent:#0456b4;--radius:14px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/boppo/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/boppo/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="streaming AI text without flicker, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Why does the AI answer jump while you read it? The fix, and a working demo for the Next.js / AI Frontend Developer role at Boppo Technologies. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Boppo Technologies. <a href="https://www.boppotechnologies.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Boppo Technologies</span><span>Next.js / AI Frontend Developer · Mumbai, on-site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Optimizing components for maximum performance across a vast array of web-capable devices and browsers”<cite>— <a href="https://www.boppotechnologies.com/career/nextjs--ai-frontend-dev" rel="noopener nofollow" target="_blank">From your Next.js / AI Frontend post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>Why does the AI answer jump while you read it?</h1>
+<p class="lede">AI answers arrive a few letters at a time. A simple chat screen first shows raw stars and link code, then redraws them. This demo holds back only the undecided part, so nothing on screen changes.</p>
+<div class="btns"><a class="btn" href="#demo">Try an answer</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>Next.js / AI Frontend Developer, 2 to 4 years, on-site in Mumbai. React, REST APIs and reusable components.</div><a href="https://www.boppotechnologies.com/career/nextjs--ai-frontend-dev" rel="noopener nofollow" target="_blank">https://www.boppotechnologies.com/career/nextjs--ai-frontend-dev</a></li><li><div class="meta">24 Dec 2026 · The work</div><div>Your site lists AI systems, web platforms and mobile apps, including RAG and agents in production.</div><a href="https://www.boppotechnologies.com/" rel="noopener nofollow" target="_blank">https://www.boppotechnologies.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">The same letters, two screens.</h2><p>The answers are made up. I haven&#x27;t seen how your chat screens handle this today.</p><div class="tablewrap"><table><thead><tr><th scope="col">What has arrived</th><th scope="col">What steady.js shows</th></tr></thead><tbody><tr><td>leaves at **6:4</td><td>leaves at 6:4, already bold</td></tr><tr><td>see the [tracking pa</td><td>see the, and waits for the link</td></tr><tr><td>Rooms [2 and 3] are</td><td>the brackets, because it isn&#x27;t a link</td></tr><tr><td>[x](javascript:…)</td><td>plain text: only web links become links</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1000px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.boppotechnologies.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Waiting costs one link at most.</h2><p>The only things held back are a possible link and a single star. Once the text decides, it appears in its final form. The first example changes 5 times on the simple screen and 0 times here.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">steady.py: checked at every single letter.</h2><p>The main test cuts 3,000 random texts after each letter and checks that whatever was on the screen stays exactly the same. Another checks that only http and https addresses become links.</p><p>Limits: it handles bold, inline code and links. Headings, lists, tables and code blocks would need the same treatment. The simple screen is my own plain comparison, not a named library. The version on this page matches Python on 8,000 texts.</p>
+<pre><code>&quot;&quot;&quot;Show an AI answer while it is still arriving, without text that jumps or changes after it was shown.
+
+A chat screen redraws for every few letters. &quot;**Tot&quot; is shown with stars, then turns bold and moves. A link is shown as raw code, then shrinks.
+steady() returns pieces of (style, text, link). Anything still undecided is held back, so what is on screen is final.
+Styles: &quot;&quot; plain, &quot;bold&quot;, &quot;code&quot;, &quot;link&quot;. Only http and https links become links.
+&quot;&quot;&quot;
+import re
+
+LINK = re.compile(r&quot;\[([^\[\]\n]{1,80})\]\((https?://[^\s()]{1,300})\)&quot;)
+MAYBE = re.compile(r&quot;\[(?:[^\[\]\n]{0,80}|[^\[\]\n]{1,80}\]|[^\[\]\n]{1,80}\]\([^\s()]{0,300})\Z&quot;)
+
+
+def steady(text, done=False):
+    out, bold, i = [], False, 0
+
+    def put(style, words, link=&quot;&quot;):
+        if out and out[-1][0] == style and out[-1][2] == link:
+            out[-1][1] += words
+        else:
+            out.append([style, words, link])
+
+    while i &lt; len(text):
+        c, style = text[i], &quot;bold&quot; if bold else &quot;&quot;
+        if c == &quot;`&quot;:
+            end = i + 1
+            while end &lt; len(text) and text[end] not in &quot;`\n&quot;:
+                end += 1
+            if end &gt; i + 1:
+                put(&quot;code&quot;, text[i + 1:end])
+            i = end + (end &lt; len(text) and text[end] == &quot;`&quot;)
+        elif c == &quot;*&quot;:
+            if i + 1 == len(text) and not done:
+                break
+            if text[i:i + 2] == &quot;**&quot;:
+                bold, i = not bold, i + 2
+            else:
+                put(style, c)
+                i += 1
+        elif c == &quot;[&quot;:
+            m = LINK.match(text, i)
+            if m:
+                put(&quot;link&quot;, m[1], m[2])
+                i = m.end()
+            elif MAYBE.match(text, i) and not done:
+                break
+            else:
+                put(style, c)
+                i += 1
+        else:
+            if c == &quot;\n&quot;:
+                bold = False
+            put(style, c)
+            i += 1
+    return out
+
+
+def plain(text):
+    &quot;&quot;&quot;What a simple screen does: it styles only what is already complete and shows everything else as it is.&quot;&quot;&quot;
+    out, i = [], 0
+    for m in re.finditer(r&quot;\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\[\]\n]{1,80})\]\((https?://[^\s()]{1,300})\)&quot;, text):
+        if m.start() &gt; i:
+            out.append([&quot;&quot;, text[i:m.start()], &quot;&quot;])
+        out.append([&quot;bold&quot;, m[1], &quot;&quot;] if m[1] else [&quot;code&quot;, m[2], &quot;&quot;] if m[2] else [&quot;link&quot;, m[3], m[4]])
+        i = m.end()
+    return out + ([[&quot;&quot;, text[i:], &quot;&quot;]] if i &lt; len(text) else [])
+
+
+def letters(pieces):
+    return [(s, c, l) for s, t, l in pieces for c in t]
+
+
+def jumps(text, how, step=3):
+    &quot;&quot;&quot;How often did something already on the screen change?&quot;&quot;&quot;
+    n, last = 0, []
+    for end in list(range(step, len(text), step)) + [len(text)]:
+        now = letters(how(text[:end]))
+        n += now[:len(last)] != last
+        last = now
+    return n
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_steady), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_steady</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Write an answer.</h2><p>Nothing you type leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:210px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7688;border-radius:8px;background:#fff;color:#111827;margin:4px 0 10px;overflow:auto}#rb button{font:600 15px var(--body);background:#0456b4;color:#fff;border:0;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>An answer with **bold**, `code` or [links](https://…)<textarea id="rbt" spellcheck="false"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){var LINK=/\[([^\[\]\n]{1,80})\]\((https?:\/\/[^\s()]{1,300})\)/y,MAYBE=/\[(?:[^\[\]\n]{0,80}|[^\[\]\n]{1,80}\]|[^\[\]\n]{1,80}\]\([^\s()]{0,300})$/y;
+function steady(text,done){var out=[],bold=false,i=0,end,m,c,style,put=function(s,w,l){l=l||'';var o=out[out.length-1];if(o&&o[0]===s&&o[2]===l)o[1]+=w;else out.push([s,w,l])},at=function(r){r.lastIndex=i;return r.exec(text)};
+while(i<text.length){c=text[i];style=bold?'bold':'';if(c==='`'){end=i+1;while(end<text.length&&text[end]!=='`'&&text[end]!=='\n')end++;if(end>i+1)put('code',text.slice(i+1,end));i=end+(text[end]==='`'?1:0)}
+else if(c==='*'){if(i+1===text.length&&!done)break;if(text[i+1]==='*'){bold=!bold;i+=2}else{put(style,c);i++}}
+else if(c==='['){m=at(LINK);if(m){put('link',m[1],m[2]);i+=m[0].length}else if(!done&&at(MAYBE))break;else{put(style,c);i++}}
+else{if(c==='\n')bold=false;put(style,c);i++}}return out}
+function plain(text){var out=[],i=0,m,r=/\*\*([^*\n]+)\*\*|`([^`\n]+)`|\[([^\[\]\n]{1,80})\]\((https?:\/\/[^\s()]{1,300})\)/g;while((m=r.exec(text))){if(m.index>i)out.push(['',text.slice(i,m.index),'']);out.push(m[1]?['bold',m[1],'']:m[2]?['code',m[2],'']:['link',m[3],m[4]]);i=m.index+m[0].length}if(i<text.length)out.push(['',text.slice(i),'']);return out}
+function letters(p){var o=[];p.forEach(function(x){for(var k=0;k<x[1].length;k++)o.push(x[0]+'|'+x[1][k]+'|'+x[2])});return o}
+function jumps(text,how,step){step=step||3;var n=0,last=[],end=0,now;while(end<text.length){end=Math.min(end+step,text.length);now=letters(how(text.slice(0,end)));if(last.some(function(x,k){return now[k]!==x}))n++;last=now}return n}
+var S={"Order status": "Your order **MB-4471** left our Bhiwandi warehouse at **6:40 pm**. You can follow it on the [tracking page](https://example.com/track/MB-4471), or send `STATUS MB-4471` on WhatsApp.\nIf nobody is home, the driver tries **once more** the next day.", "Code answer": "Use `useDeferredValue` for the list and keep the input itself fast. The [React docs](https://example.com/react/useDeferredValue) explain **when it helps**. Don't wrap every value: `useMemo` is often enough.", "Not really a link": "Rooms [2 and 3] are free on **Friday**. The price is 5 * 1,200 rupees, and the note [see terms] is only text."},K=Object.keys(S);var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){q('rbl').textContent='';var t=q('rbt').value,a=jumps(t,plain),b=jumps(t,steady);q('rbs').textContent=t?'Simple screen: '+a+(a===1?' jump':' jumps')+'. This version: '+b+'.':'Type an answer.';steady(t,true).forEach(function(p){if(p[0])li((p[0]==='link'?'Link to '+p[2]:p[0]==='code'?'Code':'Bold')+': '+p[1])})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Next.js / AI Frontend Developer · Mumbai, on-site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Borivali. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>React and Next.js for clients</h3><p>At Taiuo Tech I work on client projects in Next.js, React Native and FastAPI, for clients in the US.</p></div><div class="card"><h3>AI behind the screen</h3><p>My own projects Human Graph and Soul Yatri Voice connect speech and language models to working apps.</p></div><div class="card"><h3>Coding agents, daily</h3><p>I use Claude Code and Cursor every day. Claude Cursor, my public tool, shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>You ask for 2 to 4 years, and I have about 2 in software. I haven&#x27;t used Immutable.js. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which part of your chat screens needs the most work?</h2><p>I live in Mumbai and can start immediately, on-site.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Next.js / AI Frontend Developer%20at%20Boppo Technologies">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Boppo_Next_js_AI_Frontend_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with Boppo Technologies. Colours and type follow <a href="https://www.boppotechnologies.com/" rel="noopener nofollow">Boppo Technologies’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
