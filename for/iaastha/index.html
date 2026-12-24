@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deciding when an agent may act alone, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The agent made no mistakes in 20 tests. It could still be wrong 14% of the time. The fix, and a working demo for the AI / Agentic Engineer role at iAastha. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f9fa">
+<meta property="og:title" content="The agent made no mistakes in 20 tests. It could still be wrong 14% of the time.">
+<meta property="og:description" content="The agent made no mistakes in 20 tests. It could still be wrong 14% of the time. The fix, and a working demo for the AI / Agentic Engineer role at iAastha. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f8f9fa;--surface:#ffffff;--text:#17222d;--muted:#4c5d6d;--line:#cfd9e2;--primary:#3d5a75;--onPrimary:#ffffff;--accent:#3d5a75;--radius:8px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/iaastha/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/iaastha/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="deciding when an agent may act alone, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The agent made no mistakes in 20 tests. It could still be wrong 14% of the time. The fix, and a working demo for the AI / Agentic Engineer role at iAastha. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with iAastha. <a href="https://iaastha.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → iAastha</span><span>AI / Agentic Engineer · Mumbai or Indore</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“escalation boundaries, and audit trails that hold up under scrutiny”<cite>— <a href="https://iaastha.com/careers/" rel="noopener nofollow" target="_blank">From your AI / Agentic Engineer opening, seen 24 Dec 2026</a></cite></blockquote>
+<h1>The agent made no mistakes in 20 tests. It could still be wrong 14% of the time.</h1>
+<p class="lede">This demo looks at an agent&#x27;s test results for each kind of case and decides whether it may act alone, needs more tests, or should hand the case to a person.</p>
+<div class="btns"><a class="btn" href="#demo">Set the boundary</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">Nov–Dec 2026 · The role</div><div>Multi-agent systems for live client workflows: tool design, evaluation, escalation boundaries and audit trails.</div><a href="https://iaastha.com/careers/" rel="noopener nofollow" target="_blank">https://iaastha.com/careers/</a></li><li><div class="meta">24 Dec 2026 · The promise</div><div>Your home page calls its agent work governed, explainable and human-in-the-loop.</div><a href="https://iaastha.com/" rel="noopener nofollow" target="_blank">https://iaastha.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Five kinds of case, three answers.</h2><p>The agent and its test results are made up. I haven&#x27;t seen how you set these limits for clients.</p><div class="tablewrap"><table><thead><tr><th scope="col">Test result</th><th scope="col">Answer</th></tr></thead><tbody><tr><td>0 mistakes in 120, accepting 3%</td><td>act alone</td></tr><tr><td>0 mistakes in 20, accepting 0.5%</td><td>keep testing: it needs 598 clean tests</td></tr><tr><td>2 mistakes in 25, accepting 0.5%</td><td>send to a person</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1050px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://iaastha.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One limit for every case is the wrong shape.</h2><p>A wrong delivery date is annoying. A wrongly closed account is much worse. With one limit for both, you either test too much or trust too early, so each kind of case gets its own.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">alone.py: exact arithmetic, no rounding in the agent&#x27;s favour.</h2><p>It uses the exact binomial upper limit at 95% confidence, in whole numbers. One test simulates 4,000 test runs of an agent that is slightly too bad, and checks that fewer than 5% of them are let through.</p><p>Limits: the tests must look like the real cases, and someone has to judge each answer correctly. If you check the result after every test and stop at the first pass, the 95% no longer holds. The version on this page matches Python on 8,000 random inputs.</p>
+<pre><code>&quot;&quot;&quot;The agent made no mistakes in its test. Is that enough to let it act alone?
+
+Row: kind of case | cases tested | mistakes | most mistakes you would accept, in 1,000 cases
+The true rate can be worse than the test showed. This finds the worst rate that still fits the test (95% confidence, exact binomial),
+and lets the agent act alone only when even that rate is acceptable.
+&quot;&quot;&quot;
+import re
+from math import comb
+
+UNSURE = 5  # percent
+
+
+def fits(tested, mistakes, per_100k):
+    &quot;&quot;&quot;Would a true rate this bad still give so few mistakes, at least 5 times in 100? Whole numbers only.&quot;&quot;&quot;
+    q, bad = 100000 - per_100k, per_100k
+    chance = sum(comb(tested, k) * bad ** k * q ** (tested - k) for k in range(mistakes + 1))
+    return 100 * chance &gt;= UNSURE * 100000 ** tested
+
+
+def worst(tested, mistakes):
+    &quot;&quot;&quot;The largest rate per 100,000 that still fits the test.&quot;&quot;&quot;
+    low, high = 0, 100000
+    while low &lt; high:
+        mid = (low + high + 1) // 2
+        if fits(tested, mistakes, mid):
+            low = mid
+        else:
+            high = mid - 1
+    return low
+
+
+def needed(limit):
+    &quot;&quot;&quot;Tests without a single mistake before this limit is shown to hold.&quot;&quot;&quot;
+    n, high = 1, 1
+    while fits(high, 0, limit * 100):
+        high *= 2
+    while n &lt; high:
+        mid = (n + high) // 2
+        if fits(mid, 0, limit * 100):
+            n = mid + 1
+        else:
+            high = mid
+    return n
+
+
+def check(text):
+    out = {&quot;cases&quot;: [], &quot;bad&quot;: []}
+    for line in re.split(r&quot;\r?\n&quot;, text):
+        c = [x.strip(&quot; &quot;) for x in line.split(&quot;|&quot;)]
+        if not line.strip(&quot; &quot;):
+            continue
+        if len(c) != 4 or not c[0] or not all(re.match(r&quot;^[0-9]{1,4}$&quot;, x) for x in c[1:]) or not 0 &lt; int(c[1]) &lt;= 2000 or int(c[2]) &gt; min(100, int(c[1])) or not 2 &lt;= int(c[3]) &lt;= 1000:
+            out[&quot;bad&quot;].append(line)
+            continue
+        tested, mistakes, limit = map(int, c[1:])
+        w = worst(tested, mistakes)
+        ok = not fits(tested, mistakes, limit * 100)
+        do = &quot;act alone&quot; if ok else &quot;send to a person&quot; if mistakes * 1000 &gt; limit * tested else &quot;keep testing&quot;
+        out[&quot;cases&quot;].append({&quot;case&quot;: c[0], &quot;tested&quot;: tested, &quot;mistakes&quot;: mistakes, &quot;limit&quot;: limit, &quot;worst&quot;: w, &quot;do&quot;: do, &quot;clean&quot;: needed(limit) if not ok and not mistakes else 0})
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_alone), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_alone</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a result.</h2><p>Use made-up results only. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:190px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7f92;border-radius:6px;background:#fff;color:#17222d;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#3d5a75;color:#fff;border:0;border-radius:6px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}</style><div id="rbb"></div><label>Kind of case, tested, mistakes, most accepted in 1,000<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul></div></div>
+<script>(function(){function fits(n,m,p){var bad=BigInt(p),q=BigInt(100000-p),c=1n,sum=0n,N=BigInt(n);for(var k=0;k<=m;k++){var K=BigInt(k);sum+=c*bad**K*q**(N-K);c=c*(N-K)/(K+1n)}return 100n*sum>=5n*100000n**N}
+function worst(n,m){var low=0,high=100000,mid;while(low<high){mid=Math.floor((low+high+1)/2);if(fits(n,m,mid))low=mid;else high=mid-1}return low}
+var KNOWN=new Map();function needed(limit){if(KNOWN.has(limit))return KNOWN.get(limit);var n=1,high=1,mid;while(fits(high,0,limit*100))high*=2;while(n<high){mid=Math.floor((n+high)/2);if(fits(mid,0,limit*100))n=mid+1;else high=mid}KNOWN.set(limit,n);return n}
+function check(text){var out={cases:[],bad:[]},cut=function(s){return s.replace(/^ +| +$/g,'')};text.split(/\r?\n/).forEach(function(line){var c=line.split('|').map(cut);if(!cut(line))return;var n=+c[1],m=+c[2],l=+c[3];
+if(c.length!==4||!c[0]||!c.slice(1).every(function(x){return /^[0-9]{1,4}$/.test(x)})||!(n>0&&n<=2000)||m>Math.min(100,n)||l<2||l>1000){out.bad.push(line);return}
+var w=worst(n,m),ok=!fits(n,m,l*100);out.cases.push({case:c[0],tested:n,mistakes:m,limit:l,worst:w,do:ok?'act alone':m*1000>l*n?'send to a person':'keep testing',clean:!ok&&!m?needed(l):0})});return out}
+var S={"First week": "Refund under Rs 500 | 120 | 0 | 30\nChange a delivery date | 60 | 0 | 20\nClose an account | 20 | 0 | 5\nAnswer a price question | 400 | 6 | 40\nRefund over Rs 10,000 | 25 | 2 | 5", "Three months later": "Refund under Rs 500 | 900 | 4 | 30\nChange a delivery date | 700 | 3 | 20\nClose an account | 600 | 0 | 5\nAnswer a price question | 2000 | 31 | 40\nRefund over Rs 10,000 | 300 | 14 | 5"},K=Object.keys(S);function pc(x){return (Math.ceil(x/10)/100).toFixed(2)+'%'}
+var q=function(i){return document.getElementById(i)},li=function(x){var l=document.createElement('li');l.textContent=x;q('rbl').append(l)};function run(){var r=check(q('rbt').value),n=r.cases.filter(function(c){return c.do==='act alone'}).length;q('rbl').textContent='';q('rbs').textContent=r.cases.length?n+' of '+r.cases.length+' kinds of case can run without a person':'Add a line such as: Refund | 120 | 0 | 30';r.cases.forEach(function(c){li(c.case+': '+c.do+'. '+c.mistakes+' mistakes in '+c.tested+', but the true rate could be '+pc(c.worst)+' and you accept '+(c.limit/10).toFixed(1)+'%.'+(c.clean?' It needs '+c.clean+' clean tests.':''))});r.bad.forEach(function(b){li('Could not read: '+b)})}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[0]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI / Agentic Engineer · Mumbai or Indore</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Agents</h3><p>My own project Human Graph turns spoken requests into browser and file actions that a person can follow step by step.</p></div><div class="card"><h3>Evidence behind answers</h3><p>NyayaLens checks package labels with OCR and keeps the image region behind every finding, so a person can review it.</p></div><div class="card"><h3>Software for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, for clients in the US.</p></div><div class="card"><h3>What I don&#x27;t know yet</h3><p>I haven&#x27;t run a multi-agent system for a client. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Who sets the limit at your clients: engineering or the business?</h2><p>I live in Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI / Agentic Engineer%20at%20iAastha">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_iAastha_AI_Agentic_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with iAastha. Colours and type follow <a href="https://iaastha.com/" rel="noopener nofollow">iAastha’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
