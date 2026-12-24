@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A VB.NET bill moved to TypeScript · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The ported bill looks right. 202 of 2,001 made-up bills are a cent off. The fix, and a working demo for the AI Developer role at NRD Tech. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The ported bill looks right. 202 of 2,001 made-up bills are a cent off.">
+<meta property="og:description" content="The ported bill looks right. 202 of 2,001 made-up bills are a cent off. The fix, and a working demo for the AI Developer role at NRD Tech. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f5f9;--text:#2a2a2a;--muted:#45556c;--line:#e2e8f0;--primary:#007595;--onPrimary:#ffffff;--accent:#007595;--radius:8px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/nrdtech/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/nrdtech/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A VB.NET bill moved to TypeScript · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The ported bill looks right. 202 of 2,001 made-up bills are a cent off. The fix, and a working demo for the AI Developer role at NRD Tech. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with NRD Tech. <a href="https://www.nrdtech.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → NRD Tech</span><span>AI Developer · Coimbatore, on site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“having them produce the React equivalent, and reviewing every diff”<cite>— <a href="https://www.nrdtech.com/tech-stack" rel="noopener nofollow" target="_blank">nrdtech.com, read 25 Dec 2026</a></cite></blockquote>
+<h1>The ported bill looks right. 202 of 2,001 made-up bills are a cent off.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with NRD Tech. VB.NET rounds an exact half cent to the even cent. JavaScript rounds it up. A diff can look fine and still change a customer’s bill. This page shows the difference and the test that catches it. The prices and customer are made up, and I haven’t seen your code. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Find a wrong bill</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · 202 of 2,001 made-up bills differ by one cent</div><div>Every whole number of kWh from 0 to 2,000. 201 come out too high and 1 too low.</div><a href="https://kanishkthakar.github.io/for/nrdtech/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/nrdtech/</a></li><li><div class="meta">Read 25 Dec 2026 · Microsoft: Math.Round sends midpoints to the nearest even number</div><div>That’s the default for Math.Round(Decimal, Int32), which VB.NET uses.</div><a href="https://learn.microsoft.com/en-us/dotnet/api/system.math.round" rel="noopener nofollow" target="_blank">https://learn.microsoft.com/en-us/dotnet/api/system.math.round</a></li><li><div class="meta">Read 25 Dec 2026 · MDN: Math.round sends an exact half towards +∞</div><div>MDN also warns that this differs from many other languages.</div><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round" rel="noopener nofollow" target="_blank">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two causes, one cent each.</h2><p>The quick port swaps Math.Round for Math.round and Decimal for ordinary numbers. Both swaps can move a cent.</p><div class="tablewrap"><table><thead><tr><th scope="col">Usage</th><th scope="col">Before rounding</th><th scope="col">Old rule</th><th scope="col">Quick port</th><th scope="col">Why</th></tr></thead><tbody><tr><td>10 kWh</td><td>$1.085</td><td>$1.08</td><td>$1.09</td><td>JavaScript rounds the half up</td></tr><tr><td>150 kWh</td><td>$16.275</td><td>$16.28</td><td>$16.27</td><td>0.1085 isn’t stored exactly, so the sum lands just under the half</td></tr><tr><td>30 kWh</td><td>$3.255</td><td>$3.26</td><td>$3.26</td><td>Both rules agree here, so one spot check can miss it</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">bill.ts: count in whole numbers, then use the old rule.</h2><p>The matched port keeps money as whole numbers and rounds an exact half to the even cent.</p><p>The expected bills come from a separate Python script using Decimal and the rule Microsoft documents. The VB.NET itself wasn’t run, so the next step would be checking against bills from the real old system.</p>
+<pre><code>&#x27; VB.NET, the old screen. An example written for this page, not NRD Tech&#x27;s code. It was not run here.
+Function BillTotal(kwh As Integer) As Decimal
+    Dim low = Math.Round(Math.Min(kwh, 500) * 0.1085D, 2)
+    Dim high = Math.Round(Math.Max(kwh - 500, 0) * 0.1325D, 2)
+    Return 12.5D + low + high
+End Function
+
+// TypeScript
+// The bill in whole numbers: rates are ten-thousandths of a dollar per kWh, so 0.1085 is 1085 and nothing is lost to floating point.
+export const PLAN = { fixed: 1250, limit: 500, low: 1085, high: 1325 }; // made-up prices; fixed is in cents
+
+// Same rule as VB.NET&#x27;s Math.Round(Decimal, 2): an exact half cent goes to the even cent.
+export function toCents(amount: number): number {
+  const size = Math.abs(amount), whole = Math.floor(size / 100), rest = size % 100;
+  const cents = whole + (rest &gt; 50 || (rest === 50 &amp;&amp; whole % 2 === 1) ? 1 : 0);
+  return amount &lt; 0 &amp;&amp; cents ? -cents : cents;
+}
+
+// Returns cents.
+export function bill(kwh: number, p = PLAN): number {
+  if (!Number.isInteger(kwh) || kwh &lt; 0 || kwh &gt; 1_000_000) throw new RangeError(&#x27;kWh must be a whole number from 0 to 1,000,000&#x27;);
+  return p.fixed + toCents(Math.min(kwh, p.limit) * p.low) + toCents(Math.max(kwh - p.limit, 0) * p.high);
+}
+
+// The version that looks right in a diff.
+const round2 = (x: number) =&gt; Math.round(x * 100) / 100;
+export function quickBill(kwh: number): number {
+  const low = round2(Math.min(kwh, 500) * 0.1085), high = round2(Math.max(kwh - 500, 0) * 0.1325);
+  return Math.round((12.5 + low + high) * 100);
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 reference.py; node --test bill.test.ts; node compare.ts
+2001 bills written
+✔ an exact half cent goes to the even cent
+✔ just above and below a half round normally
+✔ credits follow the same rule
+✔ all 2,001 bills match the Decimal reference
+✔ the quick version does not match, so this test set can catch it
+✔ the price step at 500 kWh is right on both sides
+✔ no usage still pays the fixed charge
+✔ bad input is refused
+ℹ pass 8
+ℹ fail 0
+bills 2001, different 202, too high 201, too low 1, largest gap 1 cent
+first ones: 10 kWh 13.58 vs 13.59, 50 kWh 17.92 vs 17.93, 90 kWh 22.26 vs 22.27, 130 kWh 26.60 vs 26.61, 150 kWh 28.78 vs 28.77, 170 kWh 30.94 vs 30.95</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 reference.py &amp;&amp; node --test bill.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Find a bill that differs.</h2><p>Change the usage, jump to the next bill that differs, or check all 2,001.</p><div class="demo"><div id="nb"><style>#nb .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}#nb .row div{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}#nb .row strong{display:block;font-size:1.5rem}#nb .off{border-color:#b42318!important}#nb .off strong{color:#b42318}#nb p{margin:12px 0}</style>
+<label for="nbK">Usage in kWh, 0 to 2,000 (made-up customer and prices)</label>
+<input id="nbK" type="number" min="0" max="2000" step="1" value="10">
+<div class="row"><div><span>Old rule (VB.NET, as documented)</span><strong id="nbV"></strong></div><div id="nbQ1"><span>Quick port</span><strong id="nbQ"></strong></div><div id="nbM1"><span>Matched port</span><strong id="nbM"></strong></div></div>
+<p id="nbW" aria-live="polite"></p>
+<p><button type="button" id="nbN">Next bill that differs</button> <button type="button" id="nbA">Check all 2,001 bills</button></p>
+<p id="nbR" aria-live="polite"></p>
+<script>(function(){
+var q=function(i){return document.getElementById(i)},usd=function(c){return '$'+(c/100).toFixed(2)};
+function cents(a){var w=Math.floor(a/100),r=a%100;return w+(r>50||(r===50&&w%2===1)?1:0)}
+function matched(k){return 1250+cents(Math.min(k,500)*1085)+cents(Math.max(k-500,0)*1325)}
+function r2(x){return Math.round(x*100)/100}
+function quick(k){return Math.round((12.5+r2(Math.min(k,500)*0.1085)+r2(Math.max(k-500,0)*0.1325))*100)}
+// The old rule, worked out separately with BigInt so it doesn't share code with the matched port.
+function even(n){var w=n/100n,t=(n%100n)*2n;return w+(t>100n||(t===100n&&(w&1n)===1n)?1n:0n)}
+function old(k){var b=BigInt(k);return Number(1250n+even((b<500n?b:500n)*1085n)+even((b>500n?b-500n:0n)*1325n))}
+function read(){var s=q('nbK').value,k=Number(s);return s!==''&&Number.isInteger(k)&&k>=0&&k<=2000?k:null}
+function show(){var k=read(),bad=k===null;var v=bad?0:old(k),a=bad?0:quick(k),m=bad?0:matched(k);
+q('nbV').textContent=bad?'–':usd(v);q('nbQ').textContent=bad?'–':usd(a);q('nbM').textContent=bad?'–':usd(m);
+q('nbQ1').className=!bad&&a!==v?'off':'';q('nbM1').className=!bad&&m!==v?'off':'';
+q('nbW').textContent=bad?'Type a whole number from 0 to 2,000.':a===v?'All three agree at '+k+' kWh.':'At '+k+' kWh the quick port is one cent too '+(a>v?'high':'low')+'.'}
+q('nbK').addEventListener('input',show);
+q('nbN').addEventListener('click',function(){var k=read(),n=k===null?-1:k;for(var i=1;i<=2001;i++){var j=(n+i)%2001;if(quick(j)!==old(j)){q('nbK').value=j;break}}show()});
+q('nbA').addEventListener('click',function(){var a=0,m=0;for(var k=0;k<=2000;k++){if(quick(k)!==old(k))a++;if(matched(k)!==old(k))m++}q('nbR').textContent='Quick port: '+a+' bills differ. Matched port: '+m+' bills differ.'});
+show()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Developer · Coimbatore, on site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>AI coding tools, day to day</h3><p>I use Claude Code, Cursor, GitHub Copilot and Codex every day.</p></div><div class="card"><h3>A repo made with an agent</h3><p>Claude Cursor, made with Claude Code, shows where an AI agent is clicking inside an app. The Windows version is in C#.</p></div><div class="card"><h3>Client projects</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native.</p></div><div class="card"><h3>What I would be learning</h3><p>ASP.NET Core and VB.NET, which I haven’t used at work, and how utility companies run day to day.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try this on one real screen?</h2><p>I can move to Coimbatore for on-site work and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Developer%20at%20NRD Tech">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_NRD_Tech_AI_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with NRD Tech. Colours and type follow <a href="https://www.nrdtech.com/" rel="noopener nofollow">NRD Tech’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
