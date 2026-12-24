@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linked to the source. But does it match? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An answer can link to its source and still get the dose wrong. The fix, and a working demo for the Junior AI Engineer role at 10decoders. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="An answer can link to its source and still get the dose wrong.">
+<meta property="og:description" content="An answer can link to its source and still get the dose wrong. The fix, and a working demo for the Junior AI Engineer role at 10decoders. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f7fd;--text:#141a2e;--muted:#4b5470;--line:#d5dbee;--primary:#2f55c7;--onPrimary:#ffffff;--accent:#2f55c7;--radius:12px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/tendecoders/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/tendecoders/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Linked to the source. But does it match? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An answer can link to its source and still get the dose wrong. The fix, and a working demo for the Junior AI Engineer role at 10decoders. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with 10decoders. <a href="https://10decoders.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → 10decoders</span><span>Junior AI Engineer · remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“links each one back to the passage it came from”<cite>— <a href="https://10decoders.com/careers" rel="noopener nofollow" target="_blank">10decoders.com, about MedCode AI, read 24 Dec 2026</a></cite></blockquote>
+<h1>An answer can link to its source and still get the dose wrong.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with 10decoders. A link back to the passage shows where an answer came from. It doesn’t show that the figures still match. 200 mg and 200 mg/m² are different doses, and a check that compares only numbers passes both. MedCode AI wasn’t tested, and it may already do this. All the examples are made up.</p>
+<div class="btns"><a class="btn" href="#demo">Check an answer</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · 12 of 12 tests pass</div><div>They cover lost units, decimal slips, added figures and exact conversions, such as 21 days for 3 weeks.</div><a href="https://kanishkthakar.github.io/for/tendecoders/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/tendecoders/</a></li><li><div class="meta">24 Dec 2026 · Python and JavaScript agree</div><div>3,000 made-up answer and passage pairs gave the same result in both.</div><a href="https://kanishkthakar.github.io/for/tendecoders/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/tendecoders/</a></li><li><div class="meta">24 Dec 2026 · What it can’t do</div><div>It can’t tell whether a matching figure belongs to the right drug or patient. A person still has to check.</div><a href="https://kanishkthakar.github.io/for/tendecoders/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/tendecoders/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What the check looks for.</h2><p>Each figure in the answer gets one of these results.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the answer</th><th scope="col">In the passage</th><th scope="col">Result</th></tr></thead><tbody><tr><td>200 mg</td><td>200 mg/m²</td><td>Wrong unit</td></tr><tr><td>21 days</td><td>3 weeks</td><td>Match</td></tr><tr><td>A figure that isn’t there</td><td>Nothing</td><td>Not in the passage</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">evidence.py: read the figure with its unit.</h2><p>It reads each figure together with its unit, and converts only where the conversion is exact.</p><p>Anything that doesn’t match goes to a person. It gives no medical advice.</p>
+<pre><code>&quot;&quot;&quot;Does each figure in a clinical answer match the passage it cites, unit included?
+
+In oncology, 200 mg and 200 mg/m2 are different doses, and a checker that compares bare numbers
+passes both. This reads a figure together with its unit, converts only where the conversion is exact
+(1 g = 1,000 mg, 3 weeks = 21 days), and compares it with the evidence passage.
+
+It cannot tell whether a matching figure is used for the right drug or patient, and it gives no
+medical advice. It decides which answers a clinician should look at first.
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+from typing import NamedTuple
+
+# unit as written -&gt; (kind of quantity, exact factor to the base unit)
+UNITS = {
+    &quot;mg&quot;: (&quot;dose&quot;, 1), &quot;g&quot;: (&quot;dose&quot;, 1000), &quot;mcg&quot;: (&quot;dose&quot;, &quot;0.001&quot;), &quot;µg&quot;: (&quot;dose&quot;, &quot;0.001&quot;), &quot;μg&quot;: (&quot;dose&quot;, &quot;0.001&quot;),
+    &quot;mg/m2&quot;: (&quot;dose per area&quot;, 1), &quot;g/m2&quot;: (&quot;dose per area&quot;, 1000), &quot;mg/kg&quot;: (&quot;dose per weight&quot;, 1), &quot;mcg/kg&quot;: (&quot;dose per weight&quot;, &quot;0.001&quot;),
+    &quot;day&quot;: (&quot;days&quot;, 1), &quot;week&quot;: (&quot;days&quot;, 7), &quot;month&quot;: (&quot;months&quot;, 1), &quot;year&quot;: (&quot;months&quot;, 12),
+    &quot;%&quot;: (&quot;percent&quot;, 1), &quot;percent&quot;: (&quot;percent&quot;, 1), &quot;ml/min&quot;: (&quot;clearance&quot;, 1), &quot;&quot;: (&quot;plain number&quot;, 1),
+}
+FIGURE = re.compile(
+    r&quot;(?&lt;![\w.,/])(?P&lt;num&gt;\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\d]|,\d|\.\d)&quot;
+    r&quot;(?:[\s-]?(?P&lt;unit&gt;(?:mg|g)\s?/\s?m(?:²|2|\^2)|(?:mg|mcg)\s?/\s?kg|ml\s?/\s?min|mcg|mg|µg|μg|g|days?|weeks?|months?|years?|%|percent)(?![\w/²]))?&quot;, re.I)
+
+
+class Figure(NamedTuple):
+    raw: str
+    kind: str
+    value: Decimal
+
+
+def figures(text: str) -&gt; list[Figure]:
+    out = []
+    for m in FIGURE.finditer(text):
+        unit = re.sub(r&quot;\s&quot;, &quot;&quot;, (m[&quot;unit&quot;] or &quot;&quot;).lower()).replace(&quot;²&quot;, &quot;2&quot;).replace(&quot;^2&quot;, &quot;2&quot;)
+        unit = unit[:-1] if unit in (&quot;days&quot;, &quot;weeks&quot;, &quot;months&quot;, &quot;years&quot;) else unit
+        kind, factor = UNITS[unit]
+        out.append(Figure(m[0].strip(), kind, Decimal(m[&quot;num&quot;].replace(&quot;,&quot;, &quot;&quot;)) * Decimal(str(factor))))
+    return out
+
+
+def check(answer: str, passage: str) -&gt; list[tuple[str, str, str | None]]:
+    &quot;&quot;&quot;For each figure in the answer: &#x27;supported&#x27;, &#x27;wrong unit&#x27;, &#x27;wrong number&#x27; or &#x27;not in evidence&#x27;.&quot;&quot;&quot;
+    source, out = figures(passage), []
+    for f in figures(answer):
+        same_kind = [s for s in source if s.kind == f.kind]
+        if hit := next((s for s in same_kind if s.value == f.value), None):
+            out.append((f.raw, &quot;supported&quot;, hit.raw))
+        elif hit := next((s for s in source if _number(s) == _number(f)), None):
+            out.append((f.raw, &quot;wrong unit&quot;, hit.raw))
+        elif same_kind and f.kind != &quot;plain number&quot;:
+            out.append((f.raw, &quot;wrong number&quot;, &quot;, &quot;.join(dict.fromkeys(s.raw for s in same_kind))))
+        else:
+            out.append((f.raw, &quot;not in evidence&quot;, None))
+    return out
+
+
+def _number(f: Figure) -&gt; Decimal:
+    return Decimal(re.match(r&quot;[\d,.]+&quot;, f.raw)[0].rstrip(&quot;.,&quot;).replace(&quot;,&quot;, &quot;&quot;))
+
+
+def needs_review(answer: str, passage: str) -&gt; bool:
+    &quot;&quot;&quot;An answer with no figures passes this check, because there is nothing here to check.&quot;&quot;&quot;
+    return any(state != &quot;supported&quot; for _, state, _ in check(answer, passage))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 -m unittest -v test_evidence &amp;&amp; python3 parity.py
+test_a_decimal_slip_is_caught ... ok
+test_a_faithful_answer ... ok
+test_an_unknown_figure ... ok
+test_confidence_interval_ends_are_both_read ... ok
+test_empty_evidence_flags_everything ... ok
+test_exact_conversions ... ok
+test_flat_dose_is_not_a_dose_per_area ... ok
+test_months_are_not_turned_into_weeks ... ok
+test_names_with_digits_are_not_figures ... ok
+test_no_figures ... ok
+test_ways_to_write_the_same_unit ... ok
+test_wrong_number_shows_what_the_passage_says ... ok
+Ran 12 tests
+OK
+parity: 3000 pairs, 0 different {&#x27;wrong unit&#x27;: 1225, &#x27;wrong number&#x27;: 1804, &#x27;not in evidence&#x27;: 5028, &#x27;supported&#x27;: 407}</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -c &quot;
+from evidence import check
+print(check(&#x27;Give 200 mg every 21 days&#x27;, &#x27;200 mg/m2 every 3 weeks&#x27;))&quot;
+# 200 mg has the wrong unit. 21 days matches 3 weeks.</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Before and after.</h2><p>Start with “Unit lost”. Then open “Faithful answer”, where 21 days is accepted for 3 weeks.</p><div class="demo"><div id="ih"><style>#ih button[aria-pressed=false]{background:transparent;color:inherit;border:1px solid currentColor}li,li *{min-width:0;overflow-wrap:anywhere}#ih iframe{width:100%;height:1010px;border:1px solid var(--line);border-radius:10px;background:#fff}#ihO div{border:1px solid var(--line);border-radius:14px;padding:22px}</style>
+<p role="group" aria-label="Version"><button type="button" id="ihA" aria-pressed="false">Section today</button> <button type="button" id="ihB" aria-pressed="true">Rebuilt</button> <a href="rebuild/">Open the rebuilt section on its own</a></p>
+<div id="ihO" hidden><div><p>On 24 Dec 2026, the 10decoders <a href="https://10decoders.com/careers">careers page</a> describes MedCode AI: it reads a clinical document, extracts the codes and “links each one back to the passage it came from”. This demo checks one more thing: whether the figures in the answer match that passage.</p></div></div>
+<div id="ihN"><iframe src="rebuild/" title="Rebuilt section, unofficial concept"></iframe></div><p id="ihT" aria-live="polite"></p>
+<script>(function(){var q=function(i){return document.getElementById(i)};function show(n){q('ihO').hidden=n;q('ihN').hidden=!n;q('ihA').setAttribute('aria-pressed',!n);q('ihB').setAttribute('aria-pressed',n);q('ihT').textContent=n?"Demo: an answer compared with its source, units included.":"Today: the link back to the source."}q('ihA').addEventListener('click',function(){show(false)});q('ihB').addEventListener('click',function(){show(true)});show(true)})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Junior AI Engineer · remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai. I’ve been building software for two years.</p><div class="cards"><div class="card"><h3>Checks on what the AI says</h3><p>At Taiuo Tech I work on skin-analysis software with FastAPI, Next.js and local vision models, including checks on the model’s answers.</p></div><div class="card"><h3>Honest testing</h3><p>I co-authored LeafScope. Its model scored 99.41% on data like its own, and 17.51% on outside data.</p></div><div class="card"><h3>AI coding tools every day</h3><p>Claude Cursor, my open-source tool for AI agents, was made with Claude Code: github.com/KanishkThakar/claude-cursor</p></div><div class="card"><h3>What I would be learning</h3><p>Medical coding, ICD-10 and CPT.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on one of your test sets?</h2><p>I can move to Madurai or Chennai and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Junior AI Engineer%20at%2010decoders">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_10decoders_Junior_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with 10decoders. Colours and type follow <a href="https://10decoders.com/" rel="noopener nofollow">10decoders’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
