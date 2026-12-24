@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A feed that stops, 6 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Scroll, scroll, scroll. Wolf. The fix, and a working demo for the Video Editor role at Social Wolfs. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Scroll, scroll, scroll. Wolf.">
+<meta property="og:description" content="Scroll, scroll, scroll. Wolf. The fix, and a working demo for the Video Editor role at Social Wolfs. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f7fa;--text:#1d2030;--muted:#5a5a60;--line:#e0e1ea;--primary:#161a2b;--onPrimary:#ffffff;--accent:#b8380a;--radius:8px;--display:'Sora';--body:'Sora';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/social-wolfs/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/social-wolfs/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A feed that stops, 6 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Scroll, scroll, scroll. Wolf. The fix, and a working demo for the Video Editor role at Social Wolfs. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Social Wolfs. <a href="https://socialwolfs.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Social Wolfs</span><span>Video Editor · Lucknow</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We turn scrolls into stops, and followers into fans”<cite>— <a href="https://socialwolfs.com/job-application/" rel="noopener nofollow" target="_blank">Social Wolfs, home page, read 25 Dec 2026</a></cite></blockquote>
+<h1>Scroll, scroll, scroll. Wolf.</h1>
+<p class="lede">&quot;We turn scrolls into stops&quot; is the best line on your home page. This demo shows it happening: a thumb flies past 23 posts and stops at the one that howls. It is a demo made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Start scrolling</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri. Long-form</td><td>Editor</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Your job application page</div><div>Video Editor is one of the positions.</div><a href="https://socialwolfs.com/job-application/" rel="noopener nofollow" target="_blank">https://socialwolfs.com/job-application/</a></li><li><div class="meta">25 Dec 2026 · Your home page</div><div>&quot;We build brands that bite.&quot;</div><a href="https://socialwolfs.com/" rel="noopener nofollow" target="_blank">https://socialwolfs.com/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The site that promises to stop the scroll never moves.</h2><p>Checked on 25 December 2026, scrolling the whole home page: 53 pictures and 0 videos. The work page and the case study page have no video either. Your Instagram was not part of this check.</p><p>The writing already has the attitude. A wolf, a pack and a bite are easy pictures to animate, so a three-second opener in the same voice could sit on the home page and start every Reel.</p><div class="tablewrap"><table><thead><tr><th scope="col">Page</th><th scope="col">Videos</th></tr></thead><tbody><tr><td>Home</td><td>0</td></tr><tr><td>Work</td><td>0</td></tr><tr><td>Case study</td><td>0</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">stopscroll.js: flick() and WOLF.</h2><p>flick() copies the way a phone feed really slows down: fast at first, then slower and slower. Because the total distance is known in advance, three flicks land exactly on post 24. The pack then answers from near to far, because sound takes time to travel.</p>
+<pre><code>&#x27;use strict&#x27;;
+// A feed flies past, loses speed like a real thumb flick, and stops dead on the post that bites.
+const LENGTH = 14, FLICKS = [[0.4, 9], [2.5, 8], [4.6, 7]], HOWL = 7.4, END = 12.2, DRAG = 2.6, PACK = 5;
+const clamp = x =&gt; Math.min(1, Math.max(0, x));
+const smooth = x =&gt; { x = clamp(x); return x * x * (3 - 2 * x); };
+// After a flick the speed dies away evenly, so the distance creeps up to a known number of posts.
+const flick = (t, f) =&gt; t &lt;= f[0] ? 0 : f[1] * (1 - Math.exp(-DRAG * (t - f[0])));
+const scroll = t =&gt; FLICKS.reduce((s, f) =&gt; s + flick(t, f), 0);
+const WOLF = FLICKS.reduce((s, f) =&gt; s + f[1], 0);
+const speed = t =&gt; FLICKS.reduce((s, f) =&gt; s + (t &lt;= f[0] ? 0 : f[1] * DRAG * Math.exp(-DRAG * (t - f[0]))), 0);
+const stopped = t =&gt; t &gt; FLICKS[2][0] &amp;&amp; speed(t) &lt; 0.12;
+// The pack answers from near to far, because sound takes time.
+const answer = i =&gt; HOWL + 0.55 + i * 0.38;
+const howling = t =&gt; Array.from({ length: PACK }, (_, i) =&gt; i).filter(i =&gt; t &gt;= answer(i)).length;
+module.exports = { LENGTH, FLICKS, HOWL, END, DRAG, PACK, clamp, smooth, scroll, WOLF, speed, stopped, answer, howling };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (node --test stopscroll.test.js), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test stopscroll.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Press Play and let it fly.</h2><p>Press Play or drag the slider.</p><div class="demo"><div><p id="zo" aria-live="polite"></p><p><button type="button" id="zp">Play</button></p><svg id="zs" viewBox="0 0 1080 1920" role="img" aria-label="A phone feed scrolls fast past dull posts and stops on a wolf that howls, and a pack answers" style="width:100%;max-width:380px;display:block;border-radius:18px;background:#161a2b"></svg><p><label>Moment <input id="zm" type="range" min="0" max="1000" value="640" style="width:100%;max-width:380px"></label></p></div>
+<script>
+(function(){
+const LENGTH = 14, FLICKS = [[0.4, 9], [2.5, 8], [4.6, 7]], HOWL = 7.4, END = 12.2, DRAG = 2.6, PACK = 5;
+const clamp = x => Math.min(1, Math.max(0, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const flick = (t, f) => t <= f[0] ? 0 : f[1] * (1 - Math.exp(-DRAG * (t - f[0])));
+const scroll = t => FLICKS.reduce((s, f) => s + flick(t, f), 0);
+const WOLF = FLICKS.reduce((s, f) => s + f[1], 0);
+const speed = t => FLICKS.reduce((s, f) => s + (t <= f[0] ? 0 : f[1] * DRAG * Math.exp(-DRAG * (t - f[0]))), 0);
+const stopped = t => t > FLICKS[2][0] && speed(t) < 0.12;
+const answer = i => HOWL + 0.55 + i * 0.38;
+const howling = t => Array.from({ length: PACK }, (_, i) => i).filter(i => t >= answer(i)).length;
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let t=9,on=false,t0=0,raf=0,first=true;const F='font-family="Sora,sans-serif"';const tx=(x,y,s,z,w,f,a,o,e)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" '+F+' font-size="'+z.toFixed(1)+'" font-weight="'+w+'" fill="'+f+'" text-anchor="'+(a||"middle")+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+'>'+s+"</text>";const rr=(x,y,w,h,r,f,o,e)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+r+'" fill="'+f+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+"/>";
+const P=(d,f,e)=>'<path d="'+d+'" fill="'+f+'" '+(e||"")+"/>",C=(x,y,r,f,e)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+Math.max(0,r).toFixed(1)+'" fill="'+f+'" '+(e||"")+"/>",E=(x,y,a,b,f,e)=>'<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+Math.max(0,a).toFixed(1)+'" ry="'+Math.max(0,b).toFixed(1)+'" fill="'+f+'" '+(e||"")+"/>",G=(s,q)=>'<g '+q+">"+s+"</g>";
+const LN=(a,b,w,c,o)=>'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(o===undefined?"":' opacity="'+o+'"')+"/>";
+
+const PH=1180,GC=["#aeb4c4","#c3bcae","#b0c0b4","#c2b0ba"];
+function dull(i){const c=GC[i%4];return rr(60,20,960,PH-40,40,"#fff")+C(130,96,34,c)+rr(184,74,240,20,10,"#d4d8e2")+rr(184,106,150,16,8,"#e3e6ee")+rr(60,160,960,760,0,c)+(i%4===0?rr(360,380,360,320,20,"#fff",.4)+tx(540,570,"SALE",110,800,"#fff"):i%4===1?C(540,500,150,"#fff",'opacity=".4"')+tx(540,800,"Good morning",70,700,"#fff"):i%4===2?P("M60 920L320 520L520 760L700 580L1020 920Z","#fff",'opacity=".4"'):[0,1,2].map(k=>rr(220,330+k*150,640-(k*120),60,20,"#fff",.45)).join(""))+rr(100,970,300,22,11,"#d4d8e2")+rr(100,1014,520,18,9,"#e3e6ee")}
+function wolf(x,y,k,h,c1,c2){return G(P("M-190 330Q-210 120 -90 40L70 60Q170 160 160 330Z",c1)+P("M-60 330Q-80 180 0 110Q90 190 80 330Z",c2)+G(P("M-96 30Q-130 -110 -50 -170L-66 -262L10 -196Q70 -200 104 -150L236 -92Q262 -70 238 -44L120 -14Q60 50 -30 60Q-80 60 -96 30Z",c1)+P("M-40 -196L-54 -246L-4 -204Z","#ff8f6b")+P("M40 -150Q120 -140 228 -92Q246 -72 226 -56L110 -34Q40 -40 20 -80Z",c2)+C(238,-78,17,"#0d0f18")+P(h>.15?"M112 -26Q160 "+(6+h*50)+" 214 "+(-30+h*46)+"L228 -52Z":"M112 -26L214 -48L228 -52Z",h>.15?"#7b1f1a":"#0d0f18")+(h>.3?LN([48,-120],[84,-126],8,"#0d0f18"):P("M44 -126L88 -112L52 -100Z","#ffd23f")+C(66,-112,6,"#0d0f18")),'transform="rotate('+(-52*h).toFixed(1)+' -20 0)"'),'transform="translate('+x+" "+y+") scale("+k+')"')}
+function bite(){const h=smooth((t-HOWL)/.4)*(1-smooth((t-END+.6)/.4)),b=Math.sin(t*3)*4;return '<clipPath id="wp"><rect x="60" y="20" width="960" height="'+(PH-40)+'" rx="40"/></clipPath>'+G(rr(60,20,960,PH-40,0,"#1f2547")+Array.from({length:30},(_,i)=>C(80+(i*173)%920,60+(i*97)%560,2+i%3,"#fff",'opacity="'+(.4+.5*Math.abs(Math.sin(t+i))).toFixed(2)+'"')).join("")+C(760,300,170,"#ffeebd")+C(710,260,26,"#efd99a")+C(810,350,34,"#efd99a")+P("M60 840Q300 700 520 820T1020 760V1180H60Z","#0f1330")+Array.from({length:PACK},(_,i)=>{const a=smooth((t-answer(i))/.35),X=[230,900,140,960,560][i],Y=[930,960,1040,1080,1090][i];return a>0?wolf(X,Y,(.34-.02*i)*(X>540?1:1),a,"#5b658f","#8d97bf"):""}).join("")+wolf(430,820+b,1.05,h,"#7d88b5","#dfe4f7")+(h>.5?[0,1,2,3].map(i=>{const q=((t-HOWL)*.9+i/4)%1;return P("M"+(560+q*230)+" "+(470-q*190)+"q"+(40+q*60)+" "+(20+q*20)+" "+(30+q*50)+" "+(80+q*110),"none",'stroke="#ffd23f" stroke-width="12" stroke-linecap="round" opacity="'+(1-q).toFixed(2)+'"')}).join(""):""),'clip-path="url(#wp)"')}
+function draw(){const p=scroll(t),v=speed(t),e=smooth((t-END)/.5),st=stopped(t);let s=rr(0,0,1080,1920,0,"#e9ebf2");const b=Math.min(60,v*3);for(let i=Math.max(0,Math.floor(p)-1);i<=Math.floor(p)+2;i++){const y=(i-p)*PH+300;if(y>1900||y<-PH)continue;s+=G(i===WOLF?bite():dull(i),'transform="translate(0 '+y.toFixed(1)+')"');}
+if(b>4)s+=[0,1,2,3,4,5].map(i=>rr(80+i*170,0,60,1920,0,"#fff",Math.min(.5,v/40))).join("");
+s+=rr(0,0,1080,250,0,"#161a2b")+tx(540,120,st?"Stopped.":"Post "+Math.min(24,Math.floor(p+.02)+1-(p>23.98?1:0))+" of the morning",64,800,st?"#ffd23f":"#fff")+tx(540,200,st?(howling(t)?howling(t)+" more joined the pack":"now that is a hook"):"nothing yet...",46,600,"#aab2d8");
+const f=FLICKS.find(f=>t>f[0]-.3&&t<f[0]+.35),q=f?(t-f[0]+.3)/.65:0;if(!st)s+=G(rr(-46,0,92,420,46,"#b98058")+rr(-30,12,60,64,26,"#f0c9ae"),'transform="translate(830 '+(f?1560-430*smooth(q)+430*Math.max(0,q-.8)*5*.2:1560).toFixed(1)+') rotate(-24)"');
+s+=rr(0,1760,1080,160,0,"#161a2b")+tx(120,1860,"24 posts, 1 stop",48,700,"#fff","start")+rr(640,1828,360,24,12,"#3a4168")+rr(640,1828,360*clamp(p/WOLF),24,12,"#ffd23f");
+if(e>0)s+=rr(0,0,1080,1920,0,"#161a2b",e)+tx(540,870,"Don\u2019t post more.",96,800,"#fff","middle",e)+tx(540,1000,"Howl better.",120,800,"#ffd23f","middle",e);
+g("zs").innerHTML=s;g("zp").textContent=on?"Pause":"Play";g("zo").innerHTML=st?ok(howling(t)?"The pack: "+howling(t)+" of "+PACK+" have answered.":"The feed has stopped at post 24."):esc("Speed: "+v.toFixed(1)+" posts a second.");if(on)g("zm").value=t/LENGTH*1000}
+function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=LENGTH){t=LENGTH;on=false}draw();if(on)raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=x=>{stop();on=true;first=false;t=x;t0=performance.now()-x*1000;raf=requestAnimationFrame(step)};
+g("zm").addEventListener("input",()=>{stop();t=+g("zm").value/1000*LENGTH;draw()});g("zp").addEventListener("click",()=>{if(on)stop();else go(first||t>=LENGTH-.05?0:t);draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor · Lucknow</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Many versions per ad</h3><p>I work at Yatri Media, a UGC and video editing agency where each ad gets 20 to 50 versions to test hooks and keep the winners.</p></div><div class="card"><h3>Edit and motion</h3><p>I have 2 to 3 years of video editing and 2 years of motion graphics, in Premiere Pro, After Effects, DaVinci Resolve and CapCut.</p></div><div class="card"><h3>Short-form that travelled</h3><p>My most-viewed reel edit, on @lucknowiinjapan, has about 293k views.</p></div><div class="card"><h3>Lucknow works</h3><p>I speak fluent Hindi and English, can relocate and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">I can animate your wolf first.</h2><p>Full-time, in Lucknow.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor%20at%20Social Wolfs">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Social_Wolfs_Video_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Social Wolfs. Colours and type follow <a href="https://socialwolfs.com/" rel="noopener nofollow">Social Wolfs’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
