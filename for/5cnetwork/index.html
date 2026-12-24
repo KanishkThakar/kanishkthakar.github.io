@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HL7 orders checked field by field, 5 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The hospital wrote “MRI”. The worklist expects “MR”. The fix, and a working demo for the Forward Deployed Engineer for AI Enterprise Solutions role at 5C Network. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171717">
+<meta property="og:title" content="The hospital wrote “MRI”. The worklist expects “MR”.">
+<meta property="og:description" content="The hospital wrote “MRI”. The worklist expects “MR”. The fix, and a working demo for the Forward Deployed Engineer for AI Enterprise Solutions role at 5C Network. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#171717;--surface:#262626;--text:#ffffff;--muted:#c3c9d4;--line:#3a3f49;--primary:#1b63ad;--onPrimary:#ffffff;--accent:#7db9f0;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/5cnetwork/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/5cnetwork/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HL7 orders checked field by field, 5 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The hospital wrote “MRI”. The worklist expects “MR”. The fix, and a working demo for the Forward Deployed Engineer for AI Enterprise Solutions role at 5C Network. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with 5C Network. <a href="https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → 5C Network</span><span>Forward Deployed Engineer for AI Enterprise Solutions · On-site, Bengaluru, with travel</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Own each integration from first call to go-live.”<cite>— <a href="https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions" rel="noopener nofollow" target="_blank">From your Forward Deployed Engineer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>The hospital wrote “MRI”. The worklist expects “MR”.</h1>
+<p class="lede">A new hospital&#x27;s first orders rarely fit perfectly. This demo reads an HL7 order, builds the worklist row, or names every field that needs fixing and writes the reply for the hospital&#x27;s system.</p>
+<div class="btns"><a class="btn" href="#demo">Send an order</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">14 Dec 2026 · The role</div><div>Forward Deployed Engineer, 2–4 years: connect the RIS-PACS to HIS, LIMS, pharmacy and billing with HL7, FHIR, DICOM and REST, then train and support the teams.</div><a href="https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions" rel="noopener nofollow" target="_blank">https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions</a></li><li><div class="meta">24 Dec 2026 · Why this problem</div><div>The post asks for someone who reads another team&#x27;s system and works with their engineers to fix what breaks. Naming the exact field makes that call shorter.</div><a href="https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions" rel="noopener nofollow" target="_blank">https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">One order in, one clear answer out.</h2><p>The hospitals, patients and orders are made up. I haven&#x27;t seen your interface specification.</p><div class="tablewrap"><table><thead><tr><th scope="col">Field</th><th scope="col">What came</th><th scope="col">What the reply says</th></tr></thead><tbody><tr><td>PID-7</td><td>12/04/1985</td><td>birth date must be YYYYMMDD</td></tr><tr><td>PID-8</td><td>Male</td><td>sex must be F, M, O or U</td></tr><tr><td>OBR-3</td><td>empty</td><td>no accession number, here or in ORC-3</td></tr><tr><td>OBR-24</td><td>MRI</td><td>must be a listed modality, such as MR</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1100px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why it doesn&#x27;t quietly fix “MRI”.</h2><p>Turning “MRI” into “MR” looks harmless, but the hospital would never learn that its mapping is wrong, and the next odd code could be a guess. So the message is rejected with the field name, and the mapping gets agreed once, before go-live.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">hl7_order.py: every problem names its field.</h2><p>One test empties ten fields, one at a time, and checks that exactly that field is reported. Another checks 60,000 dates against Python&#x27;s calendar.</p><p>Limits: this covers one message type, ORM^O01, and four segments. It has no network connection, no FHIR and no DICOM. Hospitals also put the accession number in different places, so a real connector needs a setting for each site. The version on this page matches Python on 8,000 changed messages.</p>
+<pre><code>&quot;&quot;&quot;An HL7 v2 order from a hospital system: one worklist row, or the exact field that is wrong, plus the reply.
+
+Reads MSH, PID, ORC and OBR. Every problem names its field, such as PID-7, so the hospital&#x27;s IT team can fix it.
+Nothing is repaired silently: &quot;MRI&quot; is reported, not turned into &quot;MR&quot;.
+&quot;&quot;&quot;
+import json
+import re
+
+MODALITY = [&quot;CR&quot;, &quot;CT&quot;, &quot;DX&quot;, &quot;MG&quot;, &quot;MR&quot;, &quot;NM&quot;, &quot;PT&quot;, &quot;RF&quot;, &quot;US&quot;, &quot;XA&quot;]
+MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+DO = {&quot;NW&quot;: &quot;add&quot;, &quot;XO&quot;: &quot;change&quot;, &quot;CA&quot;: &quot;cancel&quot;}
+
+
+def real(d):
+    if not re.match(r&quot;^[0-9]{8}&quot;, d):
+        return False
+    y, m, n = int(d[:4]), int(d[4:6]), int(d[6:8])
+    leap = 1 if m == 2 and y % 4 == 0 and (y % 100 != 0 or y % 400 == 0) else 0
+    return y &gt;= 1900 and 1 &lt;= m &lt;= 12 and 1 &lt;= n &lt;= MONTH[m - 1] + leap
+
+
+def plain(v):
+    &quot;&quot;&quot;Undo HL7 escapes: \\F\\ | \\S\\ ^ \\T\\ &amp; \\R\\ ~ \\E\\ backslash.&quot;&quot;&quot;
+    return re.sub(r&quot;\\([FSTRE])\\&quot;, lambda m: {&quot;F&quot;: &quot;|&quot;, &quot;S&quot;: &quot;^&quot;, &quot;T&quot;: &quot;&amp;&quot;, &quot;R&quot;: &quot;~&quot;, &quot;E&quot;: &quot;\\&quot;}[m[1]], v)
+
+
+def read(text):
+    seg = {}
+    for line in re.split(r&quot;[\r\n]+&quot;, text):
+        f = line.split(&quot;|&quot;)
+        if f[0] and f[0] not in seg:
+            seg[f[0]] = [f[0], &quot;|&quot;] + f[1:] if f[0] == &quot;MSH&quot; else f      # MSH-1 is the separator itself
+    return seg
+
+
+def order(text):
+    seg, bad = read(text), []
+    get = lambda s, n: seg[s][n].strip(&quot; &quot;) if s in seg and n &lt; len(seg[s]) else &quot;&quot;
+
+    def need(ok, where, what):
+        if not ok:
+            bad.append({&quot;where&quot;: where, &quot;what&quot;: what})
+
+    for s in (&quot;MSH&quot;, &quot;PID&quot;, &quot;ORC&quot;, &quot;OBR&quot;):
+        need(s in seg, s, &quot;segment is missing&quot;)
+    if not bad:
+        sent, dob, sex, act, mod = get(&quot;MSH&quot;, 7), get(&quot;PID&quot;, 7), get(&quot;PID&quot;, 8), get(&quot;ORC&quot;, 1), get(&quot;OBR&quot;, 24)
+        need(get(&quot;MSH&quot;, 9) == &quot;ORM^O01&quot;, &quot;MSH-9&quot;, &quot;expected an order, ORM^O01&quot;)
+        need(get(&quot;MSH&quot;, 10), &quot;MSH-10&quot;, &quot;message ID is empty&quot;)
+        need(get(&quot;PID&quot;, 3), &quot;PID-3&quot;, &quot;patient ID is empty&quot;)
+        need(get(&quot;PID&quot;, 5).split(&quot;^&quot;)[0], &quot;PID-5&quot;, &quot;family name is empty&quot;)
+        need(real(dob), &quot;PID-7&quot;, &quot;birth date must be YYYYMMDD&quot; + (&quot;, got &quot; + dob if dob else &quot;&quot;))
+        need(not (real(dob) and real(sent) and dob[:8] &gt; sent[:8]), &quot;PID-7&quot;, &quot;birth date is after the message date&quot;)
+        need(sex in (&quot;F&quot;, &quot;M&quot;, &quot;O&quot;, &quot;U&quot;), &quot;PID-8&quot;, &quot;sex must be F, M, O or U&quot; + (&quot;, got &quot; + sex if sex else &quot;&quot;))
+        need(act in DO, &quot;ORC-1&quot;, &quot;order control must be NW, XO or CA&quot; + (&quot;, got &quot; + act if act else &quot;&quot;))
+        need(get(&quot;ORC&quot;, 2), &quot;ORC-2&quot;, &quot;hospital order number is empty&quot;)
+        need(not (get(&quot;ORC&quot;, 2) and get(&quot;OBR&quot;, 2)) or get(&quot;ORC&quot;, 2) == get(&quot;OBR&quot;, 2), &quot;OBR-2&quot;, &quot;order number differs from ORC-2&quot;)
+        need(get(&quot;OBR&quot;, 3) or get(&quot;ORC&quot;, 3), &quot;OBR-3&quot;, &quot;accession number is empty here and in ORC-3&quot;)
+        need(get(&quot;OBR&quot;, 4).split(&quot;^&quot;)[0], &quot;OBR-4&quot;, &quot;study code is empty&quot;)
+        need(mod in MODALITY, &quot;OBR-24&quot;, &quot;modality must be one of &quot; + &quot; &quot;.join(MODALITY) + (&quot;, got &quot; + mod if mod else &quot;&quot;))
+    row = None
+    if not bad:
+        name, study = get(&quot;PID&quot;, 5).split(&quot;^&quot;), get(&quot;OBR&quot;, 4).split(&quot;^&quot;)
+        row = {&quot;do&quot;: DO[act], &quot;accession&quot;: plain(get(&quot;OBR&quot;, 3) or get(&quot;ORC&quot;, 3)), &quot;patient&quot;: plain(get(&quot;PID&quot;, 3)),
+               &quot;name&quot;: plain(&quot; &quot;.join(x for x in (name[1] if len(name) &gt; 1 else &quot;&quot;, name[0]) if x)),
+               &quot;born&quot;: dob[:4] + &quot;-&quot; + dob[4:6] + &quot;-&quot; + dob[6:8], &quot;sex&quot;: sex, &quot;modality&quot;: mod,
+               &quot;study&quot;: plain(study[1] if len(study) &gt; 1 and study[1] else study[0])}
+    mid = get(&quot;MSH&quot;, 10)
+    ack = &quot;|&quot;.join([&quot;MSH&quot;, &quot;^~\\&amp;&quot;, get(&quot;MSH&quot;, 5), get(&quot;MSH&quot;, 6), get(&quot;MSH&quot;, 3), get(&quot;MSH&quot;, 4), get(&quot;MSH&quot;, 7), &quot;&quot;, &quot;ACK^O01&quot;, &quot;A&quot; + mid, get(&quot;MSH&quot;, 11) or &quot;P&quot;, get(&quot;MSH&quot;, 12) or &quot;2.3&quot;])
+    msa = &quot;MSA|&quot; + (&quot;AE&quot; if bad else &quot;AA&quot;) + &quot;|&quot; + mid + (&quot;|&quot; + bad[0][&quot;where&quot;] + &quot;: &quot; + bad[0][&quot;what&quot;] if bad else &quot;&quot;)
+    return {&quot;row&quot;: row, &quot;bad&quot;: bad, &quot;ack&quot;: ack + &quot;\r&quot; + msa}
+
+
+if __name__ == &quot;__main__&quot;:
+    for k, m in json.load(open(&quot;orders.json&quot;)).items():
+        r = order(m)
+        print(k, &quot;-&gt;&quot;, r[&quot;row&quot;] or &quot;; &quot;.join(b[&quot;where&quot;] + &quot; &quot; + b[&quot;what&quot;] for b in r[&quot;bad&quot;]))
+        print(&quot;   &quot;, r[&quot;ack&quot;].split(&quot;\r&quot;)[1])
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">5 passing (python3 -m unittest test_hl7_order), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_hl7_order</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Break a field yourself.</h2><p>Edit the message and watch the reply change. Nothing leaves your browser, but please use made-up patients.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:190px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6d7a94;border-radius:10px;background:#fff;color:#10151f;margin:4px 0 10px;white-space:pre;overflow:auto}#rb button{font:600 15px var(--body);background:#1b63ad;color:#fff;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:8px 0;overflow-wrap:anywhere}#rb code{overflow-wrap:anywhere}</style><div id="rbb"></div><label>HL7 order, one segment on each line<textarea id="rbt" spellcheck="false" wrap="off"></textarea></label><div aria-live="polite"><p><strong id="rbs"></strong></p><ul id="rbl"></ul><p>Reply to the hospital: <code id="rba"></code></p></div></div>
+<script>(function(){var MODALITY='CR CT DX MG MR NM PT RF US XA'.split(' '),MONTH=[31,28,31,30,31,30,31,31,30,31,30,31],DO={NW:'add',XO:'change',CA:'cancel'};
+function real(d){if(!/^[0-9]{8}/.test(d))return false;var y=+d.slice(0,4),m=+d.slice(4,6),n=+d.slice(6,8);return y>=1900&&m>=1&&m<=12&&n>=1&&n<=MONTH[m-1]+(m===2&&y%4===0&&(y%100!==0||y%400===0)?1:0)}
+function plain(v){return v.replace(/\\([FSTRE])\\/g,function(_,c){return{F:'|',S:'^',T:'&',R:'~',E:'\\'}[c]})}
+function order(text){var seg=Object.create(null),bad=[];text.split(/[\r\n]+/).forEach(function(l){var f=l.split('|');if(f[0]&&!(f[0]in seg))seg[f[0]]=f[0]==='MSH'?['MSH','|'].concat(f.slice(1)):f});
+var get=function(s,n){return s in seg&&n<seg[s].length?seg[s][n].replace(/^ +| +$/g,''):''},need=function(ok,w,t){if(!ok)bad.push({where:w,what:t})},got=function(v){return v?', got '+v:''};
+['MSH','PID','ORC','OBR'].forEach(function(s){need(s in seg,s,'segment is missing')});var sent=get('MSH',7),dob=get('PID',7),sex=get('PID',8),act=get('ORC',1),mod=get('OBR',24);
+if(!bad.length){need(get('MSH',9)==='ORM^O01','MSH-9','expected an order, ORM^O01');need(get('MSH',10),'MSH-10','message ID is empty');need(get('PID',3),'PID-3','patient ID is empty');need(get('PID',5).split('^')[0],'PID-5','family name is empty');need(real(dob),'PID-7','birth date must be YYYYMMDD'+got(dob));need(!(real(dob)&&real(sent)&&dob.slice(0,8)>sent.slice(0,8)),'PID-7','birth date is after the message date');need(['F','M','O','U'].indexOf(sex)>=0,'PID-8','sex must be F, M, O or U'+got(sex));need(Object.prototype.hasOwnProperty.call(DO,act),'ORC-1','order control must be NW, XO or CA'+got(act));need(get('ORC',2),'ORC-2','hospital order number is empty');need(!(get('ORC',2)&&get('OBR',2))||get('ORC',2)===get('OBR',2),'OBR-2','order number differs from ORC-2');need(get('OBR',3)||get('ORC',3),'OBR-3','accession number is empty here and in ORC-3');need(get('OBR',4).split('^')[0],'OBR-4','study code is empty');need(MODALITY.indexOf(mod)>=0,'OBR-24','modality must be one of '+MODALITY.join(' ')+got(mod))}
+var row=null;if(!bad.length){var nm=get('PID',5).split('^'),st=get('OBR',4).split('^');row={do:DO[act],accession:plain(get('OBR',3)||get('ORC',3)),patient:plain(get('PID',3)),name:plain([nm[1]||'',nm[0]].filter(Boolean).join(' ')),born:dob.slice(0,4)+'-'+dob.slice(4,6)+'-'+dob.slice(6,8),sex:sex,modality:mod,study:plain(st[1]||st[0])}}
+var id=get('MSH',10),ack=['MSH','^~\\&',get('MSH',5),get('MSH',6),get('MSH',3),get('MSH',4),get('MSH',7),'','ACK^O01','A'+id,get('MSH',11)||'P',get('MSH',12)||'2.3'].join('|');
+return{row:row,bad:bad,ack:ack+'\r'+'MSA|'+(bad.length?'AE':'AA')+'|'+id+(bad.length?'|'+bad[0].where+': '+bad[0].what:'')}}
+var S={"Clean CT order": "MSH|^~\\&|HIS|LAKESIDE|RIS|DEMO|20261224101500||ORM^O01|M001|P|2.3\nPID|1||P10023||NAIR^MEERA||19850412|F\nORC|NW|ORD5501|ACC90017\nOBR|1|ORD5501|ACC90017|CTHEAD^CT HEAD PLAIN||||||||||||||||||||CT", "Four things wrong": "MSH|^~\\&|HIS|HILLVIEW|RIS|DEMO|20261224102000||ORM^O01|M002|P|2.3\nPID|1||P10024||KHAN^IMRAN||12/04/1985|Male\nORC|NW|ORD5502|\nOBR|1|ORD5502||MRKNEE^MRI KNEE LEFT||||||||||||||||||||MRI", "Cancelled order": "MSH|^~\\&|HIS|LAKESIDE|RIS|DEMO|20261224103000||ORM^O01|M003|P|2.3\nPID|1||P10023||NAIR^MEERA||19850412|F\nORC|CA|ORD5501|ACC90017\nOBR|1|ORD5501|ACC90017|CTHEAD^CT HEAD PLAIN||||||||||||||||||||CT"},K=Object.keys(S);
+var q=function(i){return document.getElementById(i)};function run(){var r=order(q('rbt').value);q('rbl').textContent='';function li(a,b){var l=document.createElement('li'),s=document.createElement('strong');s.textContent=a+': ';l.append(s,b);q('rbl').append(l)}if(r.row){q('rbs').textContent='Accepted';Object.keys(r.row).forEach(function(k){li(k==='do'?'action':k,r.row[k])})}else{q('rbs').textContent='Rejected, '+r.bad.length+(r.bad.length===1?' problem':' problems');r.bad.forEach(function(b){li(b.where,b.what)})}q('rba').textContent=r.ack.split('\r')[1]}K.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){q('rbt').value=S[k];run()};q('rbb').append(b)});q('rbt').value=S[K[1]];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer for AI Enterprise Solutions · On-site, Bengaluru, with travel</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>An integration I built</h3><p>At Taiuo Tech I connected local vision models to Next.js and React Native apps through FastAPI, with checks on photo quality and on the model&#x27;s answers.</p></div><div class="card"><h3>I work with AI coding tools daily</h3><p>Claude Code, Cursor and GitHub Copilot. I write tests for what they produce.</p></div><div class="card"><h3>People and operations</h3><p>I was Head of Operations at Go Shoonya for almost three years, and today I run finance and operations at Soul Yatri, which I co-founded.</p></div><div class="card"><h3>What you should know</h3><p>I haven&#x27;t worked with a live HIS, HL7 or DICOM yet. I have an engineering diploma from 2025, and my B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which hospital system is next?</h2><p>I can move to Bengaluru, travel to hospitals and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer for AI Enterprise Solutions%20at%205C Network">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_5C_Network_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with 5C Network. Colours and type follow <a href="https://www.5cnetwork.com/jobs/forward-deployed-engineer-ai-enterprise-solutions" rel="noopener nofollow">5C Network’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
