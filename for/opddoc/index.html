@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>spoken vitals in Hindi and English, 4 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Wajan saath kilo.” Is that 7 or 60? The fix, and a working demo for the Forward Deployed AI Engineer role at OpdDoc. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“Wajan saath kilo.” Is that 7 or 60?">
+<meta property="og:description" content="“Wajan saath kilo.” Is that 7 or 60? The fix, and a working demo for the Forward Deployed AI Engineer role at OpdDoc. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f7;--text:#1d1d1f;--muted:#5f5f66;--line:#e2e2e7;--primary:#6424d6;--onPrimary:#ffffff;--accent:#6424d6;--radius:24px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/opddoc/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/opddoc/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="spoken vitals in Hindi and English, 4 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Wajan saath kilo.” Is that 7 or 60? The fix, and a working demo for the Forward Deployed AI Engineer role at OpdDoc. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with OpdDoc. <a href="https://www.opddoc.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → OpdDoc</span><span>Forward Deployed AI Engineer · Coimbatore, with travel to hospitals</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build and tune the voice and AI workflows for each hospital&#x27;s languages and desks”<cite>— <a href="https://www.opddoc.com/careers" rel="noopener nofollow" target="_blank">From your Forward Deployed AI Engineer post, seen 24 Dec 2026</a></cite></blockquote>
+<h1>“Wajan saath kilo.” Is that 7 or 60?</h1>
+<p class="lede">In Hindi, saat is 7 and saath is 60, and they sound almost the same. This demo turns spoken vitals into a record, and asks when a number could be two numbers.</p>
+<div class="btns"><a class="btn" href="#demo">Say a reading</a><a class="btn alt" href="#found">See the evidence</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · The role</div><div>Forward Deployed AI Engineer, 1+ year: deploy OpdDoc on site, connect hospital systems, tune voice workflows and bring back what you learn.</div><a href="https://www.opddoc.com/careers" rel="noopener nofollow" target="_blank">https://www.opddoc.com/careers</a></li><li><div class="meta">24 Dec 2026 · The product</div><div>Voice is part of the suite, in Indian languages and English, and the doctor reviews and signs. A check like this one belongs before that review.</div><a href="https://www.opddoc.com/" rel="noopener nofollow" target="_blank">https://www.opddoc.com/</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Saved, or asked again.</h2><p>The readings are made up, and I haven&#x27;t seen how your voice products handle numbers.</p><div class="tablewrap"><table><thead><tr><th scope="col">The nurse says</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>BP ek sau chalis by nabbe</td><td>saved: 140/90</td></tr><tr><td>Pulse saath</td><td>saved: 60, because 7 isn&#x27;t possible</td></tr><tr><td>Wajan saath kilo</td><td>asks: 7 kg or 60 kg?</td></tr><tr><td>Pulse not eighty</td><td>asks again, and never saves 80</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:1050px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.opddoc.com/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why it asks about weight.</h2><p>For a pulse, only 60 makes sense, so it doesn&#x27;t bother the nurse. For a weight, both a 7 kg baby and a 60 kg adult are possible, and the dose can depend on it. That one question is worth the extra second.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">spoken_vitals.py: a word it doesn&#x27;t know is never skipped.</h2><p>The tests cover every number from 1 to 999 in English and in Hindi, and eleven doubtful sentences that must end in a question.</p><p>Limits: it starts from text, so a speech recogniser has to come first, and Hindi must arrive in Latin letters. It doesn&#x27;t know Tamil or Tanglish yet. The possible ranges are simple guesses of mine, and a clinician would have to set them. It must not be used for patients. The version on this page matches Python on 8,000 random sentences.</p>
+<pre><code>&quot;&quot;&quot;Spoken vitals to a record, in English, Hindi or both. When a number could be two numbers, it asks.
+
+In Hindi &quot;saat&quot; is 7 and &quot;saath&quot; is 60, and a speech recogniser mixes them up. Both are tried:
+if only one is possible for that vital it is used, and if both are possible the nurse gets a question.
+An unknown word is never skipped, so &quot;pulse not eighty&quot; is asked again and not saved as 80.
+Values are kept in tenths. Words are in Latin letters.
+&quot;&quot;&quot;
+import re
+
+HINDI = (&quot;shunya ek do teen char paanch chhe saat aath nau das gyarah barah terah chaudah pandrah solah satrah atharah unnis bees ikkis bais teis chaubis &quot;
+         &quot;pachchis chhabbis sattais atthais untis tees ikattis battis tentis chauntis paintis chhattis saintis adtis untalis chalis iktalis bayalis tentalis chavalis &quot;
+         &quot;paintalis chhiyalis saintalis adtalis unchas pachas ikyavan bavan tirpan chauvan pachpan chhappan sattavan atthavan unsath saath iksath basath tirsath chaunsath &quot;
+         &quot;painsath chhiyasath sadsath adsath unhattar sattar ikhattar bahattar tihattar chauhattar pachhattar chhihattar satattar athhattar unasi assi ikyasi bayasi tirasi chaurasi &quot;
+         &quot;pachasi chhiyasi satasi atthasi navasi nabbe ikyanve banve tiranve chauranve pachanve chhiyanve sattanve atthanve ninyanve&quot;).split()
+UNITS = &quot;zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen&quot;.split()
+TENS = &quot;twenty thirty forty fifty sixty seventy eighty ninety&quot;.split()
+WORD = {w: n for n, w in enumerate(HINDI)}
+WORD.update({w: n for n, w in enumerate(UNITS)})
+WORD.update({w: 20 + 10 * n for n, w in enumerate(TENS)})
+WORD.update({&quot;chaar&quot;: 4, &quot;panch&quot;: 5, &quot;chhah&quot;: 6, &quot;chalees&quot;: 40, &quot;pachaas&quot;: 50, &quot;bis&quot;: 20, &quot;tis&quot;: 30})
+FILL = &quot;is hai ka ki the of at kilo kg kilogram kilograms percent degree degrees fahrenheit celsius per minute mmhg&quot;.split()
+NAMES = [(&quot;bp&quot;, r&quot;\b(?:blood pressure|bp)\b&quot;), (&quot;pulse&quot;, r&quot;\b(?:heart rate|pulse|nabz)\b&quot;), (&quot;temp&quot;, r&quot;\b(?:temperature|temp|bukhar)\b&quot;),
+         (&quot;spo2&quot;, r&quot;\b(?:oxygen saturation|oxygen|saturation|spo2)\b&quot;), (&quot;weight&quot;, r&quot;\b(?:weight|wajan|vajan)\b&quot;)]
+
+
+def whole(ws):
+    &quot;&quot;&quot;Words of one whole number, or None. &quot;one forty&quot;, &quot;one hundred forty&quot; and &quot;ek sau chalis&quot; are all 140.&quot;&quot;&quot;
+    n = None
+    for w in ws:
+        if w in (&quot;hundred&quot;, &quot;sau&quot;):
+            if n is not None and not 1 &lt;= n &lt;= 9:
+                return None
+            n = (n or 1) * 100
+        elif w not in WORD:
+            return None
+        else:
+            v = WORD[w]
+            if n is None:
+                n = v
+            elif n and n % 100 == 0 and v:
+                n += v
+            elif n % 10 == 0 and n % 100 &gt;= 20 and 0 &lt; v &lt; 10:
+                n += v
+            elif 1 &lt;= n &lt;= 9 and v &gt;= 10:
+                n = n * 100 + v
+            else:
+                return None
+    return n
+
+
+def tenths(ws):
+    ws = [w for w in ws if w != &quot;and&quot;]
+    if len(ws) == 1 and re.match(r&quot;^[0-9]{1,3}(\.[0-9])?$&quot;, ws[0]):
+        a, _, b = ws[0].partition(&quot;.&quot;)
+        return int(a) * 10 + int(b or 0)
+    if &quot;point&quot; in ws:
+        i = ws.index(&quot;point&quot;)
+        a, b = whole(ws[:i]), whole(ws[i + 1:])
+        return a * 10 + b if a is not None and b is not None and b &lt; 10 else None
+    a = whole(ws) if ws else None
+    return a * 10 if a is not None else None
+
+
+def options(ws):
+    &quot;&quot;&quot;Every number these words could be, with saat and saath tried both ways.&quot;&quot;&quot;
+    out = [[]]
+    for w in ws:
+        out = [o + [x] for o in out for x in ((&quot;saat&quot;, &quot;saath&quot;) if w in (&quot;saat&quot;, &quot;saath&quot;) else (w,))]
+    return sorted({v for v in map(tenths, out) if v is not None})
+
+
+def show(t):
+    return str(t // 10) + (&quot;.&quot; + str(t % 10) if t % 10 else &quot;&quot;)
+
+
+FITS = {&quot;pulse&quot;: lambda t: 300 &lt;= t &lt;= 2200 and t % 10 == 0, &quot;spo2&quot;: lambda t: 500 &lt;= t &lt;= 1000 and t % 10 == 0,
+        &quot;weight&quot;: lambda t: 20 &lt;= t &lt;= 2500, &quot;temp&quot;: lambda t: 930 &lt;= t &lt;= 1080 or 340 &lt;= t &lt;= 420}
+
+
+def vitals(said):
+    s = re.sub(r&quot;[,;?!]|\.(?![0-9])&quot;, &quot; &quot;, said.lower())
+    marks = sorted((m.start(), m.end(), k) for k, p in NAMES for m in re.finditer(p, s))
+    out = []
+    for i, (_, end, k) in enumerate(marks):
+        part = s[end:marks[i + 1][0] if i + 1 &lt; len(marks) else len(s)]
+        words = [w for w in part.split() if w not in FILL]
+        if k == &quot;bp&quot;:
+            cut = [j for j, w in enumerate(words) if w in (&quot;by&quot;, &quot;over&quot;)]
+            if len(cut) != 1:
+                out.append({&quot;what&quot;: k, &quot;value&quot;: None, &quot;ask&quot;: &quot;Blood pressure needs two numbers, such as 120 by 80.&quot;})
+                continue
+            heard = [(a, b) for a in options(words[:cut[0]]) for b in options(words[cut[0] + 1:])]
+            good = [f&quot;{a // 10}/{b // 10}&quot; for a, b in heard if a % 10 == b % 10 == 0 and 600 &lt;= a &lt;= 2600 and 300 &lt;= b &lt;= 1600 and a &gt; b]
+        else:
+            heard = options([w for w in words if w not in (&quot;by&quot;, &quot;over&quot;)])
+            unit = {&quot;pulse&quot;: &quot;&quot;, &quot;spo2&quot;: &quot;%&quot;, &quot;weight&quot;: &quot; kg&quot;}
+            good = [show(t) + (unit[k] if k != &quot;temp&quot; else &quot; F&quot; if t &gt;= 930 else &quot; C&quot;) for t in heard if FITS[k](t)]
+        if [o for o in out if o[&quot;what&quot;] == k]:
+            out.append({&quot;what&quot;: k, &quot;value&quot;: None, &quot;ask&quot;: &quot;This was said twice. Which one is right?&quot;})
+        elif len(good) == 1:
+            out.append({&quot;what&quot;: k, &quot;value&quot;: good[0], &quot;ask&quot;: None})
+        elif good:
+            out.append({&quot;what&quot;: k, &quot;value&quot;: None, &quot;ask&quot;: &quot;Did you say &quot; + &quot; or &quot;.join(good) + &quot;?&quot;})
+        else:
+            out.append({&quot;what&quot;: k, &quot;value&quot;: None, &quot;ask&quot;: &quot;That number isn&#x27;t possible here. Please say it again.&quot; if heard else &quot;I didn&#x27;t catch the number. Please say it again.&quot;})
+    return out
+
+
+if __name__ == &quot;__main__&quot;:
+    for line in open(&quot;said.txt&quot;, encoding=&quot;utf-8&quot;):
+        print(line.strip(), &quot;-&gt;&quot;, &quot;; &quot;.join(v[&quot;what&quot;] + &quot; &quot; + (v[&quot;value&quot;] or &quot;ASK: &quot; + v[&quot;ask&quot;]) for v in vitals(line)))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">4 passing (python3 -m unittest test_spoken_vitals), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_spoken_vitals</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Try to confuse it.</h2><p>Type what a nurse might say, in English or Hindi. Nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea,#rb input{width:100%;box-sizing:border-box;font:15px/1.6 var(--mono);padding:12px;border:1px solid #77727f;border-radius:12px;background:#fff;color:#1d1d1f;margin:4px 0 12px}#rb textarea{min-height:210px;font-size:14px;white-space:pre;overflow:auto}#rb label{display:block}#rb button{font:600 15px var(--body);background:#6424d6;color:#fff;border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;margin:0 6px 8px 0}#rb li{margin:9px 0;overflow-wrap:anywhere}</style><label>What the nurse says<input id="rbt"></label><div id="rbb"></div><div aria-live="polite"><ul id="rbl"></ul></div></div>
+<script>(function(){var HINDI='shunya ek do teen char paanch chhe saat aath nau das gyarah barah terah chaudah pandrah solah satrah atharah unnis bees ikkis bais teis chaubis pachchis chhabbis sattais atthais untis tees ikattis battis tentis chauntis paintis chhattis saintis adtis untalis chalis iktalis bayalis tentalis chavalis paintalis chhiyalis saintalis adtalis unchas pachas ikyavan bavan tirpan chauvan pachpan chhappan sattavan atthavan unsath saath iksath basath tirsath chaunsath painsath chhiyasath sadsath adsath unhattar sattar ikhattar bahattar tihattar chauhattar pachhattar chhihattar satattar athhattar unasi assi ikyasi bayasi tirasi chaurasi pachasi chhiyasi satasi atthasi navasi nabbe ikyanve banve tiranve chauranve pachanve chhiyanve sattanve atthanve ninyanve'.split(' '),WORD=Object.create(null);
+HINDI.forEach(function(w,n){WORD[w]=n});'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').forEach(function(w,n){WORD[w]=n});'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach(function(w,n){WORD[w]=20+10*n});
+[['chaar',4],['panch',5],['chhah',6],['chalees',40],['pachaas',50],['bis',20],['tis',30]].forEach(function(x){WORD[x[0]]=x[1]});
+var FILL='is hai ka ki the of at kilo kg kilogram kilograms percent degree degrees fahrenheit celsius per minute mmhg'.split(' '),NAMES=[['bp','\\b(?:blood pressure|bp)\\b'],['pulse','\\b(?:heart rate|pulse|nabz)\\b'],['temp','\\b(?:temperature|temp|bukhar)\\b'],['spo2','\\b(?:oxygen saturation|oxygen|saturation|spo2)\\b'],['weight','\\b(?:weight|wajan|vajan)\\b']];
+function whole(ws){var n=null;for(var i=0;i<ws.length;i++){var w=ws[i];if(w==='hundred'||w==='sau'){if(n!==null&&!(n>=1&&n<=9))return null;n=(n||1)*100}else if(!(w in WORD))return null;else{var v=WORD[w];if(n===null)n=v;else if(n&&n%100===0&&v)n+=v;else if(n%10===0&&n%100>=20&&v>0&&v<10)n+=v;else if(n>=1&&n<=9&&v>=10)n=n*100+v;else return null}}return n}
+function tenths(ws){ws=ws.filter(function(w){return w!=='and'});if(ws.length===1&&/^[0-9]{1,3}(\.[0-9])?$/.test(ws[0])){var p=ws[0].split('.');return +p[0]*10+ +(p[1]||0)}var i=ws.indexOf('point');if(i>=0){var a=whole(ws.slice(0,i)),b=whole(ws.slice(i+1));return a!==null&&b!==null&&b<10?a*10+b:null}var c=ws.length?whole(ws):null;return c!==null?c*10:null}
+function options(ws){var out=[[]];ws.forEach(function(w){var n=[];out.forEach(function(o){(w==='saat'||w==='saath'?['saat','saath']:[w]).forEach(function(x){n.push(o.concat([x]))})});out=n});var s=[];out.map(tenths).forEach(function(v){if(v!==null&&s.indexOf(v)<0)s.push(v)});return s.sort(function(a,b){return a-b})}
+function show(t){return Math.floor(t/10)+(t%10?'.'+t%10:'')}
+var FITS={pulse:function(t){return t>=300&&t<=2200&&t%10===0},spo2:function(t){return t>=500&&t<=1000&&t%10===0},weight:function(t){return t>=20&&t<=2500},temp:function(t){return t>=930&&t<=1080||t>=340&&t<=420}};
+function vitals(said){var s=said.toLowerCase().replace(/[,;?!]|\.(?![0-9])/g,' '),marks=[],out=[];NAMES.forEach(function(x){var re=new RegExp(x[1],'g'),m;while((m=re.exec(s)))marks.push([m.index,m.index+m[0].length,x[0]])});marks.sort(function(a,b){return a[0]-b[0]});
+marks.forEach(function(mk,i){var k=mk[2],words=s.slice(mk[1],i+1<marks.length?marks[i+1][0]:s.length).split(/[ \t\n\r]+/).filter(function(w){return w&&FILL.indexOf(w)<0}),heard,good,add=function(v,a){out.push({what:k,value:v,ask:a})};
+if(k==='bp'){var cut=[];words.forEach(function(w,j){if(w==='by'||w==='over')cut.push(j)});if(cut.length!==1){add(null,'Blood pressure needs two numbers, such as 120 by 80.');return}heard=[];options(words.slice(0,cut[0])).forEach(function(a){options(words.slice(cut[0]+1)).forEach(function(b){heard.push([a,b])})});good=heard.filter(function(h){var a=h[0],b=h[1];return a%10===0&&b%10===0&&a>=600&&a<=2600&&b>=300&&b<=1600&&a>b}).map(function(h){return h[0]/10+'/'+h[1]/10})}
+else{heard=options(words.filter(function(w){return w!=='by'&&w!=='over'}));good=heard.filter(FITS[k]).map(function(t){return show(t)+(k==='temp'?(t>=930?' F':' C'):{pulse:'',spo2:'%',weight:' kg'}[k])})}
+if(out.some(function(o){return o.what===k}))add(null,'This was said twice. Which one is right?');else if(good.length===1)add(good[0],null);else if(good.length)add(null,'Did you say '+good.join(' or ')+'?');else add(null,heard.length?"That number isn't possible here. Please say it again.":"I didn't catch the number. Please say it again.")});return out}
+var S=["BP ek sau chalis by nabbe, pulse atthasi, oxygen sattanve", "Weight saath kilo, temperature ninety nine point four", "Blood pressure one twenty by eighty, heart rate seventy two", "Pulse saath, BP one ten by saath", "Wajan saat kilo, oxygen ninety six", "Pulse four hundred, temp 38.2"],N={bp:"Blood pressure",pulse:"Pulse",temp:"Temperature",spo2:"Oxygen",weight:"Weight"};
+var q=function(i){return document.getElementById(i)};function run(){q('rbl').textContent='';var v=vitals(q('rbt').value);v.forEach(function(x){var l=document.createElement('li'),b=document.createElement('strong');b.textContent=N[x.what]+': ';l.append(b,x.value||x.ask);q('rbl').append(l)});if(!v.length){var l=document.createElement('li');l.textContent='Name a vital first: BP, pulse, temperature, oxygen or weight.';q('rbl').append(l)}}['wajan saath kilo','pulse not eighty','BP ek sau tees by assi'].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){q('rbt').value=t;run()};q('rbb').append(b)});q('rbt').value=S[0];q('rbt').oninput=run;run()})();</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed AI Engineer · Coimbatore, with travel to hospitals</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Voice AI that runs locally</h3><p>My own projects include an on-device voice assistant in English, Hindi and Gujarati, with language routing, interruption handling and session memory.</p></div><div class="card"><h3>AI inside real apps</h3><p>At Taiuo Tech I work for US clients in Python, FastAPI, Next.js and React Native, connecting local vision models to apps and checking what they return.</p></div><div class="card"><h3>People and operations</h3><p>I was Head of Operations at Go Shoonya for almost three years, and I run finance and operations at Soul Yatri, a wellness startup I co-founded.</p></div><div class="card"><h3>What you should know</h3><p>I haven&#x27;t deployed in a hospital yet, and I don&#x27;t speak Tamil. I have an engineering diploma from 2025, and my B.Tech runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which words do your nurses repeat most?</h2><p>I can move to Coimbatore, travel to hospitals and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed AI Engineer%20at%20OpdDoc">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_OpdDoc_Forward_Deployed_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with OpdDoc. Colours and type follow <a href="https://www.opddoc.com/" rel="noopener nofollow">OpdDoc’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
