@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A falling cloth, 59 real cuts, 6 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="First you hold your breath. The fix, and a working demo for the Video Editor role at House On The Clouds. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="First you hold your breath.">
+<meta property="og:description" content="First you hold your breath. The fix, and a working demo for the Video Editor role at House On The Clouds. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#faf7f2;--text:#24231f;--muted:#5a5a60;--line:#e8e0d4;--primary:#2e3b33;--onPrimary:#ffffff;--accent:#8a5a2b;--radius:8px;--display:'Cormorant Garamond';--body:'Work Sans';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/house-on-the-clouds/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/house-on-the-clouds/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A falling cloth, 59 real cuts, 6 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="First you hold your breath. The fix, and a working demo for the Video Editor role at House On The Clouds. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with House On The Clouds. <a href="https://www.houseontheclouds.in/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → House On The Clouds</span><span>Video Editor · Bengaluru, on-site, full-time</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We do not follow trends and have our own unique non-linear approach of presenting stories”<cite>— <a href="https://www.houseontheclouds.in/work-with-us" rel="noopener nofollow" target="_blank">House On The Clouds, home page, read 24 Dec 2026</a></cite></blockquote>
+<h1>First you hold your breath.</h1>
+<p class="lede">Your Lake Como teaser waits a minute and a half, then lets everything go. This demo is a drawn 14-second scene that keeps the same balance of slow and fast. It is a demo made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Watch the cloth fall</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri. Long-form</td><td>Editor</td></tr><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 24 Dec 2026</p><ul class="evidence"><li><div class="meta">24 Dec 2026 · Your openings page</div><div>&quot;Video Editor ( 3-4 Year Experience )&quot;, full-time in Bangalore.</div><a href="https://www.houseontheclouds.in/work-with-us" rel="noopener nofollow" target="_blank">https://www.houseontheclouds.in/work-with-us</a></li><li><div class="meta">24 Dec 2026 · &quot;Eshieta and Sarthak // HOTC Teaser&quot;</div><div>2 minutes 19 seconds, on your Vimeo page.</div><a href="https://vimeo.com/895524845" rel="noopener nofollow" target="_blank">https://vimeo.com/895524845</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Your teaser cuts about six times faster after 1:29.7.</h2><p>Measured on 24 December 2026 with a cut detector, which counts hard cuts and can miss soft fades. In the first 89.7 seconds it finds 13. From that point to the end, 49 seconds, it finds 46. One stretch, from 0:31 to 0:56, has no hard cut at all.</p><p>That restraint is why the ending lands. It is also the first thing to go when a film is cut down for Reels. A 14-second version could keep it by giving nine seconds to the wait and five to the rush, as this demo does.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the teaser</th><th scope="col">Before 1:29.7</th><th scope="col">From 1:29.7</th></tr></thead><tbody><tr><td>Hard cuts found</td><td>13</td><td>46</td></tr><tr><td>Average shot</td><td>about 6.4 s</td><td>about 1 s</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">slowcloth.js: DROP and shot().</h2><p>DROP puts the turn at the same share of the running time as in your teaser, 65 percent. shot() then gives each short shot exactly the same time on screen. The strip at the bottom of the demo is drawn from the cut times found in your film.</p>
+<pre><code>&#x27;use strict&#x27;;
+// One long look, then a rush of short ones. Same share of slow and fast as the Lake Como teaser.
+const FILM = 138.9, TURN = 89.7, LENGTH = 14;
+const CUTS = [7.1, 9.5, 18.8, 22.3, 27.4, 31.1, 56.0, 59.7, 65.1, 67.8, 72.3, 79.2, 83.5, 89.7, 90.2, 90.8, 91.0, 91.2, 91.3, 91.5, 91.7, 91.9, 92.0, 92.3, 92.8, 93.2, 94.9, 95.4, 96.0, 97.4, 98.1, 98.6, 99.9, 102.4, 103.1, 104.0, 107.9, 108.5, 109.0, 109.5, 110.6, 111.2, 112.1, 112.8, 113.7, 115.4, 117.9, 119.5, 120.8, 123.5, 126.2, 126.7, 127.4, 128.5, 129.4, 130.0, 130.7, 131.4, 132.5];
+const clamp = x =&gt; Math.min(1, Math.max(0, x));
+const smooth = x =&gt; { x = clamp(x); return x * x * (3 - 2 * x); };
+const DROP = LENGTH * TURN / FILM;
+const slowCuts = CUTS.filter(c =&gt; c &lt; TURN).length, fastCuts = CUTS.length - slowCuts;
+// The cloth sinks a little at first, breathes, then falls just before the turn.
+const cloth = t =&gt; 0.12 * smooth(t / (DROP - 1.2)) + 0.012 * Math.sin(t * 1.7) * (1 - smooth((t - DROP + 1.4) / 0.6)) + 0.88 * smooth((t - (DROP - 1.1)) / 1.1);
+const SHOTS = 9, LAST = LENGTH - 1.5, BEAT = (LAST - DROP) / SHOTS;
+const shot = t =&gt; t &lt; DROP ? 0 : t &gt;= LAST ? SHOTS + 1 : 1 + Math.min(SHOTS - 1, Math.floor((t - DROP) / BEAT));
+const into = t =&gt; clamp((t - DROP) / BEAT - (shot(t) - 1));
+// White bars open to the full picture early on, as they do in the teaser.
+const bars = t =&gt; 1 - smooth((t - 2.6) / 1.1);
+module.exports = { FILM, TURN, LENGTH, CUTS, clamp, smooth, DROP, slowCuts, fastCuts, cloth, SHOTS, LAST, BEAT, shot, into, bars };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (node --test slowcloth.test.js), 24 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test slowcloth.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Press Play, and be patient.</h2><p>Press Play or drag the slider.</p><div class="demo"><div><p id="zo" aria-live="polite"></p><p><button type="button" id="zp">Play</button></p><svg id="zs" viewBox="0 0 1080 1920" role="img" aria-label="Two people stand on either side of a wedding cloth by a lake. The cloth falls and a rush of short scenes follows" style="width:100%;max-width:380px;display:block;border-radius:18px;background:#dfe5e2"></svg><p><label>Moment <input id="zm" type="range" min="0" max="1000" value="300" style="width:100%;max-width:380px"></label></p></div>
+<script>
+(function(){
+const FILM = 138.9, TURN = 89.7, LENGTH = 14;
+const CUTS = [7.1, 9.5, 18.8, 22.3, 27.4, 31.1, 56.0, 59.7, 65.1, 67.8, 72.3, 79.2, 83.5, 89.7, 90.2, 90.8, 91.0, 91.2, 91.3, 91.5, 91.7, 91.9, 92.0, 92.3, 92.8, 93.2, 94.9, 95.4, 96.0, 97.4, 98.1, 98.6, 99.9, 102.4, 103.1, 104.0, 107.9, 108.5, 109.0, 109.5, 110.6, 111.2, 112.1, 112.8, 113.7, 115.4, 117.9, 119.5, 120.8, 123.5, 126.2, 126.7, 127.4, 128.5, 129.4, 130.0, 130.7, 131.4, 132.5];
+const clamp = x => Math.min(1, Math.max(0, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const DROP = LENGTH * TURN / FILM;
+const slowCuts = CUTS.filter(c => c < TURN).length, fastCuts = CUTS.length - slowCuts;
+const cloth = t => 0.12 * smooth(t / (DROP - 1.2)) + 0.012 * Math.sin(t * 1.7) * (1 - smooth((t - DROP + 1.4) / 0.6)) + 0.88 * smooth((t - (DROP - 1.1)) / 1.1);
+const SHOTS = 9, LAST = LENGTH - 1.5, BEAT = (LAST - DROP) / SHOTS;
+const shot = t => t < DROP ? 0 : t >= LAST ? SHOTS + 1 : 1 + Math.min(SHOTS - 1, Math.floor((t - DROP) / BEAT));
+const into = t => clamp((t - DROP) / BEAT - (shot(t) - 1));
+const bars = t => 1 - smooth((t - 2.6) / 1.1);
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let t=4.2,on=false,t0=0,raf=0,first=true;const F='font-family="Cormorant Garamond,serif,sans-serif"';const tx=(x,y,s,z,w,f,a,o,e)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" '+F+' font-size="'+z.toFixed(1)+'" font-weight="'+w+'" fill="'+f+'" text-anchor="'+(a||"middle")+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+'>'+s+"</text>";const rr=(x,y,w,h,r,f,o,e)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+r+'" fill="'+f+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+"/>";
+const P=(d,f,e)=>'<path d="'+d+'" fill="'+f+'" '+(e||"")+"/>",C=(x,y,r,f,e)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+Math.max(0,r).toFixed(1)+'" fill="'+f+'" '+(e||"")+"/>",E=(x,y,a,b,f,e)=>'<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+Math.max(0,a).toFixed(1)+'" ry="'+Math.max(0,b).toFixed(1)+'" fill="'+f+'" '+(e||"")+"/>",G=(s,q)=>'<g '+q+">"+s+"</g>";
+
+const lake=(k)=>rr(0,0,1080,1920,0,k?"#f0c9a0":"#dfe5e2")+(k?C(720,520,110,"#fff1d6"):"")+P("M0 860L190 640L360 780L560 560L760 760L930 610L1080 740V1100H0Z",k?"#a08a86":"#9fb0ae")+P("M0 960L240 800L470 930L700 780L1080 940V1140H0Z",k?"#7a6d70":"#7d928d")+rr(0,1060,1080,300,0,k?"#d9a27c":"#a9bfc2")+Array.from({length:12},(_,i)=>rr((i*197+t*14)%1160-80,1085+(i*61)%220,90,5,2,"#fff",.55)).join("");
+const flower=(x,y,r,f)=>[0,1,2,3,4].map(i=>C(x+r*.62*Math.cos(i*1.257),y+r*.62*Math.sin(i*1.257),r*.52,f)).join("")+C(x,y,r*.34,"#f6d98a"),FC=["#fff","#f3d3cf","#f7e6d8","#e9b9b0"];
+const column=(x)=>rr(x-46,420,92,1020,10,"#f4efe6")+rr(x-66,392,132,44,8,"#e6dfd2")+Array.from({length:26},(_,i)=>C(x-60+(i*47)%120,440+i*38,34,i%2?"#4f6b52":"#3f5a45")).join("")+Array.from({length:22},(_,i)=>flower(x-70+(i*59)%140,450+i*44,30,FC[i%4])).join("");
+const wall=()=>rr(0,1340,1080,30,4,"#efe8dc")+Array.from({length:13},(_,i)=>rr(20+i*86,1370,30,120,14,"#e4dccd")).join("")+rr(0,1490,1080,430,0,"#d9d0c1")+[0,1,2,3].map(i=>rr(0,1560+i*96,1080,4,0,"#c6bca9")).join("");
+function him(x,y,k){return G(P("M-120 560Q-130 200 -78 120Q0 70 78 120Q130 200 120 560Z","#f4ecdd")+P("M-78 120L-20 330L-46 560H-120Q-130 200 -78 120Z","#e6dac4")+rr(-10,130,20,400,8,"#d8c7a6")+rr(-28,40,56,80,20,"#b98058")+E(0,0,62,76,"#b98058")+P("M-84 -18Q-90 -110 0 -118Q90 -110 84 -18Q0 -62 -84 -18Z","#f1dfc6")+P("M-80 -34Q0 -96 82 -40","none",'stroke="#d8bd94" stroke-width="12"')+P("M-70 -60Q10 -116 78 -66","none",'stroke="#d8bd94" stroke-width="9"')+P("M60 -60Q120 10 96 150L70 146Q88 20 44 -40Z","#ead5b6")+C(0,-86,13,"#a63a4a"),'transform="translate('+x+" "+y+") scale("+k+')"')}
+function her(x,y,k){return G(P("M-150 560Q-120 330 -70 150Q0 90 70 150Q120 330 150 560Z","#e9c9b6")+Array.from({length:7},(_,i)=>P("M"+(-120+i*40)+" 560Q"+(-80+i*27)+" 380 "+(-50+i*17)+" 200","none",'stroke="#d2a58e" stroke-width="5"')).join("")+rr(-24,46,48,70,18,"#c08a64")+E(0,0,56,72,"#c08a64")+P("M-62 4Q-66 -92 0 -96Q66 -92 62 4Q48 -52 0 -54Q-48 -52 -62 4Z","#2b1d18")+P("M-80 40Q-96 -120 0 -128Q96 -120 80 40Q130 260 150 480L96 470Q84 220 66 -20Q0 -100 -66 -20Q-84 220 -96 470L-150 480Q-130 260 -80 40Z","#fff7ee",'opacity=".88"')+C(0,-58,10,"#c9973f")+E(0,-40,5,14,"#c9973f")+P("M-40 118Q0 170 40 118","none",'stroke="#c9973f" stroke-width="12"')+rr(-4,-22,8,8,4,"#a63a4a"),'transform="translate('+x+" "+y+") scale("+k+')"')}
+function clothD(){const d=cloth(t)*620,y=905+d,w=i=>Math.sin(i*.9+t*1.5)*13,top="M250 "+y+Array.from({length:9},(_,i)=>"L"+(250+(i+1)*64.4)+" "+(y+Math.sin((i+1)/9*Math.PI)*34+w(i)*.4).toFixed(1)).join(""),h=Math.max(30,470*(1-.72*cloth(t)));
+return P(top+"L"+(830)+" "+(y+h).toFixed(1)+Array.from({length:9},(_,i)=>"L"+(830-(i+1)*64.4).toFixed(1)+" "+(y+h+w(i)).toFixed(1)).join("")+"Z","#fbf4e6")+Array.from({length:8},(_,i)=>P("M"+(300+i*68)+" "+(y+34)+"q"+w(i).toFixed(1)+" "+(h*.5)+" 0 "+(h-34),"none",'stroke="#e5d8bf" stroke-width="7"')).join("")+P(top,"none",'stroke="#c9973f" stroke-width="13"')+(d<330?Array.from({length:7},(_,i)=>flower(320+i*74,y+h*.55+w(i)*.5,18,"#dca64b")).join(""):"")}
+function scene(z){const c=cloth(t),k=z?1:1;return lake(0)+wall()+him(320,880,1.08)+her(770,890,1.08)+(c<1?clothD():"")+column(110)+column(970)+Array.from({length:22},(_,i)=>{const f=(t*70+i*131)%1700;return E((i*173+Math.sin(t+i)*40)%1080,f+160,9,5,FC[i%4],'opacity=".8" transform="rotate('+(i*40+t*30).toFixed(0)+" "+((i*173)%1080)+" "+(f+160).toFixed(0)+')"')}).join("")}
+const hand=(x,y,r,f)=>G(rr(-190,-46,230,92,44,f)+rr(10,-44,130,28,14,f)+rr(20,-14,140,28,14,f)+rr(14,16,124,28,14,f)+rr(-20,-86,96,30,15,f),'transform="translate('+x+" "+y+") rotate("+r+')"');
+const SH=[()=>rr(0,0,1080,1920,0,"#8fb8bd")+lake(1)+P("M240 1240H840L770 1390H330Z","#7a4422")+rr(420,1130,260,20,8,"#f4efe6")+rr(440,1150,12,90,3,"#7a4422")+rr(650,1150,12,90,3,"#7a4422")+P("M180 1410Q540 1450 900 1410","none",'stroke="#fff" stroke-width="12" opacity=".7"'),
+()=>rr(0,0,1080,1920,0,"#7d3f2e")+Array.from({length:40},(_,i)=>flower(60+(i%6)*190,120+Math.floor(i/6)*280+(i%2)*90,92,i%3?"#f39a1d":"#f7bb2f")).join(""),
+()=>rr(0,0,1080,1920,0,"#f3e3d2")+hand(330,980,18,"#b98058")+hand(760,960,162,"#c08a64")+[0,1,2,3].map(i=>rr(880-i*32,800+i*8,18,250,9,["#a63a4a","#c9973f"][i%2])).join("")+C(540,960,34,"#c9973f")+C(540,960,20,"#f3e3d2"),
+()=>rr(0,0,1080,1920,0,"#1d2433")+Array.from({length:26},(_,i)=>C((i*211)%1080,140+(i*173)%1050,30+(i*7)%40,["#f7c667","#f39a4d"][i%2],'opacity=".5"')).join("")+[0,1,2].map(i=>P("M"+(210+i*250)+" 1500q80 70 160 0l-20 60h-120Z","#a4562f")+E(290+i*250,1450+Math.sin(t*20+i)*4,22,56,"#ffd777")).join(""),
+()=>rr(0,0,1080,1920,0,"#efe0cf")+rr(330,330,420,900,210,"#6f8a86")+rr(360,360,170,850,30,"#87a39e")+rr(550,360,170,850,30,"#87a39e")+[0,1,2,3,4,5,6,7].map(i=>rr(380,440+i*92,130,12,4,"#5d7672")+rr(570,440+i*92,130,12,4,"#5d7672")).join("")+rr(290,1230,500,70,8,"#8a5a3b")+Array.from({length:13},(_,i)=>flower(310+i*40,1210-(i%3)*34,40,["#d8586a","#f3a7a0"][i%2])).join(""),
+()=>rr(0,0,1080,1920,0,"#f6d7a8")+her(540,820,1.9),
+()=>rr(0,0,1080,1920,0,"#c9d8cd")+him(540,840,1.9),
+()=>rr(0,0,1080,1920,0,"#fbf4e6")+Array.from({length:34},(_,i)=>E((i*191)%1080,(i*269+t*900)%2000-40,34,18,["#e07a8b","#f3b0a6","#d8586a"][i%3],'transform="rotate('+(i*53)+" "+((i*191)%1080)+" "+((i*269+t*900)%2000-40).toFixed(0)+')"')).join(""),
+()=>rr(0,0,1080,1920,0,"#2c2a33")+Array.from({length:6},(_,i)=>P("M540 1250L"+(540+Math.cos(-Math.PI*(i+.5)/6)*760).toFixed(0)+" "+(1250+Math.sin(-Math.PI*(i+.5)/6)*860).toFixed(0),"none",'stroke="#f7c667" stroke-width="7" stroke-dasharray="10 34" stroke-linecap="round"')+flower(540+Math.cos(-Math.PI*(i+.5)/6)*600,1250+Math.sin(-Math.PI*(i+.5)/6)*700,54,"#f7c667")).join("")];
+function strip(){const x=90,w=900,y=1770;return rr(50,1650,980,200,24,"#24231f",.9)+tx(90,1712,t<DROP?"your teaser: 13 cuts in 90 seconds":"then 46 cuts in 49",50,600,"#f4efe6","start")+CUTS.map(c=>rr(x+c/FILM*w,y-24,4,48,2,c<TURN?"#f4efe6":"#f0b45c",c/FILM<=t/LENGTH?1:.35)).join("")+rr(x+t/LENGTH*w-3,y-38,7,76,3,"#e07a5b")}
+function draw(){const i=shot(t),b=bars(t);let s;if(i===0)s=scene();else if(i<=SHOTS)s=G(SH[i-1](),'transform="translate(540 960) scale('+(1.02+.08*into(t)).toFixed(3)+') translate(-540 -960)"');else s=scene(1)+rr(0,0,1080,1920,0,"#000",smooth((t-LAST-.5)/.6))+tx(540,960,"Nine seconds to wait. Five to fly.",60,500,"#fff","middle",smooth((t-LAST-.8)/.4));
+if(b>0)s+=rr(0,0,1080,330*b,0,"#fff")+rr(0,1920-300*b,1080,300*b,0,"#fff");s+=strip();
+g("zs").innerHTML=s;g("zp").textContent=on?"Pause":"Play";g("zo").innerHTML=i===0?esc("One long look. "+Math.max(0,DROP-t).toFixed(1)+" seconds until the cloth is down."):i<=SHOTS?ok("Short shot "+i+" of "+SHOTS+", "+BEAT.toFixed(2)+" seconds each."):ok("And quiet again.");if(on)g("zm").value=t/LENGTH*1000}
+function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=LENGTH){t=LENGTH;on=false}draw();if(on)raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=x=>{stop();on=true;first=false;t=x;t0=performance.now()-x*1000;raf=requestAnimationFrame(step)};
+g("zm").addEventListener("input",()=>{stop();t=+g("zm").value/1000*LENGTH;draw()});g("zp").addEventListener("click",()=>{if(on)stop();else go(first||t>=LENGTH-.05?0:t);draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor · Bengaluru, on-site, full-time</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Longer stories too</h3><p>I edited The Weight of Silence, a 9:45 Soul Yatri short film on mental health.</p></div><div class="card"><h3>The tools</h3><p>I have 2 to 3 years of video editing and 2 years of motion graphics, in Premiere Pro, After Effects, DaVinci Resolve and CapCut. My MacBook Pro handles 4K.</p></div><div class="card"><h3>Short-form that travelled</h3><p>My most-viewed reel edit, on @lucknowiinjapan, has about 293k views.</p></div><div class="card"><h3>Bengaluru works</h3><p>You ask for 3 to 4 years, and I have 2 to 3. I can relocate to Bengaluru and start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">I can cut a vertical teaser that keeps the wait.</h2><p>Full-time, in Bengaluru.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor%20at%20House On The Clouds">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_House_On_The_Clouds_Video_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 24 Dec 2026. Not affiliated with House On The Clouds. Colours and type follow <a href="https://www.houseontheclouds.in/" rel="noopener nofollow">House On The Clouds’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
