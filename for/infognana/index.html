@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Y2K bug in 14 seconds, 5 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="It all began with two missing digits. The fix, and a working demo for the Video Editor role at Infognana. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="It all began with two missing digits.">
+<meta property="og:description" content="It all began with two missing digits. The fix, and a working demo for the Video Editor role at Infognana. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f7fb;--text:#18243a;--muted:#5a5a60;--line:#d9e2ee;--primary:#0f2747;--onPrimary:#ffffff;--accent:#a8480c;--radius:8px;--display:'Manrope';--body:'Manrope';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/infognana/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/infognana/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Y2K bug in 14 seconds, 5 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="It all began with two missing digits. The fix, and a working demo for the Video Editor role at Infognana. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Infognana. <a href="https://infognana.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Infognana</span><span>Video Editor · Tidel Park, Coimbatore, full-time</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“In December 2000, Infognana began its journey as a knowledge and training center to help organizations navigate the Y2K transition”<cite>— <a href="https://infognana.com/careers/" rel="noopener nofollow" target="_blank">Infognana, About Us page, read 25 Dec 2026</a></cite></blockquote>
+<h1>It all began with two missing digits.</h1>
+<p class="lede">Few companies have an opening scene like yours: a bug that turned the year 2000 into 1900. This demo plays that night, fixes it, and runs the 25 years that came after. It is a demo made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Wait for midnight</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section id="work" aria-labelledby="wk-h"><p class="kicker">My work</p><h2 id="wk-h">Three pieces, and my role in each</h2><div class="tablewrap"><table><thead><tr><th scope="col">Work</th><th scope="col">What it is</th><th scope="col">My role</th></tr></thead><tbody><tr><td><a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY" rel="noopener">The Weight of Silence</a></td><td>9:45 short film on mental health for Soul Yatri. Long-form</td><td>Editor</td></tr><tr><td><a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/" rel="noopener">Karwa Chauth reel</a></td><td>Instagram, about 293K views</td><td>Editor</td></tr><tr><td><a href="https://www.yatrimedia.com" rel="noopener">Yatri Media</a></td><td>UGC, ads and motion at the agency where I work</td><td>Part of the team</td></tr></tbody></table></div></section><section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Your careers page</div><div>Video Editor, 2 to 6 years, at Tidel Park in Coimbatore.</div><a href="https://infognana.com/careers/" rel="noopener nofollow" target="_blank">https://infognana.com/careers/</a></li><li><div class="meta">25 Dec 2026 · Your About Us page</div><div>&quot;From Y2K to AI: Celebrating 25 Years of Innovation&quot;.</div><a href="https://infognana.com/about-us/" rel="noopener nofollow" target="_blank">https://infognana.com/about-us/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">&quot;From Y2K to AI&quot; is a film title, and there is no film.</h2><p>Checked on 25 December 2026, scrolling the whole page: the About Us page tells the story in text and 55 pictures, with no video. Your YouTube channel was not part of this check.</p><p>The story has everything a short film needs: a countdown, a bug everyone over thirty remembers, a founder with a line worth quoting, and a clear ending. One minute of it could open every sales meeting.</p><div class="tablewrap"><table><thead><tr><th scope="col">On the About Us page</th><th scope="col">Count</th></tr></thead><tbody><tr><td>Years of story</td><td>25</td></tr><tr><td>Pictures</td><td>55</td></tr><tr><td>Videos</td><td>0</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">rollover.js: old() and repaired().</h2><p>old() does what many programs did in 1999: it keeps two digits and puts 19 in front, so 2000 becomes 1900. repaired() uses the common fix of that time, a pivot year. A test checks it for every year from 1950 to 2049.</p>
+<pre><code>&#x27;use strict&#x27;;
+// The night the two-digit year ran out, and the 25 years after it.
+const LENGTH = 14, TICK = 2.6, FIX = 5, RUN = 6.8, STOP = 11, END = 12.2, FROM = 1999, NOW = 2025;
+const clamp = x =&gt; Math.min(1, Math.max(0, x));
+const smooth = x =&gt; { x = clamp(x); return x * x * (3 - 2 * x); };
+// Old programs kept two digits and always put 19 in front.
+const old = y =&gt; 1900 + y % 100;
+// The usual repair: two digits below the pivot belong to the 2000s.
+const PIVOT = 50, repaired = y =&gt; { const d = y % 100; return (d &lt; PIVOT ? 2000 : 1900) + d; };
+const real = t =&gt; t &lt; TICK ? FROM : t &lt; RUN ? FROM + 1 : Math.min(NOW, FROM + 1 + Math.floor((NOW - FROM - 1) * smooth((t - RUN) / (STOP - RUN)) + 1e-9));
+const shown = t =&gt; t &lt; FIX ? old(real(t)) : repaired(real(t));
+// A wrong year makes nonsense of simple sums, such as somebody&#x27;s age.
+const age = (born, year) =&gt; year - born;
+const STEPS = [{ y: 2000, n: &#x27;Training centre&#x27; }, { y: 2006, n: &#x27;Digitising&#x27; }, { y: 2012, n: &#x27;Healthcare&#x27; }, { y: 2018, n: &#x27;Automation&#x27; }, { y: 2025, n: &#x27;AI&#x27; }];
+const stage = t =&gt; STEPS.filter(s =&gt; real(t) &gt;= s.y).length;
+module.exports = { LENGTH, TICK, FIX, RUN, STOP, END, FROM, NOW, clamp, smooth, old, repaired, real, shown, age, STEPS, stage };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">5 passing (node --test rollover.test.js), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test rollover.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Press Play and watch the clock.</h2><p>Press Play or drag the slider. The stages between 2000 and 2025 are an example, not dates from your history.</p><div class="demo"><div><p id="zo" aria-live="polite"></p><p><button type="button" id="zp">Play</button></p><svg id="zs" viewBox="0 0 1080 1920" role="img" aria-label="An old computer rolls over from 1999 to 1900 by mistake, is repaired and then runs forward to 2025" style="width:100%;max-width:380px;display:block;border-radius:18px;background:#0f2747"></svg><p><label>Moment <input id="zm" type="range" min="0" max="1000" value="270" style="width:100%;max-width:380px"></label></p></div>
+<script>
+(function(){
+const LENGTH = 14, TICK = 2.6, FIX = 5, RUN = 6.8, STOP = 11, END = 12.2, FROM = 1999, NOW = 2025;
+const clamp = x => Math.min(1, Math.max(0, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const old = y => 1900 + y % 100;
+const PIVOT = 50, repaired = y => { const d = y % 100; return (d < PIVOT ? 2000 : 1900) + d; };
+const real = t => t < TICK ? FROM : t < RUN ? FROM + 1 : Math.min(NOW, FROM + 1 + Math.floor((NOW - FROM - 1) * smooth((t - RUN) / (STOP - RUN)) + 1e-9));
+const shown = t => t < FIX ? old(real(t)) : repaired(real(t));
+const age = (born, year) => year - born;
+const STEPS = [{ y: 2000, n: 'Training centre' }, { y: 2006, n: 'Digitising' }, { y: 2012, n: 'Healthcare' }, { y: 2018, n: 'Automation' }, { y: 2025, n: 'AI' }];
+const stage = t => STEPS.filter(s => real(t) >= s.y).length;
+
+const td='style="padding:.4em .5em;border-bottom:1px solid var(--line);vertical-align:top"';const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));const g=i=>document.getElementById(i);const bad=s=>'<span style="color:#b3261e">'+esc(s)+'</span>';const ok=s=>'<b style="color:#1b7a3d">'+esc(s)+'</b>';const row=a=>"<tr>"+a.map(x=>"<td "+td+">"+x+"</td>").join("")+"</tr>";const head=a=>"<tr>"+a.map(x=>"<th "+td+">"+x+"</th>").join("")+"</tr>";
+let t=3.8,on=false,t0=0,raf=0,first=true;const F='font-family="Manrope,sans-serif"',FM='font-family="JetBrains Mono,monospace"';const tx=(x,y,s,z,w,f,a,o,e)=>'<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" '+F+' font-size="'+z.toFixed(1)+'" font-weight="'+w+'" fill="'+f+'" text-anchor="'+(a||"middle")+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+'>'+s+"</text>";const rr=(x,y,w,h,r,f,o,e)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+Math.max(0,w).toFixed(1)+'" height="'+Math.max(0,h).toFixed(1)+'" rx="'+r+'" fill="'+f+'" opacity="'+(o===undefined?1:o).toFixed(3)+'" '+(e||"")+"/>";
+const P=(d,f,e)=>'<path d="'+d+'" fill="'+f+'" '+(e||"")+"/>",C=(x,y,r,f,e)=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+Math.max(0,r).toFixed(1)+'" fill="'+f+'" '+(e||"")+"/>",E=(x,y,a,b,f,e)=>'<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+Math.max(0,a).toFixed(1)+'" ry="'+Math.max(0,b).toFixed(1)+'" fill="'+f+'" '+(e||"")+"/>",G=(s,q)=>'<g '+q+">"+s+"</g>";
+const LN=(a,b,w,c,o)=>'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"'+(o===undefined?"":' opacity="'+o+'"')+"/>";
+
+const mono=(x,y,s,z,f,a)=>tx(x,y,s,z,700,f,a||"middle").replace(F,FM);
+function digits(y,w){const s=String(y),c=w?"#ff6b5e":t<FIX?"#7ff0a0":"#8fe6ff";return [...s].map((d,i)=>rr(196+i*176,560,160,250,14,"#071527")+rr(196+i*176,683,160,4,0,"#0f2747")+mono(276+i*176,745,d,190,c)).join("")}
+function draw(){const y=shown(t),r=real(t),w=y!==r,e=smooth((t-END)/.5),bugT=t-TICK,sh=w&&bugT<.5?Math.sin(bugT*80)*14*(1-bugT*2):0,run=smooth((t-RUN)/.8),m=k=>smooth((t-RUN-k)/1);let s=rr(0,0,1080,1920,0,"#0f2747")+Array.from({length:12},(_,i)=>mono((i*97)%1080,((i*173+t*60)%1960),["1999","00","?","2000","0"][i%5],44,"#1b3a66")).join("");
+s+=tx(540,190,t<TICK?"31 December 1999":t<FIX?"Midnight.":t<RUN?"Fixed.":"25 years, for example",80,800,w?"#ff8f7f":"#fff")+tx(540,275,t<TICK?"11:59:"+String(57+Math.min(2,Math.floor(t/TICK*3))).padStart(2,"0")+" pm":w?"The computer says 1900":t<RUN?"Two digits below 50 now mean 20xx":STEPS[Math.max(0,stage(t)-1)].n,52,600,"#9dbbe0");
+s+=G(rr(120,400,840,620,40,"#d9d2c0")+rr(120,400,840,40,20,"#ece6d8")+rr(160,470,760,470,26,"#05101f")+rr(180,490,720,430,18,w?"#2a0f14":"#0a1d33")+digits(y,w)+Array.from({length:22},(_,i)=>rr(180,490+i*20,720,5,0,"#000",.16)).join("")+rr(180,860,720,46,0,"#05101f",.0)+mono(210,895,w?"ERROR: date is before birth":t<TICK?"C:\\> date":t<RUN?"patch applied _":"processing "+r+" _",38,w?"#ff8f7f":"#7ff0a0","start")+C(880,980,13,w?"#ff5b4a":"#4fd18a")+rr(170,968,140,20,6,"#b9b19c"),'transform="translate('+sh.toFixed(1)+' 0)"');
+s+=rr(400,1020,280,60,0,"#b9b19c")+rr(280,1070,520,34,14,"#d9d2c0");
+const a1=smooth((t-TICK-.5)/.4)*(1-smooth((t-FIX+.1)/.3));if(a1>0)s+=G(rr(150,1180,780,230,34,"#fff")+tx(190,1260,"Born: 1960",50,600,"#18243a","start")+tx(190,1330,"Today: 1900",50,600,"#b3261e","start")+tx(190,1390,"Age: "+age(1960,1900)+" years",50,800,"#b3261e","start")+C(810,1290,64,"#ffd9b0")+C(790,1280,7,"#18243a")+C(830,1280,7,"#18243a")+E(810,1316,13,16,"#7b2f24"),'opacity="'+a1.toFixed(2)+'"');
+const a2=smooth((t-FIX)/.3)*(1-run);if(a2>0)s+=G(rr(240,1190,600,190,34,"#1f7a4a")+tx(540,1312,"PATCHED",92,800,"#fff"),'opacity="'+a2.toFixed(2)+'" transform="rotate(-4 540 1285)"');
+if(run>0){const k=(r-2000)/25;s+=G(rr(110,1330,860,18,9,"#23467a")+rr(110,1330,860*k,18,9,"#ffb35c")+STEPS.map((q,i)=>{const x=110+860*(q.y-2000)/25,o=r>=q.y;return C(x,1339,o?26:15,o?"#ffb35c":"#23467a")+tx(Math.max(130,Math.min(950,x)),1420,q.y,38,700,o?"#fff":"#5f83b3")}).join("")+C(110+860*k,1339,36+4*Math.sin(t*9),"none",'stroke="#fff" stroke-width="8"'),'opacity="'+run.toFixed(2)+'"');
+const ic=[()=>rr(-90,-60,180,120,10,"#8fb6e8")+rr(-60,-90,120,30,6,"#8fb6e8")+[0,1,2].map(i=>rr(-60,-36+i*30,120,12,6,"#0f2747")).join(""),()=>rr(-76,-90,152,180,10,"#fff")+[0,1,2,3].map(i=>rr(-50,-60+i*34,100-(i%2)*30,12,6,"#5f83b3")).join("")+rr(-110,-8+Math.sin(t*6)*70,220,8,4,"#5fe0a0"),()=>C(0,0,84,"#fff")+rr(-16,-54,32,108,8,"#e0564a")+rr(-54,-16,108,32,8,"#e0564a"),()=>[0,1].map(i=>G(C(0,0,54,"#ffb35c")+[0,1,2,3,4,5].map(j=>rr(-12,-74,24,30,5,"#ffb35c",1,'transform="rotate('+j*60+')"')).join("")+C(0,0,20,"#0f2747"),'transform="translate('+(i?62:-50)+" "+(i?44:-30)+") rotate("+(t*(i?-90:90)).toFixed(0)+")"+(i?" scale(.8)":"")+'"')).join(""),()=>[0,1,2,3,4,5].map(j=>{const z=j*1.047+t*.8;return LN([0,0],[Math.cos(z)*88,Math.sin(z)*88],6,"#8fe6ff")+C(Math.cos(z)*88,Math.sin(z)*88,17,"#8fe6ff")}).join("")+C(0,0,40,"#fff")+tx(0,16,"AI",44,800,"#0f2747")][Math.max(0,stage(t)-1)];s+=G(C(0,0,150,"#1b3a66")+ic(),'transform="translate(540 1610)" opacity="'+run.toFixed(2)+'"')}
+if(e>0)s+=rr(0,0,1080,1920,0,"#0f2747",e)+tx(540,870,"From Y2K",124,800,"#fff","middle",e)+tx(540,1010,"to the first cut.",100,800,"#ffb35c","middle",e);
+g("zs").innerHTML=s;g("zp").textContent=on?"Pause":"Play";g("zo").innerHTML=w?bad("Real year "+r+", the program says "+y+"."):ok("Year "+y+".");if(on)g("zm").value=t/LENGTH*1000}
+function step(z){if(!on)return;t=Math.max(0,(z-t0)/1000);if(t>=LENGTH){t=LENGTH;on=false}draw();if(on)raf=requestAnimationFrame(step)}const stop=()=>{on=false;cancelAnimationFrame(raf)},go=x=>{stop();on=true;first=false;t=x;t0=performance.now()-x*1000;raf=requestAnimationFrame(step)};
+g("zm").addEventListener("input",()=>{stop();t=+g("zm").value/1000*LENGTH;draw()});g("zp").addEventListener("click",()=>{if(on)stop();else go(first||t>=LENGTH-.05?0:t);draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Video Editor · Tidel Park, Coimbatore, full-time</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a video editor in Mumbai.</p><div class="cards"><div class="card"><h3>Edit and motion</h3><p>I have 2 to 3 years of video editing and 2 years of motion graphics, in Premiere Pro, After Effects, DaVinci Resolve and CapCut.</p></div><div class="card"><h3>Longer stories too</h3><p>I edited The Weight of Silence, a 9:45 Soul Yatri short film on mental health.</p></div><div class="card"><h3>At home with tech</h3><p>I also study data science, so your products are not foreign to me.</p></div><div class="card"><h3>Coimbatore works</h3><p>I live in Mumbai, can relocate and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">I can cut the one-minute company film.</h2><p>Full-time, in Coimbatore.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Video Editor%20at%20Infognana">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Infognana_Video_Editor.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Infognana. Colours and type follow <a href="https://infognana.com/" rel="noopener nofollow">Infognana’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
