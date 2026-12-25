@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will the flight still be safe at landing? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="84 take-offs look fine. 8 go wrong before landing. The fix, and a working demo for the Solution Engineer role at FlytBase. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eeeadd">
+<meta property="og:title" content="84 take-offs look fine. 8 go wrong before landing.">
+<meta property="og:description" content="84 take-offs look fine. 8 go wrong before landing. The fix, and a working demo for the Solution Engineer role at FlytBase. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#eeeadd;--surface:#e2decf;--text:#30251d;--muted:#5f4836;--line:#c4bca2;--primary:#006e32;--onPrimary:#ffffff;--accent:#006e32;--radius:0px;--display:'JetBrains Mono';--body:'JetBrains Mono';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/flytbase/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/flytbase/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Will the flight still be safe at landing? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="84 take-offs look fine. 8 go wrong before landing. The fix, and a working demo for the Solution Engineer role at FlytBase. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with FlytBase. <a href="https://www.lifeatflytbase.com/openings/solution-engineer" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → FlytBase</span><span>Solution Engineer · Pune</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build automations and drone workflows that deliver measurable ROI for enterprises.”<cite>— <a href="https://www.lifeatflytbase.com/openings/solution-engineer" rel="noopener nofollow" target="_blank">FlytBase, Solution Engineer post, read 25 Dec 2026</a></cite></blockquote>
+<h1>84 take-offs look fine. 8 go wrong before landing.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with FlytBase. A scheduled drone flight can start inside every limit and meet rain, or run low on battery, twenty minutes later. This small check looks at the whole flight and gives the next start time that works. The site, weather, limits and battery figures are all made up. I haven’t used FlytBase or flown a dock drone. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try a take-off time</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · 8 of 84 “go” answers change before landing</div><div>One made-up day, a start every 10 minutes and a 35-minute flight. Four meet rain and four run short of battery.</div><a href="https://kanishkthakar.github.io/for/flytbase/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/flytbase/</a></li><li><div class="meta">Read 25 Dec 2026 · FlytBase puts engineers next to the customer’s team</div><div>“Our engineers work closely with your specialists to build the business case and operating model …”</div><a href="https://www.flytbase.com/" rel="noopener nofollow" target="_blank">https://www.flytbase.com/</a></li><li><div class="meta">Read 25 Dec 2026 · The role covers onboarding, testing, deployment and scaling</div><div>A customer asking “why didn’t it launch?” needs a reason and a new time, not only a red light.</div><a href="https://www.lifeatflytbase.com/openings/solution-engineer" rel="noopener nofollow" target="_blank">https://www.lifeatflytbase.com/openings/solution-engineer</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Where the quick check gets it wrong.</h2><p>The quick check reads the weather once and assumes it stays the same. The full check reads the forecast until landing and counts the battery as it goes.</p><div class="tablewrap"><table><thead><tr><th scope="col">Take-off</th><th scope="col">Quick check</th><th scope="col">Whole flight</th><th scope="col">Next start that works</th></tr></thead><tbody><tr><td>05:00</td><td>Go</td><td>Rain at minute 30</td><td>06:20</td></tr><tr><td>05:20</td><td>Go</td><td>Rain at minute 10</td><td>06:20</td></tr><tr><td>10:50</td><td>Go</td><td>Battery reserve used by minute 35</td><td>20:00</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">launch.ts: a reason and a time, not only a no.</h2><p>Each answer says what stopped the flight and at which minute, so the person on site can act on it. If the forecast is missing, the answer is no.</p><p>A separate Python script works out all 432 answers a second way, and they match. Real sites have more rules, such as airspace, people on the ground, and signal strength. This doesn’t cover them.</p>
+<pre><code>// Is the whole flight inside the limits, or only the take-off? One reading every 10 minutes; index 0 is midnight.
+export type Reading = { wind: number, gust: number, rain: number };            // m/s, m/s, mm per hour
+export type Limits = { wind: number, gust: number, rain: number, reserve: number }; // reserve is the battery % left at landing
+export type Answer = { ok: boolean, minute: number, reason: &#x27;&#x27; | &#x27;wind&#x27; | &#x27;gust&#x27; | &#x27;rain&#x27; | &#x27;battery&#x27; | &#x27;no forecast&#x27; };
+export const LIMITS: Limits = { wind: 10, gust: 13, rain: 0.5, reserve: 25 };  // made-up site rules, not a drone maker&#x27;s figures
+export const STEP = 10;
+
+const broken = (r: Reading, l: Limits): Answer[&#x27;reason&#x27;] =&gt; r.wind &gt; l.wind ? &#x27;wind&#x27; : r.gust &gt; l.gust ? &#x27;gust&#x27; : r.rain &gt; l.rain ? &#x27;rain&#x27; : &#x27;&#x27;;
+
+// Battery % used per minute: 1.6 in still air, plus 0.06 for each m/s of wind. Made-up figures.
+const burn = (r: Reading) =&gt; 1.6 + 0.06 * r.wind;
+
+// The quick rule: check the weather now, and assume it stays the same until landing.
+export function atTakeoff(day: Reading[], slot: number, minutes: number, l = LIMITS, charge = 95): Answer {
+  const r = day[slot];
+  if (!r) return { ok: false, minute: 0, reason: &#x27;no forecast&#x27; };
+  const reason = broken(r, l) || (charge - minutes * burn(r) &lt; l.reserve ? &#x27;battery&#x27; : &#x27;&#x27;);
+  return { ok: !reason, minute: 0, reason };
+}
+
+// The full rule: every reading until landing, counting the battery as it goes.
+export function wholeFlight(day: Reading[], slot: number, minutes: number, l = LIMITS, charge = 95): Answer {
+  if (!(minutes &gt; 0)) throw new RangeError(&#x27;flight time must be above 0&#x27;);
+  for (let m = 0; m &lt; minutes; m += STEP) {
+    const r = day[slot + m / STEP];
+    if (!r) return { ok: false, minute: m, reason: &#x27;no forecast&#x27; };
+    const reason = broken(r, l);
+    if (reason) return { ok: false, minute: m, reason };
+    const flown = Math.min(STEP, minutes - m);
+    charge -= flown * burn(r);
+    if (charge &lt; l.reserve) return { ok: false, minute: m + flown, reason: &#x27;battery&#x27; };
+  }
+  return { ok: true, minute: minutes, reason: &#x27;&#x27; };
+}
+
+// The next start time that works, so the answer is a time and not only a &quot;no&quot;.
+export function nextStart(day: Reading[], slot: number, minutes: number, l = LIMITS): number | null {
+  for (let s = slot; s &lt; day.length; s++) if (wholeFlight(day, s, minutes, l).ok) return s;
+  return null;
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 make_day.py; node --test launch.test.ts; node compare.ts
+144 readings written
+✔ all 432 answers match the second method
+✔ wind that rises after take-off stops the flight, and says when
+✔ the quick rule misses that
+✔ a limit is allowed, just above it is not
+✔ wind after landing does not matter
+✔ a long flight runs into the battery reserve
+✔ a missing forecast is a no, never a yes
+✔ the next start works, and nothing before it does
+✔ in steady weather both rules agree
+✔ no time left today gives null
+✔ a flight of zero minutes is refused
+ℹ pass 11
+ℹ fail 0
+35-minute flight: 141 start times, 84 look fine at take-off, 8 of those break a limit before landing { rain: 4, battery: 4 }
+examples: 05:00 rain at minute 30, next 06:20; 05:10 rain at minute 20, next 06:20; 05:20 rain at minute 10, next 06:20; 10:50 battery at minute 35, next 20:00; 11:10 battery at minute 35, next 20:00
+and 2 times the quick rule says no when the whole flight would be fine</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 make_day.py &amp;&amp; node --test launch.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick a take-off time.</h2><p>Yellow is the flight, green is the wind and blue is rain. Move the time, or jump to a moment when the quick check is wrong.</p><div class="demo"><div id="fb"><style>#fb svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line)}#fb .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0}#fb label{display:block;font-size:14px}#fb .r{border:1px solid var(--line);padding:14px;background:var(--bg)}#fb .r strong{display:block;font-size:1.25rem}#fb .no strong{color:#a3231a}#fb .yes strong{color:var(--primary)}#fb input[type=range]{padding:0;min-height:36px}</style>
+<svg id="fbS" viewBox="0 0 720 200" role="img" aria-label="Wind and rain over one day, with the chosen flight marked"></svg>
+<div class="g"><label>Take-off time <b id="fbT"></b><input id="fbR" type="range" min="0" max="143" step="1" value="31"></label><label>Flight time<select id="fbM"><option value="10">10 minutes</option><option value="25">25 minutes</option><option value="35" selected>35 minutes</option></select></label><label>Wind limit (m/s)<select id="fbW"><option>8</option><option selected>10</option><option>12</option></select></label></div>
+<div class="g"><div class="r" id="fbA"><span>Check at take-off only</span><strong></strong></div><div class="r" id="fbB"><span>Check until landing</span><strong></strong></div></div>
+<p id="fbX" aria-live="polite"></p>
+<p><button type="button" id="fbN">Next safe start</button> <button type="button" id="fbQ">Next time the quick check is wrong</button></p>
+<script>(function(){
+var D=[[2.4,3.0,0],[1.8,2.4,0],[1.6,4.4,0],[2.4,5.0,0],[2.2,3.2,0],[1.7,2.4,0],[2.4,3.2,0],[1.2,1.7,0],[1.3,1.6,0],[2.8,3.4,0],[2.3,3.0,0],[1.0,1.2,0],[2.3,3.0,0],[2.1,2.7,0],[2.5,3.5,0],[2.0,2.7,0],[2.3,2.9,0],[1.0,1.3,0],[1.0,3.6,0],[2.2,3.1,0],[2.6,3.4,0],[2.0,2.8,0],[2.6,3.9,0],[2.2,2.7,0],[2.2,3.4,0],[1.5,1.9,0],[1.0,1.3,0],[1.2,1.5,0],[1.3,1.6,0],[3.0,3.6,0],[2.4,3.5,0],[3.1,4.0,0],[2.1,3.1,0],[1.7,2.1,1.0],[2.6,3.5,0.6],[2.5,3.3,2.3],[3.2,4.3,1.8],[1.9,2.8,2.2],[3.7,4.8,0],[2.3,5.3,0],[2.3,2.9,0],[3.0,5.8,0],[2.7,3.3,0],[2.6,3.8,0],[3.0,3.8,0],[3.6,4.4,0],[5.1,6.8,0],[3.3,4.0,0],[3.8,5.5,0],[3.4,5.1,0],[3.8,7.4,0],[4.8,7.2,0],[5.3,6.7,0],[4.3,6.2,0],[5.8,7.5,0],[6.0,9.0,0],[6.2,8.9,0],[5.0,6.8,0],[4.8,5.7,0],[5.4,7.6,0],[6.0,8.8,0],[7.2,9.4,0],[5.8,7.2,0],[6.8,9.9,0],[6.6,9.2,0],[5.9,8.1,0],[7.5,10.7,0],[6.3,9.1,0],[7.8,11.6,0],[7.1,10.5,0],[6.7,8.1,0],[8.4,12.1,0],[8.3,12.4,0],[7.4,10.0,0],[6.7,10.0,0],[8.0,11.8,0],[8.8,12.7,0],[7.5,9.6,0],[10.9,13.8,0],[10.0,14.7,0],[10.8,14.7,0],[10.8,15.9,0],[11.1,17.1,0],[10.9,15.7,0],[11.7,14.5,0],[11.6,15.8,0],[11.2,15.2,0],[10.3,14.0,0],[10.7,15.3,0],[11.3,16.1,0],[11.1,15.2,0],[11.2,15.7,0],[11.3,15.0,0],[11.6,17.0,0],[10.6,14.4,0],[11.9,14.5,0],[8.4,10.1,0],[7.5,10.5,0],[9.3,11.4,0],[8.7,10.7,0],[9.3,11.6,0],[8.0,10.7,0],[8.9,10.9,0],[8.1,10.4,0],[7.6,12.9,0],[8.0,12.8,0],[7.4,10.3,0],[6.7,10.1,0],[8.6,10.5,0],[6.5,9.3,0],[6.6,8.6,0],[8.0,10.1,0],[8.1,11.0,0],[6.1,7.3,0],[6.7,8.1,0],[7.1,12.4,0],[7.4,8.9,1.4],[6.1,8.3,1.1],[5.5,7.5,0.8],[5.5,6.6,1.2],[5.7,8.0,0],[5.9,7.3,0],[4.7,8.2,0],[6.2,8.4,0],[5.4,8.0,0],[6.0,8.0,0],[5.9,7.8,0],[5.5,8.2,0],[5.6,7.9,0],[4.5,8.1,0],[3.8,4.6,0],[3.9,7.0,0],[5.1,7.4,0],[3.7,4.7,0],[3.9,4.9,0],[3.4,5.0,0],[3.9,4.9,0],[3.2,6.4,0],[3.2,4.3,0],[2.7,5.8,0],[2.7,3.3,0],[2.1,2.5,0],[2.4,3.3,0],[3.5,4.8,0]],q=function(i){return document.getElementById(i)},t=function(s){return ('0'+Math.floor(s/6)).slice(-2)+':'+(s%6)+'0'};
+function L(){return {w:+q('fbW').value,g:13,r:0.5,k:25}}
+function bad(d,l){return d[0]>l.w?'wind':d[1]>l.g?'gusts':d[2]>l.r?'rain':''}
+function quick(s,m,l){var d=D[s],b=bad(d,l);return b||(95-m*(1.6+0.06*d[0])<l.k?'battery':'')}
+function full(s,m,l){var c=95;for(var i=0;i<m;i+=10){var d=D[s+i/10];if(!d)return {b:'no forecast',at:i};var b=bad(d,l);if(b)return {b:b,at:i};var f=Math.min(10,m-i);c-=f*(1.6+0.06*d[0]);if(c<l.k)return {b:'battery',at:i+f}}return {b:'',at:m,c:c}}
+function next(s,m,l){for(;s<144;s++)if(!full(s,m,l).b)return s;return -1}
+function draw(s,m,l){var x=function(i){return i*5},y=function(v){return 190-v*10},h='';for(var i=0;i<144;i++)if(D[i][2]>0)h+='<rect x="'+x(i)+'" y="0" width="5" height="200" fill="#1193d4" opacity=".35"/>';
+h+='<rect x="'+x(s)+'" y="0" width="'+(m/2)+'" height="200" fill="#e6b800" opacity=".55"/><line x1="0" x2="720" y1="'+y(l.w)+'" y2="'+y(l.w)+'" stroke="#a3231a" stroke-dasharray="6 5"/><polyline fill="none" stroke="#006e32" stroke-width="2.5" points="'+D.map(function(d,i){return x(i)+','+y(d[0])}).join(' ')+'"/>';
+h+='<text x="6" y="'+(y(l.w)-6)+'" font-size="13" fill="#a3231a">wind limit</text>';for(i=0;i<24;i+=4)h+='<text x="'+x(i*6)+'" y="198" font-size="12" fill="#30251d">'+('0'+i).slice(-2)+':00</text>';q('fbS').innerHTML=h}
+function show(){var s=+q('fbR').value,m=+q('fbM').value,l=L(),a=quick(s,m,l),f=full(s,m,l),n=next(s,m,l);q('fbT').textContent=t(s);draw(s,m,l);
+q('fbA').className='r '+(a?'no':'yes');q('fbA').lastElementChild.textContent=a?'No: '+a:'Go';q('fbB').className='r '+(f.b?'no':'yes');q('fbB').lastElementChild.textContent=f.b?'No: '+f.b+(f.b==='no forecast'?'':' at minute '+f.at):'Go';
+q('fbX').textContent=f.b?(f.b==='no forecast'?'The forecast ends before this flight would land, so the answer is no.':(f.b==='battery'?'This flight would use its battery reserve before landing.':'This flight would meet too much '+(f.b==='gusts'?'gusty wind':f.b)+' at minute '+f.at+'.'))+(n<0?' Nothing else works today.':' The next start that works is '+t(n)+'.'):'Inside every limit until landing, with '+Math.round(f.c)+'% battery left.'}
+['fbR','fbM','fbW'].forEach(function(i){q(i).addEventListener('input',show)});
+q('fbN').addEventListener('click',function(){var s=+q('fbR').value,m=+q('fbM').value,l=L(),n=next(Math.min(s+1,144),m,l);if(n<0)n=next(0,m,l);if(n>=0)q('fbR').value=n;show();if(n<0)q('fbX').textContent='No start works today with these settings.'});
+q('fbQ').addEventListener('click',function(){var s=+q('fbR').value,m=+q('fbM').value,l=L(),lastS=144-Math.ceil(m/10);for(var i=1;i<=144;i++){var j=(s+i)%144;if(j<=lastS&&!quick(j,m,l)&&full(j,m,l).b){q('fbR').value=j;return show()}}q('fbX').textContent='The quick check is right all day with these settings.'});
+show()})();</script></div></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Solution Engineer · Pune</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, from Mumbai, with an electronics diploma and about 2 years in software.</p><div class="cards"><div class="card"><h3>Electronics</h3><p>Diploma in Electrical, Electronics and Communications Engineering, 2025, Grade A. I’m now studying for a B.Tech in Data Science.</p></div><div class="card"><h3>Software for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native, for clients in the US.</p></div><div class="card"><h3>Running operations</h3><p>I was Head of Operations at Go Shoonya from September 2022 to July 2025.</p></div><div class="card"><h3>AI tools every day</h3><p>I use Claude Code, Cursor, GitHub Copilot and ChatGPT daily. Claude Cursor, made with Claude Code, shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>What I would be learning</h3><p>Drones, docks, PX4, ROS and the DJI SDKs. I haven’t worked with them yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try this on one real site?</h2><p>I can move to Pune, travel to customer sites and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Solution Engineer%20at%20FlytBase">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_FlytBase_Solution_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with FlytBase. Colours and type follow <a href="https://www.lifeatflytbase.com/openings/solution-engineer" rel="noopener nofollow">FlytBase’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
