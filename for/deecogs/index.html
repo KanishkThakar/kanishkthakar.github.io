@@ -105,7 +105,9 @@ export function score(said, heard) {
   const a = words(said), b = words(heard), plain = align(a, b), same = align(a.map(canon), b.map(canon));
   const rate = (n) =&gt; (a.length ? Math.round((n / a.length) * 100) : 0);
   const serious = same.steps.filter(([x, y]) =&gt; x !== y &amp;&amp; (kind(x) || kind(y))).map(([x, y]) =&gt; ({ said: x, heard: y, what: kind(x) || kind(y) }));
-  return { plain: rate(plain.errors), meaning: rate(same.errors), serious, trust: rate(same.errors) &lt; 50, steps: same.steps }; // half the words wrong: don&#x27;t trust it at all
+  let i = 0, j = 0; // show the words as they were written: [said, heard, are they the same word?]
+  const steps = same.steps.map(([x, y]) =&gt; [x === null ? null : a[i++], y === null ? null : b[j++], x === y]);
+  return { plain: rate(plain.errors), meaning: rate(same.errors), serious, trust: rate(same.errors) &lt; 50, steps }; // half the words wrong: don&#x27;t trust it at all
 }
 </code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test score.test.js
 ✔ the same booking in Hindi script: 100% plain word errors, 0% once spellings are matched
@@ -158,7 +160,9 @@ function score(said, heard) {
   const a = words(said), b = words(heard), plain = align(a, b), same = align(a.map(canon), b.map(canon));
   const rate = (n) => (a.length ? Math.round((n / a.length) * 100) : 0);
   const serious = same.steps.filter(([x, y]) => x !== y && (kind(x) || kind(y))).map(([x, y]) => ({ said: x, heard: y, what: kind(x) || kind(y) }));
-  return { plain: rate(plain.errors), meaning: rate(same.errors), serious, trust: rate(same.errors) < 50, steps: same.steps }; // half the words wrong: don't trust it at all
+  let i = 0, j = 0; // show the words as they were written: [said, heard, are they the same word?]
+  const steps = same.steps.map(([x, y]) => [x === null ? null : a[i++], y === null ? null : b[j++], x === y]);
+  return { plain: rate(plain.errors), meaning: rate(same.errors), serious, trust: rate(same.errors) < 50, steps }; // half the words wrong: don't trust it at all
 }
 
 // Made-up calls to a clinic. "said" is what the caller said, "heard" is a made-up transcript.
@@ -173,7 +177,7 @@ const CASES = [
 var q=function(i){return document.getElementById(i)};
 function draw(){var r=score(q('dcS').value,q('dcH').value);q('dcP').textContent=r.plain+'%';q('dcM').textContent=r.meaning+'%';
 q('dcC').textContent=r.serious.length?'A person should check: '+r.serious.map(function(s){return s.what+(s.heard===null?' was lost ('+s.said+')':s.said===null?' was added ('+s.heard+')':' changed ('+s.said+' to '+s.heard+')')}).join('; ')+'.':!r.trust?'Too many words are wrong to trust this transcript.':'No change to a number, a “no”, or left and right.';q('dcC').className=r.serious.length||!r.trust?'bad':'';
-q('dcW').textContent='';r.steps.forEach(function(s){var li=document.createElement('li'),m=document.createElement('small');li.textContent=s[0]===null?'(nothing)':s[0];if(s[0]!==s[1]){li.className='x';m.textContent=s[1]===null?'lost':'heard: '+s[1];li.appendChild(m)}q('dcW').appendChild(li)})}
+q('dcW').textContent='';r.steps.forEach(function(s){var li=document.createElement('li'),m=document.createElement('small');li.textContent=s[0]===null?'(nothing)':s[0];if(!s[2]){li.className='x';m.textContent=s[1]===null?'lost':'heard: '+s[1];li.appendChild(m)}q('dcW').appendChild(li)})}
 function load(c){q('dcS').value=c.said;q('dcH').value=c.heard;draw()}
 CASES.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c.name;b.addEventListener('click',function(){load(c)});document.querySelector('#dc .try').appendChild(b)});
 q('dcS').addEventListener('input',draw);q('dcH').addEventListener('input',draw);load(CASES[1])})();</script></div>
