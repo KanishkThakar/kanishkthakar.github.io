@@ -173,7 +173,7 @@ const CALLS = [
 ];
 
 var q=function(i){return document.getElementById(i)},END=8600,pc=function(t){return Math.min(99,t/END*100)+'%'};
-function secs(ms){return (ms/1000).toFixed(1)+' s'}
+function secs(ms){return +(ms/1000).toFixed(2)+' s'}
 function line(r){return 'Cuts in on '+r.cutIns+' of '+CALLS.length+(r.silence===null?'':', '+secs(r.silence)+' of silence')}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
 function draw(){var ms=+q('csW').value;q('csV').textContent=secs(ms);q('csF').textContent=line(compare(CALLS,ms));q('csS').textContent=line(compare(CALLS));q('csC').textContent='';
