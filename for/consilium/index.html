@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knowing when a caller has finished · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Nine eight two zero…” Don’t answer yet. The fix, and a working demo for the LLM / Speech AI Developer role at Consilium Software. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“Nine eight two zero…” Don’t answer yet.">
+<meta property="og:description" content="“Nine eight two zero…” Don’t answer yet. The fix, and a working demo for the LLM / Speech AI Developer role at Consilium Software. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f5f4;--text:#222327;--muted:#5b5d63;--line:#dedad8;--primary:#b83a28;--onPrimary:#ffffff;--accent:#b83a28;--radius:10px;--display:'Montserrat';--body:'Work Sans';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/consilium/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/consilium/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Knowing when a caller has finished · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Nine eight two zero…” Don’t answer yet. The fix, and a working demo for the LLM / Speech AI Developer role at Consilium Software. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Consilium Software. <a href="https://consiliumsoftware.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Consilium Software</span><span>LLM / Speech AI Developer · New Delhi</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“interruption handling, turn-taking, and streaming audio”<cite>— <a href="https://consiliumsoftware.com/jobs/llm-speech-ai-developer/" rel="noopener nofollow" target="_blank">Consilium’s LLM / Speech AI Developer post, read 25 Dec 2026</a></cite></blockquote>
+<h1>“Nine eight two zero…” Don’t answer yet.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Consilium Software. People pause in the middle of phone numbers and while they think. An agent with a fixed wait talks over them, and a long wait makes every call slow. This demo changes the wait using the words heard so far. The callers and timings are made up, there’s no audio or AI model here, and it says nothing about how your product works. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Change the wait</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Cut-ins went from 4 of 6 callers to none</div><div>The average silence before the reply also fell, from 0.7 to 0.55 seconds.</div><a href="https://kanishkthakar.github.io/for/consilium/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/consilium/</a></li><li><div class="meta">Read 25 Dec 2026 · The role builds voice agents and improves conversational flow</div><div>Voice activity detection, interruptions, turn-taking and Indian languages are listed as good to have.</div><a href="https://consiliumsoftware.com/jobs/llm-speech-ai-developer/" rel="noopener nofollow" target="_blank">https://consiliumsoftware.com/jobs/llm-speech-ai-developer/</a></li><li><div class="meta">Read 25 Dec 2026 · Consilium has engineering labs in India</div><div>The post asks for resumes by email and doesn’t state years of experience.</div><a href="https://consiliumsoftware.com/jobs/llm-speech-ai-developer/" rel="noopener nofollow" target="_blank">https://consiliumsoftware.com/jobs/llm-speech-ai-developer/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One wait can’t suit every sentence.</h2><p>Six made-up callers, played through three ways.</p><div class="tablewrap"><table><thead><tr><th scope="col">How long the agent waits</th><th scope="col">Cuts in on</th><th scope="col">Average silence before it replies</th></tr></thead><tbody><tr><td>Always 0.7 seconds</td><td>4 of 6</td><td>0.7 seconds</td></tr><tr><td>Always 2.5 seconds</td><td>0 of 6</td><td>2.5 seconds</td></tr><tr><td>Depends on what was said</td><td>0 of 6</td><td>0.55 seconds</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">turn.js: wait longer when the sentence isn’t finished.</h2><p>If the last word is one like “aur” or “um”, or the caller has given 4 of 10 digits, it waits up to 2.5 seconds. Once all the digits are in, it replies after 0.4 seconds.</p><p>Six made-up callers prove very little. The word list and the waits would need tuning on real recordings, and tone of voice is a useful clue that this ignores.</p>
+<pre><code>// Decides when a caller has finished speaking, so a voice agent neither cuts in nor leaves a long silence.
+// Words arrive with start and end times in milliseconds. &quot;expect&quot; is how many digits the agent just asked for, if any.
+const MORE = new Set(&#x27;aur ki lekin kyunki toh matlab and but because so the my mera meri um uh&#x27;.split(&#x27; &#x27;)); // a sentence rarely stops here
+const DIGIT = new Map(&#x27;zero one two three four five six seven eight nine&#x27;.split(&#x27; &#x27;).map((w, i) =&gt; [w, i]));
+export const WAIT = { normal: 700, unfinished: 2500, finished: 400 };
+
+const digits = (words) =&gt; words.reduce((n, { w }) =&gt; n + (DIGIT.has(w) ? 1 : /^\d+$/.test(w) ? w.length : 0), 0);
+
+// How long to wait after the last word heard so far.
+export function patience(heard, expect = 0) {
+  const last = heard.at(-1)?.w;
+  if (!last || MORE.has(last)) return WAIT.unfinished;
+  if (expect &amp;&amp; digits(heard)) return digits(heard) &lt; expect ? WAIT.unfinished : WAIT.finished;
+  return WAIT.normal;
+}
+
+// Plays a call through and returns when the agent would start talking. wait is a fixed number of ms, or null to use patience().
+export function listen(call, wait = null) {
+  const { words, expect } = call;
+  for (let i = 0; i &lt; words.length; i++) {
+    const ms = wait ?? patience(words.slice(0, i + 1), expect), next = words[i + 1];
+    if (!next || next.start - words[i].end &gt; ms) return { startsAt: words[i].end + ms, cutIn: Boolean(next), heard: i + 1, silence: next ? null : ms };
+  }
+  return { startsAt: null, cutIn: false, heard: 0, silence: null };
+}
+
+export function compare(calls, wait = null) {
+  const r = calls.map((c) =&gt; listen(c, wait)), done = r.filter((x) =&gt; !x.cutIn &amp;&amp; x.silence !== null);
+  return { cutIns: r.filter((x) =&gt; x.cutIn).length, silence: done.length ? Math.round(done.reduce((n, x) =&gt; n + x.silence, 0) / done.length) : null };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test turn.test.js
+✔ a fixed 700 ms wait cuts in on 4 of 6 callers
+✔ a fixed 2.5 second wait never cuts in, but every caller waits 2.5 seconds
+✔ changing the wait never cuts in on these callers, with about half a second of silence
+✔ half a mobile number is worth waiting for, and a full one is not
+✔ digits typed as one word count too
+✔ a caller who really stops halfway still gets a reply
+✔ a pause longer than the longest wait still cuts in
+✔ silence from the start does not crash
+✔ 5,000 random calls: it never starts over a word, and never waits longer than the limit
+ℹ pass 9
+ℹ fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test turn.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Move the fixed wait and watch who gets cut off.</h2><p>Grey blocks are words. The red line is where the fixed wait would start talking, and the green line is where the other one would.</p><div class="demo"><div id="cs"><style>#cs label{display:block;font-weight:600;max-width:460px}#cs input{display:block;width:100%;margin-top:8px;accent-color:#b83a28}#cs .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}#cs .row>div{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}#cs .big{font-size:1.25rem;font-weight:700;margin:6px 0 0;color:var(--text)}#cs .call{border-top:1px solid var(--line);padding:14px 0}#cs .tl{position:relative;height:30px;margin:8px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}#cs .tl i{position:absolute;top:7px;height:14px;background:#8a93a3;border-radius:3px}#cs .tl b{position:absolute;top:0;bottom:0;width:4px;border-radius:2px}#cs .f{background:#b83a28}#cs .s{background:#176b52}#cs small{display:block;color:var(--muted)}#cs .bad{color:#b83a28;font-weight:600}#cs .key{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}</style>
+<label for="csW">Fixed wait: <span id="csV"></span><input id="csW" type="range" min="300" max="2500" step="100" value="700"></label>
+<div class="row"><div><span class="key f"></span>Fixed wait<p class="big" id="csF" aria-live="polite"></p></div><div><span class="key s"></span>Wait depends on what was said<p class="big" id="csS"></p></div></div>
+<div id="csC"></div>
+<script>(function(){
+// Decides when a caller has finished speaking, so a voice agent neither cuts in nor leaves a long silence.
+// Words arrive with start and end times in milliseconds. "expect" is how many digits the agent just asked for, if any.
+const MORE = new Set('aur ki lekin kyunki toh matlab and but because so the my mera meri um uh'.split(' ')); // a sentence rarely stops here
+const DIGIT = new Map('zero one two three four five six seven eight nine'.split(' ').map((w, i) => [w, i]));
+const WAIT = { normal: 700, unfinished: 2500, finished: 400 };
+
+const digits = (words) => words.reduce((n, { w }) => n + (DIGIT.has(w) ? 1 : /^\d+$/.test(w) ? w.length : 0), 0);
+
+// How long to wait after the last word heard so far.
+function patience(heard, expect = 0) {
+  const last = heard.at(-1)?.w;
+  if (!last || MORE.has(last)) return WAIT.unfinished;
+  if (expect && digits(heard)) return digits(heard) < expect ? WAIT.unfinished : WAIT.finished;
+  return WAIT.normal;
+}
+
+// Plays a call through and returns when the agent would start talking. wait is a fixed number of ms, or null to use patience().
+function listen(call, wait = null) {
+  const { words, expect } = call;
+  for (let i = 0; i < words.length; i++) {
+    const ms = wait ?? patience(words.slice(0, i + 1), expect), next = words[i + 1];
+    if (!next || next.start - words[i].end > ms) return { startsAt: words[i].end + ms, cutIn: Boolean(next), heard: i + 1, silence: next ? null : ms };
+  }
+  return { startsAt: null, cutIn: false, heard: 0, silence: null };
+}
+
+function compare(calls, wait = null) {
+  const r = calls.map((c) => listen(c, wait)), done = r.filter((x) => !x.cutIn && x.silence !== null);
+  return { cutIns: r.filter((x) => x.cutIn).length, silence: done.length ? Math.round(done.reduce((n, x) => n + x.silence, 0) / done.length) : null };
+}
+
+// Made-up callers. A number in brackets is a pause in milliseconds before the next word. Every word takes 300 ms.
+const say = (text) => {
+  let t = 0;
+  return text.split(' ').flatMap((x) => {
+    const p = x.match(/^\((\d+)\)$/);
+    if (p) { t += Number(p[1]); return []; }
+    const word = { w: x, start: t, end: t + 300 };
+    t += 350;
+    return [word];
+  });
+};
+const call = (name, text, expect = 0) => ({ name, expect, text, words: say(text) });
+const CALLS = [
+  call('Mobile number, read in groups', 'nine eight two zero (1100) five five one (1300) seven four two', 10),
+  call('Stops to think', 'mera order kal aana tha aur (1600) abhi tak nahi aaya'),
+  call('A short answer', 'haan ji bilkul'),
+  call('PIN code', 'four zero zero (900) zero nine two', 6),
+  call('One clear sentence', 'mujhe apna balance jaanna hai'),
+  call('Looks up a detail', 'policy number hai um (1900) seven three one nine', 4),
+];
+
+var q=function(i){return document.getElementById(i)},END=8600,pc=function(t){return Math.min(99,t/END*100)+'%'};
+function secs(ms){return (ms/1000).toFixed(1)+' s'}
+function line(r){return 'Cuts in on '+r.cutIns+' of '+CALLS.length+(r.silence===null?'':', '+secs(r.silence)+' of silence')}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function draw(){var ms=+q('csW').value;q('csV').textContent=secs(ms);q('csF').textContent=line(compare(CALLS,ms));q('csS').textContent=line(compare(CALLS));q('csC').textContent='';
+CALLS.forEach(function(c){var f=listen(c,ms),s=listen(c),d=el('div','call'),t=el('div','tl');t.setAttribute('aria-hidden','true');d.appendChild(el('strong','',c.name));d.appendChild(el('small','',c.text.replace(/\(\d+\)/g,'…')));
+c.words.forEach(function(w){var i=el('i');i.style.left=pc(w.start);i.style.width=((w.end-w.start)/END*100)+'%';t.appendChild(i)});[[f,'f'],[s,'s']].forEach(function(x){var b=el('b',x[1]);b.style.left=pc(x[0].startsAt);t.appendChild(b)});d.appendChild(t);
+d.appendChild(el('span',f.cutIn?'bad':'','Fixed: '+(f.cutIn?'cuts in after “'+c.words[f.heard-1].w+'”':'replies after '+secs(f.silence))));d.appendChild(el('span','','. Other: '+(s.cutIn?'cuts in':'replies after '+secs(s.silence))+'.'));q('csC').appendChild(d)})}
+q('csW').addEventListener('input',draw);draw()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">LLM / Speech AI Developer · New Delhi</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software. I speak English, Hindi and Gujarati.</p><div class="cards"><div class="card"><h3>A voice agent, built by hand</h3><p>I built Soul Yatri Voice, an on-device speech-to-speech prototype in English, Hindi and Gujarati, with audio streaming, turn detection, interruptions and session memory.</p></div><div class="card"><h3>Hindi speech training</h3><p>I ran three small LoRA experiments on Hindi speech, 500 training steps in total, and measured word and character errors.</p></div><div class="card"><h3>APIs for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, with local vision models.</p></div><div class="card"><h3>What I would be learning</h3><p>Phone systems, SIP and vector databases. I haven’t used those in production.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one real recording?</h2><p>I can move to Delhi and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LLM / Speech AI Developer%20at%20Consilium Software">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Consilium_LLM_Speech_AI_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Consilium Software. Colours and type follow <a href="https://consiliumsoftware.com/" rel="noopener nofollow">Consilium Software’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
