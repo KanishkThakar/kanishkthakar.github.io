@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a read-back check for bank statements, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One digit misread in a bank statement. Which cell was it? The fix, and a working demo for the AI/ML Intern role at DivyaNetra AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="One digit misread in a bank statement. Which cell was it?">
+<meta property="og:description" content="One digit misread in a bank statement. Which cell was it? The fix, and a working demo for the AI/ML Intern role at DivyaNetra AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f5f9;--text:#1e2124;--muted:#4d525a;--line:#d9dce4;--primary:#1c1c1f;--onPrimary:#ffffff;--accent:#2222c9;--radius:8px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/divyanetra/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/divyanetra/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="a read-back check for bank statements, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One digit misread in a bank statement. Which cell was it? The fix, and a working demo for the AI/ML Intern role at DivyaNetra AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with DivyaNetra AI. <a href="https://www.divyanetraai.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → DivyaNetra AI</span><span>AI/ML Intern · Greater Noida</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Prepare, clean, and evaluate datasets; measure and improve model accuracy”<cite>— <a href="https://www.divyanetraai.com/careers" rel="noopener nofollow" target="_blank">From your AI/ML Intern role, seen 25 Dec 2026</a></cite></blockquote>
+<h1>One digit misread in a bank statement. Which cell was it?</h1>
+<p class="lede">DivyaLens lists bank statements among its uses. A statement can check itself: the running balance shows which cell a model got wrong, without anyone retyping it.</p>
+<div class="btns"><a class="btn" href="#demo">Break a statement</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · The product</div><div>DivyaLens: structured data from “Bank statements, loan documents, KYC, financial records, transaction documents.”</div><a href="https://www.divyanetraai.com/products/divyalens" rel="noopener nofollow" target="_blank">https://www.divyanetraai.com/products/divyalens</a></li><li><div class="meta">25 Dec 2026 · The role</div><div>AI/ML Intern: OCR, table extraction, and measuring and improving accuracy.</div><a href="https://www.divyanetraai.com/careers" rel="noopener nofollow" target="_blank">https://www.divyanetraai.com/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The pattern of the error names the cell.</h2><p>This is an idea for DivyaLens, not a fault I found in it. I haven&#x27;t used the product or seen how it checks its results.</p><div class="tablewrap"><table><thead><tr><th scope="col">What was misread</th><th scope="col">What stops adding up</th></tr></thead><tbody><tr><td>A balance</td><td>Its own line and the next one, by the same amount</td></tr><tr><td>Money in or out</td><td>Its own line only</td></tr><tr><td>A whole line, left out</td><td>The line after the gap</td></tr><tr><td>Something on the last line</td><td>The last line, but not which cell</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">readback.py: finds the cell, and corrects a balance.</h2><p>For a misread balance it gives the right figure. For an amount it says how much the balance really moved. The last line and unreadable lines go to a person.</p><p>The tests misread one digit in 4,000 made-up statements, and the right line is named every time. Limit: if an amount and its balance are both wrong by the same sum, the next line gets the blame. No AI runs here. The version on this page matches Python on 8,000 random inputs.</p>
+<pre><code>&quot;&quot;&quot;Which cell did the model misread? A read-back check for bank statements turned into rows.
+
+First line:  opening | 25,000.00
+Then:        date | text | money out | money in | balance       (blank or - means nothing)
+
+Each balance must equal the one above, less money out, plus money in. A wrong balance breaks its own line
+and the next one by the same amount. A wrong amount breaks its own line only. That is how they are told apart.
+&quot;&quot;&quot;
+import re
+
+
+def paise(s):
+    s = s.replace(&quot;,&quot;, &quot;&quot;).strip(&quot; \t&quot;)
+    if s in (&quot;&quot;, &quot;-&quot;):
+        return 0
+    m = re.fullmatch(r&quot;(-?)([0-9]{1,11})(?:\.([0-9]{1,2}))?&quot;, s)
+    return (-1 if m[1] else 1) * (int(m[2]) * 100 + int(((m[3] or &quot;&quot;) + &quot;00&quot;)[:2])) if m else None
+
+
+def rupees(p):
+    whole, cents = divmod(abs(p), 100)
+    head, tail = str(whole)[:-3], str(whole)[-3:]
+    while head:
+        head, tail = head[:-2], head[-2:] + &quot;,&quot; + tail
+    return (&quot;-&quot; if p &lt; 0 else &quot;&quot;) + tail + f&quot;.{cents:02d}&quot;
+
+
+def check(text):
+    rows = [[c.strip(&quot; \t&quot;) for c in line.split(&quot;|&quot;)] for line in re.split(&quot;\r?\n&quot;, text) if line.strip(&quot; \t&quot;)]
+    if not rows or len(rows[0]) != 2 or not rows[0][1] or paise(rows[0][1]) is None:
+        return [[&quot;look&quot;, &quot;Start with: opening | 25,000.00&quot;]]
+    above, read = paise(rows[0][1]), []
+    for r in rows[1:]:
+        money = [paise(c) for c in r[2:]] if len(r) == 5 and r[4] not in (&quot;&quot;, &quot;-&quot;) else [None]
+        ok = None not in money
+        read.append((ok, ok and above is not None, money[2] - (above - money[0] + money[1]) if ok and above is not None else 0, money))
+        above = money[2] if ok else None
+    out, skip = [], False
+    for i, (ok, linked, off, money) in enumerate(read):
+        after = read[i + 1] if i + 1 &lt; len(read) else None
+        if not ok:
+            out.append([&quot;look&quot;, &quot;Can&#x27;t read this line. It needs a date, text, money out, money in and a balance.&quot;])
+        elif not linked:
+            out.append([&quot;look&quot;, &quot;The line above has no balance to check against.&quot;])
+        elif skip:
+            out.append([&quot;ok&quot;, &quot;Adds up once the line above is fixed.&quot;])
+        elif not off:
+            out.append([&quot;ok&quot;, &quot;Adds up.&quot;])
+        elif after and after[1] and after[2] == -off:
+            out.append([&quot;fix&quot;, f&quot;Balance misread: it should be {rupees(money[2] - off)}, not {rupees(money[2])}.&quot;])
+            skip = True
+            continue
+        elif after and after[1] and not after[2]:
+            out.append([&quot;fix&quot;, f&quot;Amount misread, or a line is missing: the balance moved by {rupees(money[1] - money[0] + off)}, the amounts say {rupees(money[1] - money[0])}.&quot;])
+        else:
+            out.append([&quot;look&quot;, f&quot;Out by {rupees(off)}. The lines around it can&#x27;t show which cell is wrong.&quot;])
+        skip = False
+    return out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_readback), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_readback</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick a mistake, or make your own.</h2><p>The statement is made up. Please don&#x27;t paste a real one, though nothing leaves your browser.</p><div class="demo"><div id="rb"><style>#rb textarea{width:100%;box-sizing:border-box;min-height:190px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6b7078;border-radius:8px;background:#fff;color:#1e2124;margin:4px 0 12px;overflow:auto}#rb button{margin:0 8px 10px 0;min-height:44px}#rb ol{padding-left:26px}#rb li{margin:9px 0;overflow-wrap:anywhere}#rb .fix{color:#a3211b;font-weight:600}#rb .look{color:#7a4b00;font-weight:600}#rb .ok{color:#0a5a3c}</style><div id="rbb"></div><label for="rbt">Date | text | money out | money in | balance</label><textarea id="rbt" spellcheck="false" wrap="off"></textarea><p aria-live="polite"><strong id="rbs"></strong></p><ol id="rbo"></ol></div><script>
+function check(text) {
+  const trim = s => s.replace(/^[ \t]+|[ \t]+$/g, '');
+  const paise = s => { s = trim(s.replace(/,/g, '')); if (s === '' || s === '-') return 0; const m = s.match(/^(-?)([0-9]{1,11})(?:\.([0-9]{1,2}))?$/); return m && !/[\n\r]/.test(s) ? (m[1] ? -1 : 1) * (Number(m[2]) * 100 + Number(((m[3] || '') + '00').slice(0, 2))) : null; };
+  const rupees = p => { const a = Math.abs(p), w = String(Math.floor(a / 100)); let head = w.slice(0, -3), tail = w.slice(-3); while (head) { tail = head.slice(-2) + ',' + tail; head = head.slice(0, -2); } return (p < 0 ? '-' : '') + tail + '.' + String(a % 100).padStart(2, '0'); };
+  const rows = text.split(/\r?\n/).filter(trim).map(l => l.split('|').map(trim));
+  if (!rows.length || rows[0].length !== 2 || !rows[0][1] || paise(rows[0][1]) === null) return [['look', 'Start with: opening | 25,000.00']];
+  let above = paise(rows[0][1]), skip = false; const read = [], out = [];
+  for (const r of rows.slice(1)) {
+    const m = r.length === 5 && r[4] !== '' && r[4] !== '-' ? r.slice(2).map(paise) : [null], ok = !m.includes(null), linked = ok && above !== null;
+    read.push({ ok, linked, off: linked ? m[2] - (above - m[0] + m[1]) : 0, m }); above = ok ? m[2] : null;
+  }
+  read.forEach(({ ok, linked, off, m }, i) => {
+    const after = read[i + 1], was = skip; skip = false;
+    if (!ok) out.push(['look', "Can't read this line. It needs a date, text, money out, money in and a balance."]);
+    else if (!linked) out.push(['look', 'The line above has no balance to check against.']);
+    else if (was) out.push(['ok', 'Adds up once the line above is fixed.']);
+    else if (!off) out.push(['ok', 'Adds up.']);
+    else if (after && after.linked && after.off === -off) { out.push(['fix', `Balance misread: it should be ${rupees(m[2] - off)}, not ${rupees(m[2])}.`]); skip = true; }
+    else if (after && after.linked && !after.off) out.push(['fix', `Amount misread, or a line is missing: the balance moved by ${rupees(m[1] - m[0] + off)}, the amounts say ${rupees(m[1] - m[0])}.`]);
+    else out.push(['look', `Out by ${rupees(off)}. The lines around it can't show which cell is wrong.`]);
+  });
+  return out;
+}
+
+(function(){const X=[['One balance misread',"opening | 25,000.00\n01/12 | UPI grocery | 1,240.00 | | 23,760.00\n03/12 | Salary | | 42,000.00 | 65,760.00\n05/12 | Rent | 18,000.00 | | 41,760.00\n09/12 | Electricity | 2,315.50 | | 45,444.50\n14/12 | Refund | | 899.00 | 46,343.50"],['One amount misread',"opening | 25,000.00\n01/12 | UPI grocery | 1,240.00 | | 23,760.00\n03/12 | Salary | | 42,000.00 | 65,760.00\n05/12 | Rent | 18,000.00 | | 47,760.00\n09/12 | Electricity | 2,815.50 | | 45,444.50\n14/12 | Refund | | 899.00 | 46,343.50"],['A line missing',"opening | 25,000.00\n01/12 | UPI grocery | 1,240.00 | | 23,760.00\n03/12 | Salary | | 42,000.00 | 65,760.00\n09/12 | Electricity | 2,315.50 | | 45,444.50\n14/12 | Refund | | 899.00 | 46,343.50"],['All correct',"opening | 25,000.00\n01/12 | UPI grocery | 1,240.00 | | 23,760.00\n03/12 | Salary | | 42,000.00 | 65,760.00\n05/12 | Rent | 18,000.00 | | 47,760.00\n09/12 | Electricity | 2,315.50 | | 45,444.50\n14/12 | Refund | | 899.00 | 46,343.50"]],$=i=>document.getElementById(i),t=$('rbt');function go(){const r=check(t.value),n=r.filter(x=>x[0]==='fix').length,m=r.filter(x=>x[0]==='look').length;$('rbs').textContent=n?n+' line'+(n>1?'s':'')+' to fix.':m?m+' line'+(m>1?'s':'')+' for a person to look at.':'Every line adds up.';$('rbo').replaceChildren(...r.map(x=>{const l=document.createElement('li');l.className=x[0];l.textContent=x[1];return l}))}for(const [n,v] of X){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{t.value=v;go()};$('rbb').append(b)}t.oninput=go;t.value=X[0][1];go()})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI/ML Intern · Greater Noida</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Vision models in client work</h3><p>At Taiuo Tech I work on skin-analysis software in FastAPI, Next.js and Expo, with local vision models. It checks the photo before the model runs, and checks the model&#x27;s answer after.</p></div><div class="card"><h3>Speech in three languages</h3><p>My project Soul Yatri Voice is a speech assistant that runs locally in English, Hindi and Gujarati.</p></div><div class="card"><h3>Small fine-tuning experiments</h3><p>I&#x27;ve run three small Hindi fine-tuning experiments, 500 training steps in total.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t used LangChain, a vector database or RAG in client work. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">How does DivyaLens check a statement today?</h2><p>I can move to Greater Noida, work from your office and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI/ML Intern%20at%20DivyaNetra AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_DivyaNetra_AI_AI_ML_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with DivyaNetra AI. Colours and type follow <a href="https://www.divyanetraai.com/" rel="noopener nofollow">DivyaNetra AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
