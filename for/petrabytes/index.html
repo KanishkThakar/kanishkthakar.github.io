@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A check for well logs before they load · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One hidden marker turned an average of 72.7 into -2,445.2. The fix, and a working demo for the Full Stack Developer role at Petrabytes. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="One hidden marker turned an average of 72.7 into -2,445.2.">
+<meta property="og:description" content="One hidden marker turned an average of 72.7 into -2,445.2. The fix, and a working demo for the Full Stack Developer role at Petrabytes. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fafafa;--text:#0b1420;--muted:#4c5a68;--line:#dde1e6;--primary:#48278f;--onPrimary:#ffffff;--accent:#3172b0;--radius:4px;--display:'Manrope';--body:'Manrope';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/petrabytes/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/petrabytes/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A check for well logs before they load · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One hidden marker turned an average of 72.7 into -2,445.2. The fix, and a working demo for the Full Stack Developer role at Petrabytes. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Petrabytes. <a href="https://www.petrabytes.com/careers" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Petrabytes</span><span>Full Stack Developer · Bengaluru, office</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“validate this batch before load”<cite>— <a href="https://www.petrabytes.com/" rel="noopener nofollow" target="_blank">petrabytes.com, read 25 Dec 2026</a></cite></blockquote>
+<h1>One hidden marker turned an average of 72.7 into -2,445.2.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Petrabytes. Well log files store a missing reading as a number, and the header says which one. If a file also uses a second number, a simple loader treats it as real data. This demo checks a file before it loads. The wells are made up, and no Petrabytes data or code was used. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Check a well</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Average gamma ray in made-up Well B: 72.7 or -2,445.2</div><div>Two of its eight readings are -9999. The header only declares -999.25.</div><a href="https://kanishkthakar.github.io/for/petrabytes/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/petrabytes/</a></li><li><div class="meta">Read 25 Dec 2026 · lasio: files can hold other markers than the one in the header</div><div>lasio reads these files in Python. Its documented default, “common”, doesn’t list 9999. The “aggressive” setting does.</div><a href="https://lasio.readthedocs.io/en/latest/data-section.html" rel="noopener nofollow" target="_blank">https://lasio.readthedocs.io/en/latest/data-section.html</a></li><li><div class="meta">Read 25 Dec 2026 · Petrabytes: “Quality before ingestion”</div><div>The data engineering page says deep scans catch problems before they spread.</div><a href="https://www.petrabytes.com/service-data-engineering" rel="noopener nofollow" target="_blank">https://www.petrabytes.com/service-data-engineering</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Three made-up wells, two held.</h2><p>Each file has a depth column and a gamma ray column. The check doesn’t repair anything. It says what it found and leaves the decision to a person.</p><div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Well A</td><td>Load it</td><td>One missing reading, and it uses the declared marker</td></tr><tr><td>Well B</td><td>Hold</td><td>GR uses -9999 as a reading. The header only declares -999.25.</td></tr><tr><td>Well C</td><td>Hold</td><td>The header ends at 1007.5, the readings end at 1002.5.</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">las_check.py: look for markers the header doesn’t mention.</h2><p>It also holds files with skipped depths, readings that stop early, rows with the wrong number of values and negative gamma ray counts.</p><p>It covers a small part of the LAS 2.0 layout. Wrapped lines, text values and other formats such as DLIS and SEG-Y would need more work, and it runs on one file at a time, not in Spark.</p>
+<pre><code>&quot;&quot;&quot;Checks a small well log file (LAS 2.0 layout) before it is loaded. Holds the file when a person should look first.&quot;&quot;&quot;
+
+import math
+
+MARKERS = {-999.0, -999.25, -9999.0, -9999.25, -99999.0}  # numbers often used to mean &quot;no reading&quot;
+
+
+def read(text):
+    head, curves, rows, part = {}, [], [], &quot;&quot;
+    for line in text.strip().splitlines():
+        line = line.strip()
+        if not line or line.startswith(&quot;#&quot;):
+            continue
+        if line.startswith(&quot;~&quot;):
+            part = line[1:2].upper()
+        elif part == &quot;A&quot;:
+            rows.append([float(x) for x in line.split()])
+        elif part in &quot;WC&quot; and &quot;.&quot; in line:
+            name, rest = line.split(&quot;.&quot;, 1)
+            unit, _, value = rest.partition(&quot; &quot;)
+            if part == &quot;C&quot;:
+                curves.append((name.strip(), unit.strip()))
+            else:
+                head[name.strip()] = (unit.strip(), value.split(&quot;:&quot;)[0].strip())
+    return head, curves, rows
+
+
+def mean(values):
+    &quot;&quot;&quot;Average to one decimal. Adds whole hundredths, so Python and the browser get the same answer.&quot;&quot;&quot;
+    if not values:
+        return None
+    total, n = sum(math.floor(v * 100 + 0.5) for v in values), len(values)
+    return (2 * total + 10 * n) // (20 * n) / 10
+
+
+def check(text):
+    try:
+        head, curves, rows = read(text)
+        null, step, stop = (float(head[k][1]) for k in (&quot;NULL&quot;, &quot;STEP&quot;, &quot;STOP&quot;))
+    except (KeyError, ValueError):
+        return {&quot;load&quot;: False, &quot;why&quot;: [&quot;The header or a value can&#x27;t be read.&quot;], &quot;simple&quot;: None, &quot;clean&quot;: None}
+    if not rows or not curves or any(len(r) != len(curves) for r in rows):
+        return {&quot;load&quot;: False, &quot;why&quot;: [&quot;A row doesn&#x27;t have one value for each curve.&quot;], &quot;simple&quot;: None, &quot;clean&quot;: None}
+    why, bad = [], set()
+    depth = [r[0] for r in rows]
+    if any(abs(b - a - step) &gt; 1e-6 for a, b in zip(depth, depth[1:])):
+        why.append(&quot;The depths skip or repeat a step.&quot;)
+    if abs(depth[-1] - stop) &gt; 1e-6:
+        why.append(f&quot;The header ends at {stop:g}, the readings end at {depth[-1]:g}.&quot;)
+    for c, (name, _) in enumerate(curves[1:], 1):
+        found = sorted({r[c] for r in rows if r[c] in MARKERS and r[c] != null})
+        bad |= {(c, v) for v in found}
+        why += [f&quot;{name} uses {v:g} as a reading. The header only declares {null:g}.&quot; for v in found]
+        if name == &quot;GR&quot; and any(r[c] &lt; 0 and r[c] != null and r[c] not in MARKERS for r in rows):
+            why.append(&quot;GR has a negative reading, and a count can&#x27;t be negative.&quot;)
+    return {
+        &quot;load&quot;: not why,
+        &quot;why&quot;: why,
+        &quot;simple&quot;: mean([r[1] for r in rows if r[1] != null]),  # only the declared marker removed
+        &quot;clean&quot;: mean([r[1] for r in rows if r[1] != null and (1, r[1]) not in bad]),
+    }
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 -m unittest -v test_las_check
+test_a_clean_file_loads ... ok
+test_a_file_cut_short_holds ... ok
+test_a_negative_gamma_reading_holds ... ok
+test_a_skipped_depth_holds_the_file ... ok
+test_an_undeclared_marker_holds_the_file ... ok
+test_broken_text_holds_without_an_error ... ok
+test_the_browser_version_agrees_on_2000_made_up_files ... ok
+test_the_declared_marker_is_left_out ... ok
+test_the_same_number_is_fine_when_declared ... ok
+Ran 9 tests
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_las_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Check a well.</h2><p>Pick a well, or edit the file. Try changing NULL to -9999 in Well B.</p><div class="demo"><div id="lw"><style>#lw textarea{width:100%;min-height:300px;font-family:var(--mono,monospace);font-size:.92rem;padding:12px;border:1px solid var(--line);border-radius:6px;box-sizing:border-box}#lw .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}#lw .row div{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--bg)}#lw .row strong{display:block;font-size:1.4rem}#lw .hold{color:#b42318}#lw ul{margin:12px 0;padding-left:20px}#lw p{margin:12px 0}</style>
+<p><button type="button" data-w="Well A">Well A</button> <button type="button" data-w="Well B">Well B</button> <button type="button" data-w="Well C">Well C</button></p>
+<label for="lwT">The file. The wells are made up, and you can change any line.</label>
+<textarea id="lwT" spellcheck="false"></textarea>
+<div class="row"><div><span>Before loading</span><strong id="lwV" aria-live="polite"></strong></div><div><span>Average gamma ray, declared marker removed</span><strong id="lwS"></strong></div><div><span>Average gamma ray, both markers removed</span><strong id="lwC"></strong></div></div>
+<ul id="lwY"></ul>
+<script>(function(){
+var MARKERS = [-999, -999.25, -9999, -9999.25, -99999];
+function num(x) { if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(x)) throw new Error('not a number'); return Number(x); }
+function read(text) {
+  var head = {}, curves = [], rows = [], part = '';
+  text.trim().split(/\r?\n/).forEach(function (line) {
+    line = line.trim(); if (!line || line[0] === '#') return;
+    if (line[0] === '~') part = (line[1] || '').toUpperCase();
+    else if (part === 'A') rows.push(line.split(/\s+/).map(num));
+    else if ((part === 'W' || part === 'C') && line.indexOf('.') >= 0) {
+      var i = line.indexOf('.'), name = line.slice(0, i).trim(), rest = line.slice(i + 1), s = rest.indexOf(' ');
+      var value = s < 0 ? '' : rest.slice(s + 1);
+      if (part === 'C') curves.push(name); else head[name] = value.split(':')[0].trim();
+    }
+  });
+  return { head: head, curves: curves, rows: rows };
+}
+function mean(v) { if (!v.length) return null; var n = v.length, total = v.reduce(function (a, x) { return a + Math.floor(x * 100 + 0.5); }, 0); return Math.floor((2 * total + 10 * n) / (20 * n)) / 10; }
+function check(text) {
+  var f, nul, step, stop;
+  try { f = read(text); nul = num(f.head.NULL || ''); step = num(f.head.STEP || ''); stop = num(f.head.STOP || ''); }
+  catch (e) { return { load: false, why: ["The header or a value can't be read."], simple: null, clean: null }; }
+  var rows = f.rows, curves = f.curves;
+  if (!rows.length || !curves.length || rows.some(function (r) { return r.length !== curves.length; })) return { load: false, why: ["A row doesn't have one value for each curve."], simple: null, clean: null };
+  var why = [], firstBad = [], end = rows[rows.length - 1][0];
+  if (rows.some(function (r, i) { return i && Math.abs(r[0] - rows[i - 1][0] - step) > 1e-6; })) why.push('The depths skip or repeat a step.');
+  if (Math.abs(end - stop) > 1e-6) why.push('The header ends at ' + String(stop) + ', the readings end at ' + String(end) + '.');
+  curves.slice(1).forEach(function (name, k) {
+    var c = k + 1, all = rows.map(function (r) { return r[c]; });
+    var found = MARKERS.filter(function (m) { return m !== nul && all.indexOf(m) >= 0; }).sort(function (a, b) { return a - b; });
+    if (c === 1) firstBad = found;
+    found.forEach(function (v) { why.push(name + ' uses ' + String(v) + ' as a reading. The header only declares ' + String(nul) + '.'); });
+    if (name === 'GR' && all.some(function (v) { return v < 0 && v !== nul && MARKERS.indexOf(v) < 0; })) why.push("GR has a negative reading, and a count can't be negative.");
+  });
+  var one = rows.map(function (r) { return r[1]; }).filter(function (v) { return v !== undefined && v !== nul; });
+  return { load: !why.length, why: why, simple: mean(one), clean: mean(one.filter(function (v) { return firstBad.indexOf(v) < 0; })) };
+}
+
+var F={"Well A": "~Well\nSTRT.M 1000.0 : START\nSTOP.M 1003.5 : STOP\nSTEP.M 0.5 : STEP\nNULL. -999.25 : NULL\n~Curve\nDEPT.M : DEPTH\nGR.GAPI : GAMMA RAY\n~A\n1000.0 62.4\n1000.5 65.1\n1001.0 71.8\n1001.5 88.0\n1002.0 -999.25\n1002.5 91.2\n1003.0 79.5\n1003.5 66.3\n", "Well B": "~Well\nSTRT.M 1000.0 : START\nSTOP.M 1003.5 : STOP\nSTEP.M 0.5 : STEP\nNULL. -999.25 : NULL\n~Curve\nDEPT.M : DEPTH\nGR.GAPI : GAMMA RAY\n~A\n1000.0 58.9\n1000.5 61.2\n1001.0 -9999\n1001.5 -9999\n1002.0 84.7\n1002.5 90.1\n1003.0 77.6\n1003.5 63.5\n", "Well C": "~Well\nSTRT.M 1000.0 : START\nSTOP.M 1007.5 : STOP\nSTEP.M 0.5 : STEP\nNULL. -999.25 : NULL\n~Curve\nDEPT.M : DEPTH\nGR.GAPI : GAMMA RAY\n~A\n1000.0 70.2\n1000.5 72.9\n1001.0 75.0\n1001.5 81.4\n1002.0 79.8\n1002.5 74.1\n"},q=function(i){return document.getElementById(i)},t=q('lwT');
+function show(){var r=check(t.value),v=q('lwV'),y=q('lwY');v.textContent=r.load?'Load it':'Hold for a person';v.className=r.load?'':'hold';
+q('lwS').textContent=r.simple===null?'\u2013':r.simple+' GAPI';q('lwC').textContent=r.clean===null?'\u2013':r.clean+' GAPI';
+y.textContent='';(r.why.length?r.why:['Nothing found by these checks.']).forEach(function(w){var l=document.createElement('li');l.textContent=w;y.appendChild(l)})}
+[].forEach.call(document.querySelectorAll('#lw button'),function(b){b.addEventListener('click',function(){t.value=F[b.getAttribute('data-w')];show()})});
+t.addEventListener('input',show);t.value=F['Well B'];show()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full Stack Developer · Bengaluru, office</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>React and Python together</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native.</p></div><div class="card"><h3>Messy files into checked output</h3><p>My exam timetable generator takes a university’s inputs in a React front end, runs a Python service and returns a checked timetable with Excel, PDF and CSV exports.</p></div><div class="card"><h3>Evidence for every finding</h3><p>My project NyayaLens reads package labels with OCR behind a FastAPI service and keeps the evidence for every finding.</p></div><div class="card"><h3>What I would be learning</h3><p>PySpark, and how seismic, well log and sensor data are used, which I haven’t worked with.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on a small real task?</h2><p>I can move to Bengaluru and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full Stack Developer%20at%20Petrabytes">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Petrabytes_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Petrabytes. Colours and type follow <a href="https://www.petrabytes.com/careers" rel="noopener nofollow">Petrabytes’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
