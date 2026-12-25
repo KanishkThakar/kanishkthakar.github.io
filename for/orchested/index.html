@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>did the model improve, or was it luck? 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Round 2 scored higher. It also got worse at one thing. The fix, and a working demo for the AI Engineer Intern role at Orchested AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:title" content="Round 2 scored higher. It also got worse at one thing.">
+<meta property="og:description" content="Round 2 scored higher. It also got worse at one thing. The fix, and a working demo for the AI Engineer Intern role at Orchested AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f8fafc;--surface:#ffffff;--text:#0f172a;--muted:#475569;--line:#dbe2ea;--primary:#2563eb;--onPrimary:#ffffff;--accent:#1d4ed8;--radius:14px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/orchested/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/orchested/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="did the model improve, or was it luck? 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Round 2 scored higher. It also got worse at one thing. The fix, and a working demo for the AI Engineer Intern role at Orchested AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Orchested AI. <a href="https://www.orchestedai.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Orchested AI</span><span>AI Engineer Intern · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A fixed test gives you the same measure every time.”<cite>— <a href="https://www.orchestedai.com/services/ai-training-data" rel="noopener nofollow" target="_blank">From your training and evaluation data page, seen 25 Dec 2026</a></cite></blockquote>
+<h1>Round 2 scored higher. It also got worse at one thing.</h1>
+<p class="lede">Your home page checks each invoice for price, total and clause, round after round. This demo compares two rounds on the same invoices: what really improved, what broke, and what could be luck.</p>
+<div class="btns"><a class="btn" href="#demo">Compare two rounds</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Your example</div><div>“How a model gets better”: an invoice is checked against its contract for “Right price”, “Right total” and “Clause named”, over three rounds.</div><a href="https://www.orchestedai.com/" rel="noopener nofollow" target="_blank">https://www.orchestedai.com/</a></li><li><div class="meta">25 Dec 2026 · The internship</div><div>“Assist with model fine-tuning and optimisation.” “Document experiments and share findings with the team.”</div><a href="https://hiredoor.in/jobs/ai-engineer-intern-2a7e4c" rel="noopener nofollow" target="_blank">https://hiredoor.in/jobs/ai-engineer-intern-2a7e4c</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The total went from 47 to 52 out of 72.</h2><p>That looks like progress until you split it up. These 24 invoices are made up to show how one score can hide a step back.</p><p>This is an idea, not a fault in your method. I haven&#x27;t seen how you compare rounds.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Round 1</th><th scope="col">Round 2</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Price</td><td>11 of 24</td><td>21 of 24</td><td>A real gain</td></tr><tr><td>Total</td><td>15 of 24</td><td>18 of 24</td><td>Could be luck</td></tr><tr><td>Clause</td><td>21 of 24</td><td>13 of 24</td><td>A step back</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">rounds.py: only the cases that changed count.</h2><p>It asks how often a fair coin would split the fixed and broken cases that unevenly. Less than 1 time in 20 counts as real. If it can&#x27;t tell, it says how many fixes would settle it.</p><p>In the tests, 4,000 pairs of rounds with no real change were called a change less than 5% of the time.</p><p>Limits: both rounds must use the same cases, and ones the model wasn&#x27;t trained on. With many checks or many rounds, some will look real by luck, so the bar should be higher. No AI runs here. The version on this page matches Python on 8,000 random inputs.</p>
+<pre><code>&quot;&quot;&quot;Round 2 scored higher. Did the model get better, or was it luck? And what did it break?
+
+First line:  checks | price, total, clause
+Then:        case | what round 1 got right | what round 2 got right      (- means nothing right)
+
+Only cases that changed carry any news. If nothing really improved, each change is a coin toss: as likely to
+break a case as to fix one. So: how often would a fair coin split this unevenly, either way? (exact sign test)
+&quot;&quot;&quot;
+import re
+from math import comb
+
+
+def coin(fixed, broke):
+    &quot;&quot;&quot;Chance of a split at least this uneven from a fair coin, as (top, bottom) whole numbers.&quot;&quot;&quot;
+    n = fixed + broke
+    return min(2 * sum(comb(n, k) for k in range(min(fixed, broke) + 1)), 2**n), 2**n
+
+
+def clear(fixed, broke):
+    top, bottom = coin(fixed, broke)
+    return top * 20 &lt; bottom          # less than 1 time in 20
+
+
+def times(fixed, broke):
+    top, bottom = coin(fixed, broke)
+    t = (200 * top + bottom) // (2 * bottom)
+    return &quot;less than once in 100 tries&quot; if not t else &quot;every time&quot; if t &gt; 99 else f&quot;about {t} time{&#x27;s&#x27; * (t &gt; 1)} in 100&quot;
+
+
+def check(text):
+    split = lambda s: [w for w in (x.strip(&quot; \t&quot;) for x in s.split(&quot;,&quot;)) if w and w != &quot;-&quot;]
+    rows = [[c.strip(&quot; \t&quot;) for c in line.split(&quot;|&quot;)] for line in re.split(&quot;\r?\n&quot;, text) if line.strip(&quot; \t&quot;)]
+    names = split(rows[0][1]) if rows and len(rows[0]) == 2 else []
+    if not names or len(set(names)) != len(names):
+        return [[&quot;Set-up&quot;, &quot;look&quot;, &quot;Start with: checks | price, total, clause&quot;]]
+    cases, out, seen = [], [], set()
+    for r in rows[1:]:
+        if len(r) != 3 or not all(r):
+            out.append([r[0] or &quot;A line&quot;, &quot;look&quot;, &quot;Write it as: case | right in round 1 | right in round 2&quot;])
+        elif r[0] in seen:
+            out.append([r[0], &quot;look&quot;, &quot;This case is listed twice, so I left the second one out.&quot;])
+        elif [w for w in split(r[1]) + split(r[2]) if w not in names]:
+            out.append([r[0], &quot;look&quot;, &quot;This line uses a check that isn&#x27;t in the first line, so I left it out.&quot;])
+        else:
+            seen.add(r[0])
+            cases.append((r[0], split(r[1]), split(r[2])))
+    result = []
+    for name in names:
+        fixed = [c for c, a, b in cases if name in b and name not in a]
+        broke = [c for c, a, b in cases if name in a and name not in b]
+        f, b, n = len(fixed), len(broke), len(cases)
+        was = sum(name in a for _, a, _ in cases)
+        say = f&quot;Right on {was} of {n}, then {was + f - b} of {n}. &quot;
+        if not f + b:
+            result.append([name, &quot;look&quot;, say + &quot;No case changed, so there is nothing to judge.&quot;])
+            continue
+        say += f&quot;Fixed {f}, broke {b}{&#x27;: &#x27; + &#x27;, &#x27;.join(broke) if broke else &#x27;&#x27;}. A fair coin would split this unevenly {times(f, b)}&quot;
+        if clear(f, b):
+            result.append([name, &quot;ok&quot; if f &gt; b else &quot;fix&quot;, say + (&quot;, so this looks like a real gain.&quot; if f &gt; b else &quot;, so this looks like a real step back.&quot;)])
+        else:
+            need = max(f, b)
+            while not clear(need, b):
+                need += 1
+            result.append([name, &quot;look&quot;, say + f&quot;, so it could be luck. With {b} broken, {need} fixed would settle it.&quot;])
+    return result + out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_rounds), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_rounds</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">What really improved?</h2><p>The invoices are made up. Edit any line. Nothing leaves your browser.</p><div class="demo"><div id="ro"><style>#ro textarea{width:100%;box-sizing:border-box;min-height:250px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #64748b;border-radius:12px;background:#fff;color:#0f172a;margin:4px 0 12px;overflow:auto}#ro button{margin:0 8px 10px 0;min-height:44px}#ro ul{list-style:none;padding:0}#ro li{margin:14px 0;overflow-wrap:anywhere}#ro b{display:block}#ro .fix b{color:#a3211b}#ro .look b{color:#7a4b00}#ro .ok b{color:#0a5a3c}</style><div id="rob"></div><p aria-live="polite"><strong id="ros"></strong></p><ul id="roo"></ul><label for="rot">Case | right in round 1 | right in round 2</label><textarea id="rot" spellcheck="false" wrap="off"></textarea></div><script>
+function check(text) {
+  const trim = s => s.replace(/^[ \t]+|[ \t]+$/g, ''), split = s => s.split(',').map(trim).filter(w => w && w !== '-');
+  const coin = (f, b) => { const n = f + b; let c = 1n, sum = 1n; for (let k = 1; k <= Math.min(f, b); k++) { c = c * BigInt(n - k + 1) / BigInt(k); sum += c; } const all = 1n << BigInt(n); return [2n * sum < all ? 2n * sum : all, all]; };
+  const clear = (f, b) => { const [t, a] = coin(f, b); return t * 20n < a; };
+  const times = (f, b) => { const [p, a] = coin(f, b), t = Number((200n * p + a) / (2n * a)); return !t ? 'less than once in 100 tries' : t > 99 ? 'every time' : `about ${t} time${t > 1 ? 's' : ''} in 100`; };
+  const rows = text.split(/\r?\n/).filter(trim).map(l => l.split('|').map(trim)), names = rows.length && rows[0].length === 2 ? split(rows[0][1]) : [];
+  if (!names.length || new Set(names).size !== names.length) return [['Set-up', 'look', 'Start with: checks | price, total, clause']];
+  const cases = [], out = [], seen = new Set(), result = [];
+  for (const r of rows.slice(1)) {
+    if (r.length !== 3 || r.includes('')) out.push([r[0] || 'A line', 'look', 'Write it as: case | right in round 1 | right in round 2']);
+    else if (seen.has(r[0])) out.push([r[0], 'look', 'This case is listed twice, so I left the second one out.']);
+    else if (split(r[1]).concat(split(r[2])).some(w => !names.includes(w))) out.push([r[0], 'look', "This line uses a check that isn't in the first line, so I left it out."]);
+    else { seen.add(r[0]); cases.push([r[0], split(r[1]), split(r[2])]); }
+  }
+  for (const name of names) {
+    const fixed = cases.filter(([, a, b]) => b.includes(name) && !a.includes(name)), broke = cases.filter(([, a, b]) => a.includes(name) && !b.includes(name)).map(c => c[0]);
+    const f = fixed.length, b = broke.length, n = cases.length, was = cases.filter(c => c[1].includes(name)).length;
+    let say = `Right on ${was} of ${n}, then ${was + f - b} of ${n}. `;
+    if (!(f + b)) { result.push([name, 'look', say + 'No case changed, so there is nothing to judge.']); continue; }
+    say += `Fixed ${f}, broke ${b}${b ? ': ' + broke.join(', ') : ''}. A fair coin would split this unevenly ${times(f, b)}`;
+    if (clear(f, b)) result.push([name, f > b ? 'ok' : 'fix', say + (f > b ? ', so this looks like a real gain.' : ', so this looks like a real step back.')]);
+    else { let need = Math.max(f, b); while (!clear(need, b)) need++; result.push([name, 'look', say + `, so it could be luck. With ${b} broken, ${need} fixed would settle it.`]); }
+  }
+  return result.concat(out);
+}
+
+(function(){const X=[['24 invoices, two rounds',"checks | price, total, clause\nINV-01 | price, clause | price, total, clause\nINV-02 | total, clause | total, clause\nINV-03 | total, clause | total, clause\nINV-04 | price, clause | price, total, clause\nINV-05 | price, total, clause | price, total, clause\nINV-06 | clause | price, total\nINV-07 | total, clause | price, total, clause\nINV-08 | price | price, total, clause\nINV-09 | total, clause | price, total, clause\nINV-10 | total, clause | price, total, clause\nINV-11 | clause | price, clause\nINV-12 | clause | price\nINV-13 | price, clause | price\nINV-14 | price, total, clause | price, clause\nINV-15 | price, clause | price\nINV-16 | price, total, clause | price, total, clause\nINV-17 | total | price\nINV-18 | price, clause | price, total\nINV-19 | total, clause | price, total\nINV-20 | price, total, clause | price, total\nINV-21 | price, total, clause | price, total\nINV-22 | total, clause | price, total\nINV-23 | total, clause | total, clause\nINV-24 | total | price, total"],['Only 4 invoices',"checks | total\nINV-01 | total | -\nINV-02 | - | total\nINV-03 | - | total\nINV-04 | - | total"]],$=i=>document.getElementById(i),t=$('rot'),W={ok:'Real gain',fix:'Step back',look:'Can\u2019t tell yet'};function go(){const r=check(t.value),k=['ok','look','fix'].map(s=>r.filter(x=>x[1]===s).length);$('ros').textContent=k[0]+' real gain'+(k[0]===1?'':'s')+', '+k[2]+' step'+(k[2]===1?'':'s')+' back, '+k[1]+' to look at.';$('roo').replaceChildren(...r.map(x=>{const l=document.createElement('li'),b=document.createElement('b');l.className=x[1];b.textContent=x[0]+': '+W[x[1]];l.append(b,x[2]);return l}))}for(const [n,v] of X){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{t.value=v;go()};$('rob').append(b)}t.oninput=go;t.value=X[0][1];go()})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer Intern · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Small fine-tuning experiments</h3><p>I&#x27;ve run three small Hindi fine-tuning experiments, 500 training steps in total.</p></div><div class="card"><h3>Speech in three languages</h3><p>My project Soul Yatri Voice is a speech assistant that runs locally in English, Hindi and Gujarati.</p></div><div class="card"><h3>Checks around AI</h3><p>At Taiuo Tech I work on skin-analysis software in FastAPI, Next.js and Expo. It checks the photo before the model runs, and checks the model&#x27;s answer after.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t fine-tuned a model for a client. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">How do you decide a round was worth it?</h2><p>I can work remotely and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer Intern%20at%20Orchested AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Orchested_AI_AI_Engineer_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Orchested AI. Colours and type follow <a href="https://www.orchestedai.com/" rel="noopener nofollow">Orchested AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
