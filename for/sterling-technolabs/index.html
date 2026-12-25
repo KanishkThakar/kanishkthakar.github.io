@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>how big should the stock buffer be? 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="How big should the safety buffer be? The fix, and a working demo for the Software Developer role at Sterling Technolabs. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1f2ee">
+<meta property="og:title" content="How big should the safety buffer be?">
+<meta property="og:description" content="How big should the safety buffer be? The fix, and a working demo for the Software Developer role at Sterling Technolabs. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f1f2ee;--surface:#ffffff;--text:#121512;--muted:#4f574f;--line:#d3d7cf;--primary:#121512;--onPrimary:#ffffff;--accent:#3f5a0a;--radius:16px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/sterling-technolabs/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/sterling-technolabs/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="how big should the stock buffer be? 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="How big should the safety buffer be? The fix, and a working demo for the Software Developer role at Sterling Technolabs. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Sterling Technolabs. <a href="https://www.sterlingtechnolabs.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Sterling Technolabs</span><span>Software Developer · Pune, full time</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Retries, alerts and a safety buffer per channel so a delay doesn’t cause overselling.”<cite>— <a href="https://www.sterlingtechnolabs.com/blueprints/custom-inventory-management-software-multichannel" rel="noopener nofollow" target="_blank">From your inventory software blueprint, seen 25 Dec 2026</a></cite></blockquote>
+<h1>How big should the safety buffer be?</h1>
+<p class="lede">Too small and two channels sell the same tent. Too big and you turn buyers away with stock on the shelf. This demo replays a list of orders and finds the smallest buffer that oversells nothing.</p>
+<div class="btns"><a class="btn" href="#demo">Replay a sale</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Your blueprint</div><div>“Channel sync that pushes available stock to Shopify, Amazon and the wholesale portal within minutes, with safety buffers per channel.”</div><a href="https://www.sterlingtechnolabs.com/blueprints/custom-inventory-management-software-multichannel" rel="noopener nofollow" target="_blank">https://www.sterlingtechnolabs.com/blueprints/custom-inventory-management-software-multichannel</a></li><li><div class="meta">25 Dec 2026 · The role</div><div>“Build web applications and back ends for client projects, from first sprint to launch.”</div><a href="https://www.sterlingtechnolabs.com/careers" rel="noopener nofollow" target="_blank">https://www.sterlingtechnolabs.com/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Twelve tents, eight orders, eleven minutes.</h2><p>These orders are made up. Two channels sell from the same 12 tents, and each hears the real number every 10 minutes.</p><p>Your blueprint names the buffer but doesn&#x27;t say how you size it. You may well have a way already; this is one idea.</p><div class="tablewrap"><table><thead><tr><th scope="col">Buffer</th><th scope="col">Sync</th><th scope="col">Oversold</th><th scope="col">Refused with stock left</th></tr></thead><tbody><tr><td>2</td><td>10 min</td><td>1 order</td><td>0 orders</td></tr><tr><td>5</td><td>10 min</td><td>0 orders</td><td>0 orders</td></tr><tr><td>6</td><td>10 min</td><td>0 orders</td><td>2 orders</td></tr><tr><td>2</td><td>1 min</td><td>0 orders</td><td>2 orders</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">buffer.py: replay the orders, then try each buffer.</h2><p>Each channel sells from the last number it was told, less its own sales since. The replay marks every order as sold, oversold, or refused while there was enough stock.</p><p>It then tries buffers from zero up and stops at the first one that oversells nothing. It also shows what syncing every minute would do instead.</p><p>Limits: the answer fits the orders you replay, so use your busiest day. It assumes every sync arrives, one product and one warehouse, and no cancelled orders. The version on this page matches Python on 8,000 random inputs.</p>
+<pre><code>&quot;&quot;&quot;Two channels share one stock number, but each sees it a few minutes late. How big must the safety buffer be?
+
+First line:  stock 10 | buffer 1 | sync every 5 min
+Then:        time | channel | units wanted            (in time order)
+
+At each sync every channel is told: stock left, minus the buffer. In between, it only knows about its own sales.
+&quot;&quot;&quot;
+import re
+
+
+def replay(stock, buffer, every, orders):
+    &quot;&quot;&quot;What happens to each order: sold, oversold (accepted without stock) or refused (stock was there).&quot;&quot;&quot;
+    left, shown, last, told, out = stock, {}, None, 0, []
+    for minute, channel, units in orders:
+        if minute // every != last:
+            shown, last = {}, minute // every
+            told = max(0, left - buffer)
+        sees = shown.get(channel, told)
+        if units &gt; sees:
+            out.append(&quot;refused&quot; if units &lt;= left else &quot;none&quot;)
+            continue
+        shown[channel] = sees - units
+        out.append(&quot;oversold&quot; if units &gt; left else &quot;sold&quot;)
+        left = max(0, left - units)
+    return out, left
+
+
+def check(text):
+    rows = [[c.strip(&quot; \t&quot;) for c in line.split(&quot;|&quot;)] for line in re.split(&quot;\r?\n&quot;, text) if line.strip(&quot; \t&quot;)]
+    head = re.fullmatch(&quot;stock ([0-9]{1,3})\\|buffer ([0-9]{1,3})\\|sync every ([0-9]{1,3}) min&quot;, &quot;|&quot;.join(rows[0])) if rows else None
+    if not head or not int(head[1]) or not int(head[3]):
+        return [[&quot;Set-up&quot;, &quot;look&quot;, &quot;Start with: stock 10 | buffer 1 | sync every 5 min&quot;]]
+    stock, buffer, every = int(head[1]), int(head[2]), int(head[3])
+    orders, names, notes = [], [], []
+    for r in rows[1:]:
+        if len(r) != 3 or not r[1] or not re.fullmatch(&quot;([01][0-9]|2[0-3]):[0-5][0-9]&quot;, r[0]) or not re.fullmatch(&quot;[1-9][0-9]{0,2}&quot;, r[2]):
+            notes.append([r[0] or &quot;A line&quot;, &quot;look&quot;, &quot;Write it as: 10:03 | Amazon | 2&quot;])
+            continue
+        minute = int(r[0][:2]) * 60 + int(r[0][3:])
+        if orders and minute &lt; orders[-1][0]:
+            notes.append([r[0], &quot;look&quot;, &quot;This order is earlier than the one above it, so I left it out.&quot;])
+            continue
+        orders.append((minute, r[1], int(r[2])))
+        names.append(f&quot;{r[0]} {r[1]}, {r[2]}&quot;)
+    if not orders:
+        return [[&quot;Orders&quot;, &quot;look&quot;, &quot;Add at least one order.&quot;]] + notes
+    units = lambda ends, kind: sum(o[2] for o, e in zip(orders, ends) if e == kind)
+    ends, left = replay(stock, buffer, every, orders)
+    many = lambda n: f&quot;{n} order{&#x27;&#x27; if n == 1 else &#x27;s&#x27;}&quot;
+    over, lost = ends.count(&quot;oversold&quot;), ends.count(&quot;refused&quot;)
+    first = [f&quot;Buffer {buffer}&quot;, &quot;fix&quot; if over else &quot;ok&quot;, f&quot;{many(over)} oversold. {many(lost)} refused while there was enough stock. {left} left at the end.&quot;]
+    best = next(b for b in range(stock + 1) if &quot;oversold&quot; not in replay(stock, b, every, orders)[0])
+    ends_best, left_best = replay(stock, best, every, orders)
+    second = [&quot;Smallest safe buffer&quot;, &quot;look&quot; if best != buffer else &quot;ok&quot;,
+              f&quot;{best}. For these orders it oversells nothing, refuses {many(ends_best.count(&#x27;refused&#x27;))} while there was enough stock, and leaves {left_best} unsold.&quot;]
+    fast = replay(stock, buffer, 1, orders)[0].count(&quot;oversold&quot;)
+    third = [&quot;Same buffer, sync every minute&quot;, &quot;fix&quot; if fast else &quot;ok&quot;, f&quot;{many(fast)} oversold.&quot;]
+    why = {&quot;oversold&quot;: [&quot;fix&quot;, &quot;Accepted, but there wasn&#x27;t enough stock left.&quot;], &quot;refused&quot;: [&quot;look&quot;, &quot;Refused, though there was enough stock.&quot;]}
+    return [first, second, third] + [[n] + why[e] for n, e in zip(names, ends) if e in why] + notes
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_buffer), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_buffer</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Would this sale oversell?</h2><p>The orders are made up. Edit any line, or change the buffer. Nothing leaves your browser.</p><div class="demo"><div id="bu"><style>#bu textarea{width:100%;box-sizing:border-box;min-height:250px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #58605a;border-radius:12px;background:#ffffff;color:#121512;margin:4px 0 12px;overflow:auto}#bu button{margin:0 8px 10px 0;min-height:44px}#bu ul{list-style:none;padding:0}#bu li{margin:14px 0;overflow-wrap:anywhere}#bu b{display:block}#bu .fix b{color:#a3211b}#bu .look b{color:#7a4b00}#bu .ok b{color:#0a5a3c}</style><div id="bub"></div><p aria-live="polite"><strong id="bus"></strong></p><ul id="buo"></ul><label for="but">Time | channel | units</label><textarea id="but" spellcheck="false" wrap="off"></textarea></div><script>
+function check(text) {
+  const trim = s => s.replace(/^[ \t]+|[ \t]+$/g, ''), rows = text.split(/\r?\n/).filter(trim).map(l => l.split('|').map(trim));
+  const replay = (stock, buffer, every, orders) => {
+    let left = stock, shown = new Map(), last = null, told = 0; const out = [];
+    for (const [minute, channel, units] of orders) {
+      const slot = Math.floor(minute / every);
+      if (slot !== last) { shown = new Map(); last = slot; told = Math.max(0, left - buffer); }
+      const sees = shown.has(channel) ? shown.get(channel) : told;
+      if (units > sees) { out.push(units <= left ? 'refused' : 'none'); continue; }
+      shown.set(channel, sees - units); out.push(units > left ? 'oversold' : 'sold'); left = Math.max(0, left - units);
+    }
+    return [out, left];
+  };
+  const h = rows.length ? /^stock ([0-9]{1,3})\|buffer ([0-9]{1,3})\|sync every ([0-9]{1,3}) min$/.exec(rows[0].join('|')) : null;
+  if (!h || !+h[1] || !+h[3]) return [['Set-up', 'look', 'Start with: stock 10 | buffer 1 | sync every 5 min']];
+  const [stock, buffer, every] = h.slice(1).map(Number), orders = [], names = [], notes = [];
+  for (const r of rows.slice(1)) {
+    if (r.length !== 3 || !r[1] || !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(r[0]) || !/^[1-9][0-9]{0,2}$/.test(r[2])) { notes.push([r[0] || 'A line', 'look', 'Write it as: 10:03 | Amazon | 2']); continue; }
+    const minute = +r[0].slice(0, 2) * 60 + +r[0].slice(3);
+    if (orders.length && minute < orders[orders.length - 1][0]) { notes.push([r[0], 'look', 'This order is earlier than the one above it, so I left it out.']); continue; }
+    orders.push([minute, r[1], +r[2]]); names.push(`${r[0]} ${r[1]}, ${r[2]}`);
+  }
+  if (!orders.length) return [['Orders', 'look', 'Add at least one order.']].concat(notes);
+  const count = (e, k) => e.filter(x => x === k).length, many = n => `${n} order${n === 1 ? '' : 's'}`, [ends, left] = replay(stock, buffer, every, orders), over = count(ends, 'oversold');
+  let best = 0; while (replay(stock, best, every, orders)[0].includes('oversold')) best++;
+  const [endsBest, leftBest] = replay(stock, best, every, orders), fast = count(replay(stock, buffer, 1, orders)[0], 'oversold');
+  const why = { oversold: ['fix', "Accepted, but there wasn't enough stock left."], refused: ['look', 'Refused, though there was enough stock.'] };
+  return [
+    [`Buffer ${buffer}`, over ? 'fix' : 'ok', `${many(over)} oversold. ${many(count(ends, 'refused'))} refused while there was enough stock. ${left} left at the end.`],
+    ['Smallest safe buffer', best !== buffer ? 'look' : 'ok', `${best}. For these orders it oversells nothing, refuses ${many(count(endsBest, 'refused'))} while there was enough stock, and leaves ${leftBest} unsold.`],
+    ['Same buffer, sync every minute', fast ? 'fix' : 'ok', `${many(fast)} oversold.`],
+  ].concat(ends.flatMap((e, i) => why[e] ? [[names[i], ...why[e]]] : []), notes);
+}
+
+(function(){const X=[["Buffer 2", "stock 12 | buffer 2 | sync every 10 min\n10:01 | Shopify | 2\n10:02 | Amazon | 3\n10:04 | Shopify | 1\n10:06 | Amazon | 2\n10:07 | Shopify | 2\n10:08 | Amazon | 2\n10:09 | Shopify | 3\n10:12 | Amazon | 1"], ["Buffer 5", "stock 12 | buffer 5 | sync every 10 min\n10:01 | Shopify | 2\n10:02 | Amazon | 3\n10:04 | Shopify | 1\n10:06 | Amazon | 2\n10:07 | Shopify | 2\n10:08 | Amazon | 2\n10:09 | Shopify | 3\n10:12 | Amazon | 1"], ["Buffer 6", "stock 12 | buffer 6 | sync every 10 min\n10:01 | Shopify | 2\n10:02 | Amazon | 3\n10:04 | Shopify | 1\n10:06 | Amazon | 2\n10:07 | Shopify | 2\n10:08 | Amazon | 2\n10:09 | Shopify | 3\n10:12 | Amazon | 1"]],$=i=>document.getElementById(i),t=$('but'),W={"ok": "Good", "fix": "Oversold", "look": "Look"};function go(){const r=check(t.value),k=s=>r.filter(x=>x[1]===s).length;$('bus').textContent=r[0][0].startsWith('Buffer')?r[0][2]:'Check the list below.';$('buo').replaceChildren(...r.map(x=>{const l=document.createElement('li'),b=document.createElement('b');l.className=x[1];b.textContent=x[0]+': '+W[x[1]];l.append(b,x[2]);return l}))}for(const [n,v] of X){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{t.value=v;go()};$('bub').append(b)}t.oninput=go;t.value=X[0][1];go()})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Developer · Pune, full time</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>Client projects</h3><p>At Taiuo Tech I work on client projects for US companies, with Next.js and Expo in front and FastAPI and PostgreSQL behind.</p></div><div class="card"><h3>AI with checks around it</h3><p>I also work on skin-analysis software there. It checks the photo before the model runs, and checks the model&#x27;s answer after.</p></div><div class="card"><h3>Running operations</h3><p>I was Head of Operations at Go Shoonya from September 2022 to July 2025.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t built a Shopify or Amazon integration for a client. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">How do you size the buffer today?</h2><p>I can move to Pune and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Developer%20at%20Sterling Technolabs">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Sterling_Technolabs_Software_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Sterling Technolabs. Colours and type follow <a href="https://www.sterlingtechnolabs.com/" rel="noopener nofollow">Sterling Technolabs’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
