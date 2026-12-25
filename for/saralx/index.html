@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading spoken rupee amounts safely · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Paanch sau do.” Give 500, or 502? The fix, and a working demo for the AI Engineer role at SaralX. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="“Paanch sau do.” Give 500, or 502?">
+<meta property="og:description" content="“Paanch sau do.” Give 500, or 502? The fix, and a working demo for the AI Engineer role at SaralX. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#000000;--surface:#121212;--text:#f2f2f2;--muted:#c4c4c4;--line:#3a3a3a;--primary:#f0d801;--onPrimary:#002567;--accent:#f0d801;--radius:12px;--display:'Poppins';--body:'Poppins';--mono:'JetBrains Mono';--dw:600;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/saralx/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/saralx/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reading spoken rupee amounts safely · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Paanch sau do.” Give 500, or 502? The fix, and a working demo for the AI Engineer role at SaralX. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with SaralX. <a href="https://saralx.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → SaralX</span><span>AI Engineer · JP Nagar, Bengaluru, on site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“confirmation flows for money movement”<cite>— <a href="https://saralx.com/wp-content/uploads/2026/07/AI-Engineer-Job-Description.pdf" rel="noopener nofollow" target="_blank">SaralX’s AI Engineer job description, read 25 Dec 2026</a></cite></blockquote>
+<h1>“Paanch sau do.” Give 500, or 502?</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with SaralX. In a banking app that listens, the amount is the one word you can’t get wrong. Hindi speakers say dhai, sava and sadhe, and “do” means both “two” and “give”. This demo reads those amounts, asks when there are two meanings, and says the number back before anything moves. It starts from text, with no speech or AI model. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try a sentence</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · 132 combinations of fraction word, number and unit read correctly</div><div>Each was checked against the plain arithmetic, such as sadhe teen hazaar = 3,500.</div><a href="https://kanishkthakar.github.io/for/saralx/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/saralx/</a></li><li><div class="meta">Read 25 Dec 2026 · The role builds a voice copilot for banks in English, Hindi and Indic languages</div><div>The job description uses “transfer ₹5,000” as an example of what a customer might say.</div><a href="https://saralx.com/wp-content/uploads/2026/07/AI-Engineer-Job-Description.pdf" rel="noopener nofollow" target="_blank">https://saralx.com/wp-content/uploads/2026/07/AI-Engineer-Job-Description.pdf</a></li><li><div class="meta">Read 25 Dec 2026 · SaralX makes websites and apps accessible to people with disabilities</div><div>So every control here has a label and works by keyboard, and replies are announced to screen readers.</div><a href="https://saralx.com/" rel="noopener nofollow" target="_blank">https://saralx.com/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Knowing the counting words isn’t enough.</h2><p>The simple version knows ek, do, teen, sau, hazaar and lakh. It skips words it doesn’t know, so it still returns a number, and the number is wrong.</p><div class="tablewrap"><table><thead><tr><th scope="col">The customer says</th><th scope="col">Counting words only</th><th scope="col">Whole phrase</th></tr></thead><tbody><tr><td>Rahul ko 5000 bhejo</td><td>₹5,000</td><td>₹5,000</td></tr><tr><td>Rahul ko dhai hazaar bhejo</td><td>₹1,000</td><td>₹2,500</td></tr><tr><td>Rahul ko sadhe teen hazaar bhejo</td><td>₹3,000</td><td>₹3,500</td></tr><tr><td>Rahul ko paune do lakh bhejo</td><td>₹2,00,000</td><td>₹1,75,000</td></tr><tr><td>Rahul ko paanch sau do</td><td>₹502</td><td>Asks: ₹500 or ₹502?</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">amount.js: one clear amount, or a question.</h2><p>The reader returns an amount only when there’s one meaning. A number word it doesn’t know, two amounts, or a final “do” all lead to a question.</p><p>It knows the common counting words, not all of 1 to 99, and nothing above lakh. Real speech also brings misheard words, which would need testing with recorded callers.</p>
+<pre><code>// Reads the rupee amount in a spoken Hindi or Hinglish request, for example &quot;Rahul ko dhai hazaar bhejo&quot;.
+// It returns { rupees } when there is one clear reading, or { ask } when a person should be asked.
+const make = (rows) =&gt; new Map(rows.flatMap(([v, words]) =&gt; words.split(&#x27; &#x27;).map((w) =&gt; [w, v])));
+const NUM = make([[1, &#x27;ek एक one&#x27;], [2, &#x27;two&#x27;], [3, &#x27;teen tin तीन three&#x27;], [4, &#x27;char chaar चार four&#x27;], [5, &#x27;paanch panch पांच पाँच five&#x27;],
+  [6, &#x27;chhe chhah che छह छः six&#x27;], [7, &#x27;saat सात seven&#x27;], [8, &#x27;aath आठ eight&#x27;], [9, &#x27;nau नौ nine&#x27;], [10, &#x27;das दस ten&#x27;], [11, &#x27;gyarah ग्यारह&#x27;],
+  [12, &#x27;barah baarah बारह&#x27;], [13, &#x27;terah तेरह&#x27;], [14, &#x27;chaudah चौदह&#x27;], [15, &#x27;pandrah पंद्रह पन्द्रह&#x27;], [16, &#x27;solah सोलह&#x27;], [17, &#x27;satrah सत्रह&#x27;],
+  [18, &#x27;atharah अठारह&#x27;], [19, &#x27;unnis उन्नीस&#x27;], [20, &#x27;bees बीस twenty&#x27;], [25, &#x27;pachees pachis पच्चीस&#x27;], [30, &#x27;tees तीस thirty&#x27;], [40, &#x27;chalis chaalis चालीस forty&#x27;],
+  [50, &#x27;pachas pachaas पचास fifty&#x27;], [60, &#x27;saath साठ sixty&#x27;], [70, &#x27;sattar सत्तर seventy&#x27;], [75, &#x27;pachhattar पचहत्तर&#x27;], [80, &#x27;assi अस्सी eighty&#x27;], [90, &#x27;nabbe नब्बे ninety&#x27;],
+  [1.5, &#x27;dedh डेढ़ डेढ&#x27;], [2.5, &#x27;dhai dhaai adhai ढाई&#x27;]]);
+const UNIT = make([[100, &#x27;sau सौ hundred&#x27;], [1000, &#x27;hazaar hazar हज़ार हजार thousand&#x27;], [100000, &#x27;lakh laakh लाख&#x27;]]);
+const PART = make([[&#x27;sava&#x27;, &#x27;sava savaa सवा&#x27;], [&#x27;sadhe&#x27;, &#x27;sadhe saadhe साढ़े साढे&#x27;], [&#x27;paune&#x27;, &#x27;paune पौने&#x27;]]);
+const RUPEE = new Set(&#x27;rupaye rupay rupees rupee rupe rs रुपये रुपए रुपया&#x27;.split(&#x27; &#x27;));
+const PLAIN = new Set(&#x27;ko को se से mein me में ka ke की का के please bas sirf abhi transfer send bhejo भेजो aur और&#x27;.split(&#x27; &#x27;)); // may come before a bare &quot;hazaar&quot;
+const STEM = new Set(&#x27;de bhej kar daal dal दे भेज कर डाल&#x27;.split(&#x27; &#x27;)); // &quot;bhej do&quot; means &quot;send it&quot;
+const DO = new Set([&#x27;do&#x27;, &#x27;दो&#x27;]); // &quot;do&quot; means both &quot;two&quot; and &quot;give&quot;
+
+const words = (text) =&gt; text.toLowerCase().normalize(&#x27;NFC&#x27;).replace(/(\d),(?=\d)/g, &#x27;$1&#x27;).replace(/₹\s*/g, &#x27; &#x27;)
+  .split(/[^\p{L}\p{M}\d.]+/u).map((w) =&gt; w.replace(/^\.+|\.+$/g, &#x27;&#x27;)).filter(Boolean);
+
+export function readAmount(text) {
+  const w = words(text), found = [];
+  for (let i = 0; i &lt; w.length;) {
+    let total = 0, last = Infinity, used = false, j = i;
+    while (j &lt; w.length) {
+      const start = j;
+      if (DO.has(w[j]) &amp;&amp; !STEM.has(w[j - 1]) &amp;&amp; used &amp;&amp; !UNIT.has(w[j + 1]) &amp;&amp; !RUPEE.has(w[j + 1])) return { ask: &#x27;do&#x27;, options: [total, total + 2] };
+      const part = PART.get(w[j]);
+      if (part) j++;
+      let n = /^\d+(\.\d+)?$/.test(w[j]) ? Number(w[j]) : NUM.get(w[j]);
+      const digits = n !== undefined &amp;&amp; !NUM.has(w[j]);
+      if (n === undefined &amp;&amp; DO.has(w[j]) &amp;&amp; !STEM.has(w[j - 1]) &amp;&amp; (UNIT.has(w[j + 1]) || RUPEE.has(w[j + 1]))) n = 2;
+      if (n !== undefined) j++;
+      const unit = UNIT.get(w[j]);
+      if (unit) j++;
+      if (part &amp;&amp; n === undefined &amp;&amp; !unit) return { ask: &#x27;unclear&#x27; };
+      if (n === undefined &amp;&amp; !unit) { j = start; break; }
+      if (!unit &amp;&amp; !used &amp;&amp; !digits &amp;&amp; !part &amp;&amp; !RUPEE.has(w[j])) { j = start; break; } // &quot;ek transfer karna hai&quot;: not an amount
+      if (n === undefined &amp;&amp; !part &amp;&amp; (used || (start &gt; 0 &amp;&amp; !PLAIN.has(w[start - 1])))) return { ask: &#x27;unclear&#x27; }; // a number word it doesn&#x27;t know
+      if (part === &#x27;sadhe&#x27; &amp;&amp; n === undefined) return { ask: &#x27;unclear&#x27; };
+      if (unit &amp;&amp; unit &gt;= last) return { ask: &#x27;unclear&#x27; };
+      const value = (n ?? 1) + ({ sava: 0.25, sadhe: 0.5, paune: -0.25 }[part] ?? 0);
+      total += value * (unit ?? 1);
+      used = true;
+      if (!unit) break;
+      last = unit;
+    }
+    if (used) found.push(total);
+    i = Math.max(j, i + 1);
+  }
+  if (!found.length) return { ask: &#x27;none&#x27; };
+  if (found.length &gt; 1) return { ask: &#x27;two&#x27;, options: found };
+  return Number.isInteger(found[0]) &amp;&amp; found[0] &gt; 0 ? { rupees: found[0] } : { ask: &#x27;unclear&#x27; };
+}
+
+// The shortcut to compare with: it knows the counting words and the units, but not dhai, sava or a &quot;do&quot; that means &quot;give&quot;.
+export function simpleRead(text) {
+  let total = 0, n = null;
+  for (const x of words(text)) {
+    const v = /^\d+$/.test(x) ? Number(x) : DO.has(x) ? 2 : Number.isInteger(NUM.get(x)) ? NUM.get(x) : null;
+    if (v !== null) n = v;
+    else if (UNIT.has(x)) { total += (n ?? 1) * UNIT.get(x); n = null; }
+  }
+  return total + (n ?? 0);
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test amount.test.js
+✔ plain amounts in digits, Hinglish and Hindi
+✔ dedh, dhai, sava, sadhe and paune
+✔ &quot;do&quot; as two
+✔ &quot;do&quot; as give, when it is clear
+✔ &quot;paanch sau do&quot; could be 500 or 502, so it asks
+✔ it asks when there is no amount, two amounts, or a number word it does not know
+✔ every fraction word with every counting word and unit matches the arithmetic
+✔ the simple reader gets the money wrong on fraction words and on a final &quot;do&quot;
+ℹ pass 8
+ℹ fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test amount.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Say an amount the way people say it.</h2><p>Pick an example or type your own, in Hinglish, Hindi or digits.</p><div class="demo"><div id="sx"><style>#sx label{display:block;font-weight:600;margin-bottom:6px}#sx input{width:100%;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:10px;border:1px solid var(--muted);background:var(--bg);color:var(--text)}#sx .try{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}#sx button{font:inherit;padding:9px 15px;border-radius:30px;border:1px solid var(--muted);background:transparent;color:var(--text);cursor:pointer}#sx button.go{background:#f0d801;color:#002567;border-color:#f0d801;font-weight:600}#sx .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}#sx .row>div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}#sx .big{font-size:1.35rem;font-weight:600;margin:8px 0;color:var(--text)}#sx .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#sx :focus-visible,#sxA:focus{outline:2px solid #f0d801;outline-offset:3px}#sx .bad{color:#ff9d8f}</style>
+<label for="sxT">What the customer says</label><input id="sxT" type="text" autocomplete="off" value="Rahul ko dhai hazaar bhejo">
+<div class="try" role="group" aria-label="Examples"></div>
+<div class="row"><div><strong>Knows only the counting words</strong><p class="big" id="sxS"></p><p id="sxN"></p></div><div><strong>Reads the whole phrase</strong><p class="big" id="sxA" role="status" tabindex="-1"></p><div class="acts" id="sxB"></div></div></div>
+<script>(function(){
+// Reads the rupee amount in a spoken Hindi or Hinglish request, for example "Rahul ko dhai hazaar bhejo".
+// It returns { rupees } when there is one clear reading, or { ask } when a person should be asked.
+const make = (rows) => new Map(rows.flatMap(([v, words]) => words.split(' ').map((w) => [w, v])));
+const NUM = make([[1, 'ek एक one'], [2, 'two'], [3, 'teen tin तीन three'], [4, 'char chaar चार four'], [5, 'paanch panch पांच पाँच five'],
+  [6, 'chhe chhah che छह छः six'], [7, 'saat सात seven'], [8, 'aath आठ eight'], [9, 'nau नौ nine'], [10, 'das दस ten'], [11, 'gyarah ग्यारह'],
+  [12, 'barah baarah बारह'], [13, 'terah तेरह'], [14, 'chaudah चौदह'], [15, 'pandrah पंद्रह पन्द्रह'], [16, 'solah सोलह'], [17, 'satrah सत्रह'],
+  [18, 'atharah अठारह'], [19, 'unnis उन्नीस'], [20, 'bees बीस twenty'], [25, 'pachees pachis पच्चीस'], [30, 'tees तीस thirty'], [40, 'chalis chaalis चालीस forty'],
+  [50, 'pachas pachaas पचास fifty'], [60, 'saath साठ sixty'], [70, 'sattar सत्तर seventy'], [75, 'pachhattar पचहत्तर'], [80, 'assi अस्सी eighty'], [90, 'nabbe नब्बे ninety'],
+  [1.5, 'dedh डेढ़ डेढ'], [2.5, 'dhai dhaai adhai ढाई']]);
+const UNIT = make([[100, 'sau सौ hundred'], [1000, 'hazaar hazar हज़ार हजार thousand'], [100000, 'lakh laakh लाख']]);
+const PART = make([['sava', 'sava savaa सवा'], ['sadhe', 'sadhe saadhe साढ़े साढे'], ['paune', 'paune पौने']]);
+const RUPEE = new Set('rupaye rupay rupees rupee rupe rs रुपये रुपए रुपया'.split(' '));
+const PLAIN = new Set('ko को se से mein me में ka ke की का के please bas sirf abhi transfer send bhejo भेजो aur और'.split(' ')); // may come before a bare "hazaar"
+const STEM = new Set('de bhej kar daal dal दे भेज कर डाल'.split(' ')); // "bhej do" means "send it"
+const DO = new Set(['do', 'दो']); // "do" means both "two" and "give"
+
+const words = (text) => text.toLowerCase().normalize('NFC').replace(/(\d),(?=\d)/g, '$1').replace(/₹\s*/g, ' ')
+  .split(/[^\p{L}\p{M}\d.]+/u).map((w) => w.replace(/^\.+|\.+$/g, '')).filter(Boolean);
+
+function readAmount(text) {
+  const w = words(text), found = [];
+  for (let i = 0; i < w.length;) {
+    let total = 0, last = Infinity, used = false, j = i;
+    while (j < w.length) {
+      const start = j;
+      if (DO.has(w[j]) && !STEM.has(w[j - 1]) && used && !UNIT.has(w[j + 1]) && !RUPEE.has(w[j + 1])) return { ask: 'do', options: [total, total + 2] };
+      const part = PART.get(w[j]);
+      if (part) j++;
+      let n = /^\d+(\.\d+)?$/.test(w[j]) ? Number(w[j]) : NUM.get(w[j]);
+      const digits = n !== undefined && !NUM.has(w[j]);
+      if (n === undefined && DO.has(w[j]) && !STEM.has(w[j - 1]) && (UNIT.has(w[j + 1]) || RUPEE.has(w[j + 1]))) n = 2;
+      if (n !== undefined) j++;
+      const unit = UNIT.get(w[j]);
+      if (unit) j++;
+      if (part && n === undefined && !unit) return { ask: 'unclear' };
+      if (n === undefined && !unit) { j = start; break; }
+      if (!unit && !used && !digits && !part && !RUPEE.has(w[j])) { j = start; break; } // "ek transfer karna hai": not an amount
+      if (n === undefined && !part && (used || (start > 0 && !PLAIN.has(w[start - 1])))) return { ask: 'unclear' }; // a number word it doesn't know
+      if (part === 'sadhe' && n === undefined) return { ask: 'unclear' };
+      if (unit && unit >= last) return { ask: 'unclear' };
+      const value = (n ?? 1) + ({ sava: 0.25, sadhe: 0.5, paune: -0.25 }[part] ?? 0);
+      total += value * (unit ?? 1);
+      used = true;
+      if (!unit) break;
+      last = unit;
+    }
+    if (used) found.push(total);
+    i = Math.max(j, i + 1);
+  }
+  if (!found.length) return { ask: 'none' };
+  if (found.length > 1) return { ask: 'two', options: found };
+  return Number.isInteger(found[0]) && found[0] > 0 ? { rupees: found[0] } : { ask: 'unclear' };
+}
+
+// The shortcut to compare with: it knows the counting words and the units, but not dhai, sava or a "do" that means "give".
+function simpleRead(text) {
+  let total = 0, n = null;
+  for (const x of words(text)) {
+    const v = /^\d+$/.test(x) ? Number(x) : DO.has(x) ? 2 : Number.isInteger(NUM.get(x)) ? NUM.get(x) : null;
+    if (v !== null) n = v;
+    else if (UNIT.has(x)) { total += (n ?? 1) * UNIT.get(x); n = null; }
+  }
+  return total + (n ?? 0);
+}
+
+var q=function(i){return document.getElementById(i)},rs=function(n){return '\u20b9'+n.toLocaleString('en-IN')},T=q('sxT');
+var EX=['Rahul ko dhai hazaar bhejo','Rahul ko paanch sau do','Meera ko साढ़े तीन हज़ार भेजो','Transfer ₹5,000 to Meera','sava lakh transfer karo','500 nahi 700 bhejo'];
+function acts(list){q('sxB').textContent='';list.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a[0];if(a[2])b.className='go';b.addEventListener('click',function(){a[1]();q('sxA').focus()});q('sxB').appendChild(b)})}
+function say(t){q('sxA').textContent=t}
+function confirm(n){say('Send '+rs(n)+'. Is that right?');acts([['Yes, send '+rs(n),function(){say(rs(n)+' sent. (Pretend money.)');acts([])},1],['No',function(){say('Nothing was sent. How much should I send?');acts([])}]])}
+function run(){var r=readAmount(T.value),s=simpleRead(T.value);q('sxS').textContent=s?'Would send '+rs(s):'No amount found';
+var wrong=r.rupees?r.rupees!==s:s>0;q('sxN').textContent=!wrong?'Same amount here.':r.rupees?'The customer said '+rs(r.rupees)+'.':'It guesses instead of asking.';q('sxN').className=wrong?'bad':'';
+if(r.rupees)return confirm(r.rupees);
+if(r.ask==='do'||r.ask==='two'&&r.options.length===2){say('Did you mean '+rs(r.options[0])+' or '+rs(r.options[1])+'?');return acts(r.options.map(function(n){return [rs(n),function(){confirm(n)}]}))}
+say(r.ask==='none'?'How much should I send?':'I didn\u2019t catch the amount. Please say it again.');acts([])}
+EX.forEach(function(e){var b=document.createElement('button');b.type='button';b.textContent=e;b.addEventListener('click',function(){T.value=e;run()});document.querySelector('#sx .try').appendChild(b)});
+T.addEventListener('input',run);run()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer · JP Nagar, Bengaluru, on site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software. I speak English, Hindi and Gujarati.</p><div class="cards"><div class="card"><h3>A voice agent, built by hand</h3><p>I built Soul Yatri Voice, an on-device speech-to-speech prototype in English, Hindi and Gujarati, with audio streaming, interruptions and session memory.</p></div><div class="card"><h3>Hindi speech and LoRA</h3><p>I ran three small LoRA experiments on Hindi speech, 500 training steps in total. That’s a start, not a finished voice.</p></div><div class="card"><h3>APIs and apps for clients</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native, with local vision models.</p></div><div class="card"><h3>What I would be learning</h3><p>Running voice for real bank customers, retrieval over bank documents, and phone audio. I haven’t done those in production.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one banking request?</h2><p>I can work from JP Nagar and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer%20at%20SaralX">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_SaralX_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with SaralX. Colours and type follow <a href="https://saralx.com/" rel="noopener nofollow">SaralX’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
