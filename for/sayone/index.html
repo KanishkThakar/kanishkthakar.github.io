@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wrong data, no error: 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="No error. Wrong weight on half the shipments. The fix, and a working demo for the Fullstack Developer role at SayOne Technologies. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="No error. Wrong weight on half the shipments.">
+<meta property="og:description" content="No error. Wrong weight on half the shipments. The fix, and a working demo for the Fullstack Developer role at SayOne Technologies. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f6fa;--text:#111111;--muted:#50545e;--line:#d9dce5;--primary:#111111;--onPrimary:#ffffff;--accent:#2b50c8;--radius:16px;--display:'Nunito';--body:'Nunito';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/sayone/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/sayone/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="wrong data, no error: 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="No error. Wrong weight on half the shipments. The fix, and a working demo for the Fullstack Developer role at SayOne Technologies. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with SayOne Technologies. <a href="https://www.sayonetech.com/career/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → SayOne Technologies</span><span>Fullstack Developer · Infopark, Kochi</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“will not throw an error; it will just produce wrong data that looks plausible.”<cite>— <a href="https://www.sayonetech.com/blog/tms-integration-erp-wms-carrier-api-edi/" rel="noopener nofollow" target="_blank">From your TMS integration guide, 10 December 2026, on field mismatches</a></cite></blockquote>
+<h1>No error. Wrong weight on half the shipments.</h1>
+<p class="lede">Your guide warns about units and status codes that mean one thing in the warehouse system and another in the transport system. This demo compares the two and names the cause: a unit, a mixed-up code, or just a wrong number.</p>
+<div class="btns"><a class="btn" href="#demo">Compare the two systems</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Your guide</div><div>“Most TMS integration failures are not dramatic outages; they are quiet data drift that nobody notices until a shipment goes missing or an invoice does not match.”</div><a href="https://www.sayonetech.com/blog/tms-integration-erp-wms-carrier-api-edi/" rel="noopener nofollow" target="_blank">https://www.sayonetech.com/blog/tms-integration-erp-wms-carrier-api-edi/</a></li><li><div class="meta">25 Dec 2026 · The role</div><div>“Design RESTful APIs using Django, Flask, or FastAPI for web and mobile apps”</div><a href="https://www.sayonetech.com/career/" rel="noopener nofollow" target="_blank">https://www.sayonetech.com/career/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Six shipments, and both systems look fine.</h2><p>These shipments are made up. Every value is a normal one, so a check for missing or badly formed data would pass them all.</p><p>This is an idea built on your guide, not a fault I found in your work.</p><div class="tablewrap"><table><thead><tr><th scope="col">Field</th><th scope="col">What a glance shows</th><th scope="col">What the demo says</th></tr></thead><tbody><tr><td>Weight, 3 shipments</td><td>Numbers differ</td><td>Kilograms in one system, pounds in the other</td></tr><tr><td>Weight, 1 shipment</td><td>60 and 66</td><td>No usual unit explains it</td></tr><tr><td>Status PK</td><td>Packed</td><td>Became Shipped once</td></tr><tr><td>Status ST</td><td>Packed</td><td>Same as PK, so the TMS can&#x27;t tell them apart</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">drift.py: name the cause, not just the gap.</h2><p>For numbers, it checks whether the gap fits a common unit pair, within 1%. For codes, it looks for one code that became two things, and two codes that became one.</p><p>Limits: it knows five unit pairs, and it needs both systems&#x27; values side by side. If two codes are meant to merge, that isn&#x27;t a mistake, so it says “look” and not “wrong”. A split code with equal counts needs a person to decide which is right.</p><p>The version on this page matches Python on 8,000 random inputs.</p>
+<pre><code>&quot;&quot;&quot;Two systems, one shipment. Which fields disagree without raising an error?
+
+One line per value:  shipment | field | what the WMS says | what the TMS says
+
+Numbers: is the gap a unit (kg read as lb), or just a wrong number?
+Codes:   does one WMS code become two things in the TMS, or do two codes become one?
+&quot;&quot;&quot;
+import re
+
+UNITS = [(&quot;lb&quot;, &quot;kg&quot;, 22046, 10000), (&quot;g&quot;, &quot;kg&quot;, 1000, 1), (&quot;oz&quot;, &quot;lb&quot;, 16, 1), (&quot;inches&quot;, &quot;feet&quot;, 12, 1), (&quot;cm&quot;, &quot;inches&quot;, 254, 100)]
+NUMBER = &quot;([0-9]{1,6})(?:\\.([0-9]{1,2}))?&quot;
+
+
+def close(a, b, up, down):
+    &quot;&quot;&quot;Is b within 1% of a * up / down? Whole numbers only, so no rounding surprises.&quot;&quot;&quot;
+    return abs(b * down - a * up) * 100 &lt;= a * up
+
+
+def unit(a, b):
+    if a and b:
+        for small, big, up, down in UNITS:
+            if close(a, b, up, down):
+                return f&quot;{big} in the WMS but {small} in the TMS&quot;
+            if close(b, a, up, down):
+                return f&quot;{small} in the WMS but {big} in the TMS&quot;
+    return &quot;&quot;
+
+
+def check(text):
+    fields, out, seen = {}, [], set()
+    for line in re.split(&quot;\r?\n&quot;, text):
+        r = [c.strip(&quot; \t&quot;) for c in line.split(&quot;|&quot;)]
+        if r == [&quot;&quot;]:
+            continue
+        if len(r) != 4 or not all(r):
+            out.append([r[0] or &quot;A line&quot;, &quot;look&quot;, &quot;Write it as: SH-101 | weight | 120 | 264.6&quot;])
+        elif (r[0], r[1]) in seen:
+            out.append([r[0], &quot;look&quot;, f&quot;{r[1]} is listed twice for this shipment, so I left the second one out.&quot;])
+        else:
+            seen.add((r[0], r[1]))
+            fields.setdefault(r[1], []).append((r[0], r[2], r[3]))
+    result = []
+    for name, rows in fields.items():
+        pairs = [(re.fullmatch(NUMBER, a), re.fullmatch(NUMBER, b)) for _, a, b in rows]
+        if all(a and b for a, b in pairs):
+            value = lambda m: int(m[1]) * 100 + int((m[2] or &quot;&quot;).ljust(2, &quot;0&quot;) or 0)
+            reasons, wrong = {}, []
+            for (ship, a, b), (x, y) in zip(rows, pairs):
+                x, y = value(x), value(y)
+                if x == y or (x and close(x, y, 1, 1)):
+                    continue
+                why = unit(x, y)
+                reasons.setdefault(why, []).append(ship) if why else wrong.append(f&quot;{ship} ({a} and {b})&quot;)
+            for why, ships in reasons.items():
+                where = &quot;every shipment&quot; if len(ships) == len(rows) else f&quot;{len(ships)} of {len(rows)}: {&#x27;, &#x27;.join(ships)}&quot;
+                result.append([name, &quot;fix&quot;, f&quot;Looks like {why}, on {where}.&quot;])
+            if wrong:
+                result.append([name, &quot;fix&quot;, f&quot;Different numbers, and no usual unit explains it: {&#x27;, &#x27;.join(wrong)}.&quot;])
+            if not reasons and not wrong:
+                result.append([name, &quot;ok&quot;, f&quot;Agrees on {len(rows)} of {len(rows)}.&quot;])
+            continue
+        codes, found = {}, False
+        for ship, a, b in rows:
+            codes.setdefault(a, {}).setdefault(b, []).append(ship)
+        for a, to in codes.items():
+            if len(to) &gt; 1:
+                found = True
+                parts = &quot;, &quot;.join(f&quot;{b} {len(s)} time{&#x27;s&#x27; * (len(s) &gt; 1)}&quot; for b, s in to.items())
+                most = max(len(s) for s in to.values())
+                odd = [x for s in to.values() if len(s) &lt; most for x in s]
+                result.append([name, &quot;fix&quot;, f&quot;{a} became {parts}.&quot; + (f&quot; Check {&#x27;, &#x27;.join(odd)}.&quot; if odd else &quot;&quot;)])
+        back = {}
+        for a, to in codes.items():
+            for b in to:
+                back.setdefault(b, []).append(a)
+        for b, a in back.items():
+            if len(a) &gt; 1:
+                found = True
+                result.append([name, &quot;look&quot;, f&quot;{&#x27; and &#x27;.join(a)} {&#x27;both&#x27; if len(a) == 2 else &#x27;all&#x27;} become {b}, so the TMS can&#x27;t tell them apart.&quot;])
+        if not found:
+            result.append([name, &quot;ok&quot;, f&quot;Each code always means the same thing, on {len(rows)} of {len(rows)}.&quot;])
+    return (result or [[&quot;Shipments&quot;, &quot;look&quot;, &quot;Add at least one line.&quot;]]) + out
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_drift), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_drift</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Do the two systems really agree?</h2><p>The shipments are made up. Edit any line. Nothing leaves your browser.</p><div class="demo"><div id="dr"><style>#dr textarea{width:100%;box-sizing:border-box;min-height:250px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #58605a;border-radius:12px;background:#ffffff;color:#121512;margin:4px 0 12px;overflow:auto}#dr button{margin:0 8px 10px 0;min-height:44px}#dr ul{list-style:none;padding:0}#dr li{margin:14px 0;overflow-wrap:anywhere}#dr b{display:block}#dr .fix b{color:#a3211b}#dr .look b{color:#7a4b00}#dr .ok b{color:#0a5a3c}</style><div id="drb"></div><p aria-live="polite"><strong id="drs"></strong></p><ul id="dro"></ul><label for="drt">Shipment | field | warehouse system | transport system</label><textarea id="drt" spellcheck="false" wrap="off"></textarea></div><script>
+function check(text) {
+  const UNITS = [['lb', 'kg', 22046, 10000], ['g', 'kg', 1000, 1], ['oz', 'lb', 16, 1], ['inches', 'feet', 12, 1], ['cm', 'inches', 254, 100]], NUMBER = /^([0-9]{1,6})(?:\.([0-9]{1,2}))?$/;
+  const trim = s => s.replace(/^[ \t]+|[ \t]+$/g, ''), close = (a, b, up, down) => Math.abs(b * down - a * up) * 100 <= a * up, put = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
+  const unit = (a, b) => { if (a && b) for (const [small, big, up, down] of UNITS) { if (close(a, b, up, down)) return `${big} in the WMS but ${small} in the TMS`; if (close(b, a, up, down)) return `${small} in the WMS but ${big} in the TMS`; } return ''; };
+  const fields = new Map(), out = [], seen = new Set(), result = [];
+  for (const line of text.split(/\r?\n/)) {
+    const r = line.split('|').map(trim), key = JSON.stringify([r[0], r[1]]);
+    if (r.length === 1 && !r[0]) continue;
+    if (r.length !== 4 || r.includes('')) out.push([r[0] || 'A line', 'look', 'Write it as: SH-101 | weight | 120 | 264.6']);
+    else if (seen.has(key)) out.push([r[0], 'look', `${r[1]} is listed twice for this shipment, so I left the second one out.`]);
+    else { seen.add(key); put(fields, r[1], [r[0], r[2], r[3]]); }
+  }
+  for (const [name, rows] of fields) {
+    const pairs = rows.map(([, a, b]) => [NUMBER.exec(a), NUMBER.exec(b)]), n = rows.length;
+    if (pairs.every(([a, b]) => a && b)) {
+      const value = m => +m[1] * 100 + +(m[2] || '').padEnd(2, '0'), reasons = new Map(), wrong = [];
+      rows.forEach(([ship, a, b], i) => { const [x, y] = pairs[i].map(value); if (x === y || (x && close(x, y, 1, 1))) return; const why = unit(x, y); if (why) put(reasons, why, ship); else wrong.push(`${ship} (${a} and ${b})`); });
+      for (const [why, s] of reasons) result.push([name, 'fix', `Looks like ${why}, on ${s.length === n ? 'every shipment' : `${s.length} of ${n}: ${s.join(', ')}`}.`]);
+      if (wrong.length) result.push([name, 'fix', `Different numbers, and no usual unit explains it: ${wrong.join(', ')}.`]);
+      if (!reasons.size && !wrong.length) result.push([name, 'ok', `Agrees on ${n} of ${n}.`]);
+      continue;
+    }
+    const codes = new Map(), back = new Map(); let found = false;
+    for (const [ship, a, b] of rows) { if (!codes.has(a)) codes.set(a, new Map()); put(codes.get(a), b, ship); }
+    for (const [a, to] of codes) if (to.size > 1) { found = true; const L = [...to], most = Math.max(...L.map(x => x[1].length)), odd = L.filter(x => x[1].length < most).flatMap(x => x[1]); result.push([name, 'fix', `${a} became ${L.map(([b, s]) => `${b} ${s.length} time${s.length > 1 ? 's' : ''}`).join(', ')}.` + (odd.length ? ` Check ${odd.join(', ')}.` : '')]); }
+    for (const [a, to] of codes) for (const b of to.keys()) put(back, b, a);
+    for (const [b, a] of back) if (a.length > 1) { found = true; result.push([name, 'look', `${a.join(' and ')} ${a.length === 2 ? 'both' : 'all'} become ${b}, so the TMS can't tell them apart.`]); }
+    if (!found) result.push([name, 'ok', `Each code always means the same thing, on ${n} of ${n}.`]);
+  }
+  return (result.length ? result : [['Shipments', 'look', 'Add at least one line.']]).concat(out);
+}
+
+(function(){const X=[["With mix-ups", "SH-101 | weight | 120 | 264.6\nSH-101 | status | PK | Packed\nSH-102 | weight | 45.5 | 100.3\nSH-102 | status | SH | Shipped\nSH-103 | weight | 80 | 80\nSH-103 | status | PK | Packed\nSH-104 | weight | 212 | 467.4\nSH-104 | status | PK | Shipped\nSH-105 | weight | 33 | 33\nSH-105 | status | ST | Packed\nSH-106 | weight | 60 | 66\nSH-106 | status | SH | Shipped"], ["All matching", "SH-101 | weight | 120 | 120\nSH-101 | status | PK | Packed\nSH-102 | weight | 45.5 | 45.5\nSH-102 | status | SH | Shipped\nSH-103 | weight | 80 | 80\nSH-103 | status | PK | Packed\nSH-104 | weight | 212 | 212\nSH-104 | status | PK | Packed\nSH-105 | weight | 33 | 33\nSH-105 | status | ST | Staged\nSH-106 | weight | 60 | 60\nSH-106 | status | SH | Shipped"]],$=i=>document.getElementById(i),t=$('drt'),W={"ok": "Good", "fix": "Mismatch", "look": "Look"};function go(){const r=check(t.value),k=s=>r.filter(x=>x[1]===s).length;$('drs').textContent=k('fix')+' mismatch'+(k('fix')===1?'':'es')+', '+k('look')+' to look at.';$('dro').replaceChildren(...r.map(x=>{const l=document.createElement('li'),b=document.createElement('b');l.className=x[1];b.textContent=x[0]+': '+W[x[1]];l.append(b,x[2]);return l}))}for(const [n,v] of X){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{t.value=v;go()};$('drb').append(b)}t.oninput=go;t.value=X[0][1];go()})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Fullstack Developer · Infopark, Kochi</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>FastAPI and React</h3><p>At Taiuo Tech I work on client products with FastAPI and PostgreSQL behind, and Next.js and Expo in front.</p></div><div class="card"><h3>AI with checks around it</h3><p>I also work on skin-analysis software there. It checks the photo before the model runs, and checks the model&#x27;s answer after.</p></div><div class="card"><h3>AI coding tools every day</h3><p>I use Cursor and Claude Code daily. My project Human Graph turns spoken requests into actions and asks for approval first.</p></div><div class="card"><h3>What I don&#x27;t have yet</h3><p>I haven&#x27;t used LangChain, Crew AI or RAG in client work. I have about 2 years in software. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">How do you catch this today?</h2><p>I can move to Kochi or work remotely, and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fullstack Developer%20at%20SayOne Technologies">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_SayOne_Technologies_Fullstack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with SayOne Technologies. Colours and type follow <a href="https://www.sayonetech.com/career/" rel="noopener nofollow">SayOne Technologies’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
