@@ -143,7 +143,7 @@ var q=function(i){return document.getElementById(i)},Z=[['Los Angeles','America/
 ['dvS','dvA'].forEach(function(id,k){Z.forEach(function(z){q(id).appendChild(new Option(z[0],z[1]))});q(id).value=k?'Europe/Berlin':'America/Los_Angeles';q(id).onchange=draw});
 function td(row,text,cls){var d=document.createElement('td'),b=document.createElement('b');b.textContent=text;d.appendChild(b);if(cls)d.className=cls;row.appendChild(d)}
 function draw(){var r=compare(ORDERS,SPEND,q('dvS').value,q('dvA').value).filter(function(x){return x.spend}),off=0;q('dvT').textContent='';
-r.forEach(function(x){var tr=document.createElement('tr'),n=document.createElement('td'),bad=Math.abs(x.mixed-x.matched)>0.05;off+=bad;n.textContent=new Date(x.day+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'});tr.appendChild(n);td(tr,x.mixed.toFixed(1),bad?'off':'');td(tr,x.matched.toFixed(1));q('dvT').appendChild(tr)});
+r.forEach(function(x){var tr=document.createElement('tr'),n=document.createElement('td'),bad=x.mixed.toFixed(1)!==x.matched.toFixed(1);off+=bad;n.textContent=new Date(x.day+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'});tr.appendChild(n);td(tr,x.mixed.toFixed(1),bad?'off':'');td(tr,x.matched.toFixed(1));q('dvT').appendChild(tr)});
 q('dvN').textContent=off?'ROAS, with $200 of ads each day. '+off+' of '+r.length+' days are wrong when the two calendars are mixed.':'ROAS, with $200 of ads each day. Both answers agree, because no order changes day.'}
 draw()})();</script></div>
 </div></section>
