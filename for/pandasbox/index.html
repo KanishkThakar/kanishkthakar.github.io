@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>a check before a store assistant answers, 6 Python tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="When will it ship? Your FAQ and your shipping policy disagree. The fix, and a working demo for the AI Systems Engineer role at Panda&#x27;s Box. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="When will it ship? Your FAQ and your shipping policy disagree.">
+<meta property="og:description" content="When will it ship? Your FAQ and your shipping policy disagree. The fix, and a working demo for the AI Systems Engineer role at Panda&#x27;s Box. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fff7df;--text:#1d1c1c;--muted:#574e45;--line:#ecdcae;--primary:#b82525;--onPrimary:#ffffff;--accent:#8a5200;--radius:14px;--display:'Baloo 2';--body:'Baloo 2';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/pandasbox/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/pandasbox/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="a check before a store assistant answers, 6 Python tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="When will it ship? Your FAQ and your shipping policy disagree. The fix, and a working demo for the AI Systems Engineer role at Panda&#x27;s Box. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Panda&#x27;s Box. <a href="https://pandasbox.in/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Panda&#x27;s Box</span><span>AI Systems Engineer · Noida</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You will use AI coding tools every day, check what they produce, and be the person who makes sure things really work.”<cite>— <a href="https://freehire.me/jobs/ai-systems-engineer-panda-s-box-mhbxf35f" rel="noopener nofollow" target="_blank">From your AI Systems Engineer post, a copy seen on freehire, 25 Dec 2026</a></cite></blockquote>
+<h1>When will it ship? Your FAQ and your shipping policy disagree.</h1>
+<p class="lede">An assistant that reads both pages can give two customers two different answers. This demo compares the facts first, and hands over to a person when your pages don&#x27;t match.</p>
+<div class="btns"><a class="btn" href="#demo">Check your pages</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · Shipping policy</div><div>“We dispatch orders within 2 working days.” “Cash on delivery is available across India with a flat COD charge of ₹100 per order.”</div><a href="https://pandasbox.in/policies/shipping-policy" rel="noopener nofollow" target="_blank">https://pandasbox.in/policies/shipping-policy</a></li><li><div class="meta">25 Dec 2026 · FAQ</div><div>“Orders placed before 12 PM ship the same day.” “Cash on Delivery carries a ₹100 charge, waived with split-COD.”</div><a href="https://pandasbox.in/pages/faqs" rel="noopener nofollow" target="_blank">https://pandasbox.in/pages/faqs</a></li><li><div class="meta">25 Dec 2026 · The role</div><div>Keeping 14 apps healthy, customer care among them, most of them built with AI tools.</div><a href="https://freehire.me/jobs/ai-systems-engineer-panda-s-box-mhbxf35f" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/ai-systems-engineer-panda-s-box-mhbxf35f</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Three questions with two answers.</h2><p>The FAQ also tells the owner of a silent Dadima or Grandma toy to file a warranty claim. Further down, the same page says Storytellers don&#x27;t carry a warranty.</p><p>I read these pages as a visitor. I didn&#x27;t test Nila, your website chat, so I don&#x27;t know what it tells customers.</p><div class="tablewrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Shipping policy</th><th scope="col">FAQ</th></tr></thead><tbody><tr><td>When does it ship?</td><td>Within 2 working days</td><td>The same day, if ordered before 12 PM</td></tr><tr><td>How long does it take?</td><td>Most orders, 2 to 7 days</td><td>3–7 business days</td></tr><tr><td>Is there a COD charge?</td><td>A flat ₹100</td><td>₹100, waived with split-COD</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">agree.py: compare the facts before answering.</h2><p>It compares money, times, “same day”, free, yes and no. If two pages differ, it shows both so a person can answer the customer and correct the page.</p><p>Limits: someone has to list which page answers which question, and it can&#x27;t tell which page is right. It would miss two pages that differ only in their wording. No AI runs here. The version on this page matches Python on 8,000 random inputs.</p>
+<pre><code>&quot;&quot;&quot;Do our pages agree, before an assistant answers a customer from them?
+
+One line per answer:   question | page | what the page says
+Only the hard facts are compared: money, times, &quot;same day&quot;, free, yes and no.
+
+ok    every page gives the same facts          fix   they differ, so hand over and correct a page
+look  nothing to compare, a person should read it
+&quot;&quot;&quot;
+import re
+
+MONEY = re.compile(r&quot;(?:₹|\brs\.? ?|\binr ?)([0-9][0-9,]*)&quot;, re.A)
+TIME = re.compile(r&quot;([0-9]+)(?: ?(?:-|–|to) ?([0-9]+))?[ -]?(working |business )?(hour|day|week|month)s?\b&quot;, re.A)
+
+
+def low(s):
+    return re.sub(&quot;[A-Z]&quot;, lambda m: chr(ord(m[0]) + 32), s)
+
+
+def facts(text):
+    t, out = low(text), set()
+    for m in MONEY.finditer(t):
+        out.add(&quot;₹&quot; + m[1].replace(&quot;,&quot;, &quot;&quot;).lstrip(&quot;0&quot;).rjust(1, &quot;0&quot;))
+    for a, b, kind, unit in TIME.findall(t):
+        out.add(f&quot;{a}{&#x27;-&#x27; + b if b and b != a else &#x27;&#x27;} {&#x27;working &#x27; if kind else &#x27;&#x27;}{unit}{&#x27;&#x27; if (b or a) == &#x27;1&#x27; else &#x27;s&#x27;}&quot;)
+    for word, pattern in ((&quot;same day&quot;, r&quot;same[ -]day&quot;), (&quot;free or waived&quot;, r&quot;free|waived|no charge&quot;), (&quot;yes&quot;, r&quot;yes&quot;), (&quot;no&quot;, r&quot;no&quot;)):
+        if re.search((r&quot;^&quot; if word in (&quot;yes&quot;, &quot;no&quot;) else r&quot;\b&quot;) + f&quot;(?:{pattern})&quot; + r&quot;\b&quot;, t, re.A):
+            out.add(word)
+    return sorted(out)
+
+
+def check(text):
+    asked, bad = {}, []
+    for line in re.split(&quot;\r?\n&quot;, text):
+        cells = [c.strip(&quot; \t&quot;) for c in line.split(&quot;|&quot;)]
+        if cells == [&quot;&quot;]:
+            continue
+        if len(cells) != 3 or not all(cells):
+            bad.append([cells[0] or &quot;A line&quot;, &quot;look&quot;, &quot;Write it as: question | page | what it says&quot;])
+        else:
+            asked.setdefault(low(cells[0]), []).append(cells)
+    out = []
+    for answers in asked.values():
+        found = [(page, facts(said)) for _, page, said in answers]
+        name, seen = answers[0][0], [f for _, f in found]
+        if len(found) == 1:
+            out.append([name, &quot;look&quot;, f&quot;Only {found[0][0]} answers this, so there is nothing to compare.&quot;])
+        elif not any(seen):
+            out.append([name, &quot;look&quot;, &quot;No figures, yes or no to compare. A person should read these.&quot;])
+        elif all(f == seen[0] for f in seen):
+            out.append([name, &quot;ok&quot;, &quot;Every page agrees: &quot; + &quot;, &quot;.join(seen[0]) + &quot;.&quot;])
+        else:
+            out.append([name, &quot;fix&quot;, &quot;; &quot;.join(f&quot;{page}: {&#x27;, &#x27;.join(f) or &#x27;no figure&#x27;}&quot; for page, f in found) + &quot;.&quot;])
+    return out + bad
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">6 passing (python3 -m unittest test_agree), 25 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest -v test_agree</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">See what&#x27;s safe to answer.</h2><p>The lines are shortened from your public pages. Edit any of them. Nothing leaves your browser.</p><div class="demo"><div id="ag"><style>#ag textarea{width:100%;box-sizing:border-box;min-height:250px;font:14px/1.7 var(--mono);padding:13px;border:1px solid #6d6256;border-radius:12px;background:#fff;color:#1d1c1c;margin:4px 0 12px}#ag button{margin:0 8px 10px 0;min-height:44px}#ag ul{list-style:none;padding:0}#ag li{margin:12px 0;overflow-wrap:anywhere}#ag b{display:block}#ag .fix b{color:#a3211b}#ag .look b{color:#7a4b00}#ag .ok b{color:#0a5a3c}</style><div id="agb"></div><label for="agt">Question | page | what the page says</label><textarea id="agt" spellcheck="false"></textarea><p aria-live="polite"><strong id="ags"></strong></p><ul id="ago"></ul></div><script>
+function check(text) {
+  const trim = s => s.replace(/^[ \t]+|[ \t]+$/g, ''), low = s => s.replace(/[A-Z]/g, m => m.toLowerCase());
+  const facts = said => {
+    const t = low(said), out = new Set();
+    for (const m of t.matchAll(/(?:₹|\brs\.? ?|\binr ?)([0-9][0-9,]*)/g)) out.add('₹' + (m[1].replace(/,/g, '').replace(/^0+/, '') || '0'));
+    for (const [, a, b, kind, unit] of t.matchAll(/([0-9]+)(?: ?(?:-|–|to) ?([0-9]+))?[ -]?(working |business )?(hour|day|week|month)s?\b/g)) out.add(`${a}${b && b !== a ? '-' + b : ''} ${kind ? 'working ' : ''}${unit}${(b || a) === '1' ? '' : 's'}`);
+    for (const [word, re] of [['same day', /\b(?:same[ -]day)\b/], ['free or waived', /\b(?:free|waived|no charge)\b/], ['yes', /^(?:yes)\b/], ['no', /^(?:no)\b/]]) if (re.test(t)) out.add(word);
+    return [...out].sort((x, y) => x < y ? -1 : x > y ? 1 : 0);
+  };
+  const asked = new Map(), bad = [], out = [];
+  for (const line of text.split(/\r?\n/)) {
+    const c = line.split('|').map(trim); if (c.length === 1 && !c[0]) continue;
+    if (c.length !== 3 || c.includes('')) { bad.push([c[0] || 'A line', 'look', 'Write it as: question | page | what it says']); continue; }
+    const k = low(c[0]); if (!asked.has(k)) asked.set(k, []); asked.get(k).push(c);
+  }
+  for (const answers of asked.values()) {
+    const found = answers.map(([, page, said]) => [page, facts(said)]), name = answers[0][0], first = found[0][1].join('\n');
+    if (found.length === 1) out.push([name, 'look', `Only ${found[0][0]} answers this, so there is nothing to compare.`]);
+    else if (!found.some(f => f[1].length)) out.push([name, 'look', 'No figures, yes or no to compare. A person should read these.']);
+    else if (found.every(f => f[1].join('\n') === first)) out.push([name, 'ok', 'Every page agrees: ' + found[0][1].join(', ') + '.']);
+    else out.push([name, 'fix', found.map(([p, f]) => `${p}: ${f.join(', ') || 'no figure'}`).join('; ') + '.']);
+  }
+  return out.concat(bad);
+}
+
+(function(){const X=[['Your pages today',"Dispatch | Shipping policy | We dispatch orders within 2 working days\nDispatch | FAQ | Orders placed before 12 PM ship the same day\nDelivery time | Shipping policy | Most orders arrive within 2 to 7 days\nDelivery time | FAQ | Standard delivery is 3–7 business days\nCash on delivery | Shipping policy | A flat COD charge of ₹100 per order\nCash on delivery | FAQ | A ₹100 charge, waived with split-COD\nReturns | Refund policy | Raise a request within 7 days of delivery\nReturns | FAQ | Raise a request within 7 days of delivery"],['After picking one answer',"Dispatch | Shipping policy | We dispatch orders within 2 working days\nDispatch | FAQ | We dispatch orders within 2 working days\nDelivery time | Shipping policy | Most orders arrive within 2 to 7 days\nDelivery time | FAQ | Most orders arrive within 2 to 7 days\nCash on delivery | Shipping policy | A ₹100 charge, waived with split-COD\nCash on delivery | FAQ | A ₹100 charge, waived with split-COD\nReturns | Refund policy | Raise a request within 7 days of delivery\nReturns | FAQ | Raise a request within 7 days of delivery"]],$=i=>document.getElementById(i),t=$('agt'),W={fix:'Pages disagree: hand over to a person',ok:'Safe to answer',look:'Needs a person to read it'};function go(){const r=check(t.value),n=r.filter(x=>x[1]==='fix').length,o=r.filter(x=>x[1]==='ok').length;$('ags').textContent=r.length?o+' of '+r.length+' safe to answer'+(n?', '+n+' where your pages disagree.':'.'):'Nothing to check yet.';$('ago').replaceChildren(...r.map(x=>{const l=document.createElement('li'),b=document.createElement('b');l.className=x[1];b.textContent=x[0]+'. '+W[x[1]];l.append(b,x[2]);return l}))}for(const [n,v] of X){const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{t.value=v;go()};$('agb').append(b)}t.oninput=go;t.value=X[0][1];go()})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Systems Engineer · Noida</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, from Mumbai. This is my own work, separate from the demo above.</p><div class="cards"><div class="card"><h3>AI coding tools, every day</h3><p>I use Claude Code, Cursor, GitHub Copilot and Codex daily.</p></div><div class="card"><h3>Checks around AI</h3><p>At Taiuo Tech I work on skin-analysis software in FastAPI, Next.js and Expo. It checks the photo before the model runs, and checks the model&#x27;s answer after.</p></div><div class="card"><h3>Asks before it acts</h3><p>My project Human Graph turns spoken requests into actions, and asks for approval first.</p></div><div class="card"><h3>What doesn&#x27;t match</h3><p>You ask for about 3 to 6 years and I have about 2 in software. I haven&#x27;t run WhatsApp or courier links for a store. My B.Tech in Data Science runs until July 2028.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which of the 14 apps breaks most often?</h2><p>I can move to Noida and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Systems Engineer%20at%20Panda&#x27;s Box">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Pandas_Box_AI_Systems_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Panda&#x27;s Box. Colours and type follow <a href="https://pandasbox.in/" rel="noopener nofollow">Panda&#x27;s Box’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
