@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily ROAS across two time zones · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Monday’s ROAS is 1.0. Or 4.9. Same orders. The fix, and a working demo for the Fullstack Engineer role at Venon. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Monday’s ROAS is 1.0. Or 4.9. Same orders.">
+<meta property="og:description" content="Monday’s ROAS is 1.0. Or 4.9. Same orders. The fix, and a working demo for the Fullstack Engineer role at Venon. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f6f8;--text:#111827;--muted:#4b5563;--line:#e5e7eb;--primary:#111827;--onPrimary:#ffffff;--accent:#3040c4;--radius:10px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/venon/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/venon/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Daily ROAS across two time zones · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Monday’s ROAS is 1.0. Or 4.9. Same orders. The fix, and a working demo for the Fullstack Engineer role at Venon. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Venon. <a href="https://venon.io/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Venon</span><span>Fullstack Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Clearly know your ROI for each campaign and scale the winners with confidence.”<cite>— <a href="https://venon.io/" rel="noopener nofollow" target="_blank">Venon’s home page, read 26 Dec 2026</a></cite></blockquote>
+<h1>Monday’s ROAS is 1.0. Or 4.9. Same orders.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Venon. ROAS is sales divided by ad spend. A shop counts days on its own clock, and an ad account reports spend on another. When those clocks differ, evening sales can land on the wrong day. This demo puts both on the ad account’s days. The shop and its orders are made up, and it says nothing about how Venon handles time zones. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Change the time zones</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · Monday read 1.0 with mixed calendars and 4.9 with matched ones</div><div>The made-up shop is in Los Angeles and the ad account is in Berlin, nine hours ahead in December.</div><a href="https://kanishkthakar.github.io/for/venon/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/venon/</a></li><li><div class="meta">Read 26 Dec 2026 · The role builds features from database schema to UI</div><div>React, Next.js, TypeScript, Node.js, Express and PostgreSQL, fully remote.</div><a href="https://venon.io/careers" rel="noopener nofollow" target="_blank">https://venon.io/careers</a></li><li><div class="meta">Read 26 Dec 2026 · Venon shows revenue, ROAS and attribution in one place</div><div>The home page calls it a complete analytics command center.</div><a href="https://venon.io/" rel="noopener nofollow" target="_blank">https://venon.io/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The best day looks like the worst.</h2><p>Ads cost $200 a day. On Sunday evening the shop ran a sale. In Berlin it was already Monday.</p><div class="tablewrap"><table><thead><tr><th scope="col">Ad account’s day</th><th scope="col">ROAS, calendars mixed</th><th scope="col">ROAS, calendars matched</th></tr></thead><tbody><tr><td>Saturday 12 December</td><td>2.0</td><td>0.7</td></tr><tr><td>Sunday 13 December</td><td>5.0</td><td>1.9</td></tr><tr><td>Monday 14 December</td><td>1.0</td><td>4.9</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">day.js: put every order on the ad account’s day.</h2><p>Daily spend arrives as one total per ad account day, so the orders move to that calendar. Named time zones handle clock changes, which a fixed number of hours would get wrong.</p><p>With hourly spend you could report on the shop’s days instead. This doesn’t decide which ad earned a sale.</p>
+<pre><code>// Puts each order on the same calendar day as the ad spend it is compared with.
+// A shop counts its days in its own time zone. An ad account reports spend by the ad account&#x27;s days. Money is in whole cents.
+const formats = {};
+export function dayIn(at, zone) { // &#x27;2026-12-13&#x27; for that moment in that zone. Intl knows about clock changes, a fixed offset doesn&#x27;t.
+  formats[zone] ??= new Intl.DateTimeFormat(&#x27;en-CA&#x27;, { timeZone: zone, year: &#x27;numeric&#x27;, month: &#x27;2-digit&#x27;, day: &#x27;2-digit&#x27; });
+  return formats[zone].format(new Date(at));
+}
+
+export function revenueByDay(orders, zone) {
+  const days = {};
+  for (const o of orders) { const d = dayIn(o.at, zone); days[d] = (days[d] ?? 0) + o.cents; }
+  return days;
+}
+
+// spend is { day: cents }, as the ad account reports it.
+export function compare(orders, spend, shopZone, adZone) {
+  const mixed = revenueByDay(orders, shopZone), matched = revenueByDay(orders, adZone);
+  const roas = (rev, s) =&gt; (s ? (rev ?? 0) / s : null);
+  const days = [...new Set([...Object.keys(spend), ...Object.keys(mixed), ...Object.keys(matched)])].sort();
+  return days.map((day) =&gt; ({ day, spend: spend[day] ?? 0, mixed: roas(mixed[day], spend[day]), matched: roas(matched[day], spend[day]) }));
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test day.test.js
+✔ 8 pm on Sunday in Los Angeles is already Monday in Berlin
+✔ the same Sunday reads 5.0 one way and 1.9 the other
+✔ when both use one time zone, the two answers agree every day
+✔ no money appears or disappears when days move
+✔ a day with sales but no spend has no ROAS, not infinity
+✔ the days of a clock change are handled
+✔ every hour of 2026 lands on one day, and never goes backwards
+ℹ pass 7
+ℹ fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test day.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick two time zones and compare the days.</h2><p>It opens with a Los Angeles shop and a Berlin ad account. Set both to Los Angeles and the two columns agree.</p><div class="demo"><div id="dv"><style>#dv .row{display:flex;flex-wrap:wrap;gap:14px 22px;margin-bottom:18px}#dv label{font-weight:600}#dv select{display:block;font:inherit;padding:9px 11px;margin-top:6px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text)}#dv table{width:100%;border-collapse:collapse}#dv th,#dv td{text-align:left;padding:11px 8px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}#dv td b{font-size:1.15em}#dv .off b{color:#b3261e}#dv p{margin:14px 0 0}</style>
+<div class="row"><label for="dvS">The shop’s time zone<select id="dvS"></select></label><label for="dvA">The ad account’s time zone<select id="dvA"></select></label></div>
+<table><thead><tr><th>Day</th><th>Orders by the shop’s day</th><th>Orders by the ad account’s day</th></tr></thead><tbody id="dvT"></tbody></table><p id="dvN" aria-live="polite"></p>
+<script>(function(){
+// Puts each order on the same calendar day as the ad spend it is compared with.
+// A shop counts its days in its own time zone. An ad account reports spend by the ad account's days. Money is in whole cents.
+const formats = {};
+function dayIn(at, zone) { // '2026-12-13' for that moment in that zone. Intl knows about clock changes, a fixed offset doesn't.
+  formats[zone] ??= new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
+  return formats[zone].format(new Date(at));
+}
+
+function revenueByDay(orders, zone) {
+  const days = {};
+  for (const o of orders) { const d = dayIn(o.at, zone); days[d] = (days[d] ?? 0) + o.cents; }
+  return days;
+}
+
+// spend is { day: cents }, as the ad account reports it.
+function compare(orders, spend, shopZone, adZone) {
+  const mixed = revenueByDay(orders, shopZone), matched = revenueByDay(orders, adZone);
+  const roas = (rev, s) => (s ? (rev ?? 0) / s : null);
+  const days = [...new Set([...Object.keys(spend), ...Object.keys(mixed), ...Object.keys(matched)])].sort();
+  return days.map((day) => ({ day, spend: spend[day] ?? 0, mixed: roas(mixed[day], spend[day]), matched: roas(matched[day], spend[day]) }));
+}
+
+// A made-up shop in Los Angeles, three days in December 2026. Most people buy in the evening. Times are UTC.
+const evening = (day, hours) => hours.map(([h, dollars]) => ({ at: new Date(Date.UTC(2026, 11, day, h + 8)).toISOString(), cents: dollars * 100 })); // Los Angeles is UTC-8 in December
+const ORDERS = [
+  ...evening(12, [[10, 60], [13, 80], [17, 90], [20, 120], [22, 50]]),
+  ...evening(13, [[9, 50], [12, 70], [16, 160], [18, 240], [20, 310], [21, 170]]), // Sunday evening sale
+  ...evening(14, [[11, 40], [14, 60], [19, 70], [21, 30]]),
+];
+const SPEND = { '2026-12-12': 20000, '2026-12-13': 20000, '2026-12-14': 20000 };
+
+var q=function(i){return document.getElementById(i)},Z=[['Los Angeles','America/Los_Angeles'],['New York','America/New_York'],['Berlin','Europe/Berlin'],['Mumbai','Asia/Kolkata']];
+['dvS','dvA'].forEach(function(id,k){Z.forEach(function(z){q(id).appendChild(new Option(z[0],z[1]))});q(id).value=k?'Europe/Berlin':'America/Los_Angeles';q(id).onchange=draw});
+function td(row,text,cls){var d=document.createElement('td'),b=document.createElement('b');b.textContent=text;d.appendChild(b);if(cls)d.className=cls;row.appendChild(d)}
+function draw(){var r=compare(ORDERS,SPEND,q('dvS').value,q('dvA').value).filter(function(x){return x.spend}),off=0;q('dvT').textContent='';
+r.forEach(function(x){var tr=document.createElement('tr'),n=document.createElement('td'),bad=Math.abs(x.mixed-x.matched)>0.05;off+=bad;n.textContent=new Date(x.day+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'});tr.appendChild(n);td(tr,x.mixed.toFixed(1),bad?'off':'');td(tr,x.matched.toFixed(1));q('dvT').appendChild(tr)});
+q('dvN').textContent=off?'ROAS, with $200 of ads each day. '+off+' of '+r.length+' days are wrong when the two calendars are mixed.':'ROAS, with $200 of ads each day. Both answers agree, because no order changes day.'}
+draw()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Fullstack Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Full-stack client work</h3><p>At Taiuo Tech I work on client projects in Next.js, React Native, Python and FastAPI.</p></div><div class="card"><h3>Numbers that get checked</h3><p>I built the NMIMS Exam Timetable Generator in Python and React. A separate validator checks every schedule it makes.</p></div><div class="card"><h3>AI tools every day</h3><p>I use Claude Code and Cursor daily. Claude Cursor, made with Claude Code, shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>What I would be learning</h3><p>Express and ad platform APIs. I haven’t used them on client work yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one real feature?</h2><p>I work remotely from Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fullstack Engineer%20at%20Venon">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Venon_Fullstack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with Venon. Colours and type follow <a href="https://venon.io/" rel="noopener nofollow">Venon’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
