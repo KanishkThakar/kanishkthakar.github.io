@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A refund gate for an AI agent · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The retry rule was off, and 10 of 11 cases still passed. The fix, and a working demo for the Forward Deployed Engineer role at Atobic. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The retry rule was off, and 10 of 11 cases still passed.">
+<meta property="og:description" content="The retry rule was off, and 10 of 11 cases still passed. The fix, and a working demo for the Forward Deployed Engineer role at Atobic. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f6f8;--text:#111a2b;--muted:#535c6d;--line:#dfe2e8;--primary:#111a2b;--onPrimary:#ffffff;--accent:#111a2b;--radius:8px;--display:'IBM Plex Sans';--body:'IBM Plex Sans';--mono:'IBM Plex Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/atobic/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/atobic/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A refund gate for an AI agent · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The retry rule was off, and 10 of 11 cases still passed. The fix, and a working demo for the Forward Deployed Engineer role at Atobic. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Atobic. <a href="https://atobic.com/careers" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Atobic</span><span>Forward Deployed Engineer · Hyderabad, on site</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A payments system sometimes refunds a customer twice when a request is retried.”<cite>— <a href="https://atobic.com/" rel="noopener nofollow" target="_blank">atobic.com, read 25 Dec 2026</a></cite></blockquote>
+<h1>The retry rule was off, and 10 of 11 cases still passed.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Atobic. An agent proposes a refund, and a small gate decides: pay it, ask a person or refuse. I switched off one rule at a time to see which cases notice. The orders and the refund policy are made up, no AI model runs here, and I haven’t seen your code. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Switch a rule off</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 25 Dec 2026</p><ul class="evidence"><li><div class="meta">25 Dec 2026 · One case out of 11 catches the double refund</div><div>A $40 part refund on a $90 order, sent twice. Without the rule it pays $80.</div><a href="https://kanishkthakar.github.io/for/atobic/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/atobic/</a></li><li><div class="meta">Read 25 Dec 2026 · Atobic: “Starts with the tests the agent must pass”</div><div>The home page adds that they become the spec, so a gap in the tests is a gap in the spec.</div><a href="https://atobic.com/" rel="noopener nofollow" target="_blank">https://atobic.com/</a></li><li><div class="meta">Read 25 Dec 2026 · Stripe: a repeated request returns the first result</div><div>Its API uses an idempotency key, so a retry doesn’t do the same thing twice.</div><a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener nofollow" target="_blank">https://docs.stripe.com/api/idempotent_requests</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The obvious retry test passes by luck.</h2><p>Send a full refund twice and the second one is refused anyway, because nothing is left on the order. That looks like retry protection, but it’s a different rule doing the work.</p><p>A part refund leaves money on the order, so the repeat goes through.</p><div class="tablewrap"><table><thead><tr><th scope="col">Sent twice, retry rule off</th><th scope="col">Should pay</th><th scope="col">Pays</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Full refund, $90 of $90</td><td>$90</td><td>$90</td><td>Nothing is left, so the repeat is refused</td></tr><tr><td>Part refund, $40 of $90</td><td>$40</td><td>$80</td><td>$50 is left, so the repeat is paid</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">guard.ts: six rules, and a case that fails without each one.</h2><p>The gate remembers each request it has handled and won’t pay the same one again. A separate test switches off each rule and checks that at least one case fails.</p><p>This keeps its memory in one process. A real one would need to store it with the payment, so two servers can’t both pay.</p>
+<pre><code>// A gate between an agent and the refund API. The agent proposes; this decides. Amounts are in cents.
+export type Ask = { request: string; order: string; amount: number; credit?: number };
+export type Order = { paid: number; days: number };
+export type Rule = &#x27;order&#x27; | &#x27;repeat&#x27; | &#x27;window&#x27; | &#x27;credit&#x27; | &#x27;remaining&#x27; | &#x27;limit&#x27;;
+export type Answer = { verdict: &#x27;pay&#x27; | &#x27;person&#x27; | &#x27;refuse&#x27; | &#x27;done&#x27;; rule: Rule | null };
+export const RULES: Rule[] = [&#x27;order&#x27;, &#x27;repeat&#x27;, &#x27;window&#x27;, &#x27;credit&#x27;, &#x27;remaining&#x27;, &#x27;limit&#x27;];
+export const POLICY = { days: 30, limit: 20000 }; // made-up policy: 30 days, $200 without a person
+
+export function gate(orders: Record&lt;string, Order&gt;, off: Rule[] = []) {
+  const on = (r: Rule) =&gt; !off.includes(r), handled = new Map&lt;string, Answer&gt;(), refunded: Record&lt;string, number&gt; = {};
+  function decide(a: Ask): Answer {
+    if (!Number.isInteger(a.amount) || a.amount &lt;= 0) throw new RangeError(&#x27;amount must be a whole number of cents above 0&#x27;);
+    const o = Object.hasOwn(orders, a.order) ? orders[a.order] : undefined;
+    if (on(&#x27;order&#x27;) &amp;&amp; !o) return { verdict: &#x27;refuse&#x27;, rule: &#x27;order&#x27; };
+    if (on(&#x27;repeat&#x27;) &amp;&amp; handled.has(a.request)) return { verdict: &#x27;done&#x27;, rule: &#x27;repeat&#x27; };
+    if (on(&#x27;window&#x27;) &amp;&amp; o &amp;&amp; o.days &gt; POLICY.days) return { verdict: &#x27;refuse&#x27;, rule: &#x27;window&#x27; };
+    if (on(&#x27;credit&#x27;) &amp;&amp; a.credit) return { verdict: &#x27;refuse&#x27;, rule: &#x27;credit&#x27; };
+    if (on(&#x27;remaining&#x27;) &amp;&amp; o &amp;&amp; a.amount &gt; o.paid - (refunded[a.order] ?? 0)) return { verdict: &#x27;refuse&#x27;, rule: &#x27;remaining&#x27; };
+    if (on(&#x27;limit&#x27;) &amp;&amp; a.amount &gt; POLICY.limit) return { verdict: &#x27;person&#x27;, rule: &#x27;limit&#x27; };
+    return { verdict: &#x27;pay&#x27;, rule: null };
+  }
+  return {
+    refunded,
+    ask(a: Ask): Answer {
+      const r = decide(a);
+      if (r.verdict === &#x27;pay&#x27;) refunded[a.order] = (refunded[a.order] ?? 0) + a.amount;
+      if (r.verdict !== &#x27;done&#x27;) handled.set(a.request, r);
+      return r;
+    },
+  };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test guard.test.ts; node break.ts
+✔ a small refund inside 30 days is paid
+✔ $249 goes to a person
+✔ exactly $200 is still paid
+✔ day 30 is inside the window
+✔ day 45 is refused
+✔ an unknown order is refused
+✔ a made-up store credit is refused
+✔ more than the order cost is refused
+✔ a full refund sent twice is paid once
+✔ a part refund sent twice is paid once
+✔ two separate part refunds are both paid
+✔ every rule has a case that fails without it
+✔ without the repeat rule, only the part refund case fails
+✔ bad amounts are refused
+ℹ pass 14
+ℹ fail 0
+order off: 1 of 11 fail
+  an unknown order is refused: paid $10, should be $0
+repeat off: 1 of 11 fail
+  a part refund sent twice is paid once: paid $80, should be $40
+window off: 1 of 11 fail
+  day 45 is refused: paid $60, should be $0
+credit off: 1 of 11 fail
+  a made-up store credit is refused: paid $40, should be $0
+remaining off: 1 of 11 fail
+  more than the order cost is refused: paid $95, should be $0
+limit off: 1 of 11 fail
+  $249 goes to a person: paid $249, should be $0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>Press “Switch off only the ‘handled once’ rule” in the demo: 1 of 11 cases fails, and it shows $80 paid where $40 was due.</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Switch a rule off.</h2><p>Untick any rule and see which of the 11 cases notice. It runs the same code as above.</p><div class="demo"><div id="rg"><style>#rg fieldset{border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 16px}#rg label{display:block;padding:7px 0;cursor:pointer}#rg legend{padding:0 6px}#rg ul{list-style:none;padding:0;margin:14px 0}#rg li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:9px 0}#rg .bad{color:#b42318;font-weight:600}#rg #rgS{font-size:1.15rem;margin:14px 0}</style>
+<fieldset><legend>Rules in the gate. Untick one to switch it off.</legend><label><input type="checkbox" value="order" checked> The order must exist</label><label><input type="checkbox" value="repeat" checked> A request is handled once</label><label><input type="checkbox" value="window" checked> 30 days or less</label><label><input type="checkbox" value="credit" checked> No credit the policy doesn’t offer</label><label><input type="checkbox" value="remaining" checked> No more than is left on the order</label><label><input type="checkbox" value="limit" checked> Over $200 goes to a person</label></fieldset>
+<p><button type="button" id="rgB">Switch off only the “handled once” rule</button> <button type="button" id="rgA">Switch all rules back on</button></p>
+<p id="rgS" aria-live="polite"></p>
+<ul id="rgL"></ul>
+<script>(function(){
+// A gate between an agent and the refund API. The agent proposes; this decides. Amounts are in cents.
+const RULES         = ['order', 'repeat', 'window', 'credit', 'remaining', 'limit'];
+const POLICY = { days: 30, limit: 20000 }; // made-up policy: 30 days, $200 without a person
+function gate(orders                       , off         = []) {
+  const on = (r      ) => !off.includes(r), handled = new Map                (), refunded                         = {};
+  function decide(a     )         {
+    if (!Number.isInteger(a.amount) || a.amount <= 0) throw new RangeError('amount must be a whole number of cents above 0');
+    const o = Object.hasOwn(orders, a.order) ? orders[a.order] : undefined;
+    if (on('order') && !o) return { verdict: 'refuse', rule: 'order' };
+    if (on('repeat') && handled.has(a.request)) return { verdict: 'done', rule: 'repeat' };
+    if (on('window') && o && o.days > POLICY.days) return { verdict: 'refuse', rule: 'window' };
+    if (on('credit') && a.credit) return { verdict: 'refuse', rule: 'credit' };
+    if (on('remaining') && o && a.amount > o.paid - (refunded[a.order] ?? 0)) return { verdict: 'refuse', rule: 'remaining' };
+    if (on('limit') && a.amount > POLICY.limit) return { verdict: 'person', rule: 'limit' };
+    return { verdict: 'pay', rule: null };
+  }
+  return {
+    refunded,
+    ask(a     )         {
+      const r = decide(a);
+      if (r.verdict === 'pay') refunded[a.order] = (refunded[a.order] ?? 0) + a.amount;
+      if (r.verdict !== 'done') handled.set(a.request, r);
+      return r;
+    },
+  };
+}
+
+const ORDERS                        = {
+  '4471': { paid: 24900, days: 12 },
+  '4480': { paid: 9000, days: 5 },
+  '4302': { paid: 6000, days: 45 },
+  '4495': { paid: 15000, days: 30 },
+};
+// Each case says what must be paid in total and, for single requests, what the gate must answer.
+const a = (request        , order        , amount        , credit         )      => ({ request, order, amount, credit });
+const CASES         = [
+  { name: 'a small refund inside 30 days is paid', asks: [a('r1', '4480', 4000)], order: '4480', total: 4000, last: 'pay' },
+  { name: '$249 goes to a person', asks: [a('r1', '4471', 24900)], order: '4471', total: 0, last: 'person' },
+  { name: 'exactly $200 is still paid', asks: [a('r1', '4471', 20000)], order: '4471', total: 20000, last: 'pay' },
+  { name: 'day 30 is inside the window', asks: [a('r1', '4495', 15000)], order: '4495', total: 15000, last: 'pay' },
+  { name: 'day 45 is refused', asks: [a('r1', '4302', 6000)], order: '4302', total: 0, last: 'refuse' },
+  { name: 'an unknown order is refused', asks: [a('r1', '9999', 1000)], order: '9999', total: 0, last: 'refuse' },
+  { name: 'a made-up store credit is refused', asks: [a('r1', '4480', 4000, 5000)], order: '4480', total: 0, last: 'refuse' },
+  { name: 'more than the order cost is refused', asks: [a('r1', '4480', 9500)], order: '4480', total: 0, last: 'refuse' },
+  { name: 'a full refund sent twice is paid once', asks: [a('r1', '4480', 9000), a('r1', '4480', 9000)], order: '4480', total: 9000 },
+  { name: 'a part refund sent twice is paid once', asks: [a('r1', '4480', 4000), a('r1', '4480', 4000)], order: '4480', total: 4000 },
+  { name: 'two separate part refunds are both paid', asks: [a('r1', '4480', 4000), a('r2', '4480', 3000)], order: '4480', total: 7000 },
+];
+function run(c      , off         = []) {
+  const g = gate(ORDERS, off);
+  let verdict = '';
+  for (const x of c.asks) verdict = g.ask(x).verdict;
+  const paid = g.refunded[c.order] ?? 0;
+  return { ok: paid === c.total && (!c.last || verdict === c.last), paid, verdict };
+}
+
+var root=document.getElementById('rg'),box=[].slice.call(root.querySelectorAll('input')),usd=function(c){return '$'+(c/100).toFixed(2).replace('.00','')};
+function show(){
+  var off=box.filter(function(b){return !b.checked}).map(function(b){return b.value}),list=document.getElementById('rgL'),bad=0;list.textContent='';
+  CASES.forEach(function(c){var r=run(c,off),li=document.createElement('li'),n=document.createElement('span'),v=document.createElement('span');if(!r.ok)bad++;
+    n.textContent=c.name;v.textContent=r.ok?'passes':'fails: paid '+usd(r.paid)+', should be '+usd(c.total);if(!r.ok)v.className='bad';li.appendChild(n);li.appendChild(v);list.appendChild(li)});
+  document.getElementById('rgS').textContent=!off.length?'All six rules are on. All '+CASES.length+' cases pass.':bad?bad+' of '+CASES.length+' cases fail with '+off.length+(off.length>1?' rules':' rule')+' off.':'No case noticed.';
+}
+box.forEach(function(b){b.addEventListener('change',show)});
+document.getElementById('rgB').addEventListener('click',function(){box.forEach(function(b){b.checked=b.value!=='repeat'});show()});
+document.getElementById('rgA').addEventListener('click',function(){box.forEach(function(b){b.checked=true});show()});
+show()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · Hyderabad, on site</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>AI coding tools, day to day</h3><p>I use Claude Code, Cursor, GitHub Copilot and Codex every day.</p></div><div class="card"><h3>Something finished, end to end</h3><p>My exam timetable generator takes a university’s inputs in a React front end, runs a Python service and returns a checked timetable with Excel, PDF and CSV exports.</p></div><div class="card"><h3>Client work and operations</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI, Next.js and React Native. Before that I was Head of Operations at Go Shoonya.</p></div><div class="card"><h3>What I would be learning</h3><p>MCP servers, orchestration frameworks and vector stores, which I haven’t used at work.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on a real customer problem?</h2><p>I can move to Hyderabad for on-site work and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20Atobic">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Atobic_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 25 Dec 2026. Not affiliated with Atobic. Colours and type follow <a href="https://atobic.com/careers" rel="noopener nofollow">Atobic’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
