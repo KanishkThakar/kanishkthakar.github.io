@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When a stuck sensor looks healthy · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The sensor says 5 °C. The room doesn’t. The fix, and a working demo for the AI / ML Engineer role at Precloud. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The sensor says 5 °C. The room doesn’t.">
+<meta property="og:description" content="The sensor says 5 °C. The room doesn’t. The fix, and a working demo for the AI / ML Engineer role at Precloud. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3f3fa;--text:#0a0620;--muted:#514b70;--line:#d9d6ea;--primary:#0b5f78;--onPrimary:#ffffff;--accent:#0b5f78;--radius:8px;--display:'Space Grotesk';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/precloud/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/precloud/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="When a stuck sensor looks healthy · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The sensor says 5 °C. The room doesn’t. The fix, and a working demo for the AI / ML Engineer role at Precloud. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Precloud. <a href="https://www.precloud.in/careers.php" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Precloud</span><span>AI / ML Engineer · Pune or remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“end-to-end IoT analytics pipelines”<cite>— <a href="https://www.precloud.in/careers.php" rel="noopener nofollow" target="_blank">from Precloud’s AI / ML Engineer post, read 26 Dec 2026</a></cite></blockquote>
+<h1>The sensor says 5 °C. The room doesn’t.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Precloud. It checks whether a sensor can be trusted before anyone uses its numbers. The cold room and its readings are made up, and it says nothing about Precloud’s own systems. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">See the stuck sensor</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 1,000 made-up days, every fault found</div><div>Each had one jump, one stuck stretch and one gap. No good reading was blamed.</div><a href="https://kanishkthakar.github.io/for/precloud/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/precloud/</a></li><li><div class="meta">Read 26 Dec 2026 · AI / ML Engineer, Pune or remote</div><div>Machine learning, NLP, image processing and IoT analytics.</div><a href="https://www.precloud.in/careers.php" rel="noopener nofollow" target="_blank">https://www.precloud.in/careers.php</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The alarm rings for the wrong thing.</h2><p>In the made-up stuck-sensor day, the room reaches 12.5 °C while the sensor still shows 5.4 °C.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happened</th><th scope="col">Range alarm</th><th scope="col">Using sensor.py</th></tr></thead><tbody><tr><td>One bad reading</td><td>Rings</td><td>One bad reading</td></tr><tr><td>Sensor stuck for 6 hours</td><td>All fine</td><td>Check the sensor</td></tr><tr><td>No readings for 2.3 hours</td><td>All fine</td><td>No readings</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">sensor.py: check the sensor first.</h2><p>A real change stays, so one far-off reading between normal ones is a bad reading. A working sensor always moves a little, so six identical values in a row mean it is stuck.</p><p>Its limit: a sensor that only reports whole degrees repeats itself all day, so the “six in a row” rule needs setting for each type of sensor. It also can’t see a sensor that slowly drifts.</p>
+<pre><code>&quot;&quot;&quot;Checks the sensor before trusting its numbers.
+
+A range alarm only asks &quot;is this value allowed?&quot;. It rings for one bad reading, and it stays quiet when a
+sensor gets stuck on a good value. readings is a list taken at equal times, with None where one is missing.
+&quot;&quot;&quot;
+
+from statistics import median
+
+
+def spikes(readings, jump=5, near=3):
+    &quot;&quot;&quot;Readings far away from what came before AND what came after. A real change stays, so it is not a spike.&quot;&quot;&quot;
+    out = []
+    for i, value in enumerate(readings):
+        if value is None:
+            continue
+        sides = [readings[max(0, i - near):i], readings[i + 1:i + 1 + near]]
+        sides = [[v for v in side if v is not None] for side in sides]
+        sides = [side for side in sides if len(side) &gt;= 2]
+        if sides and all(abs(value - median(side)) &gt; jump for side in sides):
+            out.append(i)
+    return out
+
+
+def stuck(readings, times=6):
+    &quot;&quot;&quot;Runs of exactly the same value. A working sensor always moves a little.&quot;&quot;&quot;
+    out, start = [], 0
+    for i in range(1, len(readings) + 1):
+        if i == len(readings) or readings[i] != readings[start]:
+            if readings[start] is not None and i - start &gt;= times:
+                out += range(start, i)
+            start = i
+    return out
+
+
+def check(readings):
+    return {
+        &quot;missing&quot;: [i for i, v in enumerate(readings) if v is None],
+        &quot;spike&quot;: spikes(readings),
+        &quot;stuck&quot;: stuck(readings),
+    }
+
+
+def range_alarm(readings, low, high):
+    &quot;&quot;&quot;The simple alarm, for comparison.&quot;&quot;&quot;
+    return [i for i, v in enumerate(readings) if v is not None and not low &lt;= v &lt;= high]
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_sensor.py
+test_a_healthy_sensor_is_left_alone ... ok
+test_a_real_change_that_stays_is_not_a_spike ... ok
+test_a_spike_at_either_end_is_found ... ok
+test_a_stuck_sensor_never_rings_the_range_alarm ... ok
+test_an_empty_or_very_short_list_does_not_crash ... ok
+test_missing_readings_are_missing_not_stuck ... ok
+test_one_bad_reading_is_a_spike ... ok
+test_one_thousand_made_up_days ... ok
+test_the_same_value_six_times_is_stuck_but_five_is_not ... ok
+test_two_bad_readings_together_are_both_found ... ok
+Ran 10 tests
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_sensor.py</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Look at the stuck sensor, then show the real temperature.</h2><p>Someone left the door open after six hours.</p><div class="demo"><div id="pc"><style>#pc .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#pc button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}#pc button[aria-pressed=true]{background:var(--primary);color:var(--onPrimary);border-color:var(--primary)}#pc svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px}#pc .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:16px}#pc .b{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}#pc .b strong{display:block;font-size:1.2em;margin-top:6px}#pc .bad{color:#b3261e}#pc .ok{color:#1b6b3a}#pc label{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}#pc input{width:20px;height:20px}</style>
+<div class="a" id="pcA"></div><svg id="pcS" viewBox="0 0 740 250" role="img"></svg><label><input type="checkbox" id="pcR"> Show the room’s real temperature</label><div class="g"><div class="b">Range alarm, 2 to 8 °C<strong id="pc1"></strong></div><div class="b">Using sensor.py<strong id="pc2" aria-live="polite"></strong></div></div>
+<script>(function(){var D=[{"name":"Normal day","sensor":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,4.99,5.16,5.05,5.16,5.08,5.25,5.37,5.09,4.86,4.69,4.92,4.85,4.89,4.76,4.75,4.68,4.6,4.64,4.68,4.87,4.94,5.12,5.24,5.42,5.43,5.18,5.3,5.46,5.58,5.51,5.53,5.29,5.39,5.35,5.16,4.89,5.04,5.24,4.97,5.08,4.99,4.78],"room":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,4.99,5.16,5.05,5.16,5.08,5.25,5.37,5.09,4.86,4.69,4.92,4.85,4.89,4.76,4.75,4.68,4.6,4.64,4.68,4.87,4.94,5.12,5.24,5.42,5.43,5.18,5.3,5.46,5.58,5.51,5.53,5.29,5.39,5.35,5.16,4.89,5.04,5.24,4.97,5.08,4.99,4.78],"alarm":[],"missing":[],"spike":[],"stuck":[]},{"name":"One bad reading","sensor":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,19.4,5.16,5.05,5.16,5.08,5.25,5.37,5.09,4.86,4.69,4.92,4.85,4.89,4.76,4.75,4.68,4.6,4.64,4.68,4.87,4.94,5.12,5.24,5.42,5.43,5.18,5.3,5.46,5.58,5.51,5.53,5.29,5.39,5.35,5.16,4.89,5.04,5.24,4.97,5.08,4.99,4.78],"room":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,4.99,5.16,5.05,5.16,5.08,5.25,5.37,5.09,4.86,4.69,4.92,4.85,4.89,4.76,4.75,4.68,4.6,4.64,4.68,4.87,4.94,5.12,5.24,5.42,5.43,5.18,5.3,5.46,5.58,5.51,5.53,5.29,5.39,5.35,5.16,4.89,5.04,5.24,4.97,5.08,4.99,4.78],"alarm":[30],"missing":[],"spike":[30],"stuck":[]},{"name":"Stuck sensor","sensor":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,4.99,5.16,5.05,5.16,5.08,5.25,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37,5.37],"room":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,4.99,5.16,5.05,5.16,5.08,5.25,5.37,5.31,5.3,5.35,5.8,5.95,6.21,6.3,6.51,6.66,6.8,7.06,7.32,7.73,8.02,8.42,8.76,9.16,9.39,9.36,9.7,10.08,10.42,10.57,10.81,10.79,11.11,11.29,11.32,11.27,11.64,12.06,12.01,12.34,12.47,12.48],"alarm":[],"missing":[],"spike":[],"stuck":[36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71]},{"name":"Lost connection","sensor":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,4.99,5.16,5.05,5.16,5.08,5.25,5.37,5.09,4.86,4.69,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5.43,5.18,5.3,5.46,5.58,5.51,5.53,5.29,5.39,5.35,5.16,4.89,5.04,5.24,4.97,5.08,4.99,4.78],"room":[4.47,4.5,4.45,4.52,4.59,4.37,4.15,4.36,4.27,4.17,4.46,4.46,4.64,4.62,4.69,4.51,4.58,4.77,4.76,4.87,4.93,4.68,4.8,4.82,4.7,4.46,4.65,4.64,4.74,4.92,4.99,5.16,5.05,5.16,5.08,5.25,5.37,5.09,4.86,4.69,4.92,4.85,4.89,4.76,4.75,4.68,4.6,4.64,4.68,4.87,4.94,5.12,5.24,5.42,5.43,5.18,5.3,5.46,5.58,5.51,5.53,5.29,5.39,5.35,5.16,4.89,5.04,5.24,4.97,5.08,4.99,4.78],"alarm":[],"missing":[40,41,42,43,44,45,46,47,48,49,50,51,52,53],"spike":[],"stuck":[]}],n=2,q=function(i){return document.getElementById(i)},x=function(i){return 40+i*9.6},y=function(v){return 230-v*10.5};
+function line(a){var out='',up=false;a.forEach(function(v,i){if(v===null){up=false;return}out+=(up?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);up=true});return out}
+function hours(k){return (k/6).toFixed(1).replace('.0','')+(k===6?' hour':' hours')}
+function draw(){var d=D[n],b=d.spike.concat(d.stuck),t='';[0,5,10,15,20].forEach(function(v){t+='<text x="32" y="'+(y(v)+4)+'" text-anchor="end" font-size="13" fill="currentColor">'+v+'°</text>'});
+q('pcS').innerHTML='<rect x="40" y="'+y(8)+'" width="690" height="'+(y(2)-y(8))+'" fill="#1b6b3a" opacity=".12"/><text x="48" y="'+(y(8)+15)+'" font-size="13" fill="currentColor">allowed</text>'+t+(q('pcR').checked?'<path d="'+line(d.room)+'" fill="none" stroke="#8a5a00" stroke-width="2.5" stroke-dasharray="6 5"/>':'')+'<path d="'+line(d.sensor)+'" fill="none" stroke="var(--primary)" stroke-width="2.5"/>'+b.map(function(i){return '<circle cx="'+x(i)+'" cy="'+y(d.sensor[i])+'" r="4" fill="#b3261e"/>'}).join('')+(d.missing.length?'<rect x="'+x(d.missing[0]-.5)+'" y="15" width="'+d.missing.length*9.6+'" height="215" fill="#b3261e" opacity=".12"/>':'');
+q('pcS').setAttribute('aria-label',d.name+': 12 hours of temperature readings');q('pc1').textContent=d.alarm.length?'Alarm: too warm':'All fine';q('pc1').className=d.name==='Normal day'?'ok':'bad';
+q('pc2').textContent=d.stuck.length?'Check the sensor: same value for '+hours(d.stuck.length)+'.':d.missing.length?'No readings for '+hours(d.missing.length)+'.':d.spike.length?'One bad reading. No need to wake anyone.':'All fine';q('pc2').className=d.name==='Normal day'?'ok':'';
+[].forEach.call(q('pcA').children,function(e,i){e.setAttribute('aria-pressed',i===n)})}
+D.forEach(function(d,i){var e=document.createElement('button');e.type='button';e.textContent=d.name;e.onclick=function(){n=i;draw()};q('pcA').appendChild(e)});q('pcR').onchange=draw;draw()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI / ML Engineer · Pune or remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Electronics background</h3><p>My diploma is in Electrical, Electronics and Communications Engineering, completed in 2025 with an A grade.</p></div><div class="card"><h3>Images</h3><p>NyayaLens AI uses OCR and OpenCV. At Taiuo Tech I work with local vision models and photo-quality checks.</p></div><div class="card"><h3>Language</h3><p>My Soul Yatri Voice prototype works in English, Hindi and Gujarati, on the device.</p></div><div class="card"><h3>What I would be learning</h3><p>Connecting real devices for clients, and running models for them every day.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one sensor feed?</h2><p>I can work remotely or from Pune, and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI / ML Engineer%20at%20Precloud">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Precloud_AI_ML_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with Precloud. Colours and type follow <a href="https://www.precloud.in/careers.php" rel="noopener nofollow">Precloud’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
