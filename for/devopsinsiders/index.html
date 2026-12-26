@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A live dashboard that knows when it isn’t live · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A live dashboard that knows when it isn’t live. The fix, and a working demo for the Full-Stack AI Systems Engineer role at DevOps Insiders. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A live dashboard that knows when it isn’t live.">
+<meta property="og:description" content="A live dashboard that knows when it isn’t live. The fix, and a working demo for the Full-Stack AI Systems Engineer role at DevOps Insiders. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f5f9;--text:#0f172a;--muted:#475569;--line:#d5dde7;--primary:#00559d;--onPrimary:#ffffff;--accent:#00559d;--radius:8px;--display:'Plus Jakarta Sans';--body:'Plus Jakarta Sans';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/devopsinsiders/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/devopsinsiders/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A live dashboard that knows when it isn’t live · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A live dashboard that knows when it isn’t live. The fix, and a working demo for the Full-Stack AI Systems Engineer role at DevOps Insiders. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with DevOps Insiders. <a href="https://devopsinsiders.com/us/en/careers" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → DevOps Insiders</span><span>Full-Stack AI Systems Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“client telemetry dashboards”<cite>— <a href="https://devopsinsiders.com/us/en/careers" rel="noopener nofollow" target="_blank">from DevOps Insiders’ Full-Stack AI Systems Engineer post, read 26 Dec 2026</a></cite></blockquote>
+<h1>A live dashboard that knows when it isn’t live.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with DevOps Insiders. It shows what a dropped, repeated or out-of-order WebSocket message does to a live count. The server and connection are simulated in your browser, the deploys are made up, and it says nothing about DevOps Insiders’ own dashboards. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Drop the connection</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 1,000 made-up sessions ended on the exact total</div><div>Each lost, repeated and mixed up some messages.</div><a href="https://kanishkthakar.github.io/for/devopsinsiders/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/devopsinsiders/</a></li><li><div class="meta">Read 26 Dec 2026 · Full-Stack AI Systems Engineer, remote</div><div>The post asks for FastAPI, React and real-time WebSocket streams.</div><a href="https://devopsinsiders.com/us/en/careers" rel="noopener nofollow" target="_blank">https://devopsinsiders.com/us/en/careers</a></li><li><div class="meta">Read 26 Dec 2026 · Applications go by email</div><div>The Apply button opens an email to the careers address.</div><a href="https://devopsinsiders.com/us/en/careers" rel="noopener nofollow" target="_blank">https://devopsinsiders.com/us/en/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Ten deploys during a dropped connection.</h2><p>The browser reconnects by itself, so nobody notices that the count is now wrong.</p><div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col">Dashboard that just adds</th><th scope="col">Dashboard using feed.js</th></tr></thead><tbody><tr><td>While offline</td><td>Old number, says live</td><td>Says it is catching up</td></tr><tr><td>After reconnecting</td><td>10 short, for good</td><td>Asks for what it missed</td></tr><tr><td>A message sent twice</td><td>Counts it twice</td><td>Counts it once</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">feed.js: number every event, then trust the numbers.</h2><p>If event 14 arrives after 11, the dashboard knows 12 and 13 are missing and asks for them. If the server no longer keeps them, it sends the current total instead.</p><p>The limits: the server must number its events and keep the recent ones. If the request for missing events is itself lost, the screen stays on “catching up” until the next reconnect. It never shows a wrong number as live.</p>
+<pre><code>// Keeps a live dashboard right when the WebSocket drops, repeats or reorders messages.
+// The server numbers every event: { seq, add }. ask(from) requests everything from that number on.
+// The server answers with the missing events, or with { snapshot, seq } if it no longer keeps them.
+export function feed({ ask = () =&gt; {}, quietMs = 10000, holdMax = 1000 } = {}) {
+  let last = 0, total = 0, heard = 0, asked = 0;
+  const held = new Map(); // events that arrived early
+  const drain = () =&gt; { while (held.has(last + 1)) { total += held.get(last + 1); held.delete(++last); } if (!held.size) asked = 0; };
+  const gap = () =&gt; { if (held.size &amp;&amp; asked !== last + 1) ask(asked = last + 1); }; // one request per gap
+  return {
+    message(m, now) {
+      heard = now;
+      if (&#x27;snapshot&#x27; in m) {
+        if (m.seq &lt; last) return; // older than what is on screen
+        last = m.seq; total = m.snapshot;
+        for (const seq of held.keys()) if (seq &lt;= last) held.delete(seq);
+      } else if (m.ping !== undefined) { // a quiet server still says how far it has got
+        if (m.ping &gt; last &amp;&amp; asked !== last + 1) ask(asked = last + 1);
+        return;
+      } else if (m.seq &lt;= last || held.has(m.seq)) return; // already counted
+      else held.set(m.seq, m.add);
+      drain();
+      if (held.size &gt; holdMax) { held.clear(); ask(asked = last + 1); }
+      gap();
+    },
+    reconnected() { ask(asked = last + 1); },
+    view: (now) =&gt; ({ total, live: !held.size &amp;&amp; !asked &amp;&amp; now - heard &lt;= quietMs }), // never show an old number as live
+  };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test feed.test.js
+✔ events in order add up and show as live
+✔ a repeated event is counted once
+✔ events in the wrong order still add up
+✔ a missing event is asked for once, then filled
+✔ after a long drop, the newest total replaces the old one
+✔ reconnecting with nothing missed goes back to live
+✔ an old snapshot does not turn the number back
+✔ a ping shows a missed last event
+✔ silence for more than ten seconds is not live
+✔ 1,000 made-up sessions with drops, repeats and mixed order end on the exact total
+✔ too many early events are dropped and asked for again, never shown as live
+ℹ pass 11
+ℹ fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test feed.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Press “Drop the connection”.</h2><p>Watch what each dashboard says while it’s offline. Then try the repeated and mixed-up messages.</p><div class="demo"><div id="di"><style>#di .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#di button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}#di button:disabled{opacity:.5;cursor:default}#di .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}#di .b{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}#di .b b{display:block;font-size:1.8em;margin:4px 0}#di .bad b,#di .bad span{color:#b3261e}#di .bad{border:2px solid #b3261e}#di .ok span{color:#1b6b3a}#di p{margin:14px 0 0}</style>
+<div class="a"><button type="button" data-k="ok">10 deploys</button><button type="button" data-k="drop">Drop the connection for 10 deploys</button><button type="button" data-k="twice">Send 5 deploys twice</button><button type="button" data-k="mixed">Send 5 deploys in the wrong order</button><button type="button" data-k="new">Start again</button></div>
+<div class="g"><div class="b"><div>Deploys that happened</div><b id="diT">0</b><span>Counted by the server</span></div><div class="b" id="diX"><div>Dashboard that just adds</div><b id="diN">0</b><span id="diNs"></span></div><div class="b" id="diY"><div>Dashboard using feed.js</div><b id="diF">0</b><span id="diFs"></span></div></div><p id="diP" aria-live="polite"></p>
+<script>(function(){
+// Keeps a live dashboard right when the WebSocket drops, repeats or reorders messages.
+// The server numbers every event: { seq, add }. ask(from) requests everything from that number on.
+// The server answers with the missing events, or with { snapshot, seq } if it no longer keeps them.
+function feed({ ask = () => {}, quietMs = 10000, holdMax = 1000 } = {}) {
+  let last = 0, total = 0, heard = 0, asked = 0;
+  const held = new Map(); // events that arrived early
+  const drain = () => { while (held.has(last + 1)) { total += held.get(last + 1); held.delete(++last); } if (!held.size) asked = 0; };
+  const gap = () => { if (held.size && asked !== last + 1) ask(asked = last + 1); }; // one request per gap
+  return {
+    message(m, now) {
+      heard = now;
+      if ('snapshot' in m) {
+        if (m.seq < last) return; // older than what is on screen
+        last = m.seq; total = m.snapshot;
+        for (const seq of held.keys()) if (seq <= last) held.delete(seq);
+      } else if (m.ping !== undefined) { // a quiet server still says how far it has got
+        if (m.ping > last && asked !== last + 1) ask(asked = last + 1);
+        return;
+      } else if (m.seq <= last || held.has(m.seq)) return; // already counted
+      else held.set(m.seq, m.add);
+      drain();
+      if (held.size > holdMax) { held.clear(); ask(asked = last + 1); }
+      gap();
+    },
+    reconnected() { ask(asked = last + 1); },
+    view: (now) => ({ total, live: !held.size && !asked && now - heard <= quietMs }), // never show an old number as live
+  };
+}
+
+// A pretend event server for the tests and the demo. It keeps only the newest keep events.
+function server(keep = 50) {
+  const log = []; let total = 0, seq = 0;
+  return {
+    event(add = 1) { total += add; log.push({ seq: ++seq, add }); if (log.length > keep) log.shift(); return log.at(-1); },
+    since(from) { return from > seq ? [{ snapshot: total, seq }] : log[0].seq <= from ? log.filter((e) => e.seq >= from) : [{ snapshot: total, seq }]; },
+    get total() { return total; }, get seq() { return seq; },
+  };
+}
+
+var q=function(i){return document.getElementById(i)},nap=function(ms){return new Promise(function(r){setTimeout(r,ms)})},s,f,plainTotal,asks;
+function start(){s=server(50);plainTotal=0;asks=[];f=feed({ask:function(n){asks.push(n)}});draw('Pick what happens to the connection.')}
+function send(e){plainTotal+=e.add;f.message(e,0)}
+function answer(){if(asks.length){s.since(asks.pop()).forEach(function(e){f.message(e,0)});asks=[]}}
+function draw(m){var v=f.view(0),fresh=s.seq===0;q('diT').textContent=s.total;q('diN').textContent=plainTotal;q('diF').textContent=v.total;
+q('diX').className='b '+(plainTotal===s.total?'ok':'bad');q('diNs').textContent=fresh?'Waiting':'Says: live';q('diY').className='b '+(v.total===s.total&&(v.live||fresh)?'ok':v.live?'bad':'');q('diFs').textContent=fresh?'Waiting':v.live?'Says: live':'Says: catching up';if(m)q('diP').textContent=m}
+var acts={ok:async function(){for(var i=0;i<10;i++){send(s.event());draw('Deploys coming in.');await nap(70)}draw('Everything arrived once, in order.')},
+drop:async function(){for(var i=0;i<10;i++){s.event();f.reconnected();draw('Connection lost. feed.js says so instead of showing an old number as live.');await nap(120)}answer();draw('Back online. feed.js asked for what it missed. The other one never will.')},
+twice:async function(){for(var i=0;i<5;i++){var e=s.event();send(e);send(e);draw('Every message arrives twice.');await nap(140)}draw('Each deploy has a number, so feed.js counted it once.')},
+mixed:async function(){var L=[4,2,0,3,1],E=[0,1,2,3,4].map(function(){return s.event()});for(var i=0;i<5;i++){send(E[L[i]]);draw('Messages arrive in the wrong order.');await nap(220)}asks=[];draw('feed.js waited for the early ones and then counted all five.')},
+new:async function(){start()}};
+[].forEach.call(document.querySelectorAll('#di [data-k]'),function(b){b.onclick=async function(){var all=[].slice.call(document.querySelectorAll('#di button'));all.forEach(function(x){x.disabled=true});await acts[b.dataset.k]();all.forEach(function(x){x.disabled=false})}});start()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-Stack AI Systems Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>FastAPI and React</h3><p>At Taiuo Tech I work on client projects in FastAPI, Next.js and React Native.</p></div><div class="card"><h3>Speech</h3><p>My Soul Yatri Voice prototype does speech to speech on the device, in English, Hindi and Gujarati.</p></div><div class="card"><h3>AI agents with limits</h3><p>My Human Graph project runs voice agents with local models and asks for approval before acting.</p></div><div class="card"><h3>What I would be learning</h3><p>Kafka, RabbitMQ and Redis streams. I haven’t used those at work yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one dashboard?</h2><p>I can work remotely and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-Stack AI Systems Engineer%20at%20DevOps Insiders">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_DevOps_Insiders_Full_Stack_AI_Systems_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with DevOps Insiders. Colours and type follow <a href="https://devopsinsiders.com/us/en/careers" rel="noopener nofollow">DevOps Insiders’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
