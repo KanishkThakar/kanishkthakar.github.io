@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What if the agent copies the wrong cell? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Let the agent set it up. Check it first. The fix, and a working demo for the AI Engineer role at Beacon.li. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Let the agent set it up. Check it first.">
+<meta property="og:description" content="Let the agent set it up. Check it first. The fix, and a working demo for the AI Engineer role at Beacon.li. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fragment+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f5f7;--text:#212121;--muted:#5a6170;--line:#d9dce1;--primary:#00694c;--onPrimary:#ffffff;--accent:#00694c;--radius:8px;--display:'Be Vietnam Pro';--body:'Be Vietnam Pro';--mono:'Fragment Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/beacon-li/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/beacon-li/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What if the agent copies the wrong cell? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Let the agent set it up. Check it first. The fix, and a working demo for the AI Engineer role at Beacon.li. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Beacon.li. <a href="https://www.beacon.li/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Beacon.li</span><span>AI Engineer · On-site, Hyderabad</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Focus on making AI behavior inspectable and predictable”<cite>— <a href="https://docs.google.com/document/d/e/2PACX-1vRZFhVUBT71p97KbxOfl6cpo7op78jpgg0mnnIlH9U1Lr2YCeUQ6rNsWg98czAFKe1azh6F07yNFjCO/pub" rel="noopener nofollow" target="_blank">from Beacon.li’s AI Engineer post, read 26 Dec 2026</a></cite></blockquote>
+<h1>Let the agent set it up. Check it first.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Beacon.li. It checks an agent’s setup changes against the customer’s own sheet before they go live. The customer, the sheet and the agent’s list are made up, no AI runs on this page, and it says nothing about how Beacon’s product works. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Run a customer setup</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 3,000 random setups checked</div><div>Only values from the customer’s sheet went in, and undo restored every one.</div><a href="https://kanishkthakar.github.io/for/beacon-li/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/beacon-li/</a></li><li><div class="meta">Read 26 Dec 2026 · AI Engineer, Hyderabad, 1 to 2 years</div><div>Forward deployed work: agents, tools to review and override them, and customers.</div><a href="https://www.beacon.li/careers" rel="noopener nofollow" target="_blank">https://www.beacon.li/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A value can be real and still be in the wrong place.</h2><p>Here the agent gave 21 sick leave days. The number is in the sheet, but it belongs to paid leave. Checking only that the number exists would let it through.</p><div class="tablewrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">The agent wrote</th><th scope="col">First run</th></tr></thead><tbody><tr><td>Week starts on</td><td>Monday</td><td>Set. Matches B2 in the sheet.</td></tr><tr><td>Time zone</td><td>Asia/Kolkata</td><td>No change. Already set.</td></tr><tr><td>Paid leave days</td><td>21</td><td>Set. Matches B4 in the sheet.</td></tr><tr><td>Sick leave days</td><td>21</td><td>Refused. B4 is “Paid leave days”, not “Sick leave days”.</td></tr><tr><td>Probation months</td><td>6</td><td>Refused. The sheet says 3, the agent wrote 6.</td></tr><tr><td>Pay day</td><td>28</td><td>Waiting for a person. This one affects pay.</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">setup.js: every change names its cell.</h2><p>A change goes in only if its cell has the right label and the same value. A person’s yes covers that exact value, so approving pay day 28 doesn’t approve pay day 7, and it can’t push through a value the sheet doesn’t have.</p><p>Its limits: it trusts the sheet, so a mistake the customer made still goes in. Real sheets rarely have labels this tidy, and matching them is the harder part. A live system would also need to handle a change that fails halfway.</p>
+<pre><code>// Checks an AI agent&#x27;s setup changes for a new customer before they reach the live system.
+// Every change must point to the cell in the customer&#x27;s own sheet that it came from.
+
+export const SETTINGS = {
+  weekStart: { label: &#x27;Week starts on&#x27;, allowed: [&#x27;Sunday&#x27;, &#x27;Monday&#x27;] },
+  timeZone: { label: &#x27;Time zone&#x27;, allowed: [&#x27;Asia/Kolkata&#x27;, &#x27;Asia/Dubai&#x27;] },
+  paidLeave: { label: &#x27;Paid leave days&#x27;, min: 0, max: 60 },
+  sickLeave: { label: &#x27;Sick leave days&#x27;, min: 0, max: 60 },
+  probation: { label: &#x27;Probation months&#x27;, min: 0, max: 12 },
+  payDay: { label: &#x27;Pay day&#x27;, min: 1, max: 28, needsPerson: true }, // a mistake here pays people late
+};
+
+export const approvalFor = (change) =&gt; `${change.key}=${change.value}`; // a yes covers this exact value only
+
+// Returns [verdict, why]. The verdict is &#x27;apply&#x27;, &#x27;done&#x27;, &#x27;ask&#x27; or &#x27;refuse&#x27;.
+export function review(change, sheet, live, approved = []) {
+  const rule = Object.hasOwn(SETTINGS, change.key) ? SETTINGS[change.key] : null;
+  if (!rule) return [&#x27;refuse&#x27;, &#x27;There is no such setting.&#x27;];
+  const cell = Object.hasOwn(sheet, change.cell) ? sheet[change.cell] : null;
+  if (!cell) return [&#x27;refuse&#x27;, `Cell ${change.cell} is empty.`];
+  if (cell.label !== rule.label) return [&#x27;refuse&#x27;, `${change.cell} is “${cell.label}”, not “${rule.label}”.`];
+  if (String(cell.value) !== String(change.value)) return [&#x27;refuse&#x27;, `The sheet says ${cell.value}, the agent wrote ${change.value}.`];
+  const inRange = rule.allowed ? rule.allowed.includes(change.value) : Number.isInteger(change.value) &amp;&amp; change.value &gt;= rule.min &amp;&amp; change.value &lt;= rule.max;
+  if (!inRange) return [&#x27;refuse&#x27;, `${change.value} is not a value this setting takes.`];
+  const now = live[change.key];
+  if (now === change.value) return [&#x27;done&#x27;, &#x27;Already set.&#x27;];
+  if (approved.includes(approvalFor(change))) return [&#x27;apply&#x27;, &#x27;A person said yes.&#x27;];
+  if (rule.needsPerson) return [&#x27;ask&#x27;, &#x27;This one affects pay.&#x27;];
+  if (now !== undefined) return [&#x27;ask&#x27;, `Someone already set this to ${now}.`];
+  return [&#x27;apply&#x27;, `Matches ${change.cell} in the sheet.`];
+}
+
+// Applies what is safe. Returns the new settings, one result per change, and a log that undo() can use.
+export function run(changes, sheet, before, approved = []) {
+  const live = { ...before }, log = [], results = [];
+  for (const change of changes) {
+    const [verdict, why] = review(change, sheet, live, approved);
+    if (verdict === &#x27;apply&#x27;) {
+      log.push({ key: change.key, from: live[change.key], to: change.value });
+      live[change.key] = change.value;
+    }
+    results.push({ ...change, verdict, why });
+  }
+  return { live, log, results };
+}
+
+// Puts back what a run changed, but leaves alone anything a person has edited since.
+export function undo(now, log) {
+  const live = { ...now }, kept = [];
+  for (const { key, from, to } of [...log].reverse()) {
+    if (live[key] !== to) kept.push(key);
+    else if (from === undefined) delete live[key];
+    else live[key] = from;
+  }
+  return { live, kept };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node test_setup.js
+ok 1 - right values go in, wrong ones do not, pay waits for a person
+ok 2 - it says why a value was refused
+ok 3 - running it twice changes nothing the second time
+ok 4 - a yes covers that exact value only
+ok 5 - a yes cannot push through a value that is not in the sheet
+ok 6 - a value someone already set is never overwritten silently
+ok 7 - invented settings, empty cells and out-of-range values are refused
+ok 8 - undo puts everything back
+ok 9 - undo keeps an edit a person made later
+ok 10 - 3,000 random setups: only sheet values go in, and undo always restores
+10 tests passed</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_setup.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Run it, then try to break it.</h2><p>Run it twice, approve the pay day, or edit paid leave by hand and then undo.</p><div class="demo"><div id="bs"><style>#bs .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#bs button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--primary);border-radius:6px;background:var(--bg);color:var(--primary);cursor:pointer}#bs button.p{background:var(--primary);color:var(--onPrimary)}#bs button:disabled{opacity:.45;cursor:default}#bs .r{border:1px solid var(--line);border-radius:8px;background:var(--bg)}#bs .r>div{display:grid;grid-template-columns:minmax(130px,1.1fr) minmax(110px,1fr) minmax(0,2fr);gap:4px 14px;padding:11px 14px;border-top:1px solid var(--line)}#bs .r>div:first-child{border-top:0}#bs .m{color:var(--muted)}#bs .refuse{color:#b3261e}#bs .apply{color:#00694c}#bs .ask{color:#8a4300}#bs p{margin:0 0 12px;min-height:1.5em}@media(max-width:560px){#bs .r>div{grid-template-columns:1fr 1fr}#bs .r .w{grid-column:1/-1}}</style>
+<div class="a"><button type="button" class="p" id="bsR">Run the setup</button><button type="button" id="bsY">Say yes to pay day 28</button><button type="button" id="bsE">Edit paid leave to 24</button><button type="button" id="bsU">Undo the runs</button></div><p id="bsM" aria-live="polite"></p><div class="r" id="bsL"></div>
+<script>(function(){
+const SETTINGS = {
+  weekStart: { label: 'Week starts on', allowed: ['Sunday', 'Monday'] },
+  timeZone: { label: 'Time zone', allowed: ['Asia/Kolkata', 'Asia/Dubai'] },
+  paidLeave: { label: 'Paid leave days', min: 0, max: 60 },
+  sickLeave: { label: 'Sick leave days', min: 0, max: 60 },
+  probation: { label: 'Probation months', min: 0, max: 12 },
+  payDay: { label: 'Pay day', min: 1, max: 28, needsPerson: true }, // a mistake here pays people late
+};
+
+const approvalFor = (change) => `${change.key}=${change.value}`; // a yes covers this exact value only
+
+function review(change, sheet, live, approved = []) {
+  const rule = Object.hasOwn(SETTINGS, change.key) ? SETTINGS[change.key] : null;
+  if (!rule) return ['refuse', 'There is no such setting.'];
+  const cell = Object.hasOwn(sheet, change.cell) ? sheet[change.cell] : null;
+  if (!cell) return ['refuse', `Cell ${change.cell} is empty.`];
+  if (cell.label !== rule.label) return ['refuse', `${change.cell} is “${cell.label}”, not “${rule.label}”.`];
+  if (String(cell.value) !== String(change.value)) return ['refuse', `The sheet says ${cell.value}, the agent wrote ${change.value}.`];
+  const inRange = rule.allowed ? rule.allowed.includes(change.value) : Number.isInteger(change.value) && change.value >= rule.min && change.value <= rule.max;
+  if (!inRange) return ['refuse', `${change.value} is not a value this setting takes.`];
+  const now = live[change.key];
+  if (now === change.value) return ['done', 'Already set.'];
+  if (approved.includes(approvalFor(change))) return ['apply', 'A person said yes.'];
+  if (rule.needsPerson) return ['ask', 'This one affects pay.'];
+  if (now !== undefined) return ['ask', `Someone already set this to ${now}.`];
+  return ['apply', `Matches ${change.cell} in the sheet.`];
+}
+
+function run(changes, sheet, before, approved = []) {
+  const live = { ...before }, log = [], results = [];
+  for (const change of changes) {
+    const [verdict, why] = review(change, sheet, live, approved);
+    if (verdict === 'apply') {
+      log.push({ key: change.key, from: live[change.key], to: change.value });
+      live[change.key] = change.value;
+    }
+    results.push({ ...change, verdict, why });
+  }
+  return { live, log, results };
+}
+
+function undo(now, log) {
+  const live = { ...now }, kept = [];
+  for (const { key, from, to } of [...log].reverse()) {
+    if (live[key] !== to) kept.push(key);
+    else if (from === undefined) delete live[key];
+    else live[key] = from;
+  }
+  return { live, kept };
+}
+const SHEET = {
+  B2: { label: 'Week starts on', value: 'Monday' }, B3: { label: 'Time zone', value: 'Asia/Kolkata' },
+  B4: { label: 'Paid leave days', value: 21 }, B5: { label: 'Sick leave days', value: 8 },
+  B6: { label: 'Probation months', value: 3 }, B7: { label: 'Pay day', value: 28 },
+};
+const LIVE = { timeZone: 'Asia/Kolkata' };
+const CHANGES = [
+  { key: 'weekStart', value: 'Monday', cell: 'B2' }, { key: 'timeZone', value: 'Asia/Kolkata', cell: 'B3' },
+  { key: 'paidLeave', value: 21, cell: 'B4' }, { key: 'sickLeave', value: 21, cell: 'B4' },
+  { key: 'probation', value: 6, cell: 'B6' }, { key: 'payDay', value: 28, cell: 'B7' },
+];
+var W={"apply":"Set","done":"No change","ask":"Waiting for a person","refuse":"Refused"},live,log,yes,q=function(i){return document.getElementById(i)};
+function draw(res,msg){q('bsM').textContent=msg;q('bsL').innerHTML=CHANGES.map(function(c,i){var r=res&&res[i],s=SETTINGS[c.key].label;return '<div><strong>'+s+'</strong><span>Agent: '+c.value+'<br><span class="m">Live: '+(live[c.key]===undefined?'not set':live[c.key])+'</span></span><span class="w">'+(r?'<strong class="'+r.verdict+'">'+W[r.verdict]+'</strong><br>'+r.why:'<span class="m">Not run yet</span>')+'</span></div>'}).join('');q('bsY').disabled=yes.length>0;q('bsU').disabled=!log.length;q('bsE').disabled=live.paidLeave!==21}
+function start(msg){live=Object.assign({},LIVE);log=[];yes=[];draw(null,msg)}
+q('bsR').onclick=function(){var r=run(CHANGES,SHEET,live,yes);live=r.live;log=log.concat(r.log);var n=r.log.length;draw(r.results,n?n+(n===1?' setting':' settings')+' changed.':'Nothing changed this time.')};
+q('bsY').onclick=function(){yes=['payDay=28'];draw(null,'Pay day 28 is approved. Run the setup to apply it.')};
+q('bsE').onclick=function(){live=Object.assign({},live,{paidLeave:24});draw(null,'A person changed paid leave to 24. Now try running or undoing.')};
+q('bsU').onclick=function(){var u=undo(live,log);live=u.live;log=[];yes=[];draw(null,u.kept.length?'Undone, except paid leave: a person edited it later.':'Back to how it was before the runs.')};
+start('Six changes are ready. Two contain mistakes.')})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer · On-site, Hyderabad</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Client work</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, with checks on AI models’ answers.</p></div><div class="card"><h3>Observable agents</h3><p>My Human Graph project turns spoken requests into structured, observable agent actions in the browser and files.</p></div><div class="card"><h3>Operations</h3><p>At Go Shoonya I worked in operations from September 2022 to July 2025.</p></div><div class="card"><h3>What I would be learning</h3><p>Running agents for large companies. My agent work so far is in my own projects.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on a messy customer sheet?</h2><p>I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer%20at%20Beacon.li">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Beacon_li_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with Beacon.li. Colours and type follow <a href="https://www.beacon.li/" rel="noopener nofollow">Beacon.li’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
