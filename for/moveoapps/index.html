@@ -68,7 +68,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color
 <p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Moveo Apps. It shows what a quick second tap does in many apps, and a small reusable fix. The orders are pretend, nothing leaves your browser, and it says nothing about apps Moveo has built. Made with AI coding tools.</p>
 <div class="btns"><a class="btn" href="#demo">Try both buttons</a><a class="btn alt" href="#found">See the evidence</a></div>
 </div>
-<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 8 tests pass</div><div>They include slow orders, errors and going back.</div><a href="https://kanishkthakar.github.io/for/moveoapps/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/moveoapps/</a></li><li><div class="meta">Read 26 Dec 2026 · React Native Developer, 2 to 4 years</div><div>The page asks for CVs by email.</div><a href="https://www.moveoapps.com/jobs" rel="noopener nofollow" target="_blank">https://www.moveoapps.com/jobs</a></li></ul></section>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 12 tests pass</div><div>They include slow orders, errors and going back.</div><a href="https://kanishkthakar.github.io/for/moveoapps/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/moveoapps/</a></li><li><div class="meta">Read 26 Dec 2026 · React Native Developer, 2 to 4 years</div><div>The page asks for CVs by email.</div><a href="https://www.moveoapps.com/jobs" rel="noopener nofollow" target="_blank">https://www.moveoapps.com/jobs</a></li></ul></section>
 
 <section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The second tap comes before the screen changes.</h2><p>A new screen takes a moment to slide in. Until then the old button is still there, so a second tap runs the same action again.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">Plain button</th><th scope="col">Button using once.js</th></tr></thead><tbody><tr><td>Two quick taps</td><td>2 orders, ₹240</td><td>1 order, ₹120</td></tr><tr><td>The order takes 30 seconds</td><td>Every tap adds one</td><td>Still 1 order</td></tr><tr><td>The order fails</td><td>Tap again</td><td>Tap again, straight away</td></tr></tbody></table></div></section>
 <section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">once.js: one line around the action.</h2><p>The button ignores taps while the action runs and for a short pause after it. Each button has its own guard, so other buttons keep working.</p><p>Its limit: it protects one button on one phone. A server that takes money should also reject a repeated order number.</p>
@@ -86,7 +86,11 @@ export function once(action, { pause = 600, now = Date.now } = {}) {
     } finally { running = false; }
   };
 }
-</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test once.test.js
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test once.test.js demo.test.js
+✔ double-tap for me: two orders on one side, one on the other
+✔ &quot;Start again&quot; at any moment cancels what was still running
+✔ your own taps before &quot;Start again&quot; are cancelled too
+✔ pressing &quot;double-tap&quot; again starts a clean run
 ✔ two quick taps run the action once
 ✔ a tap while the screen is still sliding in is ignored
 ✔ going back and tapping again works
@@ -95,9 +99,9 @@ export function once(action, { pause = 600, now = Date.now } = {}) {
 ✔ an action that throws straight away does not lock the button
 ✔ two buttons do not block each other
 ✔ the button passes on what it was given
-ℹ pass 8
+ℹ pass 12
 ℹ fail 0</code></pre>
-<p class="kicker">Check it after deploy</p><pre><code>node --test once.test.js</code></pre></section>
+<p class="kicker">Check it after deploy</p><pre><code>node --test once.test.js demo.test.js</code></pre></section>
 <section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Tap “Place order” twice, quickly.</h2><p>Or press “Double-tap both for me”.</p><div class="demo"><div id="mv"><style>#mv .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}#mv .b{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}#mv button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}#mv .p{background:var(--primary);color:var(--onPrimary);border-color:var(--primary);width:100%;margin:12px 0}#mv .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#mv p{margin:6px 0}#mv .bad{color:#b3261e;font-weight:600}#mv .ok{color:#1b6b3a;font-weight:600}</style>
 <div class="a"><button type="button" id="mvT">Double-tap both for me</button><button type="button" id="mvR">Start again</button></div>
 <div class="g"><div class="b"><b>Plain button</b><p>Masala dosa, ₹120</p><button type="button" class="p" id="mvA">Place order</button><p id="mvAo"></p><p id="mvAs"></p></div><div class="b"><b>Button using once.js</b><p>Masala dosa, ₹120</p><button type="button" class="p" id="mvB">Place order</button><p id="mvBo"></p><p id="mvBs"></p></div></div><p id="mvP" aria-live="polite" style="margin-top:14px"></p>
@@ -117,13 +121,35 @@ function once(action, { pause = 600, now = Date.now } = {}) {
   };
 }
 
-var q=function(i){return document.getElementById(i)},nap=function(ms){return new Promise(function(r){setTimeout(r,ms)})},n,taps;
-function place(k){return async function(){n[k].busy++;show();await nap(700);n[k].busy--;n[k].orders++;show()}}
-var plain=place('A'),safe=once(place('B'));
-function show(){['A','B'].forEach(function(k){var x=n[k],w=x.orders>1;q('mv'+k+'o').textContent=x.busy?'Placing the order':x.orders?x.orders+(x.orders===1?' order, ₹':' orders, ₹')+x.orders*120:'No order yet';q('mv'+k+'o').className=x.busy||!x.orders?'':w?'bad':'ok';q('mv'+k+'s').textContent=taps[k]?'Taps: '+taps[k]:''})}
-q('mvA').onclick=function(){taps.A++;plain();show()};q('mvB').onclick=function(){taps.B++;safe();show()};
-q('mvT').onclick=async function(){q('mvR').onclick();q('mvT').disabled=true;q('mvP').textContent='Tapping each button twice.';q('mvA').click();q('mvB').click();await nap(120);q('mvA').click();q('mvB').click();await nap(1000);q('mvP').textContent='Two quick taps. One button placed two orders.';q('mvT').disabled=false};
-q('mvR').onclick=function(){n={A:{busy:0,orders:0},B:{busy:0,orders:0}};taps={A:0,B:0};safe=once(place('B'));show();q('mvP').textContent='Tap an order button quickly, like someone whose phone is slow.'};q('mvR').onclick()})();</script></div>
+// The demo's two order buttons, kept apart from the page so they can be tested. "Start again" starts a new run,
+// and anything still going on from an older run is ignored.
+function orderDemo({ once, wait, show, now }) {
+  let run;
+  const place = (mine, k) => async () => {
+    mine[k].busy++; show(mine);
+    await wait(700);
+    if (mine !== run) return; // "Start again" was pressed while this order was on its way
+    mine[k].busy--; mine[k].orders++; show(mine);
+  };
+  const reset = () => {
+    run = { A: { busy: 0, orders: 0, taps: 0 }, B: { busy: 0, orders: 0, taps: 0 }, message: 'Tap an order button quickly, like someone whose phone is slow.', auto: false };
+    const mine = run; mine.press = { A: place(mine, 'A'), B: once(place(mine, 'B'), now && { now }) };
+    show(run); return mine;
+  };
+  const tap = (k) => { run[k].taps++; run.press[k](); show(run); };
+  const twice = async () => {
+    const mine = reset(); mine.auto = true; mine.message = 'Tapping each button twice.';
+    tap('A'); tap('B'); await wait(120); if (mine !== run) return;
+    tap('A'); tap('B'); await wait(1000); if (mine !== run) return;
+    mine.auto = false; mine.message = mine.A.taps === 2 && mine.B.taps === 2 ? 'Two quick taps. One button placed two orders.' : 'Only one of these buttons ignores a second quick tap.'; show(mine);
+  };
+  return { reset, tap, twice };
+}
+
+var q=function(i){return document.getElementById(i)};
+function show(r){['A','B'].forEach(function(k){var x=r[k],w=x.orders>1;q('mv'+k+'o').textContent=x.busy?'Placing the order':x.orders?x.orders+(x.orders===1?' order, ₹':' orders, ₹')+x.orders*120:'No order yet';q('mv'+k+'o').className=x.busy||!x.orders?'':w?'bad':'ok';q('mv'+k+'s').textContent=x.taps?'Taps: '+x.taps:''});if(q('mvP').textContent!==r.message)q('mvP').textContent=r.message;q('mvT').disabled=r.auto}
+var d=orderDemo({once:once,show:show,wait:function(ms){return new Promise(function(r){setTimeout(r,ms)})}});
+q('mvA').onclick=function(){d.tap('A')};q('mvB').onclick=function(){d.tap('B')};q('mvT').onclick=d.twice;q('mvR').onclick=d.reset;d.reset()})();</script></div>
 </div></section>
 <section aria-labelledby="fit-h"><p class="kicker">React Native Developer · Ahmedabad</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>React Native client work</h3><p>At Taiuo Tech I work on client projects in Expo and React Native, with FastAPI behind them.</p></div><div class="card"><h3>React on the web</h3><p>My NMIMS exam timetable app has a React front end and a separate checker for its results.</p></div><div class="card"><h3>AI tools every day</h3><p>I use Claude Code and Cursor daily, and I say so when something was made with them.</p></div><div class="card"><h3>What I would be learning</h3><p>Writing native modules, and submitting builds to the App Store and Play Store.</p></div></div></section>
 <section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one screen?</h2><p>I speak Gujarati, and I can move to Ahmedabad and start immediately.</p>
