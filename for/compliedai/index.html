@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How often does the AI get the date wrong? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Right circular. Wrong date. The fix, and a working demo for the Junior AI Engineer role at Complied AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Right circular. Wrong date.">
+<meta property="og:description" content="Right circular. Wrong date. The fix, and a working demo for the Junior AI Engineer role at Complied AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f6f4;--text:#17201c;--muted:#525e58;--line:#d6ddd8;--primary:#1f5a45;--onPrimary:#ffffff;--accent:#1f5a45;--radius:8px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/compliedai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/compliedai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How often does the AI get the date wrong? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Right circular. Wrong date. The fix, and a working demo for the Junior AI Engineer role at Complied AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Complied AI. <a href="https://www.compliedai.com/careers/junior-ai-engineer" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Complied AI</span><span>Junior AI Engineer · Remote, India</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A model summarises a circular and gets the effective date wrong. How would you find out how often this happens?”<cite>— <a href="https://www.compliedai.com/careers/junior-ai-engineer" rel="noopener nofollow" target="_blank">from Complied AI’s application form, read 26 Dec 2026</a></cite></blockquote>
+<h1>Right circular. Wrong date.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Complied AI. It checks the start date in an AI’s brief against the circular itself. The circulars and briefs are made up, no AI runs on this page, and it says nothing about Complied AI’s accuracy. Not legal advice. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Check four briefs</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 2,000 made-up circulars checked correctly</div><div>Each had a signing date, a start date and a deadline, in any order and four ways of writing dates.</div><a href="https://kanishkthakar.github.io/for/compliedai/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/compliedai/</a></li><li><div class="meta">Read 26 Dec 2026 · Junior AI Engineer, 0 to 2 years, work from home</div><div>Python, LLM APIs and evaluation. Applying by email is offered.</div><a href="https://www.compliedai.com/careers/junior-ai-engineer" rel="noopener nofollow" target="_blank">https://www.compliedai.com/careers/junior-ai-engineer</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The wrong date is usually in the circular too.</h2><p>That is why it sounds right. So the check has to say what each date is for, not just whether it appears.</p><div class="tablewrap"><table><thead><tr><th scope="col">Made-up circular</th><th scope="col">The brief says</th><th scope="col">Using dates.py</th></tr></thead><tbody><tr><td>Packaging rules</td><td>1 April 2027</td><td>Right. It matches the start date in the circular.</td></tr><tr><td>Wage register</td><td>12 February 2027</td><td>Wrong. That is the day it was signed.</td></tr><tr><td>Annual return</td><td>30 September 2027</td><td>Wrong. That is the last day to comply.</td></tr><tr><td>Labour code</td><td>1 July 2027</td><td>Ask a person. Different parts start on different dates.</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">dates.py: find every date, then ask what it’s for.</h2><p>Run it over a set of briefs and you get a count of wrong ones. A count alone misleads, so it also gives a range. Even with no mistakes in 20 briefs, the real rate could still be as high as 16%.</p><p>Its limits: it only knows English phrases it has been given. “On publication in the Gazette” goes to a person, and so does a circular whose parts start on different days. Someone still has to check a sample by hand, to know how often dates.py itself is wrong on real circulars. I haven’t done that.</p>
+<pre><code>&quot;&quot;&quot;Checks the effective date in an AI&#x27;s brief against the circular it came from.
+
+A circular often has several dates: when it was signed, when it starts, and the last day to comply. An AI can
+pick the wrong one and still sound sure. This finds every date, works out what each one is for, and compares.
+&quot;&quot;&quot;
+
+import re
+from datetime import date
+from math import sqrt
+
+MONTHS = {m: i + 1 for i, m in enumerate(&quot;jan feb mar apr may jun jul aug sep oct nov dec&quot;.split())}
+WORD = r&quot;(\d{1,2})(?:st|nd|rd|th)?\s+(?:day\s+of\s+)?([A-Za-z]{3,9})\.?,?\s+(\d{4})&quot;
+US = r&quot;([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})&quot;
+NUM = r&quot;(\d{1,2})[./-](\d{1,2})[./-](\d{4})&quot;  # Indian order: day, month, year
+
+# What the words just before a date say about it. The closest match wins.
+CLUES = {
+    &quot;start&quot;: r&quot;come into (?:force|effect)|with effect from|w\.?e\.?f\.?|effective from|shall apply from|applicable from&quot;,
+    &quot;deadline&quot;: r&quot;on or before|not later than|no later than|last date|latest by|by the&quot;,
+    &quot;signed&quot;: r&quot;dated|issued on|notification no|published on&quot;,
+}
+
+
+def find_dates(text):
+    &quot;&quot;&quot;[(date, what it is for)] in reading order. &#x27;unknown&#x27; if the words before it give no clue.&quot;&quot;&quot;
+    hits = []
+    for pattern, order in ((WORD, &quot;dmy&quot;), (US, &quot;mdy&quot;), (NUM, &quot;num&quot;)):
+        for m in re.finditer(pattern, text):
+            a, b, year = m.groups()
+            try:
+                if order == &quot;num&quot;:
+                    day, month = int(a), int(b)
+                else:
+                    day, name = (int(a), b) if order == &quot;dmy&quot; else (int(b), a)
+                    month = MONTHS[name[:3].lower()]
+                hits.append((m.start(), m.end(), date(int(year), month, day)))
+            except (KeyError, ValueError):
+                continue  # not a real date, such as 31.02.2027
+    hits.sort()
+    out, before = [], 0
+    for start, end, day in hits:
+        if start &lt; before:
+            continue  # the same characters matched twice
+        words, best = text[max(before, start - 90):start].lower(), (&quot;unknown&quot;, -1)
+        for kind, clue in CLUES.items():
+            for m in re.finditer(clue, words):
+                if m.end() &gt; best[1]:
+                    best = (kind, m.end())
+        out.append((day, best[0]))
+        before = end
+    return out
+
+
+def check(brief_date, circular):
+    &quot;&quot;&quot;Returns (verdict, why). The verdict is &#x27;right&#x27;, &#x27;wrong&#x27; or &#x27;ask a person&#x27;.&quot;&quot;&quot;
+    found = find_dates(circular)
+    starts = {d for d, kind in found if kind == &quot;start&quot;}
+    if len(starts) != 1:
+        return &quot;ask a person&quot;, &quot;No clear start date in the text.&quot; if not starts else &quot;Different parts start on different dates.&quot;
+    if brief_date in starts:
+        return &quot;right&quot;, &quot;It matches the start date in the circular.&quot;
+    for d, kind in found:
+        if d == brief_date:
+            return &quot;wrong&quot;, {&quot;signed&quot;: &quot;That is the day it was signed.&quot;, &quot;deadline&quot;: &quot;That is the last day to comply.&quot;}.get(kind, &quot;That date is for something else.&quot;)
+    return &quot;wrong&quot;, &quot;That date is nowhere in the circular.&quot;
+
+
+def how_often(wrong, total):
+    &quot;&quot;&quot;(rate, low, high): the share of wrong briefs, and the range it probably lies in (95% Wilson interval).&quot;&quot;&quot;
+    z, p = 1.96, wrong / total
+    middle, spread = p + z * z / (2 * total), z * sqrt(p * (1 - p) / total + z * z / (4 * total * total))
+    return p, max(0.0, (middle - spread) / (1 + z * z / total)), min(1.0, (middle + spread) / (1 + z * z / total))
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_dates.py
+test_an_impossible_date_is_ignored ... ok
+test_an_invented_date_is_caught ... ok
+test_every_date_and_what_it_is_for ... ok
+test_indian_day_first_order ... ok
+test_it_says_which_date_was_picked_by_mistake ... ok
+test_no_start_date_or_two_start_dates_go_to_a_person ... ok
+test_the_likely_range ... ok
+test_the_right_date_passes ... ok
+test_the_ways_a_date_is_written ... ok
+test_two_thousand_made_up_circulars ... ok
+Ran 10 tests
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_dates.py</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick a circular.</h2><p>One brief is right, two picked the wrong date, and one needs a person.</p><div class="demo"><div id="ca"><style>#ca .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#ca button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}#ca button[aria-pressed=true]{background:var(--primary);color:var(--onPrimary);border-color:var(--primary)}#ca .b{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg);margin-bottom:14px}#ca .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}#ca .g .b{margin:0}#ca strong{display:block;font-size:1.15em;margin:6px 0}#ca ul{list-style:none;margin:6px 0 0;padding:0}#ca li{padding:3px 0}#ca .bad{color:#b3261e}#ca .ok{color:#1b6b3a}#ca .m{color:var(--muted)}</style>
+<div class="a" id="caA"></div><div class="b"><span class="m">Made-up circular</span><p id="caT" style="margin:6px 0 0"></p></div><div class="g"><div class="b">The AI’s brief says it starts on<strong id="caB"></strong></div><div class="b">Dates in the circular<ul id="caD"></ul></div><div class="b">dates.py says<strong id="caV" aria-live="polite"></strong><span id="caW"></span></div></div>
+<script>(function(){var D=[{"name":"Packaging rules","text":"Notification dated 5th January, 2027. These rules shall come into force on 1st April, 2027. Existing units must register on or before 30.06.2027.","brief":"1 April 2027","found":[["5 January 2027","signed"],["1 April 2027","start"],["30 June 2027","deadline"]],"result":["right","It matches the start date in the circular."]},{"name":"Wage register","text":"Circular issued on 12.02.2027. The new register applies with effect from 1 May 2027. Employers shall file it not later than 15 May 2027.","brief":"12 February 2027","found":[["12 February 2027","signed"],["1 May 2027","start"],["15 May 2027","deadline"]],"result":["wrong","That is the day it was signed."]},{"name":"Annual return","text":"Order dated 3 March 2027. The form is applicable from 1 April 2027. The last date for filing is 30 September 2027.","brief":"30 September 2027","found":[["3 March 2027","signed"],["1 April 2027","start"],["30 September 2027","deadline"]],"result":["wrong","That is the last day to comply."]},{"name":"Labour code","text":"Notification dated 20 May 2027. Section 4 shall come into force on 1 July 2027 and section 9 shall come into force on 1 January 2028.","brief":"1 July 2027","found":[["20 May 2027","signed"],["1 July 2027","start"],["1 January 2028","start"]],"result":["ask a person","Different parts start on different dates."]}],K={"start":"starts","signed":"signed","deadline":"last day","unknown":"unclear"},q=function(i){return document.getElementById(i)};
+function show(n){var d=D[n],v=d.result[0];q('caT').textContent=d.text;q('caB').textContent=d.brief;q('caD').innerHTML=d.found.map(function(f){return '<li>'+f[0]+' <span class="m">('+K[f[1]]+')</span></li>'}).join('');q('caV').textContent=v.charAt(0).toUpperCase()+v.slice(1);q('caV').className=v==='right'?'ok':v==='wrong'?'bad':'';q('caW').textContent=d.result[1];[].forEach.call(q('caA').children,function(b,i){b.setAttribute('aria-pressed',i===n)})}
+D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d.name;b.onclick=function(){show(i)};q('caA').appendChild(b)});show(1)})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Junior AI Engineer · Remote, India</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Checking AI answers</h3><p>At Taiuo Tech I work on client projects with local vision models, and checks on the answers they give.</p></div><div class="card"><h3>Reading documents</h3><p>My NyayaLens AI project uses OCR and OpenCV, with FastAPI behind it.</p></div><div class="card"><h3>A separate checker</h3><p>My NMIMS exam timetable app has its own checker for every timetable it makes.</p></div><div class="card"><h3>What I would be learning</h3><p>Indian compliance law, and retrieval at work. So far my retrieval work is from coursework.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try this on 40 real briefs?</h2><p>I work from Mumbai and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Junior AI Engineer%20at%20Complied AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Complied_AI_Junior_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with Complied AI. Colours and type follow <a href="https://www.compliedai.com/careers/junior-ai-engineer" rel="noopener nofollow">Complied AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
