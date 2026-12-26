@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the site and the BOQ use different units · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The site says square feet. The BOQ says square metres. The fix, and a working demo for the Applied AI Intern role at TechFnatic. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The site says square feet. The BOQ says square metres.">
+<meta property="og:description" content="The site says square feet. The BOQ says square metres. The fix, and a working demo for the Applied AI Intern role at TechFnatic. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f6f3;--text:#141613;--muted:#565b53;--line:#dcdad2;--primary:#2f7a4f;--onPrimary:#ffffff;--accent:#2f7a4f;--radius:8px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/techfnatic/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/techfnatic/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="When the site and the BOQ use different units · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The site says square feet. The BOQ says square metres. The fix, and a working demo for the Applied AI Intern role at TechFnatic. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with TechFnatic. <a href="https://www.techfnatic.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → TechFnatic</span><span>Applied AI Intern · Internship</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Margin leaks at every hand-off.”<cite>— <a href="https://www.techfnatic.com/" rel="noopener nofollow" target="_blank">TechFnatic’s homepage, read 26 Dec 2026</a></cite></blockquote>
+<h1>The site says square feet. The BOQ says square metres.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with TechFnatic. It checks a site order against the bill of quantities before anyone buys. The messages and quantities are made up, no AI runs on this page, and it says nothing about how Shellkore or Trager work. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Check a site message</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 8 tests pass</div><div>One converts 2,000 made-up quantities there and back.</div><a href="https://kanishkthakar.github.io/for/techfnatic/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/techfnatic/</a></li><li><div class="meta">Read 26 Dec 2026 · Applied AI intern</div><div>Turning project data, drawings, BOQs and messages into agents.</div><a href="https://www.techfnatic.com/careers" rel="noopener nofollow" target="_blank">https://www.techfnatic.com/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four messages, and the numbers alone get three wrong.</h2><p>Each message is compared with what is left in the BOQ, plus 5% for waste.</p><div class="tablewrap"><table><thead><tr><th scope="col">Site message</th><th scope="col">Numbers only</th><th scope="col">Using boq.py</th></tr></thead><tbody><tr><td>Bhaiya, send 1,200 sq ft floor tiles for Tower B</td><td>Looks far too much</td><td>Fine: 111.5 sqm asked, 126 left</td></tr><tr><td>Tiles short, please order 1,500 sft</td><td>Looks far too much</td><td>Stop: 13.4 sqm more than the BOQ allows</td></tr><tr><td>Need 15,000 kg steel by Friday</td><td>Looks far too much</td><td>Fine: 15 t asked, 20.4 left</td></tr><tr><td>Block wall started, send 45 sqm blocks</td><td>Looks fine</td><td>Ask the site: Can&#x27;t compare sqm with cum</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">boq.py: convert, compare, or ask.</h2><p>Units are converted before anything is compared. Area is never compared with volume. If the unit is unknown or the quantity is missing, a person gets asked.</p><p>Its limits: it doesn’t read the message itself, so an AI or a person has to pick out the item, the number and the unit first. The 5% for waste is only a default, and it differs by material.</p>
+<pre><code>&quot;&quot;&quot;Checks a site order against the bill of quantities (BOQ) before anyone buys anything.
+
+The BOQ may be in square metres while the site writes square feet. This converts first, then compares.
+If it can&#x27;t be sure, it asks a person instead of guessing.
+&quot;&quot;&quot;
+
+# unit -&gt; (what it measures, how many of the base unit)
+UNITS = {
+    &quot;sqm&quot;: (&quot;area&quot;, 1), &quot;sqft&quot;: (&quot;area&quot;, 0.09290304),
+    &quot;cum&quot;: (&quot;volume&quot;, 1), &quot;cuft&quot;: (&quot;volume&quot;, 0.028316846592),
+    &quot;m&quot;: (&quot;length&quot;, 1), &quot;ft&quot;: (&quot;length&quot;, 0.3048),
+    &quot;t&quot;: (&quot;weight&quot;, 1000), &quot;kg&quot;: (&quot;weight&quot;, 1),
+    &quot;nos&quot;: (&quot;count&quot;, 1), &quot;bag&quot;: (&quot;bag&quot;, 1),
+}
+NAMES = {
+    &quot;sq m&quot;: &quot;sqm&quot;, &quot;m2&quot;: &quot;sqm&quot;, &quot;sq ft&quot;: &quot;sqft&quot;, &quot;sft&quot;: &quot;sqft&quot;, &quot;ft2&quot;: &quot;sqft&quot;, &quot;m3&quot;: &quot;cum&quot;, &quot;cu m&quot;: &quot;cum&quot;, &quot;cft&quot;: &quot;cuft&quot;,
+    &quot;cu ft&quot;: &quot;cuft&quot;, &quot;metre&quot;: &quot;m&quot;, &quot;rmt&quot;: &quot;m&quot;, &quot;rft&quot;: &quot;ft&quot;, &quot;feet&quot;: &quot;ft&quot;, &quot;tonne&quot;: &quot;t&quot;, &quot;mt&quot;: &quot;t&quot;, &quot;no&quot;: &quot;nos&quot;, &quot;bags&quot;: &quot;bag&quot;,
+}
+
+
+def unit(text):
+    &quot;&quot;&quot;&#x27;Sq. Ft.&#x27; -&gt; &#x27;sqft&#x27;. None if we don&#x27;t know it.&quot;&quot;&quot;
+    name = &quot; &quot;.join(text.lower().replace(&quot;.&quot;, &quot; &quot;).split())
+    name = NAMES.get(name, name)
+    return name if name in UNITS else None
+
+
+def convert(quantity, start, end):
+    &quot;&quot;&quot;None when the two units don&#x27;t measure the same thing.&quot;&quot;&quot;
+    a, b = unit(start), unit(end)
+    if a is None or b is None or UNITS[a][0] != UNITS[b][0]:
+        return None
+    return quantity * UNITS[a][1] / UNITS[b][1]
+
+
+def check(order, line, waste=0.05):
+    &quot;&quot;&quot;order: quantity, unit. line: quantity, unit, ordered so far (in the BOQ&#x27;s unit). waste: extra allowed, 0.05 is 5%.&quot;&quot;&quot;
+    if not order[&quot;quantity&quot;] &gt; 0:
+        return {&quot;ok&quot;: False, &quot;ask&quot;: True, &quot;why&quot;: &quot;The quantity is missing or zero.&quot;}
+    asked = convert(order[&quot;quantity&quot;], order[&quot;unit&quot;], line[&quot;unit&quot;])
+    if asked is None:
+        return {&quot;ok&quot;: False, &quot;ask&quot;: True, &quot;why&quot;: f&quot;Can&#x27;t compare {order[&#x27;unit&#x27;]} with {line[&#x27;unit&#x27;]}.&quot;}
+    left = line[&quot;quantity&quot;] * (1 + waste) - line[&quot;ordered&quot;]
+    over = asked - left
+    if over &gt; 1e-9:
+        return {&quot;ok&quot;: False, &quot;ask&quot;: False, &quot;asked&quot;: round(asked, 1), &quot;left&quot;: round(max(left, 0), 1), &quot;why&quot;: f&quot;{over:.1f} {line[&#x27;unit&#x27;]} more than the BOQ allows.&quot;}
+    return {&quot;ok&quot;: True, &quot;ask&quot;: False, &quot;asked&quot;: round(asked, 1), &quot;left&quot;: round(left, 1), &quot;why&quot;: &quot;Within the BOQ.&quot;}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_boq.py
+test_an_unknown_unit_or_no_quantity_asks_a_person ... ok
+test_area_and_volume_are_never_compared ... ok
+test_converting_there_and_back_changes_nothing ... ok
+test_earlier_orders_count ... ok
+test_exactly_the_allowed_amount_is_fine ... ok
+test_square_feet_against_square_metres ... ok
+test_the_same_number_in_the_wrong_unit_is_caught ... ok
+test_the_ways_people_write_units ... ok
+Ran 8 tests
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_boq.py</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick a message from the site.</h2><p>The results were worked out by boq.py when this page was built.</p><div class="demo"><div id="tf"><style>#tf .a{display:grid;gap:8px;margin-bottom:16px;max-width:640px}#tf button{font:inherit;text-align:left;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);cursor:pointer}#tf button[aria-pressed=true]{border:2px solid var(--primary);font-weight:600}#tf .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}#tf .b{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}#tf .b strong{display:block;font-size:1.15em;margin-top:6px}#tf .bad{color:#b3261e}#tf .ok{color:#1b6b3a}</style>
+<div class="a" id="tfA"></div><div class="g"><div class="b">In the BOQ<strong id="tf1"></strong><span id="tf2"></span></div><div class="b">Comparing only the numbers<strong id="tf3"></strong></div><div class="b">Using boq.py<strong id="tf4" aria-live="polite"></strong></div></div>
+<script>(function(){var D=[{"text":"Bhaiya, send 1,200 sq ft floor tiles for Tower B","item":"Floor tiles","q":1200,"u":"sq ft","line":{"quantity":120,"unit":"sqm","ordered":0},"naive":false,"ok":true,"ask":false,"asked":111.5,"left":126,"why":"Within the BOQ.","says":"Fine: 111.5 sqm asked, 126 left"},{"text":"Tiles short, please order 1,500 sft","item":"Floor tiles","q":1500,"u":"sft","line":{"quantity":120,"unit":"sqm","ordered":0},"naive":false,"ok":false,"ask":false,"asked":139.4,"left":126,"why":"13.4 sqm more than the BOQ allows.","says":"Stop: 13.4 sqm more than the BOQ allows"},{"text":"Need 15,000 kg steel by Friday","item":"Steel","q":15000,"u":"kg","line":{"quantity":48,"unit":"t","ordered":30},"naive":false,"ok":true,"ask":false,"asked":15,"left":20.4,"why":"Within the BOQ.","says":"Fine: 15 t asked, 20.4 left"},{"text":"Block wall started, send 45 sqm blocks","item":"Block wall","q":45,"u":"sqm","line":{"quantity":60,"unit":"cum","ordered":0},"naive":true,"ok":false,"ask":true,"why":"Can't compare sqm with cum.","says":"Ask the site: Can't compare sqm with cum"}],q=function(i){return document.getElementById(i)};
+function show(n){var d=D[n],l=d.line;q('tf1').textContent=d.item+': '+l.quantity+' '+l.unit;q('tf2').textContent=l.ordered?l.ordered+' '+l.unit+' already ordered':'Nothing ordered yet';q('tf3').textContent=d.naive?'Looks fine':'Looks far too much';q('tf3').className=d.naive===d.ok&&!d.ask?'ok':'bad';if(!d.naive&&!d.ok&&!d.ask)q('tf3').className='';q('tf4').textContent=d.says+'.';q('tf4').className=d.ok?'ok':'';
+[].forEach.call(q('tfA').children,function(b,i){b.setAttribute('aria-pressed',i===n)})}
+D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent='“'+d.text+'”';b.onclick=function(){show(i)};q('tfA').appendChild(b)});show(0)})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Applied AI Intern · Internship</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Results that get checked</h3><p>My NMIMS exam timetable app has a separate checker for every timetable it makes.</p></div><div class="card"><h3>Reading documents</h3><p>NyayaLens AI uses OCR and OpenCV to read documents.</p></div><div class="card"><h3>Agents that ask first</h3><p>My Human Graph project runs voice agents with local models and asks for approval before acting.</p></div><div class="card"><h3>What I would be learning</h3><p>Construction itself: drawings, BOQs, and how a site really runs.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one real hand-off?</h2><p>I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Applied AI Intern%20at%20TechFnatic">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_TechFnatic_Applied_AI_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with TechFnatic. Colours and type follow <a href="https://www.techfnatic.com/" rel="noopener nofollow">TechFnatic’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
