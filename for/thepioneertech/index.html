@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which AI marks to check first · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Show the teacher which AI marks to check first. The fix, and a working demo for the AI/ML Intern role at The Pioneer Tech. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Show the teacher which AI marks to check first.">
+<meta property="og:description" content="Show the teacher which AI marks to check first. The fix, and a working demo for the AI/ML Intern role at The Pioneer Tech. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6fb;--text:#0b1730;--muted:#556078;--line:#e2e7f0;--primary:#1f3e72;--onPrimary:#ffffff;--accent:#1f3e72;--radius:8px;--display:'Bricolage Grotesque';--body:'Figtree';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/thepioneertech/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/thepioneertech/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Which AI marks to check first · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Show the teacher which AI marks to check first. The fix, and a working demo for the AI/ML Intern role at The Pioneer Tech. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with The Pioneer Tech. <a href="https://thepioneertech.com/careers/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → The Pioneer Tech</span><span>AI/ML Intern · Ahmedabad</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Grading made smarter, with the teacher still in charge.”<cite>— <a href="https://thepioneertech.com/student-grading-and-evaluation-with-ai/" rel="noopener nofollow" target="_blank">The Pioneer Tech’s AI grading page, read 26 Dec 2026</a></cite></blockquote>
+<h1>Show the teacher which AI marks to check first.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with The Pioneer Tech. It checks marks an AI has suggested and points the teacher to the doubtful ones. The students, answers and marks are made up, no AI runs on this page, and it says nothing about how Pioneer AssessAI works. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Check three made-up answers</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 13 tests pass</div><div>They include Hindi and Gujarati answers.</div><a href="https://kanishkthakar.github.io/for/thepioneertech/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/thepioneertech/</a></li><li><div class="meta">Read 26 Dec 2026 · AI/ML internship in Ahmedabad</div><div>The careers page asks for a resume and a line about what you have built.</div><a href="https://thepioneertech.com/careers/" rel="noopener nofollow" target="_blank">https://thepioneertech.com/careers/</a></li><li><div class="meta">Read 26 Dec 2026 · Grades suggested strictly from the rubric</div><div>That is how the AI grading page describes it.</div><a href="https://thepioneertech.com/student-grading-and-evaluation-with-ai/" rel="noopener nofollow" target="_blank">https://thepioneertech.com/student-grading-and-evaluation-with-ai/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Four slips worth catching.</h2><p>A teacher with 60 papers can’t recheck every mark. These four can be checked by plain code, with no second AI.</p><div class="tablewrap"><table><thead><tr><th scope="col">What the AI does</th><th scope="col">What the teacher sees</th></tr></thead><tbody><tr><td>Gives marks for words that aren’t in the answer</td><td>The invented quote</td></tr><tr><td>Goes over the limit for a question</td><td>The marks and the limit</td></tr><tr><td>Skips, repeats or adds a rubric line</td><td>Which line</td></tr><tr><td>Marks the same answer in two ways</td><td>The other student and their total</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">grade.js: every mark must point to the student’s own words.</h2><p>The AI has to quote the part of the answer that earned the marks. The code then looks for that quote in the answer. It never changes a mark.</p><p>What it can’t catch: a real quote that doesn’t deserve the marks. It also depends on the text being read correctly, so a badly scanned page could flag a fair mark.</p>
+<pre><code>// Checks the marks an AI suggests before a teacher sees them. It never changes a mark: it says which ones to look at first, and why.
+// rubric: [{ id, max }]. answers: [{ student, text, marks: [{ id, points, quote }] }], where quote is the part of the answer that earned the points.
+const clean = (s) =&gt; String(s ?? &#x27;&#x27;).normalize(&#x27;NFKC&#x27;).toLowerCase().replace(/(?&lt;!\d)\.|\.(?!\d)|[^\p{L}\p{M}\p{N}.%]+/gu, &#x27; &#x27;).replace(/ +/g, &#x27; &#x27;).trim(); // ignores spacing, case and punctuation, but keeps 2.5 as 2.5
+
+export function check(rubric, answers) {
+  const out = answers.map(({ student, text, marks }) =&gt; {
+    const why = [], said = ` ${clean(text)} `, seen = new Set();
+    let total = 0;
+    for (const { id, points, quote } of marks) {
+      const rule = rubric.find((r) =&gt; r.id === id);
+      if (!rule) { why.push(`&quot;${id}&quot; is not in the rubric`); continue; }
+      if (seen.has(id)) { why.push(`&quot;${id}&quot; is marked twice`); continue; }
+      seen.add(id);
+      if (!Number.isFinite(points) || points &lt; 0 || points &gt; rule.max) { why.push(`${points} marks for &quot;${id}&quot;, but the limit is ${rule.max}`); continue; }
+      total += points;
+      if (points &gt; 0 &amp;&amp; !clean(quote)) why.push(`marks for &quot;${id}&quot; with nothing quoted`);
+      else if (points &gt; 0 &amp;&amp; !said.includes(` ${clean(quote)} `)) why.push(`the student never wrote &quot;${quote}&quot;`);
+    }
+    for (const r of rubric) if (!seen.has(r.id)) why.push(`no mark for &quot;${r.id}&quot;`);
+    return { student, total, why, key: clean(text) };
+  });
+  for (const a of out) { // the same answer should get the same marks
+    const other = out.find((b) =&gt; b !== a &amp;&amp; a.key &amp;&amp; b.key === a.key &amp;&amp; b.total !== a.total);
+    if (other) a.why.push(`same answer as ${other.student}, who got ${other.total}`);
+  }
+  return out.map(({ key, ...a }) =&gt; ({ ...a, look: a.why.length &gt; 0 }));
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test grade.test.js
+✔ a fair suggestion passes
+✔ a quote the student never wrote is caught
+✔ part of a word does not count as a quote
+✔ spacing, capitals and commas do not matter
+✔ 2.5 and 25 are different answers
+✔ marks above the limit are caught and not added
+✔ negative, missing and text marks are caught
+✔ marks with nothing quoted are caught, but zero needs no quote
+✔ a skipped, repeated or invented rubric line is caught
+✔ the same answer with different marks flags both students
+✔ two blank answers are not compared
+✔ Hindi and Gujarati answers work
+✔ the marks from the AI are never changed
+ℹ pass 13
+ℹ fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test grade.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick what the AI gets wrong.</h2><p>Asha and Ravi wrote the same answer. Meera wrote about light only.</p><div class="demo"><div id="pt"><style>#pt .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#pt button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}#pt button[aria-pressed=true]{background:var(--primary);color:var(--onPrimary);border-color:var(--primary)}#pt .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}#pt .b{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}#pt .b.look{border:2px solid #b3261e}#pt p{margin:6px 0}#pt .bad{color:#b3261e;font-weight:600}#pt .ok{color:#1b6b3a;font-weight:600}#pt .m{color:var(--muted)}</style>
+<p>Question: How do plants make their food? <span class="m">Marks: 2 for light, 2 for food made.</span></p>
+<div class="a"><button type="button" data-c="0">Fair marks</button><button type="button" data-c="1">AI invents a quote</button><button type="button" data-c="2">AI gives too many marks</button><button type="button" data-c="3">Same answer, different marks</button></div><div class="g" id="ptG"></div><p id="ptP" aria-live="polite" style="margin-top:14px"></p>
+<script>(function(){
+// Checks the marks an AI suggests before a teacher sees them. It never changes a mark: it says which ones to look at first, and why.
+// rubric: [{ id, max }]. answers: [{ student, text, marks: [{ id, points, quote }] }], where quote is the part of the answer that earned the points.
+const clean = (s) => String(s ?? '').normalize('NFKC').toLowerCase().replace(/(?<!\d)\.|\.(?!\d)|[^\p{L}\p{M}\p{N}.%]+/gu, ' ').replace(/ +/g, ' ').trim(); // ignores spacing, case and punctuation, but keeps 2.5 as 2.5
+
+function check(rubric, answers) {
+  const out = answers.map(({ student, text, marks }) => {
+    const why = [], said = ` ${clean(text)} `, seen = new Set();
+    let total = 0;
+    for (const { id, points, quote } of marks) {
+      const rule = rubric.find((r) => r.id === id);
+      if (!rule) { why.push(`"${id}" is not in the rubric`); continue; }
+      if (seen.has(id)) { why.push(`"${id}" is marked twice`); continue; }
+      seen.add(id);
+      if (!Number.isFinite(points) || points < 0 || points > rule.max) { why.push(`${points} marks for "${id}", but the limit is ${rule.max}`); continue; }
+      total += points;
+      if (points > 0 && !clean(quote)) why.push(`marks for "${id}" with nothing quoted`);
+      else if (points > 0 && !said.includes(` ${clean(quote)} `)) why.push(`the student never wrote "${quote}"`);
+    }
+    for (const r of rubric) if (!seen.has(r.id)) why.push(`no mark for "${r.id}"`);
+    return { student, total, why, key: clean(text) };
+  });
+  for (const a of out) { // the same answer should get the same marks
+    const other = out.find((b) => b !== a && a.key && b.key === a.key && b.total !== a.total);
+    if (other) a.why.push(`same answer as ${other.student}, who got ${other.total}`);
+  }
+  return out.map(({ key, ...a }) => ({ ...a, look: a.why.length > 0 }));
+}
+
+var R=[{id:'light',max:2},{id:'food made',max:2}],S='Plants use sunlight to make their own food, called glucose.';
+function base(){return[{student:'Asha',text:S,marks:[{id:'light',points:2,quote:'use sunlight'},{id:'food made',points:2,quote:'food, called glucose'}]},{student:'Ravi',text:S,marks:[{id:'light',points:2,quote:'use sunlight'},{id:'food made',points:2,quote:'food, called glucose'}]},{student:'Meera',text:'Leaves take light from the sun.',marks:[{id:'light',points:2,quote:'light from the sun'},{id:'food made',points:0,quote:''}]}]}
+var change=[function(){},function(a){a[2].marks[1]={id:'food made',points:2,quote:'makes glucose'}},function(a){a[2].marks[0].points=5},function(a){a[1].marks[1].points=1}];
+function h(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function draw(i){var a=base();change[i](a);var r=check(R,a),n=r.filter(function(x){return x.look}).length;
+document.getElementById('ptG').innerHTML=r.map(function(x,k){return '<div class="b'+(x.look?' look':'')+'"><b>'+x.student+'</b><p>“'+h(a[k].text)+'”</p>'+a[k].marks.map(function(m){return '<p class="m">'+m.id+': '+m.points+(m.quote?', for “'+h(m.quote)+'”':'')+'</p>'}).join('')+(x.look?'<p class="bad">Look at this one: '+h(x.why.join('; '))+'.</p>':'<p class="ok">Checks passed. Suggested: '+x.total+' of 4</p>')+'</div>'}).join('');
+document.getElementById('ptP').textContent=n?n+' of 3 need the teacher’s eye first. The checker changed no marks.':'No mark needs a closer look. The teacher still decides.';
+[].forEach.call(document.querySelectorAll('#pt [data-c]'),function(b){b.setAttribute('aria-pressed',+b.dataset.c===i)})}
+[].forEach.call(document.querySelectorAll('#pt [data-c]'),function(b){b.onclick=function(){draw(+b.dataset.c)}});draw(1)})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI/ML Intern · Ahmedabad</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Education software</h3><p>My NMIMS exam timetable app has a separate checker for every timetable it makes.</p></div><div class="card"><h3>Reading documents</h3><p>NyayaLens AI uses OCR and OpenCV to read documents and labels.</p></div><div class="card"><h3>Client projects</h3><p>At Taiuo Tech I work with Python, FastAPI and local vision models, including checks on the answers that come back.</p></div><div class="card"><h3>What I would be learning</h3><p>WhatsApp agents and ERP work for clients. I haven’t done those at work yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one live project?</h2><p>I speak Gujarati, and I can move to Ahmedabad and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI/ML Intern%20at%20The Pioneer Tech">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_The_Pioneer_Tech_AI_ML_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with The Pioneer Tech. Colours and type follow <a href="https://thepioneertech.com/careers/" rel="noopener nofollow">The Pioneer Tech’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
