@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A form that tells the truth about “sent” · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A form that only says “sent” when it really was. The fix, and a working demo for the Full Stack Developer role at DigiTechzo. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A form that only says “sent” when it really was.">
+<meta property="og:description" content="A form that only says “sent” when it really was. The fix, and a working demo for the Full Stack Developer role at DigiTechzo. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f8f3;--text:#0f172a;--muted:#4a5a70;--line:#d8e2d2;--primary:#2f6b0c;--onPrimary:#ffffff;--accent:#2f6b0c;--radius:8px;--display:'Manrope';--body:'Manrope';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/digitechzo/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/digitechzo/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A form that tells the truth about “sent” · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A form that only says “sent” when it really was. The fix, and a working demo for the Full Stack Developer role at DigiTechzo. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with DigiTechzo. <a href="https://www.digitechzo.com/careers/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → DigiTechzo</span><span>Full Stack Developer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“we review every application with speed, privacy, and genuine interest.”<cite>— <a href="https://www.digitechzo.com/careers/" rel="noopener nofollow" target="_blank">DigiTechzo’s careers page, read 26 Dec 2026</a></cite></blockquote>
+<h1>A form that only says “sent” when it really was.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with DigiTechzo. Many application forms send the details to one place and the resume to another. This demo shows what to tell the applicant when only one of them arrives. Asha is made up, the services are simulated, and nothing leaves your browser. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Send Asha’s application</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · Every mix of replies is tested</div><div>Working, switched off and offline, for both parts of the application.</div><a href="https://kanishkthakar.github.io/for/digitechzo/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/digitechzo/</a></li><li><div class="meta">Read 26 Dec 2026 · Full Stack Developer, 1 to 3 years, remote</div><div>Web applications, business platforms and APIs.</div><a href="https://www.digitechzo.com/careers/" rel="noopener nofollow" target="_blank">https://www.digitechzo.com/careers/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A “200 OK” is not proof.</h2><p>Services can answer “200 OK” and still refuse the job, for example because nobody has switched them on. A form that checks only the number shows a thank-you for a resume that never arrived.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happened</th><th scope="col">Checks only for 200</th><th scope="col">Using submit.js</th></tr></thead><tbody><tr><td>Both arrived</td><td>Sent</td><td>Sent</td></tr><tr><td>Resume service is off</td><td>Sent</td><td>Your resume did not arrive</td></tr><tr><td>Press send again</td><td>Sends everything twice</td><td>Sends only the resume</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">submit.js: believe the answer, not the status code.</h2><p>Each part must come back with a clear success. If one is missing, the applicant is told which one, and pressing send again sends only that part.</p><p>What it needs: services that answer with a clear yes, and a server that ignores a repeat with the same key. It can’t tell whether an accepted email later bounced.</p>
+<pre><code>// Sends a job application in two parts, the details and the resume, and only says &quot;sent&quot; when both really arrived.
+// save and mail each return { status, body }. A 200 alone proves nothing: the body must say it worked.
+export const accepted = (reply) =&gt; reply?.status &gt;= 200 &amp;&amp; reply.status &lt; 300 &amp;&amp; [true, &#x27;true&#x27;].includes(reply.body?.success);
+
+export async function submit({ save, mail }, application, done = {}) {
+  const state = { id: application.id, details: !!done.details, resume: !!done.resume };
+  const attempt = async (part, send) =&gt; {
+    if (state[part]) return; // a second press sends only what is missing
+    try { state[part] = accepted(await send({ ...application, key: `${application.id}:${part}` })); } catch { state[part] = false; } // the key lets the server ignore a repeat
+  };
+  await Promise.all([attempt(&#x27;details&#x27;, save), attempt(&#x27;resume&#x27;, mail)]);
+  return { ...state, sent: state.details &amp;&amp; state.resume, message: say(state) };
+}
+
+function say({ details, resume }) {
+  if (details &amp;&amp; resume) return &#x27;Sent. We have your details and your resume.&#x27;;
+  if (details) return &#x27;We have your details, but your resume did not arrive. Press send to try the resume again.&#x27;;
+  if (resume) return &#x27;We have your resume, but your details did not arrive. Press send to try again.&#x27;;
+  return &#x27;Nothing was sent. Your answers are still here.&#x27;;
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test submit.test.js
+✔ both parts arrive: sent
+✔ a 200 that only says &quot;needs activation&quot; is not success
+✔ pressing send again sends only the missing part
+✔ offline keeps the answers and says nothing was sent
+✔ one part failing does not stop the other
+✔ error codes, empty replies and success: false are not success
+✔ some services answer with the text &quot;true&quot;
+✔ every mix of replies tells the applicant the truth
+ℹ pass 8
+ℹ fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test submit.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Press “Send application”.</h2><p>Then switch the mail service on and press it again.</p><div class="demo"><div id="dz"><style>#dz .c{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--bg);max-width:620px}#dz button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}#dz #dzS{background:var(--primary);color:var(--onPrimary);border-color:var(--primary)}#dz button:disabled{opacity:.5;cursor:default}#dz label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}#dz input{width:20px;height:20px}#dz ul{list-style:none;padding:0;margin:14px 0}#dz li{padding:6px 0}#dz .bad{color:#b3261e;font-weight:600}#dz .ok{color:#1b6b3a;font-weight:600}#dz .r{display:flex;flex-wrap:wrap;gap:8px}</style>
+<div class="c"><b>Asha’s application</b><p>Full Stack Developer, with asha-resume.pdf</p><label><input type="checkbox" id="dzD" checked> The company’s server is working</label><label><input type="checkbox" id="dzM"> The resume mail service is switched on</label><ul><li>Details: <span id="dz1">not sent yet</span></li><li>Resume: <span id="dz2">not sent yet</span></li></ul><div class="r"><button type="button" id="dzS">Send application</button><button type="button" id="dzR">Start again</button></div><p id="dzP" aria-live="polite" style="margin:14px 0 0"></p></div>
+<script>(function(){
+// Sends a job application in two parts, the details and the resume, and only says "sent" when both really arrived.
+// save and mail each return { status, body }. A 200 alone proves nothing: the body must say it worked.
+const accepted = (reply) => reply?.status >= 200 && reply.status < 300 && [true, 'true'].includes(reply.body?.success);
+
+async function submit({ save, mail }, application, done = {}) {
+  const state = { id: application.id, details: !!done.details, resume: !!done.resume };
+  const attempt = async (part, send) => {
+    if (state[part]) return; // a second press sends only what is missing
+    try { state[part] = accepted(await send({ ...application, key: `${application.id}:${part}` })); } catch { state[part] = false; } // the key lets the server ignore a repeat
+  };
+  await Promise.all([attempt('details', save), attempt('resume', mail)]);
+  return { ...state, sent: state.details && state.resume, message: say(state) };
+}
+
+function say({ details, resume }) {
+  if (details && resume) return 'Sent. We have your details and your resume.';
+  if (details) return 'We have your details, but your resume did not arrive. Press send to try the resume again.';
+  if (resume) return 'We have your resume, but your details did not arrive. Press send to try again.';
+  return 'Nothing was sent. Your answers are still here.';
+}
+
+var q=function(i){return document.getElementById(i)},done={},nap=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function mark(i,v,t){q(i).textContent=t||(v?'arrived':'did not arrive');q(i).className=t?'':v?'ok':'bad'}
+function service(box,problem){return async function(){await nap(350);return {status:200,body:q(box).checked?{success:true}:{message:problem}}}}
+q('dzS').onclick=async function(){var b=q('dzS');b.disabled=true;q('dzP').textContent='Sending.';var kept=[done.details&&'details',done.resume&&'resume'].filter(Boolean);done=await submit({save:service('dzD','Not saved'),mail:service('dzM','This form needs activation')},{id:'asha-1'},done);mark('dz1',done.details);mark('dz2',done.resume);q('dzP').textContent=done.message+(kept.length&&kept.length<2&&done.sent?' Your '+kept[0]+' did not have to be sent twice.':'');b.disabled=done.sent};
+q('dzR').onclick=function(){done={};mark('dz1',0,'not sent yet');mark('dz2',0,'not sent yet');q('dzS').disabled=false;q('dzD').checked=true;q('dzM').checked=false;q('dzP').textContent='The mail service is off. Press send and see what Asha is told.'};q('dzR').onclick()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full Stack Developer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Full-stack client work</h3><p>At Taiuo Tech I work on client projects in Next.js, React Native and FastAPI.</p></div><div class="card"><h3>Results that get checked</h3><p>My NMIMS exam timetable app has a separate checker for every timetable it makes.</p></div><div class="card"><h3>AI and automation</h3><p>My Human Graph project runs voice agents with local models and asks for approval before acting.</p></div><div class="card"><h3>What I would be learning</h3><p>Blockchain work and your clients’ industries.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one small feature?</h2><p>I can work remotely and start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full Stack Developer%20at%20DigiTechzo">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_DigiTechzo_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with DigiTechzo. Colours and type follow <a href="https://www.digitechzo.com/careers/" rel="noopener nofollow">DigiTechzo’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
