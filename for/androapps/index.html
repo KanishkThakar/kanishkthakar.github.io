@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search answers in the wrong order · a job sample by Kanishk Thakar</title>
+<meta name="description" content="You typed “paneer”. The app shows results for “p”. The fix, and a working demo for the React Native Developer role at AndroApps. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="You typed “paneer”. The app shows results for “p”.">
+<meta property="og:description" content="You typed “paneer”. The app shows results for “p”. The fix, and a working demo for the React Native Developer role at AndroApps. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6f9;--text:#16202c;--muted:#525d69;--line:#d7dee6;--primary:#0b5cad;--onPrimary:#ffffff;--accent:#0b5cad;--radius:8px;--display:'DM Sans';--body:'DM Sans';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/androapps/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/androapps/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Search answers in the wrong order · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="You typed “paneer”. The app shows results for “p”. The fix, and a working demo for the React Native Developer role at AndroApps. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with AndroApps. <a href="https://androappstech.com/about" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → AndroApps</span><span>React Native Developer · Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Builds one app for Android and iOS from a single React Native codebase, with the screens and the API calls behind them.”<cite>— <a href="https://androappstech.com/careers" rel="noopener nofollow" target="_blank">React Native Developer, on AndroApps’ careers page, read 26 Dec 2026</a></cite></blockquote>
+<h1>You typed “paneer”. The app shows results for “p”.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with AndroApps. A search box sends a request for every letter. On a slow network the first answer can arrive last and replace the right one. This demo runs both versions side by side in your browser. The menu and the slow network are made up, and it says nothing about AndroApps’ own apps. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try the search</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · Six letters, six requests, and the first answer arrives last</div><div>In this demo the shortest search is the slowest, because it matches the most dishes.</div><a href="https://kanishkthakar.github.io/for/androapps/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/androapps/</a></li><li><div class="meta">Read 26 Dec 2026 · React Native Developer, 2 to 4 years, Mumbai</div><div>Screens and API calls for Android and iOS from one codebase.</div><a href="https://androappstech.com/careers" rel="noopener nofollow" target="_blank">https://androappstech.com/careers</a></li><li><div class="meta">Read 26 Dec 2026 · AndroApps has built apps, games and websites in Mumbai since 2013</div><div>The careers page describes a team of more than 30.</div><a href="https://androappstech.com/about" rel="noopener nofollow" target="_blank">https://androappstech.com/about</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The last answer isn’t the newest one.</h2><p>What each search takes in this demo.</p><div class="tablewrap"><table><thead><tr><th scope="col">Typed so far</th><th scope="col">Answer takes</th><th scope="col">Arrives</th></tr></thead><tbody><tr><td>p</td><td>1.78 seconds</td><td>Last</td></tr><tr><td>pan</td><td>1.14 seconds</td><td>In the middle</td></tr><tr><td>paneer</td><td>0.18 seconds</td><td>First</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">latest.js: number each request and keep the newest.</h2><p>Each request gets a number, and an answer only counts if no newer request has started. The older request is also told to stop, which saves mobile data. Old errors are ignored too.</p><p>It’s plain JavaScript, so it works in React Native and on the web. This demo runs on the web. Waiting a moment before sending each search would also cut the number of requests, but it wouldn’t fix the order.</p>
+<pre><code>// Keeps only the answer to the newest request. On a slow phone network, answers can come back in the wrong order.
+// Works in React Native and the browser: both have fetch and AbortController.
+export function latestOnly(request) {
+  let newest = 0, stop = null;
+  return async (input) =&gt; {
+    const mine = ++newest;
+    stop?.abort(); // the older request is no use any more, so stop spending data on it
+    stop = new AbortController();
+    try {
+      const data = await request(input, stop.signal);
+      return mine === newest ? { ok: true, data } : { ignored: true }; // aborting isn&#x27;t enough: an answer may already be on its way
+    } catch (error) {
+      return mine === newest ? { ok: false, error } : { ignored: true }; // an old failure mustn&#x27;t cover a new result either
+    }
+  };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node --test latest.test.js
+✔ a slow old answer never replaces a fast new one
+✔ an old error does not cover the new result
+✔ an error on the newest request is still reported
+✔ the old request is told to stop
+✔ one request at a time works normally
+✔ two screens do not cancel each other
+✔ 200 runs with made-up delays: exactly one answer is shown, always the last typed
+ℹ pass 7
+ℹ fail 0</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test latest.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Type quickly and watch the left side.</h2><p>It types “paneer” once when the page opens. Give it two seconds. You can also type your own search.</p><div class="demo"><div id="da"><style>#da label{font-weight:600}#da input{display:block;width:100%;max-width:420px;font:inherit;padding:11px 13px;margin:6px 0 12px;border:1px solid var(--muted);border-radius:6px;background:var(--bg);color:var(--text)}#da button{font:inherit;font-weight:600;padding:11px 16px;border:0;border-radius:6px;background:var(--primary);color:var(--onPrimary,#fff);cursor:pointer}#da .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}#da .b{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg);min-height:190px}#da .bad{border:2px solid #b3261e}#da ul{margin:8px 0 0;padding-left:20px}#da small{color:var(--muted)}#da .w{color:#b3261e;font-weight:600}</style>
+<label for="daQ">Search the menu</label><input id="daQ" type="text" autocomplete="off"><button type="button" id="daB">Type “paneer” quickly</button>
+<div class="two"><div class="b" id="daX"><strong>Shows every answer as it arrives</strong><div id="daN"></div></div><div class="b"><strong>Keeps only the newest answer</strong><div id="daF"></div></div></div></div>
+<script>(function(){
+// Keeps only the answer to the newest request. On a slow phone network, answers can come back in the wrong order.
+// Works in React Native and the browser: both have fetch and AbortController.
+function latestOnly(request) {
+  let newest = 0, stop = null;
+  return async (input) => {
+    const mine = ++newest;
+    stop?.abort(); // the older request is no use any more, so stop spending data on it
+    stop = new AbortController();
+    try {
+      const data = await request(input, stop.signal);
+      return mine === newest ? { ok: true, data } : { ignored: true }; // aborting isn't enough: an answer may already be on its way
+    } catch (error) {
+      return mine === newest ? { ok: false, error } : { ignored: true }; // an old failure mustn't cover a new result either
+    }
+  };
+}
+
+var q=function(i){return document.getElementById(i)},M=['Paneer tikka','Paneer butter masala','Kadai paneer','Pav bhaji','Pani puri','Papdi chaat','Palak soup','Masala dosa','Idli sambar','Vada pav','Veg biryani','Pasta'];
+function server(text,signal){return new Promise(function(ok){setTimeout(function(){ok({text:text,hits:M.filter(function(m){return m.toLowerCase().indexOf(text.toLowerCase())>=0})})},Math.max(120,2100-text.length*320))})}
+var safe=latestOnly(server);
+function show(box,r){var d=q(box);d.textContent='';var s=document.createElement('small');s.textContent='Results for \u201c'+r.text+'\u201d';d.appendChild(s);var u=document.createElement('ul');(r.hits.length?r.hits:['Nothing found']).forEach(function(h){var l=document.createElement('li');l.textContent=h;u.appendChild(l)});d.appendChild(u)}
+function check(){var d=q('daN'),t=q('daQ').value.trim(),bad=t&&d.dataset.q&&d.dataset.q!==t;q('daX').className='b'+(bad?' bad':'');var w=d.querySelector('.w');if(w)w.remove();if(bad){w=document.createElement('div');w.className='w';w.textContent='The box says \u201c'+t+'\u201d.';d.appendChild(w)}}
+function go(){var t=q('daQ').value.trim();if(!t)return;server(t).then(function(r){q('daN').dataset.q=r.text;show('daN',r);check()});safe(t).then(function(r){if(r.ok)show('daF',r.data)})}
+q('daQ').addEventListener('input',go);
+var timer;function type(){clearInterval(timer);var w='paneer',i=0;q('daQ').value='';timer=setInterval(function(){q('daQ').value=w.slice(0,++i);go();if(i===w.length)clearInterval(timer)},90)}
+q('daB').onclick=type;type()})();</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">React Native Developer · Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>React Native client work</h3><p>At Taiuo Tech I work on client projects in React Native, Next.js and FastAPI.</p></div><div class="card"><h3>AI tools every day</h3><p>I use Claude Code and Cursor daily. Claude Cursor, made with Claude Code, shows where an AI agent is clicking inside an app.</p></div><div class="card"><h3>Work with clients</h3><p>I ran operations at Go Shoonya for almost three years.</p></div><div class="card"><h3>What I would be learning</h3><p>Unity and native Android. I haven’t used them on client work yet.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try me on one real screen?</h2><p>I live in Borivali and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=React Native Developer%20at%20AndroApps">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_AndroApps_React_Native_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with AndroApps. Colours and type follow <a href="https://androappstech.com/about" rel="noopener nofollow">AndroApps’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
