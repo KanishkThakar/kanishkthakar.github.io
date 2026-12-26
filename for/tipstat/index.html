@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Paune paanch” is 4:45, not 5. · a job sample by Kanishk Thakar</title>
+<meta name="description" content="“Paune paanch” is 4:45, not 5. The fix, and a working demo for the Product Engineer, Voice Agents (Ozyn) role at Tipstat. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="“Paune paanch” is 4:45, not 5.">
+<meta property="og:description" content="“Paune paanch” is 4:45, not 5. The fix, and a working demo for the Product Engineer, Voice Agents (Ozyn) role at Tipstat. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f5;--text:#1a1a1a;--muted:#616161;--line:#e1e1e1;--primary:#1a1a1a;--onPrimary:#ffffff;--accent:#1a1a1a;--radius:0px;--display:'Instrument Serif';--body:'Space Grotesk';--mono:'JetBrains Mono';--dw:400;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/tipstat/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/tipstat/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="“Paune paanch” is 4:45, not 5. · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="“Paune paanch” is 4:45, not 5. The fix, and a working demo for the Product Engineer, Voice Agents (Ozyn) role at Tipstat. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Tipstat. <a href="https://tipstat.com/work-with-us/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Tipstat</span><span>Product Engineer, Voice Agents (Ozyn) · On-site, Bengaluru</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“book the appointment, chase the refund, negotiate the bill, and report back”<cite>— <a href="https://freehire.me/jobs/product-engineer-voice-agents-ozyn-tipstat-gykd6mta" rel="noopener nofollow" target="_blank">from your job post, read 27 Dec 2026</a></cite></blockquote>
+<h1>“Paune paanch” is 4:45, not 5.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Tipstat. It works out which time a clinic just said, and whether to book it or ask. It reads text, not live calls. The replies are made up, and I haven’t tested how Ozyn handles this. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try a reply</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 27 Dec 2026</p><ul class="evidence"><li><div class="meta">27 Dec 2026 · 136 spoken times checked</div><div>Every quarter hour from 6 am to 10:45 pm, said in Hindi and in Gujarati.</div><a href="https://kanishkthakar.github.io/for/tipstat/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/tipstat/</a></li><li><div class="meta">Read 27 Dec 2026 · Product Engineer, Voice Agents</div><div>“Years matter less than what you have shipped.”</div><a href="https://freehire.me/jobs/product-engineer-voice-agents-ozyn-tipstat-gykd6mta" rel="noopener nofollow" target="_blank">https://freehire.me/jobs/product-engineer-voice-agents-ozyn-tipstat-gykd6mta</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Six answers to “kitne baje aaun?”</h2><p>You said you’re free from 5 to 7 pm. These are the kinds of things a receptionist might say back.</p><div class="tablewrap"><table><thead><tr><th scope="col">The clinic says</th><th scope="col">The time</th><th scope="col">What the agent does</th></tr></thead><tbody><tr><td>Shaam ko paune paanch baje aa jaiye</td><td>4:45 pm</td><td>Asks you first</td></tr><tr><td>Haan ji, saadhe chhe baje</td><td>6:30 pm</td><td>Reads it back, then books</td></tr><tr><td>Saanje sada chha vagye avjo</td><td>6:30 pm</td><td>Reads it back, then books</td></tr><tr><td>Nau baje aa jaiye</td><td>No clear time</td><td>Asks the clinic again</td></tr><tr><td>Paanch ya saadhe paanch baje</td><td>No clear time</td><td>Asks the clinic again</td></tr><tr><td>Paanch baje nahi ho payega</td><td>No clear time</td><td>Asks the clinic again</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">heard.ts: work out the time, or ask.</h2><p>Small words change the hour: sava adds 15 minutes, saadhe adds 30, paune takes 15 away. “Chhe” is six in Hindi but “is” in Gujarati, so the code checks which language it’s hearing. A refusal, two times, or a nine that could be morning or night all lead to a question.</p><p>Its limits: it reads Roman letters only, so Devanagari and Gujarati script would come next. It covers quarter hours and digits, not “paanch bajke das minute”. It doesn’t work out the day, so “kal” is ignored. A real call would also bring speech-recognition mistakes.</p>
+<pre><code>// What time did the clinic just say? Hindi, Gujarati and English, in Roman letters, mixed the way people talk.
+// &quot;Paune paanch&quot; is 4:45, not 5. When a reply isn&#x27;t clear, the agent asks. It never guesses.
+
+export type Heard = { times: number[]; why: string }; // minutes after midnight; one time means it is clear
+export type Step = { do: &#x27;book&#x27; | &#x27;ask the clinic&#x27; | &#x27;ask you&#x27;; time: number | null; why: string };
+
+const fold = (w: string) =&gt; w.replace(/w/g, &#x27;v&#x27;).replace(/chh/g, &#x27;ch&#x27;).replace(/ee/g, &#x27;i&#x27;).replace(/oo/g, &#x27;u&#x27;).replace(/(.)\1+/g, &#x27;$1&#x27;);
+const words = (list: string) =&gt; list.split(&#x27; &#x27;).map(fold);
+const numbers = (...lists: string[]) =&gt; new Map(lists.flatMap((l) =&gt; words(l).map((w, i) =&gt; [w, i + 1] as [string, number])));
+
+const HINDI = numbers(&#x27;ek do teen chaar paanch chhe saat aath nau das gyarah barah&#x27;, &#x27;ek do tin char panch chhah sat ath no dus gyara bara&#x27;, &#x27;one two three four five six seven eight nine ten eleven twelve&#x27;);
+const GUJARATI = numbers(&#x27;ek be tran chaar paanch chha saat aath nav das agiyar baar&#x27;); // here &quot;chhe&quot; means &quot;is&quot;, not six
+const SPEAKS_GUJARATI = new Set(words(&#x27;vage vagye vagya pona sada adhi dodh savare bapore saanje raate&#x27;));
+const SHIFT = new Map&lt;string, number&gt;([[&#x27;sava&#x27;, 15], [&#x27;sadhe&#x27;, 30], [&#x27;sada&#x27;, 30], [&#x27;paune&#x27;, -15], [&#x27;pone&#x27;, -15], [&#x27;pona&#x27;, -15]]);
+const WHOLE = new Map&lt;string, number&gt;([[&#x27;dedh&#x27;, 90], [&#x27;dodh&#x27;, 90], [&#x27;dhai&#x27;, 150], [&#x27;adhai&#x27;, 150], [&#x27;adhi&#x27;, 150], [&#x27;paun&#x27;, 45]]);
+const CLOCK = new Set(words(&#x27;baje vage vagye vagya oclock am pm&#x27;));
+const NOT_A_TIME = new Set(words(&#x27;minute minutes min second din log number rupaye&#x27;));
+const NO = new Set(words(&#x27;nahi nahin nathi nai not no full band closed cancel&#x27;));
+const TOO_FINE = new Set(words(&#x27;bajke bajkar bajne past quarter half&#x27;));
+const PART: [string, number, number][] = [[&#x27;subah savere savare morning&#x27;, 180, 719], [&#x27;dopahar bapore afternoon&#x27;, 660, 1019], [&#x27;shaam saanje sanje evening&#x27;, 900, 1259], [&#x27;raat raate night&#x27;, 1140, 1679], [&#x27;am&#x27;, 0, 719], [&#x27;pm&#x27;, 720, 1439]];
+
+export function hear(reply: string, open = 540, shut = 1260): Heard {
+  const said = (reply.toLowerCase().replace(/o&#x27;clock/g, &#x27;oclock&#x27;).replace(/([ap])\.m\.?/g, &#x27;$1m&#x27;).match(/\d{1,2}[:.]\d{2}|\d+|[a-z]+/g) ?? []).map((w) =&gt; (/^\d/.test(w) ? w : fold(w)));
+  if (said.some((w) =&gt; NO.has(w))) return { times: [], why: &#x27;They said no to something.&#x27; };
+  if (said.some((w) =&gt; TOO_FINE.has(w))) return { times: [], why: &#x27;That wording is beyond this small demo.&#x27; };
+  const number = said.some((w) =&gt; SPEAKS_GUJARATI.has(w)) ? GUJARATI : HINDI;
+  const part = PART.find(([names]) =&gt; words(names).some((w) =&gt; said.includes(w)));
+  let marked = Boolean(part) || said.some((w) =&gt; CLOCK.has(w));
+  const clock: number[] = []; // minutes on a 12-hour clock face
+  said.forEach((w, i) =&gt; {
+    const next = said[i + 1] ?? &#x27;&#x27;, before = SHIFT.get(said[i - 1] ?? &#x27;&#x27;);
+    if (WHOLE.has(w)) { clock.push(WHOLE.get(w)!); marked = true; return; }
+    if (w === &#x27;sava&#x27; &amp;&amp; CLOCK.has(next)) { clock.push(75); return; } // &quot;sava baje&quot; on its own is 1:15
+    const digits = /^(\d{1,2})[:.](\d{2})$/.exec(w);
+    const hour = digits ? +digits[1] : /^\d+$/.test(w) ? +w : number.get(w);
+    if (hour === undefined || NOT_A_TIME.has(next)) return;
+    if (hour &lt; 1 || hour &gt; 12 || (digits &amp;&amp; +digits[2] &gt; 59)) { clock.push(NaN); return; }
+    if (digits || before !== undefined) marked = true;
+    clock.push((hour * 60 + (digits ? +digits[2] : before ?? 0) + 720) % 720);
+  });
+  if (!marked || !clock.length || clock.some(Number.isNaN)) return { times: [], why: &#x27;No clear time in that reply.&#x27; };
+  const faces = [...new Set(clock.map((m) =&gt; m % 720))];
+  const fits = (m: number) =&gt; (part ? (m &gt;= part[1] &amp;&amp; m &lt;= part[2]) || (m + 1440 &gt;= part[1] &amp;&amp; m + 1440 &lt;= part[2]) : m &gt;= open &amp;&amp; m &lt;= shut);
+  const times = faces.flatMap((m) =&gt; [m, m + 720].filter(fits)).sort((a, b) =&gt; a - b);
+  if (!times.length) return { times, why: &#x27;That time is outside their opening hours.&#x27; };
+  if (times.length &gt; 1) return { times, why: faces.length &gt; 1 ? &#x27;They gave more than one time.&#x27; : &#x27;It could be morning or evening.&#x27; };
+  return { times, why: &#x27;&#x27; };
+}
+
+// The person said when they are free. Inside that, book it. Outside it, they decide.
+export function next(reply: string, free: [number, number], open = 540, shut = 1260): Step {
+  const { times, why } = hear(reply, open, shut);
+  if (times.length !== 1) return { do: &#x27;ask the clinic&#x27;, time: null, why };
+  const [time] = times;
+  if (time &lt; open || time &gt; shut) return { do: &#x27;ask the clinic&#x27;, time, why: &#x27;That time is outside their opening hours.&#x27; };
+  return time &gt;= free[0] &amp;&amp; time &lt;= free[1] ? { do: &#x27;book&#x27;, time, why: &#x27;It is inside the time you gave.&#x27; } : { do: &#x27;ask you&#x27;, time, why: &#x27;It is outside the time you gave.&#x27; };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ node test_heard.ts
+ok 1 - paune paanch is 4:45, sava paanch is 5:15, saadhe paanch is 5:30
+ok 2 - dedh, dhai, and sava on its own
+ok 3 - Gujarati: pona chaar, sada chha, adhi
+ok 4 - chhe is six in Hindi and only &quot;is&quot; in Gujarati
+ok 5 - English mixed in, and digits
+ok 6 - &quot;ek minute&quot; is not one o&#x27;clock
+ok 7 - two times, a refusal, or no time: ask the clinic
+ok 8 - nine could be morning or night, so it asks
+ok 9 - outside the free time, the person decides
+ok 10 - 136 spoken times, every quarter hour in Hindi and Gujarati
+10 passed</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node test_heard.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">You’re the receptionist. Pick an answer.</h2><p>Tap a reply or type your own. Then change when you’re free and see whether the agent books or asks.</p><div class="demo"><div id="tp"><style>#tp label,#tp legend{font-weight:600;display:block;margin-bottom:6px;padding:0}#tp fieldset{border:0;padding:0;margin:0 0 16px}#tp .a{display:flex;flex-wrap:wrap;gap:8px}#tp button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--primary);background:var(--bg);color:var(--primary);cursor:pointer;text-align:left}#tp button[aria-pressed=true]{background:var(--primary);color:var(--onPrimary)}#tp input{font:inherit;width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1px solid var(--primary);background:var(--bg);color:var(--text);margin-bottom:16px}#tp .c{border:1px solid var(--primary);background:var(--bg);padding:16px 18px;min-height:128px}#tp .t{font-size:2rem;font-weight:700;margin:0 0 4px}#tp .c p{margin:0 0 6px}#tp .m{color:var(--muted)}</style>
+<fieldset><legend>You told the agent you are free</legend><div class="a" id="tpF"></div></fieldset>
+<fieldset><legend>The clinic answers (tap one)</legend><div class="a" id="tpR"></div></fieldset>
+<label for="tpI">Or type your own reply</label><input id="tpI" autocomplete="off" spellcheck="false" maxlength="140">
+<div class="c" aria-live="polite" id="tpO"></div>
+<script>(function(){const fold = (w        ) => w.replace(/w/g, 'v').replace(/chh/g, 'ch').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/(.)\1+/g, '$1');
+const words = (list        ) => list.split(' ').map(fold);
+const numbers = (...lists          ) => new Map(lists.flatMap((l) => words(l).map((w, i) => [w, i + 1]                    )));
+const HINDI = numbers('ek do teen chaar paanch chhe saat aath nau das gyarah barah', 'ek do tin char panch chhah sat ath no dus gyara bara', 'one two three four five six seven eight nine ten eleven twelve');
+const GUJARATI = numbers('ek be tran chaar paanch chha saat aath nav das agiyar baar'); // here "chhe" means "is", not six
+const SPEAKS_GUJARATI = new Set(words('vage vagye vagya pona sada adhi dodh savare bapore saanje raate'));
+const SHIFT = new Map                ([['sava', 15], ['sadhe', 30], ['sada', 30], ['paune', -15], ['pone', -15], ['pona', -15]]);
+const WHOLE = new Map                ([['dedh', 90], ['dodh', 90], ['dhai', 150], ['adhai', 150], ['adhi', 150], ['paun', 45]]);
+const CLOCK = new Set(words('baje vage vagye vagya oclock am pm'));
+const NOT_A_TIME = new Set(words('minute minutes min second din log number rupaye'));
+const NO = new Set(words('nahi nahin nathi nai not no full band closed cancel'));
+const TOO_FINE = new Set(words('bajke bajkar bajne past quarter half'));
+const PART                             = [['subah savere savare morning', 180, 719], ['dopahar bapore afternoon', 660, 1019], ['shaam saanje sanje evening', 900, 1259], ['raat raate night', 1140, 1679], ['am', 0, 719], ['pm', 720, 1439]];
+function hear(reply        , open = 540, shut = 1260)        {
+  const said = (reply.toLowerCase().replace(/o'clock/g, 'oclock').replace(/([ap])\.m\.?/g, '$1m').match(/\d{1,2}[:.]\d{2}|\d+|[a-z]+/g) ?? []).map((w) => (/^\d/.test(w) ? w : fold(w)));
+  if (said.some((w) => NO.has(w))) return { times: [], why: 'They said no to something.' };
+  if (said.some((w) => TOO_FINE.has(w))) return { times: [], why: 'That wording is beyond this small demo.' };
+  const number = said.some((w) => SPEAKS_GUJARATI.has(w)) ? GUJARATI : HINDI;
+  const part = PART.find(([names]) => words(names).some((w) => said.includes(w)));
+  let marked = Boolean(part) || said.some((w) => CLOCK.has(w));
+  const clock           = []; // minutes on a 12-hour clock face
+  said.forEach((w, i) => {
+    const next = said[i + 1] ?? '', before = SHIFT.get(said[i - 1] ?? '');
+    if (WHOLE.has(w)) { clock.push(WHOLE.get(w) ); marked = true; return; }
+    if (w === 'sava' && CLOCK.has(next)) { clock.push(75); return; } // "sava baje" on its own is 1:15
+    const digits = /^(\d{1,2})[:.](\d{2})$/.exec(w);
+    const hour = digits ? +digits[1] : /^\d+$/.test(w) ? +w : number.get(w);
+    if (hour === undefined || NOT_A_TIME.has(next)) return;
+    if (hour < 1 || hour > 12 || (digits && +digits[2] > 59)) { clock.push(NaN); return; }
+    if (digits || before !== undefined) marked = true;
+    clock.push((hour * 60 + (digits ? +digits[2] : before ?? 0) + 720) % 720);
+  });
+  if (!marked || !clock.length || clock.some(Number.isNaN)) return { times: [], why: 'No clear time in that reply.' };
+  const faces = [...new Set(clock.map((m) => m % 720))];
+  const fits = (m        ) => (part ? (m >= part[1] && m <= part[2]) || (m + 1440 >= part[1] && m + 1440 <= part[2]) : m >= open && m <= shut);
+  const times = faces.flatMap((m) => [m, m + 720].filter(fits)).sort((a, b) => a - b);
+  if (!times.length) return { times, why: 'That time is outside their opening hours.' };
+  if (times.length > 1) return { times, why: faces.length > 1 ? 'They gave more than one time.' : 'It could be morning or evening.' };
+  return { times, why: '' };
+}
+function next(reply        , free                  , open = 540, shut = 1260)       {
+  const { times, why } = hear(reply, open, shut);
+  if (times.length !== 1) return { do: 'ask the clinic', time: null, why };
+  const [time] = times;
+  if (time < open || time > shut) return { do: 'ask the clinic', time, why: 'That time is outside their opening hours.' };
+  return time >= free[0] && time <= free[1] ? { do: 'book', time, why: 'It is inside the time you gave.' } : { do: 'ask you', time, why: 'It is outside the time you gave.' };
+}
+
+var R=["Shaam ko paune paanch baje aa jaiye","Haan ji, saadhe chhe baje","Saanje sada chha vagye avjo","Nau baje aa jaiye","Paanch ya saadhe paanch baje","Paanch baje nahi ho payega"],F=[["5 to 7 pm",1020,1140],["Before noon",540,720],["Any time",540,1260]],f=0,q=function(i){return document.getElementById(i)};
+function show(m){return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0')+' '+(m<720?'am':'pm')}
+function draw(){var v=q('tpI').value,s=next(v,[F[f][1],F[f][2]]),t=s.time===null?'':show(s.time);
+var head=t||'No time yet',act=s.do==='book'?'Reads '+t+' back to the clinic, then books it.':s.do==='ask you'?'Puts nothing in the diary. Asks you first: is '+t+' all right?':'Asks the clinic to say the time again.';
+q('tpO').innerHTML='<p class="m">The agent heard</p><p class="t">'+head+'</p><p><strong>'+act+'</strong></p><p class="m">'+s.why+'</p>';
+[].forEach.call(q('tpR').children,function(b){b.setAttribute('aria-pressed',b.textContent===v)});[].forEach.call(q('tpF').children,function(b,i){b.setAttribute('aria-pressed',i===f)})}
+F.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){f=i;draw()};q('tpF').appendChild(b)});
+R.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){q('tpI').value=x;draw()};q('tpR').appendChild(b)});
+q('tpI').oninput=draw;q('tpI').value=R[0];draw()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Product Engineer, Voice Agents (Ozyn) · On-site, Bengaluru</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software. I speak English, Hindi and Gujarati.</p><div class="cards"><div class="card"><h3>Voice</h3><p>My project Soul Yatri Voice is on-device speech-to-speech in Hindi, Gujarati and English, with interruption handling and language routing.</p></div><div class="card"><h3>Agents you can follow</h3><p>My Human Graph project turns spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>Client work</h3><p>At Taiuo Tech I work in Python and FastAPI with local vision models, and check what the models return.</p></div><div class="card"><h3>What I would be learning</h3><p>Phone lines. I haven’t worked with Twilio, Plivo or Exotel yet, or run a voice agent at scale.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on real call transcripts?</h2><p>I live in Mumbai, am open to working on-site in Bengaluru, and can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Product Engineer, Voice Agents (Ozyn)%20at%20Tipstat">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Tipstat_Product_Engineer_Voice_Agents.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 27 Dec 2026. Not affiliated with Tipstat. Colours and type follow <a href="https://tipstat.com/work-with-us/" rel="noopener nofollow">Tipstat’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
