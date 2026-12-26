@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why an AI app dies at a few dozen users · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your AI app didn’t crash. It ran out of connections. The fix, and a working demo for the Junior Forward Deployed Engineer role at Kodense. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your AI app didn’t crash. It ran out of connections.">
+<meta property="og:description" content="Your AI app didn’t crash. It ran out of connections. The fix, and a working demo for the Junior Forward Deployed Engineer role at Kodense. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f5fc;--text:#130e26;--muted:#4a4577;--line:#d4d2e3;--primary:#4f46e5;--onPrimary:#ffffff;--accent:#4f46e5;--radius:8px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/kodense/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/kodense/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why an AI app dies at a few dozen users · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your AI app didn’t crash. It ran out of connections. The fix, and a working demo for the Junior Forward Deployed Engineer role at Kodense. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Kodense. <a href="https://kodense.ai/careers/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Kodense</span><span>Junior Forward Deployed Engineer · Bengaluru, hybrid</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Calmly isolates CORS failures, 502 gateway errors, DB pool exhaustion, and container crashes.”<cite>— <a href="https://kodense.ai/careers/" rel="noopener nofollow" target="_blank">Kodense’s engineering bar, read 26 Dec 2026</a></cite></blockquote>
+<h1>Your AI app didn’t crash. It ran out of connections.</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Kodense. It simulates a small AI app with 5 database connections and a model that takes 4 seconds. No real database or model runs here, and it says nothing about Kodense’s systems. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Add more users</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 7 tests pass</div><div>They cover 1 to 120 users and three pool sizes. Nobody goes missing.</div><a href="https://kanishkthakar.github.io/for/kodense/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/kodense/</a></li><li><div class="meta">Read 26 Dec 2026 · Junior Forward Deployed Engineer, 1+ year</div><div>Frontend, backend, SQL, Docker and applied AI. A PDF by email is accepted.</div><a href="https://kodense.ai/careers/" rel="noopener nofollow" target="_blank">https://kodense.ai/careers/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The database is idle. The connections aren’t.</h2><p>Each request needs the database for a tenth of a second, then waits 4 seconds for the AI. If it keeps the connection all that time, errors start at 16 users.</p><div class="tablewrap"><table><thead><tr><th scope="col">People at once</th><th scope="col">Holding the connection</th><th scope="col">Giving it back first</th></tr></thead><tbody><tr><td>10</td><td>All served, slowest 8.2 s</td><td>All served, slowest 4.2 s</td></tr><tr><td>20</td><td>5 errors</td><td>All served, slowest 4.2 s</td></tr><tr><td>40</td><td>25 errors</td><td>All served, slowest 4.5 s</td></tr><tr><td>60</td><td>45 errors</td><td>All served, slowest 4.7 s</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Read, let go, ask the model, then save.</h2><p>The fix is to use two short database visits with the model call between them. A bigger pool only moves the problem: with 20 connections it breaks again, just later.</p><p>What this leaves out: the data can change between the two visits, so the save must check for that. Real models also vary in speed and have their own limits. I haven’t measured this on a live system.</p>
+<pre><code>&quot;&quot;&quot;Why an AI app falls over at a handful of users: it holds a database connection while it waits for the model.
+
+Each request reads from the database, asks the model, then saves the answer. The model takes seconds, the
+database takes milliseconds. This simulates both ways of writing that, with everyone arriving at once.
+&quot;&quot;&quot;
+
+import heapq
+
+
+def run(users, hold, pool=5, db=0.05, model=4.0, give_up=10.0):
+    &quot;&quot;&quot;hold=True keeps the connection during the model call. Returns what happened to every user.&quot;&quot;&quot;
+    events, order, busy, peak, queue = [], 0, 0, 0, []
+    done, failed = [], 0
+
+    def push(at, kind, who):
+        nonlocal order
+        order += 1
+        heapq.heappush(events, (round(at, 6), order, kind, who))
+
+    for who in range(users):
+        push(0.0, &quot;need read&quot;, who)
+
+    def start(at, step, who):
+        nonlocal busy, peak
+        busy += 1
+        peak = max(peak, busy)
+        if step == &quot;read&quot;:
+            push(at + db + (model + db if hold else 0), &quot;free all&quot; if hold else &quot;free read&quot;, who)
+        else:
+            push(at + db, &quot;free all&quot;, who)
+
+    while events:
+        at, _, kind, who = heapq.heappop(events)
+        if kind.startswith(&quot;need&quot;):
+            if busy &lt; pool:
+                start(at, kind[5:], who)
+            else:
+                queue.append((at, kind[5:], who))
+            continue
+        busy -= 1
+        if kind == &quot;free all&quot;:
+            done.append(at)
+        else:
+            push(at + model, &quot;need save&quot;, who)
+        while queue and busy &lt; pool:
+            since, step, next_one = queue.pop(0)
+            if at - since &gt; give_up:
+                failed += 1  # the user already got an error page
+            else:
+                start(at, step, next_one)
+    return {&quot;served&quot;: len(done), &quot;failed&quot;: failed, &quot;slowest&quot;: round(max(done), 1) if done else None, &quot;peak&quot;: peak}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_pool.py
+test_a_bigger_pool_only_moves_the_problem ... ok
+test_forty_users_are_fine_when_it_is_given_back ... ok
+test_forty_users_break_it_when_the_connection_is_held ... ok
+test_holding_is_never_better ... ok
+test_nobody_is_lost_and_the_pool_is_never_exceeded ... ok
+test_one_user_sees_no_difference ... ok
+test_served_when_held_is_three_rounds_of_the_pool ... ok
+Ran 7 tests
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_pool.py</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Drag the slider.</h2><p>Each dot is a person. A red square means they waited more than 10 seconds for a connection and got an error.</p><div class="demo"><div id="kd"><style>#kd label{display:block;font-weight:600;margin-bottom:8px}#kd input{width:100%;height:44px;accent-color:var(--primary);cursor:pointer}#kd .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}#kd .b{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--bg)}#kd .b strong{display:block;font-size:1.3em;margin:4px 0}#kd .d{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 0;min-height:52px}#kd .d i{width:18px;height:18px;border-radius:50%;background:#1b6b3a}#kd .d .x{background:#b3261e;border-radius:3px}#kd .bad{color:#b3261e}#kd .ok{color:#1b6b3a}#kd span{color:var(--muted)}</style>
+<label for="kdU">People asking at the same moment: <output id="kdN"></output></label><input type="range" id="kdU" min="1" max="60" value="40"><div class="g"><div class="b">Holds the connection while the AI thinks<strong id="kd1" aria-live="polite"></strong><span id="kd2"></span><div class="d" id="kd3"></div></div><div class="b">Gives it back first<strong id="kd4"></strong><span id="kd5"></span><div class="d" id="kd6"></div></div></div>
+<script>(function(){var D=[[{"served":1,"failed":0,"slowest":4.1,"peak":1},{"served":1,"failed":0,"slowest":4.1,"peak":1}],[{"served":2,"failed":0,"slowest":4.1,"peak":2},{"served":2,"failed":0,"slowest":4.1,"peak":2}],[{"served":3,"failed":0,"slowest":4.1,"peak":3},{"served":3,"failed":0,"slowest":4.1,"peak":3}],[{"served":4,"failed":0,"slowest":4.1,"peak":4},{"served":4,"failed":0,"slowest":4.1,"peak":4}],[{"served":5,"failed":0,"slowest":4.1,"peak":5},{"served":5,"failed":0,"slowest":4.1,"peak":5}],[{"served":6,"failed":0,"slowest":8.2,"peak":5},{"served":6,"failed":0,"slowest":4.2,"peak":5}],[{"served":7,"failed":0,"slowest":8.2,"peak":5},{"served":7,"failed":0,"slowest":4.2,"peak":5}],[{"served":8,"failed":0,"slowest":8.2,"peak":5},{"served":8,"failed":0,"slowest":4.2,"peak":5}],[{"served":9,"failed":0,"slowest":8.2,"peak":5},{"served":9,"failed":0,"slowest":4.2,"peak":5}],[{"served":10,"failed":0,"slowest":8.2,"peak":5},{"served":10,"failed":0,"slowest":4.2,"peak":5}],[{"served":11,"failed":0,"slowest":12.3,"peak":5},{"served":11,"failed":0,"slowest":4.2,"peak":5}],[{"served":12,"failed":0,"slowest":12.3,"peak":5},{"served":12,"failed":0,"slowest":4.2,"peak":5}],[{"served":13,"failed":0,"slowest":12.3,"peak":5},{"served":13,"failed":0,"slowest":4.2,"peak":5}],[{"served":14,"failed":0,"slowest":12.3,"peak":5},{"served":14,"failed":0,"slowest":4.2,"peak":5}],[{"served":15,"failed":0,"slowest":12.3,"peak":5},{"served":15,"failed":0,"slowest":4.2,"peak":5}],[{"served":15,"failed":1,"slowest":12.3,"peak":5},{"served":16,"failed":0,"slowest":4.2,"peak":5}],[{"served":15,"failed":2,"slowest":12.3,"peak":5},{"served":17,"failed":0,"slowest":4.2,"peak":5}],[{"served":15,"failed":3,"slowest":12.3,"peak":5},{"served":18,"failed":0,"slowest":4.2,"peak":5}],[{"served":15,"failed":4,"slowest":12.3,"peak":5},{"served":19,"failed":0,"slowest":4.2,"peak":5}],[{"served":15,"failed":5,"slowest":12.3,"peak":5},{"served":20,"failed":0,"slowest":4.2,"peak":5}],[{"served":15,"failed":6,"slowest":12.3,"peak":5},{"served":21,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":7,"slowest":12.3,"peak":5},{"served":22,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":8,"slowest":12.3,"peak":5},{"served":23,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":9,"slowest":12.3,"peak":5},{"served":24,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":10,"slowest":12.3,"peak":5},{"served":25,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":11,"slowest":12.3,"peak":5},{"served":26,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":12,"slowest":12.3,"peak":5},{"served":27,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":13,"slowest":12.3,"peak":5},{"served":28,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":14,"slowest":12.3,"peak":5},{"served":29,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":15,"slowest":12.3,"peak":5},{"served":30,"failed":0,"slowest":4.3,"peak":5}],[{"served":15,"failed":16,"slowest":12.3,"peak":5},{"served":31,"failed":0,"slowest":4.4,"peak":5}],[{"served":15,"failed":17,"slowest":12.3,"peak":5},{"served":32,"failed":0,"slowest":4.4,"peak":5}],[{"served":15,"failed":18,"slowest":12.3,"peak":5},{"served":33,"failed":0,"slowest":4.4,"peak":5}],[{"served":15,"failed":19,"slowest":12.3,"peak":5},{"served":34,"failed":0,"slowest":4.4,"peak":5}],[{"served":15,"failed":20,"slowest":12.3,"peak":5},{"served":35,"failed":0,"slowest":4.4,"peak":5}],[{"served":15,"failed":21,"slowest":12.3,"peak":5},{"served":36,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":22,"slowest":12.3,"peak":5},{"served":37,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":23,"slowest":12.3,"peak":5},{"served":38,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":24,"slowest":12.3,"peak":5},{"served":39,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":25,"slowest":12.3,"peak":5},{"served":40,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":26,"slowest":12.3,"peak":5},{"served":41,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":27,"slowest":12.3,"peak":5},{"served":42,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":28,"slowest":12.3,"peak":5},{"served":43,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":29,"slowest":12.3,"peak":5},{"served":44,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":30,"slowest":12.3,"peak":5},{"served":45,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":31,"slowest":12.3,"peak":5},{"served":46,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":32,"slowest":12.3,"peak":5},{"served":47,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":33,"slowest":12.3,"peak":5},{"served":48,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":34,"slowest":12.3,"peak":5},{"served":49,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":35,"slowest":12.3,"peak":5},{"served":50,"failed":0,"slowest":4.5,"peak":5}],[{"served":15,"failed":36,"slowest":12.3,"peak":5},{"served":51,"failed":0,"slowest":4.6,"peak":5}],[{"served":15,"failed":37,"slowest":12.3,"peak":5},{"served":52,"failed":0,"slowest":4.6,"peak":5}],[{"served":15,"failed":38,"slowest":12.3,"peak":5},{"served":53,"failed":0,"slowest":4.6,"peak":5}],[{"served":15,"failed":39,"slowest":12.3,"peak":5},{"served":54,"failed":0,"slowest":4.6,"peak":5}],[{"served":15,"failed":40,"slowest":12.3,"peak":5},{"served":55,"failed":0,"slowest":4.6,"peak":5}],[{"served":15,"failed":41,"slowest":12.3,"peak":5},{"served":56,"failed":0,"slowest":4.7,"peak":5}],[{"served":15,"failed":42,"slowest":12.3,"peak":5},{"served":57,"failed":0,"slowest":4.7,"peak":5}],[{"served":15,"failed":43,"slowest":12.3,"peak":5},{"served":58,"failed":0,"slowest":4.7,"peak":5}],[{"served":15,"failed":44,"slowest":12.3,"peak":5},{"served":59,"failed":0,"slowest":4.7,"peak":5}],[{"served":15,"failed":45,"slowest":12.3,"peak":5},{"served":60,"failed":0,"slowest":4.7,"peak":5}]],q=function(i){return document.getElementById(i)};
+function box(r,a,b,c,n){q(a).textContent=r.failed?r.failed+' of '+n+' get an error':'All '+n+' served';if(n===1&&!r.failed)q(a).textContent='Served';q(a).className=r.failed?'bad':'ok';q(b).textContent='Slowest answer: '+r.slowest+' seconds';var s='';for(var i=0;i<n;i++)s+='<i class="'+(i<r.served?'':'x')+'"></i>';q(c).innerHTML=s}
+function draw(){var n=+q('kdU').value,d=D[n-1];q('kdN').textContent=n;box(d[0],'kd1','kd2','kd3',n);box(d[1],'kd4','kd5','kd6',n)}q('kdU').oninput=draw;draw()})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Junior Forward Deployed Engineer · Bengaluru, hybrid</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Front to back</h3><p>At Taiuo Tech I work on client projects in FastAPI, Next.js, React Native and PostgreSQL.</p></div><div class="card"><h3>AI with checks</h3><p>That work includes local vision models and checks on the answers they give.</p></div><div class="card"><h3>Working with customers</h3><p>I ran operations at Go Shoonya for almost three years before moving to software.</p></div><div class="card"><h3>What I would be learning</h3><p>Running Docker, Linux and CI/CD inside a customer’s own cloud, and MCP at work.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to see how I debug?</h2><p>I can move to Bengaluru and join immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Junior Forward Deployed Engineer%20at%20Kodense">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Kodense_Junior_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with Kodense. Colours and type follow <a href="https://kodense.ai/careers/" rel="noopener nofollow">Kodense’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
