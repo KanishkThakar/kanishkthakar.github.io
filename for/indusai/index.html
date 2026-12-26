@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The fan is on. Has the caller finished talking? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The fan is on. Has the caller finished talking? The fix, and a working demo for the AI Engineering Intern role at Indus AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The fan is on. Has the caller finished talking?">
+<meta property="og:description" content="The fan is on. Has the caller finished talking? The fix, and a working demo for the AI Engineering Intern role at Indus AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f1f5f3;--text:#132A22;--muted:#53655e;--line:#d3ded9;--primary:#2C514C;--onPrimary:#ffffff;--accent:#2C514C;--radius:8px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/indusai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/indusai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The fan is on. Has the caller finished talking? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The fan is on. Has the caller finished talking? The fix, and a working demo for the AI Engineering Intern role at Indus AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Indus AI. <a href="https://indusai.app/careers" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Indus AI</span><span>AI Engineering Intern · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Implement and test new algorithms and approaches”<cite>— <a href="https://indusai.app/careers" rel="noopener nofollow" target="_blank">from Indus AI’s AI Engineering Intern post, read 26 Dec 2026</a></cite></blockquote>
+<h1>The fan is on. Has the caller finished talking?</h1>
+<p class="lede">Unofficial concept by Kanishk Thakar, not affiliated with Indus AI. It finds when someone is talking on a noisy call. The calls are computer-made sounds, not real speech, and it says nothing about how Indus AI’s agents work. Made with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Change the background</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 26 Dec 2026</p><ul class="evidence"><li><div class="meta">26 Dec 2026 · 40 random calls with different noise</div><div>Each made with a known answer, so every moment could be marked right or wrong.</div><a href="https://kanishkthakar.github.io/for/indusai/" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/indusai/</a></li><li><div class="meta">Read 26 Dec 2026 · AI Engineering Intern, remote</div><div>Python, speech basics and voice models. Current students can apply by email.</div><a href="https://indusai.app/careers" rel="noopener nofollow" target="_blank">https://indusai.app/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One loudness limit can’t fit every room.</h2><p>Set it low and a fan sounds like talking. Set it high and a quiet caller disappears. The caller really stops at 8.0 seconds in all three calls.</p><div class="tablewrap"><table><thead><tr><th scope="col">Made test call</th><th scope="col">Fixed limit hears the end</th><th scope="col">hear.py hears the end</th></tr></thead><tbody><tr><td>Quiet room</td><td>At 8.3 s</td><td>At 8.3 s</td></tr><tr><td>Ceiling fan</td><td>Never</td><td>At 8.2 s</td></tr><tr><td>Walks out to the street</td><td>Never</td><td>At 8.2 s</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">hear.py: compare with the last second.</h2><p>The gaps between syllables show how loud the room is. So the background is the quietest moment of the last second, and talking is whatever rises 6 decibels above it. A quieter microphone changes nothing.</p><p>Its limits: when the noise jumps, it takes about a second to settle. Another person talking nearby still counts as talking. And these are simple computer-made sounds, so real calls would be harder. I’d compare it with a trained model such as Silero VAD on real recordings before trusting it.</p>
+<pre><code>&quot;&quot;&quot;Finds when a caller is talking, even with a fan or traffic behind them.
+
+A fixed loudness limit works in a quiet room. Next to a ceiling fan it hears talking all the time, so a voice
+agent never knows that the caller has finished. This follows the background instead, and listens for what rises above it.
+&quot;&quot;&quot;
+
+import math
+
+FRAME = 160  # samples in 20 milliseconds, at the 8,000 samples a second of a phone call
+START, STAY = 6.0, 4.0  # decibels above the background to start talking, and to carry on
+MEMORY = 50  # frames: the background is the quietest moment of the last second
+HOLD = 15  # frames: the short gaps between syllables, 0.3 seconds, still count as talking
+
+
+def loudness(samples):
+    &quot;&quot;&quot;One number in decibels for every 20 milliseconds of sound.&quot;&quot;&quot;
+    out = []
+    for i in range(0, len(samples) - FRAME + 1, FRAME):
+        power = sum(s * s for s in samples[i:i + FRAME]) / FRAME
+        out.append(10 * math.log10(power + 1e-10))
+    return out
+
+
+def fixed(levels, limit=-40.0):
+    &quot;&quot;&quot;The simple way, to compare with: louder than the limit means talking.&quot;&quot;&quot;
+    return hold([level &gt; limit for level in levels])
+
+
+def follow(levels):
+    &quot;&quot;&quot;Compares each moment with the background just before it.&quot;&quot;&quot;
+    talking, raw = False, []
+    for i, level in enumerate(levels):
+        background = min(levels[max(0, i - MEMORY + 1):i + 1])
+        talking = level &gt; background + (STAY if talking else START)
+        raw.append(talking)
+    return hold(raw)
+
+
+def hold(raw):
+    out, left = [], 0
+    for now in raw:
+        left = HOLD if now else max(0, left - 1)
+        out.append(left &gt; 0)
+    return out
+
+
+def finished(flags):
+    &quot;&quot;&quot;The second at which the caller was heard to finish, or None if they never seem to stop.&quot;&quot;&quot;
+    if not flags or flags[-1]:
+        return None
+    last = max((i for i, f in enumerate(flags) if f), default=-1)
+    return round((last + 1) * 0.02, 2)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">$ python3 test_hear.py
+test_a_quiet_microphone_changes_nothing ... ok
+test_a_sudden_street_costs_about_a_second_then_it_recovers ... ok
+test_beside_a_fan_the_fixed_limit_never_hears_the_end ... ok
+test_both_ways_work_in_a_quiet_room ... ok
+test_forty_random_calls ... ok
+test_noise_alone_is_not_talking ... ok
+test_silence_and_no_sound ... ok
+Ran 7 tests
+OK</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 test_hear.py</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick where the caller is.</h2><p>The red dashed line is the fixed limit. Watch what happens to it beside the fan.</p><div class="demo"><div id="ia"><style>#ia .a{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#ia button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--primary);border-radius:6px;background:var(--bg);color:var(--primary);cursor:pointer}#ia button[aria-pressed=true]{background:var(--primary);color:var(--onPrimary)}#ia .b{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--bg)}#ia svg{display:block;width:100%;height:120px}#ia .t{margin-top:10px}#ia .t b{font-weight:600}#ia .k{position:relative;height:20px;background:var(--surface);border-radius:4px;margin-top:3px;overflow:hidden}#ia .k i{position:absolute;top:0;bottom:0;border-radius:4px}#ia .m{color:var(--muted)}#ia .bad{color:#b3261e}#ia .ok{color:#1d6b4a}#ia .x{display:flex;justify-content:space-between;margin-top:6px}</style>
+<div class="a" id="iaA"></div><div class="b"><span class="m">How loud the call is, over 10 seconds</span><svg id="iaS" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="t"><b>Really talking</b><div class="k" id="iaT"></div></div>
+<div class="t"><b>Fixed limit</b> <span id="iaF" aria-live="polite"></span><div class="k" id="iaFk"></div></div>
+<div class="t"><b>hear.py</b> <span id="iaH" aria-live="polite"></span><div class="k" id="iaHk"></div></div>
+<div class="x m"><span>0 s</span><span>5 s</span><span>10 s</span></div></div>
+<script>(function(){var D=[{"name":"Quiet room","levels":[-54,-54,-53,-53,-54,-54,-54,-53,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-53,-54,-54,-54,-38,-26,-22,-21,-24,-34,-42,-28,-22,-21,-23,-30,-50,-30,-23,-21,-22,-28,-43,-34,-24,-21,-22,-26,-38,-38,-26,-22,-21,-24,-34,-43,-28,-22,-21,-23,-30,-51,-30,-23,-21,-22,-28,-43,-34,-24,-21,-22,-26,-38,-54,-53,-53,-54,-54,-53,-53,-53,-54,-54,-54,-54,-54,-54,-54,-53,-54,-54,-54,-53,-54,-54,-54,-53,-54,-54,-54,-53,-53,-53,-54,-53,-54,-53,-54,-54,-53,-54,-54,-54,-53,-53,-53,-54,-54,-54,-53,-54,-53,-53,-54,-54,-53,-54,-54,-54,-54,-54,-53,-53,-53,-54,-50,-30,-23,-21,-22,-28,-43,-34,-24,-21,-22,-26,-38,-38,-26,-22,-21,-24,-34,-43,-28,-22,-21,-23,-30,-50,-30,-23,-21,-22,-28,-43,-34,-24,-21,-22,-26,-38,-38,-26,-22,-21,-24,-34,-43,-28,-22,-21,-23,-30,-51,-30,-23,-21,-22,-28,-42,-34,-24,-21,-22,-26,-38,-54,-53,-53,-54,-54,-53,-54,-54,-53,-54,-54,-54,-53,-54,-54,-54,-53,-54,-53,-54,-54,-54,-53,-54,-54,-53,-54,-54,-54,-54,-54,-53,-54,-53,-54,-54,-54,-53,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-53,-54],"fixed":{"spans":[[1.02,3.26],[5.52,8.26]],"end":8.26,"right":100},"follow":{"spans":[[1.02,3.26],[5.52,8.26]],"end":8.26,"right":100}},{"name":"Ceiling fan","levels":[-34,-34,-33,-33,-34,-34,-34,-33,-34,-34,-34,-34,-34,-34,-34,-34,-34,-34,-34,-34,-34,-33,-34,-34,-34,-33,-25,-22,-21,-24,-31,-32,-27,-22,-21,-23,-29,-33,-28,-23,-21,-22,-28,-34,-31,-24,-21,-22,-25,-33,-33,-25,-22,-21,-24,-31,-33,-28,-22,-21,-23,-29,-34,-28,-23,-21,-21,-27,-33,-30,-24,-21,-22,-25,-33,-34,-33,-33,-34,-34,-33,-33,-33,-34,-34,-34,-34,-34,-34,-34,-33,-34,-34,-34,-33,-34,-34,-34,-33,-34,-34,-34,-33,-33,-33,-34,-33,-34,-33,-34,-34,-33,-34,-34,-34,-33,-33,-33,-34,-34,-34,-33,-34,-33,-33,-34,-34,-33,-34,-34,-34,-34,-34,-33,-33,-33,-34,-33,-29,-23,-21,-22,-27,-34,-31,-24,-21,-22,-25,-33,-33,-25,-22,-21,-24,-32,-33,-27,-22,-21,-23,-28,-33,-28,-23,-21,-22,-27,-33,-32,-24,-21,-22,-25,-33,-33,-25,-22,-21,-24,-31,-34,-27,-21,-21,-23,-28,-34,-29,-23,-21,-22,-27,-33,-31,-24,-21,-22,-25,-33,-34,-33,-33,-34,-34,-33,-34,-34,-33,-34,-34,-34,-33,-34,-34,-34,-33,-34,-33,-34,-34,-34,-33,-34,-34,-33,-34,-34,-34,-34,-34,-33,-34,-33,-34,-34,-34,-33,-34,-34,-34,-34,-34,-34,-34,-34,-34,-34,-33,-34],"fixed":{"spans":[[0,10]],"end":null,"right":48},"follow":{"spans":[[1.04,3.24],[5.56,8.24]],"end":8.24,"right":99}},{"name":"Walks out to the street","levels":[-54,-54,-53,-53,-54,-54,-54,-53,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-54,-53,-54,-54,-54,-38,-26,-22,-21,-24,-34,-42,-28,-22,-21,-23,-30,-50,-30,-23,-21,-22,-28,-43,-34,-24,-21,-22,-26,-38,-38,-26,-22,-21,-24,-34,-43,-28,-22,-21,-23,-30,-51,-30,-23,-21,-22,-28,-43,-34,-24,-21,-22,-26,-38,-54,-53,-53,-54,-54,-53,-53,-53,-54,-54,-54,-54,-54,-54,-54,-53,-54,-54,-54,-53,-54,-54,-54,-53,-54,-32,-32,-32,-32,-31,-32,-32,-32,-31,-32,-32,-31,-32,-32,-32,-31,-31,-31,-32,-32,-32,-32,-32,-31,-31,-32,-32,-31,-32,-32,-32,-32,-32,-31,-31,-32,-32,-31,-29,-23,-21,-22,-27,-32,-30,-23,-21,-22,-25,-31,-32,-25,-22,-21,-24,-31,-31,-26,-21,-21,-23,-28,-31,-28,-22,-21,-22,-27,-31,-31,-24,-21,-22,-25,-31,-31,-24,-22,-21,-24,-29,-32,-27,-21,-21,-23,-28,-32,-28,-23,-21,-22,-27,-31,-30,-24,-21,-22,-25,-32,-32,-31,-31,-32,-32,-31,-32,-32,-31,-32,-32,-32,-31,-32,-32,-32,-31,-32,-32,-32,-32,-32,-31,-32,-32,-31,-32,-32,-32,-32,-32,-31,-32,-31,-32,-32,-32,-31,-32,-32,-32,-32,-32,-32,-32,-32,-32,-32,-32,-32],"fixed":{"spans":[[1.02,3.26],[4,10]],"end":null,"right":66},"follow":{"spans":[[1.02,3.26],[4,5.26],[5.56,8.24]],"end":8.24,"right":86}}],T=[[1,3],[5.5,8]],q=function(i){return document.getElementById(i)};
+function bar(id,s,c){q(id).innerHTML=s.map(function(p){return '<i style="left:'+p[0]*10+'%;width:'+(p[1]-p[0])*10+'%;background:'+c+'"></i>'}).join('')}
+function tell(id,w){q(id).textContent=w.end===null?'never hears the caller finish':'hears them finish at '+w.end.toFixed(1)+' s';q(id).className=w.end===null?'bad':'ok'}
+function show(n){var d=D[n],l=d.levels,w=1000/l.length;q('iaS').innerHTML='<path fill="#8fb3a6" d="M0 120'+l.map(function(v,i){var y=120-Math.max(0,Math.min(1,(v+70)/62))*116;return 'L'+(i*w).toFixed(1)+' '+y.toFixed(1)}).join('')+'L1000 120Z"/><line x1="0" x2="1000" y1="'+(120-30/62*116)+'" y2="'+(120-30/62*116)+'" stroke="#b3261e" stroke-width="2" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/>';bar('iaT',T,'#5b6b66');bar('iaFk',d.fixed.spans,'#c96a62');bar('iaHk',d.follow.spans,'#2c7a5a');tell('iaF',d.fixed);tell('iaH',d.follow);[].forEach.call(q('iaA').children,function(b,i){b.setAttribute('aria-pressed',i===n)})}
+D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.textContent=d.name;b.onclick=function(){show(i)};q('iaA').appendChild(b)});show(1)})();</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineering Intern · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I’m Kanishk, a B.Tech Data Science student in Mumbai with about 2 years in software.</p><div class="cards"><div class="card"><h3>Voice, on a laptop</h3><p>Soul Yatri Voice is my on-device speech-to-speech project in English, Hindi and Gujarati, with interruption and automatic language routing.</p></div><div class="card"><h3>Client work</h3><p>At Taiuo Tech I work on client projects in Python, FastAPI and Next.js, with checks on AI models’ answers.</p></div><div class="card"><h3>Agents</h3><p>My Human Graph project turns spoken requests into structured, observable agent actions.</p></div><div class="card"><h3>What I would be learning</h3><p>Phone lines at scale. My voice work so far runs on one computer, not on live calls.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Want to try it on ten real recordings?</h2><p>I can start immediately, remotely or in Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineering Intern%20at%20Indus AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Indus_AI_AI_Engineering_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 26 Dec 2026. Not affiliated with Indus AI. Colours and type follow <a href="https://indusai.app/careers" rel="noopener nofollow">Indus AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
