@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme contrast check, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Change the theme, keep it readable The fix, and a working demo for the Front-End Developer (Junior or Experienced) role at XWiki. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Change the theme, keep it readable">
+<meta property="og:description" content="Change the theme, keep it readable The fix, and a working demo for the Front-End Developer (Junior or Experienced) role at XWiki. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f8fafc;--text:#111827;--muted:#475569;--line:#e2e8f0;--primary:#a85200;--onPrimary:#ffffff;--accent:#a85200;--radius:10px;--display:'Onest';--body:'Onest';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/xwiki/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/xwiki/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Theme contrast check, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Change the theme, keep it readable The fix, and a working demo for the Front-End Developer (Junior or Experienced) role at XWiki. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with XWiki. <a href="https://xwiki.com/en/careers/front-end-developer-junior-senior" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → XWiki</span><span>Front-End Developer (Junior or Experienced) · France / Romania / Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Make our products accessible (WCAG) and themeable across design systems”<cite>— <a href="https://xwiki.com/en/careers/front-end-developer-junior-senior" rel="noopener nofollow" target="_blank">XWiki, Front-End Developer job page, read 28 Dec 2026</a></cite></blockquote>
+<h1>Change the theme, keep it readable</h1>
+<p class="lede">Three themes, five colour pairs each. The page shows which pairs fail WCAG AA contrast and finds the nearest shade that passes. The themes and the wiki page are made up. It is a demo made for this application with AI coding tools, and it is not affiliated with XWiki.</p>
+<div class="btns"><a class="btn" href="#demo">Check a theme</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 28 Dec 2026</p><ul class="evidence"><li><div class="meta">28 Dec 2026 · The Front-End Developer job</div><div>Open on your careers page when read on 28 December 2026.</div><a href="https://xwiki.com/en/careers/front-end-developer-junior-senior" rel="noopener nofollow" target="_blank">https://xwiki.com/en/careers/front-end-developer-junior-senior</a></li><li><div class="meta">WCAG 2.2 · Contrast (Minimum), 1.4.3</div><div>Normal text needs a contrast of at least 4.5 to 1.</div><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" rel="noopener nofollow" target="_blank">https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html</a></li><li><div class="meta">WCAG 2.2 · Non-text Contrast, 1.4.11</div><div>The visible edge of a control, such as a text field, needs at least 3 to 1.</div><a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" rel="noopener nofollow" target="_blank">https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What a theme change can break</h2><p>A theme swaps every colour at once, so text that was easy to read in one design system can fail in the next. The five pairs below are ones a reader meets on almost any wiki page.</p><p>When a pair fails, the check moves that one colour towards black or white and stops at the first shade that passes. Colours that already pass stay the same.</p><div class="tablewrap"><table><thead><tr><th scope="col">Pair</th><th scope="col">Harbour theme</th><th scope="col">Needs</th></tr></thead><tbody><tr><td>Body text on the page</td><td>14.39 to 1, passes</td><td>4.5 to 1</td></tr><tr><td>Link on the page</td><td>3.31 to 1, fails. #327bb4 passes</td><td>4.5 to 1</td></tr><tr><td>Small grey text on a panel</td><td>2.78 to 1, fails. #64707d passes</td><td>4.5 to 1</td></tr><tr><td>Button behind its label</td><td>3.31 to 1, fails. #327bb4 passes</td><td>4.5 to 1</td></tr><tr><td>Text field border on the page</td><td>1.47 to 1, fails. #8d949b passes</td><td>3 to 1</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">contrast.js: measure, then move as little as possible</h2><p>ratio() follows the WCAG formula. nearest() tries small steps in both directions. Shown numbers are rounded down, so a near miss never looks like a pass. This checks contrast only, which is one part of accessibility.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Checks a theme&#x27;s colours against WCAG 2.2 AA contrast and finds the nearest shade that passes. The themes are made up.
+const THEMES = {
+  Harbour: { page: &#x27;#ffffff&#x27;, panel: &#x27;#eef3f8&#x27;, text: &#x27;#1d2b3a&#x27;, muted: &#x27;#8494a5&#x27;, link: &#x27;#3b93d6&#x27;, button: &#x27;#3b93d6&#x27;, label: &#x27;#ffffff&#x27;, border: &#x27;#ccd6e0&#x27; },
+  Orchard: { page: &#x27;#fffdf7&#x27;, panel: &#x27;#f3efe2&#x27;, text: &#x27;#2e2a1f&#x27;, muted: &#x27;#6b6450&#x27;, link: &#x27;#2f6b3c&#x27;, button: &#x27;#e0a526&#x27;, label: &#x27;#ffffff&#x27;, border: &#x27;#8f866c&#x27; },
+  Midnight: { page: &#x27;#14181f&#x27;, panel: &#x27;#1e2530&#x27;, text: &#x27;#e6ebf2&#x27;, muted: &#x27;#7d8899&#x27;, link: &#x27;#4a7fd0&#x27;, button: &#x27;#7fb0ff&#x27;, label: &#x27;#10141a&#x27;, border: &#x27;#3a4454&#x27; },
+};
+const PAIRS = [                                              // [what a reader sees, colour to change, colour it sits against, ratio needed]
+  [&#x27;Body text on the page&#x27;, &#x27;text&#x27;, &#x27;page&#x27;, 4.5],
+  [&#x27;Link on the page&#x27;, &#x27;link&#x27;, &#x27;page&#x27;, 4.5],
+  [&#x27;Small grey text on a panel&#x27;, &#x27;muted&#x27;, &#x27;panel&#x27;, 4.5],
+  [&#x27;Button behind its label&#x27;, &#x27;button&#x27;, &#x27;label&#x27;, 4.5],
+  [&#x27;Text field border on the page&#x27;, &#x27;border&#x27;, &#x27;page&#x27;, 3],
+];
+const rgb = h =&gt; [1, 3, 5].map(i =&gt; parseInt(h.slice(i, i + 2), 16));
+const hex = c =&gt; &#x27;#&#x27; + c.map(v =&gt; Math.round(v).toString(16).padStart(2, &#x27;0&#x27;)).join(&#x27;&#x27;);
+const lum = h =&gt; { const [r, g, b] = rgb(h).map(v =&gt; (v /= 255) &lt;= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a, b) =&gt; { const [x, y] = [lum(a), lum(b)].sort((p, q) =&gt; q - p); return (x + 0.05) / (y + 0.05); };
+const show = r =&gt; (Math.floor(r * 100) / 100).toFixed(2);     // round down, so 4.499 never reads as 4.50
+function nearest(fg, bg, need) {                             // move towards black or white, whichever passes in fewer steps
+  for (let s = 0; s &lt;= 100; s++) for (const end of [0, 255]) {
+    const c = hex(rgb(fg).map(v =&gt; v + (end - v) * s / 100));
+    if (ratio(c, bg) &gt;= need) return c;
+  }
+  return null;
+}
+function check(t) {
+  return PAIRS.map(([name, fg, bg, need]) =&gt; { const r = ratio(t[fg], t[bg]), ok = r &gt;= need; return { name, fg, bg, need, ratio: r, ok, better: ok ? null : nearest(t[fg], t[bg], need) }; });
+}
+const repair = t =&gt; check(t).reduce((o, r) =&gt; r.ok ? o : { ...o, [r.fg]: r.better }, { ...t });
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test contrast.test.js), 28 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test contrast.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">One wiki page, three themes</h2><p>Choose a theme, change a colour, or use the passing shades. Nothing is saved or sent.</p><div class="demo"><div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px" id="xwT"></div>
+<div id="xwP" style="border-radius:12px;padding:20px;border:1px solid var(--line)"></div>
+<div style="overflow-x:auto;margin-top:16px"><table style="width:100%"><thead><tr><th>What a reader sees</th><th>Contrast</th><th>Colour</th></tr></thead><tbody id="xwR"></tbody></table></div>
+<p id="xwS" aria-live="polite" style="font-weight:600"></p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" id="xwF">Use the passing shades</button> <button type="button" id="xwB">Start again</button></p></div>
+<script>
+(function(){
+// Checks a theme's colours against WCAG 2.2 AA contrast and finds the nearest shade that passes. The themes are made up.
+const THEMES = {
+  Harbour: { page: '#ffffff', panel: '#eef3f8', text: '#1d2b3a', muted: '#8494a5', link: '#3b93d6', button: '#3b93d6', label: '#ffffff', border: '#ccd6e0' },
+  Orchard: { page: '#fffdf7', panel: '#f3efe2', text: '#2e2a1f', muted: '#6b6450', link: '#2f6b3c', button: '#e0a526', label: '#ffffff', border: '#8f866c' },
+  Midnight: { page: '#14181f', panel: '#1e2530', text: '#e6ebf2', muted: '#7d8899', link: '#4a7fd0', button: '#7fb0ff', label: '#10141a', border: '#3a4454' },
+};
+const PAIRS = [                                              // [what a reader sees, colour to change, colour it sits against, ratio needed]
+  ['Body text on the page', 'text', 'page', 4.5],
+  ['Link on the page', 'link', 'page', 4.5],
+  ['Small grey text on a panel', 'muted', 'panel', 4.5],
+  ['Button behind its label', 'button', 'label', 4.5],
+  ['Text field border on the page', 'border', 'page', 3],
+];
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const hex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const lum = h => { const [r, g, b] = rgb(h).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const show = r => (Math.floor(r * 100) / 100).toFixed(2);     // round down, so 4.499 never reads as 4.50
+function nearest(fg, bg, need) {                             // move towards black or white, whichever passes in fewer steps
+  for (let s = 0; s <= 100; s++) for (const end of [0, 255]) {
+    const c = hex(rgb(fg).map(v => v + (end - v) * s / 100));
+    if (ratio(c, bg) >= need) return c;
+  }
+  return null;
+}
+function check(t) {
+  return PAIRS.map(([name, fg, bg, need]) => { const r = ratio(t[fg], t[bg]), ok = r >= need; return { name, fg, bg, need, ratio: r, ok, better: ok ? null : nearest(t[fg], t[bg], need) }; });
+}
+const repair = t => check(t).reduce((o, r) => r.ok ? o : { ...o, [r.fg]: r.better }, { ...t });
+
+const g=i=>document.getElementById(i);let name='Harbour',t={...THEMES[name]};
+function draw(){
+g('xwT').innerHTML=Object.keys(THEMES).map(n=>'<button type="button" data-n="'+n+'" aria-pressed="'+(n===name)+'" style="'+(n===name?'':'background:var(--bg);color:var(--text);border:1px solid var(--muted)')+'">'+n+'</button>').join('');
+g('xwP').style.background=t.page;
+g('xwP').innerHTML='<h3 style="color:'+t.text+';margin:0 0 8px">Release notes, December</h3><p style="color:'+t.text+';margin:0 0 12px">The new editor saves drafts while you are offline. <span style="color:'+t.link+';text-decoration:underline">Read the upgrade guide</span></p><div style="background:'+t.panel+';color:'+t.muted+';padding:10px 14px;border-radius:8px;font-size:15px;margin-bottom:14px">Last edited by Ines Caron, 14 December</div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span style="border:1px solid '+t.border+';color:'+t.text+';border-radius:8px;padding:9px 12px;min-width:170px">Search pages</span><span style="background:'+t.button+';color:'+t.label+';border-radius:8px;padding:9px 16px;font-weight:600">Create page</span></div>';
+const r=check(t),bad=r.filter(x=>!x.ok).length;
+g('xwR').innerHTML=r.map(x=>'<tr><td>'+x.name+'<br><span style="color:'+(x.ok?'#1c6b3a':'#a32014')+'">'+(x.ok?'Passes':'Fails, try '+x.better)+'</span></td><td>'+show(x.ratio)+' to 1<br><span style="color:var(--muted)">needs '+x.need+'</span></td><td><input type="color" value="'+t[x.fg]+'" data-k="'+x.fg+'" aria-label="Colour: '+x.name+'" style="width:64px;height:40px;padding:3px"></td></tr>').join('');
+g('xwS').textContent=bad?bad+' of '+r.length+' pairs fail WCAG AA.':'All '+r.length+' pairs pass WCAG AA.';g('xwF').disabled=!bad;g('xwF').style.opacity=bad?1:.5;}
+g('xwT').addEventListener('click',e=>{const n=e.target.dataset.n;if(!n)return;name=n;t={...THEMES[n]};draw();g('xwT').querySelector('[data-n="'+n+'"]').focus();});
+g('xwR').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;t[k]=e.target.value;draw();});
+g('xwF').addEventListener('click',()=>{t=repair(t);draw();});g('xwB').addEventListener('click',()=>{t={...THEMES[name]};draw();});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Front-End Developer (Junior or Experienced) · France / Romania / Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Component work in React</h3><p>At Taiuo Tech I work on client web and mobile projects with Next.js and Expo / React Native.</p></div><div class="card"><h3>TypeScript and browsers</h3><p>Human Graph, my voice agent project, uses TypeScript, Python and Playwright to work through browser tasks, and asks a person to approve actions.</p></div><div class="card"><h3>Open source</h3><p>Claude Cursor is my public project that shows where an AI agent is clicking. It was made with Claude Code: github.com/KanishkThakar/claude-cursor</p></div><div class="card"><h3>AI tools every day</h3><p>I use Claude Code, Cursor and GitHub Copilot daily.</p></div><div class="card"><h3>Written English</h3><p>Fluent in English. I also speak Hindi and Gujarati.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one component to make accessible.</h2><p>Based in Mumbai, available immediately for remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Front-End Developer (Junior or Experienced)%20at%20XWiki">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_XWiki_Front_End_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 28 Dec 2026. Not affiliated with XWiki. Colours and type follow <a href="https://xwiki.com/en/careers/front-end-developer-junior-senior" rel="noopener nofollow">XWiki’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
