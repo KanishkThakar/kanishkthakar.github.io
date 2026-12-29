@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A small fix for locin validate, tested · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your validator lets the customer&#x27;s name disappear The fix, and a working demo for the Growth Engineer role at LocIn. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your validator lets the customer&#x27;s name disappear">
+<meta property="og:description" content="Your validator lets the customer&#x27;s name disappear The fix, and a working demo for the Growth Engineer role at LocIn. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f7f6;--text:#14201c;--muted:#55605c;--line:#dcdfde;--primary:#0b6b54;--onPrimary:#ffffff;--accent:#0b6b54;--radius:10px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/locin/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/locin/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A small fix for locin validate, tested · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your validator lets the customer&#x27;s name disappear The fix, and a working demo for the Growth Engineer role at LocIn. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with LocIn. <a href="https://locin.dev/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → LocIn</span><span>Growth Engineer · Remote, anywhere</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“A small, clean fix beats a big rewrite. It is the best way to show us how you work.”<cite>— <a href="https://locin.dev/careers/growth-engineer" rel="noopener nofollow" target="_blank">LocIn careers page, read 29 Dec 2026</a></cite></blockquote>
+<h1>Your validator lets the customer&#x27;s name disappear</h1>
+<p class="lede">locin validate checks that translations keep their placeholders. It only recognises {{name}}, so a translation can lose {{user.name}}, {{amount, currency}}, {name} or %d and still pass. Your CLI already has a detector that finds all of them. The fix uses it. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">See it miss, then catch</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · validate.ts, version 1.6.2</div><div>extractPlaceholders() looks for two braces around one plain word, and nothing else.</div><a href="https://github.com/LocIn-AI/locin-cli/blob/2d9e003/src/commands/validate.ts" rel="noopener nofollow" target="_blank">https://github.com/LocIn-AI/locin-cli/blob/2d9e003/src/commands/validate.ts</a></li><li><div class="meta">29 Dec 2026 · placeholders.ts, same project</div><div>Finds i18next, ICU, printf and Ruby placeholders. The pseudo command uses it; validate doesn&#x27;t.</div><a href="https://github.com/LocIn-AI/locin-cli/blob/2d9e003/src/services/l10n/placeholders.ts" rel="noopener nofollow" target="_blank">https://github.com/LocIn-AI/locin-cli/blob/2d9e003/src/services/l10n/placeholders.ts</a></li><li><div class="meta">29 Dec 2026 · The README</div><div>Says validate checks coverage, placeholders, HTML and length, and shows it as a check in CI.</div><a href="https://github.com/LocIn-AI/locin-cli#validate" rel="noopener nofollow" target="_blank">https://github.com/LocIn-AI/locin-cli#validate</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Eight broken translations, one caught</h2><p>Your own function was run on ten Hindi translations: eight broken and two correct. Before the fix it caught one of the eight. After it, all eight, and the two correct ones still pass.</p><p>Two smaller things for another day. Sindhi in Devanagari script (sd-Deva) is treated as right-to-left, and Kashmiri (ks) as left-to-right; both are the wrong way round. And &quot;100%ige&quot;, which is correct German, is read as containing the placeholder %i.</p><div class="tablewrap"><table><thead><tr><th scope="col">Translation loses</th><th scope="col">Version 1.6.2</th><th scope="col">With the fix</th></tr></thead><tbody><tr><td>{{name}}</td><td>Error</td><td>Error</td></tr><tr><td>{{user.name}}</td><td>Passes</td><td>Error</td></tr><tr><td>{{amount, currency}}</td><td>Passes</td><td>Error</td></tr><tr><td>{{- name}} or {{ name }}</td><td>Passes</td><td>Error</td></tr><tr><td>{name}</td><td>Passes</td><td>Error</td></tr><tr><td>%d</td><td>Passes</td><td>Error</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">The patch: one function, two tests</h2><p>validate now asks the detector you already have. HTML keeps its own check. Words after a colon are left out, because :D isn&#x27;t a placeholder. Spaces inside braces and moved printf positions don&#x27;t count as changes.</p><p>Your 174 unit and CLI tests passed before the change. After it, those and the two new ones pass, 176 in all, and one of the new tests fails on the old code. I didn&#x27;t run the browser and GIF tests.</p>
+<pre><code>diff --git a/src/commands/validate.ts b/src/commands/validate.ts
+index 6ad3f84..3ee3b98 100644
+--- a/src/commands/validate.ts
++++ b/src/commands/validate.ts
+@@ -5,6 +5,7 @@ import type { ParsedArgs } from &#x27;../cli/types&#x27;;
+ import { readCliConfig } from &#x27;../services/fs/config&#x27;;
+ import { isJsonMode, logHuman, logError, CommandFailure } from &#x27;../cli/output&#x27;;
+ import { EXIT_VALIDATION } from &#x27;../cli/exitCodes&#x27;;
++import { extractPlaceholders as findPlaceholders } from &#x27;../services/l10n/placeholders&#x27;;
+ 
+ /** &quot;1 error&quot;, &quot;2 errors&quot;. */
+ const count = (n: number, word: string) =&gt; `${n} ${word}${n === 1 ? &#x27;&#x27; : &#x27;s&#x27;}`;
+@@ -51,10 +52,14 @@ function flattenJson(obj: Record&lt;string, unknown&gt;, prefix = &#x27;&#x27;): Record&lt;string,
+   return result;
+ }
+ 
+-/** Extract {{placeholder}} names from a string */
++/**
++ * Placeholders to compare, found with the same rules as `pseudo` and the backend.
++ * HTML tags have their own check below, and `:word` is left out because `:D` is not a placeholder.
++ * Spacing inside braces and printf positions do not count: `{{ name }}` is `{{name}}`, `%1$s` is `%s`.
++ */
+ function extractPlaceholders(text: string): Set&lt;string&gt; {
+-  const matches = text.match(/\{\{(\w+)\}\}/g) ?? [];
+-  return new Set(matches);
++  const found = findPlaceholders(text).filter((t) =&gt; t.kind !== &#x27;html&#x27; &amp;&amp; t.kind !== &#x27;laravel&#x27;);
++  return new Set(found.map((t) =&gt; (t.kind === &#x27;printf&#x27; ? t.text.replace(/^%\d+\$/, &#x27;%&#x27;) : t.text.replace(/\s+/g, &#x27;&#x27;))));
+ }
+ 
+ /** Extract HTML-like tags from a string */
+@@ -134,7 +139,7 @@ function validateTranslations(
+       });
+     }
+ 
+-    // Placeholder mismatch — {{name}} in source must exist in translation
++    // Placeholder mismatch — every placeholder in source must exist in translation
+     const sourcePlaceholders = extractPlaceholders(sourceValue);
+     const targetPlaceholders = extractPlaceholders(targetValue);
+     if (sourcePlaceholders.size &gt; 0) {
+diff --git a/test/cli.test.ts b/test/cli.test.ts
+index 35530d2..3ea67c9 100644
+--- a/test/cli.test.ts
++++ b/test/cli.test.ts
+@@ -182,6 +182,33 @@ describe(&#x27;validate&#x27;, () =&gt; {
+     expect(out).toMatchObject({ ok: true, command: &#x27;validate&#x27;, data: { passed: true } });
+   });
+ 
++  it(&#x27;reports a dropped placeholder in every supported format&#x27;, async () =&gt; {
++    const source = {
++      nested: &#x27;Hello {{user.name}}, welcome back&#x27;,
++      raw: &#x27;Hello {{- name}}, welcome back&#x27;,
++      spaced: &#x27;Hello {{ name }}, welcome back&#x27;,
++      formatted: &#x27;You owe {{amount, currency}} today&#x27;,
++      icu: &#x27;Hello {name}, welcome back&#x27;,
++      printf: &#x27;You have %d new messages&#x27;,
++      ruby: &#x27;Hello %{name}, welcome back&#x27;,
++    };
++    const dropped = Object.fromEntries(Object.keys(source).map((k) =&gt; [k, &#x27;Willkommen zurück bei uns&#x27;]));
++    const dir = fixture({ ...validateConfig, &#x27;locales/en/translation.json&#x27;: source, &#x27;locales/de/translation.json&#x27;: dropped });
++    const r = await run([&#x27;validate&#x27;, &#x27;--ci&#x27;], dir);
++    expect(r.code).toBe(3);
++    const issues = singleJson(r.stdout).data.issues.filter((i: { type: string }) =&gt; i.type === &#x27;placeholder_mismatch&#x27;);
++    expect(issues.map((i: { key: string }) =&gt; i.key).sort()).toEqual(Object.keys(source).sort());
++  });
++
++  it(&#x27;accepts placeholders that only differ in spacing or position, and text that looks like one&#x27;, async () =&gt; {
++    const source = { spaced: &#x27;Hello {{ name }}&#x27;, moved: &#x27;%s sent %d files&#x27;, smile: &#x27;All done :D&#x27;, percent: &#x27;100% of users&#x27; };
++    const target = { spaced: &#x27;Hallo {{name}}&#x27;, moved: &#x27;%2$d Dateien von %1$s&#x27;, smile: &#x27;Alles erledigt&#x27;, percent: &#x27;100 % der Nutzer&#x27; };
++    const dir = fixture({ ...validateConfig, &#x27;locales/en/translation.json&#x27;: source, &#x27;locales/de/translation.json&#x27;: target });
++    const r = await run([&#x27;validate&#x27;, &#x27;--ci&#x27;], dir);
++    expect(r.code).toBe(0);
++    expect(singleJson(r.stdout).data.issues).toEqual([]);
++  });
++
+   it(&#x27;exits 3 without --ci too, and when a target file is not valid JSON&#x27;, async () =&gt; {
+     const dir = fixture({ ...validateConfig, &#x27;locales/de/translation.json&#x27;: &#x27;{broken&#x27; });
+     const r = await run([&#x27;validate&#x27;], dir);
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">176 passing (npx vitest run on cli, unit, pseudo and check.unit), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>npm run build &amp;&amp; npx vitest run test/cli.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Ten Hindi translations, before and after</h2><p>Pick one. The results come from your own code, run with and without the patch.</p><div class="demo"><div class="lo"><style>
+.lo button{min-height:42px;font:inherit;padding:.4em .9em;margin:0 .4em .6em 0;border-radius:8px}.lo button[aria-pressed=false]{background:#fff;color:#0b6b54;border:1px solid #0b6b54}
+.lo .c{background:#fff;border:1px solid #dcdfde;border-radius:10px;padding:.9em 1em;margin:0 0 12px;overflow-wrap:anywhere}.lo .c p{margin:.3em 0}.lo .c .h{font-size:1.15em}.lo .m{color:#55605c}
+.lo .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.lo .ok{border-left:5px solid #0b7a5f}.lo .no{border-left:5px solid #c0392b}.lo mark{background:#d8f3ea;color:#14201c;padding:0 .2em;border-radius:4px}
+</style><p id="loN"></p><div id="loP"></div><div class="c" id="loT"></div><div class="g" id="loR" aria-live="polite"></div></div>
+<script>
+(function(){
+const R=[{"name": "Simple", "source": "Hello {{name}}, welcome back", "hindi": "नमस्ते, आपका फिर से स्वागत है", "means": "Hello, welcome back", "good": false, "before": ["error: Placeholder {{name}} from source is missing in hi translation"], "after": ["error: Placeholder {{name}} from source is missing in hi translation"]}, {"name": "Nested", "source": "Hello {{user.name}}, welcome back", "hindi": "नमस्ते, आपका फिर से स्वागत है", "means": "Hello, welcome back", "good": false, "before": [], "after": ["error: Placeholder {{user.name}} from source is missing in hi translation"]}, {"name": "Misspelled", "source": "Hello {{user.name}}, welcome back", "hindi": "नमस्ते {{user.nam}}, आपका फिर से स्वागत है", "means": "Hello {{user.nam}}, welcome back", "good": false, "before": [], "after": ["error: Placeholder {{user.name}} from source is missing in hi translation", "warning: Unexpected placeholder {{user.nam}} in hi translation (not in source)"]}, {"name": "Money", "source": "You owe {{amount, currency}} today", "hindi": "आज आपको भुगतान करना है", "means": "You have to pay today", "good": false, "before": [], "after": ["error: Placeholder {{amount,currency}} from source is missing in hi translation"]}, {"name": "Not escaped", "source": "Hello {{- name}}, welcome back", "hindi": "नमस्ते, आपका फिर से स्वागत है", "means": "Hello, welcome back", "good": false, "before": [], "after": ["error: Placeholder {{-name}} from source is missing in hi translation"]}, {"name": "With spaces", "source": "Hello {{ name }}, welcome back", "hindi": "नमस्ते, आपका फिर से स्वागत है", "means": "Hello, welcome back", "good": false, "before": [], "after": ["error: Placeholder {{name}} from source is missing in hi translation"]}, {"name": "ICU", "source": "Hello {name}, welcome back", "hindi": "नमस्ते, आपका फिर से स्वागत है", "means": "Hello, welcome back", "good": false, "before": [], "after": ["error: Placeholder {name} from source is missing in hi translation"]}, {"name": "Number", "source": "You have %d new messages", "hindi": "आपके पास नए संदेश हैं", "means": "You have new messages", "good": false, "before": [], "after": ["error: Placeholder %d from source is missing in hi translation"]}, {"name": "Correct", "source": "Hello {{user.name}}, welcome back", "hindi": "नमस्ते {{user.name}}, आपका फिर से स्वागत है", "means": "Hello {{user.name}}, welcome back", "good": true, "before": [], "after": []}, {"name": "Correct, moved", "source": "%s sent %d files", "hindi": "%1$s ने %2$d फ़ाइलें भेजीं", "means": "%1$s sent %2$d files", "good": true, "before": [], "after": []}],g=i=>document.getElementById(i);let on=1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),show=s=>esc(s).replace(/\{\{[^}]*\}\}|\{\w+\}|%(?:\d\$)?[sd]/g,"<mark>$&</mark>");
+function box(t,list,good){const right=good?!list.length:list.length>0;return '<div class="c '+(right?"ok":"no")+'"><p><strong>'+t+"</strong></p>"+(list.length?list.map(x=>"<p>"+esc(x[0].toUpperCase()+x.slice(1))+"</p>").join(""):"<p>No problems found.</p>")+'<p class="m">'+(right?(good?"Right: this translation is fine.":"Right: something is missing."):"Wrong: this would reach users.")+"</p></div>"}
+function draw(){const r=R[on],b=R.filter(x=>!x.good);g("loN").textContent="Of "+b.length+" broken translations, version 1.6.2 catches "+b.filter(x=>x.before.length).length+". With the fix it catches "+b.filter(x=>x.after.length).length+".";
+g("loP").innerHTML=R.map((x,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===on)+'">'+esc(x.name)+"</button>").join("");
+g("loP").querySelectorAll("button").forEach(x=>x.addEventListener("click",()=>{on=+x.dataset.n;draw();g("loP").querySelector('[data-n="'+on+'"]').focus()}));
+g("loT").innerHTML='<p class="h">'+show(r.source)+'</p><p class="h" lang="hi">'+show(r.hindi)+'</p><p class="m">In English, the Hindi says: '+show(r.means)+"</p>";
+g("loR").innerHTML=box("locin validate today",r.before,r.good)+box("With the fix",r.after,r.good)}
+draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Growth Engineer · Remote, anywhere</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I speak English, Hindi and Gujarati, and I build and grow things.</p><div class="cards"><div class="card"><h3>Built</h3><p>Claude Cursor, an open-source tool that shows where an AI agent is clicking on macOS and Windows. Made with Claude Code.</p></div><div class="card"><h3>Grew</h3><p>An astrology Instagram page to 4K followers, and a WhatsApp community of psychologists in 4 days.</p></div><div class="card"><h3>Videos</h3><p>Two years of short-form editing. My most-viewed reel edit has about 293K views.</p></div><div class="card"><h3>Languages</h3><p>I&#x27;ve built on-device voice prototypes in English, Hindi and Gujarati, using open models.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t grown a developer product or launched on Product Hunt. TypeScript and React I use already, mostly with Next.js.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">First experiment: localize a real app into Hindi, in public.</h2><p>Mumbai, UTC+5:30. I can start immediately, remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Growth Engineer%20at%20LocIn">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_LocIn_Growth_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with LocIn. Colours and type follow <a href="https://locin.dev/" rel="noopener nofollow">LocIn’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
