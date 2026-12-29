@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skip-logic checker for XLSForm, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The question nobody will ever see The fix, and a working demo for the Technical Implementation Manager role at KoboToolbox. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The question nobody will ever see">
+<meta property="og:description" content="The question nobody will ever see The fix, and a working demo for the Technical Implementation Manager role at KoboToolbox. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f2f6fb;--text:#1c2536;--muted:#4d586b;--line:#cfd6e0;--primary:#1c5fa8;--onPrimary:#ffffff;--accent:#1c5fa8;--radius:8px;--display:'Roboto';--body:'Roboto';--mono:'Roboto Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/kobotoolbox/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/kobotoolbox/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Skip-logic checker for XLSForm, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The question nobody will ever see The fix, and a working demo for the Technical Implementation Manager role at KoboToolbox. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with KoboToolbox. <a href="https://www.kobotoolbox.org/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → KoboToolbox</span><span>Technical Implementation Manager · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Develop and manage KoboToolbox projects using advanced XLSForms with complex calculations, skip logic, and data management workflows.”<cite>— <a href="https://apply.workable.com/kobotoolbox/j/8D50FC3185/" rel="noopener nofollow" target="_blank">KoboToolbox job post, posted 10 Dec 2026, read 29 Dec 2026</a></cite></blockquote>
+<h1>The question nobody will ever see</h1>
+<p class="lede">One wrong condition can hide a question from every respondent, and the gap only shows once the data is in. This checker reads an XLSForm survey, tries the answers that matter and lists the questions nobody can reach. The survey is made up. It is a demo made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Check the survey</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · Your skip logic guide</div><div>Says = on a multiple-answer question works only when that is the only answer, and that unanswered questions count as empty. The checker follows both rules.</div><a href="https://support.kobotoolbox.org/skip_logic_xls.html" rel="noopener nofollow" target="_blank">https://support.kobotoolbox.org/skip_logic_xls.html</a></li><li><div class="meta">29 Dec 2026 · pyxform 5.0.0</div><div>Converted this survey with all three mistakes and gave no warning. It did refuse a condition that names a missing question. ODK Validate, a separate step, was not run.</div><a href="https://github.com/XLSForm/pyxform" rel="noopener nofollow" target="_blank">https://github.com/XLSForm/pyxform</a></li><li><div class="meta">29 Dec 2026 · The job post</div><div>Asks for integrations, automated workflows, AI and advanced XLSForms.</div><a href="https://apply.workable.com/kobotoolbox/j/8D50FC3185/" rel="noopener nofollow" target="_blank">https://apply.workable.com/kobotoolbox/j/8D50FC3185/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Three small mistakes, three silent gaps</h2><p>The survey below asks a household about its water. Every condition looks reasonable, and the standard converter accepts all of them.</p><p>But one question disappears whenever a family uses a well and a tap. Two others never appear for anyone.</p><div class="tablewrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Written</th><th scope="col">What goes wrong</th></tr></thead><tbody><tr><td>How deep is the well?</td><td>${sources} = &#x27;well&#x27;</td><td>Hidden if any other source is ticked too</td></tr><tr><td>Why not?</td><td>${treat} = &#x27;No&#x27;</td><td>The choice is &#x27;no&#x27;, so nobody sees it</td></tr><tr><td>How many were ill this week?</td><td>${children} = &#x27;yes&#x27; and ${people} &lt; 1</td><td>The first part needs more than one person, so nobody sees it</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">skip.js: read, evaluate, try</h2><p>check() reads each condition, compares it with the choices, then runs the form with every answer that could change a condition. Here that is 288 combinations.</p><p>It covers a useful part of XLSForm, not all of it: no groups, repeats, dates or calculations yet. If a form has too many combinations to try, it says so.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Skip-logic checker for a small XLSForm. It reads the survey and choices rows, evaluates the &quot;relevant&quot; column, and looks for questions nobody can reach.
+// Supported: integer, text, select_one, select_multiple, note; ${name}, &#x27;text&#x27;, numbers, = != &gt; &gt;= &lt; &lt;=, and, or, not(), selected().
+function tokens(s) {
+  const re = /\s*(?:(\$\{[^}]*\})|(&#x27;[^&#x27;]*&#x27;|&quot;[^&quot;]*&quot;)|(\d+(?:\.\d+)?)|(!=|&gt;=|&lt;=|[=&lt;&gt;(),])|([A-Za-z_][\w-]*))/y, out = []; let i = 0;
+  while (i &lt; s.trimEnd().length) { re.lastIndex = i; const m = re.exec(s); if (!m) throw Error(`Cannot read &quot;${s.slice(i).trim().slice(0, 12)}&quot;`); i = re.lastIndex; out.push(m[1] ? { ref: m[1].slice(2, -1).trim() } : m[2] ? { str: m[2].slice(1, -1) } : m[3] ? { num: +m[3] } : m[4] ? { op: m[4] } : { word: m[5] }); }
+  return out;
+}
+function parse(s) {
+  const t = tokens(s); let i = 0; const peek = k =&gt; t[i] &amp;&amp; (t[i].op === k || t[i].word === k), take = k =&gt; { if (!peek(k)) throw Error(`Expected &quot;${k}&quot;`); i++; };
+  const or = () =&gt; { let a = and(); while (peek(&#x27;or&#x27;)) { i++; a = { f: &#x27;or&#x27;, a, b: and() }; } return a; };
+  const and = () =&gt; { let a = cmp(); while (peek(&#x27;and&#x27;)) { i++; a = { f: &#x27;and&#x27;, a, b: cmp() }; } return a; };
+  const cmp = () =&gt; { const a = one(); if (t[i] &amp;&amp; /^(=|!=|&gt;=?|&lt;=?)$/.test(t[i].op || &#x27;&#x27;)) { const f = t[i++].op; return { f, a, b: one() }; } return a; };
+  const one = () =&gt; {
+    const x = t[i++]; if (!x) throw Error(&#x27;The condition stops too early&#x27;);
+    if (&#x27;ref&#x27; in x || &#x27;str&#x27; in x || &#x27;num&#x27; in x) return x;
+    if (x.op === &#x27;(&#x27;) { const a = or(); take(&#x27;)&#x27;); return a; }
+    if (x.word === &#x27;not&#x27;) { take(&#x27;(&#x27;); const a = or(); take(&#x27;)&#x27;); return { f: &#x27;not&#x27;, a }; }
+    if (x.word === &#x27;selected&#x27;) { take(&#x27;(&#x27;); const a = one(); take(&#x27;,&#x27;); const b = one(); take(&#x27;)&#x27;); return { f: &#x27;selected&#x27;, a, b }; }
+    throw Error(`Cannot use &quot;${x.word || x.op}&quot; here`);
+  };
+  const a = or(); if (i &lt; t.length) throw Error(&#x27;Something is left over after the condition&#x27;); return a;
+}
+const walk = (e, fn) =&gt; { if (e &amp;&amp; typeof e === &#x27;object&#x27;) { fn(e); walk(e.a, fn); walk(e.b, fn); } };
+function value(e, ans) {                                       // unanswered and hidden questions count as an empty text
+  if (&#x27;ref&#x27; in e) return ans[e.ref] ?? &#x27;&#x27;; if (&#x27;str&#x27; in e) return e.str; if (&#x27;num&#x27; in e) return e.num;
+  const n = x =&gt; (x === &#x27;&#x27; ? NaN : +x);
+  if (e.f === &#x27;or&#x27;) return !!value(e.a, ans) || !!value(e.b, ans); if (e.f === &#x27;and&#x27;) return !!value(e.a, ans) &amp;&amp; !!value(e.b, ans); if (e.f === &#x27;not&#x27;) return !value(e.a, ans);
+  if (e.f === &#x27;selected&#x27;) return String(value(e.a, ans)).split(&#x27; &#x27;).includes(String(value(e.b, ans)));
+  const a = value(e.a, ans), b = value(e.b, ans);
+  if (e.f === &#x27;=&#x27; || e.f === &#x27;!=&#x27;) { const same = typeof a === &#x27;number&#x27; || typeof b === &#x27;number&#x27; ? n(a) === n(b) : a === b; return e.f === &#x27;=&#x27; ? same : !same; }
+  return e.f === &#x27;&gt;&#x27; ? n(a) &gt; n(b) : e.f === &#x27;&gt;=&#x27; ? n(a) &gt;= n(b) : e.f === &#x27;&lt;&#x27; ? n(a) &lt; n(b) : n(a) &lt;= n(b);
+}
+function read(survey, choices) {                               // rows are written &quot;type | name | label | relevant&quot; and &quot;list | value | label&quot;
+  const cut = t =&gt; t.split(&#x27;\n&#x27;).map(l =&gt; l.split(&#x27;|&#x27;).map(x =&gt; x.trim())).filter(r =&gt; r[0]), lists = {};
+  for (const [l, v, label] of cut(choices)) (lists[l] ||= []).push({ v, label: label || v });
+  return { lists, rows: cut(survey).map(([type, name, label, ...rel]) =&gt; { const [kind, list] = type.split(/\s+/), relevant = rel.join(&#x27;|&#x27;).trim(), r = { kind, list, name: name || &#x27;&#x27;, label: label || &#x27;&#x27;, relevant }; try { r.logic = relevant ? parse(relevant) : null; } catch (e) { r.error = e.message; } return r; }) };
+}
+const shown = (form, given) =&gt; { const ans = {}, on = []; for (const r of form.rows) { if (r.error || (r.logic &amp;&amp; !value(r.logic, ans))) continue; on.push(r.name); if (r.kind !== &#x27;note&#x27;) ans[r.name] = given[r.name] ?? &#x27;&#x27;; } return on; };
+function check(form, limit = 20000) {
+  const by = {}, out = [], add = (r, kind, text) =&gt; out.push({ name: r.name, kind, text }), used = {}; let bad = false;
+  form.rows.forEach((r, i) =&gt; { if (by[r.name]) add(r, &#x27;error&#x27;, &#x27;This name is used twice.&#x27;); else by[r.name] = { ...r, i }; if (/^select_/.test(r.kind) &amp;&amp; !form.lists[r.list]) add(r, &#x27;error&#x27;, `The choice list &quot;${r.list || &#x27;&#x27;}&quot; does not exist.`); });
+  form.rows.forEach((r, i) =&gt; {
+    if (r.error) { bad = true; return add(r, &#x27;error&#x27;, r.error + &#x27;.&#x27;); }
+    walk(r.logic, e =&gt; {
+      if (&#x27;ref&#x27; in e) { const q = by[e.ref]; if (!q) { bad = true; add(r, &#x27;error&#x27;, `It depends on &quot;${e.ref}&quot;, which is not in the form.`); } else if (q.i &gt;= i) add(r, &#x27;warning&#x27;, `It depends on &quot;${e.ref}&quot;, which is asked ${q.i === i ? &#x27;in the same row&#x27; : &#x27;later&#x27;}.`); }
+      const q = e.a &amp;&amp; e.a.ref &amp;&amp; by[e.a.ref], b = e.b; if (!q || !b) return; const lit = &#x27;str&#x27; in b ? b.str : &#x27;num&#x27; in b ? String(b.num) : null; if (lit === null) return; (used[q.name] ||= new Set()).add(lit);
+      const L = form.lists[q.list]; if (L &amp;&amp; lit !== &#x27;&#x27; &amp;&amp; !L.some(c =&gt; c.v === lit)) add(r, &#x27;error&#x27;, `&quot;${lit}&quot; is not a choice of &quot;${q.name}&quot;.`);
+      if (q.kind === &#x27;select_multiple&#x27; &amp;&amp; (e.f === &#x27;=&#x27; || e.f === &#x27;!=&#x27;) &amp;&amp; lit !== &#x27;&#x27;) add(r, &#x27;error&#x27;, `&quot;${q.name}&quot; allows several answers, so ${e.f} only works when nothing else is ticked. Use selected(\${${q.name}}, &#x27;${lit}&#x27;).`);
+    });
+  });
+  // Try every answer that could change a condition, and note which questions ever appear.
+  const keys = Object.keys(used), opts = keys.map(k =&gt; { const q = by[k], L = (form.lists[q.list] || []).map(c =&gt; c.v), U = [...used[k]]; return q.kind === &#x27;select_one&#x27; ? [&#x27;&#x27;, ...L] : q.kind === &#x27;select_multiple&#x27; ? [&#x27;&#x27;, ...L, ...L.flatMap((a, i) =&gt; L.slice(i + 1).map(b =&gt; a + &#x27; &#x27; + b)), L.join(&#x27; &#x27;)] : q.kind === &#x27;integer&#x27; ? [&#x27;&#x27;, ...new Set(U.filter(x =&gt; x !== &#x27;&#x27; &amp;&amp; !isNaN(x)).flatMap(x =&gt; [+x - 1, +x, +x + 1]))] : [&#x27;&#x27;, &#x27;some text&#x27;, ...U.filter(x =&gt; x !== &#x27;&#x27;)]; });
+  const total = opts.reduce((a, o) =&gt; a * o.length, 1); let tried = 0;
+  if (!bad &amp;&amp; total &lt;= limit) {
+    const seen = new Set(); for (let n = 0; n &lt; total; n++) { let k = n; const g = {}; keys.forEach((q, i) =&gt; { g[q] = opts[i][k % opts[i].length]; k = Math.floor(k / opts[i].length); }); shown(form, g).forEach(x =&gt; seen.add(x)); tried++; }
+    for (const r of form.rows) if (!seen.has(r.name)) add(r, &#x27;error&#x27;, &#x27;Nobody can ever see this question.&#x27;);
+  }
+  return { problems: out, tried, skipped: bad ? &#x27;Fix the errors above to test which questions can be reached.&#x27; : total &gt; limit ? &#x27;Too many combinations to try them all.&#x27; : &#x27;&#x27; };
+}
+module.exports = { parse, value, read, shown, check };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 passing (node --test skip.test.js), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test skip.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">A water survey with three mistakes</h2><p>Read what the checker found, then answer the form yourself: tick Well and Tap together. Press Fix to compare.</p><div class="demo"><div class="kb"><style>
+.kb textarea{width:100%;box-sizing:border-box;font:.86rem/1.5 ui-monospace,Menlo,monospace;padding:.7em;border:1px solid #8a94a3;border-radius:6px;background:#fff;color:#1c2536;white-space:pre;overflow:auto}
+.kb .g{display:flex;gap:22px;flex-wrap:wrap}.kb .g>div{flex:1 1 280px;min-width:0}.kb button{min-height:42px;font:inherit;padding:.4em .9em;margin:.5em .4em 0 0}
+.kb .p{border-left:5px solid #b3380f;background:#fff;border-radius:6px;padding:.55em .8em;margin:0 0 8px;overflow-wrap:anywhere}.kb .p.w{border-left-color:#8a6100}.kb .p.k{border-left-color:#1c6b3a}
+.kb fieldset{border:1px solid #cfd6e0;border-radius:8px;margin:0 0 10px;padding:.6em .85em;background:#fff}.kb legend{font-weight:600;padding:0 .3em}.kb fieldset label{display:inline-flex;align-items:center;gap:.4em;margin:.2em 1em .2em 0}.kb input[type=radio],.kb input[type=checkbox]{width:18px;height:18px;margin:0;flex:none}.kb input[type=text]{font:inherit;padding:.4em;border:1px solid #8a94a3;border-radius:6px;width:100%;box-sizing:border-box}
+</style><p><label for="kbS"><strong>Survey</strong>: type | name | question | shown when</label><textarea id="kbS" rows="9" spellcheck="false"></textarea></p>
+<details><summary>Choices</summary><label for="kbC">list | value | label</label><textarea id="kbC" rows="8" spellcheck="false"></textarea></details>
+<button type="button" id="kbF">Fix the three mistakes</button><button type="button" id="kbR">Start over</button>
+<div class="g" style="margin-top:18px"><div><h3>What the checker found</h3><div id="kbP" aria-live="polite"></div></div><div><h3>Answer it yourself</h3><div id="kbA"></div></div></div></div>
+<script>
+(function(){
+// Skip-logic checker for a small XLSForm. It reads the survey and choices rows, evaluates the "relevant" column, and looks for questions nobody can reach.
+// Supported: integer, text, select_one, select_multiple, note; ${name}, 'text', numbers, = != > >= < <=, and, or, not(), selected().
+function tokens(s) {
+  const re = /\s*(?:(\$\{[^}]*\})|('[^']*'|"[^"]*")|(\d+(?:\.\d+)?)|(!=|>=|<=|[=<>(),])|([A-Za-z_][\w-]*))/y, out = []; let i = 0;
+  while (i < s.trimEnd().length) { re.lastIndex = i; const m = re.exec(s); if (!m) throw Error(`Cannot read "${s.slice(i).trim().slice(0, 12)}"`); i = re.lastIndex; out.push(m[1] ? { ref: m[1].slice(2, -1).trim() } : m[2] ? { str: m[2].slice(1, -1) } : m[3] ? { num: +m[3] } : m[4] ? { op: m[4] } : { word: m[5] }); }
+  return out;
+}
+function parse(s) {
+  const t = tokens(s); let i = 0; const peek = k => t[i] && (t[i].op === k || t[i].word === k), take = k => { if (!peek(k)) throw Error(`Expected "${k}"`); i++; };
+  const or = () => { let a = and(); while (peek('or')) { i++; a = { f: 'or', a, b: and() }; } return a; };
+  const and = () => { let a = cmp(); while (peek('and')) { i++; a = { f: 'and', a, b: cmp() }; } return a; };
+  const cmp = () => { const a = one(); if (t[i] && /^(=|!=|>=?|<=?)$/.test(t[i].op || '')) { const f = t[i++].op; return { f, a, b: one() }; } return a; };
+  const one = () => {
+    const x = t[i++]; if (!x) throw Error('The condition stops too early');
+    if ('ref' in x || 'str' in x || 'num' in x) return x;
+    if (x.op === '(') { const a = or(); take(')'); return a; }
+    if (x.word === 'not') { take('('); const a = or(); take(')'); return { f: 'not', a }; }
+    if (x.word === 'selected') { take('('); const a = one(); take(','); const b = one(); take(')'); return { f: 'selected', a, b }; }
+    throw Error(`Cannot use "${x.word || x.op}" here`);
+  };
+  const a = or(); if (i < t.length) throw Error('Something is left over after the condition'); return a;
+}
+const walk = (e, fn) => { if (e && typeof e === 'object') { fn(e); walk(e.a, fn); walk(e.b, fn); } };
+function value(e, ans) {                                       // unanswered and hidden questions count as an empty text
+  if ('ref' in e) return ans[e.ref] ?? ''; if ('str' in e) return e.str; if ('num' in e) return e.num;
+  const n = x => (x === '' ? NaN : +x);
+  if (e.f === 'or') return !!value(e.a, ans) || !!value(e.b, ans); if (e.f === 'and') return !!value(e.a, ans) && !!value(e.b, ans); if (e.f === 'not') return !value(e.a, ans);
+  if (e.f === 'selected') return String(value(e.a, ans)).split(' ').includes(String(value(e.b, ans)));
+  const a = value(e.a, ans), b = value(e.b, ans);
+  if (e.f === '=' || e.f === '!=') { const same = typeof a === 'number' || typeof b === 'number' ? n(a) === n(b) : a === b; return e.f === '=' ? same : !same; }
+  return e.f === '>' ? n(a) > n(b) : e.f === '>=' ? n(a) >= n(b) : e.f === '<' ? n(a) < n(b) : n(a) <= n(b);
+}
+function read(survey, choices) {                               // rows are written "type | name | label | relevant" and "list | value | label"
+  const cut = t => t.split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]), lists = {};
+  for (const [l, v, label] of cut(choices)) (lists[l] ||= []).push({ v, label: label || v });
+  return { lists, rows: cut(survey).map(([type, name, label, ...rel]) => { const [kind, list] = type.split(/\s+/), relevant = rel.join('|').trim(), r = { kind, list, name: name || '', label: label || '', relevant }; try { r.logic = relevant ? parse(relevant) : null; } catch (e) { r.error = e.message; } return r; }) };
+}
+const shown = (form, given) => { const ans = {}, on = []; for (const r of form.rows) { if (r.error || (r.logic && !value(r.logic, ans))) continue; on.push(r.name); if (r.kind !== 'note') ans[r.name] = given[r.name] ?? ''; } return on; };
+function check(form, limit = 20000) {
+  const by = {}, out = [], add = (r, kind, text) => out.push({ name: r.name, kind, text }), used = {}; let bad = false;
+  form.rows.forEach((r, i) => { if (by[r.name]) add(r, 'error', 'This name is used twice.'); else by[r.name] = { ...r, i }; if (/^select_/.test(r.kind) && !form.lists[r.list]) add(r, 'error', `The choice list "${r.list || ''}" does not exist.`); });
+  form.rows.forEach((r, i) => {
+    if (r.error) { bad = true; return add(r, 'error', r.error + '.'); }
+    walk(r.logic, e => {
+      if ('ref' in e) { const q = by[e.ref]; if (!q) { bad = true; add(r, 'error', `It depends on "${e.ref}", which is not in the form.`); } else if (q.i >= i) add(r, 'warning', `It depends on "${e.ref}", which is asked ${q.i === i ? 'in the same row' : 'later'}.`); }
+      const q = e.a && e.a.ref && by[e.a.ref], b = e.b; if (!q || !b) return; const lit = 'str' in b ? b.str : 'num' in b ? String(b.num) : null; if (lit === null) return; (used[q.name] ||= new Set()).add(lit);
+      const L = form.lists[q.list]; if (L && lit !== '' && !L.some(c => c.v === lit)) add(r, 'error', `"${lit}" is not a choice of "${q.name}".`);
+      if (q.kind === 'select_multiple' && (e.f === '=' || e.f === '!=') && lit !== '') add(r, 'error', `"${q.name}" allows several answers, so ${e.f} only works when nothing else is ticked. Use selected(\${${q.name}}, '${lit}').`);
+    });
+  });
+  // Try every answer that could change a condition, and note which questions ever appear.
+  const keys = Object.keys(used), opts = keys.map(k => { const q = by[k], L = (form.lists[q.list] || []).map(c => c.v), U = [...used[k]]; return q.kind === 'select_one' ? ['', ...L] : q.kind === 'select_multiple' ? ['', ...L, ...L.flatMap((a, i) => L.slice(i + 1).map(b => a + ' ' + b)), L.join(' ')] : q.kind === 'integer' ? ['', ...new Set(U.filter(x => x !== '' && !isNaN(x)).flatMap(x => [+x - 1, +x, +x + 1]))] : ['', 'some text', ...U.filter(x => x !== '')]; });
+  const total = opts.reduce((a, o) => a * o.length, 1); let tried = 0;
+  if (!bad && total <= limit) {
+    const seen = new Set(); for (let n = 0; n < total; n++) { let k = n; const g = {}; keys.forEach((q, i) => { g[q] = opts[i][k % opts[i].length]; k = Math.floor(k / opts[i].length); }); shown(form, g).forEach(x => seen.add(x)); tried++; }
+    for (const r of form.rows) if (!seen.has(r.name)) add(r, 'error', 'Nobody can ever see this question.');
+  }
+  return { problems: out, tried, skipped: bad ? 'Fix the errors above to test which questions can be reached.' : total > limit ? 'Too many combinations to try them all.' : '' };
+}
+
+const S="integer | people | How many people live here? |\nselect_multiple src | sources | Where does your water come from? |\nselect_one yn | treat | Do you treat the water before drinking? |\nselect_one how | method | How do you treat it? | ${treat} = 'yes'\ninteger | well_depth | How deep is the well, in metres? | ${sources} = 'well'\ntext | why_not | Why not? | ${treat} = 'No'\nselect_one yn | children | Are there children under five? | ${people} > 1\ninteger | sick | How many of them were ill this week? | ${children} = 'yes' and ${people} < 1",C="yn | yes | Yes\nyn | no | No\nsrc | tap | Tap\nsrc | well | Well\nsrc | river | River\nhow | boil | Boil it\nhow | filter | Filter it\nhow | tablets | Tablets",g=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));let ans={};
+const fixed=()=>S.replace("${sources} = 'well'","selected(${sources}, 'well')").replace("= 'No'","= 'no'").replace("${people} < 1","${people} > 1");
+function problems(){const f=read(g("kbS").value,g("kbC").value),r=check(f);g("kbP").innerHTML=(r.problems.map(p=>'<div class="p'+(p.kind==="warning"?" w":"")+'"><strong>'+esc(p.name||"(no name)")+"</strong><br>"+esc(p.text)+"</div>").join("")||'<div class="p k">No problems found.</div>')+"<p>"+(r.skipped?esc(r.skipped):"Tried "+r.tried+" combinations of answers.")+"</p>";return f}
+function form(f){const on=shown(f,ans),B=g("kbA"),was=document.activeElement&&document.activeElement.id;B.innerHTML=f.rows.map((r,i)=>{if(!on.includes(r.name))return"";const id="kbq"+i,v=ans[r.name]??"";
+if(r.kind==="note")return"<p>"+esc(r.label)+"</p>";const L=f.lists[r.list]||[],m=r.kind==="select_multiple";
+return"<fieldset><legend>"+esc(r.label||r.name)+"</legend>"+(/^select_/.test(r.kind)?L.map((c,k)=>'<label><input type="'+(m?"checkbox":"radio")+'" name="'+id+'" id="'+id+"_"+k+'" value="'+esc(c.v)+'"'+((m?String(v).split(" ").includes(c.v):v===c.v)?" checked":"")+"> "+esc(c.label)+"</label>").join(""):'<input type="text" id="'+id+'" aria-label="'+esc(r.label||r.name)+'"'+(r.kind==="integer"?' inputmode="numeric"':"")+' value="'+esc(v)+'">')+"</fieldset>"}).join("")||"<p>Nothing to answer yet.</p>";
+B.querySelectorAll("input").forEach(x=>x.addEventListener(x.type==="text"?"input":"change",()=>{const r=f.rows[+x.id.slice(3).split("_")[0]];
+if(x.type==="checkbox")ans[r.name]=[...B.querySelectorAll('input[name="'+x.name+'"]:checked')].map(y=>y.value).join(" ");else if(x.type==="radio")ans[r.name]=x.value;else{const t=x.value.trim();ans[r.name]=r.kind==="integer"?(/^\d+$/.test(t)?+t:""):x.value;if(r.kind==="integer"&&t&&ans[r.name]==="")x.setAttribute("aria-invalid","true")}
+const p=x.selectionStart;form(f);const y=g(x.id);if(y){y.focus();if(y.type==="text"&&p!==null)y.setSelectionRange(p,p)}}));}
+function all(){form(problems())}
+g("kbS").addEventListener("input",all);g("kbC").addEventListener("input",all);g("kbF").addEventListener("click",()=>{g("kbS").value=fixed();g("kbC").value=C;all()});g("kbR").addEventListener("click",()=>{ans={};g("kbS").value=S;g("kbC").value=C;all()});g("kbR").click();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Technical Implementation Manager · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I work between operations and software.</p><div class="cards"><div class="card"><h3>Delivery</h3><p>Head of Operations at Go Shoonya from September 2022 to July 2025. Now co-founder and CFO at Soul Yatri, leading finance, operations and partnerships.</p></div><div class="card"><h3>Technical projects</h3><p>Client projects at Taiuo Tech with FastAPI, Next.js and React Native, including AI features with checks on what the model returns.</p></div><div class="card"><h3>Messy data in, clean structure out</h3><p>My exam timetable generator turns inconsistent spreadsheets into structured inputs, then checks its schedule with an independent validator.</p></div><div class="card"><h3>Languages</h3><p>English, Hindi and Gujarati. I built a local speech system that works in all three.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t run a KoboToolbox project for a real organization. This demo is where I started with XLSForm.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Send me a form that went wrong in the field.</h2><p>Remote from Mumbai. I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Technical Implementation Manager%20at%20KoboToolbox">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_KoboToolbox_Technical_Implementation_Manager.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with KoboToolbox. Colours and type follow <a href="https://www.kobotoolbox.org/" rel="noopener nofollow">KoboToolbox’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
