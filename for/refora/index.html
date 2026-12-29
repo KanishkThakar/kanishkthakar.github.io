@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A re-check for AI answers, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Did the fix work, or was it luck? The fix, and a working demo for the Paid trial project role at Refora. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Did the fix work, or was it luck?">
+<meta property="og:description" content="Did the fix work, or was it luck? The fix, and a working demo for the Paid trial project role at Refora. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f7fc;--text:#15151c;--muted:#565664;--line:#e0e2ee;--primary:#15151c;--onPrimary:#ffffff;--accent:#2f4bff;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/refora/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/refora/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A re-check for AI answers, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Did the fix work, or was it luck? The fix, and a working demo for the Paid trial project role at Refora. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Refora. <a href="https://refora.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Refora</span><span>Paid trial project · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“If you don&#x27;t re-check, you can&#x27;t separate real progress from normal variation.”<cite>— <a href="https://refora.ai/blog/ai-recommends-competitor" rel="noopener nofollow" target="_blank">Refora blog, read 29 Dec 2026</a></cite></blockquote>
+<h1>Did the fix work, or was it luck?</h1>
+<p class="lede">AI assistants give different answers to the same question. So when a brand goes from 0 of 12 answers to 5 of 12, the fix may have worked, or the answers may just have moved. This small check tells the two apart. It is a demo made with AI coding tools, with made-up numbers.</p>
+<div class="btns"><a class="btn" href="#demo">Try the check</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · Refora&#x27;s home page</div><div>Shows a brand in 0 of 12 prompts, and an action marked as re-checked after the next run to prove it worked.</div><a href="https://refora.ai/" rel="noopener nofollow" target="_blank">https://refora.ai/</a></li><li><div class="meta">29 Dec 2026 · Refora&#x27;s blog on re-checking</div><div>Says to ask the same questions in the same assistants again. That is what makes this simple test possible.</div><a href="https://refora.ai/blog/ai-recommends-competitor" rel="noopener nofollow" target="_blank">https://refora.ai/blog/ai-recommends-competitor</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The same +6 can be real or luck</h2><p>Because the same questions are asked twice, only the ones that changed carry information. If a fix did nothing, each changed question is as likely to be a win as a loss, like a coin flip.</p><p>Six won and none lost is hard to get by luck. Fifteen won and nine lost is the same +6, and luck gives a split that uneven about 31% of the time.</p><p>I can only see the public site, so Refora may already do this inside the product. If it does, showing it next to the re-check would make that claim stronger.</p><div class="tablewrap"><table><thead><tr><th scope="col">Won</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td>5</td><td>0</td><td>+5</td><td>Too early to say</td></tr><tr><td>6</td><td>0</td><td>+6</td><td>The gain looks real</td></tr><tr><td>15</td><td>9</td><td>+6</td><td>Too early to say</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">recheck.js: count wins and losses, not the net</h2><p>compare() takes the two rounds of answers. chance() is the exact McNemar test, a standard test for the same questions asked twice. winsNeeded() turns it into something a marketer can use: how many wins before the gain counts.</p><p>What this leaves out: it treats questions as independent, and near-identical prompts aren&#x27;t. Neither are six assistants&#x27; answers to one question. Asking each question several times would give a firmer answer.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Did the fix work, or did the AI just answer differently? For one set of questions, asked before and after a change.
+// won: questions where the brand is mentioned now but wasn&#x27;t before. lost: the other way round. Questions that stayed the same say nothing.
+function chance(won, lost) {                       // how often luck alone gives a split at least this uneven (exact McNemar test, two-sided)
+  const n = won + lost, k = Math.min(won, lost);
+  if (n === 0) return 1;
+  let term = 1, sum = 1;                           // term = C(n, i)
+  for (let i = 1; i &lt;= k; i++) { term = term * (n - i + 1) / i; sum += term; }
+  return Math.min(1, 2 * sum / 2 ** n);
+}
+function verdict(won, lost, limit = 0.05) {
+  const p = chance(won, lost);
+  if (p &gt; limit) return { p, says: &#x27;Too early to say&#x27; };
+  return { p, says: won &gt; lost ? &#x27;The gain looks real&#x27; : &#x27;The drop looks real&#x27; };
+}
+function winsNeeded(lost, limit = 0.05) {          // the fewest wins that would count as real, given this many losses
+  let w = lost + 1;
+  while (chance(w, lost) &gt; limit) w++;
+  return w;
+}
+function compare(before, after) {                  // two lists of true/false, one entry per question, in the same order
+  if (before.length !== after.length) throw new Error(&#x27;Ask the same questions both times&#x27;);
+  let won = 0, lost = 0;
+  before.forEach((b, i) =&gt; { if (!b &amp;&amp; after[i]) won++; if (b &amp;&amp; !after[i]) lost++; });
+  return { won, lost, net: won - lost, ...verdict(won, lost) };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test recheck.test.js), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test recheck.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">How many wins are enough?</h2><p>Pick an example, or type how many questions were won and lost. Nothing is saved or sent.</p><div class="demo"><div><div id="rfV" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px"><label style="flex:1 1 150px">Questions won<input id="rfW" type="number" min="0" max="500" step="1" value="5"></label><label style="flex:1 1 150px">Questions lost<input id="rfL" type="number" min="0" max="500" step="1" value="0"></label></div>
+<div id="rfB" aria-live="polite" style="border-radius:12px;padding:16px 18px;border:1px solid var(--line)"></div>
+<p style="color:var(--muted);margin-top:14px">Won: the brand is mentioned now and wasn't before. Lost: the other way round. Questions that stayed the same don't count.</p></div>
+<script>
+(function(){
+// Did the fix work, or did the AI just answer differently? For one set of questions, asked before and after a change.
+// won: questions where the brand is mentioned now but wasn't before. lost: the other way round. Questions that stayed the same say nothing.
+function chance(won, lost) {                       // how often luck alone gives a split at least this uneven (exact McNemar test, two-sided)
+  const n = won + lost, k = Math.min(won, lost);
+  if (n === 0) return 1;
+  let term = 1, sum = 1;                           // term = C(n, i)
+  for (let i = 1; i <= k; i++) { term = term * (n - i + 1) / i; sum += term; }
+  return Math.min(1, 2 * sum / 2 ** n);
+}
+function verdict(won, lost, limit = 0.05) {
+  const p = chance(won, lost);
+  if (p > limit) return { p, says: 'Too early to say' };
+  return { p, says: won > lost ? 'The gain looks real' : 'The drop looks real' };
+}
+function winsNeeded(lost, limit = 0.05) {          // the fewest wins that would count as real, given this many losses
+  let w = lost + 1;
+  while (chance(w, lost) > limit) w++;
+  return w;
+}
+function compare(before, after) {                  // two lists of true/false, one entry per question, in the same order
+  if (before.length !== after.length) throw new Error('Ask the same questions both times');
+  let won = 0, lost = 0;
+  before.forEach((b, i) => { if (!b && after[i]) won++; if (b && !after[i]) lost++; });
+  return { won, lost, net: won - lost, ...verdict(won, lost) };
+}
+
+const g=i=>document.getElementById(i),P=[['0 of 12 to 5 of 12',5,0],['0 of 12 to 6 of 12',6,0],['15 won, 9 lost',15,9],['0 won, 6 lost',0,6]];
+function draw(){const w=g('rfW').valueAsNumber,l=g('rfL').valueAsNumber,ok=Number.isInteger(w)&&Number.isInteger(l)&&w>=0&&l>=0&&w<=500&&l<=500;
+g('rfV').innerHTML=P.map((p,i)=>{const on=p[1]===w&&p[2]===l;return '<button type="button" data-i="'+i+'" aria-pressed="'+on+'" style="'+(on?'':'background:var(--bg);color:var(--text);border:1px solid var(--muted)')+'">'+p[0]+'</button>';}).join('');
+if(!ok){g('rfB').style.borderColor='';g('rfB').textContent='Enter whole numbers from 0 to 500.';return;}
+const v=verdict(w,l),c=v.says==='Too early to say'?'#7a4b00':v.says==='The gain looks real'?'#126b42':'#a32014',n=winsNeeded(l),pc=v.p*100;g('rfB').style.borderColor=c;
+g('rfB').innerHTML='<strong style="font-size:1.3rem;color:'+c+'">'+v.says+'</strong><br>Net change: '+(w-l>0?'+':'')+(w-l)+'. '+(w+l===0?'No answers changed.':'If nothing had really changed, luck would give a split this uneven '+(pc>=99.5?'every time':pc<0.1?'less than 0.1% of the time':'about '+(pc<10?pc.toFixed(1):Math.round(pc))+'% of the time')+'.')+'<br>With '+l+' lost, it takes '+n+' won to call a gain real.';}
+g('rfV').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;g('rfW').value=P[i][1];g('rfL').value=P[i][2];draw();g('rfV').children[i].focus();});
+['rfW','rfL'].forEach(i=>g(i).addEventListener('input',draw));draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Paid trial project · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>AI search work</h3><p>I&#x27;ve done SEO, AEO and GEO work for Soul Yatri, DontGetScammed.ai, GiftBooks.ai and Curry.space.</p></div><div class="card"><h3>Careful with good numbers</h3><p>I co-wrote LeafScope, a study where plant disease models averaged 99.41% on our own test images and 17.51% on outside photos.</p></div><div class="card"><h3>Product work</h3><p>At Taiuo Tech I work on client projects with FastAPI, Next.js and React Native, including checks on model responses.</p></div><div class="card"><h3>Separate checks</h3><p>My exam timetable generator has its own validator, so the code that makes a timetable isn&#x27;t the code that judges it.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which fix would you check first?</h2><p>Based in Mumbai, available immediately for a paid trial project or remote contract.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Paid trial project%20at%20Refora">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Refora_Software_and_AI_Search_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with Refora. Colours and type follow <a href="https://refora.ai/" rel="noopener nofollow">Refora’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
