@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matching a client&#x27;s payments to a provider&#x27;s report · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Sent isn&#x27;t received. Here&#x27;s the check I&#x27;d build in week one. The fix, and a working demo for the FDE / AI Solutions Engineer role at WhiteTech. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7fa">
+<meta property="og:title" content="Sent isn&#x27;t received. Here&#x27;s the check I&#x27;d build in week one.">
+<meta property="og:description" content="Sent isn&#x27;t received. Here&#x27;s the check I&#x27;d build in week one. The fix, and a working demo for the FDE / AI Solutions Engineer role at WhiteTech. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f7f7fa;--surface:#ffffff;--text:#1c1c1e;--muted:#4b4b50;--line:#d1d1d6;--primary:#1c1c1e;--onPrimary:#ffffff;--accent:#1c1c1e;--radius:10px;--display:'Spline Sans';--body:'Inter';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/whitetech/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/whitetech/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Matching a client&#x27;s payments to a provider&#x27;s report · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Sent isn&#x27;t received. Here&#x27;s the check I&#x27;d build in week one. The fix, and a working demo for the FDE / AI Solutions Engineer role at WhiteTech. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with WhiteTech. <a href="https://whitetech.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → WhiteTech</span><span>FDE / AI Solutions Engineer · Remote, Central European hours</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“a proprietary payment verification solution that confirms receipt (not just initiation)”<cite>— <a href="https://whitetech.com/" rel="noopener nofollow" target="_blank">WhiteTech home page, read 30 Dec 2026</a></cite></blockquote>
+<h1>Sent isn&#x27;t received. Here&#x27;s the check I&#x27;d build in week one.</h1>
+<p class="lede">You connect clients to many payment providers. Early on, someone has to match the client&#x27;s records to a provider&#x27;s report. This does it, and names each payment that needs a person. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try the match</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · The job post</div><div>&quot;Connect our platform to clients&#x27; existing systems&quot; and &quot;build data processing and integration pipelines&quot;.</div><a href="https://job-boards.eu.greenhouse.io/whitetech/jobs/5058438101" rel="noopener nofollow" target="_blank">https://job-boards.eu.greenhouse.io/whitetech/jobs/5058438101</a></li><li><div class="meta">30 Dec 2026 · Your home page</div><div>500+ payment integrations, with settlements and reconciliation among the automated workflows.</div><a href="https://whitetech.com/" rel="noopener nofollow" target="_blank">https://whitetech.com/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What usually goes wrong between two files</h2><p>The example is made up: seven payments and nine rows from a provider. It finds six problems. The client marked €263.40 as paid, but only €79.90 was received for the payments it knows about.</p><p>I haven&#x27;t seen your platform or a real provider file. The format here is my own, and each new provider would need its own small reader.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">What the check does</th></tr></thead><tbody><tr><td>Payment sent, not received</td><td>Doesn&#x27;t count it as received</td></tr><tr><td>Settled, then returned</td><td>Uses the latest event and reopens it</td></tr><tr><td>Same notification twice</td><td>Counts it once, by event ID</td></tr><tr><td>¥1500 against 150000</td><td>Knows yen has no decimals</td></tr><tr><td>KWD 12.345</td><td>Knows dinars have three</td></tr><tr><td>Money for an unknown payment</td><td>Reports it</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">match.js: whole numbers all the way</h2><p>Amounts are kept in cents, yen or fils as whole numbers, so 1,000 payments of €0.10 add up to exactly €100.00.</p><p>It assumes the provider lists events in order. A real one may not, so I&#x27;d sort by their timestamp.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Matches a client&#x27;s payment records to a provider&#x27;s settlement report. Amounts are whole minor units, so nothing is lost to rounding.
+const DECIMALS = { JPY: 0, KRW: 0, VND: 0, CLP: 0, ISK: 0, KWD: 3, BHD: 3, JOD: 3, OMR: 3, TND: 3 };   // ISO 4217; the currencies left out are treated as having 2
+const places = c =&gt; DECIMALS[c] ?? 2;
+function minor(text, currency) {                              // &#x27;12.50&#x27; EUR -&gt; 1250n; null when it isn&#x27;t a valid amount for that currency
+  const m = /^(\d+)(?:\.(\d+))?$/.exec(String(text).trim()), p = places(currency);
+  return m &amp;&amp; (m[2] || &#x27;&#x27;).length &lt;= p ? BigInt(m[1] + (m[2] || &#x27;&#x27;).padEnd(p, &#x27;0&#x27;)) : null;
+}
+const show = (v, c) =&gt; { const p = places(c), s = String(v &lt; 0n ? -v : v).padStart(p + 1, &#x27;0&#x27;); return (v &lt; 0n ? &#x27;-&#x27; : &#x27;&#x27;) + (p ? s.slice(0, -p) + &#x27;.&#x27; + s.slice(-p) : s) + &#x27; &#x27; + c; };
+const table = text =&gt; String(text).trim().split(/\r?\n/).filter(Boolean).slice(1).map((l, i) =&gt; ({ line: i + 2, cells: l.split(&#x27;,&#x27;).map(x =&gt; x.trim()) }));
+function match(ours, theirs) {                                // ours: reference,amount,currency,status   theirs: event,reference,amount in minor units,currency,status
+  const out = [], total = {}, events = new Set(), last = new Map(), add = (ref, level, text) =&gt; out.push({ ref, level, text });
+  for (const { line, cells: [event, ref, amount, cur, status] } of table(theirs)) {
+    if (events.has(event)) { add(ref, &#x27;info&#x27;, `Event ${event} came twice (row ${line}). Counted once.`); continue; }
+    events.add(event);
+    if (!/^\d+$/.test(amount || &#x27;&#x27;)) { add(ref, &#x27;fix&#x27;, `Provider row ${line} has no valid amount.`); continue; }
+    last.set(ref, { amount: BigInt(amount), cur, status });     // a later event for the same payment replaces the earlier one
+  }
+  const known = new Set();
+  for (const { line, cells: [ref, text, cur, status] } of table(ours)) {
+    if (known.has(ref)) { add(ref, &#x27;fix&#x27;, `Our row ${line} repeats this reference.`); continue; }
+    known.add(ref);
+    const want = minor(text, cur), got = last.get(ref), t = total[cur] ??= { expected: 0n, received: 0n };
+    if (want === null) { add(ref, &#x27;fix&#x27;, `&quot;${text}&quot; isn&#x27;t a valid ${cur} amount.`); continue; }
+    if (status === &#x27;paid&#x27;) t.expected += want;
+    if (!got) { if (status === &#x27;paid&#x27;) add(ref, &#x27;fix&#x27;, &#x27;We marked it paid, but the provider has no record of it.&#x27;); continue; }
+    if (got.cur !== cur) { add(ref, &#x27;fix&#x27;, `Currency differs: ${cur} here, ${got.cur} at the provider.`); continue; }
+    if (got.status === &#x27;settled&#x27;) t.received += got.amount;
+    if (status === &#x27;paid&#x27; &amp;&amp; got.status === &#x27;initiated&#x27;) add(ref, &#x27;fix&#x27;, &#x27;We marked it paid, but the money was only sent, not received.&#x27;);
+    if (status === &#x27;paid&#x27; &amp;&amp; got.status === &#x27;returned&#x27;) add(ref, &#x27;fix&#x27;, &#x27;It was paid, then returned. Reopen it.&#x27;);
+    if (status !== &#x27;paid&#x27; &amp;&amp; got.status === &#x27;settled&#x27;) add(ref, &#x27;fix&#x27;, `The money arrived, but we still show &quot;${status}&quot;.`);
+    if (got.status !== &#x27;returned&#x27; &amp;&amp; got.amount !== want) add(ref, &#x27;fix&#x27;, [10n, 100n, 1000n].some(f =&gt; got.amount * f === want || want * f === got.amount) ? `${show(want, cur)} here, ${show(got.amount, cur)} there. The decimal places look wrong.` : `${show(want, cur)} here, ${show(got.amount, cur)} there.`);
+  }
+  for (const [ref, g] of last) if (!known.has(ref) &amp;&amp; g.status === &#x27;settled&#x27;) add(ref, &#x27;fix&#x27;, `${show(g.amount, g.cur)} arrived for a payment we don&#x27;t have.`);
+  return { out, total: Object.entries(total).map(([cur, t]) =&gt; ({ cur, expected: show(t.expected, cur), received: show(t.received, cur), gap: show(t.received - t.expected, cur) })) };
+}
+module.exports = { minor, show, match };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">12 passing (node --test match.test.js), 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test match.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Two files, one list of problems</h2><p>Edit either side. Change e2 to settled and that problem disappears.</p><div class="demo"><div class="wt"><style>
+.wt .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1em}.wt label{display:block;font-weight:600;margin:0 0 .3em}.wt textarea{width:100%;box-sizing:border-box;font:400 .84em/1.5 ui-monospace,Menlo,monospace;padding:.7em .8em;border:1px solid #636366;border-radius:10px;background:#fff;color:#1c1c1e}
+.wt button{min-height:42px;font:inherit;padding:.4em .9em;margin:.8em .4em .2em 0;border-radius:10px;background:#fff;color:#1c1c1e;border:1px solid #1c1c1e}
+.wt table{width:100%;border-collapse:collapse;margin:1em 0 .6em}.wt th,.wt td{text-align:left;padding:.45em .5em;border-bottom:1px solid #d1d1d6}.wt .sc{overflow-x:auto}
+.wt ul{list-style:none;padding:0;margin:.4em 0}.wt li{background:#fff;border-left:5px solid #b3261e;padding:.5em .8em;margin:.4em 0;overflow-wrap:anywhere}.wt li.info{border-color:#636366}.wt li.ok{border-color:#0f7a4f}
+</style><div class="g"><div><label for="wtA">Client's own records</label><textarea id="wtA" rows="10" spellcheck="false" wrap="off"></textarea></div><div><label for="wtB">Provider's report</label><textarea id="wtB" rows="10" spellcheck="false" wrap="off"></textarea></div></div><button type="button" id="wtR">Put the example back</button><div aria-live="polite"><div class="sc" id="wtT"></div><ul id="wtO"></ul></div></div>
+<script>
+(function(){
+// Matches a client's payment records to a provider's settlement report. Amounts are whole minor units, so nothing is lost to rounding.
+const DECIMALS = { JPY: 0, KRW: 0, VND: 0, CLP: 0, ISK: 0, KWD: 3, BHD: 3, JOD: 3, OMR: 3, TND: 3 };   // ISO 4217; the currencies left out are treated as having 2
+const places = c => DECIMALS[c] ?? 2;
+function minor(text, currency) {                              // '12.50' EUR -> 1250n; null when it isn't a valid amount for that currency
+  const m = /^(\d+)(?:\.(\d+))?$/.exec(String(text).trim()), p = places(currency);
+  return m && (m[2] || '').length <= p ? BigInt(m[1] + (m[2] || '').padEnd(p, '0')) : null;
+}
+const show = (v, c) => { const p = places(c), s = String(v < 0n ? -v : v).padStart(p + 1, '0'); return (v < 0n ? '-' : '') + (p ? s.slice(0, -p) + '.' + s.slice(-p) : s) + ' ' + c; };
+const table = text => String(text).trim().split(/\r?\n/).filter(Boolean).slice(1).map((l, i) => ({ line: i + 2, cells: l.split(',').map(x => x.trim()) }));
+function match(ours, theirs) {                                // ours: reference,amount,currency,status   theirs: event,reference,amount in minor units,currency,status
+  const out = [], total = {}, events = new Set(), last = new Map(), add = (ref, level, text) => out.push({ ref, level, text });
+  for (const { line, cells: [event, ref, amount, cur, status] } of table(theirs)) {
+    if (events.has(event)) { add(ref, 'info', `Event ${event} came twice (row ${line}). Counted once.`); continue; }
+    events.add(event);
+    if (!/^\d+$/.test(amount || '')) { add(ref, 'fix', `Provider row ${line} has no valid amount.`); continue; }
+    last.set(ref, { amount: BigInt(amount), cur, status });     // a later event for the same payment replaces the earlier one
+  }
+  const known = new Set();
+  for (const { line, cells: [ref, text, cur, status] } of table(ours)) {
+    if (known.has(ref)) { add(ref, 'fix', `Our row ${line} repeats this reference.`); continue; }
+    known.add(ref);
+    const want = minor(text, cur), got = last.get(ref), t = total[cur] ??= { expected: 0n, received: 0n };
+    if (want === null) { add(ref, 'fix', `"${text}" isn't a valid ${cur} amount.`); continue; }
+    if (status === 'paid') t.expected += want;
+    if (!got) { if (status === 'paid') add(ref, 'fix', 'We marked it paid, but the provider has no record of it.'); continue; }
+    if (got.cur !== cur) { add(ref, 'fix', `Currency differs: ${cur} here, ${got.cur} at the provider.`); continue; }
+    if (got.status === 'settled') t.received += got.amount;
+    if (status === 'paid' && got.status === 'initiated') add(ref, 'fix', 'We marked it paid, but the money was only sent, not received.');
+    if (status === 'paid' && got.status === 'returned') add(ref, 'fix', 'It was paid, then returned. Reopen it.');
+    if (status !== 'paid' && got.status === 'settled') add(ref, 'fix', `The money arrived, but we still show "${status}".`);
+    if (got.status !== 'returned' && got.amount !== want) add(ref, 'fix', [10n, 100n, 1000n].some(f => got.amount * f === want || want * f === got.amount) ? `${show(want, cur)} here, ${show(got.amount, cur)} there. The decimal places look wrong.` : `${show(want, cur)} here, ${show(got.amount, cur)} there.`);
+  }
+  for (const [ref, g] of last) if (!known.has(ref) && g.status === 'settled') add(ref, 'fix', `${show(g.amount, g.cur)} arrived for a payment we don't have.`);
+  return { out, total: Object.entries(total).map(([cur, t]) => ({ cur, expected: show(t.expected, cur), received: show(t.received, cur), gap: show(t.received - t.expected, cur) })) };
+}
+
+const g=i=>document.getElementById(i),A="reference,amount,currency,status\nP-1001,49.90,EUR,paid\nP-1002,120.00,EUR,paid\nP-1003,75.50,EUR,paid\nP-1004,1500,JPY,paid\nP-1005,12.345,KWD,paid\nP-1006,30.00,EUR,pending\nP-1007,18.00,EUR,paid",B="event,reference,amount_minor,currency,status\ne1,P-1001,4990,EUR,settled\ne2,P-1002,12000,EUR,initiated\ne3,P-1003,7550,EUR,settled\ne4,P-1003,7550,EUR,returned\ne5,P-1004,150000,JPY,settled\ne6,P-1005,12345,KWD,settled\ne7,P-1006,3000,EUR,settled\ne1,P-1001,4990,EUR,settled\ne8,P-1099,2500,EUR,settled";
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+function draw(){const r=match(g("wtA").value,g("wtB").value),t=document.createElement("table"),row=(c,k)=>{const x=document.createElement("tr");c.forEach(v=>x.append(el(k,v)));t.append(x)};
+row(["Currency","Marked paid","Received","Gap"],"th");r.total.forEach(x=>row([x.cur,x.expected,x.received,x.gap],"td"));g("wtT").replaceChildren(...(r.total.length?[t]:[]));
+g("wtO").replaceChildren(...(r.out.length?r.out.map(x=>{const l=el("li",x.ref+": "+x.text);l.className=x.level;return l}):[Object.assign(el("li",r.total.length?"Everything matches.":"Paste two files to start."),{className:"ok"})]))}
+const start=()=>{g("wtA").value=A;g("wtB").value=B;draw()};["wtA","wtB"].forEach(i=>g(i).addEventListener("input",draw));g("wtR").addEventListener("click",start);start();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">FDE / AI Solutions Engineer · Remote, Central European hours</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I build software, and I&#x27;ve run the money side of a start-up.</p><div class="cards"><div class="card"><h3>Integrations</h3><p>FastAPI, Next.js and React Native at Taiuo Tech, on projects for US clients.</p></div><div class="card"><h3>AI agents</h3><p>Human Graph is my local agent project. It works across voice, browser and files, and ties actions to approvals.</p></div><div class="card"><h3>Finance</h3><p>I co-founded Soul Yatri and led its finance and planning. I&#x27;ve completed Bloomberg Market Concepts and CFA Institute Investment Foundations.</p></div><div class="card"><h3>Checked output</h3><p>My exam timetable generator has a separate program that tests every schedule it makes.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t worked at a fintech company, and I haven&#x27;t used Go at work. I have about 2 years in software.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next provider to connect.</h2><p>Mumbai, UTC+5:30. I can start immediately, remotely, and I&#x27;m open to a paid trial.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=FDE / AI Solutions Engineer%20at%20WhiteTech">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_WhiteTech_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with WhiteTech. Colours and type follow <a href="https://whitetech.com/" rel="noopener nofollow">WhiteTech’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
