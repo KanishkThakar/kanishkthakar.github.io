@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A salary answer with its source</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(15px,3vw,32px);max-width:900px;background:#fdfdfc;color:#0a0a0a;font:16px/1.5 Geist,system-ui,sans-serif}small,footer{font-size:13px;color:#565653}header{border-bottom:1px solid #dfdfda;padding-bottom:14px}
+h1{font-size:clamp(23px,4vw,38px);letter-spacing:-.045em;line-height:1.12;margin:22px 0 18px}article{background:#f6f6f4;border-radius:18px;padding:clamp(14px,3vw,30px)}strong{display:block;font-size:clamp(24px,5vw,45px);letter-spacing:-.05em;font-weight:600}p{margin:8px 0}a{color:#1d4535;text-underline-offset:4px}button{border:1px solid #ddd;border-radius:30px;background:white;padding:11px 16px;font:inherit;font-size:14px;cursor:pointer}button[aria-pressed=true]{background:#0a0a0a;color:white;border-color:#0a0a0a}button:focus-visible,a:focus-visible{outline:3px solid #197458;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}aside{margin:20px 0 0;border-left:3px solid #86c886;padding:3px 0 3px 15px}footer{margin-top:16px}mark{background:#daefcf;padding:1px 4px;border-radius:3px}.line{position:relative;border-radius:6px;background:#dddeda;height:9px;margin-top:24px}.range{position:absolute;height:100%;background:#111;border-radius:6px;left:15%;width:22.5%}.scale{display:flex;justify-content:space-between;margin-top:6px;color:#555;font-size:13px}
+</style></head>
+<body><header><small>Unofficial concept by Kanishk Thakar, not affiliated with SendNow</small></header>
+<h1>What does a Junior AI Engineer earn?</h1>
+<nav aria-label="Compare evidence"><button aria-pressed="false" id="broad">Company range</button><button aria-pressed="true" id="exact">Role range</button></nav>
+<article aria-live="polite"><small id="scope">Junior AI Engineer · Remote worldwide</small><strong id="amount">$80k–$125k</strong>USD per year
+<div class="line" aria-hidden="true"><div class="range"></div></div><div class="scale" aria-hidden="true"><span>$50k</span><span>$150k</span><span>$250k</span></div>
+<aside><small id="where">Evidence · Salary, by experience</small><p id="reason">The salary card gives the <mark>junior role</mark> range.</p></aside></article>
+<footer>Snapshot from 30 December 2026 · <a href="https://sendnow.live/careers/junior-ai-engineer" target="_blank" rel="noopener">Check the live listing ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+function pick(role){
+ $('#exact').setAttribute('aria-pressed',String(role));
+ $('#broad').setAttribute('aria-pressed',String(!role));
+ $('#scope').textContent=role?'Junior AI Engineer · Remote worldwide':'All experience levels';
+ $('#amount').textContent=role?'$80k–$125k':'$50k–$250k';
+ $('.range').style.left=role?'15%':'0%';
+ $('.range').style.width=role?'22.5%':'100%';
+ $('#where').textContent=role?'Evidence · Salary, by experience':'Evidence · How we work';
+ $('#reason').innerHTML=role?'The salary card gives the <mark>junior role</mark> range.':'The general pay paragraph covers <mark>every level</mark>. It cannot answer this question on its own.';
+}
+$('#broad').onclick=()=>pick(false);
+$('#exact').onclick=()=>pick(true);
+</script></body></html>
