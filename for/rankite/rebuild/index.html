@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rankite · Remote job preview</title>
+<style>body{font:17px/1.55 Inter,system-ui,sans-serif;color:#141a2e;background:white;max-width:660px;margin:3% auto;padding:0 5%}h1{font:700 clamp(1.7rem,6vw,2.6rem)/1.15 Sora,system-ui,sans-serif}header{background:#0a0e1a;color:white;border-radius:20px;padding:5%;margin:20px 0}header a{color:#dae4ff}small{font-size:14px}</style>
+<small>Unofficial concept by Kanishk Thakar, not affiliated with Rankite</small>
+<header>CAREERS &nbsp; / &nbsp; ENTRY LEVEL<h1>Junior SEO Specialist</h1>Full time · Fully remote<br>$30,000 to $45,000 USD per year<p>Learn to audit pages, prepare briefs and track search performance with a senior strategist.</p><a href="https://rankite.com/careers/junior-seo-specialist">Read the official role →</a></header>
+<h2>Check the search description</h2><p>On 30 December 2026 all six visible job summaries said fully remote. Compare the compensation sentence in each structured description before and after the proposed edit.</p><div id="rk"><style>
+#rk{background:#f4f7ff;color:#141a2e;padding:clamp(12px,4vw,28px);border:1px solid #cdd9ff;border-radius:19px;line-height:1.55;min-width:0}
+#rk select{font:inherit;border:1px solid #5c678a;padding:10px 6px;width:100%;min-width:0;max-width:100%;border-radius:8px;color:#141a2e;background:white;margin:8px 0}
+#rk label{display:block;font-weight:600;cursor:pointer}
+#rk input{accent-color:#2d5bff;width:19px;height:19px;vertical-align:middle}
+#rk output{display:block;border-radius:12px;background:white;margin:12px 0;padding:16px;overflow-wrap:anywhere}
+#rk strong{display:block;font-size:1.06em;color:#1b3fb0}
+#rk small{display:block;color:#465376;font-size:.86em;letter-spacing:.04em;margin-top:14px}
+#rk a{color:#1b3fb0;text-decoration:underline}
+</style>
+<label for="roles">Choose a Rankite opening</label><select id="roles"></select>
+<label><input type="checkbox" id="fixrole"> Match the visible work arrangement</label>
+<output aria-live="polite"><strong id="verdict"></strong><small>ON THE PAGE</small><span id="roleline"></span><small>IN THE JOB DESCRIPTION FOR SEARCH ENGINES</small><span id="jobline"></span></output>
+<a id="rklink" href="https://rankite.com/careers/junior-seo-specialist">Compare with the original listing ↗</a></div>
+<script>(()=>{const jobs=[{"title": "Junior SEO Specialist (Entry Level)", "slug": "junior-seo-specialist", "mode": "TELECOMMUTE", "snippet": "$30,000 to $45,000 USD per year, plus a fully remote or hybrid setup.", "visible": "Fully remote"}, {"title": "Senior SEO Strategist", "slug": "senior-seo-strategist", "mode": "TELECOMMUTE", "snippet": "$60,000 to $90,000 USD per year, plus a fully remote or hybrid setup.", "visible": "Fully remote"}, {"title": "Link Building Specialist", "slug": "link-building-specialist", "mode": "TELECOMMUTE", "snippet": "$40,000 to $60,000 USD per year, plus a fully remote or hybrid setup.", "visible": "Fully remote"}, {"title": "Digital PR & Outreach Manager", "slug": "digital-pr-outreach-manager", "mode": "TELECOMMUTE", "snippet": "$55,000 to $80,000 USD per year, plus a fully remote or hybrid setup.", "visible": "Fully remote"}, {"title": "Technical SEO Specialist", "slug": "technical-seo-specialist", "mode": "TELECOMMUTE", "snippet": "$50,000 to $75,000 USD per year, plus a fully remote or hybrid setup.", "visible": "Fully remote"}, {"title": "SEO Content Strategist", "slug": "seo-content-strategist", "mode": "TELECOMMUTE", "snippet": "$45,000 to $65,000 USD per year, plus a fully remote or hybrid setup.", "visible": "Fully remote"}]
+function align(job) {
+  const suffix = ', plus a fully remote or hybrid setup.'
+  if (job.mode !== 'TELECOMMUTE' ||
+      job.visible !== 'Fully remote' ||
+      !job.snippet.endsWith(suffix)) return job
+  const pay = job.snippet.slice(0, -suffix.length)
+  return {...job, snippet: pay + '. ' + job.visible + '.'}
+}
+const q=id=>document.getElementById(id)
+jobs.forEach((j,i)=>q('roles').add(new Option(j.title,i)))
+function show(){
+ const view=q('fixrole').checked?jobs.map(align):jobs
+ const j=view[q('roles').selectedIndex]
+ const count=view.filter(v=>v.snippet.includes('hybrid')).length
+ q('verdict').textContent=count+' of '+view.length+' descriptions mention hybrid work'
+ q('roleline').textContent=j.title+' · '+j.visible
+ q('jobline').textContent=j.snippet
+ q('rklink').href='https://rankite.com/careers/'+j.slug
+}
+q('rk').onchange=show
+show()
+})()</script><p><small>Demo made with AI coding tools. These are saved examples, not live search results.</small></p></html>
