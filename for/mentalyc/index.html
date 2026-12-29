@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every match shows its reason, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Why this worksheet? The fix, and a working demo for the Talent pool role at Mentalyc. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Why this worksheet?">
+<meta property="og:description" content="Why this worksheet? The fix, and a working demo for the Talent pool role at Mentalyc. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#faf4f8;--text:#2b1524;--muted:#5d4456;--line:#e0cfdb;--primary:#731054;--onPrimary:#ffffff;--accent:#731054;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/mentalyc/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/mentalyc/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Every match shows its reason, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Why this worksheet? The fix, and a working demo for the Talent pool role at Mentalyc. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Mentalyc. <a href="https://www.mentalyc.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Mentalyc</span><span>Talent pool · Global, remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Does it explain why each worksheet was matched? Not directly.”<cite>— <a href="https://www.mentalyc.com/faqs" rel="noopener nofollow" target="_blank">Mentalyc FAQ on Worksheet Matcher, read 29 Dec 2026</a></cite></blockquote>
+<h1>Why this worksheet?</h1>
+<p class="lede">Worksheet Matcher already picks worksheets from the note. This small demo adds the reason: the exact words in the note behind each suggestion. The notes and the worksheet list are made up. It is a demo made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">See the reasons</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · Mentalyc FAQ</div><div>Each match shows what the worksheet is for and its tags, and the therapist opens it to judge the fit.</div><a href="https://www.mentalyc.com/faqs" rel="noopener nofollow" target="_blank">https://www.mentalyc.com/faqs</a></li><li><div class="meta">29 Dec 2026 · Worksheet Matcher page</div><div>Three to four worksheets sit next to the note, matched to the session and the treatment plan.</div><a href="https://www.mentalyc.com/worksheet-matcher" rel="noopener nofollow" target="_blank">https://www.mentalyc.com/worksheet-matcher</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A reason is quicker to check than a worksheet</h2><p>Opening a worksheet tells a therapist whether it&#x27;s good. It doesn&#x27;t tell them why it came up for this client. One quoted line from their own note does, and a wrong match becomes obvious at a glance.</p><p>It also gives the tool a rule to follow: if there are no words to point to, it suggests nothing.</p><div class="tablewrap"><table><thead><tr><th scope="col">What the note says</th><th scope="col">What the demo does</th></tr></thead><tbody><tr><td>&quot;Staying in bed until noon&quot;</td><td>Suggests an activity schedule and highlights those words</td></tr><tr><td>&quot;Denies trouble sleeping&quot;</td><td>Leaves the sleep diary out, though the word is there</td></tr><tr><td>&quot;Not staying in bed now, but waking at 4&quot;</td><td>Ignores the first half and uses the second</td></tr><tr><td>Nothing that fits</td><td>Says so</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">why.js: suggest, with reasons</h2><p>suggest() returns each worksheet with the note section and the exact words that led to it, plus a list of what it left out and why.</p><p>It matches fixed phrases, so it&#x27;s simpler than what you run. In a real version, your model would make the match and have to quote the note, and a check like this would confirm the quote is really there. What counts as a good match is for your psychologists to decide.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Suggest worksheets for a session note, and show the exact words behind every suggestion. No words in the note, no suggestion.
+const LIBRARY = [
+  { id: &#x27;activity&#x27;, name: &#x27;Activity schedule&#x27;, use: &#x27;Plan small activities for the week&#x27;, cues: [&#x27;low energy&#x27;, &#x27;low motivation&#x27;, &#x27;staying in bed&#x27;, &#x27;stopped going&#x27;, &#x27;activities&#x27;] },
+  { id: &#x27;thought&#x27;, name: &#x27;Thought record&#x27;, use: &#x27;Write down a thought and look at it again&#x27;, cues: [&#x27;what if&#x27;, &#x27;worst&#x27;, &#x27;worry&#x27;, &#x27;embarrass&#x27;, &#x27;thought record&#x27;] },
+  { id: &#x27;sleep&#x27;, name: &#x27;Sleep diary&#x27;, use: &#x27;Note bedtimes and wake-ups&#x27;, cues: [&#x27;sleep&#x27;, &#x27;waking&#x27;, &#x27;awake&#x27;, &#x27;tired in the morning&#x27;] },
+  { id: &#x27;values&#x27;, name: &#x27;Values list&#x27;, use: &#x27;Name what matters most right now&#x27;, cues: [&#x27;pointless&#x27;, &#x27;direction&#x27;, &#x27;what matters&#x27;, &#x27;values&#x27;] },
+  { id: &#x27;boundary&#x27;, name: &#x27;Saying no: a script&#x27;, use: &#x27;Prepare one hard conversation&#x27;, cues: [&#x27;say no&#x27;, &#x27;saying no&#x27;, &#x27;overtime&#x27;, &#x27;boundary&#x27;, &#x27;boundaries&#x27;] },
+];
+const NO = /\b(?:no|not|never|denies|denied|without)\b|(?&lt;!\bca|\bcould|\bwo)n&#x27;t\b/i;                  // &quot;can&#x27;t say no&quot; is the problem itself, not a denial
+const clean = s =&gt; s.replace(/[’‘]/g, &quot;&#x27;&quot;).toLowerCase(), safe = s =&gt; s.replace(/[.*+?^${}()|[\]\\]/g, &#x27;\\$&amp;&#x27;);
+function lines(note) {                                        // &quot;S: ...&quot; becomes { part: &#x27;S&#x27;, text: &#x27;...&#x27; }; other lines join the part above
+  const out = []; for (const raw of note.split(&#x27;\n&#x27;)) { const l = raw.trim(); if (!l) continue; const m = l.match(/^([SOAP])\s*:\s*(.*)$/); if (m) out.push({ part: m[1], text: m[2] }); else out.push({ part: out.at(-1)?.part || &#x27;Note&#x27;, text: l }); } return out;
+}
+function find(cue, text) {                                    // where the cue is said and not ruled out in the same clause (&quot;denies trouble sleeping&quot; doesn&#x27;t count)
+  const t = clean(text), re = new RegExp(&#x27;(?&lt;![a-z])&#x27; + safe(cue), &#x27;g&#x27;); let m;
+  while ((m = re.exec(t))) { const from = Math.max(...[...t.slice(0, m.index).matchAll(/[.;,]|\bbut\b/g)].map(x =&gt; x.index + x[0].length), 0); if (!NO.test(t.slice(from, m.index))) return { start: m.index, end: m.index + cue.length }; }
+  return null;
+}
+function suggest(note, used = [], library = LIBRARY) {
+  const L = lines(note), show = [], left = [];
+  for (const w of library) {
+    const because = []; for (const l of L) for (const c of w.cues) { const at = find(c, l.text); if (at &amp;&amp; !because.some(b =&gt; b.text === l.text &amp;&amp; at.start &lt; b.end &amp;&amp; b.start &lt; at.end)) because.push({ part: l.part, text: l.text, ...at }); }
+    if (!because.length) left.push({ ...w, why: &#x27;Nothing in this note points to it&#x27; }); else if (used.includes(w.id)) left.push({ ...w, why: &#x27;Already used with this client&#x27; }); else show.push({ ...w, because });
+  }
+  return { show: show.sort((a, b) =&gt; b.because.length - a.because.length).slice(0, 4), left };
+}
+module.exports = { LIBRARY, lines, find, suggest };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 passing (node --test why.test.js), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test why.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Three made-up notes, five worksheets</h2><p>Pick a note, then change its words and watch the reasons change. Mark a worksheet as used to take it out.</p><div class="demo"><div class="mw"><style>
+.mw textarea{width:100%;box-sizing:border-box;min-height:190px;font:inherit;line-height:1.5;padding:.7em;border:1px solid #8a7183;border-radius:10px;background:#fff;color:#2b1524}
+.mw button{min-height:42px;font:inherit;padding:.4em .9em;margin:0 .4em .6em 0;border-radius:999px}.mw button[aria-pressed=false]{background:#fff;color:#731054;border:1px solid #731054}
+.mw .c{background:#fff;border:1px solid #e0cfdb;border-left:5px solid #731054;border-radius:10px;padding:.8em 1em;margin:0 0 12px;overflow-wrap:anywhere}.mw .c h4{margin:0 0 .2em}.mw .c p{margin:.2em 0}.mw .c ul{margin:.5em 0;padding-left:1.1em}
+.mw mark{background:#ffe2ec;color:#2b1524;padding:0 .15em;border-radius:3px;font-weight:600}.mw .n{background:#effaf7;border-radius:10px;padding:.8em 1em}.mw .l{color:#5d4456;padding-left:1.1em}
+</style><p id="mwB">Try a made-up note, or edit the words yourself.</p><div id="mwP"></div>
+<label for="mwT">Session note</label><textarea id="mwT" spellcheck="false"></textarea><p><button type="button" id="mwU" aria-pressed="false">Forget used worksheets</button></p>
+<div id="mwR" aria-live="polite"></div><h3>Left out, and why</h3><ul class="l" id="mwL"></ul></div>
+<script>
+(function(){
+// Suggest worksheets for a session note, and show the exact words behind every suggestion. No words in the note, no suggestion.
+const LIBRARY = [
+  { id: 'activity', name: 'Activity schedule', use: 'Plan small activities for the week', cues: ['low energy', 'low motivation', 'staying in bed', 'stopped going', 'activities'] },
+  { id: 'thought', name: 'Thought record', use: 'Write down a thought and look at it again', cues: ['what if', 'worst', 'worry', 'embarrass', 'thought record'] },
+  { id: 'sleep', name: 'Sleep diary', use: 'Note bedtimes and wake-ups', cues: ['sleep', 'waking', 'awake', 'tired in the morning'] },
+  { id: 'values', name: 'Values list', use: 'Name what matters most right now', cues: ['pointless', 'direction', 'what matters', 'values'] },
+  { id: 'boundary', name: 'Saying no: a script', use: 'Prepare one hard conversation', cues: ['say no', 'saying no', 'overtime', 'boundary', 'boundaries'] },
+];
+const NO = /\b(?:no|not|never|denies|denied|without)\b|(?<!\bca|\bcould|\bwo)n't\b/i;                  // "can't say no" is the problem itself, not a denial
+const clean = s => s.replace(/[’‘]/g, "'").toLowerCase(), safe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function lines(note) {                                        // "S: ..." becomes { part: 'S', text: '...' }; other lines join the part above
+  const out = []; for (const raw of note.split('\n')) { const l = raw.trim(); if (!l) continue; const m = l.match(/^([SOAP])\s*:\s*(.*)$/); if (m) out.push({ part: m[1], text: m[2] }); else out.push({ part: out.at(-1)?.part || 'Note', text: l }); } return out;
+}
+function find(cue, text) {                                    // where the cue is said and not ruled out in the same clause ("denies trouble sleeping" doesn't count)
+  const t = clean(text), re = new RegExp('(?<![a-z])' + safe(cue), 'g'); let m;
+  while ((m = re.exec(t))) { const from = Math.max(...[...t.slice(0, m.index).matchAll(/[.;,]|\bbut\b/g)].map(x => x.index + x[0].length), 0); if (!NO.test(t.slice(from, m.index))) return { start: m.index, end: m.index + cue.length }; }
+  return null;
+}
+function suggest(note, used = [], library = LIBRARY) {
+  const L = lines(note), show = [], left = [];
+  for (const w of library) {
+    const because = []; for (const l of L) for (const c of w.cues) { const at = find(c, l.text); if (at && !because.some(b => b.text === l.text && at.start < b.end && b.start < at.end)) because.push({ part: l.part, text: l.text, ...at }); }
+    if (!because.length) left.push({ ...w, why: 'Nothing in this note points to it' }); else if (used.includes(w.id)) left.push({ ...w, why: 'Already used with this client' }); else show.push({ ...w, because });
+  }
+  return { show: show.sort((a, b) => b.because.length - a.because.length).slice(0, 4), left };
+}
+
+const g=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NOTES=[["A quiet week","S: Low energy on weekdays; staying in bed until noon. Denies trouble sleeping.\nO: Quiet, brighter when talking about music.\nA: Mild gains.\nP: Plan 3 activities before next session."],["A hard manager","S: Worry before team meetings: what if they see I'm behind? Can't say no to overtime.\nO: Talks fast, laughs it off.\nA: Worry is tied to work.\nP: Practise one short reply to the manager."],["Early mornings","S: Not staying in bed now, but waking at 4 and tired in the morning.\nO: Yawning, still engaged.\nA: Mornings are the hard part.\nP: Track sleep until next session."]];
+let used=[],on=0;
+function draw(){const r=suggest(g("mwT").value,used);
+g("mwP").innerHTML=NOTES.map((n,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===on)+'">'+esc(n[0])+"</button>").join("");
+g("mwP").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{on=+b.dataset.n;used=[];g("mwT").value=NOTES[on][1];draw();g("mwP").querySelector('[data-n="'+on+'"]').focus()}));
+g("mwR").innerHTML=r.show.map(w=>'<div class="c"><h4>'+esc(w.name)+"</h4><p>"+esc(w.use)+'</p><p>Because the note says:</p><ul>'+w.because.map(b=>"<li><strong>"+esc(b.part)+"</strong> "+esc(b.text.slice(0,b.start))+"<mark>"+esc(b.text.slice(b.start,b.end))+"</mark>"+esc(b.text.slice(b.end))+"</li>").join("")+'</ul><button type="button" aria-pressed="false" data-u="'+w.id+'">Already used this one</button></div>').join("")||'<p class="n"><strong>No suggestion.</strong> Nothing new in this note points to a worksheet, so it says so.</p>';
+g("mwR").querySelectorAll("[data-u]").forEach(b=>b.addEventListener("click",()=>{used.push(b.dataset.u);draw();g("mwU").focus()}));
+g("mwL").innerHTML=r.left.map(w=>"<li>"+esc(w.name)+": "+esc(w.why.toLowerCase())+"</li>").join("");g("mwU").hidden=!used.length}
+g("mwT").addEventListener("input",()=>{on=-1;draw()});g("mwU").addEventListener("click",()=>{used=[];draw();g("mwT").focus()});g("mwT").value=NOTES[0][1];draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Talent pool · Global, remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I co-founded a mental-health start-up, and I build software.</p><div class="cards"><div class="card"><h3>Mental health, from a founder&#x27;s side</h3><p>Co-founder and CFO of Soul Yatri. I built its WhatsApp community of psychologists in 4 days, through outreach and conversations.</p></div><div class="card"><h3>Building</h3><p>FastAPI, Next.js and React Native, with Claude Code every day. For Soul Yatri I built voice prototypes that run on the device, in English, Hindi and Gujarati.</p></div><div class="card"><h3>Video and search</h3><p>Two years of video editing and motion graphics, mostly short-form, and SEO and AI-search work for Soul Yatri.</p></div><div class="card"><h3>Operations</h3><p>Head of Operations at Go Shoonya from September 2022 to July 2025.</p></div><div class="card"><h3>What would be new</h3><p>I&#x27;m not a clinician. I&#x27;d learn your privacy rules first, and I&#x27;d need your psychologists to tell me when I&#x27;m wrong.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Point me at the job nobody has time for.</h2><p>Mumbai, UTC+5:30. I can start immediately, on a contract.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Talent pool%20at%20Mentalyc">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Mentalyc_Talent_Pool.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with Mentalyc. Colours and type follow <a href="https://www.mentalyc.com/" rel="noopener nofollow">Mentalyc’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
