@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Careers URL inspector</title><style>body{font:17px/1.55 system-ui;color:#061a4a;background:#f4f8ff;margin:5% auto;padding:0 5%;max-width:680px}a{color:#123c87}small{display:block}h1{line-height:1.1}article{background:white;border-radius:18px;padding:5%}</style><small>Unofficial concept by Kanishk Thakar, not affiliated with SEO Specialist</small><h1>Remote careers</h1><article><strong>SEO Executive</strong><p>Improve landing pages, plan content and work with developers on technical SEO.</p><a href="https://www.seospecialist.ae/careers/">Read the original opening</a></article><h2>Behind the listing</h2><p>Switch between the recorded URL and the proposed direct link. The result uses HTTP checks from 30 December 2026.</p><div id="inspect"><label for="signal">Select a URL reference</label><br><select id="signal" style="font:inherit;padding:8px;max-width:100%"><option>Canonical</option><option>Open Graph</option><option>Page sitemap</option></select>
+<p><label><input id="direct" type="checkbox"> Use the final host</label></p>
+<output id="trace" aria-live="polite" style="display:block;overflow-wrap:anywhere;padding:16px;background:#061a4a;color:white;border-radius:12px"></output></div>
+<script>(()=>{function careersURL(path) {
+  return new URL(path, 'https://www.seospecialist.ae').href
+}
+const target = careersURL('/careers/')
+const q=id=>document.getElementById(id)
+function render(){
+ const fixed=q('direct').checked
+ q('trace').textContent=q('signal').value+' · '+(fixed?'Direct · ':target.replace('www.','')+' → 308 → ')+ '200 · '+target
+}
+q('inspect').onchange=render
+render()
+})()</script><p>Demo made with AI coding tools.</p></html>
