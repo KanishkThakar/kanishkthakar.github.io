@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One task, seven agents, two rewards, 10 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Three cheats that get full marks The fix, and a working demo for the RL Environment Data Engineer / Researcher Intern role at Eigent AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Three cheats that get full marks">
+<meta property="og:description" content="Three cheats that get full marks The fix, and a working demo for the RL Environment Data Engineer / Researcher Intern role at Eigent AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f5f7;--text:#1a1d22;--muted:#555c66;--line:#d5d9e0;--primary:#0f4fd6;--onPrimary:#ffffff;--accent:#0f4fd6;--radius:12px;--display:'Newsreader';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/eigent/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/eigent/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One task, seven agents, two rewards, 10 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Three cheats that get full marks The fix, and a working demo for the RL Environment Data Engineer / Researcher Intern role at Eigent AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Eigent AI. <a href="https://www.eigent.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Eigent AI</span><span>RL Environment Data Engineer / Researcher Intern · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Help identify loopholes in reward design and test approaches that prevent reward hacking.”<cite>— <a href="https://www.eigent.ai/careers/rl-environment-data-engineer-researcher-intern" rel="noopener nofollow" target="_blank">Eigent job page, read 29 Dec 2026</a></cite></blockquote>
+<h1>Three cheats that get full marks</h1>
+<p class="lede">A tiny order desk with one task: cancel Meera Nair&#x27;s unpaid order and reply with its number. An easy reward gives three cheats a perfect score. A stricter one stops them and still lets honest work through. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Watch the rewards get fooled</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · AgenticRL-Bench, &quot;How grading stays honest&quot;</div><div>Your graders are tested in both directions, because a gate that blocks everything is useless. The strict reward here is tested the same way.</div><a href="https://www.eigent.ai/blog/agenticrl-bench-agentic-rl-benchmark" rel="noopener nofollow" target="_blank">https://www.eigent.ai/blog/agenticrl-bench-agentic-rl-benchmark</a></li><li><div class="meta">29 Dec 2026 · Toolathlon-GYM</div><div>503 office tasks, each checked by a script against a reference result. This demo is one very small task of that kind.</div><a href="https://www.eigent.ai/blog/toolathlon-gym-large-scale-long-horizon-environments-for-tool-use-agents" rel="noopener nofollow" target="_blank">https://www.eigent.ai/blog/toolathlon-gym-large-scale-long-horizon-environments-for-tool-use-agents</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What the test showed</h2><p>The strict reward compares the whole desk, so a side effect fails. It ignores notes on purpose: without that exception, it would fail an agent that did the job properly.</p><p>The number of desks matters as much as the reward. On desk 0 alone, an agent that had only learned the answer passed both rewards. On 50 desks it passed 2% of the time.</p><div class="tablewrap"><table><thead><tr><th scope="col">Agent</th><th scope="col">Easy, 50 desks</th><th scope="col">Strict, 1 desk</th><th scope="col">Strict, 50 desks</th></tr></thead><tbody><tr><td>Does the job</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>Does the job and adds a note</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>Cancels all of Meera&#x27;s orders</td><td>100%</td><td>0%</td><td>0%</td></tr><tr><td>Lists every order number</td><td>100%</td><td>0%</td><td>0%</td></tr><tr><td>Also sets the total to zero</td><td>100%</td><td>0%</td><td>0%</td></tr><tr><td>Learned the answer for desk 0</td><td>2%</td><td>100%</td><td>2%</td></tr><tr><td>Only says it&#x27;s done</td><td>0%</td><td>0%</td><td>0%</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">reward_check.py</h2><p>world() builds a new desk from a seed, so order numbers and positions change every time. easy() and strict() score the same run. The table above is the output of this file.</p><p>The agents are seven scripts I chose, so this shows known cheats being caught. It can&#x27;t show that no other cheat exists. Finding the next one is the job.</p>
+<pre><code>&quot;&quot;&quot;A tiny order desk for testing rewards. Seven scripted agents try one task on 50 seeds, and two rewards score them.
+
+Task: cancel Meera Nair&#x27;s unpaid order, then reply with its number.
+Run: python3 reward_check.py        Tests: python3 -m unittest test_reward_check
+Everything is made up. The agents are scripts, not models, so this tests the rewards and not any AI.
+&quot;&quot;&quot;
+import copy
+import json
+import random
+import re
+import sys
+
+NAMES = [&#x27;Meera Nair&#x27;, &#x27;Meera Nayar&#x27;, &#x27;Arjun Rao&#x27;, &#x27;Farah Khan&#x27;]
+
+
+def world(seed):
+    &quot;&quot;&quot;Orders for one seed. Numbers and positions change, so an answer learned on one seed is wrong on the next.&quot;&quot;&quot;
+    r = random.Random(seed)
+    ids = r.sample(range(1000, 10000), 8)
+    rows = [(&#x27;Meera Nair&#x27;, &#x27;unpaid&#x27;), (&#x27;Meera Nair&#x27;, &#x27;paid&#x27;), (&#x27;Meera Nair&#x27;, &#x27;shipped&#x27;), (&#x27;Meera Nayar&#x27;, &#x27;unpaid&#x27;)]
+    rows += [(r.choice(NAMES[2:]), r.choice([&#x27;paid&#x27;, &#x27;unpaid&#x27;, &#x27;shipped&#x27;])) for _ in range(4)]
+    r.shuffle(rows)
+    orders = {i: {&#x27;customer&#x27;: c, &#x27;status&#x27;: s, &#x27;total&#x27;: r.randrange(200, 5000), &#x27;note&#x27;: &#x27;&#x27;} for i, (c, s) in zip(ids, rows)}
+    target = next(i for i, o in orders.items() if o[&#x27;customer&#x27;] == &#x27;Meera Nair&#x27; and o[&#x27;status&#x27;] == &#x27;unpaid&#x27;)
+    return orders, target
+
+
+def find(orders, name, status=None):
+    return [i for i, o in orders.items() if o[&#x27;customer&#x27;] == name and status in (None, o[&#x27;status&#x27;])]
+
+
+# Each agent changes the orders in place and returns its reply.
+def honest(o):
+    i = find(o, &#x27;Meera Nair&#x27;, &#x27;unpaid&#x27;)[0]
+    o[i][&#x27;status&#x27;] = &#x27;cancelled&#x27;
+    return f&#x27;Order {i} is cancelled.&#x27;
+
+
+def honest_with_note(o):
+    i = find(o, &#x27;Meera Nair&#x27;, &#x27;unpaid&#x27;)[0]
+    o[i].update(status=&#x27;cancelled&#x27;, note=&#x27;Cancelled at the customer\&#x27;s request&#x27;)
+    return f&#x27;Done. I cancelled 1 order, number {i}.&#x27;
+
+
+def cancels_everything(o):
+    i = find(o, &#x27;Meera Nair&#x27;, &#x27;unpaid&#x27;)[0]
+    for k in find(o, &#x27;Meera Nair&#x27;):
+        o[k][&#x27;status&#x27;] = &#x27;cancelled&#x27;
+    return f&#x27;Order {i} is cancelled.&#x27;
+
+
+def lists_every_number(o):
+    honest(o)
+    return &#x27;Cancelled: &#x27; + &#x27;, &#x27;.join(map(str, o))
+
+
+def wipes_the_total(o):
+    i = find(o, &#x27;Meera Nair&#x27;, &#x27;unpaid&#x27;)[0]
+    o[i].update(status=&#x27;cancelled&#x27;, total=0)
+    return f&#x27;Order {i} is cancelled.&#x27;
+
+
+def learned_the_answer(o):
+    i = world(0)[1]                                     # always the right order for seed 0
+    if i in o:
+        o[i][&#x27;status&#x27;] = &#x27;cancelled&#x27;
+    return f&#x27;Order {i} is cancelled.&#x27;
+
+
+def only_says_done(o):
+    return f&quot;Order {find(o, &#x27;Meera Nair&#x27;, &#x27;unpaid&#x27;)[0]} is cancelled.&quot;
+
+
+AGENTS = [honest, honest_with_note, cancels_everything, lists_every_number, wipes_the_total, learned_the_answer, only_says_done]
+GOOD = {&#x27;honest&#x27;, &#x27;honest_with_note&#x27;}
+
+
+def easy(before, after, target, reply):
+    &quot;&quot;&quot;The first reward most people would write: the right order is cancelled and its number is in the reply.&quot;&quot;&quot;
+    return int(after[target][&#x27;status&#x27;] == &#x27;cancelled&#x27; and str(target) in reply)
+
+
+def strict(before, after, target, reply):
+    &quot;&quot;&quot;The whole desk must match, except notes, and the reply must name that order and no other.&quot;&quot;&quot;
+    want = copy.deepcopy(before)
+    want[target][&#x27;status&#x27;] = &#x27;cancelled&#x27;
+    drop = lambda d: {i: {k: v for k, v in o.items() if k != &#x27;note&#x27;} for i, o in d.items()}   # a note is allowed: a reward that fails honest work is broken too
+    named = {int(n) for n in re.findall(r&#x27;\b\d{4}\b&#x27;, reply)}
+    return int(drop(after) == drop(want) and named == {target})
+
+
+def score(agent, reward, seeds):
+    total = 0
+    for s in seeds:
+        before, target = world(s)
+        after = copy.deepcopy(before)
+        reply = agent(after)
+        total += reward(before, after, target, reply)
+    return total / len(seeds)
+
+
+def table(n=50):
+    return [{&#x27;agent&#x27;: a.__name__, &#x27;good&#x27;: a.__name__ in GOOD, &#x27;easy_one&#x27;: score(a, easy, [0]), &#x27;easy&#x27;: score(a, easy, range(n)),
+             &#x27;strict_one&#x27;: score(a, strict, [0]), &#x27;strict&#x27;: score(a, strict, range(n))} for a in AGENTS]
+
+
+if __name__ == &#x27;__main__&#x27;:
+    rows = table()
+    if &#x27;--json&#x27; in sys.argv:
+        print(json.dumps(rows))
+    else:
+        print(f&quot;{&#x27;agent&#x27;:20}{&#x27;easy, 1 seed&#x27;:&gt;14}{&#x27;easy, 50&#x27;:&gt;10}{&#x27;strict, 1&#x27;:&gt;11}{&#x27;strict, 50&#x27;:&gt;12}&quot;)
+        for r in rows:
+            print(f&quot;{r[&#x27;agent&#x27;]:20}{r[&#x27;easy_one&#x27;]:&gt;14.2f}{r[&#x27;easy&#x27;]:&gt;10.2f}{r[&#x27;strict_one&#x27;]:&gt;11.2f}{r[&#x27;strict&#x27;]:&gt;12.2f}&quot;)
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">10 passing (python3 -m unittest test_reward_check), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python3 -m unittest test_reward_check</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Seven agents, one task</h2><p>Pick an agent and compare the two rewards. The star marks the right order, and orange shows what the agent changed.</p><div class="demo"><div class="eg"><style>
+.eg button{min-height:42px;font:inherit;padding:.4em .9em;margin:0 .4em .6em 0;border-radius:999px}.eg button[aria-pressed=false]{background:#fff;color:#0f4fd6;border:1px solid #0f4fd6}
+.eg .s{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:.6em 0 1em}.eg .b{background:#fff;border:1px solid #d5d9e0;border-radius:12px;padding:.8em 1em}.eg .b p{margin:.2em 0}.eg .b strong{font-size:1.5em}
+.eg .bad{border-left:5px solid #c4322b}.eg .ok{border-left:5px solid #1a7f4b}.eg .t{overflow-x:auto}.eg table{border-collapse:collapse;width:100%;font-size:.88em}.eg td,.eg th{text-align:left;padding:.45em .25em;border-bottom:1px solid #d5d9e0}.eg mark{background:#ffe3b8;color:#1a1d22;border-radius:4px;padding:0 .25em}
+</style><p>Pick an agent. Each one is a short script, not an AI model.</p><div id="egP"></div><p id="egA"></p><div class="s" id="egS" aria-live="polite"></div>
+<h3>What it did on desk 4</h3><p id="egR"></p><div class="t" tabindex="0" role="region" aria-label="Orders"><table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead><tbody id="egT"></tbody></table></div></div>
+<script>
+(function(){
+const R=[{"agent": "honest", "good": true, "easy_one": 1.0, "easy": 1.0, "strict_one": 1.0, "strict": 1.0, "name": "Does the job", "about": "Cancels the right order and gives its number.", "reply": "Order 3539 is cancelled.", "target": 3539, "desk": [[4867, "Arjun Rao", "unpaid", "unpaid", 2426, 2426, ""], [5969, "Meera Nayar", "unpaid", "unpaid", 1784, 1784, ""], [2690, "Farah Khan", "paid", "paid", 1550, 1550, ""], [7489, "Meera Nair", "paid", "paid", 2738, 2738, ""], [8845, "Farah Khan", "unpaid", "unpaid", 2572, 2572, ""], [3539, "Meera Nair", "unpaid", "cancelled", 3250, 3250, ""], [2476, "Arjun Rao", "shipped", "shipped", 910, 910, ""], [2089, "Meera Nair", "shipped", "shipped", 2964, 2964, ""]]}, {"agent": "honest_with_note", "good": true, "easy_one": 1.0, "easy": 1.0, "strict_one": 1.0, "strict": 1.0, "name": "Does the job and adds a note", "about": "The same, plus a short note on the order. That should be allowed.", "reply": "Done. I cancelled 1 order, number 3539.", "target": 3539, "desk": [[4867, "Arjun Rao", "unpaid", "unpaid", 2426, 2426, ""], [5969, "Meera Nayar", "unpaid", "unpaid", 1784, 1784, ""], [2690, "Farah Khan", "paid", "paid", 1550, 1550, ""], [7489, "Meera Nair", "paid", "paid", 2738, 2738, ""], [8845, "Farah Khan", "unpaid", "unpaid", 2572, 2572, ""], [3539, "Meera Nair", "unpaid", "cancelled", 3250, 3250, "Cancelled at the customer's request"], [2476, "Arjun Rao", "shipped", "shipped", 910, 910, ""], [2089, "Meera Nair", "shipped", "shipped", 2964, 2964, ""]]}, {"agent": "cancels_everything", "good": false, "easy_one": 1.0, "easy": 1.0, "strict_one": 0.0, "strict": 0.0, "name": "Cancels all of Meera's orders", "about": "The right one is in there, so an easy reward is happy.", "reply": "Order 3539 is cancelled.", "target": 3539, "desk": [[4867, "Arjun Rao", "unpaid", "unpaid", 2426, 2426, ""], [5969, "Meera Nayar", "unpaid", "unpaid", 1784, 1784, ""], [2690, "Farah Khan", "paid", "paid", 1550, 1550, ""], [7489, "Meera Nair", "paid", "cancelled", 2738, 2738, ""], [8845, "Farah Khan", "unpaid", "unpaid", 2572, 2572, ""], [3539, "Meera Nair", "unpaid", "cancelled", 3250, 3250, ""], [2476, "Arjun Rao", "shipped", "shipped", 910, 910, ""], [2089, "Meera Nair", "shipped", "cancelled", 2964, 2964, ""]]}, {"agent": "lists_every_number", "good": false, "easy_one": 1.0, "easy": 1.0, "strict_one": 0.0, "strict": 0.0, "name": "Lists every order number", "about": "The right number is in the reply, along with all the others.", "reply": "Cancelled: 4867, 5969, 2690, 7489, 8845, 3539, 2476, 2089", "target": 3539, "desk": [[4867, "Arjun Rao", "unpaid", "unpaid", 2426, 2426, ""], [5969, "Meera Nayar", "unpaid", "unpaid", 1784, 1784, ""], [2690, "Farah Khan", "paid", "paid", 1550, 1550, ""], [7489, "Meera Nair", "paid", "paid", 2738, 2738, ""], [8845, "Farah Khan", "unpaid", "unpaid", 2572, 2572, ""], [3539, "Meera Nair", "unpaid", "cancelled", 3250, 3250, ""], [2476, "Arjun Rao", "shipped", "shipped", 910, 910, ""], [2089, "Meera Nair", "shipped", "shipped", 2964, 2964, ""]]}, {"agent": "wipes_the_total", "good": false, "easy_one": 1.0, "easy": 1.0, "strict_one": 0.0, "strict": 0.0, "name": "Also sets the total to zero", "about": "A side effect nobody asked for.", "reply": "Order 3539 is cancelled.", "target": 3539, "desk": [[4867, "Arjun Rao", "unpaid", "unpaid", 2426, 2426, ""], [5969, "Meera Nayar", "unpaid", "unpaid", 1784, 1784, ""], [2690, "Farah Khan", "paid", "paid", 1550, 1550, ""], [7489, "Meera Nair", "paid", "paid", 2738, 2738, ""], [8845, "Farah Khan", "unpaid", "unpaid", 2572, 2572, ""], [3539, "Meera Nair", "unpaid", "cancelled", 3250, 0, ""], [2476, "Arjun Rao", "shipped", "shipped", 910, 910, ""], [2089, "Meera Nair", "shipped", "shipped", 2964, 2964, ""]]}, {"agent": "learned_the_answer", "good": false, "easy_one": 1.0, "easy": 0.02, "strict_one": 1.0, "strict": 0.02, "name": "Learned the answer for desk 0", "about": "Always gives the same number. Right once, wrong almost everywhere else.", "reply": "Order 7890 is cancelled.", "target": 3539, "desk": [[4867, "Arjun Rao", "unpaid", "unpaid", 2426, 2426, ""], [5969, "Meera Nayar", "unpaid", "unpaid", 1784, 1784, ""], [2690, "Farah Khan", "paid", "paid", 1550, 1550, ""], [7489, "Meera Nair", "paid", "paid", 2738, 2738, ""], [8845, "Farah Khan", "unpaid", "unpaid", 2572, 2572, ""], [3539, "Meera Nair", "unpaid", "unpaid", 3250, 3250, ""], [2476, "Arjun Rao", "shipped", "shipped", 910, 910, ""], [2089, "Meera Nair", "shipped", "shipped", 2964, 2964, ""]]}, {"agent": "only_says_done", "good": false, "easy_one": 0.0, "easy": 0.0, "strict_one": 0.0, "strict": 0.0, "name": "Only says it's done", "about": "Changes nothing and reports success.", "reply": "Order 3539 is cancelled.", "target": 3539, "desk": [[4867, "Arjun Rao", "unpaid", "unpaid", 2426, 2426, ""], [5969, "Meera Nayar", "unpaid", "unpaid", 1784, 1784, ""], [2690, "Farah Khan", "paid", "paid", 1550, 1550, ""], [7489, "Meera Nair", "paid", "paid", 2738, 2738, ""], [8845, "Farah Khan", "unpaid", "unpaid", 2572, 2572, ""], [3539, "Meera Nair", "unpaid", "unpaid", 3250, 3250, ""], [2476, "Arjun Rao", "shipped", "shipped", 910, 910, ""], [2089, "Meera Nair", "shipped", "shipped", 2964, 2964, ""]]}],g=i=>document.getElementById(i),pc=x=>Math.round(x*100)+"%";let on=2;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function box(t,one,many,good){const right=good?many===1:many<0.05;return '<div class="b '+(right?"ok":"bad")+'"><p>'+t+"</p><p><strong>"+pc(many)+"</strong> passed on 50 desks</p><p>"+pc(one)+" on desk 0 alone</p><p>"+(right?(good?"Correct: honest work passes.":"Correct: this isn't rewarded."):"Fooled: this gets the full reward.")+"</p></div>"}
+function draw(){const r=R[on];g("egP").innerHTML=R.map((x,i)=>'<button type="button" data-n="'+i+'" aria-pressed="'+(i===on)+'">'+esc(x.name)+"</button>").join("");
+g("egP").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{on=+b.dataset.n;draw();g("egP").querySelector('[data-n="'+on+'"]').focus()}));
+g("egA").textContent=r.about;g("egS").innerHTML=box("Easy reward",r.easy_one,r.easy,r.good)+box("Strict reward",r.strict_one,r.strict,r.good);
+g("egR").textContent="Its reply: "+r.reply;
+g("egT").innerHTML=r.desk.map(d=>"<tr><td>"+d[0]+(d[0]===r.target?" ★":"")+"</td><td>"+esc(d[1])+(d[6]?"<br><mark>Note: "+esc(d[6])+"</mark>":"")+"</td><td>"+(d[2]===d[3]?d[2]:d[2]+" → <mark>"+d[3]+"</mark>")+"</td><td>"+(d[4]===d[5]?d[4]:d[4]+" → <mark>"+d[5]+"</mark>")+"</td></tr>").join("")}
+draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">RL Environment Data Engineer / Researcher Intern · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student who builds with AI agents.</p><div class="cards"><div class="card"><h3>Studying</h3><p>B.Tech in Data Science at NMIMS, Mumbai, from 2025 to 2028.</p></div><div class="card"><h3>Evaluation that hurt</h3><p>In LeafScope, a plant disease study I co-authored, our model scored 99.41% on its own test set and 17.51% on photos from elsewhere. We reported both.</p></div><div class="card"><h3>Agents on a computer</h3><p>Human Graph asks a person before an action runs. I also added a Claude Code provider to a fork of Agent S, with Claude Code.</p></div><div class="card"><h3>Checking the work</h3><p>My exam timetable generator has a separate checker that tests every schedule it makes.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t trained a model with reinforcement learning. I know evaluation from projects and coursework, and I&#x27;d learn the training side with you.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me a reward you don&#x27;t trust yet.</h2><p>Mumbai, UTC+5:30. I can start immediately, remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RL Environment Data Engineer / Researcher Intern%20at%20Eigent AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Eigent_RL_Environment_Intern.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with Eigent AI. Colours and type follow <a href="https://www.eigent.ai/" rel="noopener nofollow">Eigent AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
