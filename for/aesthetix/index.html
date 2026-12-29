@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counters that keep the real number in the HTML, 7 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your best numbers are sent as zeros. The fix, and a working demo for the Full Stack React.js / Node.js Developer role at Aesthetix Media. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your best numbers are sent as zeros.">
+<meta property="og:description" content="Your best numbers are sent as zeros. The fix, and a working demo for the Full Stack React.js / Node.js Developer role at Aesthetix Media. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f3eb;--text:#0a2540;--muted:#425466;--line:#dfe3ea;--primary:#0a2540;--onPrimary:#ffffff;--accent:#b3254f;--radius:12px;--display:'Instrument Sans';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/aesthetix/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/aesthetix/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Counters that keep the real number in the HTML, 7 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your best numbers are sent as zeros. The fix, and a working demo for the Full Stack React.js / Node.js Developer role at Aesthetix Media. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Aesthetix Media. <a href="https://aesthetixmedia.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Aesthetix Media</span><span>Full Stack React.js / Node.js Developer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“$0M+ Revenue Driven, 0% Client Retention”<cite>— <a href="https://aesthetixmedia.com/" rel="noopener nofollow" target="_blank">Text in the homepage HTML before any script runs, read 30 Dec 2026</a></cite></blockquote>
+<h1>Your best numbers are sent as zeros.</h1>
+<p class="lede">Visitors who scroll see $47M+, 97% and 3X. Anything that reads the page without running its scripts gets $0M+, 0% and 0X. This is a small React fix, made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Compare the two versions</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Homepage</div><div>Three counters are 0 in the HTML and become $47M+, 97% and 3X after scrolling. &quot;5-8X Average ROI&quot;, which doesn&#x27;t count up, is correct from the start.</div><a href="https://aesthetixmedia.com/" rel="noopener nofollow" target="_blank">https://aesthetixmedia.com/</a></li><li><div class="meta">30 Dec 2026 · About page</div><div>&quot;0% Med spa focus&quot; and &quot;0 Integrated services&quot; in the HTML. After scrolling: 100% and 6. Keywords mapped (275+) and blog topics (119+) start at 0 too.</div><a href="https://aesthetixmedia.com/about" rel="noopener nofollow" target="_blank">https://aesthetixmedia.com/about</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Seven proof points on two pages read as zero</h2><p>The counters start at 0 and wait for the visitor to scroll. A reader that takes the HTML as sent, or runs the scripts but never scrolls, records the zeros.</p><p>Google runs JavaScript, so it may well see the final numbers. I can&#x27;t see how each AI crawler reads the page, only what it is sent.</p><p>The setting that asks for less motion doesn&#x27;t stop the count either.</p><div class="tablewrap"><table><thead><tr><th scope="col">Reader</th><th scope="col">Now</th><th scope="col">With CountUp</th></tr></thead><tbody><tr><td>HTML as sent</td><td>$0M+ · 0% · 0X</td><td>$47M+ · 97% · 3X</td></tr><tr><td>Scripts on, no scrolling</td><td>$0M+ · 0% · 0X</td><td>$47M+ · 97% · 3X</td></tr><tr><td>Visitor who scrolls</td><td>$47M+ · 97% · 3X</td><td>$47M+ · 97% · 3X</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">CountUp.jsx: the number first, the motion second</h2><p>The server writes the real number. The count begins only when it scrolls into view, always ends on the same number, and is skipped for people who ask for less motion.</p><p>The tests run on a small page with the same three numbers, not on Aesthetix&#x27;s own code, which I can&#x27;t see.</p>
+<pre><code>import { useEffect, useRef, useState } from &#x27;react&#x27;;
+
+// The real number is in the HTML from the first byte. The count is decoration added later.
+export default function CountUp({ to, prefix = &#x27;&#x27;, suffix = &#x27;&#x27;, ms = 1200 }) {
+  const el = useRef(null);
+  const [shown, setShown] = useState(to);
+
+  useEffect(() =&gt; {
+    const calm = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+    if (calm || !(&#x27;IntersectionObserver&#x27; in window)) return;
+    let frame = 0;
+    const seen = new IntersectionObserver(([e]) =&gt; {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      let start;
+      const step = now =&gt; {
+        start ??= now;
+        const t = Math.min(1, (now - start) / ms);
+        setShown(t &lt; 1 ? Math.round(to * (1 - (1 - t) ** 3)) : to);
+        if (t &lt; 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    });
+    seen.observe(el.current);
+    return () =&gt; { seen.disconnect(); cancelAnimationFrame(frame); setShown(to); };
+  }, [to, ms]);
+
+  return &lt;span ref={el}&gt;{prefix}{shown}{suffix}&lt;/span&gt;;
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (server render and a real browser), 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test countup.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">The same three numbers, sent two ways</h2><p>Switch versions, or play the count. Nothing is saved or sent.</p><div class="demo"><div><div role="group" aria-label="Version" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"><button type="button" id="axA" aria-pressed="true">Homepage HTML now</button><button type="button" id="axB" aria-pressed="false">With CountUp</button></div>
+<div id="axO" aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px"></div>
+<p id="axT" style="margin:16px 0"></p>
+<button type="button" id="axP">Play the count</button></div>
+<script>
+(function(){
+const N=[['$',47,'M+','Revenue Driven'],['',97,'%','Client Retention'],['',3,'X','Appointments in 90 Days']];
+const g=i=>document.getElementById(i);let fixed=false,run=0;
+const draw=k=>{g('axO').innerHTML=N.map(([p,n,s,l])=>'<div style="border:1px solid var(--line);border-radius:12px;padding:16px"><strong style="display:block;font-size:2rem;line-height:1.2">'+p+Math.round(n*k)+s+'</strong>'+l+'</div>').join('');};
+const show=()=>{run++;g('axA').setAttribute('aria-pressed',!fixed);g('axB').setAttribute('aria-pressed',fixed);[g('axA'),g('axB')].forEach(b=>{b.style.opacity=b.getAttribute('aria-pressed')==='true'?1:.7;});draw(fixed?1:0);
+g('axT').textContent=fixed?'The page is sent with the real numbers. The count starts only when they scroll into view.':'The page is sent with zeros. They change only after JavaScript runs and the visitor scrolls.';};
+g('axA').onclick=()=>{fixed=false;show();};g('axB').onclick=()=>{fixed=true;show();};
+g('axP').onclick=()=>{const me=++run;if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return;}let s;const f=t=>{if(me!==run)return;s=s||t;const k=Math.min(1,(t-s)/1200);draw(k<1?1-Math.pow(1-k,3):1);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+show();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full Stack React.js / Node.js Developer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Skin analysis, close to your field</h3><p>At Taiuo Tech I built skin-analysis workflows with Next.js, FastAPI and Expo/React Native, using local vision models, photo-quality checks and validated responses.</p></div><div class="card"><h3>US client projects</h3><p>I worked on technology projects for multiple US clients at Taiuo Tech.</p></div><div class="card"><h3>An open-source tool</h3><p>Claude Cursor shows where an AI agent is clicking inside an app on macOS and Windows. Made with Claude Code.</p></div><div class="card"><h3>New York hours</h3><p>I can work 7:00 AM to 3:30 PM Eastern from Mumbai and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which page should be checked next?</h2><p>Based in Mumbai, available immediately for remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full Stack React.js / Node.js Developer%20at%20Aesthetix Media">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Aesthetix_Media_Full_Stack_React_js_Node_js_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Aesthetix Media. Colours and type follow <a href="https://aesthetixmedia.com/" rel="noopener nofollow">Aesthetix Media’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
