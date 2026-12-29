@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Stripe payout booked two ways, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="December&#x27;s sales, January&#x27;s payout. The fix, and a working demo for the Stripe skill, year-end check role at Numina. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f4ec">
+<meta property="og:title" content="December&#x27;s sales, January&#x27;s payout.">
+<meta property="og:description" content="December&#x27;s sales, January&#x27;s payout. The fix, and a working demo for the Stripe skill, year-end check role at Numina. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f7f4ec;--surface:#ffffff;--text:#1d1d1b;--muted:#56534c;--line:#e2dccb;--primary:#1d1d1b;--onPrimary:#ffffff;--accent:#17734a;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/numina/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/numina/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One Stripe payout booked two ways, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="December&#x27;s sales, January&#x27;s payout. The fix, and a working demo for the Stripe skill, year-end check role at Numina. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Numina. <a href="https://numina.app/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Numina</span><span>Stripe skill, year-end check · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“bogfør salget, ikke udbetalingen”<cite>— <a href="https://numina.app/blog/bogfoere-stripe" rel="noopener nofollow" target="_blank">Jakob Olund Kristensen in Numina&#x27;s Stripe guide: book the sale, not the payout</a></cite></blockquote>
+<h1>December&#x27;s sales, January&#x27;s payout.</h1>
+<p class="lede">Numina&#x27;s guide says a sale belongs to the day it is delivered or invoiced. The open-source Stripe skill dates one entry per payout, on the payout day. This demo books the same made-up payout both ways across New Year. It was made with AI coding tools, and no real payments are used.</p>
+<div class="btns"><a class="btn" href="#demo">Compare the two</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Stripe skill, step 4</div><div>One payout is one draft, with the date set to the payout date and Danish VAT on the sales lines. Disputes aren&#x27;t mentioned.</div><a href="https://github.com/Numina-Technologies/mcp/blob/main/skills/numina-stripe/SKILL.md" rel="noopener nofollow" target="_blank">https://github.com/Numina-Technologies/mcp/blob/main/skills/numina-stripe/SKILL.md</a></li><li><div class="meta">30 Dec 2026 · Numina&#x27;s Stripe guide, 2 November 2026</div><div>A sale delivered and invoiced on 30 June belongs to June, even if Stripe pays out in July. Disputed amounts go on their own account until the case is settled.</div><a href="https://numina.app/blog/bogfoere-stripe" rel="noopener nofollow" target="_blank">https://numina.app/blog/bogfoere-stripe</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The entry balances, and the VAT is in the wrong year</h2><p>Nothing looks wrong when it happens. The draft matches the bank line and adds up to zero, so the person approving it has no reason to stop.</p><p>In this example 750 kr. of VAT from 2026 moves into 2027. The same thing can happen at the end of every VAT period.</p><p>A sale at 23:30 UTC on 31 December is already 1 January in Copenhagen, so the date has to be read in Danish time. Numina&#x27;s own Stripe integration books each sale by itself, so this is about the skill only.</p><div class="tablewrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Sales VAT 2026</th><th scope="col">Sales VAT 2027</th></tr></thead><tbody><tr><td>On the payout day (the skill)</td><td>0 kr.</td><td>1,025 kr.</td></tr><tr><td>On the sale day (the guide)</td><td>750 kr.</td><td>275 kr.</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">payout.js: sales on their day, the payout moves money</h2><p>Each sale, refund and fee is booked on its own Danish date against a Stripe balance account. The payout then moves the total to the bank, with no sales and no VAT, and the Stripe balance ends at zero.</p><p>A disputed payment goes on its own account and leaves sales and VAT alone. Left out: foreign customers, other currencies, subscriptions and reverse charge on fees. An accountant should check any rule before it is used.</p>
+<pre><code>function sale(i, date, to) {                                      // gross sale, VAT split out, fee, and where the money sits
+  return { date, id: i.id, lines: [[&#x27;Sales&#x27;, -(i.amount - vat(i.amount))], [&#x27;Sales VAT&#x27;, -vat(i.amount)], [&#x27;Stripe fees&#x27;, i.fee], [to, net(i)]] };
+}
+function onPayoutDay(p) {                                         // one draft per payout, dated the payout day
+  const known = p.items.filter(i =&gt; i.type !== &#x27;dispute&#x27;), left = p.items.filter(i =&gt; i.type === &#x27;dispute&#x27;);
+  return { entries: known.map(i =&gt; sale(i, p.arrives, &#x27;Bank&#x27;)), notCovered: left };
+}
+function onSaleDay(p) {                                           // each sale on its own day, the payout only moves money
+  const entries = p.items.map(i =&gt; i.type === &#x27;dispute&#x27;
+    ? { date: day(i.at), id: i.id, lines: [[&#x27;Disputed payments&#x27;, -i.amount], [&#x27;Stripe fees&#x27;, i.fee], [&#x27;Stripe balance&#x27;, net(i)]] }
+    : sale(i, day(i.at), &#x27;Stripe balance&#x27;));
+  entries.push({ date: p.arrives, id: &#x27;payout&#x27;, lines: [[&#x27;Bank&#x27;, total(p.items)], [&#x27;Stripe balance&#x27;, -total(p.items)]] });
+  return { entries, notCovered: [] };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test payout.test.js), 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test payout.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">One payout, two methods</h2><p>Choose a method, then move the first sale across New Year. Nothing is saved or sent.</p><div class="demo"><div><div id="nuV" role="group" aria-label="Method" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"></div>
+<div id="nuB" aria-live="polite" style="border-radius:12px;padding:16px 18px;border:1px solid var(--line);margin-bottom:16px"></div>
+<div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>In the payout</th><th>Booked on</th><th>Sales VAT</th></tr></thead><tbody id="nuR"></tbody></table></div>
+<h3 style="margin-top:24px">Move the first sale</h3>
+<label style="display:block;margin-bottom:12px">Sale made on (UTC)<br><input id="nuD" type="datetime-local" value="2026-12-29T10:00" min="2026-12-20T00:00" max="2027-01-06T23:59" style="width:100%;padding:10px"></label>
+<div id="nuO" aria-live="polite" style="border-radius:12px;padding:16px 18px;border:1px solid var(--line)"></div></div>
+<script>
+(function(){
+// One made-up weekly Stripe payout, booked two ways. Amounts in oere (1/100 krone). Signs as in a ledger: debit positive, credit negative.
+const PAYOUT = { arrives: '2027-01-07', items: [
+  { id: 'ch_1', type: 'charge', at: '2026-12-29T10:00:00Z', amount: 125000, fee: 2055 },
+  { id: 'ch_2', type: 'charge', at: '2026-12-30T15:20:00Z', amount: 250000, fee: 3930 },
+  { id: 'ch_3', type: 'charge', at: '2026-12-31T23:30:00Z', amount: 62500, fee: 1118 },   // already 1 January in Copenhagen
+  { id: 'ch_4', type: 'charge', at: '2027-01-02T09:05:00Z', amount: 100000, fee: 1680 },
+  { id: 're_1', type: 'refund', at: '2027-01-03T11:00:00Z', amount: -25000, fee: 0 },
+  { id: 'dp_1', type: 'dispute', at: '2027-01-04T08:00:00Z', amount: -50000, fee: 15000 },
+] };
+const day = at => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(at));
+const net = i => i.amount - i.fee, total = items => items.reduce((s, i) => s + net(i), 0);
+const vat = gross => Math.round(gross / 5);                       // 25% Danish VAT inside a gross amount
+function sale(i, date, to) {                                      // gross sale, VAT split out, fee, and where the money sits
+  return { date, id: i.id, lines: [['Sales', -(i.amount - vat(i.amount))], ['Sales VAT', -vat(i.amount)], ['Stripe fees', i.fee], [to, net(i)]] };
+}
+function onPayoutDay(p) {                                         // one draft per payout, dated the payout day
+  const known = p.items.filter(i => i.type !== 'dispute'), left = p.items.filter(i => i.type === 'dispute');
+  return { entries: known.map(i => sale(i, p.arrives, 'Bank')), notCovered: left };
+}
+function onSaleDay(p) {                                           // each sale on its own day, the payout only moves money
+  const entries = p.items.map(i => i.type === 'dispute'
+    ? { date: day(i.at), id: i.id, lines: [['Disputed payments', -i.amount], ['Stripe fees', i.fee], ['Stripe balance', net(i)]] }
+    : sale(i, day(i.at), 'Stripe balance'));
+  entries.push({ date: p.arrives, id: 'payout', lines: [['Bank', total(p.items)], ['Stripe balance', -total(p.items)]] });
+  return { entries, notCovered: [] };
+}
+const sum = e => e.lines.reduce((s, l) => s + l[1], 0);
+function balance(r, account) { return r.entries.reduce((s, e) => s + e.lines.filter(l => l[0] === account).reduce((a, l) => a + l[1], 0), 0); }
+function vatByYear(r) { const o = {}; for (const e of r.entries) for (const [a, v] of e.lines) if (a === 'Sales VAT') { const y = e.date.slice(0, 4); o[y] = (o[y] || 0) - v; } return o; }
+
+const g=i=>document.getElementById(i),M={'On the payout day':onPayoutDay,'On the sale day':onSaleDay};let cur='On the payout day',P=PAYOUT;
+const kr=o=>(o/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+' kr.',dd=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const NAME={charge:'Sale',refund:'Refund',dispute:'Disputed payment'};
+function draw(){const r=M[cur](P),v=vatByYear(r),good=vatByYear(onSaleDay(P)),off=((v[2027]||0)-(good[2027]||0)),c=off||r.notCovered.length?'#a32014':'#126b42';
+g('nuV').innerHTML=Object.keys(M).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===cur)+'" style="'+(k===cur?'':'background:var(--bg);color:var(--text);border:1px solid var(--muted)')+'">'+k+'</button>').join('');
+g('nuB').style.borderColor=c;g('nuB').innerHTML='<strong style="font-size:1.3rem;color:'+c+'">'+(off?kr(off)+' of 2026 VAT lands in 2027':'Sales VAT lands in the right year')+'</strong><br>Sales VAT 2026: '+kr(v[2026]||0)+'<br>Sales VAT 2027: '+kr(v[2027]||0)+(r.notCovered.length?'<br>No instruction for the disputed payment.':'');
+g('nuR').innerHTML=P.items.map(i=>{const e=r.entries.find(x=>x.id===i.id),m=e&&e.lines.find(l=>l[0]==='Sales VAT');return '<tr><td>'+NAME[i.type]+'<br><span style="color:var(--muted)">'+kr(i.amount)+'</span></td><td>'+(e?dd(e.date):'Not covered')+'</td><td>'+(m?kr(-m[1]):e?'No change yet':'Not covered')+'</td></tr>';}).join('')+'<tr><td>Payout to the bank<br><span style="color:var(--muted)">'+kr(total(P.items))+'</span></td><td>'+dd(P.arrives)+'</td><td>'+(cur==='On the sale day'?'None, it only moves money':'All of the above')+'</td></tr>';}
+function own(){const v=g('nuD').value;if(!v){g('nuO').textContent='Choose a date and time.';return;}const at=v+':00Z';P={...PAYOUT,items:PAYOUT.items.map((i,n)=>n?i:{...i,at})};g('nuO').textContent='In Copenhagen this sale falls on '+dd(day(at))+', so its VAT belongs to '+day(at).slice(0,4)+'.';draw();}
+g('nuV').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;cur=v;draw();g('nuV').querySelector('[aria-pressed=true]').focus();});g('nuD').addEventListener('input',own);own();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Stripe skill, year-end check · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Reading documents</h3><p>NyayaLens reads package labels with OCR, and keeps the confidence and the image area so a person can check each result.</p></div><div class="card"><h3>Agents with approvals</h3><p>Human Graph turns spoken requests into browser and file actions, with approval steps.</p></div><div class="card"><h3>Client work</h3><p>At Taiuo Tech I work with FastAPI, Next.js and React Native, including checking model responses before a user sees them.</p></div><div class="card"><h3>A second check</h3><p>My exam timetable generator reads messy spreadsheets, and a separate validator checks every timetable.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which skill would you check next?</h2><p>Based in Mumbai, available immediately for a paid remote project, full-time or part-time.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Stripe skill, year-end check%20at%20Numina">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Numina_AI_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Numina. Colours and type follow <a href="https://numina.app/" rel="noopener nofollow">Numina’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
