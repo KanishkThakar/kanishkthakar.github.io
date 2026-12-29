@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A wrong answer in SEORCE&#x27;s A/B test calculator · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your calculator says 100 visitors can detect a 10.6% lift. The fix, and a working demo for the GTM Engineer role at SEORCE. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your calculator says 100 visitors can detect a 10.6% lift.">
+<meta property="og:description" content="Your calculator says 100 visitors can detect a 10.6% lift. The fix, and a working demo for the GTM Engineer role at SEORCE. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f8;--text:#16161d;--muted:#54545f;--line:#dcdce2;--primary:#16161d;--onPrimary:#ffffff;--accent:#16161d;--radius:10px;--display:'Inter';--body:'Inter';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/seorce/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/seorce/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A wrong answer in SEORCE&#x27;s A/B test calculator · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your calculator says 100 visitors can detect a 10.6% lift. The fix, and a working demo for the GTM Engineer role at SEORCE. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with SEORCE. <a href="https://seorce.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → SEORCE</span><span>GTM Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Underpowered tests waste quarters.”<cite>— <a href="https://seorce.com/tools/ab-test-sample-size-calculator/" rel="noopener nofollow" target="_blank">SEORCE, A/B test sample size calculator, read 30 Dec 2026</a></cite></blockquote>
+<h1>Your calculator says 100 visitors can detect a 10.6% lift.</h1>
+<p class="lede">In the backward direction, your sample size tool gives 10.6% for 100, 1,000 or 25,000 visitors. The right answers are about 351%, 81% and 14%. This page has the cause, a fix and tests. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try your own numbers</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Backward direction</div><div>With the page&#x27;s own defaults, a 3.2% rate and 25,000 visitors, it shows 10.6%.</div><a href="https://seorce.com/tools/ab-test-sample-size-calculator/" rel="noopener nofollow" target="_blank">https://seorce.com/tools/ab-test-sample-size-calculator/</a></li><li><div class="meta">30 Dec 2026 · Forward direction, same page</div><div>Ask how many visitors a 10.6% lift needs and it says 44,433. The two directions disagree.</div><a href="https://seorce.com/tools/ab-test-sample-size-calculator/" rel="noopener nofollow" target="_blank">https://seorce.com/tools/ab-test-sample-size-calculator/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">It stops looking too soon</h2><p>The tool starts just above the current rate and grows the lift by 0.1% at a time until the visitors are enough. It gives up after 100 steps, which is a lift of 10.6%, and shows that number as the answer.</p><p>So every test too small to detect 10.6% looks fine. Those are the tests people should be told not to run. Larger tests get the right answer, to within the size of a step.</p><div class="tablewrap"><table><thead><tr><th scope="col">Visitors per variant</th><th scope="col">Tool says</th><th scope="col">Exact</th></tr></thead><tbody><tr><td>100</td><td>10.6%</td><td>351%</td></tr><tr><td>1,000</td><td>10.6%</td><td>81.2%</td></tr><tr><td>10,000</td><td>10.6%</td><td>23.0%</td></tr><tr><td>25,000 (default)</td><td>10.6%</td><td>14.2%</td></tr><tr><td>50,000</td><td>10.1%</td><td>10.0%</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">mde.js: solve it, don&#x27;t step towards it</h2><p>Fewer visitors are needed as the lift gets bigger, so halving the gap 60 times finds the exact answer. When even a 100% conversion rate couldn&#x27;t be detected, it says so.</p><p>It uses the same formula as your forward direction, so the two now agree. That formula is an approximation, and it&#x27;s rough for very small tests. The message for those is still right: don&#x27;t run them.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Smallest lift an A/B test can detect with n visitors per variant, solved exactly instead of by small steps.
+function normalInv(p) {                                         // same approximation the calculator uses
+  if (p &lt;= 0) return -Infinity; if (p &gt;= 1) return Infinity;
+  const t = Math.sqrt(-2 * Math.log(p &lt; 0.5 ? p : 1 - p));
+  const z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+  return p &lt; 0.5 ? -z : z;
+}
+function visitorsNeeded(p1, p2, { conf = 0.95, power = 0.8, variants = 2 } = {}) {
+  const z = normalInv(1 - (1 - conf) / (variants - 1) / 2) + normalInv(power), avg = (p1 + p2) / 2;
+  return 2 * z * z * avg * (1 - avg) / (p2 - p1) ** 2;
+}
+/** Relative lift (0.142 = 14.2%), or null when even going to 100% couldn&#x27;t be detected. */
+function smallestLift(p1, n, options) {
+  if (!(p1 &gt; 0 &amp;&amp; p1 &lt; 1) || !(n &gt; 0)) return null;
+  if (visitorsNeeded(p1, 1, options) &gt; n) return null;
+  let low = p1, high = 1;                                       // needs fall as the lift grows, so halve the gap
+  for (let i = 0; i &lt; 60; i++) { const mid = (low + high) / 2; if (visitorsNeeded(p1, mid, options) &gt; n) low = mid; else high = mid; }
+  return (high - p1) / p1;
+}
+module.exports = { normalInv, visitorsNeeded, smallestLift };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (node --test mde.test.js), including 500 random inputs checked in both directions, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test mde.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Same numbers, two answers</h2><p>The first box repeats the calculator&#x27;s steps as I found them on 30 December 2026, at 95% confidence and 80% power.</p><div class="demo"><div class="se"><style>
+.se label{display:block;font-weight:600;margin:.6em 0 .25em}.se input{width:100%;max-width:14em;min-height:44px;box-sizing:border-box;font:inherit;padding:.4em .6em;border:1px solid #6d6d78;border-radius:8px;background:#fff;color:#16161d}
+.se button{min-height:44px;font:inherit;padding:.4em .9em;margin:.7em .4em 0 0;border:1px solid #16161d;border-radius:8px;background:#fff;color:#16161d;cursor:pointer}.se .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:1.1em}.se .r{background:#fff;border:1px solid #dcdce2;border-radius:10px;padding:.8em 1em}.se .r h3{margin:0;font-size:1em}.se .v{font-size:2em;font-weight:700;margin:.1em 0}.se .bad .v{color:#a3211a}.se .r p{margin:.2em 0}
+</style><label for="seP">Current conversion rate, %</label><input id="seP" type="number" inputmode="decimal" min="0.1" max="99" step="0.1" value="3.2"><label for="seN">Visitors per variant</label><input id="seN" type="number" inputmode="numeric" min="1" step="100" value="25000"><div><button type="button" data-n="1000">1,000</button><button type="button" data-n="25000">25,000</button><button type="button" data-n="200000">200,000</button></div><div class="two" aria-live="polite"><div class="r" id="seA"><h3>The calculator today</h3><p class="v"></p><p class="y"></p></div><div class="r" id="seB"><h3>Exact answer</h3><p class="v"></p><p class="y"></p></div></div></div>
+<script>
+(function(){
+// Smallest lift an A/B test can detect with n visitors per variant, solved exactly instead of by small steps.
+function normalInv(p) {                                         // same approximation the calculator uses
+  if (p <= 0) return -Infinity; if (p >= 1) return Infinity;
+  const t = Math.sqrt(-2 * Math.log(p < 0.5 ? p : 1 - p));
+  const z = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);
+  return p < 0.5 ? -z : z;
+}
+function visitorsNeeded(p1, p2, { conf = 0.95, power = 0.8, variants = 2 } = {}) {
+  const z = normalInv(1 - (1 - conf) / (variants - 1) / 2) + normalInv(power), avg = (p1 + p2) / 2;
+  return 2 * z * z * avg * (1 - avg) / (p2 - p1) ** 2;
+}
+/** Relative lift (0.142 = 14.2%), or null when even going to 100% couldn't be detected. */
+function smallestLift(p1, n, options) {
+  if (!(p1 > 0 && p1 < 1) || !(n > 0)) return null;
+  if (visitorsNeeded(p1, 1, options) > n) return null;
+  let low = p1, high = 1;                                       // needs fall as the lift grows, so halve the gap
+  for (let i = 0; i < 60; i++) { const mid = (low + high) / 2; if (visitorsNeeded(p1, mid, options) > n) low = mid; else high = mid; }
+  return (high - p1) / p1;
+}
+
+const g=i=>document.getElementById(i),set=(id,v,y)=>{g(id).querySelector(".v").textContent=v;g(id).querySelector(".y").textContent=y},f=x=>(x*100).toFixed(1)+"%";
+function today(p,n){let q=p*1.001;for(let i=0;i<100;i++){if(visitorsNeeded(p,q)<=n)break;q*=1.001;if(q>1)break}return (q-p)/p}
+function draw(){const p=Number(g("seP").value)/100,n=Number(g("seN").value);if(!(p>0&&p<1&&n>0)){set("seA","-","");set("seB","-","Enter a rate and a number of visitors.");g("seA").classList.remove("bad");return}
+const a=today(p,n),b=smallestLift(p,n),off=b===null||Math.abs(a-b)>.002;g("seA").classList.toggle("bad",off);set("seA",f(a),off?"That lift needs "+Math.ceil(visitorsNeeded(p,p*(1+a))).toLocaleString("en-US")+" visitors.":"Right.");
+set("seB",b===null?"None":f(b),b===null?"This test is too small to detect any lift.":f(p)+" to "+f(p*(1+b)))}
+g("seP").addEventListener("input",draw);g("seN").addEventListener("input",draw);document.querySelectorAll(".se button").forEach(b=>b.addEventListener("click",()=>{g("seN").value=b.dataset.n;draw()}));draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">GTM Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I&#x27;ve worked on growth, and I build the tools for it.</p><div class="cards"><div class="card"><h3>Search and AI answers</h3><p>I&#x27;ve worked on SEO, AEO and GEO for Soul Yatri, DontGetScammed.ai, GiftBooks.ai and Curry.</p></div><div class="card"><h3>Automation</h3><p>Python, TypeScript and SQL. I use Claude Code every day, and made the open-source tool Claude Cursor with it.</p></div><div class="card"><h3>Outreach</h3><p>I started a WhatsApp community of psychologists in four days, and coordinated brand deals between creators and brands.</p></div><div class="card"><h3>Checking the numbers</h3><p>My exam timetable generator has a separate checker that tests every schedule it makes.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t connected a sales CRM as an engineer. I have about 2 years in software.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next number that looks right.</h2><p>Mumbai, UTC+5:30. I can start immediately, remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=GTM Engineer%20at%20SEORCE">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_SEORCE_GTM_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with SEORCE. Colours and type follow <a href="https://seorce.com/" rel="noopener nofollow">SEORCE’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
