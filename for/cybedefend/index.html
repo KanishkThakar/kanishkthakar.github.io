@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three React Native mistakes your 602 rules miss · a job sample by Kanishk Thakar</title>
+<meta name="description" content="An Expo app can leak its AI key, and your rule stays silent. The fix, and a working demo for the Software Engineer role at CybeDefend. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f7fc">
+<meta property="og:title" content="An Expo app can leak its AI key, and your rule stays silent.">
+<meta property="og:description" content="An Expo app can leak its AI key, and your rule stays silent. The fix, and a working demo for the Software Engineer role at CybeDefend. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f8f7fc;--surface:#ffffff;--text:#16132a;--muted:#55516b;--line:#dcd8ea;--primary:#5b34d6;--onPrimary:#ffffff;--accent:#5b34d6;--radius:10px;--display:'Inter';--body:'Inter';--mono:'Geist Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/cybedefend/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/cybedefend/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Three React Native mistakes your 602 rules miss · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="An Expo app can leak its AI key, and your rule stays silent. The fix, and a working demo for the Software Engineer role at CybeDefend. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with CybeDefend. <a href="https://www.cybedefend.com/en/about" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → CybeDefend</span><span>Software Engineer · Remote-first, EU-friendly hours</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Coding agents have the intelligence. What they lack is your context.”<cite>— <a href="https://www.cybedefend.com/en/about" rel="noopener nofollow" target="_blank">CybeDefend, About page, read 30 Dec 2026</a></cite></blockquote>
+<h1>An Expo app can leak its AI key, and your rule stays silent.</h1>
+<p class="lede">I read your open-source rules with React Native in mind. Here are three mistakes they don&#x27;t report, with a small checker that does. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try the checker</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · javascript-llm-hardcoded-api-key</div><div>It knows the EXPO_PUBLIC_ prefix, but only matches when dangerouslyAllowBrowser: true is set too.</div><a href="https://github.com/CybeDefend/cybedefend-scanners/blob/main/rules/opengrep/javascript-llm-hardcoded-api-key.yaml" rel="noopener nofollow" target="_blank">https://github.com/CybeDefend/cybedefend-scanners/blob/main/rules/opengrep/javascript-llm-hardcoded-api-key.yaml</a></li><li><div class="meta">30 Dec 2026 · openai-node, detect-platform.ts</div><div>The client asks for that flag only when window.document exists. A native app has no document, so nobody sets the flag.</div><a href="https://github.com/openai/openai-node/blob/master/src/internal/detect-platform.ts" rel="noopener nofollow" target="_blank">https://github.com/openai/openai-node/blob/master/src/internal/detect-platform.ts</a></li><li><div class="meta">30 Dec 2026 · React Native security guide</div><div>Lists token storage under &quot;Don&#x27;t use async storage for&quot;. No rule file mentions AsyncStorage.</div><a href="https://reactnative.dev/docs/security" rel="noopener nofollow" target="_blank">https://reactnative.dev/docs/security</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What gets through</h2><p>You already cover native Android and iOS web views. React Native code sits in between: it&#x27;s JavaScript, so the native rules don&#x27;t see it.</p><p>GitHub&#x27;s code search shows about 6,800 files with AsyncStorage.setItem(&quot;token&quot; and about 3,300 with EXPO_PUBLIC_OPENAI_API_KEY. Those are rough counts, and some will be examples.</p><div class="tablewrap"><table><thead><tr><th scope="col">Mistake</th><th scope="col">Why it matters</th><th scope="col">Left alone on purpose</th></tr></thead><tbody><tr><td>Login token in AsyncStorage</td><td>It&#x27;s stored unencrypted</td><td>Push tokens, expiry times, theme</td></tr><tr><td>AI or service key in EXPO_PUBLIC_</td><td>It&#x27;s copied into the app in plain text</td><td>Public keys, such as Supabase&#x27;s anon key</td></tr><tr><td>WebView that may open any address</td><td>A link can take it anywhere</td><td>Inline HTML, which needs &quot;*&quot;</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">rn_check.js: three checks, tested your way</h2><p>The test file uses your ruleid and ok comments: five lines it must report and eight it must not.</p><p>This is plain JavaScript that reads one file as text. It isn&#x27;t an Opengrep rule yet, and I judged your rules by reading them, not by running them. Porting it to your YAML would be my first step.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Three React Native mistakes, each with the line it is on. Reads source text only.
+const SECRET = /(?:^|[^a-z])(?:access|refresh|auth|id|session|bearer|login|user|jwt|api)?[-_ ]?(?:token|jwt|password|passwd|passcode|secret|credentials?|private[-_ ]?key|api[-_ ]?key)$/i;
+const HARMLESS = /push|fcm|apns|device|expir|csrf|count|name$|type$/i;        // push tokens and expiry dates aren&#x27;t logins
+const words = s =&gt; String(s).replace(/([a-z0-9])([A-Z])/g, &#x27;$1_$2&#x27;);          // accessToken -&gt; access_Token
+const secretKey = k =&gt; !HARMLESS.test(k) &amp;&amp; SECRET.test(words(k));
+function blankComments(src) {                                 // keeps strings and line numbers, removes comments
+  let out = &#x27;&#x27;, i = 0, q = &#x27;&#x27;;
+  while (i &lt; src.length) {
+    const c = src[i], two = src.slice(i, i + 2);
+    if (q) { out += c; if (c === &#x27;\\&#x27;) { out += src[++i] ?? &#x27;&#x27;; } else if (c === q) q = &#x27;&#x27;; i++; }
+    else if (two === &#x27;//&#x27;) { while (i &lt; src.length &amp;&amp; src[i] !== &#x27;\n&#x27;) { out += &#x27; &#x27;; i++; } }
+    else if (two === &#x27;/*&#x27;) { const end = src.indexOf(&#x27;*/&#x27;, i + 2), stop = end &lt; 0 ? src.length : end + 2; out += src.slice(i, stop).replace(/[^\n]/g, &#x27; &#x27;); i = stop; }
+    else { if (c === &#x27;&quot;&#x27; || c === &quot;&#x27;&quot; || c === &#x27;`&#x27;) q = c; out += c; i++; }
+  }
+  return out;
+}
+function check(source) {
+  const src = blankComments(String(source)), found = [], add = (at, rule, why) =&gt; found.push({ line: src.slice(0, at).split(&#x27;\n&#x27;).length, rule, why });
+  const constant = name =&gt; (new RegExp(`\\b(?:const|let|var)\\s+${name}\\s*(?::[^=\\n]+)?=\\s*([&#x27;&quot;\`])([^&#x27;&quot;\`]*)\\1`).exec(src) || [])[2];
+  const store = (/import\s+(\w+)[^;\n]*from\s*[&#x27;&quot;]@react-native-async-storage\/async-storage[&#x27;&quot;]/.exec(src) || /(?:const|let|var)\s+(\w+)\s*=\s*require\([&#x27;&quot;]@react-native-async-storage\/async-storage[&#x27;&quot;]\)/.exec(src) || [])[1];
+  if (store) {
+    for (const m of src.matchAll(new RegExp(`\\b${store}\\.(?:setItem|mergeItem)\\(\\s*(?:([&#x27;&quot;\`])([^&#x27;&quot;\`]*)\\1|(\\w+))`, &#x27;g&#x27;))) {
+      const key = m[2] ?? constant(m[3]);
+      if (key &amp;&amp; secretKey(key)) add(m.index, &#x27;rn-secret-in-async-storage&#x27;, `&quot;${key}&quot; is saved unencrypted. Use the Keychain or Keystore, for example expo-secure-store.`);
+    }
+    for (const m of src.matchAll(new RegExp(`\\b${store}\\.multiSet\\(([\\s\\S]*?)\\)\\s*;?`, &#x27;g&#x27;))) for (const k of m[1].matchAll(/\[\s*([&#x27;&quot;`])([^&#x27;&quot;`]*)\1\s*,/g))
+      if (secretKey(k[2])) add(m.index + m[0].indexOf(k[0]), &#x27;rn-secret-in-async-storage&#x27;, `&quot;${k[2]}&quot; is saved unencrypted. Use the Keychain or Keystore, for example expo-secure-store.`);
+  }
+  if (/[&#x27;&quot;]react-native-webview[&#x27;&quot;]/.test(src)) for (const m of src.matchAll(/&lt;WebView\b[\s\S]*?(?:\/&gt;|&lt;\/WebView&gt;)/g)) {
+    const at = m[0].search(/originWhitelist=\{\s*\[\s*[&#x27;&quot;]\*[&#x27;&quot;]/);
+    if (at &gt;= 0 &amp;&amp; !/source=\{\{\s*html\b/.test(m[0])) add(m.index + at, &#x27;rn-webview-any-origin&#x27;, &#x27;This WebView may open any address. List the ones it needs.&#x27;);   // inline HTML does need &quot;*&quot;
+  }
+  for (const m of src.matchAll(/process\.env\.(EXPO_PUBLIC_\w+)/g)) if (/SECRET|PRIVATE|PASSWORD|SERVICE_ROLE|(?:OPENAI|ANTHROPIC|GEMINI|GROQ|MISTRAL)\w*KEY/.test(m[1])) add(m.index, &#x27;expo-public-secret&#x27;, `${m[1]} is copied into the app, where anyone can read it. Call it from your server.`);
+  return found.sort((a, b) =&gt; a.line - b.line);
+}
+module.exports = { check, blankComments, secretKey };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">10 passing (node --test rn_check.test.js), 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test rn_check.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Paste a component</h2><p>Edit the code and the list updates. Nothing leaves your browser.</p><div class="demo"><div class="cy"><style>
+.cy label{display:block;font-weight:600;margin:0 0 .3em}.cy textarea{width:100%;box-sizing:border-box;font:400 .84em/1.5 ui-monospace,Menlo,monospace;padding:.7em .8em;border:1px solid #74708a;border-radius:10px;background:#fff;color:#16132a}
+.cy button{min-height:42px;font:inherit;padding:.4em .9em;margin:.7em .4em .2em 0;border-radius:10px}.cy button.s{background:#fff;color:#5b34d6;border:1px solid #5b34d6}
+.cy .n{margin:.9em 0 .3em;font-weight:600}.cy ul{list-style:none;padding:0;margin:.3em 0}.cy li{background:#fff;border-left:5px solid #b3261e;padding:.5em .8em;margin:.4em 0;overflow-wrap:anywhere}.cy li.ok{border-color:#0f7a4f}
+</style><label for="cyI">React Native code</label><textarea id="cyI" rows="15" spellcheck="false" wrap="off"></textarea><button type="button" id="cyF">Fix all three</button><button type="button" class="s" id="cyR">Put the example back</button><div aria-live="polite"><p class="n" id="cyN"></p><ul id="cyO"></ul></div></div>
+<script>
+(function(){
+// Three React Native mistakes, each with the line it is on. Reads source text only.
+const SECRET = /(?:^|[^a-z])(?:access|refresh|auth|id|session|bearer|login|user|jwt|api)?[-_ ]?(?:token|jwt|password|passwd|passcode|secret|credentials?|private[-_ ]?key|api[-_ ]?key)$/i;
+const HARMLESS = /push|fcm|apns|device|expir|csrf|count|name$|type$/i;        // push tokens and expiry dates aren't logins
+const words = s => String(s).replace(/([a-z0-9])([A-Z])/g, '$1_$2');          // accessToken -> access_Token
+const secretKey = k => !HARMLESS.test(k) && SECRET.test(words(k));
+function blankComments(src) {                                 // keeps strings and line numbers, removes comments
+  let out = '', i = 0, q = '';
+  while (i < src.length) {
+    const c = src[i], two = src.slice(i, i + 2);
+    if (q) { out += c; if (c === '\\') { out += src[++i] ?? ''; } else if (c === q) q = ''; i++; }
+    else if (two === '//') { while (i < src.length && src[i] !== '\n') { out += ' '; i++; } }
+    else if (two === '/*') { const end = src.indexOf('*/', i + 2), stop = end < 0 ? src.length : end + 2; out += src.slice(i, stop).replace(/[^\n]/g, ' '); i = stop; }
+    else { if (c === '"' || c === "'" || c === '`') q = c; out += c; i++; }
+  }
+  return out;
+}
+function check(source) {
+  const src = blankComments(String(source)), found = [], add = (at, rule, why) => found.push({ line: src.slice(0, at).split('\n').length, rule, why });
+  const constant = name => (new RegExp(`\\b(?:const|let|var)\\s+${name}\\s*(?::[^=\\n]+)?=\\s*(['"\`])([^'"\`]*)\\1`).exec(src) || [])[2];
+  const store = (/import\s+(\w+)[^;\n]*from\s*['"]@react-native-async-storage\/async-storage['"]/.exec(src) || /(?:const|let|var)\s+(\w+)\s*=\s*require\(['"]@react-native-async-storage\/async-storage['"]\)/.exec(src) || [])[1];
+  if (store) {
+    for (const m of src.matchAll(new RegExp(`\\b${store}\\.(?:setItem|mergeItem)\\(\\s*(?:(['"\`])([^'"\`]*)\\1|(\\w+))`, 'g'))) {
+      const key = m[2] ?? constant(m[3]);
+      if (key && secretKey(key)) add(m.index, 'rn-secret-in-async-storage', `"${key}" is saved unencrypted. Use the Keychain or Keystore, for example expo-secure-store.`);
+    }
+    for (const m of src.matchAll(new RegExp(`\\b${store}\\.multiSet\\(([\\s\\S]*?)\\)\\s*;?`, 'g'))) for (const k of m[1].matchAll(/\[\s*(['"`])([^'"`]*)\1\s*,/g))
+      if (secretKey(k[2])) add(m.index + m[0].indexOf(k[0]), 'rn-secret-in-async-storage', `"${k[2]}" is saved unencrypted. Use the Keychain or Keystore, for example expo-secure-store.`);
+  }
+  if (/['"]react-native-webview['"]/.test(src)) for (const m of src.matchAll(/<WebView\b[\s\S]*?(?:\/>|<\/WebView>)/g)) {
+    const at = m[0].search(/originWhitelist=\{\s*\[\s*['"]\*['"]/);
+    if (at >= 0 && !/source=\{\{\s*html\b/.test(m[0])) add(m.index + at, 'rn-webview-any-origin', 'This WebView may open any address. List the ones it needs.');   // inline HTML does need "*"
+  }
+  for (const m of src.matchAll(/process\.env\.(EXPO_PUBLIC_\w+)/g)) if (/SECRET|PRIVATE|PASSWORD|SERVICE_ROLE|(?:OPENAI|ANTHROPIC|GEMINI|GROQ|MISTRAL)\w*KEY/.test(m[1])) add(m.index, 'expo-public-secret', `${m[1]} is copied into the app, where anyone can read it. Call it from your server.`);
+  return found.sort((a, b) => a.line - b.line);
+}
+
+const g=i=>document.getElementById(i),EX="import AsyncStorage from '@react-native-async-storage/async-storage';\nimport OpenAI from 'openai';\nimport { WebView } from 'react-native-webview';\n\nconst ai = new OpenAI({ apiKey: process.env.EXPO_PUBLIC_OPENAI_API_KEY });\n\nexport async function saveLogin(session) {\n  await AsyncStorage.setItem('theme', 'dark');\n  await AsyncStorage.setItem('accessToken', session.access);\n}\n\nexport const Help = ({ url }) => (\n  <WebView source={{ uri: url }} originWhitelist={['*']} />\n);";
+const li=(x,c)=>{const e=document.createElement("li");e.textContent=x;if(c)e.className=c;return e};
+function draw(){const f=check(g("cyI").value);g("cyN").textContent=f.length===1?"1 finding":f.length+" findings";g("cyO").replaceChildren(...(f.length?f.map(x=>li("Line "+x.line+": "+x.why)):[li("None of the three mistakes is here.","ok")]))}
+const start=()=>{g("cyI").value=EX;draw()};
+g("cyI").addEventListener("input",draw);g("cyR").addEventListener("click",start);
+g("cyF").addEventListener("click",()=>{g("cyI").value=g("cyI").value.replace("import OpenAI from 'openai';","import * as SecureStore from 'expo-secure-store';").replace(/const ai = .*\n/,"const ask = text => ourServer.ask(text);   // the key stays on the server\n").replace("AsyncStorage.setItem('accessToken'","SecureStore.setItemAsync('accessToken'").replace("originWhitelist={['*']}","originWhitelist={['https://help.example.com']}");draw()});start();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer · Remote-first, EU-friendly hours</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software engineer who studies data science.</p><div class="cards"><div class="card"><h3>The code you scan</h3><p>React Native with Expo, Next.js and FastAPI at Taiuo Tech, on projects for US clients.</p></div><div class="card"><h3>Coding agents</h3><p>I use Claude Code every day. Claude Cursor, my open-source tool made with it, shows where an agent is clicking.</p></div><div class="card"><h3>Agents with limits</h3><p>Human Graph, my local agent project, ties each action to an approval.</p></div><div class="card"><h3>Checking the checker</h3><p>My exam timetable generator has a separate program that tests every schedule it makes.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t worked at a security company, and I&#x27;d be learning Go. I have about 2 years in software.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me one framework your rules can&#x27;t see yet.</h2><p>Mumbai, UTC+5:30, four and a half hours ahead of Lille in winter. I can start immediately, remotely, and I&#x27;m open to a paid trial.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer%20at%20CybeDefend">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_CybeDefend_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with CybeDefend. Colours and type follow <a href="https://www.cybedefend.com/en/about" rel="noopener nofollow">CybeDefend’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
