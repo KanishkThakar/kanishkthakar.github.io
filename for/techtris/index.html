@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare three restaurant designs by keyboard. · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Compare three restaurant designs by keyboard. The fix, and a working demo for the Full-Stack Engineer, React &amp; React Native role at Techtris. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:title" content="Compare three restaurant designs by keyboard.">
+<meta property="og:description" content="Compare three restaurant designs by keyboard. The fix, and a working demo for the Full-Stack Engineer, React &amp; React Native role at Techtris. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f8fafc;--surface:#ffffff;--text:#172133;--muted:#49566c;--line:#d4dceb;--primary:#5847dc;--onPrimary:#ffffff;--accent:#6454f0;--radius:16px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/techtris/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/techtris/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compare three restaurant designs by keyboard. · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Compare three restaurant designs by keyboard. The fix, and a working demo for the Full-Stack Engineer, React &amp; React Native role at Techtris. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Techtris. <a href="https://www.techtris.dev/play" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Techtris</span><span>Full-Stack Engineer, React &amp; React Native · Remote from Mumbai</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“From the first pixel to the last API response.”<cite>— <a href="https://www.techtris.dev/careers" rel="noopener nofollow" target="_blank">Techtris Careers</a></cite></blockquote>
+<h1>Compare three restaurant designs by keyboard.</h1>
+<p class="lede">On Play, the three restaurant names look like choices. Try picking one with Tab. Then switch pickup locations in a sample order and see what happens when only one kind of latte sells out.</p>
+<div class="btns"><a class="btn" href="#demo">Check a repeat order</a><a class="btn alt" href="#found">See the keyboard check</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 December 2026</p><ul class="evidence"><li><div class="meta">30 December 2026 · Play · Storefront preview</div><div>At 390 and 1,280 CSS pixels wide, all three names were spans with a tab index of −1 inside an aria-hidden container. This observation applies to the illustration on the public site.</div><a href="https://www.techtris.dev/play" rel="noopener nofollow" target="_blank">https://www.techtris.dev/play</a></li><li><div class="meta">30 December 2026 · Play · Pricing and availability</div><div>The Play FAQ assigns menu prices and availability to the connected ordering provider. That makes a saved basket a starting point. A new pickup location needs its own menu check.</div><a href="https://www.techtris.dev/play" rel="noopener nofollow" target="_blank">https://www.techtris.dev/play</a></li><li><div class="meta">30 December 2026 · Engineering · Product work</div><div>The role connects React and React Native ordering screens with restaurant APIs. The example below keeps menu comparison independent of the view layer.</div><a href="https://www.techtris.dev/careers" rel="noopener nofollow" target="_blank">https://www.techtris.dev/careers</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Keep the chosen menu in view</h2><p>Use the same three controls to change the type, colors, illustration and menu. Each fictional restaurant remains selected while you read. All three menus and illustrations were created for this exercise.</p><div class="tablewrap"><table><thead><tr><th scope="col">Preview check · 30 Dec 2026</th><th scope="col">Play</th><th scope="col">Concept</th></tr></thead><tbody><tr><td>Names reached by Tab at 390 px</td><td>0 of 3</td><td>3 of 3</td></tr><tr><td>Names reached by Tab at 1,280 px</td><td>0 of 3</td><td>3 of 3</td></tr><tr><td>Brand choices exposing pressed state</td><td>0</td><td>3</td></tr><tr><td>Page overflow at 390 px</td><td>0 px</td><td>0 px</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:670px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://www.techtris.dev/play" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The accordion and the brand choices do different jobs</h2><p>With focus on the first section’s collapse button, the next Tab went to section two at both widths. The three names within its illustration are outside the keyboard sequence. A visitor who wants to linger on one example has no dedicated key target for that name.</p><p>The illustration may be decorative by design. This proposal makes comparison an explicit action. It says nothing about the accessibility of a restaurant’s live checkout.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Give each name its own button</h2><p>Keep the decorative drawing hidden from assistive tools. Expose the buttons and menu text, leave focus on the selected name and update one polite live region. Native buttons handle Space and Enter.</p>
+<pre><code>buttons.forEach((button, i) =&gt; {
+  button.addEventListener(&#x27;click&#x27;, () =&gt; choose(i))
+})
+// Inside choose(index), before replacing the menu
+buttons.forEach((button, i) =&gt;
+  button.setAttribute(&#x27;aria-pressed&#x27;, String(index === i))
+)</code></pre><p class="kicker">Tests</p><pre><code class="pass">Three keyboard targets · one pressed at a time
+Enter and Space switch menus without moving focus
+14 order checks passed, including invalid prices and late replies</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>Open the concept separately. Tab from the original page link to Grove.
+Tab again and press Space. Luna should show a $4.50 slice.
+Press Tab, then Enter. Dawn should show a $5.00 latte.</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Two kinds of latte. Only one sells out.</h2><p>Choose Pier. Two oat lattes cost 25¢ more each, the bun costs 25¢ less and the whole milk latte drops out. Try a late reply, then a missing price. The sample uses local data and makes no requests to a provider.</p><div class="demo"><div id="tt-order">
+<style>
+#tt-order{max-width:640px;margin:auto;font:16px/1.5 Geist,system-ui,sans-serif;color:#172133}
+#tt-order *{box-sizing:border-box}
+#tt-order [hidden]{display:none}
+#tt-order .label{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:650}
+#tt-order .topline,#tt-order .receipt,#tt-order .bar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#tt-order .receipt{padding:16px 0;border-bottom:1px dashed #bbc3d0}
+#tt-order .bill{font-size:23px;letter-spacing:-.6px;font-weight:600}
+#tt-order .hint{font-size:14px;color:#49566c}
+#tt-order .bar{background:#f1efff;border-radius:15px;padding:6px;margin:18px 0 8px;gap:5px}
+#tt-order button{line-height:1.3;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:46px;color:#342a8d;background:white;border-radius:10px;padding:8px 13px;border:1px solid #aaa5ca}
+#tt-order .bar button{flex:1 1 88px;border:0;background:transparent}
+#tt-order button[aria-pressed=true],#tt-order #tt-next{background:#5643d9;color:white}
+#tt-order button:focus-visible{outline:3px solid #172133;outline-offset:2px}
+#tt-order button:hover{box-shadow:inset 0 0 0 2px #172133}
+#tt-order #tt-next{width:100%;margin:12px 0}
+#tt-order .delta{font-size:14px;font-weight:600;color:#7e3907}
+#tt-order .lower{color:#126047}
+#tt-order .testing{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+#tt-order .testing button{font-size:14px}
+#tt-order #tt-status{font-size:15px;font-weight:550;padding:12px;background:#f8fafc;border-left:3px solid #6454f0}
+#tt-order .quantity{font-feature-settings:"tnum";white-space:nowrap}
+</style>
+<div class="topline"><span class="label">Morning Club · Pickup</span><span class="hint">Previous order $15.50</span></div>
+<div class="bar" role="group" aria-label="Pickup location"><button data-tt="park" aria-pressed="true">Park</button><button data-tt="pier" aria-pressed="false">Pier</button></div>
+<div id="tt-status" role="status"></div>
+<div id="tt-lines"></div>
+<div class="receipt bill"><span>Available subtotal</span><span id="tt-total"></span></div>
+<div class="hint">USD before tax. This local simulation cannot send an order.</div>
+<button id="tt-next">Review</button>
+<div class="testing"><span class="label">Try a fault</span><button id="tt-late">Late reply</button><button id="tt-missing">Missing price</button><button id="tt-reset">Reset</button></div>
+</div>
+<script>
+(()=>{
+/* domain */
+const lines=[
+ {sku:'latte',option:'oat',name:'Oat latte',qty:2,cents:500},
+ {sku:'latte',option:'whole',name:'Whole milk latte',qty:1,cents:350},
+ {sku:'bake',option:'plain',name:'Butter bun',qty:1,cents:200}
+];
+const menus={
+ park:{store:'park',items:lines.map(({sku,option,cents})=>({sku,option,cents,available:true}))},
+ pier:{store:'pier',items:[
+  {sku:'latte',option:'oat',cents:525,available:true},
+  {sku:'latte',option:'whole',cents:350,available:false},
+  {sku:'bake',option:'plain',cents:175,available:true}
+ ]}
+};
+function review(order,menu,store,received,latest){
+ if(received!==latest || menu?.store!==store)return {state:'stale'};
+ const retry={state:'retry'};
+ if(!Array.isArray(menu.items))return retry;
+ const rows=[];
+ let total=0;
+ for(const line of order){
+  const matches=menu.items.filter(item=>item?.sku===line.sku && item.option===line.option);
+  if(matches.length!==1)return retry;
+  const {available,cents}=matches[0];
+  if(typeof available!=='boolean'||!Number.isSafeInteger(cents)||cents<0)return retry;
+  const amount=available?line.qty*cents:0;
+  total+=amount;
+  if(!Number.isSafeInteger(total))return retry;
+  const kind=!available?'unavailable':cents>line.cents?'higher':cents<line.cents?'lower':'same';
+  rows.push({...line,kind,amount,price:cents});
+ }
+ return {state:rows.some(row=>row.kind!=='unavailable')?'review':'empty',rows,total};
+}
+/* domain */
+const root=document.querySelector('#tt-order');
+const $=suffix=>root.querySelector('#tt-'+suffix);
+const money=c=>'$'+(c/100).toFixed(2);
+let current='park',version=0,bill;
+function show(menu,id){
+ const result=review(lines,menu,current,id,version);
+ if(result.state==='stale'){
+  $('status').textContent='Older reply ignored. '+(bill.state==='retry'?'The current menu still needs a retry.':'Your current selection is unchanged.');return;
+ }
+ bill=result;
+ $('lines').replaceChildren();
+ if(result.state==='retry'){
+  $('status').textContent='A menu price could not be verified. Retry before reviewing any items.';
+  $('total').textContent='Pending';$('next').textContent='Retry menu';$('next').hidden=false;return;
+ }
+ const removed=result.rows.filter(x=>x.kind==='unavailable').length;
+ const changed=result.rows.filter(x=>['higher','lower'].includes(x.kind)).length;
+ $('status').textContent=result.state==='empty'?'Nothing available here. Choose another location.':removed||changed?changed+' price changes. '+removed+' item unavailable and excluded. Check each change below.':'Park has all four items at the previous prices.';
+ for(const row of result.rows){
+  const el=document.createElement('div');el.className='receipt';
+  const detail=document.createElement('div'),title=document.createElement('strong'),note=document.createElement('div'),sum=document.createElement('b');
+  title.textContent=row.qty+' × '+row.name;
+  note.className=row.kind==='same'?'hint':'delta '+row.kind;
+  note.textContent=row.kind==='unavailable'?'Sold out · excluded':row.kind==='same'?money(row.price)+' each':money(row.cents)+' → '+money(row.price)+' each';
+  detail.append(title,note);sum.className='quantity';sum.textContent=row.kind==='unavailable'?'—':money(row.amount);
+  el.append(detail,sum);$('lines').append(el);
+ }
+ $('total').textContent=money(result.total);
+ $('next').textContent=removed?'Review without whole milk latte':'Review all four items';
+ $('next').hidden=result.state==='empty';
+}
+function select(store){
+ current=store;
+ root.querySelectorAll('[data-tt]').forEach(b=>b.setAttribute('aria-pressed',String(store===b.dataset.tt)));
+ show(menus[current],++version);
+}
+root.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>select(b.dataset.tt));
+$('late').onclick=()=>show(menus[current==='park'?'pier':'park'],version-1);
+$('missing').onclick=()=>{const m=structuredClone(menus[current]);delete m.items[0].cents;show(m,++version)};
+$('next').onclick=()=>{
+ if(bill.state==='retry'){select(current);return}
+ if($('next').textContent==='Back to changes'){select(current);return}
+ const count=bill.rows.reduce((n,x)=>n+(x.kind==='unavailable'?0:x.qty),0);
+ $('status').textContent='Review ready for '+(current==='park'?'Park':'Pier')+' · '+count+' items · '+money(bill.total)+'. No order sent.';
+ $('next').textContent='Back to changes';
+};
+$('reset').onclick=()=>select('park');
+select('park');
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-Stack Engineer, React &amp; React Native · Remote from Mumbai</p><h2 id="fit-h">Why I’d be good at this.</h2><p>My closest parallel is an app where the quality of an input determines what a user can safely do next.</p><div class="cards"><div class="card"><h3>Mobile and web</h3><p>At Taiuo Tech I worked on a skin analysis workflow across Expo, React Native, Next.js and FastAPI. It included checking photo quality before analysis.</p></div><div class="card"><h3>Provider responses</h3><p>That workflow also checked the structure of model responses. The same principle applies to a missing menu price. Ask for a fresh response before showing a subtotal.</p></div><div class="card"><h3>Rules a user can see</h3><p>My NMIMS timetable project paired React with the OR-Tools CP-SAT solver. A student needs to see why a slot is unavailable, much as a guest needs to know which item changed.</p></div><div class="card"><h3>Testable interactions</h3><p>My Human Graph project paired voice agents with Playwright and approvals. Here the checks cover both the selected menu and the focus position after a key press.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">A first improvement for Play</h2><p>I’d start with a short keyboard walkthrough of the preview, then compare the same saved basket on web and mobile after a location change.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-Stack Engineer, React &amp; React Native%20at%20Techtris">Email Kanishk</a><a class="btn alt" href="./resume.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 December 2026. Not affiliated with Techtris. Colours and type follow <a href="https://www.techtris.dev/play" rel="noopener nofollow">Techtris’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
