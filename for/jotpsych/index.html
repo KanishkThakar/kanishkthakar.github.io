@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A release gate for note checks, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Block the release, not the claim The fix, and a working demo for the Product Engineer (Remote) role at JotPsych. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Block the release, not the claim">
+<meta property="og:description" content="Block the release, not the claim The fix, and a working demo for the Product Engineer (Remote) role at JotPsych. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#fbf7fa;--text:#1a1840;--muted:#5a5878;--line:#e9dce4;--primary:#1e1b6b;--onPrimary:#ffffff;--accent:#7c3aed;--radius:12px;--display:'Archivo';--body:'Inter';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/jotpsych/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/jotpsych/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A release gate for note checks, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Block the release, not the claim The fix, and a working demo for the Product Engineer (Remote) role at JotPsych. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with JotPsych. <a href="https://jotpsych.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → JotPsych</span><span>Product Engineer (Remote) · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We&#x27;d rather hear it from an eval than from a clinician.”<cite>— <a href="https://jotpsych.com/careers-engineer-remote" rel="noopener nofollow" target="_blank">JotPsych, Product Engineer job page, read 29 Dec 2026</a></cite></blockquote>
+<h1>Block the release, not the claim</h1>
+<p class="lede">Eight made-up therapy notes, each with a known right answer. A new version of the note checker can go out only when it judges all eight correctly. Two of the three versions here have a bug, and the gate stops both. It is a demo made with AI coding tools, and no real patient data is used.</p>
+<div class="btns"><a class="btn" href="#demo">Run the gate</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · The remote Product Engineer job</div><div>Open on your careers page when read on 29 December 2026. It asks for evals for everything you ship.</div><a href="https://jotpsych.com/careers-engineer-remote" rel="noopener nofollow" target="_blank">https://jotpsych.com/careers-engineer-remote</a></li><li><div class="meta">29 Dec 2026 · Medicare billing article A57520</div><div>Source of the time bands, the separate codes for sessions with a medical visit, and the rule that visit time does not count as therapy time.</div><a href="https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=57520" rel="noopener nofollow" target="_blank">https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=57520</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two bugs that look like improvements</h2><p>Version 2 simplifies how minutes are counted. It forgets that a medical visit inside the session isn&#x27;t therapy time, so it passes one wrong code and warns about a right one.</p><p>Version 3 shows fewer warnings, which users might welcome. It does that by letting a note with no end time through.</p><p>The gate reports missed errors and false warnings separately, because they cost different things: a missed error can become a denied claim, and a false warning wastes a clinician&#x27;s time.</p><div class="tablewrap"><table><thead><tr><th scope="col">Version</th><th scope="col">Missed errors</th><th scope="col">False warnings</th><th scope="col">Release</th></tr></thead><tbody><tr><td>Version 1</td><td>0</td><td>0</td><td>Goes out</td></tr><tr><td>Version 2, simpler minutes</td><td>1 (note 5)</td><td>1 (note 6)</td><td>Blocked</td></tr><tr><td>Version 3, fewer warnings</td><td>1 (note 4)</td><td>0</td><td>Blocked</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">gate.js: the notes are the specification</h2><p>check() judges one note. gate() runs every note and allows a release only if all are right. The notes sit on the edges of the rules, at 15, 37, 45, 52 and 53 minutes, because that&#x27;s where a small change breaks things.</p><p>What this doesn&#x27;t cover: payer-specific rules, medical necessity, and anything a biller would know that Medicare&#x27;s article doesn&#x27;t say.</p>
+<pre><code>&#x27;use strict&#x27;;
+// A release gate for a psychotherapy note checker. Every note is made up. Time bands: CPT psychotherapy codes, counted in therapy minutes only.
+const BANDS = [[53, &#x27;90837&#x27;, &#x27;90838&#x27;], [38, &#x27;90834&#x27;, &#x27;90836&#x27;], [16, &#x27;90832&#x27;, &#x27;90833&#x27;]];   // [from minute, therapy alone, therapy with a medical visit]
+const NOTES = [                                              // em: minutes of medical visit inside the session. want: what a correct checker says
+  { id: 1, code: &#x27;90834&#x27;, from: &#x27;09:00&#x27;, to: &#x27;09:45&#x27;, em: 0, want: &#x27;ok&#x27;, why: &#x27;45 minutes fits 90834&#x27; },
+  { id: 2, code: &#x27;90837&#x27;, from: &#x27;10:00&#x27;, to: &#x27;10:52&#x27;, em: 0, want: &#x27;code&#x27;, why: &#x27;52 minutes is one short of 90837&#x27; },
+  { id: 3, code: &#x27;90837&#x27;, from: &#x27;11:00&#x27;, to: &#x27;11:53&#x27;, em: 0, want: &#x27;ok&#x27;, why: &#x27;53 minutes is the first that fits 90837&#x27; },
+  { id: 4, code: &#x27;90834&#x27;, from: &#x27;13:00&#x27;, to: &#x27;&#x27;, em: 0, want: &#x27;time&#x27;, why: &#x27;No end time and no total minutes in the note&#x27; },
+  { id: 5, code: &#x27;90838&#x27;, from: &#x27;14:00&#x27;, to: &#x27;15:00&#x27;, em: 15, want: &#x27;code&#x27;, why: &#x27;15 of the 60 minutes were a medical visit, so 45 are therapy&#x27; },
+  { id: 6, code: &#x27;90836&#x27;, from: &#x27;15:00&#x27;, to: &#x27;16:00&#x27;, em: 15, want: &#x27;ok&#x27;, why: &#x27;45 therapy minutes with a medical visit fits 90836&#x27; },
+  { id: 7, code: &#x27;90832&#x27;, from: &#x27;16:00&#x27;, to: &#x27;16:15&#x27;, em: 0, want: &#x27;short&#x27;, why: &#x27;15 minutes is too short for any therapy code&#x27; },
+  { id: 8, code: &#x27;90832&#x27;, from: &#x27;17:00&#x27;, to: &#x27;17:37&#x27;, em: 0, want: &#x27;ok&#x27;, why: &#x27;37 minutes is the last that fits 90832&#x27; },
+];
+const VERSIONS = {
+  &#x27;Version 1&#x27;: {},
+  &#x27;Version 2, simpler minutes&#x27;: { ignoreVisit: true },       // bug: counts the medical visit as therapy
+  &#x27;Version 3, fewer warnings&#x27;: { quietOnMissingTime: true }, // bug: lets a note with no end time through
+};
+const SAYS = { ok: &#x27;Fine to bill&#x27;, code: &#x27;Code does not match the time&#x27;, time: &#x27;Time is missing&#x27;, short: &#x27;Too short to bill&#x27; };
+const mins = t =&gt; { const [h, m] = t.split(&#x27;:&#x27;).map(Number); return h * 60 + m; };
+function check(n, v = {}) {                                  // one note in, one verdict out
+  if (!n.from || !n.to) return v.quietOnMissingTime ? &#x27;ok&#x27; : &#x27;time&#x27;;
+  const therapy = mins(n.to) - mins(n.from) - (v.ignoreVisit ? 0 : n.em), band = BANDS.find(b =&gt; therapy &gt;= b[0]);
+  if (!band) return &#x27;short&#x27;;
+  return n.code === band[n.em ? 2 : 1] ? &#x27;ok&#x27; : &#x27;code&#x27;;
+}
+function gate(v, notes = NOTES) {                            // a release goes out only when every note is judged correctly
+  const rows = notes.map(n =&gt; { const got = check(n, v); return { ...n, got, pass: got === n.want, missed: n.want !== &#x27;ok&#x27; &amp;&amp; got === &#x27;ok&#x27;, falseAlarm: n.want === &#x27;ok&#x27; &amp;&amp; got !== &#x27;ok&#x27; }; });
+  return { rows, wrong: rows.filter(r =&gt; !r.pass).length, missed: rows.filter(r =&gt; r.missed).length, falseAlarms: rows.filter(r =&gt; r.falseAlarm).length, ship: rows.every(r =&gt; r.pass) };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test gate.test.js), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test gate.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Three versions, eight notes</h2><p>Choose a version to see whether it may go out, then try a note of your own. Nothing is saved or sent.</p><div class="demo"><div><div id="jpV" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"></div>
+<div id="jpB" aria-live="polite" style="border-radius:12px;padding:16px 18px;border:1px solid var(--line);margin-bottom:16px"></div>
+<div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>Made-up note</th><th>Right answer</th><th>This version says</th></tr></thead><tbody id="jpR"></tbody></table></div>
+<h3 style="margin-top:24px">Try a note yourself</h3>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label style="flex:1 1 130px">Code<select id="jpC"></select></label><label style="flex:1 1 130px">Session minutes<input id="jpM" type="number" min="0" max="180" value="52"></label><label style="flex:1 1 130px">Medical visit minutes<input id="jpE" type="number" min="0" max="120" value="0"></label></div>
+<p id="jpO" aria-live="polite" style="font-weight:600"></p></div>
+<script>
+(function(){
+// A release gate for a psychotherapy note checker. Every note is made up. Time bands: CPT psychotherapy codes, counted in therapy minutes only.
+const BANDS = [[53, '90837', '90838'], [38, '90834', '90836'], [16, '90832', '90833']];   // [from minute, therapy alone, therapy with a medical visit]
+const NOTES = [                                              // em: minutes of medical visit inside the session. want: what a correct checker says
+  { id: 1, code: '90834', from: '09:00', to: '09:45', em: 0, want: 'ok', why: '45 minutes fits 90834' },
+  { id: 2, code: '90837', from: '10:00', to: '10:52', em: 0, want: 'code', why: '52 minutes is one short of 90837' },
+  { id: 3, code: '90837', from: '11:00', to: '11:53', em: 0, want: 'ok', why: '53 minutes is the first that fits 90837' },
+  { id: 4, code: '90834', from: '13:00', to: '', em: 0, want: 'time', why: 'No end time and no total minutes in the note' },
+  { id: 5, code: '90838', from: '14:00', to: '15:00', em: 15, want: 'code', why: '15 of the 60 minutes were a medical visit, so 45 are therapy' },
+  { id: 6, code: '90836', from: '15:00', to: '16:00', em: 15, want: 'ok', why: '45 therapy minutes with a medical visit fits 90836' },
+  { id: 7, code: '90832', from: '16:00', to: '16:15', em: 0, want: 'short', why: '15 minutes is too short for any therapy code' },
+  { id: 8, code: '90832', from: '17:00', to: '17:37', em: 0, want: 'ok', why: '37 minutes is the last that fits 90832' },
+];
+const VERSIONS = {
+  'Version 1': {},
+  'Version 2, simpler minutes': { ignoreVisit: true },       // bug: counts the medical visit as therapy
+  'Version 3, fewer warnings': { quietOnMissingTime: true }, // bug: lets a note with no end time through
+};
+const SAYS = { ok: 'Fine to bill', code: 'Code does not match the time', time: 'Time is missing', short: 'Too short to bill' };
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+function check(n, v = {}) {                                  // one note in, one verdict out
+  if (!n.from || !n.to) return v.quietOnMissingTime ? 'ok' : 'time';
+  const therapy = mins(n.to) - mins(n.from) - (v.ignoreVisit ? 0 : n.em), band = BANDS.find(b => therapy >= b[0]);
+  if (!band) return 'short';
+  return n.code === band[n.em ? 2 : 1] ? 'ok' : 'code';
+}
+function gate(v, notes = NOTES) {                            // a release goes out only when every note is judged correctly
+  const rows = notes.map(n => { const got = check(n, v); return { ...n, got, pass: got === n.want, missed: n.want !== 'ok' && got === 'ok', falseAlarm: n.want === 'ok' && got !== 'ok' }; });
+  return { rows, wrong: rows.filter(r => !r.pass).length, missed: rows.filter(r => r.missed).length, falseAlarms: rows.filter(r => r.falseAlarm).length, ship: rows.every(r => r.pass) };
+}
+
+const g=i=>document.getElementById(i);let cur=Object.keys(VERSIONS)[0];
+g('jpC').innerHTML=['90832','90834','90837','90833','90836','90838'].map(c=>'<option'+(c==='90837'?' selected':'')+'>'+c+'</option>').join('');
+function draw(){const r=gate(VERSIONS[cur]);
+g('jpV').innerHTML=Object.keys(VERSIONS).map(v=>'<button type="button" data-v="'+v+'" aria-pressed="'+(v===cur)+'" style="'+(v===cur?'':'background:var(--bg);color:var(--text);border:1px solid var(--muted)')+'">'+v+'</button>').join('');
+const c=r.ship?'#126b42':'#a32014';g('jpB').style.borderColor=c;
+g('jpB').innerHTML='<strong style="font-size:1.3rem;color:'+c+'">'+(r.ship?'Ready to release':'Release blocked')+'</strong><br>'+(r.ship?'All '+r.rows.length+' notes judged correctly.':r.wrong+' of '+r.rows.length+' notes judged wrongly. Errors missed: '+r.missed+'. False warnings: '+r.falseAlarms+'.');
+g('jpR').innerHTML=r.rows.map(n=>'<tr><td>Note '+n.id+': <strong>'+n.code+'</strong>, '+n.from+' to '+(n.to||'(blank)')+(n.em?', with '+n.em+' min medical visit':'')+'<br><span style="color:var(--muted)">'+n.why+'</span></td><td>'+SAYS[n.want]+'</td><td style="color:'+(n.pass?'#126b42':'#a32014')+'">'+(n.pass?'':'Wrong: ')+SAYS[n.got]+'</td></tr>').join('');tryOne();}
+function tryOne(){const m=+g('jpM').value,e=+g('jpE').value||0,ok=g('jpM').value!==''&&m>=0&&m<=180&&e>=0&&e<=m;
+if(!ok){g('jpO').textContent='Enter session minutes from 0 to 180, and a medical visit no longer than the session.';return;}
+const t='00:00',u=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');g('jpO').textContent=cur+' says: '+SAYS[check({code:g('jpC').value,from:t,to:u,em:e},VERSIONS[cur])]+'. Therapy time is '+(m-e)+' minutes.';}
+g('jpV').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;cur=v;draw();g('jpV').querySelector('[aria-pressed=true]').focus();});
+['jpC','jpM','jpE'].forEach(i=>g(i).addEventListener('input',tryOne));draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Product Engineer (Remote) · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai. I have about two years in software and no clinical or billing experience.</p><div class="cards"><div class="card"><h3>Building with agents</h3><p>I use Claude Code and Cursor every day. Claude Cursor, my open-source tool, was made with Claude Code.</p></div><div class="card"><h3>Checks before people rely on it</h3><p>My exam timetable generator for NMIMS has a separate validator, so the code that makes a timetable isn&#x27;t the code that judges it.</p></div><div class="card"><h3>UI to backend</h3><p>At Taiuo Tech I work on client projects with FastAPI, Next.js and React Native, including checking AI responses before a user sees them.</p></div><div class="card"><h3>Close to the mental health field</h3><p>I co-founded Soul Yatri, a wellness platform in India, and built a WhatsApp community of psychologists in four days.</p></div><div class="card"><h3>Your hours</h3><p>I can work at least four hours a day between 9 am and 6 pm Eastern.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which note would you add?</h2><p>Based in Mumbai, available immediately for remote contract work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Product Engineer (Remote)%20at%20JotPsych">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_JotPsych_Product_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with JotPsych. Colours and type follow <a href="https://jotpsych.com/" rel="noopener nofollow">JotPsych’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
