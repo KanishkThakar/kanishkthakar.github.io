@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charter week preview</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:740px;padding:22px;font:16px/1.5 Inter,system-ui;color:#111}article{border-radius:22px;background:#ffe756;padding:clamp(18px,4vw,40px);margin:20px 0}h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.04em}button{border:0;background:#111;color:white;border-radius:30px;padding:14px 20px;font:inherit;cursor:pointer}output{display:block;margin:20px 0;font-weight:bold}a{color:inherit}small{display:block;overflow-wrap:anywhere}</style>
+<small>Unofficial concept by Kanishk Thakar, not affiliated with SEARADAR</small>
+<article>01 &nbsp; / &nbsp; CHARTER PREVIEW<h1>Croatia, Greece or Italy?</h1>3+ cabins · Built from 2015 · Special offers<p>Original link &nbsp; 5–12 July 2025</p><button id="repair">Clear expired dates</button><output id="status" aria-live="polite">Two past dates in the link</output><small id="query"></small></article>
+Snapshot from 30 December 2026 · <a href="https://searadar.com/">Visit SEARADAR</a>
+<script>function clean(link, today) {
+  const u = new URL(link);
+  const q = u.searchParams;
+  const a = q.get('dateFrom'), b = q.get('dateTo');
+  if (!a || !b || a < today || b <= a) {
+    q.delete('dateFrom');
+    q.delete('dateTo');
+  }
+  return u.href;
+}
+const src='https://searadar.com/search?p=1&filter=croatia,greece,italy&cabinsRange=3-&boatYearsRange=2015-&dateFrom=2025-07-05&dateTo=2025-07-12&priceType=special';
+document.querySelector('#repair').onclick=()=>{
+document.querySelector('#query').textContent=decodeURIComponent(new URL(clean(src,'2026-12-30')).search);
+document.querySelector('#status').textContent='Flexible dates · 0 past dates · 5 other parameters retained';
+};</script></html>
