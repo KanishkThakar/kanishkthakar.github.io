@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One validator check, 419 bad intervals found · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A score should sit inside its own interval The fix, and a working demo for the Research Software Engineer (Core Maintainer) role at EvalEval Coalition. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A score should sit inside its own interval">
+<meta property="og:description" content="A score should sit inside its own interval The fix, and a working demo for the Research Software Engineer (Core Maintainer) role at EvalEval Coalition. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f4f6;--text:#0f0f11;--muted:#52545e;--line:#e4e4e7;--primary:#2c2e36;--onPrimary:#ffffff;--accent:#1f6f94;--radius:10px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/evaleval/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/evaleval/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One validator check, 419 bad intervals found · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A score should sit inside its own interval The fix, and a working demo for the Research Software Engineer (Core Maintainer) role at EvalEval Coalition. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with EvalEval Coalition. <a href="https://evalevalai.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → EvalEval Coalition</span><span>Research Software Engineer (Core Maintainer) · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Prefer a check to an instruction.”<cite>— <a href="https://github.com/evaleval/every_eval_ever/blob/main/AGENTS.md" rel="noopener nofollow" target="_blank">every_eval_ever, AGENTS.md, read 29 Dec 2026</a></cite></blockquote>
+<h1>A score should sit inside its own interval</h1>
+<p class="lede">Some published records store a confidence interval as an offset from the score, and the validator lets them through. This page adds the missing check and shows what it finds. Made for this application with Claude Code, in a local copy. Nothing was sent to your repository.</p>
+<div class="btns"><a class="btn" href="#demo">Try the check</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · Issue #417, by another contributor</div><div>Reports 1,979 intervals stored as offsets in five collections. It asks to repair the records; it doesn&#x27;t propose a check.</div><a href="https://github.com/evaleval/every_eval_ever/issues/417" rel="noopener nofollow" target="_blank">https://github.com/evaleval/every_eval_ever/issues/417</a></li><li><div class="meta">29 Dec 2026 · The validator today</div><div>At commit 00bb4c1, check_score_metadata tests that interval values are finite numbers, but doesn&#x27;t compare them with the score.</div><a href="https://github.com/evaleval/every_eval_ever/blob/main/every_eval_ever/validator/validation_core.py" rel="noopener nofollow" target="_blank">https://github.com/evaleval/every_eval_ever/blob/main/every_eval_ever/validator/validation_core.py</a></li><li><div class="meta">29 Dec 2026 · The public datastore</div><div>Up to 20 records read from each of its 185 collections, 2,645 in total.</div><a href="https://huggingface.co/datasets/evaleval/EEE_datastore" rel="noopener nofollow" target="_blank">https://huggingface.co/datasets/evaleval/EEE_datastore</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Five collections, and no false alarms</h2><p>Issue #417 found the problem by sampling the data. A check at the gate would stop the next one before it is published, whichever adapter writes it.</p><p>On 2,645 records, the check flagged 419 of 1,818 intervals. All of them are in the five collections the issue names. In the other 34 collections that have intervals, it flagged none of 1,399.</p><div class="tablewrap"><table><thead><tr><th scope="col">Collection</th><th scope="col">Intervals flagged in the sample</th><th scope="col">Records affected in the sample</th></tr></thead><tbody><tr><td>global-mmlu-lite</td><td>328 of 328</td><td>20 of 20</td></tr><tr><td>facts-grounding</td><td>60 of 60</td><td>20 of 20</td></tr><tr><td>apex-agents</td><td>21 of 21</td><td>13 of 20</td></tr><tr><td>ace</td><td>5 of 5</td><td>5 of 12</td></tr><tr><td>apex-v1</td><td>5 of 5</td><td>5 of 10</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">_interval_problem(), called from check_score_metadata()</h2><p>It reports swapped bounds, and any interval that doesn&#x27;t contain its score. If the interval brackets zero, the message says the bounds look like offsets. A tiny slack allows for rounding.</p><p>One question for the maintainers: some methods can place a score just outside its interval. None did in this sample, but the check should probably start as a warning. Your guide asks for agreement before a validator rule changes, so this would begin as an issue, not a pull request.</p>
+<pre><code>def _interval_problem(score: float, interval: Any) -&gt; str | None:
+    &quot;&quot;&quot;Say why an interval cannot hold absolute bounds around its score.&quot;&quot;&quot;
+    if not isinstance(interval, dict):
+        return None
+    lower, upper = interval.get(&#x27;lower&#x27;), interval.get(&#x27;upper&#x27;)
+    if not (_is_finite_number(lower) and _is_finite_number(upper)):
+        return None
+    if lower &gt; upper:
+        return f&#x27;lower {lower} is greater than upper {upper}&#x27;
+    slack = 1e-6 * max(1.0, abs(score))
+    if lower - slack &lt;= score &lt;= upper + slack:
+        return None
+    message = f&#x27;[{lower}, {upper}] does not contain the score {score}&#x27;
+    if lower &lt;= 0 &lt;= upper:
+        message += &#x27;; the bounds look like offsets from the score&#x27;
+    return message
+
+
+# in check_score_metadata(), after the finite-number checks
+problem = _interval_problem(score, confidence_interval)
+if problem:
+    warnings.append(
+        f&#x27;evaluation_results[{index}].score_details.&#x27;
+        f&#x27;uncertainty.confidence_interval: {problem}&#x27;
+    )
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 new tests passing, and the 2,411 existing tests still pass, 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>uv run pytest -q</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Five real records</h2><p>Pick a record to see what is stored today. Then add the score to both bounds, or type your own numbers.</p><div class="demo"><div class="ev"><style>
+.ev .f{display:flex;gap:12px;flex-wrap:wrap}.ev .f label{flex:1 1 130px}.ev input,.ev select{width:100%;box-sizing:border-box;font:inherit;padding:.5em;border:1px solid #8b8d96;border-radius:8px;background:#fff;color:#0f0f11}
+.ev button{min-height:42px;font:inherit;padding:.4em .9em;margin:.6em .4em 0 0}.ev svg{width:100%;max-width:520px;height:auto;display:block;margin:14px 0 4px}.ev #evV{border-left:5px solid #1c6b3a;background:#fff;border-radius:8px;padding:.7em .9em;overflow-wrap:anywhere}.ev #evV.bad{border-left-color:#a8370f}
+</style><p><label for="evS">A real record from the datastore</label><select id="evS"><option value="0">ace, GPT-5.2</option><option value="1">apex-agents, gpt-oss-120b</option><option value="2">apex-v1, Gemini 3 Flash</option><option value="3">facts-grounding, Claude Sonnet 4.6</option><option value="4">global-mmlu-lite, Claude Opus 5</option></select></p>
+<div class="f"><label>Score<input type="text" inputmode="decimal" id="evX"></label><label>Lower<input type="text" inputmode="decimal" id="evL"></label><label>Upper<input type="text" inputmode="decimal" id="evU"></label></div>
+<svg viewBox="0 0 380 78" role="img" aria-label="The interval and the score on one line"><line x1="20" x2="362" y1="44" y2="44" stroke="#8b8d96" stroke-width="2"/><g id="evG"></g></svg>
+<p id="evV" aria-live="polite"></p><button type="button" id="evA">Add the score to both bounds</button><button type="button" id="evR">Back to the stored record</button></div>
+<script>
+(function(){
+// Browser copy of the Python check, so the page can run it. Says why an interval cannot hold absolute bounds around its score, or returns null.
+const finite = v => typeof v === 'number' && Number.isFinite(v);
+function intervalProblem(score, interval) {
+  if (!interval || typeof interval !== 'object') return null;
+  const { lower, upper } = interval;
+  if (!finite(lower) || !finite(upper)) return null;
+  if (lower > upper) return `lower ${lower} is greater than upper ${upper}`;
+  const slack = 1e-6 * Math.max(1, Math.abs(score));
+  if (lower - slack <= score && score <= upper + slack) return null;
+  return `[${lower}, ${upper}] does not contain the score ${score}` + (lower <= 0 && upper >= 0 ? '; the bounds look like offsets from the score' : '');
+}
+
+const REAL=[["ace, GPT-5.2", 0.515, -0.032, 0.032], ["apex-agents, gpt-oss-120b", 0.047, -0.014, 0.014], ["apex-v1, Gemini 3 Flash", 0.64, -0.022, 0.022], ["facts-grounding, Claude Sonnet 4.6", 0.5623906705539359, -0.023478933660544, 0.023478933660544], ["global-mmlu-lite, Claude Opus 5", 0.9597, -0.0068, 0.0068]],g=i=>document.getElementById(i),num=i=>{const t=g(i).value.trim();return t===""||!Number.isFinite(+t)?NaN:+t},short=v=>String(+v.toFixed(4));
+function load(){const r=REAL[+g("evS").value];g("evX").value=r[1];g("evL").value=r[2];g("evU").value=r[3];draw()}
+function draw(){const s=num("evX"),l=num("evL"),u=num("evU"),V=g("evV");if([s,l,u].some(Number.isNaN)){V.className="bad";V.textContent="Enter three numbers.";g("evG").innerHTML="";return}
+const p=intervalProblem(s,{lower:l,upper:u});V.className=p?"bad":"";V.textContent=p?"Reported: "+p+".":"Passes: the score is inside its interval.";
+const a=Math.min(s,l,u,0),b=Math.max(s,l,u),w=(b-a)||1,x=v=>26+326*(v-a)/w,c=p?"#a8370f":"#1c6b3a",x1=x(Math.min(l,u)),x2=Math.max(x(Math.max(l,u)),x1+3);
+g("evG").innerHTML='<rect x="'+x1+'" y="36" width="'+(x2-x1)+'" height="16" rx="4" fill="'+c+'" opacity=".45"/><circle cx="'+x(s)+'" cy="44" r="8" fill="#0f0f11"/><text x="'+x(s)+'" y="24" font-size="15" text-anchor="'+(x(s)>290?"end":x(s)<90?"start":"middle")+'" fill="#0f0f11">score '+short(s)+'</text><text x="'+(x1>210?x2:x1)+'" y="72" font-size="15" text-anchor="'+(x1>210?"end":"start")+'" fill="#0f0f11">'+short(l)+" to "+short(u)+"</text>"}
+g("evS").addEventListener("change",load);["evX","evL","evU"].forEach(i=>g(i).addEventListener("input",draw));g("evR").addEventListener("click",load);
+g("evA").addEventListener("click",()=>{const s=num("evX"),l=num("evL"),u=num("evU");if([s,l,u].some(Number.isNaN)||!intervalProblem(s,{lower:l,upper:u}))return;g("evL").value=+(s+l).toFixed(12);g("evU").value=+(s+u).toFixed(12);draw()});load();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Research Software Engineer (Core Maintainer) · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I study Data Science and build software in Python and TypeScript.</p><div class="cards"><div class="card"><h3>A result that didn&#x27;t travel</h3><p>I co-authored LeafScope. Its models averaged 99.41% on our own test images and 17.51% on 99 outside photos. That gap is why evaluation records interest me.</p></div><div class="card"><h3>Python and TypeScript</h3><p>Client projects at Taiuo Tech with FastAPI and Next.js, including checks on the structure of model responses.</p></div><div class="card"><h3>Checks before trust</h3><p>My exam timetable generator pairs its scheduler with a separate, independent validator.</p></div><div class="card"><h3>Open source</h3><p>Claude Cursor is my public project: it shows where an AI agent is clicking. Made with Claude Code.</p></div><div class="card"><h3>What would be new</h3><p>Maintaining a busy community repository, and Parquet and DuckDB. I&#x27;d start with the pull request queue.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next record that shouldn&#x27;t have passed.</h2><p>Remote from Mumbai. I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Research Software Engineer (Core Maintainer)%20at%20EvalEval Coalition">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_EvalEval_Coalition_Research_Software_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with EvalEval Coalition. Colours and type follow <a href="https://evalevalai.com/" rel="noopener nofollow">EvalEval Coalition’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
