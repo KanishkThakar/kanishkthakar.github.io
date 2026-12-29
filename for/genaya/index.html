@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two small files that connect Genaya&#x27;s links to its app · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Tap a Genaya link on a phone, and it can&#x27;t open your app yet. The fix, and a working demo for the Mobile Engineer (React Native / Expo) role at Genaya. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8fafc">
+<meta property="og:title" content="Tap a Genaya link on a phone, and it can&#x27;t open your app yet.">
+<meta property="og:description" content="Tap a Genaya link on a phone, and it can&#x27;t open your app yet. The fix, and a working demo for the Mobile Engineer (React Native / Expo) role at Genaya. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f8fafc;--surface:#ffffff;--text:#0f172a;--muted:#475569;--line:#cbd5e1;--primary:#1d4ed8;--onPrimary:#ffffff;--accent:#1d4ed8;--radius:10px;--display:'Figtree';--body:'Figtree';--mono:'Geist Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/genaya/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/genaya/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Two small files that connect Genaya&#x27;s links to its app · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Tap a Genaya link on a phone, and it can&#x27;t open your app yet. The fix, and a working demo for the Mobile Engineer (React Native / Expo) role at Genaya. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Genaya. <a href="https://www.genaya.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Genaya</span><span>Mobile Engineer (React Native / Expo) · Remote, work from anywhere</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“every screen you ship gets used in the field the next morning”<cite>— <a href="https://www.genaya.com/careers" rel="noopener nofollow" target="_blank">Genaya, Mobile Engineer post, read 30 Dec 2026</a></cite></blockquote>
+<h1>Tap a Genaya link on a phone, and it can&#x27;t open your app yet.</h1>
+<p class="lede">Phones read two public files to decide whether a link opens an app. Yours aren&#x27;t finished: Apple&#x27;s names the app but lists no addresses, and Android&#x27;s is empty. Here&#x27;s a tester, with draft files that fix it. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try a link</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · iPhone, app.genaya.com</div><div>The file names com.genaya.mobile, but &quot;components&quot; is an empty list, so there&#x27;s no address to match. Apple&#x27;s own copy says the same.</div><a href="https://app.genaya.com/.well-known/apple-app-site-association" rel="noopener nofollow" target="_blank">https://app.genaya.com/.well-known/apple-app-site-association</a></li><li><div class="meta">30 Dec 2026 · Android, app.genaya.com</div><div>The file is an empty list, so Android can&#x27;t verify the app for this site.</div><a href="https://app.genaya.com/.well-known/assetlinks.json" rel="noopener nofollow" target="_blank">https://app.genaya.com/.well-known/assetlinks.json</a></li><li><div class="meta">30 Dec 2026 · Android, www.genaya.com</div><div>Google&#x27;s checker rejects the shared-login file: &quot;must contain at least one certificate&quot;.</div><a href="https://www.genaya.com/.well-known/assetlinks.json" rel="noopener nofollow" target="_blank">https://www.genaya.com/.well-known/assetlinks.json</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What it means for a crew in the field</h2><p>Someone gets a text with a link to a job and taps it. Today the browser opens, and they may have to sign in again. With both files filled in, the installed app can open on that job.</p><p>The third file affects sign-in. It&#x27;s meant to let Android offer a password saved on the website inside the app, and your mobile page promises the same login as web. You may have left links off on purpose while the app catches up.</p><div class="tablewrap"><table><thead><tr><th scope="col">File</th><th scope="col">Today</th><th scope="col">Needs</th></tr></thead><tbody><tr><td>Apple, app.genaya.com</td><td>App named, no addresses</td><td>The addresses the app can show</td></tr><tr><td>Google, app.genaya.com</td><td>Empty list</td><td>App name, link permission, fingerprint</td></tr><tr><td>Google, www.genaya.com</td><td>No fingerprint</td><td>The fingerprint from Play Console</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">links.js: what a phone would decide</h2><p>It follows Apple&#x27;s rule order, where the first match decides, and handles wildcards, queries and the older paths style. The drafts keep login and sign-up in the browser.</p><p>The files are half of the job. The Expo app also needs associatedDomains for iPhone and an autoVerify intent filter for Android, then a new build. I can&#x27;t see whether those are set. I don&#x27;t know your real routes either, so /appointments/1042 is an example, and the fingerprint is the one from Google&#x27;s documentation.</p>
+<pre><code>&#x27;use strict&#x27;;
+// Reads the two public files that decide whether a web link opens in an app: Apple&#x27;s apple-app-site-association and Google&#x27;s assetlinks.json.
+const glob = p =&gt; new RegExp(&#x27;^&#x27; + [...p].map(c =&gt; c === &#x27;*&#x27; ? &#x27;.*&#x27; : c === &#x27;?&#x27; ? &#x27;.&#x27; : c.replace(/[.+^${}()|[\]\\]/g, &#x27;\\$&amp;&#x27;)).join(&#x27;&#x27;) + &#x27;$&#x27;, &#x27;s&#x27;);
+function fits(rule, url) {                                    // one Apple &quot;component&quot;: path, query and fragment must all match
+  if (rule[&#x27;/&#x27;] !== undefined &amp;&amp; !glob(rule[&#x27;/&#x27;]).test(url.pathname)) return false;
+  if (rule[&#x27;#&#x27;] !== undefined &amp;&amp; !glob(rule[&#x27;#&#x27;]).test(url.hash.slice(1))) return false;
+  const q = rule[&#x27;?&#x27;];
+  if (typeof q === &#x27;string&#x27;) return glob(q).test(url.search.slice(1));
+  return !q || Object.entries(q).every(([k, v]) =&gt; url.searchParams.has(k) &amp;&amp; glob(v).test(url.searchParams.get(k)));
+}
+const read = text =&gt; { try { return JSON.parse(text); } catch { return null; } };
+function iphone(text, address, app) {
+  const file = read(text), url = new URL(address);
+  if (!file) return { opens: false, why: &quot;The file isn&#x27;t valid JSON.&quot; };
+  const mine = (file.applinks?.details || []).filter(d =&gt; [...(d.appIDs || []), d.appID].includes(app));
+  if (!mine.length) return { opens: false, why: &#x27;The file has no entry for this app.&#x27; };
+  const rules = mine.flatMap(d =&gt; d.components || (d.paths || []).map(p =&gt; p.startsWith(&#x27;NOT &#x27;) ? { &#x27;/&#x27;: p.slice(4), exclude: true } : { &#x27;/&#x27;: p }));
+  if (!rules.length) return { opens: false, why: &#x27;The app is named, but no addresses are listed.&#x27; };
+  const hit = rules.find(r =&gt; fits(r, url));                    // the first rule that matches decides
+  if (!hit) return { opens: false, why: &#x27;No rule matches this address.&#x27; };
+  return hit.exclude ? { opens: false, why: `A rule keeps ${hit[&#x27;/&#x27;] ?? &#x27;this address&#x27;} in the browser.` } : { opens: true, why: `Matched by the rule ${hit[&#x27;/&#x27;] ?? &#x27;*&#x27;}.` };
+}
+const FINGERPRINT = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/;
+function android(text, app, relation = &#x27;handle_all_urls&#x27;) {
+  const list = read(text);
+  if (!Array.isArray(list)) return { ok: false, why: &quot;The file isn&#x27;t a valid list.&quot; };
+  if (!list.length) return { ok: false, why: &#x27;The list is empty.&#x27; };
+  const mine = list.filter(s =&gt; s.target?.package_name === app &amp;&amp; (s.relation || []).includes(&#x27;delegate_permission/common.&#x27; + relation));
+  if (!mine.length) return { ok: false, why: &#x27;Nothing here gives this app that permission.&#x27; };
+  const keys = mine.flatMap(s =&gt; s.target.sha256_cert_fingerprints || []);
+  if (!keys.length) return { ok: false, why: &quot;The app&#x27;s signing fingerprint is missing.&quot; };
+  return keys.every(k =&gt; FINGERPRINT.test(k)) ? { ok: true, why: &#x27;The app is named with a fingerprint in the right format.&#x27; } : { ok: false, why: &quot;A fingerprint isn&#x27;t 32 pairs of capital letters and digits.&quot; };
+}
+module.exports = { iphone, android };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test links.test.js), 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test links.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">One link, two phones</h2><p>Switch to my draft files, or edit them. Try /login too: it stays in the browser on iPhone.</p><div class="demo"><div class="gn"><style>
+.gn .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1em}.gn label{display:block;font-weight:600;margin:.6em 0 .3em}.gn textarea,.gn input{width:100%;box-sizing:border-box;padding:.7em .8em;border:1px solid #64748b;border-radius:10px;background:#fff;color:#0f172a}.gn textarea{font:400 .82em/1.5 ui-monospace,Menlo,monospace}.gn input{font:inherit;min-height:46px}
+.gn button{min-height:42px;font:inherit;padding:.4em .9em;margin:0 .4em .4em 0;border-radius:10px}.gn button[aria-pressed=false]{background:#fff;color:#1d4ed8;border:1px solid #1d4ed8}
+.gn .c{background:#fff;border:1px solid #cbd5e1;border-left:5px solid #b3261e;border-radius:10px;padding:.7em 1em}.gn .c.ok{border-left-color:#0f7a4f}.gn .c p{margin:.15em 0}.gn .c strong{font-size:1.15em}.gn .r{margin-top:1em}
+</style><div><button type="button" id="gnL" aria-pressed="true">Your live files</button><button type="button" id="gnD" aria-pressed="false">My draft files</button></div><label for="gnU">Someone taps this link</label><input id="gnU" autocomplete="off" spellcheck="false"><div class="g r" aria-live="polite"><div class="c" id="gnI"></div><div class="c" id="gnA"></div></div><div class="g"><div><label for="gnP">apple-app-site-association</label><textarea id="gnP" rows="13" spellcheck="false" wrap="off"></textarea></div><div><label for="gnG">assetlinks.json</label><textarea id="gnG" rows="13" spellcheck="false" wrap="off"></textarea></div></div></div>
+<script>
+(function(){
+// Reads the two public files that decide whether a web link opens in an app: Apple's apple-app-site-association and Google's assetlinks.json.
+const glob = p => new RegExp('^' + [...p].map(c => c === '*' ? '.*' : c === '?' ? '.' : c.replace(/[.+^${}()|[\]\\]/g, '\\$&')).join('') + '$', 's');
+function fits(rule, url) {                                    // one Apple "component": path, query and fragment must all match
+  if (rule['/'] !== undefined && !glob(rule['/']).test(url.pathname)) return false;
+  if (rule['#'] !== undefined && !glob(rule['#']).test(url.hash.slice(1))) return false;
+  const q = rule['?'];
+  if (typeof q === 'string') return glob(q).test(url.search.slice(1));
+  return !q || Object.entries(q).every(([k, v]) => url.searchParams.has(k) && glob(v).test(url.searchParams.get(k)));
+}
+const read = text => { try { return JSON.parse(text); } catch { return null; } };
+function iphone(text, address, app) {
+  const file = read(text), url = new URL(address);
+  if (!file) return { opens: false, why: "The file isn't valid JSON." };
+  const mine = (file.applinks?.details || []).filter(d => [...(d.appIDs || []), d.appID].includes(app));
+  if (!mine.length) return { opens: false, why: 'The file has no entry for this app.' };
+  const rules = mine.flatMap(d => d.components || (d.paths || []).map(p => p.startsWith('NOT ') ? { '/': p.slice(4), exclude: true } : { '/': p }));
+  if (!rules.length) return { opens: false, why: 'The app is named, but no addresses are listed.' };
+  const hit = rules.find(r => fits(r, url));                    // the first rule that matches decides
+  if (!hit) return { opens: false, why: 'No rule matches this address.' };
+  return hit.exclude ? { opens: false, why: `A rule keeps ${hit['/'] ?? 'this address'} in the browser.` } : { opens: true, why: `Matched by the rule ${hit['/'] ?? '*'}.` };
+}
+const FINGERPRINT = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/;
+function android(text, app, relation = 'handle_all_urls') {
+  const list = read(text);
+  if (!Array.isArray(list)) return { ok: false, why: "The file isn't a valid list." };
+  if (!list.length) return { ok: false, why: 'The list is empty.' };
+  const mine = list.filter(s => s.target?.package_name === app && (s.relation || []).includes('delegate_permission/common.' + relation));
+  if (!mine.length) return { ok: false, why: 'Nothing here gives this app that permission.' };
+  const keys = mine.flatMap(s => s.target.sha256_cert_fingerprints || []);
+  if (!keys.length) return { ok: false, why: "The app's signing fingerprint is missing." };
+  return keys.every(k => FINGERPRINT.test(k)) ? { ok: true, why: 'The app is named with a fingerprint in the right format.' } : { ok: false, why: "A fingerprint isn't 32 pairs of capital letters and digits." };
+}
+
+const g=i=>document.getElementById(i),F={"live-apple": "{\n  \"applinks\": {\n    \"apps\": [],\n    \"details\": [\n      {\n        \"appIDs\": [\"86HXF8DZ5A.com.genaya.mobile\"],\n        \"components\": []\n      }\n    ]\n  }\n}", "live-android-app": "[]", "draft-apple": "{\n  \"applinks\": {\n    \"details\": [\n      {\n        \"appIDs\": [\"86HXF8DZ5A.com.genaya.mobile\"],\n        \"components\": [\n          { \"/\": \"/login*\", \"exclude\": true },\n          { \"/\": \"/signup*\", \"exclude\": true },\n          { \"/\": \"/*\" }\n        ]\n      }\n    ]\n  }\n}", "draft-android": "[\n  {\n    \"relation\": [\"delegate_permission/common.handle_all_urls\"],\n    \"target\": {\n      \"namespace\": \"android_app\",\n      \"package_name\": \"com.genaya.mobile\",\n      \"sha256_cert_fingerprints\": [\n        \"14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5\"\n      ]\n    }\n  }\n]"};
+function card(id,name,ok,yes,no,why){const c=g(id),p=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e},s=document.createElement("p");s.append(p("strong",ok?yes:no));c.className="c"+(ok?" ok":"");c.replaceChildren(p("p",name),s,p("p",why))}
+function draw(){let u=g("gnU").value.trim();try{new URL(u)}catch{card("gnI","iPhone",false,"","Type a full address","It should start with https://");card("gnA","Android",false,"","Type a full address","It should start with https://");return}
+const i=iphone(g("gnP").value,u,"86HXF8DZ5A.com.genaya.mobile"),a=android(g("gnG").value,"com.genaya.mobile");card("gnI","iPhone",i.opens,"Opens the app","Stays in the browser",i.why);card("gnA","Android",a.ok,"Can be verified","Can't be verified",a.why)}
+function show(k){g("gnL").setAttribute("aria-pressed",k==="live");g("gnD").setAttribute("aria-pressed",k==="draft");g("gnP").value=F[k+"-apple"];g("gnG").value=F[k==="live"?"live-android-app":"draft-android"];draw()}
+g("gnU").value="https://app.genaya.com/appointments/1042";g("gnL").addEventListener("click",()=>show("live"));g("gnD").addEventListener("click",()=>show("draft"));["gnU","gnP","gnG"].forEach(i=>g(i).addEventListener("input",draw));show("live");
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Mobile Engineer (React Native / Expo) · Remote, work from anywhere</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a software engineer who builds with React Native and Expo.</p><div class="cards"><div class="card"><h3>React Native</h3><p>At Taiuo Tech I built skin-analysis screens in Expo and React Native, with checks that reject a poor photo before it&#x27;s processed.</p></div><div class="card"><h3>Behind the app</h3><p>FastAPI and Next.js on the same product, with every response checked before it&#x27;s shown.</p></div><div class="card"><h3>Voice</h3><p>Soul Yatri Voice, my speech project, streams audio both ways and lets people interrupt.</p></div><div class="card"><h3>The field</h3><p>I ran operations at Go Shoonya for almost three years, so I know who gets the call when a tool doesn&#x27;t work.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t shipped WebRTC calling in a mobile app, or used Firestore. I have about 2 years in software.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Your paid exercise sounds like a good first step.</h2><p>Mumbai, UTC+5:30. I can work US hours and start immediately, remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mobile Engineer (React Native / Expo)%20at%20Genaya">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Genaya_Mobile_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Genaya. Colours and type follow <a href="https://www.genaya.com/" rel="noopener nofollow">Genaya’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
