@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A weekly series, with week 1 written, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Spot the mistake The fix, and a working demo for the Social Media Manager (XP-SOC-2026-002) role at X-Pilot. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050509">
+<meta property="og:title" content="Spot the mistake">
+<meta property="og:description" content="Spot the mistake The fix, and a working demo for the Social Media Manager (XP-SOC-2026-002) role at X-Pilot. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#050509;--surface:#0c0d16;--text:#f4f5ff;--muted:#b6bbd6;--line:#2b3052;--primary:#a5b4fc;--onPrimary:#0a0b14;--accent:#a5b4fc;--radius:12px;--display:'Bricolage Grotesque';--body:'Geist';--mono:'Geist Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/x-pilot/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/x-pilot/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A weekly series, with week 1 written, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Spot the mistake The fix, and a working demo for the Social Media Manager (XP-SOC-2026-002) role at X-Pilot. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with X-Pilot. <a href="https://x-pilot.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → X-Pilot</span><span>Social Media Manager (XP-SOC-2026-002) · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“repeating an incorrect equation will not correct it”<cite>— <a href="https://x-pilot.ai/products/deterministic-rendering" rel="noopener nofollow" target="_blank">X-Pilot, Deterministic Rendering page, read 29 Dec 2026</a></cite></blockquote>
+<h1>Spot the mistake</h1>
+<p class="lede">The best line on your site is a warning, so I turned it into a series. A short clip shows a formula with one mistake. People stop to find it. The fix shows why a video needs checking before it&#x27;s exported. Week 1 is written below. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Find the first mistake</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · Deterministic Rendering</div><div>Says plainly that rendering repeats what was approved, and doesn&#x27;t make it true.</div><a href="https://x-pilot.ai/products/deterministic-rendering" rel="noopener nofollow" target="_blank">https://x-pilot.ai/products/deterministic-rendering</a></li><li><div class="meta">29 Dec 2026 · Accuracy and review</div><div>Four checkpoints before export: source, outline, scenes and preview. The posts below use only these facts.</div><a href="https://x-pilot.ai/products/accuracy" rel="noopener nofollow" target="_blank">https://x-pilot.ai/products/accuracy</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Why this could work for teachers and trainers</h2><p>Your buyers know their subject. A small mistake is hard for them to scroll past, and the comments fill with people explaining it. That&#x27;s a better conversation than another feature list.</p><p>It also suits the product. The post is about checking, and checking is what X-Pilot asks people to do. I haven&#x27;t seen your numbers, so I&#x27;d test week 1 against your usual posts before planning ten more.</p><div class="tablewrap"><table><thead><tr><th scope="col">Week</th><th scope="col">Topic</th><th scope="col">What people see</th></tr></thead><tbody><tr><td>1</td><td>Chemistry</td><td>CH₄ + O₂ → CO₂ + 2 H₂O</td></tr><tr><td>2</td><td>Physics</td><td>momentum = mass ÷ velocity</td></tr><tr><td>3</td><td>Algebra</td><td>(a + b)² = a² + b²</td></tr><tr><td>4</td><td>Python</td><td>range(1, 10) counts from 1 to 10</td></tr><tr><td>5</td><td>Speed</td><td>60 km/h for 30 minutes = 120 km</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">series.js: checks before anything is posted</h2><p>check() stops a post that&#x27;s too long, promises more than your product page does, or hides who&#x27;s writing on Reddit. The tests also check the science: the oxygen has to balance after the fix, and not before.</p><p>The posts are drafts. I&#x27;d want someone on your team to read them, especially the Reddit one, because each community has its own rules.</p>
+<pre><code>&#x27;use strict&#x27;;
+// &quot;Spot the mistake&quot;: five weekly clips, the posts for week 1, and the checks a post must pass before it goes out.
+const SERIES = [
+  { week: 1, topic: &#x27;Chemistry&#x27;, parts: [&#x27;CH₄&#x27;, &#x27;+&#x27;, &#x27;O₂&#x27;, &#x27;→&#x27;, &#x27;CO₂&#x27;, &#x27;+&#x27;, &#x27;2 H₂O&#x27;], wrong: 2, fix: &#x27;2 O₂&#x27;, why: &#x27;Four oxygen atoms come out, so four must go in. O₂ alone brings two.&#x27; },
+  { week: 2, topic: &#x27;Physics&#x27;, parts: [&#x27;momentum&#x27;, &#x27;=&#x27;, &#x27;mass&#x27;, &#x27;÷&#x27;, &#x27;velocity&#x27;], wrong: 3, fix: &#x27;×&#x27;, why: &#x27;Momentum is mass times velocity. Heavier or faster means more of it.&#x27; },
+  { week: 3, topic: &#x27;Algebra&#x27;, parts: [&#x27;(a + b)²&#x27;, &#x27;=&#x27;, &#x27;a²&#x27;, &#x27;+&#x27;, &#x27;b²&#x27;], wrong: 3, fix: &#x27;+ 2ab +&#x27;, why: &#x27;Try a = 1 and b = 1. The left side is 4. The right side is 2.&#x27; },
+  { week: 4, topic: &#x27;Python&#x27;, parts: [&#x27;range(1, 10)&#x27;, &#x27;counts from&#x27;, &#x27;1&#x27;, &#x27;to&#x27;, &#x27;10&#x27;], wrong: 4, fix: &#x27;9&#x27;, why: &#x27;The end number is left out, so the last one is 9.&#x27; },
+  { week: 5, topic: &#x27;Speed&#x27;, parts: [&#x27;60 km/h&#x27;, &#x27;for&#x27;, &#x27;30 minutes&#x27;, &#x27;=&#x27;, &#x27;120 km&#x27;], wrong: 4, fix: &#x27;30 km&#x27;, why: &#x27;Half an hour at 60 km/h covers half of 60.&#x27; },
+];
+const POSTS = {
+  X: &#x27;CH₄ + O₂ → CO₂ + 2 H₂O\n\nSpot the mistake?\n\nIt needs 2 O₂. An AI draft can make this slip too, so X-Pilot lets you check the source, the outline, each scene and the full preview before you export.\n\nWhat was the last error you caught in a lesson?&#x27;,
+  LinkedIn: &#x27;This equation is wrong: CH₄ + O₂ → CO₂ + 2 H₂O\n\nFour oxygen atoms come out and only two go in. It should be 2 O₂.\n\nIn a slide, someone fixes it in ten seconds. In a finished video, it often stays, because nobody wants to start again.\n\nThat is why X-Pilot stops you four times before export: source, outline, scenes, preview. The formula is drawn from code, so you correct that scene, look again, and approve it.\n\nThe tool does not know chemistry better than your expert. It gives the expert a place to say no.\n\nWho checks your training videos before they go out?&#x27;,
+  Reddit: &#x27;How do you get a subject expert to review a course video without watching it five times?\n\nI work with X-Pilot, so I am biased. I am asking because every team seems to do this differently.\n\nOne approach is to review in stages: first the source and outline, then each scene, then the full video once. The expert catches a wrong formula while it is still one scene.\n\nWhat works for you? Has anyone found a way to do the final check without a full watch?&#x27;,
+};
+const REEL = [
+  { from: 0, to: 3, see: &#x27;CH₄ + O₂ → CO₂ + 2 H₂O fills the screen&#x27;, say: &#x27;This equation is wrong. Can you see it?&#x27; },
+  { from: 3, to: 7, see: &#x27;A three-second timer, no other movement&#x27;, say: &#x27;Count the oxygen.&#x27; },
+  { from: 7, to: 12, see: &#x27;Two atoms light up on the left, four on the right&#x27;, say: &#x27;Two go in. Four come out. That can\&#x27;t be right.&#x27; },
+  { from: 12, to: 17, see: &#x27;Someone types the fix, and the scene redraws with 2 O₂&#x27;, say: &#x27;So the reviewer fixes the scene and looks again.&#x27; },
+  { from: 17, to: 20, see: &#x27;Correct equation, small logo&#x27;, say: &#x27;Check it before your students do.&#x27; },
+];
+const LIMIT = { X: 280, LinkedIn: 3000, Reddit: 40000 };
+const HYPE = /revolution|game.?chang|unlock|effortless|supercharge|seamless|100% accurate|guarantee|never wrong|perfect every/i;
+function check(where, text) {
+  const n = [...text].length, bad = [];
+  if (n &gt; LIMIT[where]) bad.push(`${n - LIMIT[where]} characters too long`);
+  if (HYPE.test(text)) bad.push(&#x27;Says more than the product page does&#x27;);
+  if (where === &#x27;Reddit&#x27; &amp;&amp; !/I work (?:with|for|at) X-Pilot/i.test(text)) bad.push(&#x27;Say who you work for&#x27;);
+  if (!/\?\s*$/.test(text)) bad.push(&#x27;End with a question people can answer&#x27;);
+  return { length: n, ok: !bad.length, bad };
+}
+function pace(reel) {                                                  // slow enough to follow: at most three spoken words a second
+  return reel.map(s =&gt; ({ ...s, words: s.say.split(/\s+/).length, ok: s.say.split(/\s+/).length &lt;= (s.to - s.from) * 3 }));
+}
+const pick = (item, i) =&gt; ({ right: i === item.wrong, fixed: item.parts.map((p, n) =&gt; n === item.wrong ? item.fix : p).join(&#x27; &#x27;) });
+module.exports = { SERIES, POSTS, REEL, LIMIT, check, pace, pick };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test series.test.js), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test series.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Five clips, and week 1 for four places</h2><p>Find the mistake, then switch between X, LinkedIn, Reddit and the 20-second reel.</p><div class="demo"><div class="xp"><style>
+.xp button{min-height:44px;font:inherit;padding:.4em .9em;margin:0 .4em .6em 0;border-radius:10px}.xp button[aria-pressed=false]{background:transparent;color:#c3cbff;border:1px solid #818cf8}
+.xp .q{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 1em}.xp .q button{margin:0;font-size:1.25em;background:#11131f;color:#f4f5ff;border:1px solid #4b5185}.xp .q button.y{background:#0f3d2c;border-color:#34d399}.xp .q button.n{background:#46191f;border-color:#f87171}
+.xp .o{background:#11131f;border:1px solid #2b3052;border-left:4px solid #a5b4fc;border-radius:10px;padding:.9em 1em;margin:0 0 1.2em}.xp .o p{margin:.3em 0}
+.xp .t{white-space:pre-wrap;overflow-wrap:anywhere;background:#11131f;border:1px solid #2b3052;border-radius:10px;padding:1em;margin:0}.xp .s{color:#b6bbd6}.xp ol{list-style:none;padding:0;margin:0}.xp li{background:#11131f;border:1px solid #2b3052;border-radius:10px;padding:.7em 1em;margin:0 0 8px}.xp li p{margin:.2em 0}
+</style><h3>Spot the mistake</h3><div id="xpW"></div><p>Tap the part that's wrong.</p><div class="q" id="xpQ"></div><div id="xpO" aria-live="polite"></div>
+<h3>Week 1, ready to post</h3><div id="xpT"></div><div id="xpB"></div><p class="s" id="xpS"></p></div>
+<script>
+(function(){
+// "Spot the mistake": five weekly clips, the posts for week 1, and the checks a post must pass before it goes out.
+const SERIES = [
+  { week: 1, topic: 'Chemistry', parts: ['CH₄', '+', 'O₂', '→', 'CO₂', '+', '2 H₂O'], wrong: 2, fix: '2 O₂', why: 'Four oxygen atoms come out, so four must go in. O₂ alone brings two.' },
+  { week: 2, topic: 'Physics', parts: ['momentum', '=', 'mass', '÷', 'velocity'], wrong: 3, fix: '×', why: 'Momentum is mass times velocity. Heavier or faster means more of it.' },
+  { week: 3, topic: 'Algebra', parts: ['(a + b)²', '=', 'a²', '+', 'b²'], wrong: 3, fix: '+ 2ab +', why: 'Try a = 1 and b = 1. The left side is 4. The right side is 2.' },
+  { week: 4, topic: 'Python', parts: ['range(1, 10)', 'counts from', '1', 'to', '10'], wrong: 4, fix: '9', why: 'The end number is left out, so the last one is 9.' },
+  { week: 5, topic: 'Speed', parts: ['60 km/h', 'for', '30 minutes', '=', '120 km'], wrong: 4, fix: '30 km', why: 'Half an hour at 60 km/h covers half of 60.' },
+];
+const POSTS = {
+  X: 'CH₄ + O₂ → CO₂ + 2 H₂O\n\nSpot the mistake?\n\nIt needs 2 O₂. An AI draft can make this slip too, so X-Pilot lets you check the source, the outline, each scene and the full preview before you export.\n\nWhat was the last error you caught in a lesson?',
+  LinkedIn: 'This equation is wrong: CH₄ + O₂ → CO₂ + 2 H₂O\n\nFour oxygen atoms come out and only two go in. It should be 2 O₂.\n\nIn a slide, someone fixes it in ten seconds. In a finished video, it often stays, because nobody wants to start again.\n\nThat is why X-Pilot stops you four times before export: source, outline, scenes, preview. The formula is drawn from code, so you correct that scene, look again, and approve it.\n\nThe tool does not know chemistry better than your expert. It gives the expert a place to say no.\n\nWho checks your training videos before they go out?',
+  Reddit: 'How do you get a subject expert to review a course video without watching it five times?\n\nI work with X-Pilot, so I am biased. I am asking because every team seems to do this differently.\n\nOne approach is to review in stages: first the source and outline, then each scene, then the full video once. The expert catches a wrong formula while it is still one scene.\n\nWhat works for you? Has anyone found a way to do the final check without a full watch?',
+};
+const REEL = [
+  { from: 0, to: 3, see: 'CH₄ + O₂ → CO₂ + 2 H₂O fills the screen', say: 'This equation is wrong. Can you see it?' },
+  { from: 3, to: 7, see: 'A three-second timer, no other movement', say: 'Count the oxygen.' },
+  { from: 7, to: 12, see: 'Two atoms light up on the left, four on the right', say: 'Two go in. Four come out. That can\'t be right.' },
+  { from: 12, to: 17, see: 'Someone types the fix, and the scene redraws with 2 O₂', say: 'So the reviewer fixes the scene and looks again.' },
+  { from: 17, to: 20, see: 'Correct equation, small logo', say: 'Check it before your students do.' },
+];
+const LIMIT = { X: 280, LinkedIn: 3000, Reddit: 40000 };
+const HYPE = /revolution|game.?chang|unlock|effortless|supercharge|seamless|100% accurate|guarantee|never wrong|perfect every/i;
+function check(where, text) {
+  const n = [...text].length, bad = [];
+  if (n > LIMIT[where]) bad.push(`${n - LIMIT[where]} characters too long`);
+  if (HYPE.test(text)) bad.push('Says more than the product page does');
+  if (where === 'Reddit' && !/I work (?:with|for|at) X-Pilot/i.test(text)) bad.push('Say who you work for');
+  if (!/\?\s*$/.test(text)) bad.push('End with a question people can answer');
+  return { length: n, ok: !bad.length, bad };
+}
+function pace(reel) {                                                  // slow enough to follow: at most three spoken words a second
+  return reel.map(s => ({ ...s, words: s.say.split(/\s+/).length, ok: s.say.split(/\s+/).length <= (s.to - s.from) * 3 }));
+}
+const pick = (item, i) => ({ right: i === item.wrong, fixed: item.parts.map((p, n) => n === item.wrong ? item.fix : p).join(' ') });
+
+const g=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));let w=0,guess=-1,tab="X";
+function quiz(){const s=SERIES[w];g("xpW").innerHTML=SERIES.map((x,i)=>'<button type="button" data-w="'+i+'" aria-pressed="'+(i===w)+'">'+x.topic+"</button>").join("");
+g("xpW").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{w=+b.dataset.w;guess=-1;quiz();g("xpW").querySelector('[data-w="'+w+'"]').focus()}));
+g("xpQ").innerHTML=s.parts.map((p,i)=>'<button type="button" data-i="'+i+'" class="'+(i===guess?(i===s.wrong?"y":"n"):"")+'">'+esc(p)+"</button>").join("");
+g("xpQ").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{guess=+b.dataset.i;quiz();g("xpQ").querySelector('[data-i="'+guess+'"]').focus()}));
+const r=guess<0?null:pick(s,guess);g("xpO").innerHTML=!r?"":'<div class="o">'+(r.right?"<p><strong>Yes.</strong> "+esc(r.fixed)+"</p><p>"+esc(s.why)+"</p>":"<p>That part is fine. Try another.</p>")+"</div>"}
+function post(){const T=["X","LinkedIn","Reddit","Reel"];g("xpT").innerHTML=T.map(t=>'<button type="button" data-t="'+t+'" aria-pressed="'+(t===tab)+'">'+t+"</button>").join("");
+g("xpT").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.t;post();g("xpT").querySelector('[data-t="'+tab+'"]').focus()}));
+if(tab==="Reel"){g("xpB").innerHTML="<ol>"+pace(REEL).map(s=>"<li><p><strong>"+s.from+" to "+s.to+" seconds</strong></p><p>Show: "+esc(s.see)+"</p><p>Say: "+esc(s.say)+"</p></li>").join("")+"</ol>";g("xpS").textContent="20 seconds. The question comes first, and the product only appears at 12 seconds."}
+else{const c=check(tab,POSTS[tab]);g("xpB").innerHTML='<p class="t">'+esc(POSTS[tab])+"</p>";g("xpS").textContent=c.length+" characters. "+(c.ok?"Passes every check: length, no promises your product page doesn't make, and a question at the end.":c.bad.join(". "))}}
+quiz();post();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Social Media Manager (XP-SOC-2026-002) · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I edit short videos and grow pages.</p><div class="cards"><div class="card"><h3>Short video</h3><p>Two years of editing and motion graphics. My most-viewed reel edit has about 293K views: instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg</p></div><div class="card"><h3>Growing a page</h3><p>I made content for @astrobyashi, an astrology page on Instagram, and grew it to 4K followers.</p></div><div class="card"><h3>Community</h3><p>I built Soul Yatri&#x27;s WhatsApp community of psychologists in 4 days, through LinkedIn outreach and conversations.</p></div><div class="card"><h3>Agency and software</h3><p>I founded Yatri Media, a social video agency: yatrimedia.com. I also build software, so your developer pages make sense to me.</p></div><div class="card"><h3>What would be new</h3><p>My growth so far is on Instagram. I haven&#x27;t run a brand on X or Reddit, or marketed to trainers. I&#x27;d learn those communities by reading before posting.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Let me make week 1 for real.</h2><p>Mumbai, UTC+5:30, remote.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Social Media Manager (XP-SOC-2026-002)%20at%20X-Pilot">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_X_Pilot_Social_Media_Manager.pdf">Résumé (PDF)</a><a class="btn alt" href="https://www.yatrimedia.com" rel="noopener">Editing portfolio · yatrimedia.com</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with X-Pilot. Colours and type follow <a href="https://x-pilot.ai/" rel="noopener nofollow">X-Pilot’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
