@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A retry in olostep-js that repeats paid work · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One call to batches.create can start two batches. The fix, and a working demo for the Software Engineer (Product) role at Olostep. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="One call to batches.create can start two batches.">
+<meta property="og:description" content="One call to batches.create can start two batches. The fix, and a working demo for the Software Engineer (Product) role at Olostep. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5fb;--text:#1d1d3a;--muted:#55556e;--line:#dcdce8;--primary:#1d1d3a;--onPrimary:#ffffff;--accent:#1d1d3a;--radius:10px;--display:'Inter';--body:'Inter';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/olostep/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/olostep/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A retry in olostep-js that repeats paid work · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="One call to batches.create can start two batches. The fix, and a working demo for the Software Engineer (Product) role at Olostep. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Olostep. <a href="https://www.olostep.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Olostep</span><span>Software Engineer (Product) · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Improve performance, reliability, and DX across auth, rate limiting, and observability.”<cite>— <a href="https://www.olostep.com/careers/software-engineer-product" rel="noopener nofollow" target="_blank">Olostep, Software Engineer (Product), read 30 Dec 2026</a></cite></blockquote>
+<h1>One call to batches.create can start two batches.</h1>
+<p class="lede">When a reply is lost, olostep-js 1.2.3 sends the request again without an Idempotency-Key. The API sees a new job, and your customer only learns about the second one. This is the cause, a patch and 4 tests. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">See it happen</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">28 Dec 2026 · olostep-js at e625d19</div><div>request() retries any call that times out, POST included. Only the webhook methods send an Idempotency-Key.</div><a href="https://github.com/olostep-api/olostep-js/blob/e625d19/src/http/transport.ts" rel="noopener nofollow" target="_blank">https://github.com/olostep-api/olostep-js/blob/e625d19/src/http/transport.ts</a></li><li><div class="meta">30 Dec 2026 · Your API</div><div>The spec file inside the same repo lists Idempotency-Key for POST /v1/batches, and for scrapes, crawls, maps, answers, searches and monitors.</div><a href="https://github.com/olostep-api/olostep-js/blob/e625d19/spec/openapi.json" rel="noopener nofollow" target="_blank">https://github.com/olostep-api/olostep-js/blob/e625d19/spec/openapi.json</a></li><li><div class="meta">30 Dec 2026 · Batch docs</div><div>The page explains the errors a repeated key causes, but doesn&#x27;t say you can send one. Its error-help links, such as /api-reference/errors/unauthorized, return 404.</div><a href="https://docs.olostep.com/api-reference/batches/create" rel="noopener nofollow" target="_blank">https://docs.olostep.com/api-reference/batches/create</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The timeout looks like a failure. It often isn&#x27;t.</h2><p>I ran the library unchanged against a small local server that answers the first request too late. One call to batches.create made two requests, and the server ended up with two batches. No real API key was used, and your API wasn&#x27;t involved.</p><p>With the default timeout of 150 seconds this should be rare. But batches are the biggest jobs your customers run, so it&#x27;s an expensive kind of rare.</p><div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col">Requests</th><th scope="col">Batches started</th></tr></thead><tbody><tr><td>olostep 1.2.3</td><td>2</td><td>2</td></tr><tr><td>With the patch</td><td>2</td><td>1</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">One key for every try</h2><p>The patch makes one key per call and reuses it on each retry. If the first try is still running, the API answers 409 and the library now waits and asks again.</p><p>It leaves the key out when zero_data_retention is on, because your docs say the API refuses it there. I couldn&#x27;t test against the real API, so check how long a key is remembered before you release it.</p>
+<pre><code>diff --git a/src/http/transport.ts b/src/http/transport.ts
+index d3a53ec..f6c7dc0 100644
+--- a/src/http/transport.ts
++++ b/src/http/transport.ts
+@@ -1,3 +1,5 @@
++import {randomUUID} from &#x27;node:crypto&#x27;;
++
+ import fetch, {HeadersInit} from &#x27;node-fetch&#x27;;
+ 
+ import {RetryOptions} from &#x27;../config.js&#x27;;
+@@ -39,6 +41,12 @@ export interface HttpResponse&lt;TData = unknown&gt; {
+ 
+ const sleep = (ms: number) =&gt; new Promise((resolve) =&gt; setTimeout(resolve, ms));
+ 
++// The first attempt is still running on the server. Asking again with the same key returns its result.
++const isStillInProgress = (error: unknown) =&gt; {
++  const response = (error as {details?: {response?: {status?: number; body?: unknown}}})?.details?.response;
++  return response?.status === 409 &amp;&amp; (JSON.stringify(response.body) ?? &#x27;&#x27;).includes(&#x27;idempotency_key_in_progress&#x27;);
++};
++
+ // Same policy as the Python SDK: transient server problems are retried, including the API&#x27;s sporadic
+ // &quot;unprocessable&quot; responses; auth, credits, blacklisted domains and missing resources fail at once.
+ const isRetryable = (error: unknown) =&gt;
+@@ -47,7 +55,8 @@ const isRetryable = (error: unknown) =&gt;
+   error instanceof OlostepServerNoResultInResponse ||
+   error instanceof OlostepServerNetworkBusy ||
+   error instanceof OlostepServerInternalNetworkIssue ||
+-  (error instanceof OlostepServerUnknownIssue &amp;&amp; error.details?.response?.status === 429);
++  (error instanceof OlostepServerUnknownIssue &amp;&amp; error.details?.response?.status === 429) ||
++  isStillInProgress(error);
+ 
+ const buildQueryString = (query?: HttpRequest[&#x27;query&#x27;]) =&gt; {
+   if (!query) {
+@@ -231,6 +240,11 @@ export class OlostepTransport {
+ 
+   async request&lt;TData&gt;(input: HttpRequest): Promise&lt;HttpResponse&lt;TData&gt;&gt; {
+     const url = `${this.baseUrl}${input.path}${buildQueryString(input.query)}`;
++    // One key for every attempt of this call, so a retried create returns the first result instead of
++    // starting (and billing) the job again. The API refuses the key when zero_data_retention is on.
++    const body = input.body as Record&lt;string, unknown&gt; | undefined;
++    const idempotency: Record&lt;string, string&gt; =
++      input.method === &#x27;POST&#x27; &amp;&amp; !body?.zero_data_retention ? {&#x27;Idempotency-Key&#x27;: randomUUID()} : {};
+ 
+     for (let attempt = 0; ; attempt += 1) {
+       const isLastAttempt = attempt &gt;= this.retry.maxRetries;
+@@ -248,6 +262,7 @@ export class OlostepTransport {
+               Authorization: `Bearer ${this.apiKey}`,
+               &#x27;Content-Type&#x27;: &#x27;application/json&#x27;,
+               &#x27;User-Agent&#x27;: this.userAgent,
++              ...idempotency,
+               ...input.headers
+             },
+             body: input.body ? JSON.stringify(input.body) : undefined,
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">16 passing: your 12 transport tests and 4 new ones, 30 Dec 2026
+Without the patch, 3 of the 4 new tests fail</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>npx jest tests/idempotency.test.ts tests/transport.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Lose a reply, count the batches</h2><p>These steps match what the tests check. No real batches are started.</p><div class="demo"><div class="ol"><style>
+.ol button{min-height:44px;font:inherit;padding:.4em 1em;margin:0 .4em .6em 0;border:1px solid #1d1d3a;border-radius:10px;background:#fff;color:#1d1d3a;cursor:pointer}.ol button[aria-pressed=true]{background:#1d1d3a;color:#fff}
+.ol .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.ol h3{margin:.4em 0 .2em}.ol ol{margin:0;padding-left:1.4em}.ol li{padding:.3em 0}.ol li.bad{color:#a3211a;font-weight:600}.ol li.good{color:#14663c;font-weight:600}.ol .e{font-weight:700;margin:.5em 0 0}
+</style><div role="group" aria-label="What happens"><button type="button" data-k="lost">The reply is lost</button><button type="button" data-k="busy">The API is slow</button><button type="button" data-k="fine">All goes well</button></div><p id="olS" aria-live="polite"></p><div class="two"><div><h3>olostep 1.2.3</h3><ol id="olA"></ol><p class="e" id="olB"></p></div><div><h3>With the patch</h3><ol id="olC"></ol><p class="e" id="olD"></p></div></div></div>
+<script>
+(function(){
+const R={"lost": {"say": "The API starts the batch, but its reply comes after the client has given up waiting.", "now": [["Send the batch", ""], ["API starts batch_1", ""], ["No reply in time, so send it again", ""], ["API starts batch_2", "bad"], ["Your code gets batch_2", ""]], "nowEnd": "2 batches. Nobody knows about batch_1.", "fix": [["Send the batch with a key", ""], ["API starts batch_1", ""], ["No reply in time, so send it again with the same key", ""], ["API returns batch_1", "good"], ["Your code gets batch_1", ""]], "fixEnd": "1 batch."}, "busy": {"say": "The first try is still being processed when the second one arrives.", "now": [["Send the batch", ""], ["API is still working on batch_1", ""], ["No reply in time, so send it again", ""], ["API starts batch_2", "bad"]], "nowEnd": "2 batches.", "fix": [["Send the batch with a key", ""], ["API is still working on batch_1", ""], ["Send it again with the same key", ""], ["API answers 409, still in progress", ""], ["Wait and ask again", ""], ["API returns batch_1", "good"]], "fixEnd": "1 batch."}, "fine": {"say": "The reply arrives on time.", "now": [["Send the batch", ""], ["API starts batch_1", ""], ["Your code gets batch_1", ""]], "nowEnd": "1 batch.", "fix": [["Send the batch with a key", ""], ["API starts batch_1", ""], ["Your code gets batch_1", ""]], "fixEnd": "1 batch. Nothing changes."}},g=i=>document.getElementById(i),fill=(id,a)=>g(id).replaceChildren(...a.map(([t,c])=>{const e=document.createElement("li");e.textContent=t;if(c)e.className=c;return e}));
+function show(k){const r=R[k];document.querySelectorAll(".ol button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));g("olS").textContent=r.say;fill("olA",r.now);g("olB").textContent=r.nowEnd;fill("olC",r.fix);g("olD").textContent=r.fixEnd}
+document.querySelectorAll(".ol button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.k)));show("lost");
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Software Engineer (Product) · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I build products and the APIs behind them.</p><div class="cards"><div class="card"><h3>APIs</h3><p>At Taiuo Tech I built with FastAPI, Next.js and React Native, with checks on every response.</p></div><div class="card"><h3>Tools for agents</h3><p>Claude Cursor is my open-source tool for macOS and Windows, made with Claude Code. It shows where an AI agent is clicking.</p></div><div class="card"><h3>Browser work</h3><p>Human Graph turns spoken requests into browser and file actions with Playwright.</p></div><div class="card"><h3>Ownership</h3><p>I co-founded Soul Yatri and ran operations at Go Shoonya for almost three years.</p></div><div class="card"><h3>What would be new</h3><p>I have about 2 years in software. I haven&#x27;t run a public API at your scale.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next expensive edge case.</h2><p>Mumbai, UTC+5:30. I can start immediately, and your paid trial suits me.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Software Engineer (Product)%20at%20Olostep">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Olostep_Software_Engineer_Product.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Olostep. Colours and type follow <a href="https://www.olostep.com/" rel="noopener nofollow">Olostep’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
