@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three builds, nine finance cases, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The fix that broke something else The fix, and a working demo for the Forward Deployed Engineer role at Safebooks AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="The fix that broke something else">
+<meta property="og:description" content="The fix that broke something else The fix, and a working demo for the Forward Deployed Engineer role at Safebooks AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f5fb;--text:#15131c;--muted:#5d5968;--line:#e0dce8;--primary:#5b34db;--onPrimary:#ffffff;--accent:#5b34db;--radius:12px;--display:'Poppins';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/safebooks/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/safebooks/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Three builds, nine finance cases, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The fix that broke something else The fix, and a working demo for the Forward Deployed Engineer role at Safebooks AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Safebooks AI. <a href="https://safebooks.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Safebooks AI</span><span>Forward Deployed Engineer · India, remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Give a straight answer about what&#x27;s ready and what isn&#x27;t.”<cite>— <a href="https://safebooks.ai/careers/solution-delivery/forward-deployed-engineer/" rel="noopener nofollow" target="_blank">Safebooks job page, read 29 Dec 2026</a></cite></blockquote>
+<h1>The fix that broke something else</h1>
+<p class="lede">A small payment-matching workflow, tested the way I&#x27;d run UAT with a client. Build 2 closes two gaps and quietly opens a worse one: it marks a short payment as paid in full. The retest catches it, and the answer stays &quot;Not ready&quot;. Made for this application with AI coding tools. All data is made up.</p>
+<div class="btns"><a class="btn" href="#demo">Run the acceptance test</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 29 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · The job</div><div>Run UAT from start to finish: write test scripts, lead demos, document gaps and retest fixes.</div><a href="https://safebooks.ai/careers/solution-delivery/forward-deployed-engineer/" rel="noopener nofollow" target="_blank">https://safebooks.ai/careers/solution-delivery/forward-deployed-engineer/</a></li><li><div class="meta">29 Dec 2026 · Payment Reconciliation</div><div>One of the workflows you build for finance teams, and the one this demo is a toy version of.</div><a href="https://safebooks.ai/payment-reconciliation-platform/" rel="noopener nofollow" target="_blank">https://safebooks.ai/payment-reconciliation-platform/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What a client would hear from me</h2><p>After build 1: the basics work, but one payment for two invoices doesn&#x27;t, and that blocks go-live. After build 2: that&#x27;s fixed, but don&#x27;t switch it on. A customer who paid 1.5% too little is now shown as fully paid.</p><p>After build 3: ready for sign-off on these nine tests. I&#x27;d still ask which cases from last month&#x27;s close aren&#x27;t on the list.</p><div class="tablewrap"><table><thead><tr><th scope="col">Build</th><th scope="col">Passed</th><th scope="col">Straight answer</th></tr></thead><tbody><tr><td>1</td><td>7 of 9</td><td>Not ready: combined payments don&#x27;t match</td></tr><tr><td>2, after fixes</td><td>8 of 9</td><td>Not ready: short payments pass as paid</td></tr><tr><td>3, after retest</td><td>9 of 9</td><td>Ready for sign-off on these tests</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">uat.js: the test script and the sign-off</h2><p>runAll() runs every case against a build. signOff() compares it with the last build and names what was fixed and what broke. A small gap can be the client&#x27;s choice. A blocker can&#x27;t.</p><p>The matcher is deliberately simple: fixed rules, one currency, and up to three invoices for each payment. It isn&#x27;t how your product works. The part I&#x27;d bring is the testing and the plain answer.</p>
+<pre><code>&#x27;use strict&#x27;;
+// A tiny payment-matching workflow in three builds, and the acceptance test that says whether it&#x27;s ready. All data is made up. Money is in whole cents.
+function match(build, payments, invoices) {
+  const open = new Map(invoices.map(i =&gt; [i.id, i])), done = [], review = [];
+  const send = (p, why) =&gt; review.push({ payment: p.id, why });
+  for (const p of payments) {
+    if (p.cents &lt;= 0) { send(p, &#x27;Refund or reversal&#x27;); continue; }
+    const mine = [...open.values()].filter(i =&gt; i.customer === p.customer);
+    const named = mine.filter(i =&gt; (p.ref || &#x27;&#x27;).split(/[\s,]+/).includes(i.id));
+    let hit = named.length === 1 &amp;&amp; named[0].cents === p.cents ? named : mine.filter(i =&gt; i.cents === p.cents);
+    if (hit.length &gt; 1) { send(p, &#x27;More than one invoice has this amount&#x27;); continue; }
+    if (!hit.length &amp;&amp; build &gt;= 2) {                                    // one payment for two or three invoices
+      const sets = [];
+      for (let a = 0; a &lt; mine.length; a++) for (let b = a + 1; b &lt; mine.length; b++) {
+        if (mine[a].cents + mine[b].cents === p.cents) sets.push([mine[a], mine[b]]);
+        for (let c = b + 1; c &lt; mine.length; c++) if (mine[a].cents + mine[b].cents + mine[c].cents === p.cents) sets.push([mine[a], mine[b], mine[c]]);
+      }
+      if (sets.length &gt; 1) { send(p, &#x27;More than one set of invoices adds up&#x27;); continue; }
+      if (sets.length) hit = sets[0];
+    }
+    if (!hit.length &amp;&amp; build === 2) hit = mine.filter(i =&gt; i.cents &gt; p.cents &amp;&amp; i.cents - p.cents &lt;= i.cents * 0.02).slice(0, 1);   // build 2: &quot;close enough&quot;, up to 2% short
+    if (!hit.length &amp;&amp; build &gt;= 3 &amp;&amp; p.fee &gt; 0) hit = mine.filter(i =&gt; i.cents === p.cents + p.fee).slice(0, 1);                     // build 3: only when the bank line states the fee
+    if (!hit.length) { send(p, &#x27;No invoice fits&#x27;); continue; }
+    hit.forEach(i =&gt; open.delete(i.id));
+    done.push({ payment: p.id, invoices: hit.map(i =&gt; i.id) });
+  }
+  return { done, review };
+}
+const pay = (id, customer, cents, ref = &#x27;&#x27;, fee = 0) =&gt; ({ id, customer, cents, ref, fee }), inv = (id, customer, cents) =&gt; ({ id, customer, cents });
+const CASES = [
+  { id: &#x27;T1&#x27;, name: &#x27;Exact payment&#x27;, blocker: true, pays: [pay(&#x27;P1&#x27;, &#x27;Marlow Foods&#x27;, 125000)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Marlow Foods&#x27;, 125000)], want: { done: [&#x27;P1=INV-1&#x27;], review: [] } },
+  { id: &#x27;T2&#x27;, name: &#x27;One payment for two invoices&#x27;, blocker: true, pays: [pay(&#x27;P1&#x27;, &#x27;Marlow Foods&#x27;, 90050)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Marlow Foods&#x27;, 60020), inv(&#x27;INV-2&#x27;, &#x27;Marlow Foods&#x27;, 30030)], want: { done: [&#x27;P1=INV-1+INV-2&#x27;], review: [] } },
+  { id: &#x27;T3&#x27;, name: &#x27;Bank took a fee, and says so&#x27;, blocker: false, pays: [pay(&#x27;P1&#x27;, &#x27;Kestrel GmbH&#x27;, 98500, &#x27;&#x27;, 1500)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Kestrel GmbH&#x27;, 100000)], want: { done: [&#x27;P1=INV-1&#x27;], review: [] } },
+  { id: &#x27;T4&#x27;, name: &#x27;Customer paid 1.5% too little&#x27;, blocker: true, pays: [pay(&#x27;P1&#x27;, &#x27;Kestrel GmbH&#x27;, 98500)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Kestrel GmbH&#x27;, 100000)], want: { done: [], review: [&#x27;P1&#x27;] } },
+  { id: &#x27;T5&#x27;, name: &#x27;Same invoice paid twice&#x27;, blocker: true, pays: [pay(&#x27;P1&#x27;, &#x27;Oakline&#x27;, 45000, &#x27;INV-1&#x27;), pay(&#x27;P2&#x27;, &#x27;Oakline&#x27;, 45000, &#x27;INV-1&#x27;)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Oakline&#x27;, 45000)], want: { done: [&#x27;P1=INV-1&#x27;], review: [&#x27;P2&#x27;] } },
+  { id: &#x27;T6&#x27;, name: &#x27;Same amount, two customers&#x27;, blocker: true, pays: [pay(&#x27;P1&#x27;, &#x27;Oakline&#x27;, 45000)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Marlow Foods&#x27;, 45000), inv(&#x27;INV-2&#x27;, &#x27;Oakline&#x27;, 45000)], want: { done: [&#x27;P1=INV-2&#x27;], review: [] } },
+  { id: &#x27;T7&#x27;, name: &#x27;Two equal invoices, no reference&#x27;, blocker: true, pays: [pay(&#x27;P1&#x27;, &#x27;Oakline&#x27;, 45000)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Oakline&#x27;, 45000), inv(&#x27;INV-2&#x27;, &#x27;Oakline&#x27;, 45000)], want: { done: [], review: [&#x27;P1&#x27;] } },
+  { id: &#x27;T8&#x27;, name: &#x27;Two equal invoices, with a reference&#x27;, blocker: false, pays: [pay(&#x27;P1&#x27;, &#x27;Oakline&#x27;, 45000, &#x27;INV-2&#x27;)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Oakline&#x27;, 45000), inv(&#x27;INV-2&#x27;, &#x27;Oakline&#x27;, 45000)], want: { done: [&#x27;P1=INV-2&#x27;], review: [] } },
+  { id: &#x27;T9&#x27;, name: &#x27;Refund&#x27;, blocker: true, pays: [pay(&#x27;P1&#x27;, &#x27;Marlow Foods&#x27;, -12000)], invs: [inv(&#x27;INV-1&#x27;, &#x27;Marlow Foods&#x27;, 12000)], want: { done: [], review: [&#x27;P1&#x27;] } },
+];
+const flat = r =&gt; ({ done: r.done.map(d =&gt; d.payment + &#x27;=&#x27; + d.invoices.join(&#x27;+&#x27;)), review: r.review.map(x =&gt; x.payment) });
+function runAll(build, cases = CASES) {
+  return cases.map(c =&gt; { const raw = match(build, c.pays, c.invs), got = flat(raw); return { id: c.id, name: c.name, blocker: c.blocker, pass: JSON.stringify(got) === JSON.stringify(c.want), want: c.want, got, why: raw.review.map(x =&gt; x.why).join(&#x27;; &#x27;) }; });
+}
+function signOff(now, before) {
+  const bad = now.filter(r =&gt; !r.pass), stop = bad.filter(r =&gt; r.blocker), was = new Map((before || []).map(r =&gt; [r.id, r.pass]));
+  const broke = bad.filter(r =&gt; was.get(r.id) === true).map(r =&gt; r.id), fixed = now.filter(r =&gt; r.pass &amp;&amp; was.get(r.id) === false).map(r =&gt; r.id);
+  const answer = stop.length ? `Not ready. ${stop.length === 1 ? &#x27;One blocker&#x27; : stop.length + &#x27; blockers&#x27;}: ${stop.map(r =&gt; r.name).join(&#x27;; &#x27;)}.` : bad.length ? `Ready if the client accepts ${bad.length === 1 ? &#x27;this gap&#x27; : &#x27;these gaps&#x27;}: ${bad.map(r =&gt; r.name).join(&#x27;; &#x27;)}.` : &#x27;Ready for sign-off on these tests.&#x27;;
+  return { answer, passed: now.length - bad.length, total: now.length, fixed, broke };
+}
+module.exports = { match, CASES, runAll, signOff };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 passing (node --test uat.test.js), 29 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test uat.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Same nine cases, three builds</h2><p>Move from build 1 to build 3 and watch the answer. Open a case to see what was expected and what happened.</p><div class="demo"><div class="sb"><style>
+.sb button{min-height:42px;font:inherit;padding:.4em .9em;margin:0 .4em .6em 0;border-radius:10px}.sb button[aria-pressed=false]{background:#fff;color:#5b34db;border:1px solid #5b34db}
+.sb .o{background:#fff;border:1px solid #e0dce8;border-left:5px solid #1a7f4b;border-radius:12px;padding:.9em 1em;margin:.4em 0 1em}.sb .o.no{border-left-color:#c4322b}.sb .o.maybe{border-left-color:#b87a00}.sb .o p{margin:.3em 0}.sb .o strong{font-size:1.1em}
+.sb .l{list-style:none;margin:0;padding:0}.sb .l button{display:flex;justify-content:space-between;gap:.8em;width:100%;text-align:left;margin:0 0 8px;background:#fff;color:#15131c;border:1px solid #e0dce8}.sb .l button[aria-expanded=true]{border-color:#5b34db}
+.sb .p{color:#17663d;font-weight:600;white-space:nowrap}.sb .f{color:#a82a24;font-weight:600;white-space:nowrap}.sb .d{background:#fff;border:1px solid #e0dce8;border-radius:10px;padding:.8em 1em;margin:0 0 10px;overflow-wrap:anywhere}.sb .d p{margin:.25em 0}
+</style><p>Three builds of the same workflow, tested with the same nine cases.</p><div id="sbB"></div><div id="sbO" aria-live="polite"></div><ul class="l" id="sbL"></ul></div>
+<script>
+(function(){
+// A tiny payment-matching workflow in three builds, and the acceptance test that says whether it's ready. All data is made up. Money is in whole cents.
+function match(build, payments, invoices) {
+  const open = new Map(invoices.map(i => [i.id, i])), done = [], review = [];
+  const send = (p, why) => review.push({ payment: p.id, why });
+  for (const p of payments) {
+    if (p.cents <= 0) { send(p, 'Refund or reversal'); continue; }
+    const mine = [...open.values()].filter(i => i.customer === p.customer);
+    const named = mine.filter(i => (p.ref || '').split(/[\s,]+/).includes(i.id));
+    let hit = named.length === 1 && named[0].cents === p.cents ? named : mine.filter(i => i.cents === p.cents);
+    if (hit.length > 1) { send(p, 'More than one invoice has this amount'); continue; }
+    if (!hit.length && build >= 2) {                                    // one payment for two or three invoices
+      const sets = [];
+      for (let a = 0; a < mine.length; a++) for (let b = a + 1; b < mine.length; b++) {
+        if (mine[a].cents + mine[b].cents === p.cents) sets.push([mine[a], mine[b]]);
+        for (let c = b + 1; c < mine.length; c++) if (mine[a].cents + mine[b].cents + mine[c].cents === p.cents) sets.push([mine[a], mine[b], mine[c]]);
+      }
+      if (sets.length > 1) { send(p, 'More than one set of invoices adds up'); continue; }
+      if (sets.length) hit = sets[0];
+    }
+    if (!hit.length && build === 2) hit = mine.filter(i => i.cents > p.cents && i.cents - p.cents <= i.cents * 0.02).slice(0, 1);   // build 2: "close enough", up to 2% short
+    if (!hit.length && build >= 3 && p.fee > 0) hit = mine.filter(i => i.cents === p.cents + p.fee).slice(0, 1);                     // build 3: only when the bank line states the fee
+    if (!hit.length) { send(p, 'No invoice fits'); continue; }
+    hit.forEach(i => open.delete(i.id));
+    done.push({ payment: p.id, invoices: hit.map(i => i.id) });
+  }
+  return { done, review };
+}
+const pay = (id, customer, cents, ref = '', fee = 0) => ({ id, customer, cents, ref, fee }), inv = (id, customer, cents) => ({ id, customer, cents });
+const CASES = [
+  { id: 'T1', name: 'Exact payment', blocker: true, pays: [pay('P1', 'Marlow Foods', 125000)], invs: [inv('INV-1', 'Marlow Foods', 125000)], want: { done: ['P1=INV-1'], review: [] } },
+  { id: 'T2', name: 'One payment for two invoices', blocker: true, pays: [pay('P1', 'Marlow Foods', 90050)], invs: [inv('INV-1', 'Marlow Foods', 60020), inv('INV-2', 'Marlow Foods', 30030)], want: { done: ['P1=INV-1+INV-2'], review: [] } },
+  { id: 'T3', name: 'Bank took a fee, and says so', blocker: false, pays: [pay('P1', 'Kestrel GmbH', 98500, '', 1500)], invs: [inv('INV-1', 'Kestrel GmbH', 100000)], want: { done: ['P1=INV-1'], review: [] } },
+  { id: 'T4', name: 'Customer paid 1.5% too little', blocker: true, pays: [pay('P1', 'Kestrel GmbH', 98500)], invs: [inv('INV-1', 'Kestrel GmbH', 100000)], want: { done: [], review: ['P1'] } },
+  { id: 'T5', name: 'Same invoice paid twice', blocker: true, pays: [pay('P1', 'Oakline', 45000, 'INV-1'), pay('P2', 'Oakline', 45000, 'INV-1')], invs: [inv('INV-1', 'Oakline', 45000)], want: { done: ['P1=INV-1'], review: ['P2'] } },
+  { id: 'T6', name: 'Same amount, two customers', blocker: true, pays: [pay('P1', 'Oakline', 45000)], invs: [inv('INV-1', 'Marlow Foods', 45000), inv('INV-2', 'Oakline', 45000)], want: { done: ['P1=INV-2'], review: [] } },
+  { id: 'T7', name: 'Two equal invoices, no reference', blocker: true, pays: [pay('P1', 'Oakline', 45000)], invs: [inv('INV-1', 'Oakline', 45000), inv('INV-2', 'Oakline', 45000)], want: { done: [], review: ['P1'] } },
+  { id: 'T8', name: 'Two equal invoices, with a reference', blocker: false, pays: [pay('P1', 'Oakline', 45000, 'INV-2')], invs: [inv('INV-1', 'Oakline', 45000), inv('INV-2', 'Oakline', 45000)], want: { done: ['P1=INV-2'], review: [] } },
+  { id: 'T9', name: 'Refund', blocker: true, pays: [pay('P1', 'Marlow Foods', -12000)], invs: [inv('INV-1', 'Marlow Foods', 12000)], want: { done: [], review: ['P1'] } },
+];
+const flat = r => ({ done: r.done.map(d => d.payment + '=' + d.invoices.join('+')), review: r.review.map(x => x.payment) });
+function runAll(build, cases = CASES) {
+  return cases.map(c => { const raw = match(build, c.pays, c.invs), got = flat(raw); return { id: c.id, name: c.name, blocker: c.blocker, pass: JSON.stringify(got) === JSON.stringify(c.want), want: c.want, got, why: raw.review.map(x => x.why).join('; ') }; });
+}
+function signOff(now, before) {
+  const bad = now.filter(r => !r.pass), stop = bad.filter(r => r.blocker), was = new Map((before || []).map(r => [r.id, r.pass]));
+  const broke = bad.filter(r => was.get(r.id) === true).map(r => r.id), fixed = now.filter(r => r.pass && was.get(r.id) === false).map(r => r.id);
+  const answer = stop.length ? `Not ready. ${stop.length === 1 ? 'One blocker' : stop.length + ' blockers'}: ${stop.map(r => r.name).join('; ')}.` : bad.length ? `Ready if the client accepts ${bad.length === 1 ? 'this gap' : 'these gaps'}: ${bad.map(r => r.name).join('; ')}.` : 'Ready for sign-off on these tests.';
+  return { answer, passed: now.length - bad.length, total: now.length, fixed, broke };
+}
+
+const g=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),cash=c=>(c<0?"-":"")+"$"+(Math.abs(c)/100).toLocaleString("en-US",{minimumFractionDigits:2});
+const B={1:"Build 1",2:"Build 2, after fixes",3:"Build 3, after retest"};let b=1,open="";
+const say=r=>[r.done.length?"matched "+r.done.map(x=>x.replace("="," to ").replace(/\+/g," and ")).join(", "):"",r.review.length?r.review.join(", ")+" sent to a person":""].filter(Boolean).join("; ")||"nothing";
+function draw(){const now=runAll(b),s=signOff(now,b>1?runAll(b-1):null),name=i=>CASES.find(c=>c.id===i).name;
+g("sbB").innerHTML=Object.keys(B).map(k=>'<button type="button" data-b="'+k+'" aria-pressed="'+(+k===b)+'">'+B[k]+"</button>").join("");
+g("sbB").querySelectorAll("button").forEach(x=>x.addEventListener("click",()=>{b=+x.dataset.b;draw();g("sbB").querySelector('[data-b="'+b+'"]').focus()}));
+g("sbO").innerHTML='<div class="o '+(/^Not/.test(s.answer)?"no":/^Ready if/.test(s.answer)?"maybe":"")+'"><p><strong>'+esc(s.answer)+"</strong></p><p>"+s.passed+" of "+s.total+" passed</p>"+(s.fixed.length?"<p>Fixed since the last build: "+esc(s.fixed.map(name).join("; "))+".</p>":"")+(s.broke.length?"<p>Broken since the last build: "+esc(s.broke.map(name).join("; "))+".</p>":"")+"</div>";
+g("sbL").innerHTML=now.map(r=>{const c=CASES.find(x=>x.id===r.id),o=open===r.id;return '<li><button type="button" data-t="'+r.id+'" aria-expanded="'+o+'"><span>'+r.id+" "+esc(r.name)+(r.blocker?"":" (not a blocker)")+'</span><span class="'+(r.pass?"p":"f")+'">'+(r.pass?"Pass":"Fail")+"</span></button>"+(o?'<div class="d"><p>Payments: '+c.pays.map(p=>p.id+" "+esc(p.customer)+" "+cash(p.cents)+(p.ref?", ref "+p.ref:"")+(p.fee?", fee stated "+cash(p.fee):"")).join("; ")+"</p><p>Invoices: "+c.invs.map(i=>i.id+" "+esc(i.customer)+" "+cash(i.cents)).join("; ")+"</p><p>Expected: "+say(r.want)+"</p><p>Got: "+say(r.got)+(r.why?" ("+esc(r.why.toLowerCase())+")":"")+"</p></div>":"")+"</li>"}).join("");
+g("sbL").querySelectorAll("button").forEach(x=>x.addEventListener("click",()=>{open=open===x.dataset.t?"":x.dataset.t;const t=x.dataset.t;draw();g("sbL").querySelector('[data-t="'+t+'"]').focus()}))}
+draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer · India, remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I&#x27;ve run operations, and I build software.</p><div class="cards"><div class="card"><h3>Coordinating people</h3><p>Head of Operations at Go Shoonya from September 2022 to July 2025.</p></div><div class="card"><h3>Building</h3><p>FastAPI, Next.js and React Native at Taiuo Tech, on projects for US clients, with Claude Code every day.</p></div><div class="card"><h3>Finance</h3><p>I co-founded Soul Yatri and led its finance and planning. I&#x27;ve completed Bloomberg Market Concepts and CFA Institute Investment Foundations.</p></div><div class="card"><h3>Checking the result</h3><p>My exam timetable generator turns messy spreadsheets into schedules, then a separate checker tests every one.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t worked on an ERP system or a month-end close in a large company. I&#x27;d learn those from your architects and the client&#x27;s controllers.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the test script nobody has written yet.</h2><p>Mumbai, UTC+5:30. I can start immediately, remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer%20at%20Safebooks AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Safebooks_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 29 Dec 2026. Not affiliated with Safebooks AI. Colours and type follow <a href="https://safebooks.ai/" rel="noopener nofollow">Safebooks AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
