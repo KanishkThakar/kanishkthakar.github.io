@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which night does the caller mean? 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="At 1 a.m., tonight is yesterday. The fix, and a working demo for the Voice agent edge cases role at Dextr AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="At 1 a.m., tonight is yesterday.">
+<meta property="og:description" content="At 1 a.m., tonight is yesterday. The fix, and a working demo for the Voice agent edge cases role at Dextr AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f7f7;--text:#1b1000;--muted:#5b5245;--line:#e5e5e5;--primary:#1b1000;--onPrimary:#ffffff;--accent:#09182f;--radius:12px;--display:'Host Grotesk';--body:'Host Grotesk';--mono:'JetBrains Mono';--dw:650;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/dextr/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/dextr/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Which night does the caller mean? 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="At 1 a.m., tonight is yesterday. The fix, and a working demo for the Voice agent edge cases role at Dextr AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Dextr AI. <a href="https://dextr.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Dextr AI</span><span>Voice agent edge cases · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Booking at 1 a.m. for ‘tonight’”<cite>— <a href="https://www.dextr.ai/blogs/ai-pms-integration/" rel="noopener nofollow" target="_blank">Test call in Dextr AI&#x27;s PMS integration guide, read 30 Dec 2026</a></cite></blockquote>
+<h1>At 1 a.m., tonight is yesterday.</h1>
+<p class="lede">The guide says to use the property&#x27;s local date for &quot;tonight&quot;. At 1 a.m. that date has already moved on, so the booking lands a night late. This demo runs ten made-up calls through three date rules. It was made with AI coding tools, and no real calls are used.</p>
+<div class="btns"><a class="btn" href="#demo">Try the three rules</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · AI PMS integration guide</div><div>For bookings that land on the wrong date, the fix given is the property&#x27;s local date for &quot;tonight&quot; and &quot;tomorrow&quot;. One of the test calls is a 1 a.m. booking for &quot;tonight&quot;.</div><a href="https://www.dextr.ai/blogs/ai-pms-integration/" rel="noopener nofollow" target="_blank">https://www.dextr.ai/blogs/ai-pms-integration/</a></li><li><div class="meta">30 Dec 2026 · Hotels without an overnight front desk</div><div>Describes the night audit as the daily close that posts charges, checks payments and rolls the date.</div><a href="https://www.dextr.ai/blogs/hotel-without-overnight-front-desk/" rel="noopener nofollow" target="_blank">https://www.dextr.ai/blogs/hotel-without-overnight-front-desk/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The hotel&#x27;s day ends at the audit, not at midnight</h2><p>Local time fixes the evening calls that UTC gets wrong. It doesn&#x27;t fix the calls just after midnight, when the caller wants a bed now and the hotel is still selling the night that began the day before.</p><p>Reading back &quot;tonight&quot; won&#x27;t catch it, because both sides agree on the word. Reading back the weekday will: &quot;Saturday night, leaving Sunday&quot;.</p><p>I can only see the public guide. Dextr&#x27;s agents may already do this inside each PMS.</p><div class="tablewrap"><table><thead><tr><th scope="col">Rule</th><th scope="col">Ends as the caller meant</th><th scope="col">Wrong night</th></tr></thead><tbody><tr><td>UTC date</td><td>2 of 10</td><td>5</td></tr><tr><td>Local date</td><td>5 of 10</td><td>2</td></tr><tr><td>Hotel night</td><td>10 of 10</td><td>0</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">tonight.js: ask the hotel, then the caller</h2><p>Between midnight and the hour each hotel sets, &quot;tonight&quot; is the night that began yesterday. If the audit has closed it, the call goes to a person. &quot;Tomorrow&quot; after midnight, and &quot;tonight&quot; around dawn, become a question that names the weekday.</p><p>The calls and the right answers were written for this demo, so 10 of 10 shows the rule does what it says. It isn&#x27;t a measurement of any product. Left out: daylight saving changes and hotels that close their day at midnight.</p>
+<pre><code>const RULES = {
+  &#x27;UTC date&#x27;: (c, o) =&gt; { const t = new Date(Date.parse(c.at.replace(&#x27; &#x27;, &#x27;T&#x27;) + &#x27;:00Z&#x27;) - o.utc * 36e5); return day(t.toISOString().slice(0, 10), later(c)); },
+  &#x27;Local date&#x27;: c =&gt; day(split(c.at).date, later(c)),
+  &#x27;Hotel night&#x27;: (c, o) =&gt; {
+    const { date, hour } = split(c.at);
+    if (hour &gt;= o.askUntil) return day(date, later(c));       // daytime and evening: the local date is right
+    if (hour &gt;= o.nightUntil) return &#x27;ask&#x27;;                   // around dawn &quot;tonight&quot; can mean either night
+    if (c.says === &#x27;tomorrow&#x27;) return &#x27;ask&#x27;;                  // after midnight: today or tomorrow? say the weekday
+    return c.closed ? &#x27;staff&#x27; : day(date, -1);                // the night that began yesterday; once it is closed, a person decides
+  },
+};
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing (node --test tonight.test.js), 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test tonight.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Ten calls, three rules</h2><p>Choose a rule, or set your own call time. Nothing is saved or sent.</p><div class="demo"><div><div id="dxV" role="group" aria-label="Date rule" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px"></div>
+<div id="dxB" aria-live="polite" style="border-radius:12px;padding:16px 18px;border:1px solid var(--line);margin-bottom:16px"></div>
+<div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>Call</th><th>Rule books</th><th>Caller means</th></tr></thead><tbody id="dxR"></tbody></table></div>
+<h3 style="margin-top:24px">Try your own call</h3>
+<label style="display:block;margin-bottom:12px">Time of the call<br><input id="dxT" type="time" value="01:00" style="width:100%;padding:10px"></label>
+<label style="display:block;margin-bottom:12px">The caller says<br><select id="dxS" style="width:100%;padding:10px"><option>tonight</option><option>tomorrow</option></select></label>
+<label style="display:block;margin-bottom:12px"><input id="dxC" type="checkbox" style="width:auto;display:inline-block;margin:0 8px 0 0;vertical-align:middle"> The night audit has already closed Saturday</label>
+<div id="dxO" aria-live="polite" style="border-radius:12px;padding:16px 18px;border:1px solid var(--line)"></div></div>
+<script>
+(function(){
+// Which night does a caller mean by "tonight"? Made-up calls to one hotel, seven hours behind UTC. closed: has the night audit already closed the day before?
+const CALLS = [
+  { id: 1, at: '2027-01-02 15:00', says: 'tonight', closed: true, want: '2027-01-02' },
+  { id: 2, at: '2027-01-02 18:30', says: 'tonight', closed: true, want: '2027-01-02' },
+  { id: 3, at: '2027-01-02 20:00', says: 'tomorrow', closed: true, want: '2027-01-03' },
+  { id: 4, at: '2027-01-02 23:50', says: 'tonight', closed: true, want: '2027-01-02' },
+  { id: 5, at: '2027-01-03 00:40', says: 'tonight', closed: false, want: '2027-01-02' },
+  { id: 6, at: '2027-01-03 01:00', says: 'tonight', closed: false, want: '2027-01-02' },
+  { id: 7, at: '2027-01-03 01:15', says: 'tomorrow', closed: false, want: 'ask' },
+  { id: 8, at: '2027-01-03 02:30', says: 'tonight', closed: true, want: 'staff' },
+  { id: 9, at: '2027-01-03 05:10', says: 'tonight', closed: true, want: 'ask' },
+  { id: 10, at: '2027-01-03 09:00', says: 'tonight', closed: true, want: '2027-01-03' },
+];
+const day = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const split = at => { const m = /^(\d{4}-\d\d-\d\d) ([01]\d|2[0-3]):([0-5]\d)$/.exec(at); if (!m) throw new RangeError('use YYYY-MM-DD HH:MM'); return { date: m[1], hour: +m[2] }; };
+const later = c => (c.says === 'tomorrow' ? 1 : 0);
+const RULES = {
+  'UTC date': (c, o) => { const t = new Date(Date.parse(c.at.replace(' ', 'T') + ':00Z') - o.utc * 36e5); return day(t.toISOString().slice(0, 10), later(c)); },
+  'Local date': c => day(split(c.at).date, later(c)),
+  'Hotel night': (c, o) => {
+    const { date, hour } = split(c.at);
+    if (hour >= o.askUntil) return day(date, later(c));       // daytime and evening: the local date is right
+    if (hour >= o.nightUntil) return 'ask';                   // around dawn "tonight" can mean either night
+    if (c.says === 'tomorrow') return 'ask';                  // after midnight: today or tomorrow? say the weekday
+    return c.closed ? 'staff' : day(date, -1);                // the night that began yesterday; once it is closed, a person decides
+  },
+};
+const PROPERTY = { utc: -7, nightUntil: 4, askUntil: 7 };     // each hotel sets its own hours
+function run(rule, calls = CALLS, o = PROPERTY) {
+  const rows = calls.map(c => { const got = RULES[rule](c, o); return { ...c, got, ok: got === c.want }; });
+  return { rows, right: rows.filter(r => r.ok).length, wrongNight: rows.filter(r => !r.ok && /^\d/.test(r.want)).length };
+}
+
+const g=i=>document.getElementById(i);let cur='Local date';
+const nm=d=>d==='ask'?'Ask: which weekday?':d==='staff'?'Ask a person':new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+' night';
+function draw(){const r=run(cur);g('dxV').innerHTML=Object.keys(RULES).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===cur)+'" style="'+(k===cur?'':'background:var(--bg);color:var(--text);border:1px solid var(--muted)')+'">'+k+'</button>').join('');
+const c=r.wrongNight?'#a32014':'#126b42';g('dxB').style.borderColor=c;g('dxB').innerHTML='<strong style="font-size:1.3rem;color:'+c+'">'+(r.wrongNight?r.wrongNight+' callers booked into the wrong night':'No caller booked into the wrong night')+'</strong><br>'+r.right+' of 10 calls end the way the caller meant.';
+g('dxR').innerHTML=r.rows.map(x=>'<tr><td>'+new Date(x.at.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+' '+x.at.slice(11)+(x.closed&&x.id===8?'<br><span style="color:var(--muted)">audit already closed</span>':'')+'<br>"'+x.says+'"</td><td style="color:'+(x.ok?'#126b42':'#a32014')+'">'+nm(x.got)+'</td><td>'+nm(x.want)+'</td></tr>').join('');}
+function own(){const t=g('dxT').value;if(!t){g('dxO').textContent='Choose a time.';return;}const h=+t.slice(0,2),c={at:(h<12?'2027-01-03 ':'2027-01-02 ')+t,says:g('dxS').value,closed:g('dxC').checked||h>=12};
+g('dxO').innerHTML=(h<12?'Sunday':'Saturday')+' '+t+', "'+c.says+'"<br>'+Object.keys(RULES).map(k=>k+': <strong>'+nm(RULES[k](c,PROPERTY))+'</strong>').join('<br>');}
+g('dxV').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;cur=v;draw();g('dxV').querySelector('[aria-pressed=true]').focus();});
+['dxT','dxS','dxC'].forEach(i=>g(i).addEventListener('input',own));draw();own();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Voice agent edge cases · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Voice prototypes</h3><p>For Soul Yatri I built local voice prototypes with streaming speech recognition, turn detection, interruption handling and memory. They haven&#x27;t run with paying customers.</p></div><div class="card"><h3>More than English</h3><p>Soul Yatri Voice runs speech-to-speech on the device in English, Hindi and Gujarati.</p></div><div class="card"><h3>Client work</h3><p>At Taiuo Tech I work with FastAPI, Next.js and React Native, including checking model responses before a user sees them.</p></div><div class="card"><h3>Rules with a second check</h3><p>My exam timetable generator has a separate validator that checks every timetable it makes.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which call would you test next?</h2><p>Based in Mumbai, available immediately for a paid remote project, full-time or part-time.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Voice agent edge cases%20at%20Dextr AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Dextr_AI_Voice_AI_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Dextr AI. Colours and type follow <a href="https://dextr.ai/" rel="noopener nofollow">Dextr AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
