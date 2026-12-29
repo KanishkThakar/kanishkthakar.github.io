@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A wrong verdict in RevisionDojo&#x27;s grade calculator · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Get a lower grade, pass the diploma. The fix, and a working demo for the Full-stack Developer, part-time role at General Learning. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Get a lower grade, pass the diploma.">
+<meta property="og:description" content="Get a lower grade, pass the diploma. The fix, and a working demo for the Full-stack Developer, part-time role at General Learning. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f5fb;--text:#17171c;--muted:#555562;--line:#dcdce4;--primary:#6b21c8;--onPrimary:#ffffff;--accent:#5b1bb0;--radius:14px;--display:'Inter';--body:'Inter';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/generallearning/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/generallearning/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A wrong verdict in RevisionDojo&#x27;s grade calculator · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Get a lower grade, pass the diploma. The fix, and a working demo for the Full-stack Developer, part-time role at General Learning. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with General Learning. <a href="https://www.revisiondojo.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → General Learning</span><span>Full-stack Developer, part-time · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Diploma awarded. On track for the diploma.”<cite>— <a href="https://www.revisiondojo.com/grade-calculator" rel="noopener nofollow" target="_blank">RevisionDojo&#x27;s IB grade calculator, 30 Dec 2026, for a student who would fail</a></cite></blockquote>
+<h1>Get a lower grade, pass the diploma.</h1>
+<p class="lede">Give a student four 3s and your calculator says the diploma isn&#x27;t awarded, which is right. Lower one of them to a 2 and it says it is. This page has the cause, a small fix and tests. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try it</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Your calculator</div><div>May 2026, Timezone 1. Higher level 6, 3, 3 and standard level 3, 6, 2, with a B in TOK and in the extended essay: 25 points, &quot;Diploma awarded&quot;.</div><a href="https://www.revisiondojo.com/grade-calculator" rel="noopener nofollow" target="_blank">https://www.revisiondojo.com/grade-calculator</a></li><li><div class="meta">30 Dec 2026 · The IB&#x27;s passing criteria</div><div>No more than three grades of 3 or below, counting higher and standard level together. This student has four.</div><a href="https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/" rel="noopener nofollow" target="_blank">https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The 2s aren&#x27;t counted</h2><p>The calculator checks for more than three grade 3s. The IB&#x27;s limit is on grades of 3 or below, so a 2 has to count as well.</p><p>I compared every mix of grades and core points with three higher and three standard level subjects. In 81 of them the calculator&#x27;s check says yes and the rule says no, with totals from 24 to 28. Those students most need the right answer. Its other pass conditions match the IB&#x27;s.</p><div class="tablewrap"><table><thead><tr><th scope="col">Student</th><th scope="col">Calculator</th><th scope="col">IB rule</th></tr></thead><tbody><tr><td>Four 3s, 26 points</td><td>Not awarded</td><td>Not awarded</td></tr><tr><td>Three 3s and a 2, 25 points</td><td>Awarded</td><td>Not awarded</td></tr><tr><td>Two 3s and two 2s, 25 points</td><td>Awarded</td><td>Not awarded</td></tr><tr><td>Three 3s and a 4, 27 points</td><td>Awarded</td><td>Awarded</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Count 3 or below, not just 3</h2><p>In the calculator, add the grade 2s to the grade 3s before comparing with three. That&#x27;s the whole fix.</p><p>Below is the full set of conditions as I&#x27;d write them. It lists every reason, so a student sees all of them at once. It doesn&#x27;t cover CAS, missing work or the rules for choosing subjects.</p>
+<pre><code>&#x27;use strict&#x27;;
+// The IB&#x27;s conditions for the diploma. grades: six of { level: &#x27;HL&#x27; | &#x27;SL&#x27;, grade: 1-7 }. core: 0-3, or null for an E in TOK or the EE.
+// Not covered: CAS, missing work (an N), and the rules for choosing subjects.
+function diploma(grades, core) {
+  const at = level =&gt; grades.filter(g =&gt; g.level === level).map(g =&gt; g.grade).sort((a, b) =&gt; b - a);
+  const sum = list =&gt; list.reduce((a, b) =&gt; a + b, 0), count = test =&gt; grades.filter(g =&gt; test(g.grade)).length;
+  const hl = at(&#x27;HL&#x27;), sl = at(&#x27;SL&#x27;), total = sum(grades.map(g =&gt; g.grade)) + (core || 0), why = [];
+  if (core === null) why.push(&#x27;E in TOK or the extended essay&#x27;);
+  if (total &lt; 24) why.push(&#x27;Fewer than 24 points&#x27;);
+  if (hl.length &lt; 3) why.push(&#x27;Fewer than three higher level subjects&#x27;);
+  if (count(g =&gt; g === 1)) why.push(&#x27;A grade 1&#x27;);
+  if (count(g =&gt; g === 2) &gt; 2) why.push(&#x27;More than two grade 2s&#x27;);
+  if (count(g =&gt; g &lt;= 3) &gt; 3) why.push(&#x27;More than three grades of 3 or below&#x27;);       // the 2s count here too
+  if (sum(hl.slice(0, 3)) &lt; 12) why.push(&#x27;Fewer than 12 points at higher level&#x27;);
+  if (sum(sl) &lt; (sl.length === 2 ? 5 : 9)) why.push(`Fewer than ${sl.length === 2 ? 5 : 9} points at standard level`);
+  return { total, awarded: !why.length, why };
+}
+module.exports = { diploma };
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing (node --test diploma.test.js), 30 Dec 2026
+One test checks that a better grade never turns a pass into a fail</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test diploma.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Change a grade, compare the verdicts</h2><p>The first box repeats the calculator&#x27;s check as I found it on 30 December 2026.</p><div class="demo"><div class="gl"><style>
+.gl .s{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #dcdce4;padding:.35em 0}.gl .b{display:flex;align-items:center;gap:8px}.gl output{min-width:1.4em;text-align:center;font-weight:700;font-size:1.2em}
+.gl button{min-width:44px;min-height:44px;font:inherit;font-weight:600;border:1px solid #6b21c8;border-radius:12px;background:#fff;color:#5b1bb0;cursor:pointer;padding:.2em .8em}.gl button:disabled{opacity:.45;cursor:default}
+.gl .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:1em}.gl .r{border-radius:12px;padding:.8em 1em;border:2px solid #197a45;background:#f0faf4}.gl .r.no{border-color:#b3261e;background:#fdf1f0}.gl .r h3{margin:0;font-size:1em}.gl .r p{margin:.2em 0 0}.gl .v{font-weight:700;font-size:1.15em}
+</style><p><button type="button" id="glA">Four 3s</button> <button type="button" id="glB">Lower one 3 to a 2</button></p><div class="s"><span>HL, Economics</span><span class="b"><button type="button" data-i="0" data-d="-1" aria-label="Lower Economics">−</button><output id="gg0"></output><button type="button" data-i="0" data-d="1" aria-label="Raise Economics">+</button></span></div><div class="s"><span>HL, Biology</span><span class="b"><button type="button" data-i="1" data-d="-1" aria-label="Lower Biology">−</button><output id="gg1"></output><button type="button" data-i="1" data-d="1" aria-label="Raise Biology">+</button></span></div><div class="s"><span>HL, Chemistry</span><span class="b"><button type="button" data-i="2" data-d="-1" aria-label="Lower Chemistry">−</button><output id="gg2"></output><button type="button" data-i="2" data-d="1" aria-label="Raise Chemistry">+</button></span></div><div class="s"><span>SL, Language and Literature</span><span class="b"><button type="button" data-i="3" data-d="-1" aria-label="Lower Language and Literature">−</button><output id="gg3"></output><button type="button" data-i="3" data-d="1" aria-label="Raise Language and Literature">+</button></span></div><div class="s"><span>SL, Language B</span><span class="b"><button type="button" data-i="4" data-d="-1" aria-label="Lower Language B">−</button><output id="gg4"></output><button type="button" data-i="4" data-d="1" aria-label="Raise Language B">+</button></span></div><div class="s"><span>SL, Maths AI</span><span class="b"><button type="button" data-i="5" data-d="-1" aria-label="Lower Maths AI">−</button><output id="gg5"></output><button type="button" data-i="5" data-d="1" aria-label="Raise Maths AI">+</button></span></div><p>Core points: 2 (B in TOK, B in the extended essay)</p><div class="two" aria-live="polite"><div class="r" id="glT"><h3>The calculator today</h3><p class="v"></p><p class="y"></p></div><div class="r" id="glI"><h3>The IB's rule</h3><p class="v"></p><p class="y"></p></div></div></div>
+<script>
+(function(){
+// The IB's conditions for the diploma. grades: six of { level: 'HL' | 'SL', grade: 1-7 }. core: 0-3, or null for an E in TOK or the EE.
+// Not covered: CAS, missing work (an N), and the rules for choosing subjects.
+function diploma(grades, core) {
+  const at = level => grades.filter(g => g.level === level).map(g => g.grade).sort((a, b) => b - a);
+  const sum = list => list.reduce((a, b) => a + b, 0), count = test => grades.filter(g => test(g.grade)).length;
+  const hl = at('HL'), sl = at('SL'), total = sum(grades.map(g => g.grade)) + (core || 0), why = [];
+  if (core === null) why.push('E in TOK or the extended essay');
+  if (total < 24) why.push('Fewer than 24 points');
+  if (hl.length < 3) why.push('Fewer than three higher level subjects');
+  if (count(g => g === 1)) why.push('A grade 1');
+  if (count(g => g === 2) > 2) why.push('More than two grade 2s');
+  if (count(g => g <= 3) > 3) why.push('More than three grades of 3 or below');       // the 2s count here too
+  if (sum(hl.slice(0, 3)) < 12) why.push('Fewer than 12 points at higher level');
+  if (sum(sl) < (sl.length === 2 ? 5 : 9)) why.push(`Fewer than ${sl.length === 2 ? 5 : 9} points at standard level`);
+  return { total, awarded: !why.length, why };
+}
+
+const L=["HL","HL","HL","SL","SL","SL"],g=i=>document.getElementById(i);let G=[6,3,3,3,6,3];
+const put=(id,ok,why)=>{const e=g(id);e.classList.toggle("no",!ok);e.querySelector(".v").textContent=ok?"Diploma awarded":"Diploma not awarded";e.querySelector(".y").textContent=why};
+function draw(){const r=diploma(G.map((grade,i)=>({level:L[i],grade})),2),only=r.why.filter(w=>!/3 or below/.test(w)),threes=G.filter(x=>x===3).length>3,ok=!only.length&&!threes;
+G.forEach((v,i)=>{g("gg"+i).textContent=v});document.querySelectorAll(".gl .b button").forEach(b=>{const v=G[b.dataset.i]+Number(b.dataset.d);b.disabled=v<1||v>7});
+put("glT",ok,r.total+" points. "+(ok?"On track for the diploma.":(threes?["More than three grade 3s"]:[]).concat(only).join(". ")+"."));put("glI",r.awarded,r.total+" points. "+(r.awarded?"Every condition is met.":r.why.join(". ")+"."))}
+document.querySelectorAll(".gl .b button").forEach(b=>b.addEventListener("click",()=>{G[b.dataset.i]+=Number(b.dataset.d);draw()}));
+g("glA").addEventListener("click",()=>{G=[6,3,3,3,6,3];draw()});g("glB").addEventListener("click",()=>{G=[6,3,3,3,6,2];draw()});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-stack Developer, part-time · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a data science student in Mumbai who builds software.</p><div class="cards"><div class="card"><h3>Exams</h3><p>I built an exam timetable generator for my university&#x27;s exams, with a separate checker that tests every schedule.</p></div><div class="card"><h3>Building with agents</h3><p>Claude Cursor is my open-source tool for macOS and Windows, made with Claude Code. I use Claude Code every day.</p></div><div class="card"><h3>Web and mobile</h3><p>At Taiuo Tech I built skin-analysis workflows with FastAPI, Next.js and React Native.</p></div><div class="card"><h3>Voice</h3><p>Soul Yatri Voice answers out loud in English, Hindi and Gujarati, and runs without the cloud.</p></div><div class="card"><h3>What would be new</h3><p>I have about 2 years in software, and I haven&#x27;t worked on an education product with this many students.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next wrong answer.</h2><p>Mumbai, UTC+5:30. Part-time and remote, starting now.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-stack Developer, part-time%20at%20General Learning">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_General_Learning_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with General Learning. Colours and type follow <a href="https://www.revisiondojo.com/" rel="noopener nofollow">General Learning’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
