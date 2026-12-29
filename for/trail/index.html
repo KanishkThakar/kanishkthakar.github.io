@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A missing link in trail-code, with a fix · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Change the admin check. trail-code says nothing depends on it. The fix, and a working demo for the Forward Deployed Engineer (Contract) role at Trail. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Change the admin check. trail-code says nothing depends on it.">
+<meta property="og:description" content="Change the admin check. trail-code says nothing depends on it. The fix, and a working demo for the Forward Deployed Engineer (Contract) role at Trail. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#faf7f6;--text:#160303;--muted:#5c5552;--line:#e3dcd9;--primary:#160303;--onPrimary:#ffffff;--accent:#a31818;--radius:10px;--display:'Geist';--body:'Geist';--mono:'JetBrains Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/trail/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/trail/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A missing link in trail-code, with a fix · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Change the admin check. trail-code says nothing depends on it. The fix, and a working demo for the Forward Deployed Engineer (Contract) role at Trail. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Trail. <a href="https://trailhq.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Trail</span><span>Forward Deployed Engineer (Contract) · Remote, India</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Every answer shows its Trail”<cite>— <a href="https://trailhq.com/" rel="noopener nofollow" target="_blank">Trail, home page, read 30 Dec 2026</a></cite></blockquote>
+<h1>Change the admin check. trail-code says nothing depends on it.</h1>
+<p class="lede">FastAPI&#x27;s own template guards six admin routes with one function. trail-code 0.34.0 finds no users of it, because the function is passed by name and never called. This is the cause, a patch and 13 tests. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Compare before and after</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">29 Dec 2026 · trail-code at 46fd775</div><div>`trail callers get_current_active_superuser` answers &quot;no indexed callers&quot;, and `trail blast` answers &quot;impacted: 0 symbols&quot;.</div><a href="https://github.com/trailhq/Trail-Code/tree/46fd7751a9611abd1739b2c3e6783da9fa4f6f58" rel="noopener nofollow" target="_blank">https://github.com/trailhq/Trail-Code/tree/46fd7751a9611abd1739b2c3e6783da9fa4f6f58</a></li><li><div class="meta">21 Dec 2026 · FastAPI&#x27;s full-stack template</div><div>The same function appears in six `Depends(...)` calls across login.py, users.py and utils.py.</div><a href="https://github.com/fastapi/full-stack-fastapi-template/tree/7578e890e346fad139e34ce8900fd6b72ef7ccb1" rel="noopener nofollow" target="_blank">https://github.com/fastapi/full-stack-fastapi-template/tree/7578e890e346fad139e34ce8900fd6b72ef7ccb1</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Python hides its wiring in arguments</h2><p>FastAPI code says `Depends(get_db)`: a function handed over by name. trail-code already links names used this way in TypeScript. For Python, the step that remembers imported names returns nothing, and a path like `app.db` never resolves to a file.</p><p>So an agent that asks &quot;what breaks if I change this?&quot; gets a confident zero. On this template, 17 names gain links with the patch and none lose any.</p><div class="tablewrap"><table><thead><tr><th scope="col">Name</th><th scope="col">Users today</th><th scope="col">With the patch</th></tr></thead><tbody><tr><td>get_current_active_superuser</td><td>0</td><td>3 files</td></tr><tr><td>Item</td><td>0</td><td>9</td></tr><tr><td>User</td><td>4</td><td>27</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">The patch</h2><p>It records `from x import y`, finds the file, and links the function or module that uses the name. A parameter, local variable or attribute with the same name creates no link.</p><p>What it doesn&#x27;t cover: a name used in the file that defines it (`Depends(get_db)` in deps.py), and `module.function` passed by name. Pull request 544 is changing nearby code for Python calls, so the two would need to be merged with care.</p>
+<pre><code>diff --git a/src/graph/extract.ts b/src/graph/extract.ts
+index b2087a4..2bd5fc7 100644
+--- a/src/graph/extract.ts
++++ b/src/graph/extract.ts
+@@ -659,7 +659,7 @@ function walk(node: SyntaxNode, ctx: WalkCtx, out: NodeV1[], edges: RawEdge[], m
+       goLocals: ctx.lang === &quot;go&quot; &amp;&amp; (desc.kind === &quot;function&quot; || desc.kind === &quot;method&quot;) ? collectGoLocals(node) : ctx.goLocals,
+       importedSymbols:
+         desc.kind === &quot;function&quot; || desc.kind === &quot;method&quot;
+-          ? withoutShadowedImports(ctx.importedSymbols, node)
++          ? withoutShadowedImports(ctx.importedSymbols, node, ctx.lang)
+           : ctx.importedSymbols,
+       tsClassRefs:
+         (desc.kind === &quot;function&quot; || desc.kind === &quot;method&quot;) &amp;&amp; ctx.tsClassRefs.size &gt; 0
+@@ -934,9 +934,65 @@ function collectImportedSymbols(
+     return out;
+   }
+   if (lang === &quot;php&quot;) return collectPhpImportedSymbols(root);
++  if (lang === &quot;python&quot;) return collectPythonImportedSymbols(root);
+   return new Map();
+ }
+ 
++/** `from pkg.mod import name [as local]`, at any depth. A name the module also assigns
++ * or defines itself is dropped: it may no longer stand for the import. */
++function collectPythonImportedSymbols(root: SyntaxNode): Map&lt;string, { name: string; specifier: string }&gt; {
++  const out = new Map&lt;string, { name: string; specifier: string }&gt;();
++  const visit = (node: SyntaxNode): void =&gt; {
++    if (node.type === &quot;import_from_statement&quot;) {
++      const module = node.childForFieldName(&quot;module_name&quot;);
++      if (!module) return;
++      for (const child of node.namedChildren) {
++        if (sameSyntaxNode(child, module)) continue;
++        const name = child.type === &quot;aliased_import&quot; ? child.childForFieldName(&quot;name&quot;) : child;
++        if (name?.type !== &quot;dotted_name&quot;) continue;
++        const local = child.type === &quot;aliased_import&quot; ? child.childForFieldName(&quot;alias&quot;) : name;
++        if (local) out.set(local.text, { name: name.text, specifier: module.text });
++      }
++      return;
++    }
++    for (const child of node.namedChildren) visit(child);
++  };
++  visit(root);
++  for (const name of pythonBoundNames(root)) out.delete(name);
++  return out;
++}
++
++/** Names a Python scope binds itself: parameters, assignments, loop / `with` / `except`
++ * targets, and nested definitions. Nested bodies have their own scope. */
++function pythonBoundNames(scope: SyntaxNode): Set&lt;string&gt; {
++  const names = new Set&lt;string&gt;();
++  const bind = (target: SyntaxNode | null): void =&gt; {
++    if (!target || target.type === &quot;attribute&quot; || target.type === &quot;subscript&quot;) return;
++    if (target.type === &quot;identifier&quot;) names.add(target.text);
++    for (const child of target.namedChildren) bind(child);
++  };
++  const visit = (node: SyntaxNode): void =&gt; {
++    const inner = !sameSyntaxNode(node, scope);
++    if (inner &amp;&amp; (node.type === &quot;function_definition&quot; || node.type === &quot;class_definition&quot;)) {
++      bind(node.childForFieldName(&quot;name&quot;));
++      return;
++    }
++    if (node.type === &quot;assignment&quot; || node.type === &quot;augmented_assignment&quot; || node.type === &quot;for_statement&quot; || node.type === &quot;for_in_clause&quot;)
++      bind(node.childForFieldName(&quot;left&quot;));
++    else if (node.type === &quot;named_expression&quot; || node.type === &quot;default_parameter&quot; || node.type === &quot;typed_default_parameter&quot;)
++      bind(node.childForFieldName(&quot;name&quot;));
++    else if (node.type === &quot;as_pattern_target&quot;) bind(node);
++    else if (node.type === &quot;typed_parameter&quot;) bind(node.namedChildren[0] ?? null);
++    else if (node.type === &quot;parameters&quot; || node.type === &quot;lambda_parameters&quot;) {
++      for (const child of node.namedChildren)
++        if (child.type === &quot;identifier&quot; || child.type.endsWith(&quot;_splat_pattern&quot;)) bind(child);
++    }
++    for (const child of node.namedChildren) visit(child);
++  };
++  visit(scope);
++  return names;
++}
++
+ function collectTsClassRefs(
+   root: SyntaxNode,
+   imports: ReadonlyMap&lt;string, { name: string; specifier: string }&gt;,
+@@ -1245,8 +1301,13 @@ function sameSyntaxNode(
+ function withoutShadowedImports(
+   imports: ReadonlyMap&lt;string, { name: string; specifier: string }&gt;,
+   definition: SyntaxNode,
++  lang: Language,
+ ): ReadonlyMap&lt;string, { name: string; specifier: string }&gt; {
+   if (imports.size === 0) return imports;
++  if (lang === &quot;python&quot;) {
++    const bound = pythonBoundNames(definition);
++    return new Map([...imports].filter(([local]) =&gt; !bound.has(local)));
++  }
+   const shadowed = new Set&lt;string&gt;();
+   const definitionValue = definition.childForFieldName(&quot;value&quot;);
+   const visit = (node: SyntaxNode): void =&gt; {
+@@ -1297,6 +1358,8 @@ function isDirectCallee(node: SyntaxNode, callTypes: ReadonlySet&lt;string&gt;): boole
+ /** Definition/declaration identifiers name a new binding; they do not use one. */
+ function isDeclarationName(node: SyntaxNode): boolean {
+   const parent = node.parent;
++  // Python: `x.name` names a member of x, not the imported `name`.
++  if (parent?.type === &quot;attribute&quot; &amp;&amp; sameSyntaxNode(parent.childForFieldName(&quot;attribute&quot;), node)) return true;
+   return sameSyntaxNode(parent?.childForFieldName(&quot;name&quot;), node);
+ }
+ 
+diff --git a/src/graph/resolve.ts b/src/graph/resolve.ts
+index 65643d6..f18682c 100644
+--- a/src/graph/resolve.ts
++++ b/src/graph/resolve.ts
+@@ -291,7 +291,9 @@ export function resolveEdges(
+           ? resolvePhpUse(e.specifier, phpFilesBySuffix)
+           : e.file.endsWith(&quot;.gleam&quot;)
+             ? resolveGleamImport(e.specifier, gleamFilesBySuffix)
+-            : resolveImport(e.specifier, e.file, byId, opts.tsAliases);
++            : PY_EXT.test(e.file)
++              ? resolvePythonModule(e.specifier, e.file, byId)
++              : resolveImport(e.specifier, e.file, byId, opts.tsAliases);
+         if (!byId.has(targetFile)) continue; // external or unresolved module
+         const candidates = narrowGleamByKind(perFileName.get(targetFile)?.get(e.name) ?? [], e.file, TYPE_KINDS);
+         if (candidates.length === 1) add(e.source, candidates[0].id, &quot;references&quot;, &quot;extracted&quot;);
+@@ -661,6 +663,29 @@ function resolveImport(
+   return findImportCandidate(base, byId) ?? spec;
+ }
+ 
++/**
++ * The in-repo file a Python module name stands for. `.db` / `..core.db` climb from the
++ * importing file. `app.db` is tried from the importing file&#x27;s folder upwards, which finds
++ * the source root without reading any config. The nearest match wins; no match stays raw.
++ */
++function resolvePythonModule(spec: string, file: string, byId: Map&lt;string, NodeV1&gt;): string {
++  const dots = /^\.*/.exec(spec)![0].length;
++  const path = spec.slice(dots).split(&quot;.&quot;).filter(Boolean).join(&quot;/&quot;);
++  let dir = posix.dirname(toPosixPath(file));
++  const at = (base: string): string | null =&gt; {
++    const stem = posix.normalize(posix.join(base, path));
++    return [`${stem}.py`, `${stem}.pyi`, `${stem}/__init__.py`].map((c) =&gt; posix.normalize(c)).find((c) =&gt; byId.has(c)) ?? null;
++  };
++  for (let i = 1; i &lt; dots; i++) dir = posix.dirname(dir);
++  if (dots &gt; 0) return at(dir) ?? spec;
++  for (;;) {
++    const hit = at(dir);
++    if (hit &amp;&amp; hit !== file) return hit;
++    if (dir === &quot;.&quot; || dir === &quot;/&quot;) return spec;
++    dir = posix.dirname(dir);
++  }
++}
++
+ /** The shared candidate order keeps aliases and relative imports equally certain. */
+ function findImportCandidate(base: string, byId: Map&lt;string, NodeV1&gt;): string | null {
+   const noExt = base.replace(/\.(js|jsx|mjs|cjs|ts|tsx|py)$/, &quot;&quot;);
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">13 new tests passing; 4 of them fail without the patch
+588 existing graph and blast tests still passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>npx tsx --test test/graph-python-references.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick a name, see who uses it</h2><p>Recorded from trail-code running on FastAPI&#x27;s template, with and without the patch. These are all 17 names that change.</p><div class="demo"><div class="tr"><style>
+.tr label{display:block;font-weight:600;margin:0 0 .3em}.tr select{width:100%;max-width:26em;min-height:44px;font:inherit;padding:.4em .6em;border:1px solid #6e6763;border-radius:8px;background:#fff;color:#160303}
+.tr .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:1em}.tr h3{margin:0}.tr .n{font-size:2em;font-weight:600;margin:.1em 0}.tr ul{list-style:none;padding:0;margin:.4em 0}.tr li{border-left:4px solid #6e6763;padding:.35em .7em;margin:.3em 0;overflow-wrap:anywhere;font-size:.92em}.tr li.new{border-color:#c01f1f;background:#fdf1f0}.tr li b{color:#a31818}
+</style><label for="trS">A name in FastAPI's template</label><select id="trS"><option value="get_current_active_superuser">get_current_active_superuser</option><option value="Item">Item</option><option value="UserPublic">UserPublic</option><option value="ItemPublic">ItemPublic</option><option value="ItemUpdate">ItemUpdate</option><option value="NewPassword">NewPassword</option><option value="UserRegister">UserRegister</option><option value="UpdatePassword">UpdatePassword</option><option value="UserUpdateMe">UserUpdateMe</option><option value="ItemCreate">ItemCreate</option><option value="ItemsPublic">ItemsPublic</option><option value="Token">Token</option><option value="UsersPublic">UsersPublic</option><option value="UserUpdate">UserUpdate</option><option value="User">User</option><option value="Message">Message</option><option value="UserCreate">UserCreate</option></select><p id="trF"></p><div class="two"><div><h3>trail-code today</h3><p class="n" id="trA"></p><ul id="trB"></ul></div><div><h3>With the patch</h3><p class="n" id="trC"></p><ul id="trD"></ul></div></div></div>
+<script>
+(function(){
+const R={"Item":{"file":"app/models.py","before":[],"after":[["app/api/routes/items.py#create_item","references"],["app/api/routes/items.py#delete_item","references"],["app/api/routes/items.py#read_item","references"],["app/api/routes/items.py#read_items","references"],["app/api/routes/items.py#update_item","references"],["app/api/routes/users.py#delete_user","references"],["app/crud.py#create_item","references"],["tests/conftest.py#db","references"],["tests/utils/item.py#create_random_item","references"]]},"UserPublic":{"file":"app/models.py","before":[],"after":[["app/api/routes/login.py","references"],["app/api/routes/private.py","references"],["app/api/routes/users.py","references"],["app/api/routes/users.py#read_users","references"]]},"get_current_active_superuser":{"file":"app/api/deps.py","before":[],"after":[["app/api/routes/login.py","references"],["app/api/routes/users.py","references"],["app/api/routes/utils.py","references"]]},"ItemPublic":{"file":"app/models.py","before":[],"after":[["app/api/routes/items.py","references"],["app/api/routes/items.py#read_items","references"]]},"ItemUpdate":{"file":"app/models.py","before":[],"after":[["app/api/routes/items.py#update_item","references"]]},"NewPassword":{"file":"app/models.py","before":[],"after":[["app/api/routes/login.py#reset_password","references"]]},"UserRegister":{"file":"app/models.py","before":[],"after":[["app/api/routes/users.py#register_user","references"]]},"UpdatePassword":{"file":"app/models.py","before":[],"after":[["app/api/routes/users.py#update_password_me","references"]]},"UserUpdateMe":{"file":"app/models.py","before":[],"after":[["app/api/routes/users.py#update_user_me","references"]]},"ItemCreate":{"file":"app/models.py","before":[["tests/utils/item.py#create_random_item","calls"]],"after":[["app/api/routes/items.py#create_item","references"],["app/crud.py#create_item","references"],["tests/utils/item.py#create_random_item","calls"]]},"ItemsPublic":{"file":"app/models.py","before":[["app/api/routes/items.py#read_items","calls"]],"after":[["app/api/routes/items.py","references"],["app/api/routes/items.py#read_items","calls"]]},"Token":{"file":"app/models.py","before":[["app/api/routes/login.py#login_access_token","calls"]],"after":[["app/api/routes/login.py#login_access_token","calls"],["app/api/routes/login.py#login_access_token","references"]]},"UsersPublic":{"file":"app/models.py","before":[["app/api/routes/users.py#read_users","calls"]],"after":[["app/api/routes/users.py","references"],["app/api/routes/users.py#read_users","calls"]]},"UserUpdate":{"file":"app/models.py","before":[["app/api/routes/login.py#reset_password","calls"],["tests/crud/test_user.py#test_update_user","calls"],["tests/utils/user.py#authentication_token_from_email","calls"]],"after":[["app/api/routes/login.py#reset_password","calls"],["app/api/routes/users.py#update_user","references"],["app/crud.py#update_user","references"],["tests/crud/test_user.py#test_update_user","calls"],["tests/utils/user.py#authentication_token_from_email","calls"]]},"User":{"file":"app/models.py","before":[["app/api/routes/private.py#create_user","calls"],["tests/api/routes/test_login.py#test_login_with_argon2_password_keeps_hash","calls"],["tests/api/routes/test_login.py#test_login_with_bcrypt_password_upgrades_to_argon2","calls"],["tests/crud/test_user.py#test_authenticate_user_with_bcrypt_upgrades_to_argon2","calls"]],"after":[["app/api/deps.py","references"],["app/api/deps.py#get_current_active_superuser","references"],["app/api/deps.py#get_current_user","references"],["app/api/routes/private.py#create_user","calls"],["app/api/routes/users.py#delete_user","references"],["app/api/routes/users.py#read_user_by_id","references"],["app/api/routes/users.py#read_users","references"],["app/api/routes/users.py#update_user","references"],["app/core/db.py#init_db","references"],["app/crud.py#authenticate","references"],["app/crud.py#create_user","references"],["app/crud.py#get_user_by_email","references"],["app/crud.py#update_user","references"],["tests/api/routes/test_login.py#test_login_with_argon2_password_keeps_hash","calls"],["tests/api/routes/test_login.py#test_login_with_bcrypt_password_upgrades_to_argon2","calls"],["tests/api/routes/test_private.py#test_create_user","references"],["tests/api/routes/test_users.py#test_delete_user_me","references"],["tests/api/routes/test_users.py#test_delete_user_super_user","references"],["tests/api/routes/test_users.py#test_register_user","references"],["tests/api/routes/test_users.py#test_update_password_me","references"],["tests/api/routes/test_users.py#test_update_user","references"],["tests/api/routes/test_users.py#test_update_user_me","references"],["tests/conftest.py#db","references"],["tests/crud/test_user.py#test_authenticate_user_with_bcrypt_upgrades_to_argon2","calls"],["tests/crud/test_user.py#test_get_user","references"],["tests/crud/test_user.py#test_update_user","references"],["tests/utils/user.py#create_random_user","references"]]},"Message":{"file":"app/models.py","before":[["app/api/routes/items.py#delete_item","calls"],["app/api/routes/login.py#recover_password","calls"],["app/api/routes/login.py#reset_password","calls"],["app/api/routes/users.py#delete_user","calls"],["app/api/routes/users.py#delete_user_me","calls"],["app/api/routes/users.py#update_password_me","calls"],["app/api/routes/utils.py#test_email","calls"]],"after":[["app/api/routes/items.py#delete_item","calls"],["app/api/routes/items.py#delete_item","references"],["app/api/routes/login.py#recover_password","calls"],["app/api/routes/login.py#recover_password","references"],["app/api/routes/login.py#reset_password","calls"],["app/api/routes/login.py#reset_password","references"],["app/api/routes/users.py","references"],["app/api/routes/users.py#delete_user","calls"],["app/api/routes/users.py#delete_user","references"],["app/api/routes/users.py#delete_user_me","calls"],["app/api/routes/users.py#update_password_me","calls"],["app/api/routes/utils.py#test_email","calls"],["app/api/routes/utils.py#test_email","references"]]},"UserCreate":{"file":"app/models.py","before":[["app/core/db.py#init_db","calls"],["tests/api/routes/test_login.py#test_reset_password","calls"],["tests/api/routes/test_users.py#test_create_user_existing_username","calls"],["tests/api/routes/test_users.py#test_delete_user_me","calls"],["tests/api/routes/test_users.py#test_delete_user_super_user","calls"],["tests/api/routes/test_users.py#test_delete_user_without_privileges","calls"],["tests/api/routes/test_users.py#test_get_existing_user_as_superuser","calls"],["tests/api/routes/test_users.py#test_get_existing_user_current_user","calls"],["tests/api/routes/test_users.py#test_retrieve_users","calls"],["tests/api/routes/test_users.py#test_update_user","calls"],["tests/api/routes/test_users.py#test_update_user_email_exists","calls"],["tests/api/routes/test_users.py#test_update_user_me_email_exists","calls"],["tests/crud/test_user.py#test_authenticate_user","calls"],["tests/crud/test_user.py#test_check_if_user_is_active","calls"],["tests/crud/test_user.py#test_check_if_user_is_active_inactive","calls"],["tests/crud/test_user.py#test_check_if_user_is_superuser","calls"],["tests/crud/test_user.py#test_check_if_user_is_superuser_normal_user","calls"],["tests/crud/test_user.py#test_create_user","calls"],["tests/crud/test_user.py#test_get_user","calls"],["tests/crud/test_user.py#test_update_user","calls"],["tests/utils/user.py#authentication_token_from_email","calls"],["tests/utils/user.py#create_random_user","calls"]],"after":[["app/api/routes/users.py#create_user","references"],["app/api/routes/users.py#register_user","references"],["app/core/db.py#init_db","calls"],["app/crud.py#create_user","references"],["tests/api/routes/test_login.py#test_reset_password","calls"],["tests/api/routes/test_users.py#test_create_user_existing_username","calls"],["tests/api/routes/test_users.py#test_delete_user_me","calls"],["tests/api/routes/test_users.py#test_delete_user_super_user","calls"],["tests/api/routes/test_users.py#test_delete_user_without_privileges","calls"],["tests/api/routes/test_users.py#test_get_existing_user_as_superuser","calls"],["tests/api/routes/test_users.py#test_get_existing_user_current_user","calls"],["tests/api/routes/test_users.py#test_retrieve_users","calls"],["tests/api/routes/test_users.py#test_update_user","calls"],["tests/api/routes/test_users.py#test_update_user_email_exists","calls"],["tests/api/routes/test_users.py#test_update_user_me_email_exists","calls"],["tests/crud/test_user.py#test_authenticate_user","calls"],["tests/crud/test_user.py#test_check_if_user_is_active","calls"],["tests/crud/test_user.py#test_check_if_user_is_active_inactive","calls"],["tests/crud/test_user.py#test_check_if_user_is_superuser","calls"],["tests/crud/test_user.py#test_check_if_user_is_superuser_normal_user","calls"],["tests/crud/test_user.py#test_create_user","calls"],["tests/crud/test_user.py#test_get_user","calls"],["tests/crud/test_user.py#test_update_user","calls"],["tests/utils/user.py#authentication_token_from_email","calls"],["tests/utils/user.py#create_random_user","calls"]]}},g=i=>document.getElementById(i),users=n=>n+(n===1?" user":" users");
+const row=(x,old)=>{const e=document.createElement("li"),[file,name]=x[0].split("#");e.textContent=(name?name+", ":"")+file;if(old&&!old.some(o=>o[0]===x[0]&&o[1]===x[1])){e.className="new";const b=document.createElement("b");b.textContent=" new";e.append(b)}return e};
+function show(){const r=R[g("trS").value];g("trF").textContent="Defined in "+r.file;g("trA").textContent=users(r.before.length);g("trC").textContent=users(r.after.length);g("trB").replaceChildren(...r.before.map(x=>row(x)));g("trD").replaceChildren(...r.after.map(x=>row(x,r.before)))}
+g("trS").addEventListener("change",show);show();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Forward Deployed Engineer (Contract) · Remote, India</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I build software and I&#x27;ve run operations, so I&#x27;m comfortable on both sides of a customer call.</p><div class="cards"><div class="card"><h3>Startups</h3><p>I co-founded Soul Yatri and ran operations at Go Shoonya for almost three years.</p></div><div class="card"><h3>AI in products</h3><p>At Taiuo Tech I built skin-analysis workflows with FastAPI, Next.js and React Native, using local vision models and checked responses.</p></div><div class="card"><h3>Voice agents</h3><p>Human Graph turns spoken requests into browser and file actions. Soul Yatri Voice runs speech to speech on the device.</p></div><div class="card"><h3>Ownership</h3><p>My exam timetable generator takes messy spreadsheets to finished schedules, with a separate checker for every result.</p></div><div class="card"><h3>What would be new</h3><p>I haven&#x27;t shipped a RAG system with a vector database to production. I have about 2 years in software.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next edge case.</h2><p>Mumbai, UTC+5:30. I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Forward Deployed Engineer (Contract)%20at%20Trail">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Trail_Forward_Deployed_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Trail. Colours and type follow <a href="https://trailhq.com/" rel="noopener nofollow">Trail’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
