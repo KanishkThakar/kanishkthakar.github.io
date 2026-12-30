@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Two references for an edit review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:#fffefa;color:#242424;font:16px/1.45 Inter,system-ui,sans-serif}main{max-width:650px;margin:auto}header,footer{font-size:13px;color:#585858}h1{font-size:clamp(24px,4vw,32px);line-height:1.1;letter-spacing:-.03em}button{cursor:pointer;background:white;border:1px solid #700000;border-radius:8px;min-height:44px;padding:9px 16px;color:#700000;font:600 15px Inter,system-ui}button[aria-pressed=true]{background:#700000;color:#fff}#list{display:grid;gap:8px;margin-top:14px}.entry{background:#f4f2ec;display:flex;gap:12px;align-items:center;padding:11px 15px;border-radius:9px;min-height:50px}.entry b{font:13px ui-monospace,monospace;color:#700000}output{display:block;margin:14px 0;font-weight:700;color:#1f6243}a{color:#700000}p{margin:10px 0 16px}</style>
+<main><header>Unofficial concept by Kanishk Thakar, not affiliated with The Creator Society</header>
+<h1>Which reel needs a new cut?</h1>
+<p>Two entries in the brief have different destinations and the same label. These are text previews only.</p>
+<button aria-pressed="false" id="before">As listed</button> <button aria-pressed="true" id="after">Numbered</button>
+<div id="list"></div><output aria-live="polite"></output>
+<footer><a href="https://www.funnelhaus.co/careers/video-editor" target="_blank" rel="noopener">Original brief</a> · 30 December 2026 · Made with AI coding tools</footer></main>
+<script>
+function labels(items) {
+  return items.map((name, i) =>
+    items.indexOf(name) === items.lastIndexOf(name)
+      ? name : name + ' · reference ' + (i + 1)
+  )
+}
+const original=['Reel','Reel'], box=document.getElementById('list')
+function show(revised) {
+  const names=revised?labels(original):original
+  document.getElementById('before').setAttribute('aria-pressed',!revised)
+  document.getElementById('after').setAttribute('aria-pressed',revised)
+  box.replaceChildren(...names.map((name,i)=>{
+    const row=document.createElement('div'), n=document.createElement('b'), title=document.createElement('strong')
+    row.className='entry'
+    n.textContent='▶'
+    n.setAttribute('aria-hidden','true')
+    title.textContent=name
+    row.append(n,title)
+    return row
+  }))
+  document.querySelector('output').textContent=new Set(names).size+' distinct '+(revised?'labels':'label')+' for 2 examples'
+}
+document.getElementById('before').onclick=()=>show(false)
+document.getElementById('after').onclick=()=>show(true)
+show(true)
+</script></html>
