@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading typed amounts in ten languages, 7 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="1.234 is a thousand in Berlin and one in Singapore. The fix, and a working demo for the Frontend Engineer role at Reluvate. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="1.234 is a thousand in Berlin and one in Singapore.">
+<meta property="og:description" content="1.234 is a thousand in Berlin and one in Singapore. The fix, and a working demo for the Frontend Engineer role at Reluvate. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f5f7;--text:#12161c;--muted:#515a66;--line:#d9dde3;--primary:#1d3f72;--onPrimary:#ffffff;--accent:#1d5f8a;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/reluvate/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/reluvate/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reading typed amounts in ten languages, 7 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="1.234 is a thousand in Berlin and one in Singapore. The fix, and a working demo for the Frontend Engineer role at Reluvate. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Reluvate. <a href="https://reluvate.com/en/careers" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Reluvate</span><span>Frontend Engineer · Singapore / Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Multi-tenant, multi-locale, production-grade.”<cite>— <a href="https://reluvate.com/en/careers" rel="noopener nofollow" target="_blank">Frontend Engineer role, read 30 Dec 2026</a></cite></blockquote>
+<h1>1.234 is a thousand in Berlin and one in Singapore.</h1>
+<p class="lede">Showing a number in someone&#x27;s language is easy now. Reading what they type back is where money goes wrong. This small reader works in ten languages and asks again instead of guessing. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Type an amount</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Frontend Engineer role</div><div>Next.js 16, React 19, TypeScript and Tailwind v4, for a multi-tenant, multi-locale SaaS suite. Singapore or remote.</div><a href="https://reluvate.com/en/careers" rel="noopener nofollow" target="_blank">https://reluvate.com/en/careers</a></li><li><div class="meta">30 Dec 2026 · Careers page</div><div>Says the systems handle 15 languages and 19 jurisdictions.</div><a href="https://reluvate.com/en/careers" rel="noopener nofollow" target="_blank">https://reluvate.com/en/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Browsers can write local numbers, but they can&#x27;t read them</h2><p>JavaScript&#x27;s Intl.NumberFormat writes 1234.56 correctly for each language. It has no matching way to read one, so many forms remove the commas and call parseFloat.</p><p>In ten languages, each writing 1234.56 its own way, that shortcut gets four wrong. German and Indonesian become 1.23. French becomes 1. Arabic digits aren&#x27;t read at all.</p><p>This is a general problem. I haven&#x27;t seen how your products handle it.</p><div class="tablewrap"><table><thead><tr><th scope="col">1234.56 as each language writes it</th><th scope="col">Common shortcut</th><th scope="col">read-amount</th></tr></thead><tbody><tr><td>Read correctly, of 10 languages</td><td>6</td><td>10</td></tr><tr><td>Silently wrong</td><td>3</td><td>0</td></tr><tr><td>Not a number</td><td>1</td><td>0</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">read-amount.mjs: learn the marks, then refuse to guess</h2><p>It asks the browser how a language writes numbers, then uses those same marks to read. There is no table of countries to maintain.</p><p>It returns whole cents, so large sums stay exact. Yen has no decimals and Kuwaiti dinar has three. One test writes and reads back 420 amounts.</p>
+<pre><code>// Reads a typed amount the way the person&#x27;s language writes it, and returns whole minor units (cents, sen, or yen). When the text doesn&#x27;t fit, it says why and never guesses.
+const cache = new Map();
+function marks(locale) {
+  if (!cache.has(locale)) {
+    const parts = new Intl.NumberFormat(locale, { useGrouping: true, minimumFractionDigits: 2 }).formatToParts(-1234567.89), get = t =&gt; parts.find(p =&gt; p.type === t)?.value ?? &#x27;&#x27;;
+    const digits = [...Array(10).keys()].map(d =&gt; new Intl.NumberFormat(locale, { useGrouping: false }).format(d));
+    cache.set(locale, { group: get(&#x27;group&#x27;), decimal: get(&#x27;decimal&#x27;), digits });
+  }
+  return cache.get(locale);
+}
+export function readAmount(text, locale, currency) {
+  const { group, decimal, digits } = marks(locale), no = reason =&gt; ({ ok: false, reason });
+  const places = new Intl.NumberFormat(locale, { style: &#x27;currency&#x27;, currency }).resolvedOptions().maximumFractionDigits;
+  let t = String(text).replace(/[\u200e\u200f\u061c]/g, &#x27;&#x27;).trim();
+  digits.forEach((d, i) =&gt; { t = t.split(d).join(String(i)); });
+  const minus = /^\(.*\)$/.test(t) || /^[-\u2212]|[-\u2212]$/.test(t);
+  t = t.replace(/^\(|\)$|^[-\u2212]|[-\u2212]$/g, &#x27;&#x27;).trim();
+  const space = /\s/.test(group), g = space ? &#x27; &#x27; : group;
+  t = t.replace(/\s/g, &#x27; &#x27;);
+  if (!/\d/.test(t)) return no(&#x27;no number&#x27;);
+  const [whole, frac, extra] = t.split(decimal);
+  if (extra !== undefined) return no(`more than one &quot;${decimal}&quot;`);
+  const groups = whole.split(g);
+  if (groups.some(x =&gt; !/^\d*$/.test(x)) || (frac !== undefined &amp;&amp; !/^\d*$/.test(frac))) return no(&#x27;not written this way in this language&#x27;);
+  if (groups.length &gt; 1 &amp;&amp; (!/^\d{1,3}$/.test(groups[0]) || groups.slice(1).some(x =&gt; x.length !== 3))) return no(`&quot;${space ? &#x27;space&#x27; : g}&quot; separates thousands here`);
+  if ((frac ?? &#x27;&#x27;).length &gt; places) return no(places ? `${currency} has ${places} decimals` : `${currency} has no decimals`);
+  const units = BigInt(groups.join(&#x27;&#x27;) || &#x27;0&#x27;) * 10n ** BigInt(places) + BigInt((frac ?? &#x27;&#x27;).padEnd(places, &#x27;0&#x27;) || &#x27;0&#x27;);
+  return { ok: true, units: minus ? -units : units };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test read-amount.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">One amount, ten readers</h2><p>Type an amount or press an example. Nothing is saved or sent.</p><div class="demo"><div><label for="ramT" style="display:block;font-weight:600">Type an amount</label><input id="ramT" value="1.234,56" autocomplete="off" style="max-width:260px;margin:6px 0 12px">
+<label for="ramC" style="display:block;font-weight:600">Currency</label><select id="ramC" style="max-width:260px;margin:6px 0 12px"><option>SGD</option><option>JPY</option><option>KWD</option></select>
+<div id="ramB" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:7px">Language</th><th style="text-align:left;padding:7px">Common shortcut</th><th style="text-align:left;padding:7px">read-amount</th></tr></thead><tbody id="ramR" aria-live="polite"></tbody></table></div></div>
+<script>
+(function(){
+// Reads a typed amount the way the person's language writes it, and returns whole minor units (cents, sen, or yen). When the text doesn't fit, it says why and never guesses.
+const cache = new Map();
+function marks(locale) {
+  if (!cache.has(locale)) {
+    const parts = new Intl.NumberFormat(locale, { useGrouping: true, minimumFractionDigits: 2 }).formatToParts(-1234567.89), get = t => parts.find(p => p.type === t)?.value ?? '';
+    const digits = [...Array(10).keys()].map(d => new Intl.NumberFormat(locale, { useGrouping: false }).format(d));
+    cache.set(locale, { group: get('group'), decimal: get('decimal'), digits });
+  }
+  return cache.get(locale);
+}
+function readAmount(text, locale, currency) {
+  const { group, decimal, digits } = marks(locale), no = reason => ({ ok: false, reason });
+  const places = new Intl.NumberFormat(locale, { style: 'currency', currency }).resolvedOptions().maximumFractionDigits;
+  let t = String(text).replace(/[\u200e\u200f\u061c]/g, '').trim();
+  digits.forEach((d, i) => { t = t.split(d).join(String(i)); });
+  const minus = /^\(.*\)$/.test(t) || /^[-\u2212]|[-\u2212]$/.test(t);
+  t = t.replace(/^\(|\)$|^[-\u2212]|[-\u2212]$/g, '').trim();
+  const space = /\s/.test(group), g = space ? ' ' : group;
+  t = t.replace(/\s/g, ' ');
+  if (!/\d/.test(t)) return no('no number');
+  const [whole, frac, extra] = t.split(decimal);
+  if (extra !== undefined) return no(`more than one "${decimal}"`);
+  const groups = whole.split(g);
+  if (groups.some(x => !/^\d*$/.test(x)) || (frac !== undefined && !/^\d*$/.test(frac))) return no('not written this way in this language');
+  if (groups.length > 1 && (!/^\d{1,3}$/.test(groups[0]) || groups.slice(1).some(x => x.length !== 3))) return no(`"${space ? 'space' : g}" separates thousands here`);
+  if ((frac ?? '').length > places) return no(places ? `${currency} has ${places} decimals` : `${currency} has no decimals`);
+  const units = BigInt(groups.join('') || '0') * 10n ** BigInt(places) + BigInt((frac ?? '').padEnd(places, '0') || '0');
+  return { ok: true, units: minus ? -units : units };
+}
+
+const L=[['en','English'],['ja','Japanese'],['de','German'],['fr','French'],['zh-TW','Traditional Chinese'],['ar-EG','Arabic (Egypt)'],['ko','Korean'],['id','Indonesian'],['th','Thai'],['zh-CN','Simplified Chinese']],g=i=>document.getElementById(i);
+const cell=(t,c)=>{const e=document.createElement('td');e.style.cssText='padding:7px;border-top:1px solid var(--line);color:'+(c||'inherit');e.textContent=t;return e;};
+const draw=()=>{const t=g('ramT').value,c=g('ramC').value,p=new Intl.NumberFormat('en',{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits;g('ramR').replaceChildren(...L.map(([l,n])=>{const tr=document.createElement('tr'),r=readAmount(t,l,c),f=parseFloat(t.replace(/,/g,'')),show=v=>new Intl.NumberFormat('en',{minimumFractionDigits:p,maximumFractionDigits:p}).format(v);tr.append(cell(n),cell(Number.isNaN(f)?'not a number':show(f)),r.ok?cell(show(Number(r.units)/10**p),'#1f7a3d'):cell('Asks again: '+r.reason,'#a32020'));return tr;}));};
+[['1.234,56'],['1,234.56'],['1 234,56'],['١٬٢٣٤٫٥٦'],['(1,234.56)']].forEach(([t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{g('ramT').value=t;draw();};g('ramB').append(b);});
+g('ramT').oninput=draw;g('ramC').onchange=draw;draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Frontend Engineer · Singapore / Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Next.js for US clients</h3><p>At Taiuo Tech I built skin-analysis workflows with Next.js, FastAPI and Expo/React Native.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a React front end and a separate validator that tests every schedule.</p></div><div class="card"><h3>A person approves</h3><p>Human Graph, my local AI project, keeps a person&#x27;s approval before an agent acts.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai as a contractor, two and a half hours behind Singapore, and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which screen takes typed amounts?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frontend Engineer%20at%20Reluvate">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Reluvate_Frontend_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Reluvate. Colours and type follow <a href="https://reluvate.com/en/careers" rel="noopener nofollow">Reluvate’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
