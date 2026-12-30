@@ -95,7 +95,7 @@ export function pageBudget(html, limitKB = 150) {
 <div id="ptO" aria-live="polite"></div></div>
 <script>
 (function(){
-const g=i=>document.getElementById(i),base=60.5,per=13.62,cards=1.3; // KB, from the live page on 30 Dec 2026
+const g=i=>document.getElementById(i),base=61,per=13.915,cards=1.3; // KB, from the live page on 30 Dec 2026
 const bar=(l,kb,max,c)=>'<div style="margin:0 0 14px"><div style="display:flex;justify-content:space-between;gap:12px"><span>'+l+'</span><strong>'+Math.round(kb).toLocaleString('en-US')+' KB</strong></div><div style="background:var(--line);border-radius:6px;height:14px;margin-top:4px"><div style="width:'+Math.max(1,kb/max*100)+'%;height:14px;border-radius:6px;background:'+c+'"></div></div></div>';
 const show=()=>{const n=+g('ptR').value,a=base+n*per,b=base+cards;g('ptN').textContent=n;g('ptO').innerHTML=bar('Every article in the page',a,base+300*per,'#b3261e')+bar('Three cards in the page',b,base+300*per,'#1f7d14')+'<p style="margin:0">'+(a>150?'Over a 150 KB budget: the check fails.':'Within a 150 KB budget.')+' Home page HTML before compression.</p>';};
 g('ptR').oninput=show;show();
