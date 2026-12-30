@@ -1,0 +1,217 @@
+diff --git a/src/utils.ts b/src/utils.ts
+index 0c981d5..489d018 100644
+--- a/src/utils.ts
++++ b/src/utils.ts
+@@ -634,28 +634,45 @@ export function removeDisabledAnswers(
+     context: ItemContext,
+     evaluateFhirpath?: EvaluateFhirpath,
+ ): FormItems {
+-    return removeDisabledAnswersRecursive({
+-        questionnaireItems: questionnaire.item ?? [],
+-        parentPath: [],
+-        answersItems: values,
+-        initialValues: {},
+-        context,
+-        evaluateFhirpath,
+-    });
++    // An item can depend on a question placed anywhere in the questionnaire, also after it.
++    // So every pass starts from all the answers and looks up conditions in the result of the previous pass.
++    // It stops when nothing changes. The limit only matters for items that depend on each other in a circle.
++    let enabledValues = values;
++
++    for (let pass = 0; pass <= countItems(questionnaire.item) + 1; pass++) {
++        const nextValues = removeDisabledAnswersRecursive({
++            questionnaireItems: questionnaire.item ?? [],
++            parentPath: [],
++            answersItems: values,
++            enabledValues,
++            context,
++            evaluateFhirpath,
++        });
++
++        if (_.isEqual(nextValues, enabledValues)) {
++            break;
++        }
++
++        enabledValues = nextValues;
++    }
++
++    return enabledValues;
++}
++
++function countItems(items: FCEQuestionnaireItem[] = []): number {
++    return _.sumBy(items, (item) => 1 + countItems(item.item));
+ }
+ 
+ interface RemoveDisabledAnswersRecursiveArgs {
+     questionnaireItems: FCEQuestionnaireItem[];
+     parentPath: string[];
+     answersItems: FormItems;
+-    initialValues: FormItems;
++    enabledValues: FormItems;
+     context: ItemContext;
+     evaluateFhirpath?: EvaluateFhirpath;
+ }
+ function removeDisabledAnswersRecursive(args: RemoveDisabledAnswersRecursiveArgs): FormItems {
+     return args.questionnaireItems.reduce((acc, questionnaireItem) => {
+-        const values = args.parentPath.length ? _.set(_.cloneDeep(args.initialValues), args.parentPath, acc) : acc;
+-
+         const { linkId } = questionnaireItem;
+         const answers = args.answersItems[linkId!];
+ 
+@@ -667,7 +684,7 @@ function removeDisabledAnswersRecursive(args: RemoveDisabledAnswersRecursiveArgs
+             !isQuestionEnabled({
+                 qItem: questionnaireItem,
+                 parentPath: args.parentPath,
+-                values,
++                values: args.enabledValues,
+                 context: args.context,
+                 evaluateFhirpath: args.evaluateFhirpath,
+             })
+@@ -690,7 +707,7 @@ function removeDisabledAnswersRecursive(args: RemoveDisabledAnswersRecursiveArgs
+                                 questionnaireItems: questionnaireItem.item ?? [],
+                                 parentPath: [...args.parentPath, linkId!, 'items', index.toString()],
+                                 answersItems: group,
+-                                initialValues: values,
++                                enabledValues: args.enabledValues,
+                                 context: args.context,
+                                 evaluateFhirpath: args.evaluateFhirpath,
+                             }),
+@@ -706,7 +723,7 @@ function removeDisabledAnswersRecursive(args: RemoveDisabledAnswersRecursiveArgs
+                             questionnaireItems: questionnaireItem.item ?? [],
+                             parentPath: [...args.parentPath, linkId!, 'items'],
+                             answersItems: answers.items,
+-                            initialValues: values,
++                            enabledValues: args.enabledValues,
+                             context: args.context,
+                             evaluateFhirpath: args.evaluateFhirpath,
+                         }),
+@@ -723,7 +740,7 @@ function removeDisabledAnswersRecursive(args: RemoveDisabledAnswersRecursiveArgs
+                           questionnaireItems: questionnaireItem.item ?? [],
+                           parentPath: [...args.parentPath, linkId!, index.toString(), 'items'],
+                           answersItems: answer.items,
+-                          initialValues: { ...values, [linkId!]: [...answersAcc, { ...answer, items: [] }] },
++                          enabledValues: args.enabledValues,
+                           context: args.context,
+                           evaluateFhirpath: args.evaluateFhirpath,
+                       })
+diff --git a/tests/removeDisabledAnswersOrder.test.ts b/tests/removeDisabledAnswersOrder.test.ts
+new file mode 100644
+index 0000000..16a45a4
+--- /dev/null
++++ b/tests/removeDisabledAnswersOrder.test.ts
+@@ -0,0 +1,114 @@
++import _ from 'lodash';
++import { describe, expect, test } from 'vitest';
++
++import {
++    FCEQuestionnaire,
++    FCEQuestionnaireItem,
++    FormItems,
++    ItemContext,
++    getEnabledQuestions,
++    removeDisabledAnswers,
++} from '../src';
++
++const context = {} as ItemContext;
++const form = (item: FCEQuestionnaireItem[]): FCEQuestionnaire => ({
++    resourceType: 'Questionnaire',
++    status: 'active',
++    item,
++});
++const yes = [{ value: { boolean: true }, items: {} }];
++const no = [{ value: { boolean: false }, items: {} }];
++const text = (string: string) => [{ value: { string }, items: {} }];
++const when = (question: string, answerBoolean = true) => [{ question, operator: '=' as const, answerBoolean }];
++
++const allergy: FCEQuestionnaireItem = { linkId: 'allergy', type: 'boolean' };
++const medicine: FCEQuestionnaireItem = { linkId: 'medicine', type: 'string', enableWhen: when('allergy') };
++
++describe('removeDisabledAnswers does not depend on the order of items', () => {
++    test.each([
++        ['above', [allergy, medicine]],
++        ['below', [medicine, allergy]],
++    ])('keeps an answer when the question it depends on is %s', (_name, items) => {
++        const values: FormItems = { allergy: yes, medicine: text('Penicillin') };
++        expect(getEnabledQuestions(items, [], values, context)).toHaveLength(2);
++        expect(removeDisabledAnswers(form(items), values, context)).toEqual(values);
++    });
++
++    test('still removes the answer when the condition is false', () => {
++        const values: FormItems = { allergy: no, medicine: text('Penicillin') };
++        expect(removeDisabledAnswers(form([medicine, allergy]), values, context)).toEqual({ allergy: no });
++    });
++
++    test('an answer removed in a chain does not enable the next item', () => {
++        const items: FCEQuestionnaireItem[] = [
++            { linkId: 'c', type: 'string', enableWhen: when('b') },
++            { linkId: 'b', type: 'boolean', enableWhen: when('a') },
++            { linkId: 'a', type: 'boolean' },
++        ];
++        expect(removeDisabledAnswers(form(items), { a: no, b: yes, c: text('x') }, context)).toEqual({ a: no });
++    });
++
++    test('works for groups and repeatable groups', () => {
++        const items: FCEQuestionnaireItem[] = [
++            { linkId: 'group', type: 'group', item: [medicine, allergy] },
++            {
++                linkId: 'list',
++                type: 'group',
++                repeats: true,
++                item: [
++                    { linkId: 'dose', type: 'string', enableWhen: when('taken') },
++                    { linkId: 'taken', type: 'boolean' },
++                ],
++            },
++        ];
++        const values: FormItems = {
++            group: { items: { medicine: text('Penicillin'), allergy: yes } },
++            list: {
++                items: [
++                    { dose: text('5 mg'), taken: yes },
++                    { dose: text('9 mg'), taken: no },
++                ],
++            },
++        };
++        const result = removeDisabledAnswers(form(items), values, context);
++        expect(result.group).toEqual(values.group);
++        expect(_.get(result, 'list.items.0')).toEqual({ dose: text('5 mg'), taken: yes });
++        expect(_.get(result, 'list.items.1')).toEqual({ taken: no });
++    });
++
++    test('items that depend on each other in a circle do not hang', () => {
++        const items: FCEQuestionnaireItem[] = [
++            { linkId: 'a', type: 'boolean', enableWhen: [{ question: 'b', operator: 'exists', answerBoolean: false }] },
++            { linkId: 'b', type: 'boolean', enableWhen: [{ question: 'a', operator: 'exists', answerBoolean: false }] },
++        ];
++        expect(() => removeDisabledAnswers(form(items), { a: yes, b: yes }, context)).not.toThrow();
++    });
++
++    test('300 made-up forms give the same answers after shuffling', () => {
++        let seed = 7;
++        const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
++        for (let i = 0; i < 300; i++) {
++            const items: FCEQuestionnaireItem[] = _.times(8, (k) => ({
++                linkId: `q${k}`,
++                type: 'boolean',
++                ...(k && random(3)
++                    ? {
++                          enableBehavior: random(2) ? ('any' as const) : ('all' as const),
++                          enableWhen: _.times(1 + random(2), () => ({
++                              question: `q${random(k)}`,
++                              ...(random(4) ? { operator: '=' as const } : { operator: 'exists' as const }),
++                              answerBoolean: Boolean(random(2)),
++                          })),
++                      }
++                    : {}),
++            }));
++            const values: FormItems = Object.fromEntries(
++                items.filter(() => random(5)).map((item) => [item.linkId, random(2) ? yes : no]),
++            );
++            const shuffled = _.sortBy(items, () => random(1000));
++            expect(removeDisabledAnswers(form(shuffled), values, context)).toEqual(
++                removeDisabledAnswers(form(items), values, context),
++            );
++        }
++    });
++});
