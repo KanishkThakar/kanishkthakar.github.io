@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clear words for every failed upload · a job sample by Kanishk Thakar</title>
+<meta name="description" content="When a resume upload fails, your form says &quot;0&quot;. The fix, and a working demo for the Frontend Developer role at MetaLamp. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="When a resume upload fails, your form says &quot;0&quot;.">
+<meta property="og:description" content="When a resume upload fails, your form says &quot;0&quot;. The fix, and a working demo for the Frontend Developer role at MetaLamp. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Open+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6fa;--text:#1b1d33;--muted:#575b74;--line:#dce0ea;--primary:#8a5200;--onPrimary:#ffffff;--accent:#8a5200;--radius:12px;--display:'Montserrat';--body:'Open Sans';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/metalamp/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/metalamp/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clear words for every failed upload · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="When a resume upload fails, your form says &quot;0&quot;. The fix, and a working demo for the Frontend Developer role at MetaLamp. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with MetaLamp. <a href="https://metalamp.io/vacancies" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → MetaLamp</span><span>Frontend Developer · Any location, remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Choose a vacancy from the list and send us your resume.”<cite>— <a href="https://metalamp.io/vacancies" rel="noopener nofollow" target="_blank">your vacancies page, 30 Dec 2026</a></cite></blockquote>
+<h1>When a resume upload fails, your form says &quot;0&quot;.</h1>
+<p class="lede">Here are the steps to repeat it, and a small TypeScript module that gives every failure a clear message. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Compare the messages</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Vacancies page, lost connection</div><div>The popup shows &quot;0&quot; and nothing else. The file box is empty again.</div><a href="https://metalamp.io/vacancies" rel="noopener nofollow" target="_blank">https://metalamp.io/vacancies</a></li><li><div class="meta">30 Dec 2026 · Same role</div><div>Frontend Developer, TypeScript and React. Any location, remote work.</div><a href="https://metalamp.io/vacancies" rel="noopener nofollow" target="_blank">https://metalamp.io/vacancies</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Bug: failed uploads show codes, not words</h2><p>Steps: open the vacancies page in a new session, go offline, and choose a PDF under &quot;Select a file&quot;. Expected: a message that says what to do. Actual: a popup with &quot;0&quot;. The browser reports 0 when it gets no answer.</p><p>Each case was repeated at two sizes, 1366 and 375 wide, in one browser. The failures were simulated inside that browser. No file reached your server.</p><p>The rest of the page held up: a wrong file type is caught, and its message clears when the next file is chosen.</p><div class="tablewrap"><table><thead><tr><th scope="col">What happens</th><th scope="col">The applicant sees</th></tr></thead><tbody><tr><td>Connection lost</td><td>0</td></tr><tr><td>PDF of 11 MB</td><td>Inappropriate file type</td></tr><tr><td>Server error</td><td>500 Internal Server Error</td></tr><tr><td>Server says too large</td><td>413 Payload Too Large</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">resume-upload.ts: one message for each case</h2><p>checkFile runs before the upload, so a large PDF is told its size. readReply turns the server&#x27;s answer into words, and says whether to try again or choose another file.</p>
+<pre><code>// One clear message for every way a resume upload can go wrong. Status 0 means the browser got no answer at all.
+export const MAX_BYTES = 10 * 1024 * 1024;
+const TYPES = [&#x27;pdf&#x27;, &#x27;doc&#x27;, &#x27;docx&#x27;];
+
+export type Notice = { kind: &#x27;ok&#x27; | &#x27;choose&#x27; | &#x27;retry&#x27;; text: string };
+
+export function checkFile(name: string, bytes: number): Notice {
+  const type = name.includes(&#x27;.&#x27;) ? name.split(&#x27;.&#x27;).pop()!.toLowerCase() : &#x27;&#x27;;
+  if (!TYPES.includes(type)) return { kind: &#x27;choose&#x27;, text: &#x27;Please choose a PDF, DOC or DOCX file.&#x27; };
+  if (bytes === 0) return { kind: &#x27;choose&#x27;, text: &#x27;This file is empty. Please choose another one.&#x27; };
+  if (bytes &gt; MAX_BYTES) return { kind: &#x27;choose&#x27;, text: `This file is ${(Math.ceil(bytes / 104857.6) / 10).toFixed(1)} MB. The limit is 10 MB.` };
+  return { kind: &#x27;ok&#x27;, text: `${name} is ready to upload.` };
+}
+
+export function readReply(name: string, status: number): Notice {
+  if (status &gt;= 200 &amp;&amp; status &lt; 300) return { kind: &#x27;ok&#x27;, text: `${name} uploaded.` };
+  if (status === 0) return { kind: &#x27;retry&#x27;, text: &#x27;The upload was interrupted. Check your connection and try again.&#x27; };
+  if (status === 413) return { kind: &#x27;choose&#x27;, text: &#x27;This file is too large for our server. Please choose a smaller one.&#x27; };
+  if (status === 415) return { kind: &#x27;choose&#x27;, text: &#x27;Please choose a PDF, DOC or DOCX file.&#x27; };
+  return { kind: &#x27;retry&#x27;, text: &#x27;Our server could not save the file. Please try again in a minute.&#x27; };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 tests pass, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test resume-upload.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">The same five problems, two messages</h2><p>&quot;Now&quot; is the text seen on your page on 30 December 2026. &quot;With the fix&quot; is the module above, running here. Nothing is uploaded.</p><div class="demo"><div><div role="group" aria-label="What goes wrong" id="mlG" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)"><strong>Now</strong><p id="mlA" style="margin:8px 0 0"></p></div>
+<div style="border:2px solid var(--accent);border-radius:12px;padding:16px;background:var(--bg)"><strong>With the fix</strong><p id="mlB" aria-live="polite" style="margin:8px 0 0"></p></div></div></div>
+<script>
+(function(){
+// One clear message for every way a resume upload can go wrong. Status 0 means the browser got no answer at all.
+const MAX_BYTES = 10 * 1024 * 1024;
+const TYPES = ['pdf', 'doc', 'docx'];
+function checkFile(name        , bytes        )         {
+  const type = name.includes('.') ? name.split('.').pop() .toLowerCase() : '';
+  if (!TYPES.includes(type)) return { kind: 'choose', text: 'Please choose a PDF, DOC or DOCX file.' };
+  if (bytes === 0) return { kind: 'choose', text: 'This file is empty. Please choose another one.' };
+  if (bytes > MAX_BYTES) return { kind: 'choose', text: `This file is ${(Math.ceil(bytes / 104857.6) / 10).toFixed(1)} MB. The limit is 10 MB.` };
+  return { kind: 'ok', text: `${name} is ready to upload.` };
+}
+function readReply(name        , status        )         {
+  if (status >= 200 && status < 300) return { kind: 'ok', text: `${name} uploaded.` };
+  if (status === 0) return { kind: 'retry', text: 'The upload was interrupted. Check your connection and try again.' };
+  if (status === 413) return { kind: 'choose', text: 'This file is too large for our server. Please choose a smaller one.' };
+  if (status === 415) return { kind: 'choose', text: 'Please choose a PDF, DOC or DOCX file.' };
+  return { kind: 'retry', text: 'Our server could not save the file. Please try again in a minute.' };
+}
+
+const S=[["cv.pdf", 2, 0, "Connection lost", "0"], ["cv.pdf", 11, null, "PDF of 11 MB", "Inappropriate file type"], ["cv.pdf", 2, 500, "Server error", "500 Internal Server Error"], ["cv.pdf", 2, 413, "Server says too large", "413 Payload Too Large"], ["notes.txt", 1, null, "Text file", "Inappropriate file type"]],g=i=>document.getElementById(i);
+const show=i=>{const [n,mb,st,,now]=S[i],c=checkFile(n,mb*1048576);g('mlA').textContent=now;g('mlB').textContent=(c.kind==='ok'&&st!==null?readReply(n,st):c).text;g('mlG').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));};
+S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[3];b.onclick=()=>show(i);g('mlG').append(b);});show(0);
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Frontend Developer · Any location, remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>TypeScript and React</h3><p>Both are on my resume. My exam timetable generator has a React front end.</p></div><div class="card"><h3>Client work</h3><p>At Taiuo Tech I built client workflows with Next.js, FastAPI and Expo/React Native for US clients.</p></div><div class="card"><h3>Checks beside the code</h3><p>The timetable generator has a separate validator that tests every schedule the solver makes.</p></div><div class="card"><h3>About Web3</h3><p>It isn&#x27;t on my resume. I would work as a contractor from Mumbai and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Does &quot;Any location&quot; include India?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frontend Developer%20at%20MetaLamp">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_MetaLamp_Frontend_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with MetaLamp. Colours and type follow <a href="https://metalamp.io/vacancies" rel="noopener nofollow">MetaLamp’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
