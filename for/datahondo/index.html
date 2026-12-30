@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A live feed that notices what it missed, 7 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Finished an hour ago. Still says running. The fix, and a working demo for the Frontend Engineer role at Datahondo. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Finished an hour ago. Still says running.">
+<meta property="og:description" content="Finished an hour ago. Still says running. The fix, and a working demo for the Frontend Engineer role at Datahondo. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3f7f8;--text:#04171f;--muted:#46606a;--line:#d5e1e4;--primary:#c00000;--onPrimary:#ffffff;--accent:#1c5a63;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/datahondo/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/datahondo/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A live feed that notices what it missed, 7 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Finished an hour ago. Still says running. The fix, and a working demo for the Frontend Engineer role at Datahondo. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Datahondo. <a href="https://datahondo.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Datahondo</span><span>Frontend Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Live WebSocket-driven query operations”<cite>— <a href="https://datahondo.com/emde/prism" rel="noopener nofollow" target="_blank">PRISM&#x27;s Query Monitor, read 30 Dec 2026</a></cite></blockquote>
+<h1>Finished an hour ago. Still says running.</h1>
+<p class="lede">When a connection drops for a second, a dashboard can miss the one event that says a query ended. Nothing looks broken, and the query runs forever on screen. This small client notices the gap and asks for what it missed. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Drop the connection</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Frontend Engineer role</div><div>Build the Orbit UI console and the PRISM dashboard with React, TypeScript, data visualization and WebSocket real-time feeds.</div><a href="https://datahondo.com/careers" rel="noopener nofollow" target="_blank">https://datahondo.com/careers</a></li><li><div class="meta">30 Dec 2026 · PRISM page</div><div>Lists a Query Monitor driven by WebSocket as one of five modules.</div><a href="https://datahondo.com/emde/prism" rel="noopener nofollow" target="_blank">https://datahondo.com/emde/prism</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A reconnect restores the line, not the messages</h2><p>A WebSocket sends nothing it already sent. After a reconnect, the screen carries on from the next event, and whatever happened in between is lost unless the client asks for it.</p><p>If the server numbers its events, the client can see the hole. It holds back newer events, asks once for the missing ones, and shows them in order.</p><p>I haven&#x27;t seen PRISM&#x27;s own code. It may already handle this.</p><div class="tablewrap"><table><thead><tr><th scope="col">Two events lost, of ten</th><th scope="col">Shows what arrives</th><th scope="col">With live-feed</th></tr></thead><tbody><tr><td>Queries wrongly shown as running at the end</td><td>2</td><td>0</td></tr><tr><td>Extra requests to the server</td><td>0</td><td>1</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">live-feed.mjs: number, notice, ask once</h2><p>No library and no React in it, so a hook can wrap it. One test sends the same events in 300 random orders, with some missing and some repeated, and checks that the list always ends the same way.</p><p>It needs two things from the server: a number on every event, and a way to send a range again.</p>
+<pre><code>// Keeps a live query list right across dropped connections. The server numbers its events; the client spots the hole and asks for what it missed.
+export function liveFeed({ askFor = () =&gt; {}, onChange = () =&gt; {} } = {}) {
+  let last = 0, asked = 0; const queries = new Map(), early = new Map();
+  const apply = e =&gt; { last = e.seq; queries.set(e.id, { ...queries.get(e.id), ...e.data }); };
+  const fill = () =&gt; { const to = Math.min(...early.keys()) - 1; if (early.size &amp;&amp; to &gt; asked) { const from = Math.max(last, asked) + 1; asked = to; askFor(from, to); } };
+  return {
+    get last() { return last; }, get missing() { return early.size &gt; 0; },
+    snapshot: () =&gt; Object.fromEntries(queries),
+    receive(e) {
+      if (!Number.isInteger(e.seq) || e.seq &lt;= last || early.has(e.seq)) return;   // seen already, for example during a replay
+      if (e.seq &gt; last + 1) { early.set(e.seq, e); return fill(); }                 // a hole: hold this one back, ask once for the rest
+      apply(e);
+      for (let n; (n = early.get(last + 1)); ) { early.delete(n.seq); apply(n); }
+      fill(); onChange(queries);
+    },
+    reconnected() { asked = 0; askFor(last + 1, null); },                           // everything since the last event shown
+  };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test live-feed.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Same ten events, two lists</h2><p>Play the events with and without the drop. The queries are made up. Nothing is saved or sent.</p><div class="demo"><div><label style="display:block;margin-bottom:12px"><input id="dhD" type="checkbox" checked style="width:auto;display:inline-block;margin:0 8px 0 0;vertical-align:middle"> Drop the connection during events 5 and 6</label>
+<button type="button" id="dhP">Play ten events</button>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px"><div id="dhA"></div><div id="dhB"></div></div><p id="dhL" aria-live="polite" style="margin:14px 0 0"></p></div>
+<script>
+(function(){
+// Keeps a live query list right across dropped connections. The server numbers its events; the client spots the hole and asks for what it missed.
+function liveFeed({ askFor = () => {}, onChange = () => {} } = {}) {
+  let last = 0, asked = 0; const queries = new Map(), early = new Map();
+  const apply = e => { last = e.seq; queries.set(e.id, { ...queries.get(e.id), ...e.data }); };
+  const fill = () => { const to = Math.min(...early.keys()) - 1; if (early.size && to > asked) { const from = Math.max(last, asked) + 1; asked = to; askFor(from, to); } };
+  return {
+    get last() { return last; }, get missing() { return early.size > 0; },
+    snapshot: () => Object.fromEntries(queries),
+    receive(e) {
+      if (!Number.isInteger(e.seq) || e.seq <= last || early.has(e.seq)) return;   // seen already, for example during a replay
+      if (e.seq > last + 1) { early.set(e.seq, e); return fill(); }                 // a hole: hold this one back, ask once for the rest
+      apply(e);
+      for (let n; (n = early.get(last + 1)); ) { early.delete(n.seq); apply(n); }
+      fill(); onChange(queries);
+    },
+    reconnected() { asked = 0; askFor(last + 1, null); },                           // everything since the last event shown
+  };
+}
+
+const L=[[1,'Sales by region','running'],[2,'Daily load','running'],[3,'Churn model','running'],[4,'Ledger check','running'],[5,'Sales by region','finished'],[6,'Churn model','failed'],[7,'Stock report','running'],[8,'Daily load','finished'],[9,'Stock report','finished'],[10,'Ledger check','finished']].map(([seq,id,status])=>({seq,id,data:{status}}));
+const g=i=>document.getElementById(i),C={running:'var(--accent)',finished:'#1f7a3d',failed:'#a32020'};let run=0;
+const box=(t,q)=>'<strong>'+t+'</strong><ul style="list-style:none;padding:0;margin:8px 0 0">'+Object.entries(q).map(([n,v])=>'<li style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0"><span>'+n+'</span><span style="color:'+C[v.status]+';font-weight:600">'+v.status+'</span></li>').join('')+'</ul>';
+const play=(fast)=>{const me=++run,drop=g('dhD').checked,plain={},asks=[];let feed;feed=liveFeed({askFor:(a,b)=>{asks.push(a+' to '+b);L.filter(e=>e.seq>=a&&e.seq<=b).forEach(e=>setTimeout(()=>{if(me===run){feed.receive(e);draw();}},fast?0:250));}});
+const draw=()=>{g('dhA').innerHTML=box('Shows what arrives',plain);g('dhB').innerHTML=box('With live-feed',feed.snapshot());const stuck=Object.values(plain).filter(v=>v.status==='running').length;g('dhL').textContent=(asks.length?'Asked the server for events '+asks.join(', ')+'. ':'')+(feed.last===10?(stuck?stuck+' queries on the left still say running. They ended long ago.':'Both lists are right.'):'');};
+L.forEach((e,i)=>setTimeout(()=>{if(me!==run)return;if(!(drop&&(e.seq===5||e.seq===6))){plain[e.id]=e.data;feed.receive(e);}draw();},fast?0:i*320));};
+g('dhP').onclick=()=>play(false);g('dhD').onchange=()=>play(true);play(true);
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Frontend Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>React and Next.js</h3><p>At Taiuo Tech I built skin-analysis workflows with Next.js, FastAPI and Expo/React Native, on projects for US clients.</p></div><div class="card"><h3>WebSockets in real time</h3><p>Soul Yatri Voice, a prototype, streams speech over WebSockets and handles interruptions mid-sentence.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a React front end and a separate validator that tests every schedule.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai as a contractor and can start immediately. D3.js isn&#x27;t on my resume.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which screen updates most often?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frontend Engineer%20at%20Datahondo">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Datahondo_Frontend_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Datahondo. Colours and type follow <a href="https://datahondo.com/" rel="noopener nofollow">Datahondo’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
