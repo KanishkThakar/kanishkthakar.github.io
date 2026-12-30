@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Editor role preview</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 Poppins,system-ui,sans-serif;margin:0 auto;max-width:710px;padding:18px;color:#222}header,footer{font-size:13px}h1{font-size:clamp(22px,5vw,32px);line-height:1.14;letter-spacing:-.03em}button{font:600 14px system-ui;color:#222;border:1px solid #ff5a1f;padding:11px;background:white;border-radius:11px;min-height:44px}button[aria-pressed=true]{background:#ff5a1f;color:#111}ul{list-style:none;padding:0;display:flex;gap:7px;flex-wrap:wrap}li{border-radius:11px;padding:9px 12px;background:#fff4ef}li:last-of-type{border:1px solid transparent}li.match{background:#17374a;color:white}output{display:block;font-weight:bold;margin:10px 0 18px}a{color:#a93200}</style>
+<header>Unofficial concept by Kanishk Thakar, not affiliated with Trip Guru Go</header>
+<h1>Find the Video Editor opening</h1>
+<p>Compare the role names. This preview collects no information.</p>
+<button id="old" aria-pressed="false">As listed</button> <button id="new" aria-pressed="true">With editor</button>
+<ul></ul><output aria-live="polite"></output>
+<footer><a target="_blank" rel="noopener" href="https://www.tripgurugo.com/career/">Trip Guru Go careers</a> · 30 December 2026 · Made with AI coding tools</footer>
+<script>
+function addRole(items, title) {
+  const list = items.map(x => x.trim())
+  if (!list.includes(title)) list.splice(list.indexOf('Others') < 0 ? list.length : list.indexOf('Others'), 0, title)
+  return list
+}
+const roles=['Sales','Operation','Marketing','HR','Others']
+function show(fixed){
+ const list=fixed?addRole(roles,'Video Editor'):roles
+ document.querySelector('ul').replaceChildren(...list.map(name=>{const li=document.createElement('li');li.textContent=name;if(name==='Video Editor')li.className='match';return li}))
+ document.querySelector('output').textContent=fixed?'1 exact match in 6 roles':'0 exact matches in 5 roles'
+ document.getElementById('old').setAttribute('aria-pressed',!fixed)
+ document.getElementById('new').setAttribute('aria-pressed',fixed)
+}
+document.getElementById('old').onclick=()=>show(false)
+document.getElementById('new').onclick=()=>show(true)
+show(true)
+</script></html>
