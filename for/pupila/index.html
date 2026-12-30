@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five bug reports and a browser test file · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Five bugs, most on the page people apply from. The fix, and a working demo for the QA Engineer role at Pupila. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Five bugs, most on the page people apply from.">
+<meta property="og:description" content="Five bugs, most on the page people apply from. The fix, and a working demo for the QA Engineer role at Pupila. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3f6f9;--text:#141e2d;--muted:#50607a;--line:#d6dee8;--primary:#005c99;--onPrimary:#ffffff;--accent:#005c99;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/pupila/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/pupila/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Five bug reports and a browser test file · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Five bugs, most on the page people apply from. The fix, and a working demo for the QA Engineer role at Pupila. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Pupila. <a href="https://www.pupila.biz/join-us" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Pupila</span><span>QA Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Clear, reproducible bug reporting”<cite>— <a href="https://www.pupila.biz/join-us" rel="noopener nofollow" target="_blank">QA Engineer role, read 30 Dec 2026</a></cite></blockquote>
+<h1>Five bugs, most on the page people apply from.</h1>
+<p class="lede">Five reproducible bugs on the public pages of pupila.biz, and the browser tests that catch them. The tests never send a form. Made for this application with AI coding tools, and each bug was reproduced in a browser.</p>
+<div class="btns"><a class="btn" href="#demo">Read the bug reports</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · QA Engineer role</div><div>Manual and automated test plans, automated suites in CI, and catching defects before users do. Remote, 2+ years.</div><a href="https://www.pupila.biz/join-us" rel="noopener nofollow" target="_blank">https://www.pupila.biz/join-us</a></li><li><div class="meta">30 Dec 2026 · The team section</div><div>&quot;We&#x27;re an interdisciplinary crew of eleven&quot;, above a counter that says 12 people.</div><a href="https://www.pupila.biz/join-us" rel="noopener nofollow" target="_blank">https://www.pupila.biz/join-us</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">First, what is solid</h2><p>All 63 pages in the sitemap were read. No broken links, no repeated titles, no missing descriptions. That is rare.</p><p>One question rather than a bug: after someone opens the Portuguese page, an English link shows them Portuguese until they press EN. That may be on purpose, but a shared link then shows different people different languages.</p><p>This was checked in one browser. Safari and Firefox weren&#x27;t tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody><tr><td>Home, news and contact fit a phone</td><td>Pass</td><td>390 px</td></tr><tr><td>Apply selects the job</td><td>Fail</td><td>5 of 5 jobs</td></tr><tr><td>Focus moves into the window</td><td>Fail</td><td></td></tr><tr><td>Escape closes the window</td><td>Fail</td><td></td></tr><tr><td>Team size agrees</td><td>Fail</td><td>3 languages</td></tr><tr><td>Cinebid and Join us fit a phone</td><td>Fail</td><td>27 px and 6 px</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">public-site.test.ts: nine checks for every release</h2><p>Each check starts a new session, so a saved language never carries over. Anything that isn&#x27;t a page read is blocked, so a test can&#x27;t send an application.</p><p>The window bugs share a cause: it opens through a link to #apply-modal. A native dialog element would bring the focus and Escape for free.</p>
+<pre><code>// Browser checks for the public pages of pupila.biz. They read pages and open the application window, and never send a form.
+import test, { before, after } from &#x27;node:test&#x27;; import assert from &#x27;node:assert/strict&#x27;; import { chromium, type Browser, type Page } from &#x27;playwright-core&#x27;;
+const BASE = &#x27;https://www.pupila.biz&#x27;, WORDS: Record&lt;string, number&gt; = { eleven: 11, once: 11, onze: 11, twelve: 12, doce: 12, doze: 12 };
+let browser: Browser; before(async () =&gt; { browser = await chromium.launch({ executablePath: process.env.CHROME }); }); after(() =&gt; browser.close());
+async function open(path: string, width = 1280): Promise&lt;Page&gt; {                       // a new session each time, so no saved language carries over
+  const page = await (await browser.newContext({ viewport: { width, height: 900 }, locale: &#x27;en-US&#x27; })).newPage();
+  await page.route(&#x27;**/*&#x27;, r =&gt; (r.request().method() === &#x27;GET&#x27; ? r.continue() : r.abort())); await page.goto(BASE + path); await page.waitForTimeout(1000); return page;
+}
+test(&#x27;&quot;Apply&quot; next to a job opens the form with that job selected&#x27;, async () =&gt; {
+  const p = await open(&#x27;/join-us&#x27;), jobs = p.locator(&#x27;li&#x27;, { has: p.locator(&#x27;a[href=&quot;#apply-modal&quot;]&#x27;) }), wrong: string[] = [];
+  for (let i = 0; i &lt; await jobs.count(); i++) { const title = (await jobs.nth(i).locator(&#x27;h2,h3,h4&#x27;).first().innerText()).trim(); await jobs.nth(i).locator(&#x27;a[href=&quot;#apply-modal&quot;]&#x27;).first().click(); await p.waitForTimeout(500); const chosen = await p.locator(&#x27;#apply-modal select&#x27;).evaluate(e =&gt; (e as HTMLSelectElement).selectedOptions[0].text); if (chosen !== title) wrong.push(`${title}: &quot;${chosen}&quot;`); await p.locator(&#x27;#apply-modal a&#x27;, { hasText: /cancel/i }).click(); await p.waitForTimeout(400); }
+  await p.context().close(); assert.deepEqual(wrong, []);
+});
+test(&#x27;Escape closes the application window&#x27;, async () =&gt; { const p = await open(&#x27;/join-us&#x27;); await p.locator(&#x27;a[href=&quot;#apply-modal&quot;]&#x27;).first().click(); await p.waitForTimeout(500); await p.keyboard.press(&#x27;Escape&#x27;); await p.waitForTimeout(500); const shown = await p.locator(&#x27;#apply-modal select&#x27;).isVisible(); await p.context().close(); assert.equal(shown, false, &#x27;still open&#x27;); });
+test(&#x27;opening the application window moves the keyboard into it&#x27;, async () =&gt; { const p = await open(&#x27;/join-us&#x27;); await p.locator(&#x27;a[href=&quot;#apply-modal&quot;]&#x27;).first().click(); await p.waitForTimeout(500); const inside = await p.evaluate(() =&gt; !!document.activeElement?.closest(&#x27;#apply-modal&#x27;)); await p.context().close(); assert.equal(inside, true, &#x27;focus stayed on the page behind&#x27;); });
+test(&#x27;the team size in the text matches the counter, in three languages&#x27;, async () =&gt; {
+  const wrong: string[] = []; for (const path of [&#x27;/join-us&#x27;, &#x27;/es/join-us&#x27;, &#x27;/pt/join-us&#x27;]) { const p = await open(path), text = (await p.innerText(&#x27;body&#x27;)).replace(/\s+/g, &#x27; &#x27;), word = /(?:crew of|interdisciplinario de|interdisciplinar de) (\w+)/i.exec(text)?.[1].toLowerCase() ?? &#x27;&#x27;, count = Number(/(\d+) (?:people|personas|pessoas)/i.exec(text)?.[1]); if (WORDS[word] !== count) wrong.push(`${path}: &quot;${word}&quot; and ${count}`); await p.context().close(); } assert.deepEqual(wrong, []);
+});
+for (const path of [&#x27;/works/cinebid&#x27;, &#x27;/join-us&#x27;, &#x27;/&#x27;, &#x27;/news&#x27;, &#x27;/contact-us&#x27;])
+  test(`${path} fits a phone 390 wide`, async () =&gt; { const p = await open(path, 390), over = await p.evaluate(() =&gt; document.documentElement.scrollWidth - document.documentElement.clientWidth); await p.context().close(); assert.ok(over &lt;= 0, `${over} px too wide`); });
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">3 pass, 6 fail, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>CHROME=/path/to/chrome node --test public-site.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Five bug reports</h2><p>Each has steps, expected and actual results. Nothing is saved or sent.</p><div class="demo"><div><label for="upB" style="display:block;font-weight:600">Choose a report</label><select id="upB" style="width:100%;max-width:560px;margin:6px 0 14px"></select><div id="upR" aria-live="polite"></div></div>
+<script>
+(function(){
+const B=[{"t": "\"Apply\" next to a job opens the form without that job", "s": "Medium", "w": "The applicant has to find the job again in a list. The field is required, so nobody can send it empty, but a wrong pick is easy.", "steps": ["Open https://www.pupila.biz/join-us", "Press \"Apply\" next to QA Engineer"], "e": "The form opens with QA Engineer selected", "a": "The list shows \"Position you're applying for\". All five jobs do the same", "p": "/join-us"}, {"t": "The keyboard stays behind the application window", "s": "Medium", "w": "People who use a keyboard or a screen reader aren't told that a window opened.", "steps": ["Open https://www.pupila.biz/join-us", "Press the first \"Apply\"", "Check which element has the focus"], "e": "The focus moves into the window", "a": "It stays on the page behind", "p": "/join-us"}, {"t": "Escape doesn't close the application window", "s": "Low", "w": "It is the usual way out, and Cancel is at the bottom on a small screen.", "steps": ["Open https://www.pupila.biz/join-us", "Press the first \"Apply\"", "Press Escape"], "e": "The window closes", "a": "It stays open", "p": "/join-us"}, {"t": "The team is eleven people and twelve people on one page", "s": "Low", "w": "It's a small thing, but it sits on the page that asks for attention to detail.", "steps": ["Open https://www.pupila.biz/join-us", "Read the first line under \"The team\", then the counter below the list"], "e": "The same number twice", "a": "The text says eleven. The counter says 12, and the roles listed add up to 12", "p": "/join-us, /es/join-us, /pt/join-us"}, {"t": "Two pages scroll sideways on a phone", "s": "Low", "w": "The page slips under the thumb while reading.", "steps": ["Open https://www.pupila.biz/works/cinebid on a screen 390 pixels wide", "Swipe left"], "e": "The page fits the screen", "a": "It is 27 pixels too wide. /join-us is 6 pixels too wide", "p": "/works/cinebid, /join-us"}],g=i=>document.getElementById(i),mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.style.cssText=c;return e;};
+B.forEach((b,i)=>g('upB').add(new Option((i+1)+'. '+b.t,i)));
+const draw=()=>{const b=B[g('upB').value],o=mk('ol','','margin:4px 0 12px;padding-left:22px');o.append(...b.steps.map(s=>mk('li',s,'margin:3px 0')));const row=(h,t)=>{const d=mk('div','','margin-bottom:10px');d.append(mk('strong',h+': '),document.createTextNode(t));return d;};
+g('upR').replaceChildren(row('Severity',b.s+'. '+b.w),mk('strong','Steps'),o,row('Expected',b.e),row('Actual',b.a),row('Where',b.p),row('Seen','30 Dec 2026, Chromium, test file above'));};
+g('upB').onchange=draw;draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">QA Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Playwright</h3><p>Human Graph, my local AI project, uses Playwright and keeps a person&#x27;s approval before an agent acts.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a separate validator that tests every schedule the solver makes.</p></div><div class="card"><h3>React, Node.js, PostgreSQL</h3><p>They&#x27;re on my resume. At Taiuo Tech I built workflows with Next.js, FastAPI and React Native for US clients.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai as a contractor and can start immediately. QA isn&#x27;t a title on my resume; testing is part of how I build.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which release worried you most?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=QA Engineer%20at%20Pupila">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Pupila_QA_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Pupila. Colours and type follow <a href="https://www.pupila.biz/join-us" rel="noopener nofollow">Pupila’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
