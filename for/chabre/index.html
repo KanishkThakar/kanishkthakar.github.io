@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product availability that admits gaps, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="&quot;We couldn&#x27;t look&quot; isn&#x27;t &quot;sold out&quot;. The fix, and a working demo for the Regular Fullstack Developer role at Chabre IT Services. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="&quot;We couldn&#x27;t look&quot; isn&#x27;t &quot;sold out&quot;.">
+<meta property="og:description" content="&quot;We couldn&#x27;t look&quot; isn&#x27;t &quot;sold out&quot;. The fix, and a working demo for the Regular Fullstack Developer role at Chabre IT Services. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f6f8;--text:#14171f;--muted:#525a68;--line:#d9dde5;--primary:#1f3557;--onPrimary:#ffffff;--accent:#1f5f8b;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/chabre/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/chabre/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Product availability that admits gaps, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="&quot;We couldn&#x27;t look&quot; isn&#x27;t &quot;sold out&quot;. The fix, and a working demo for the Regular Fullstack Developer role at Chabre IT Services. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Chabre IT Services. <a href="https://chabre.pl/career/regular-fullstack-developer/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Chabre IT Services</span><span>Regular Fullstack Developer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“analyze sales performance, product availability and distribution data”<cite>— <a href="https://chabre.pl/career/regular-fullstack-developer/" rel="noopener nofollow" target="_blank">the client platform in your job post, read 30 Dec 2026</a></cite></blockquote>
+<h1>&quot;We couldn&#x27;t look&quot; isn&#x27;t &quot;sold out&quot;.</h1>
+<p class="lede">Data from many shops always has holes: a blocked page, a timeout, a stale file. Counted as sold out, one bad night looks like a supply crisis. This small TypeScript file keeps the two apart. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Break some readings</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Job post</div><div>TypeScript, React or Next.js, Node.js, PostgreSQL and AI features, for a platform that reads sales and availability from many sources. Page updated today.</div><a href="https://chabre.pl/career/regular-fullstack-developer/" rel="noopener nofollow" target="_blank">https://chabre.pl/career/regular-fullstack-developer/</a></li><li><div class="meta">30 Dec 2026 · Your sitemap</div><div>10 pages were read. None has a description for search results, and the job post carries no job data for Google.</div><a href="https://chabre.pl/sitemap_index.xml" rel="noopener nofollow" target="_blank">https://chabre.pl/sitemap_index.xml</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One number needs two</h2><p>&quot;50% available&quot; from four shops and &quot;100% available&quot; from two of the four are different facts. The share only means something next to how many shops were really seen.</p><p>Alerts need the same care. A product that reads as sold out once may be a page that loaded halfway. Two in a row is news.</p><p>The client&#x27;s platform isn&#x27;t public, so how it does this today is unknown.</p><div class="tablewrap"><table><thead><tr><th scope="col">Four shops, latest reading</th><th scope="col">Everything not &quot;in&quot; is out</th><th scope="col">on-shelf</th></tr></thead><tbody><tr><td>in, stale, out, out</td><td>25%</td><td>33%, from 3 of 4</td></tr><tr><td>failed everywhere, all day</td><td>0%</td><td>No number</td></tr><tr><td>in, never checked, in, in</td><td>75%</td><td>100%, from 3 of 4</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">on-shelf.ts: in, out or unknown</h2><p>Each shop keeps its last good reading for 24 hours. After that it becomes unknown, with the reason kept for the screen.</p><p>The result is plain data, so it can sit behind an API or in a scheduled job. Prices pass through with their currency and are never mixed.</p>
+<pre><code>// Turns readings from many shops into one availability number, and never counts &quot;we couldn&#x27;t look&quot; as &quot;sold out&quot;.
+export type Reading = { product: string; shop: string; at: string; result: &#x27;in&#x27; | &#x27;out&#x27; | &#x27;failed&#x27;; price?: number; currency?: string };
+export type Cell = { state: &#x27;in&#x27; | &#x27;out&#x27; | &#x27;unknown&#x27;; why: string; price?: number; currency?: string };
+export type Row = { product: string; cells: Record&lt;string, Cell&gt;; available: number | null; seen: number; shops: number; alert: string[] };
+type Options = { now: string; freshHours?: number; confirm?: number };
+
+export function onShelf(readings: Reading[], { now, freshHours = 24, confirm = 2 }: Options): Row[] {
+  const time = (s: string): number =&gt; { const t = Date.parse(s); if (Number.isNaN(t)) throw new Error(`Not a date: ${s}`); return t; };
+  const end = time(now), shops = [...new Set(readings.map(r =&gt; r.shop))].sort(), products = [...new Set(readings.map(r =&gt; r.product))].sort();
+  return products.map(product =&gt; {
+    const cells: Record&lt;string, Cell&gt; = {}, alert: string[] = [];
+    for (const shop of shops) {
+      const mine = readings.filter(r =&gt; r.product === product &amp;&amp; r.shop === shop &amp;&amp; time(r.at) &lt;= end).sort((a, b) =&gt; time(b.at) - time(a.at));
+      const good = mine.filter(r =&gt; r.result !== &#x27;failed&#x27;), last = good[0];
+      if (!mine.length) { cells[shop] = { state: &#x27;unknown&#x27;, why: &#x27;never checked&#x27; }; continue; }
+      if (!last) { cells[shop] = { state: &#x27;unknown&#x27;, why: `${mine.length} failed check${mine.length &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27;}` }; continue; }
+      const hours = Math.floor((end - time(last.at)) / 36e5);
+      if (hours &gt;= freshHours) { cells[shop] = { state: &#x27;unknown&#x27;, why: `last seen ${hours} hours ago` }; continue; }
+      cells[shop] = { state: last.result as &#x27;in&#x27; | &#x27;out&#x27;, why: mine[0] === last ? &#x27;seen&#x27; : &#x27;seen before a failed check&#x27;, price: last.price, currency: last.currency };
+      if (last.result === &#x27;out&#x27; &amp;&amp; good.slice(0, confirm).length === confirm &amp;&amp; good.slice(0, confirm).every(r =&gt; r.result === &#x27;out&#x27;)) alert.push(shop);  // one bad reading isn&#x27;t news
+    }
+    const known = Object.values(cells).filter(c =&gt; c.state !== &#x27;unknown&#x27;);
+    return { product, cells, available: known.length ? known.filter(c =&gt; c.state === &#x27;in&#x27;).length / known.length : null, seen: known.length, shops: shops.length, alert };
+  });
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test on-shelf.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Four shops, three checks each</h2><p>The product and shops are made up. Nothing is saved or sent.</p><div class="demo"><div><strong>Press a reading to change it: in, out, failed or none</strong><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0 14px"><thead><tr id="osH"></tr></thead><tbody id="osB"></tbody></table></div><div id="osR" aria-live="polite"></div></div>
+<script>
+(function(){
+// Turns readings from many shops into one availability number, and never counts "we couldn't look" as "sold out".
+function onShelf(readings           , { now, freshHours = 24, confirm = 2 }         )        {
+  const time = (s        )         => { const t = Date.parse(s); if (Number.isNaN(t)) throw new Error(`Not a date: ${s}`); return t; };
+  const end = time(now), shops = [...new Set(readings.map(r => r.shop))].sort(), products = [...new Set(readings.map(r => r.product))].sort();
+  return products.map(product => {
+    const cells                       = {}, alert           = [];
+    for (const shop of shops) {
+      const mine = readings.filter(r => r.product === product && r.shop === shop && time(r.at) <= end).sort((a, b) => time(b.at) - time(a.at));
+      const good = mine.filter(r => r.result !== 'failed'), last = good[0];
+      if (!mine.length) { cells[shop] = { state: 'unknown', why: 'never checked' }; continue; }
+      if (!last) { cells[shop] = { state: 'unknown', why: `${mine.length} failed check${mine.length > 1 ? 's' : ''}` }; continue; }
+      const hours = Math.floor((end - time(last.at)) / 36e5);
+      if (hours >= freshHours) { cells[shop] = { state: 'unknown', why: `last seen ${hours} hours ago` }; continue; }
+      cells[shop] = { state: last.result                , why: mine[0] === last ? 'seen' : 'seen before a failed check', price: last.price, currency: last.currency };
+      if (last.result === 'out' && good.slice(0, confirm).length === confirm && good.slice(0, confirm).every(r => r.result === 'out')) alert.push(shop);  // one bad reading isn't news
+    }
+    const known = Object.values(cells).filter(c => c.state !== 'unknown');
+    return { product, cells, available: known.length ? known.filter(c => c.state === 'in').length / known.length : null, seen: known.length, shops: shops.length, alert };
+  });
+}
+
+const now='2026-12-30T12:00:00Z',S=['Shop A','Shop B','Shop C','Shop D'],H=[26,12,2],N=['in','out','failed',''],G=[['in','in','in'],['in','failed','failed'],['in','out','out'],['in','in','out']],g=i=>document.getElementById(i);
+const mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.style.cssText=c;return e;},P='padding:7px;text-align:left;border-top:1px solid var(--line)';
+g('osH').append(...['Shop','26 hours ago','12 hours ago','2 hours ago','What it means'].map(x=>mk('th',x,'padding:7px;text-align:left')));
+const pct=v=>v===null?'no number':Math.round(v*100)+'%';
+function draw(){const rs=[];G.forEach((row,i)=>row.forEach((v,j)=>{if(v)rs.push({product:'Lipstick 04',shop:S[i],at:new Date(Date.parse(now)-H[j]*36e5).toISOString(),result:v});}));
+const x=rs.length?onShelf(rs,{now})[0]:null,cells=x?x.cells:{};
+g('osB').replaceChildren(...S.map((s,i)=>{const tr=mk('tr');tr.append(mk('td',s,P));G[i].forEach((v,j)=>{const td=mk('td','',P),b=mk('button',v||'none');b.type='button';b.setAttribute('aria-label',s+', '+H[j]+' hours ago: '+(v||'none'));b.onclick=()=>{G[i][j]=N[(N.indexOf(v)+1)%4];draw();};td.append(b);tr.append(td);});const c=cells[s];tr.append(mk('td',c?c.state+' ('+c.why+')'+(x.alert.includes(s)?', alert':''):'not listed',P));return tr;}));
+const last=S.map((s,i)=>G[i][2]),naive=last.filter(v=>v==='in').length/S.length;
+g('osR').replaceChildren(mk('p','Counting every shop that isn\'t "in" as sold out: '+pct(naive),'margin:0 0 6px'),mk('p','on-shelf: '+(x?pct(x.available)+', from '+x.seen+' of '+x.shops+' shops seen':'no readings'),'margin:0;font-weight:600'));}
+draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Regular Fullstack Developer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Next.js for US clients</h3><p>At Taiuo Tech I built skin-analysis workflows with Next.js, FastAPI and Expo/React Native, with validated responses.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a React front end and a separate validator that tests every schedule.</p></div><div class="card"><h3>AI tools, with review</h3><p>Claude Cursor, my public project, was made with Claude Code. I use Claude Code, Cursor and Copilot daily.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai as a contractor and can start immediately. TypeScript, Node.js and PostgreSQL are on my resume. NestJS isn&#x27;t.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Can you contract with someone in India?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Regular Fullstack Developer%20at%20Chabre IT Services">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Chabre_IT_Services_Regular_Fullstack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Chabre IT Services. Colours and type follow <a href="https://chabre.pl/career/regular-fullstack-developer/" rel="noopener nofollow">Chabre IT Services’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
