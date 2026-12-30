@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan a practice session</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#102e36;background:#edf9f6;font:16px/1.45 system-ui}main{max-width:660px;margin:auto;padding:16px}small{font-size:13px}a{color:#006959}h2{line-height:1.16;margin:15px 0}p{margin:10px 0}button{font:700 16px system-ui;background:#006959;color:white;border:0;border-radius:8px;padding:14px;min-height:48px;cursor:pointer}button:focus-visible{outline:3px solid #006959;outline-offset:4px}button[aria-pressed=true]{color:#102e36;background:#77f1d4}section{border-radius:16px;background:#102e36;color:white;padding:17px;display:flex;gap:8px;flex-wrap:wrap}output{display:block;width:100%;font-size:19px;font-weight:700}section button:focus-visible{outline-color:white}</style>
+<main><small>Unofficial concept by Kanishk Thakar, not affiliated with Prepfully</small>
+<h2>What do you need right now?</h2>
+<p>Try a practice plan using three <a href="https://prepfully.com/" target="_blank" rel="noopener">Prepfully resources</a>.</p>
+<section><button data-tone="1" aria-pressed="false">Know the rounds</button><button data-tone="2" aria-pressed="false">Try a question</button><button data-tone="3" aria-pressed="false">Get feedback</button><output aria-live="polite">Pick a goal.</output></section>
+</main><script>
+function nextStep(key) {
+  if (key === '1') return 'Guide → Map the interview rounds.'
+  if (key === '2') return 'Question bank → Answer one out loud.'
+  if (key === '3') return 'Mock interview → Ask a coach for one change.'
+  return null
+}
+const keys = document.querySelectorAll('[data-tone]')
+for (const b of keys) b.onclick = () => {
+  for (const k of keys) k.setAttribute('aria-pressed', String(k === b))
+  document.querySelector('output').textContent = nextStep(b.dataset.tone)
+}
+</script></html>
