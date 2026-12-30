@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A phone field that keeps every digit · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Your form can lose an applicant&#x27;s last digits. The fix, and a working demo for the Full-Stack Developer (Middle) role at Eventyr. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Your form can lose an applicant&#x27;s last digits.">
+<meta property="og:description" content="Your form can lose an applicant&#x27;s last digits. The fix, and a working demo for the Full-Stack Developer (Middle) role at Eventyr. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f5fc;--text:#0e0e0e;--muted:#55536a;--line:#dcd9ec;--primary:#5b45d6;--onPrimary:#ffffff;--accent:#5b45d6;--radius:14px;--display:'Nunito';--body:'Nunito';--mono:'JetBrains Mono';--dw:900;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/eventyr/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/eventyr/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A phone field that keeps every digit · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Your form can lose an applicant&#x27;s last digits. The fix, and a working demo for the Full-Stack Developer (Middle) role at Eventyr. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Eventyr. <a href="https://eventyr.pro/vacancy/full-stack-developer-middle/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Eventyr</span><span>Full-Stack Developer (Middle) · Remote or office</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“AI-first proactive development approach”<cite>— <a href="https://eventyr.pro/vacancy/full-stack-developer-middle/" rel="noopener nofollow" target="_blank">your Full-Stack Developer post, 30 Dec 2026</a></cite></blockquote>
+<h1>Your form can lose an applicant&#x27;s last digits.</h1>
+<p class="lede">The phone box on your job page stops at 13 characters. A number typed with spaces gets cut without a warning. Here is what happens, and a small tested fix, made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try a number</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Job page, phone box</div><div>Typed &quot;+44 20 7946 0958&quot;, an example number. The box kept &quot;+44 20 7946 0&quot;.</div><a href="https://eventyr.pro/vacancy/full-stack-developer-middle/" rel="noopener nofollow" target="_blank">https://eventyr.pro/vacancy/full-stack-developer-middle/</a></li><li><div class="meta">30 Dec 2026 · Same role</div><div>Asks for Node.js, React, TypeScript, PostgreSQL and testing, with React Native as a plus.</div><a href="https://eventyr.pro/vacancy/full-stack-developer-middle/" rel="noopener nofollow" target="_blank">https://eventyr.pro/vacancy/full-stack-developer-middle/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Bug: a phone number is cut without a message</h2><p>Steps: open the job page in a new session, click Phone and type a number with spaces. Expected: the whole number, or a message. Actual: typing stops at the 13th character. Seen twice in two clean sessions, in one desktop browser. Nothing was submitted during the check.</p><p>The box also has a 10-character minimum, so the shortened number still passes that check. The applicant sees no warning, and a recruiter could get a number that can&#x27;t be called.</p><div class="tablewrap"><table><thead><tr><th scope="col">Typed</th><th scope="col">Kept</th><th scope="col">Result</th></tr></thead><tbody><tr><td>+44 20 7946 0958</td><td>+44 20 7946 0</td><td>Three digits lost</td></tr><tr><td>+380 44 123 4567</td><td>+380 44 123 4</td><td>Three digits lost</td></tr><tr><td>+442079460958</td><td>+442079460958</td><td>Whole, no spaces</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">phone.mjs: accept the way people write numbers</h2><p>Remove the 13-character limit, clean the number, then check it. Each problem gets its own message, and a missing country code is asked for, not guessed.</p><p>Three smaller things on the same form: it says &quot;Business Email&quot; and &quot;Describe your challenge&quot;, like a sales form. It has no place for a CV. And the labels aren&#x27;t linked to their boxes, so a screen reader finds five boxes with no names. Adding matching for and id values fixes the last one.</p>
+<pre><code>// Accept a phone number the way people write it, then check it, instead of cutting it at a fixed length.
+export function readPhone(text) {
+  const raw = String(text ?? &#x27;&#x27;).trim();
+  if (!raw) return { ok: false, message: &#x27;Enter a phone number.&#x27; };
+  if (/[^\d\s().+-]/.test(raw)) return { ok: false, message: &#x27;Use digits, spaces, brackets, dots or hyphens only.&#x27; };
+  const compact = raw.replace(/[\s().-]/g, &#x27;&#x27;).replace(/^00/, &#x27;+&#x27;);
+  if (!compact.startsWith(&#x27;+&#x27;)) return { ok: false, message: &#x27;Start with the country code, for example +380 or +91.&#x27; };
+  if (!/^\+[1-9]\d*$/.test(compact)) return { ok: false, message: &#x27;Check the country code.&#x27; };
+  const digits = compact.length - 1;
+  if (digits &lt; 8) return { ok: false, message: &#x27;This number looks too short.&#x27; };
+  if (digits &gt; 15) return { ok: false, message: &#x27;This number is too long.&#x27; }; // E.164 allows 15 digits at most
+  return { ok: true, value: compact };
+}
+
+// What a box with maxlength=&quot;13&quot; and minlength=&quot;10&quot; does with the same typing.
+export function cutAt13(text) {
+  const kept = [...String(text)].slice(0, 13).join(&#x27;&#x27;);
+  return { kept, lost: String(text).slice(kept.length), accepted: kept.length &gt;= 10 };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 tests pass, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test phone.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">The same number, two ways</h2><p>Runs in your browser. Nothing is saved or sent.</p><div class="demo"><div style="max-width:560px"><label for="evP" style="display:block;font-weight:600">Phone number, with spaces if you like</label><input id="evP" type="tel" value="+44 20 7946 0958" autocomplete="off" aria-describedby="evN" style="width:100%;margin:6px 0 6px">
+<p id="evN" style="margin:0 0 12px;color:var(--muted)">Type any number. It stays in this page.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"><button type="button" data-n="+91 98765 43210">India</button><button type="button" data-n="+380 (44) 123-45-67">Ukraine</button><button type="button" data-n="+442079460958">No spaces</button><button type="button" data-n="020 7946 0958">No country code</button></div>
+<dl aria-live="polite" style="margin:0"><dt style="font-weight:600">13-character box</dt><dd id="evA" style="margin:2px 0 14px"></dd><dt style="font-weight:600">With the fix</dt><dd id="evB" style="margin:2px 0 0"></dd></dl></div>
+<script>
+(function(){
+// Accept a phone number the way people write it, then check it, instead of cutting it at a fixed length.
+function readPhone(text) {
+  const raw = String(text ?? '').trim();
+  if (!raw) return { ok: false, message: 'Enter a phone number.' };
+  if (/[^\d\s().+-]/.test(raw)) return { ok: false, message: 'Use digits, spaces, brackets, dots or hyphens only.' };
+  const compact = raw.replace(/[\s().-]/g, '').replace(/^00/, '+');
+  if (!compact.startsWith('+')) return { ok: false, message: 'Start with the country code, for example +380 or +91.' };
+  if (!/^\+[1-9]\d*$/.test(compact)) return { ok: false, message: 'Check the country code.' };
+  const digits = compact.length - 1;
+  if (digits < 8) return { ok: false, message: 'This number looks too short.' };
+  if (digits > 15) return { ok: false, message: 'This number is too long.' }; // E.164 allows 15 digits at most
+  return { ok: true, value: compact };
+}
+
+// What a box with maxlength="13" and minlength="10" does with the same typing.
+function cutAt13(text) {
+  const kept = [...String(text)].slice(0, 13).join('');
+  return { kept, lost: String(text).slice(kept.length), accepted: kept.length >= 10 };
+}
+
+const g=i=>document.getElementById(i),draw=()=>{const t=g('evP').value,a=cutAt13(t),b=readPhone(t);
+g('evA').textContent=a.lost?'Keeps "'+a.kept+'", loses "'+a.lost+'"'+(a.accepted?', and accepts it.':'.'):a.accepted?'Keeps all of it.':'Refused as too short.';
+g('evB').textContent=b.ok?'Saves '+b.value:b.message;};
+g('evP').oninput=draw;document.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{g('evP').value=x.dataset.n;draw();});draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-Stack Developer (Middle) · Remote or office</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>React Native and Next.js</h3><p>At Taiuo Tech I built client workflows with Expo/React Native, Next.js and FastAPI for US clients.</p></div><div class="card"><h3>Node.js and PostgreSQL</h3><p>Both are on my resume, with TypeScript and Docker.</p></div><div class="card"><h3>AI-first, with a check</h3><p>I use Claude Code, Cursor and Copilot every day. My project Human Graph keeps a person&#x27;s approval before an agent acts.</p></div><div class="card"><h3>Data that has to be right</h3><p>My exam timetable generator has a separate validator that tests every schedule the solver makes.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Is India possible for this role?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-Stack Developer (Middle)%20at%20Eventyr">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Eventyr_Full_Stack_Developer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Eventyr. Colours and type follow <a href="https://eventyr.pro/vacancy/full-stack-developer-middle/" rel="noopener nofollow">Eventyr’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
