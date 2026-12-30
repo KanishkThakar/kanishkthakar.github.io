@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button contrast comparison</title>
+<style>body{font:16px/1.45 Poppins,Arial,sans-serif;padding:16px;margin:0;color:#212529}h1{font-size:21px}small{font-size:12px}button{font:inherit;border:0;background:#006047;color:#fff;padding:10px 17px;border-radius:5px;cursor:pointer}button:focus-visible{outline:3px solid #a45400;outline-offset:3px}output{display:block;margin:12px 0;font-weight:600}a{color:#006047}</style>
+<small>Unofficial concept by Kanishk Thakar, not affiliated with Rajyog Vedic Sciences</small>
+<h1>Try the same label on two greens</h1>
+<p>This button switches colours. It never submits information.</p>
+<button id="swatch" type="button">Compare colours</button>
+<output aria-live="polite" id="score"></output>
+<a href="https://jobs.pyjamahr.com/rajyog-vedic-sciences-private-limited/video-editor" target="_blank" rel="noopener">Original vacancy ↗</a>
+<script>
+const btn=document.querySelector('button'),out=document.querySelector('output');let alt=true;
+function paint(){
+ const hex=alt?'#006047':'#0abb87';
+ const [r,g,b]=hex.slice(1).match(/../g).map(h=>parseInt(h,16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+ const ratio=1.05/(.2126*r+.7152*g+.0722*b+.05);
+ btn.style.backgroundColor=hex;
+ out.textContent=(alt?'Proposed':'Observed')+' · '+hex+' · '+ratio.toFixed(2)+' to 1'
+}
+btn.onclick=()=>{alt=!alt;paint()};paint()
+</script></html>
