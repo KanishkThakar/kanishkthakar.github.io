@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the hold ends | StorageFlow concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#0f172a;background:white;font:16px/1.5 ui-sans-serif,system-ui}main{max-width:780px;padding:clamp(14px,4vw,36px);margin:auto}
+header{font-size:13px;color:#475569}a{color:#5c3d1e}h1{font:750 clamp(25px,5vw,36px)/1.2 Sora,system-ui;margin:24px 0 6px;letter-spacing:-.04em}
+p{margin:4px 0 14px;color:#475569}.row,.doors{display:flex;gap:8px;flex-wrap:wrap}
+.doors{background:#faf7f3;align-items:end;justify-content:center;border-bottom:4px solid #cec3b4;padding:17px 8% 0;margin:18px 0}
+.doors i{display:grid;place-items:center;background:repeating-linear-gradient(#d2c8bc 0 2px,#e8dfd2 2px 8px);width:25%;height:64px;border:4px solid #b9afa4;border-bottom:none}
+.doors i:nth-child(2){height:84px;width:37%;background:repeating-linear-gradient(#5c3d1e 0 2px,#89592b 2px 8px);border-color:#5c3d1e}
+b{font:700 14px system-ui;background:#fff2cc;padding:4px 8px;border-radius:5px}
+button{font:650 14px system-ui;min-height:44px;padding:10px 14px;border:1px solid #8b7762;border-radius:10px;background:white;color:#5c3d1e;cursor:pointer}
+button[aria-pressed=true]{background:#5c3d1e;color:white}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(222px,100%),1fr));gap:14px;margin:16px 0;padding:16px;background:#faf7f3;border:1px solid #ddd6cc;border-radius:12px;color:#475569;font-size:14px}
+time,strong{display:block;font:bold 18px/1.5 system-ui;color:#0f172a}
+progress{width:100%;accent-color:#5c3d1e;margin:14px 0 4px}
+</style></head><body><main>
+<header>Unofficial concept by Kanishk Thakar, not affiliated with StorageFlow · <a href="https://storage-flow.com/">Original page</a></header>
+<h1>How long is unit B12 yours?</h1>
+<p>Sample hold · New York local time · March 2027<br>No live inventory or bookings. Made with AI coding tools.</p>
+<div class="doors" aria-hidden="true"><i></i><i><b>B12</b></i><i></i></div>
+<div class="row" role="group" aria-label="Choose a weekend"><button data-day="06">Ordinary weekend</button><button data-day="13">Spring clock change</button></div>
+<section aria-label="Hold window"><div>Call received<time id="start"></time></div><div>Hold ends<time id="end"></time></div></section>
+<p id="reason"></p>
+<div class="row" role="group" aria-label="Jump to a moment"><button data-min="0">At start</button><button data-min="2879">1 minute left</button><button data-min="2880">At expiry</button></div>
+<progress max="2880" value="0" aria-label="Minutes elapsed"></progress>
+<div role="status"><strong id="state"></strong><span id="now"></span></div>
+</main><script>
+const get=s=>document.querySelector(s);
+let day='13',minutes=0;
+const local=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+function windowFor(startMs, nowMs) {
+  const endMs = startMs + 48 * 3600000;
+  return {endMs, active: nowMs >= startMs && nowMs < endMs};
+}
+function draw(){
+ const startMs=Date.parse('2027-03-'+day+'T15:00:00Z'),nowMs=startMs+60000*minutes;
+ const {endMs,active}=windowFor(startMs,nowMs);
+ for(const [id,ms] of [['#start',startMs],['#end',endMs]]){
+  get(id).dateTime=new Date(ms).toISOString();get(id).textContent=local.format(ms);
+ }
+ get('#reason').textContent=day==='13'?'Clocks jump forward on Sunday. The same 48 hours end an hour later on the local clock.':'No clock change this weekend. Both times read 10 AM.';
+ get('#state').textContent=active?(minutes?'Held · 1 minute remaining':'Held · 48 hours remaining'):'Expired';
+ get('#now').textContent='Viewing '+local.format(nowMs);
+ get('progress').value=minutes;
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.day?b.dataset.day===day:+b.dataset.min===minutes);
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{if(b.dataset.day)day=b.dataset.day;else minutes=+b.dataset.min;draw()};
+draw();
+</script></body></html>
