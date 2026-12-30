@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Role handoff preview • RUP-007</title>
+<style>body{font:16px/1.45 Geist,Arial,sans-serif;margin:0;padding:18px;color:#111713;background:#f5f5ef}small{display:block;font-size:12px}h1{font-size:23px;line-height:1.12}a{color:#174c3b}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}nav a{background:#174c3b;padding:11px 13px;border-radius:5px;text-decoration:none;color:white}nav a:focus-visible{outline:3px solid #cb5a00;outline-offset:2px}output{display:block;background:white;padding:12px;border-radius:6px;margin-bottom:14px}</style>
+<small>Unofficial concept by Kanishk Thakar, not affiliated with Rupato</small>
+<h1>Three paths to the same vacancy</h1>
+Choose a starting point. Each link previews its role here. No information is sent.
+<nav aria-label="Starting points"><a href="?role=RUP-007">Header</a><a href="?role=RUP-007">Job summary</a><a href="?role=RUP-007">Closing panel</a></nav>
+<output aria-live="polite">Pick a link to check its destination.</output>
+<a href="https://www.rupato.com/careers/ecommerce-video-editor" target="_blank" rel="noopener">Original job listing ↗</a>
+<script>const out=document.querySelector('output');function show(u,label){const id=new URL(u).searchParams.get('role');if(id==='RUP-007')out.textContent=label+' → '+id+' · Ecommerce Video Editor'}document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.href,a.textContent)});show(location.href,'Preview')</script></html>
