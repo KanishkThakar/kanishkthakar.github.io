@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep the count when the connection drops · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Keep the count when the connection drops The fix, and a working demo for the Associate Full Stack Engineer role at Wadhwani AI Global. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Keep the count when the connection drops">
+<meta property="og:description" content="Keep the count when the connection drops The fix, and a working demo for the Associate Full Stack Engineer role at Wadhwani AI Global. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f3f9f8;--text:#141414;--muted:#415b59;--line:#c5dbd8;--primary:#007474;--onPrimary:#ffffff;--accent:#007474;--radius:10px;--display:'Questrial';--body:'Questrial';--mono:'IBM Plex Mono';--dw:500;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/wadhwani-ai-global/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/wadhwani-ai-global/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Keep the count when the connection drops · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Keep the count when the connection drops The fix, and a working demo for the Associate Full Stack Engineer role at Wadhwani AI Global. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Wadhwani AI Global. <a href="https://wadhwaniaiglobal.com/india/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Wadhwani AI Global</span><span>Associate Full Stack Engineer · Remote role listed in India</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build features in our mobile apps and internal web tools, including screens, forms, and offline data capture.”<cite>— <a href="https://careers.kula.ai/wadhwani-ai/69249-associate-full-stack-engineer" rel="noopener nofollow" target="_blank">Engineering R&amp;D · Associate Full Stack Engineer</a></cite></blockquote>
+<h1>Keep the count when the connection drops</h1>
+<p class="lede">The India page sets a target of 11M+ for Oral Reading Fluency. With JavaScript disabled, the page shows 0M+. Rendering the number in HTML keeps it visible. A second example shows how to count an exercise once when a reply arrives twice.</p>
+<div class="btns"><a class="btn" href="#demo">Try the reconnect demo</a><a class="btn alt" href="#found">Check the observation</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 December 2026</p><ul class="evidence"><li><div class="meta">30 December 2026 · India · Flagship Project Metrics</div><div>With JavaScript disabled, the three counters started and stayed at zero. The public markup supplied animation targets for all three.</div><a href="https://wadhwaniaiglobal.com/india/" rel="noopener nofollow" target="_blank">https://wadhwaniaiglobal.com/india/</a></li><li><div class="meta">30 December 2026 · Engineering · Offline data capture</div><div>The role describes teachers using low-cost devices with intermittent connectivity. The exercise demo uses synthetic events and makes no claims about the deployed app.</div><a href="https://careers.kula.ai/wadhwani-ai/69249-associate-full-stack-engineer" rel="noopener nofollow" target="_blank">https://careers.kula.ai/wadhwani-ai/69249-associate-full-stack-engineer</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Print the figure before any animation</h2><p>The three numbers come from the public page’s own counter settings on 30 December. Each keeps its label, suffix and state count. This tests whether the text survives without JavaScript. It does not verify the programme statistics.</p><div class="tablewrap"><table><thead><tr><th scope="col">JavaScript disabled</th><th scope="col">India page</th><th scope="col">Reading view</th></tr></thead><tbody><tr><td>Visible target values at 390 px</td><td>0 of 3</td><td>3 of 3</td></tr><tr><td>Visible target values at 1,366 px</td><td>0 of 3</td><td>3 of 3</td></tr><tr><td>Oral Reading Fluency</td><td>0M+</td><td>11M+</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:685px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://wadhwaniaiglobal.com/india/" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A starting value can look like a result</h2><p>The text for Oral Reading Fluency starts with a zero. Its animation target is 11, and the unit is M+. A reader who receives the HTML without the script sees a complete but misleading number.</p><p>This observation concerns the public website under a specific loading condition. A normal page load can run the animation.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Let HTML carry the number</h2><p>Render each value and unit together at build time. Decorative motion can run later without changing the text. A missing value should say “Unavailable” so a real zero keeps its meaning.</p>
+<pre><code>function display(value, suffix) {
+  if (!Number.isFinite(value)) return &quot;Unavailable&quot;;
+  return value.toLocaleString(&quot;en-US&quot;) + suffix;
+}
+// Emit before the browser loads any scripts
+display(11, &quot;M+&quot;);  // 11M+</code></pre><p class="kicker">Tests</p><pre><code class="pass">Three visible figures with scripting off at 390 and 1,366 px.
+The second exercise can be confirmed first.
+A duplicate reply leaves the confirmed total unchanged.</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>Disable JavaScript and reload the reading view.
+Check 11,927+, 122,476+ and 11M+ against the source.
+Re-enable JavaScript for the exercise demo.</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Two exercises, three replies</h2><p>Mark two exercises complete offline. Reconnect, receive the reply for exercise 2 first, then repeat it. Exercise 1 should still be waiting. Receive the remaining confirmation to finish.</p><div class="demo"><div id="readinglab">
+<style>
+#readinglab{font-family:var(--body);color:#141414;line-height:1.4}
+#readinglab .paper{padding:clamp(12px,3vw,26px);border-radius:10px;background:#edf8f6;border:1px solid #cde6e2}
+#readinglab .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+#readinglab .number{font-size:clamp(30px,6vw,52px);line-height:1.2;letter-spacing:-.04em;margin:15px 0 4px}
+#readinglab .actions{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+#readinglab button{border-radius:30px;font:500 15px/1.3 var(--body);padding:12px 17px;min-height:44px;background:#006d6d;color:white}
+#readinglab button.ghost{background:#fff;color:#005858;border:1px solid #007171}
+#readinglab button:disabled{background:#eee;color:#555;border-color:#bbb;cursor:default}
+#readinglab button:focus-visible{outline:3px solid #141414;outline-offset:3px}
+#readinglab .log{font-size:15px;border-top:1px solid #b4d5d1;padding-top:12px;min-height:50px}
+#readinglab small{display:block;font-size:14px;color:#415c5b}#readinglab .marker{font-weight:bold;color:#006463}
+#readinglab ol{margin:10px 0;padding-left:24px}#readinglab li{margin:5px 0}
+#readinglab #strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;padding:0;margin:15px 0 6px;list-style:none}
+#readinglab #strip li{display:grid;place-items:center;min-height:34px;line-height:1;font-size:15px;margin:0;color:#476765;background:white;border:1px solid #abcac8;border-radius:7px}
+#readinglab #strip li[data-state=pending]{background:#ffefc1;border:1px dashed #856128;color:#5a4117}
+#readinglab #strip li[data-state=confirmed]{color:#fff;background:#006969;border-color:#006969}
+#readinglab #pendingIds{margin:8px 0 0}
+@media(max-width:680px){#readinglab #strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<div class="paper">
+<div class="meta"><span>Practice reading · Group A</span><span id="net" class="marker">Offline</span></div>
+<div class="number"><span id="tally">0</span> of 12</div>
+<small>Exercises marked complete on this device</small>
+<ol id="strip" aria-label="Exercises in order"></ol><small id="pendingIds"></small><div class="actions"><button id="record">Mark complete</button><button id="connect" class="ghost">Reconnect</button></div>
+<div class="meta"><span id="wait">0 pending</span><span id="sent">0 confirmed</span></div>
+</div>
+<div class="actions"><button id="confirm">Receive confirmation</button><button id="repeat" class="ghost">Repeat last reply</button><button id="clear" class="ghost">Reset</button></div>
+<div class="log" aria-live="polite" aria-atomic="true" id="message">Start offline. Mark two exercises complete.</div>
+<small>Illustration only. All events are synthetic and live in memory until reset or reload. No records leave the page.</small>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+let online=false,next=1,last=null;
+const pending=new Set(),confirmed=new Set();
+function draw(msg){
+const total=pending.size+confirmed.size;
+el('net').textContent=online?'Online':'Offline';
+el('tally').textContent=total;
+el('wait').textContent=pending.size+' pending';
+el('sent').textContent=confirmed.size+' confirmed';
+el('connect').textContent=online?'Go offline':'Reconnect';
+el('record').disabled=total>=12;
+el('confirm').disabled=!online||!pending.size;
+el('repeat').disabled=!online||last===null;
+el('strip').replaceChildren(...Array.from({length:12},(_,i)=>{
+const item=document.createElement('li'),id=i+1;
+const status=confirmed.has(id)?'confirmed':pending.has(id)?'pending':'available';
+item.dataset.state=status;item.textContent=id;item.setAttribute('aria-label','Exercise '+id+', '+status);
+return item;
+}));
+el('pendingIds').textContent=pending.size?'Waiting for a reply · '+Array.from(pending).join(', '):'No replies outstanding';
+el('message').textContent=msg;
+}
+function acknowledge(id){
+if(!pending.delete(id)){draw('Duplicate reply for exercise '+id+' ignored. The count is unchanged.');return}
+confirmed.add(id);last=id;
+draw('Exercise '+id+' confirmed. '+(pending.size?pending.size+' still waiting.':'All caught up.'));
+}
+el('record').onclick=()=>{if(next>12)return;pending.add(next++);draw('Exercise '+(next-1)+' queued. '+(online?'Receive a reply to confirm it.':'Reconnect when ready.'))};
+el('connect').onclick=()=>{online=!online;draw(online?'Connected. The latest exercise replies first.':'Offline. Pending work stays in this session.')};
+el('confirm').onclick=()=>{if(online&&pending.size)acknowledge(Math.max(...pending))};
+el('repeat').onclick=()=>{if(online&&last!==null)acknowledge(last)};
+el('clear').onclick=()=>{pending.clear();confirmed.clear();online=false;next=1;last=null;draw('Reset. Mark two exercises complete.')};
+draw(el('message').textContent)
+})();
+</script></div>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Associate Full Stack Engineer · Remote role listed in India</p><h2 id="fit-h">Why I’d be good at this.</h2><p>At Taiuo Tech I worked on a skin-analysis workflow for client projects. It connected a mobile camera flow to a Python service.</p><div class="cards"><div class="card"><h3>Mobile screens</h3><p>The client workflow used Expo and React Native alongside Next.js for the web.</p></div><div class="card"><h3>Input quality</h3><p>Photo-quality checks came before analysis. In a reading exercise, I’d give a teacher the same chance to correct incomplete input before sync.</p></div><div class="card"><h3>API responses</h3><p>The FastAPI workflow included structured response validation. In this example a reply must match a pending exercise before it changes the count.</p></div><div class="card"><h3>Field checks</h3><p>I’d test a delayed reply and a repeated reply separately, then compare the device total with the confirmed total after reconnecting.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which exercise is still pending?</h2><p>Exercise 1 is still waiting. I’d like to discuss how your team would recover that pending record after a device restart. The demo keeps it in memory for one session.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Associate Full Stack Engineer%20at%20Wadhwani AI Global">Email Kanishk</a><a class="btn alt" href="./resume.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 December 2026. Not affiliated with Wadhwani AI Global. Colours and type follow <a href="https://wadhwaniaiglobal.com/india/" rel="noopener nofollow">Wadhwani AI Global’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
