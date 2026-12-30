@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A left and right check for medical codes, 14 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Right code, wrong knee. The fix, and a working demo for the Data Scientist / ML Engineer role at Adimen. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Right code, wrong knee.">
+<meta property="og:description" content="Right code, wrong knee. The fix, and a working demo for the Data Scientist / ML Engineer role at Adimen. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f0f2f5;--text:#111124;--muted:#4c4f66;--line:#d9dde5;--primary:#00756b;--onPrimary:#ffffff;--accent:#00756b;--radius:6px;--display:'Montserrat';--body:'Montserrat';--mono:'JetBrains Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/adimen/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/adimen/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A left and right check for medical codes, 14 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Right code, wrong knee. The fix, and a working demo for the Data Scientist / ML Engineer role at Adimen. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Adimen. <a href="https://adimen.tech/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Adimen</span><span>Data Scientist / ML Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“a single qualifier (laterality, acuity, encounter type)”<cite>— <a href="https://adimen.tech/case-studies/llm-medical-coding/" rel="noopener nofollow" target="_blank">What a code can hinge on, from Adimen&#x27;s medical coding case study, read 30 Dec 2026</a></cite></blockquote>
+<h1>Right code, wrong knee.</h1>
+<p class="lede">A model can choose a real, well-formed ICD-10 code for the wrong side of the body. This small check compares the side in the note with the side in the code before a claim goes out. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try a note</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Medical coding case study</div><div>Describes a pipeline that assigns ICD-10-CM codes for an orthopedic center, and says a correct code can hinge on laterality.</div><a href="https://adimen.tech/case-studies/llm-medical-coding/" rel="noopener nofollow" target="_blank">https://adimen.tech/case-studies/llm-medical-coding/</a></li><li><div class="meta">30 Dec 2026 · Data Scientist / ML Engineer role</div><div>Asks for evaluation frameworks for AI systems, alongside LLM pipelines and RAG.</div><a href="https://adimen.tech/careers/" rel="noopener nofollow" target="_blank">https://adimen.tech/careers/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One digit apart, and both codes exist</h2><p>M25.561 is pain in the right knee. M25.562 is pain in the left knee. A check that a code exists passes both, and so does a check of its format.</p><p>The note can mislead too. In &quot;left hip replaced in 2019, now right knee pain&quot;, a search for &quot;left&quot; finds the wrong joint.</p><p>Adimen&#x27;s pipeline has a validation stage and may already do this. I can only see the case study.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">M25.562 for a right knee</th></tr></thead><tbody><tr><td>Is it a real code?</td><td>Passes</td></tr><tr><td>Is the format right?</td><td>Passes</td></tr><tr><td>Does the side match the note?</td><td>Wrong side</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">side-check.mjs: stop, don&#x27;t guess</h2><p>It never picks a code. It says ok, wrong side, too vague or review, and gives the reason, so a person knows where to look.</p><p>It covers 12 codes for the knee, hip and shoulder, with titles from the US National Library of Medicine&#x27;s public lookup. The notes are made up. Real notes use abbreviations and negation, which this doesn&#x27;t handle.</p>
+<pre><code>export function sideCheck(note, code, codes) {
+  const title = codes[code]; if (!title) return { result: &#x27;unknown code&#x27;, why: `${code} is not in the code list` };
+  const t = title.toLowerCase(), joint = JOINTS.find(j =&gt; t.includes(j)), inCode = /bilateral/.test(t) ? &#x27;bilateral&#x27; : /\bright\b/.test(t) ? &#x27;right&#x27; : /\bleft\b/.test(t) ? &#x27;left&#x27; : /unspecified/.test(t) ? &#x27;unspecified&#x27; : null;
+  if (!joint || !inCode) return { result: &#x27;not checked&#x27;, why: &#x27;the title names no joint and side&#x27; };
+  const inNote = [...sidesFor(note, joint)];
+  if (!new RegExp(`\\b${joint}s?\\b`, &#x27;i&#x27;).test(note)) return { result: &#x27;review&#x27;, why: `the note doesn&#x27;t mention the ${joint}` };
+  if (inNote.length !== 1) return inNote.length ? { result: &#x27;review&#x27;, why: `the note gives more than one side for the ${joint}` } : inCode === &#x27;unspecified&#x27; ? { result: &#x27;ok&#x27;, why: &#x27;neither names a side&#x27; } : { result: &#x27;review&#x27;, why: `the code says ${inCode}; the note names no side for the ${joint}` };
+  if (inCode === &#x27;unspecified&#x27;) return { result: &#x27;too vague&#x27;, why: `the note says ${inNote[0]}; a more exact code should exist` };
+  return inNote[0] === inCode ? { result: &#x27;ok&#x27;, why: `both say ${inCode}` } : { result: &#x27;wrong side&#x27;, why: `the note says ${inNote[0]}, the code says ${inCode}` };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">14 passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test side-check.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Ten made-up notes</h2><p>Read the results, or type a made-up note of your own. Nothing is saved or sent. Please don&#x27;t enter patient details.</p><div class="demo"><div><div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>Note (made up)</th><th>Code chosen</th><th>Result</th></tr></thead><tbody id="adR"></tbody></table></div>
+<h3 style="margin-top:22px">Try your own</h3>
+<label style="display:block;margin-bottom:10px">Clinical note, made up<br><textarea id="adN" rows="2" maxlength="300" style="width:100%;padding:10px">Left hip replaced in 2019, now right knee pain.</textarea></label>
+<label style="display:block;margin-bottom:10px">Code<br><select id="adC" style="width:100%;padding:10px"></select></label>
+<p id="adO" aria-live="polite" style="font-weight:700"></p></div>
+<script>
+(function(){
+// ICD-10-CM codes and titles as returned by the US National Library of Medicine's public lookup on 30 December 2026.
+const CODES = {
+  'M25.561': 'Pain in right knee', 'M25.562': 'Pain in left knee', 'M25.569': 'Pain in unspecified knee', 'M17.0': 'Bilateral primary osteoarthritis of knee',
+  'M17.11': 'Unilateral primary osteoarthritis, right knee', 'M17.12': 'Unilateral primary osteoarthritis, left knee', 'M25.511': 'Pain in right shoulder', 'M25.512': 'Pain in left shoulder',
+  'M16.11': 'Unilateral primary osteoarthritis, right hip', 'M16.12': 'Unilateral primary osteoarthritis, left hip', 'M25.551': 'Pain in right hip', 'M25.552': 'Pain in left hip',
+};
+// Compares the side written in a clinical note with the side in the chosen code's title. It never picks a code; it stops the ones that need another look.
+const JOINTS = ['knee', 'shoulder', 'hip'];
+const SIDE = /\b(right|left|bilateral|both)\b/gi;
+
+// The side that belongs to one joint: named in the same clause, so "left hip replaced, right knee pain" gives the knee only "right".
+function sidesFor(note, joint) {
+  const found = new Set(), clauses = note.toLowerCase().split(/[.;,\n]|\b(?:and|but|with|while)\b/);
+  for (const c of clauses) if (new RegExp(`\\b${joint}s?\\b`).test(c)) for (const m of c.matchAll(SIDE)) found.add(m[1] === 'both' ? 'bilateral' : m[1]);
+  return found.has('right') && found.has('left') ? new Set(['bilateral']) : found;
+}
+function sideCheck(note, code, codes) {
+  const title = codes[code]; if (!title) return { result: 'unknown code', why: `${code} is not in the code list` };
+  const t = title.toLowerCase(), joint = JOINTS.find(j => t.includes(j)), inCode = /bilateral/.test(t) ? 'bilateral' : /\bright\b/.test(t) ? 'right' : /\bleft\b/.test(t) ? 'left' : /unspecified/.test(t) ? 'unspecified' : null;
+  if (!joint || !inCode) return { result: 'not checked', why: 'the title names no joint and side' };
+  const inNote = [...sidesFor(note, joint)];
+  if (!new RegExp(`\\b${joint}s?\\b`, 'i').test(note)) return { result: 'review', why: `the note doesn't mention the ${joint}` };
+  if (inNote.length !== 1) return inNote.length ? { result: 'review', why: `the note gives more than one side for the ${joint}` } : inCode === 'unspecified' ? { result: 'ok', why: 'neither names a side' } : { result: 'review', why: `the code says ${inCode}; the note names no side for the ${joint}` };
+  if (inCode === 'unspecified') return { result: 'too vague', why: `the note says ${inNote[0]}; a more exact code should exist` };
+  return inNote[0] === inCode ? { result: 'ok', why: `both say ${inCode}` } : { result: 'wrong side', why: `the note says ${inNote[0]}, the code says ${inCode}` };
+}
+// Made-up notes, written for this demo. No patient data.
+const CASES = [
+  { note: 'Right knee pain for three weeks.', code: 'M25.561', want: 'ok' },
+  { note: 'Right knee pain for three weeks.', code: 'M25.562', want: 'wrong side' },
+  { note: 'Left knee pain after a fall.', code: 'M25.569', want: 'too vague' },
+  { note: 'Left hip replaced in 2019, now right knee pain.', code: 'M25.561', want: 'ok' },
+  { note: 'Left hip replaced in 2019, now right knee pain.', code: 'M25.562', want: 'wrong side' },
+  { note: 'Osteoarthritis of both knees.', code: 'M17.0', want: 'ok' },
+  { note: 'Osteoarthritis of both knees.', code: 'M17.11', want: 'wrong side' },
+  { note: 'Knee pain, no injury.', code: 'M25.561', want: 'review' },
+  { note: 'Pain in the left shoulder at night.', code: 'M25.512', want: 'ok' },
+  { note: 'Left shoulder pain.', code: 'M25.552', want: 'review' },
+];
+
+const g=i=>document.getElementById(i),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),up=s=>s[0].toUpperCase()+s.slice(1);
+g('adR').innerHTML=CASES.map(c=>{const r=sideCheck(c.note,c.code,CODES);return '<tr><td>'+c.note+'</td><td>'+c.code+'<br><small>'+CODES[c.code]+'</small></td><td><strong>'+up(r.result)+'</strong><br><small>'+r.why+'</small></td></tr>';}).join('');
+g('adC').innerHTML=Object.entries(CODES).map(([k,v])=>'<option value="'+k+'">'+k+' '+v+'</option>').join('');g('adC').value='M25.562';
+const show=()=>{const r=sideCheck(g('adN').value,g('adC').value,CODES);g('adO').textContent=up(r.result)+': '+r.why+'.';};g('adN').oninput=g('adC').onchange=show;show();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Data Scientist / ML Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Reading documents with checks</h3><p>NyayaLens, my project, reads package labels with OCR and checks what they say.</p></div><div class="card"><h3>Fine-tuning, measured</h3><p>I ran three LoRA experiments on a Hindi speech model and chose the adapter by its loss on held-out development data.</p></div><div class="card"><h3>AI features for US clients</h3><p>At Taiuo Tech I built skin-analysis workflows with FastAPI, Next.js and Expo/React Native, with local vision models and validated responses.</p></div><div class="card"><h3>Less time than you asked for</h3><p>The role asks for 3+ years. I have about two.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which qualifier would you check next?</h2><p>Based in Mumbai, available immediately for remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Data Scientist / ML Engineer%20at%20Adimen">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Adimen_Data_Scientist_ML_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Adimen. Colours and type follow <a href="https://adimen.tech/" rel="noopener nofollow">Adimen’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
