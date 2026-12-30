@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finds the first wrong step, 11 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Step 2 is where it went wrong. The fix, and a working demo for the Frontend Engineer role at aiPlato. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Step 2 is where it went wrong.">
+<meta property="og:description" content="Step 2 is where it went wrong. The fix, and a working demo for the Frontend Engineer role at aiPlato. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6fb;--text:#151a26;--muted:#525c70;--line:#d8deea;--primary:#2b3f8c;--onPrimary:#ffffff;--accent:#2b3f8c;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/aiplato/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/aiplato/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Finds the first wrong step, 11 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Step 2 is where it went wrong. The fix, and a working demo for the Frontend Engineer role at aiPlato. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with aiPlato. <a href="https://aiplato.ai/careers" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → aiPlato</span><span>Frontend Engineer · Full-time</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We build systems that understand how students think.”<cite>— <a href="https://aiplato.ai/careers" rel="noopener nofollow" target="_blank">your careers page, read 30 Dec 2026</a></cite></blockquote>
+<h1>Step 2 is where it went wrong.</h1>
+<p class="lede">A student who gets the wrong answer needs to know where, not what the answer is. This small file checks each line of working against the one before and stops at the first that doesn&#x27;t follow. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Check some working</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Frontend Engineer role</div><div>React and React Native, 2 to 3 years, posted August 2026. WebSockets and Python are a plus.</div><a href="https://aiplato.ai/careers" rel="noopener nofollow" target="_blank">https://aiplato.ai/careers</a></li><li><div class="meta">30 Dec 2026 · AI/ML Engineer role</div><div>Asks for &quot;hints without giving away answers&quot; and feedback on student derivations.</div><a href="https://aiplato.ai/careers" rel="noopener nofollow" target="_blank">https://aiplato.ai/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Three different mistakes, three different hints</h2><p>A step can change the problem, lose a solution, or let in one that was never allowed. They need different questions. x² = 9 to x = 3 isn&#x27;t false, it&#x27;s incomplete.</p><p>The check runs in the browser in a moment, with no model. That leaves the model free to explain, once it knows which step to talk about.</p><p>aiPlato may already do this. It isn&#x27;t visible without an account, and none was made.</p><div class="tablewrap"><table><thead><tr><th scope="col">Student writes</th><th scope="col">Kind</th><th scope="col">What it says</th></tr></thead><tbody><tr><td>v = u + at, then v + u = at</td><td>Changed</td><td>Step 2 doesn&#x27;t follow from step 1</td></tr><tr><td>x² = 4x, then x = 4</td><td>Lost a value</td><td>Where did it go?</td></tr><tr><td>√(x + 6) = x, then x + 6 = x²</td><td>Let one in</td><td>Can you test it?</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">first-wrong-step.mjs: test the values, not the wording</h2><p>It finds the values that make each line true and compares them with the line before. Any correct rearrangement passes, however it&#x27;s written.</p><p>With letters only, as in v = u + at, it tries six sets of numbers. That&#x27;s strong evidence, not a proof. It looks between -60 and 60, reads one-letter names, and says so when it can&#x27;t judge.</p>
+<pre><code>// Finds the first step in a student&#x27;s working that doesn&#x27;t follow from the one before, and says so without giving the answer away.
+function parse(text) {                                                       // 2x^2 - at + sqrt(9). One letter is one quantity; 2x and at mean times
+  const s = text.replace(/\s+/g, &#x27;&#x27;).replace(/[×·]/g, &#x27;*&#x27;).replace(/[−–]/g, &#x27;-&#x27;).replace(/÷/g, &#x27;/&#x27;).replace(/²/g, &#x27;^2&#x27;); let i = 0;
+  const bad = () =&gt; { throw new Error(`Can&#x27;t read &quot;${text.trim()}&quot;`); };
+  const sum = () =&gt; { let a = product(); while (s[i] === &#x27;+&#x27; || s[i] === &#x27;-&#x27;) { const o = s[i++], l = a, r = product(); a = o === &#x27;+&#x27; ? e =&gt; l(e) + r(e) : e =&gt; l(e) - r(e); } return a; };
+  const product = () =&gt; { let a = signed(); for (;;) { const o = s[i], l = a; if (o === &#x27;*&#x27; || o === &#x27;/&#x27;) { i++; const r = signed(); a = o === &#x27;*&#x27; ? e =&gt; l(e) * r(e) : e =&gt; l(e) / r(e); } else if (o &amp;&amp; /[a-zA-Z0-9(.]/.test(o)) { const r = power(); a = e =&gt; l(e) * r(e); } else return a; } };
+  const signed = () =&gt; { if (s[i] === &#x27;-&#x27;) { i++; const a = signed(); return e =&gt; -a(e); } if (s[i] === &#x27;+&#x27;) { i++; return signed(); } return power(); };
+  const power = () =&gt; { const a = atom(); if (s[i] !== &#x27;^&#x27;) return a; i++; const b = signed(); return e =&gt; a(e) ** b(e); };
+  const atom = () =&gt; {
+    if (s.startsWith(&#x27;sqrt(&#x27;, i)) { i += 5; const a = sum(); if (s[i++] !== &#x27;)&#x27;) bad(); return e =&gt; Math.sqrt(a(e)); }
+    if (s[i] === &#x27;(&#x27;) { i++; const a = sum(); if (s[i++] !== &#x27;)&#x27;) bad(); return a; }
+    const n = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)); if (n) { i += n[0].length; const v = +n[0]; return () =&gt; v; }
+    if (/[a-zA-Z]/.test(s[i] ?? &#x27;&#x27;)) { const v = s[i++]; return e =&gt; e[v]; }
+    return bad();
+  };
+  const f = sum(); if (i &lt; s.length) bad(); return f;
+}
+const letters = t =&gt; new Set(t.replace(/sqrt/g, &#x27;&#x27;).match(/[a-zA-Z]/g) ?? []);
+function equations(line) {                                                   // &quot;x = 3 or x = -3&quot; is one line with two equations
+  return line.split(/\bor\b/i).map(part =&gt; { const [l, r, more] = part.split(&#x27;=&#x27;); if (r === undefined || more !== undefined) throw new Error(`&quot;${part.trim()}&quot; needs one equals sign`); const a = parse(l), b = parse(r); return e =&gt; a(e) - b(e); });
+}
+function roots(fs, unknown, known) {                                         // every value of the unknown between -60 and 60 that makes the line true
+  const found = [], N = 6000, at = k =&gt; -60 + 120 * k / N + 1e-7;
+  for (const f of fs) {
+    const g = x =&gt; f({ ...known, [unknown]: x }); let p2 = NaN, p1 = NaN;
+    for (let k = 0; k &lt;= N; k++) {
+      const y = g(at(k));
+      if (p1 * y &lt; 0) { let a = at(k - 1), b = at(k), ya = p1; for (let n = 0; n &lt; 60; n++) { const m = (a + b) / 2, ym = g(m); if (ya * ym &lt;= 0) b = m; else { a = m; ya = ym; } } if (Math.abs(g((a + b) / 2)) &lt; 1e-5) found.push((a + b) / 2); }
+      else if (Math.abs(p1) &lt;= Math.abs(p2) &amp;&amp; Math.abs(p1) &lt;= Math.abs(y) &amp;&amp; p2 * p1 &gt; 0) { let a = at(k - 2), b = at(k); for (let n = 0; n &lt; 90; n++) { const c = a + (b - a) / 3, d = b - (b - a) / 3; if (Math.abs(g(c)) &lt; Math.abs(g(d))) b = d; else a = c; } if (Math.abs(g((a + b) / 2)) &lt; 1e-9) found.push((a + b) / 2); }
+      p2 = p1; p1 = y;
+    }
+  }
+  return found;
+}
+export function check(steps, unknown) {
+  const lines = steps.map(s =&gt; s.trim()).filter(Boolean), names = new Set(lines.flatMap(l =&gt; [...letters(l.replace(/\bor\b/gi, &#x27; &#x27;))])); names.delete(unknown);
+  let read; try { read = lines.map(equations); } catch (e) { return { result: &#x27;unreadable&#x27;, message: e.message }; }
+  let r = 11; const rnd = () =&gt; (r = (r * 16807) % 2147483647) / 2147483647, tries = Array.from({ length: names.size ? 6 : 1 }, () =&gt; Object.fromEntries([...names].map(n =&gt; [n, 1 + 8 * rnd()])));
+  const all = read.map(fs =&gt; tries.map(k =&gt; roots(fs, unknown, k))), has = (list, x) =&gt; list.some(y =&gt; Math.abs(x - y) &lt; 1e-3);
+  if (all.every(a =&gt; a.every(x =&gt; !x.length))) return { result: &#x27;unsure&#x27;, message: &#x27;No value between -60 and 60 fits, so a person should look.&#x27; };
+  for (let i = 1; i &lt; lines.length; i++) {
+    let lost = false, extra = false, kept = false;
+    all[i - 1].forEach((before, t) =&gt; { const now = all[i][t]; lost ||= before.some(x =&gt; !has(now, x)); extra ||= now.some(x =&gt; !has(before, x)); kept ||= before.some(x =&gt; has(now, x)); });
+    if (!lost &amp;&amp; !extra) continue;
+    const kind = !kept ? &#x27;changed&#x27; : lost &amp;&amp; !extra ? &#x27;lost&#x27; : extra &amp;&amp; !lost ? &#x27;extra&#x27; : &#x27;changed&#x27;;
+    return { result: &#x27;stop&#x27;, step: i + 1, kind, message: { changed: `Step ${i + 1} doesn&#x27;t follow from step ${i}. What did you do to both sides?`, lost: `Step ${i + 1} is true, but step ${i} has another possible value. Where did it go?`, extra: `Step ${i + 1} lets in a value that step ${i} doesn&#x27;t allow. Can you test it?` }[kind] };
+  }
+  return { result: &#x27;fine&#x27;, message: &#x27;Every step follows from the one before.&#x27; };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test first-wrong-step.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Write it the way a student would</h2><p>Edit any line and it checks again. Use ^ for powers, sqrt( ) for roots and the word or between two answers. Nothing is saved or sent.</p><div class="demo"><div><label for="apE" style="display:block;font-weight:600">Try an example, or write your own</label><select id="apE" style="max-width:420px;margin:6px 0 12px"></select>
+<label for="apT" style="display:block;font-weight:600">Working, one step per line</label><textarea id="apT" rows="5" spellcheck="false" style="width:100%;font-family:var(--mono,monospace);margin:6px 0 12px"></textarea>
+<label for="apU" style="display:block;font-weight:600">Solving for</label><input id="apU" maxlength="1" autocomplete="off" style="max-width:80px;margin:6px 0 12px"><div id="apR" aria-live="polite"></div></div>
+<script>
+(function(){
+// Finds the first step in a student's working that doesn't follow from the one before, and says so without giving the answer away.
+function parse(text) {                                                       // 2x^2 - at + sqrt(9). One letter is one quantity; 2x and at mean times
+  const s = text.replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/[−–]/g, '-').replace(/÷/g, '/').replace(/²/g, '^2'); let i = 0;
+  const bad = () => { throw new Error(`Can't read "${text.trim()}"`); };
+  const sum = () => { let a = product(); while (s[i] === '+' || s[i] === '-') { const o = s[i++], l = a, r = product(); a = o === '+' ? e => l(e) + r(e) : e => l(e) - r(e); } return a; };
+  const product = () => { let a = signed(); for (;;) { const o = s[i], l = a; if (o === '*' || o === '/') { i++; const r = signed(); a = o === '*' ? e => l(e) * r(e) : e => l(e) / r(e); } else if (o && /[a-zA-Z0-9(.]/.test(o)) { const r = power(); a = e => l(e) * r(e); } else return a; } };
+  const signed = () => { if (s[i] === '-') { i++; const a = signed(); return e => -a(e); } if (s[i] === '+') { i++; return signed(); } return power(); };
+  const power = () => { const a = atom(); if (s[i] !== '^') return a; i++; const b = signed(); return e => a(e) ** b(e); };
+  const atom = () => {
+    if (s.startsWith('sqrt(', i)) { i += 5; const a = sum(); if (s[i++] !== ')') bad(); return e => Math.sqrt(a(e)); }
+    if (s[i] === '(') { i++; const a = sum(); if (s[i++] !== ')') bad(); return a; }
+    const n = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)); if (n) { i += n[0].length; const v = +n[0]; return () => v; }
+    if (/[a-zA-Z]/.test(s[i] ?? '')) { const v = s[i++]; return e => e[v]; }
+    return bad();
+  };
+  const f = sum(); if (i < s.length) bad(); return f;
+}
+const letters = t => new Set(t.replace(/sqrt/g, '').match(/[a-zA-Z]/g) ?? []);
+function equations(line) {                                                   // "x = 3 or x = -3" is one line with two equations
+  return line.split(/\bor\b/i).map(part => { const [l, r, more] = part.split('='); if (r === undefined || more !== undefined) throw new Error(`"${part.trim()}" needs one equals sign`); const a = parse(l), b = parse(r); return e => a(e) - b(e); });
+}
+function roots(fs, unknown, known) {                                         // every value of the unknown between -60 and 60 that makes the line true
+  const found = [], N = 6000, at = k => -60 + 120 * k / N + 1e-7;
+  for (const f of fs) {
+    const g = x => f({ ...known, [unknown]: x }); let p2 = NaN, p1 = NaN;
+    for (let k = 0; k <= N; k++) {
+      const y = g(at(k));
+      if (p1 * y < 0) { let a = at(k - 1), b = at(k), ya = p1; for (let n = 0; n < 60; n++) { const m = (a + b) / 2, ym = g(m); if (ya * ym <= 0) b = m; else { a = m; ya = ym; } } if (Math.abs(g((a + b) / 2)) < 1e-5) found.push((a + b) / 2); }
+      else if (Math.abs(p1) <= Math.abs(p2) && Math.abs(p1) <= Math.abs(y) && p2 * p1 > 0) { let a = at(k - 2), b = at(k); for (let n = 0; n < 90; n++) { const c = a + (b - a) / 3, d = b - (b - a) / 3; if (Math.abs(g(c)) < Math.abs(g(d))) b = d; else a = c; } if (Math.abs(g((a + b) / 2)) < 1e-9) found.push((a + b) / 2); }
+      p2 = p1; p1 = y;
+    }
+  }
+  return found;
+}
+function check(steps, unknown) {
+  const lines = steps.map(s => s.trim()).filter(Boolean), names = new Set(lines.flatMap(l => [...letters(l.replace(/\bor\b/gi, ' '))])); names.delete(unknown);
+  let read; try { read = lines.map(equations); } catch (e) { return { result: 'unreadable', message: e.message }; }
+  let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, tries = Array.from({ length: names.size ? 6 : 1 }, () => Object.fromEntries([...names].map(n => [n, 1 + 8 * rnd()])));
+  const all = read.map(fs => tries.map(k => roots(fs, unknown, k))), has = (list, x) => list.some(y => Math.abs(x - y) < 1e-3);
+  if (all.every(a => a.every(x => !x.length))) return { result: 'unsure', message: 'No value between -60 and 60 fits, so a person should look.' };
+  for (let i = 1; i < lines.length; i++) {
+    let lost = false, extra = false, kept = false;
+    all[i - 1].forEach((before, t) => { const now = all[i][t]; lost ||= before.some(x => !has(now, x)); extra ||= now.some(x => !has(before, x)); kept ||= before.some(x => has(now, x)); });
+    if (!lost && !extra) continue;
+    const kind = !kept ? 'changed' : lost && !extra ? 'lost' : extra && !lost ? 'extra' : 'changed';
+    return { result: 'stop', step: i + 1, kind, message: { changed: `Step ${i + 1} doesn't follow from step ${i}. What did you do to both sides?`, lost: `Step ${i + 1} is true, but step ${i} has another possible value. Where did it go?`, extra: `Step ${i + 1} lets in a value that step ${i} doesn't allow. Can you test it?` }[kind] };
+  }
+  return { result: 'fine', message: 'Every step follows from the one before.' };
+}
+
+const X=[['A sign slip in v = u + at','v = u + at\nv + u = at\nt = (v + u)/a','t'],['A lost square root','x^2 = 9\nx = 3','x'],['Dividing by the unknown','x^2 = 4x\nx = 4','x'],['Squaring both sides','sqrt(x + 6) = x\nx + 6 = x^2\n(x - 3)(x + 2) = 0','x'],['Correct working','v^2 = u^2 + 2as\n2as = v^2 - u^2\ns = (v^2 - u^2)/(2a)','s']],g=i=>document.getElementById(i);
+X.forEach((x,i)=>g('apE').add(new Option(x[0],i)));
+const draw=()=>{const L=g('apT').value.split('\n').filter(s=>s.trim()),u=g('apU').value.trim(),r=/^[a-zA-Z]$/.test(u)?check(L,u):{result:'unreadable',message:'Name one letter to solve for.'};const p=document.createElement('p');p.style.cssText='margin:12px 0 0;font-weight:600;color:'+(r.result==='fine'?'#1f7a3d':r.result==='stop'?'#a32020':'inherit');p.textContent=r.message;
+g('apR').replaceChildren(...L.map((l,i)=>{const d=document.createElement('div');d.style.cssText='padding:7px 10px;border-left:3px solid '+(r.step===i+1?'#a32020':'var(--line)');d.textContent=(i+1)+'.  '+l;return d;}),p);};
+const load=()=>{const x=X[g('apE').value];g('apT').value=x[1];g('apU').value=x[2];draw();};
+g('apE').onchange=load;g('apT').oninput=draw;g('apU').oninput=draw;load();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Frontend Engineer · Full-time</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>React Native and Next.js</h3><p>At Taiuo Tech I built skin-analysis workflows with Expo/React Native, Next.js and FastAPI, on projects for US clients.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a React front end and a separate validator that tests every schedule.</p></div><div class="card"><h3>WebSockets</h3><p>Soul Yatri Voice, a prototype, streams speech over WebSockets and handles interruptions mid-sentence.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai as a contractor and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which mistake do your students make most?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frontend Engineer%20at%20aiPlato">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_aiPlato_Frontend_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with aiPlato. Colours and type follow <a href="https://aiplato.ai/careers" rel="noopener nofollow">aiPlato’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
