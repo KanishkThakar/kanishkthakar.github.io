@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Try the inbound menu</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#001733;background:#f5f9ff;font:16px/1.45 system-ui}main{max-width:660px;margin:auto;padding:16px}small{font-size:13px}a{color:#004699}h2{line-height:1.16;margin:15px 0}p{margin:10px 0}button{font:700 16px system-ui;background:#004699;color:white;border:0;border-radius:12px;padding:14px;min-height:48px;cursor:pointer}button:focus-visible{outline:3px solid #004699;outline-offset:4px}button[aria-pressed=true]{color:#001733;background:#33ddff}section{border-radius:16px;background:#001733;color:white;padding:17px;display:flex;gap:12px;flex-wrap:wrap}output{display:block;width:100%;font-size:19px;font-weight:700}section button:focus-visible{outline-color:white}</style>
+<main><small>Unofficial concept by Kanishk Thakar, not affiliated with NESARK</small>
+<h2>Where does the call go?</h2>
+<p>The <a href="https://www.nesark.com/ivr-service-provider/" target="_blank" rel="noopener">inbound IVR description</a> lists two keys. Here’s an example with two departments.</p>
+<section><button data-tone="1" aria-pressed="false">1 · Sales</button><button data-tone="2" aria-pressed="false">2 · Support</button><output aria-live="polite">Choose a department</output></section>
+<p>Illustration only. No call is placed.</p></main>
+<script>
+function destination(key) {
+  if (key === '1') return 'Sales'
+  if (key === '2') return 'Support'
+  return null
+}
+const keys = document.querySelectorAll('[data-tone]')
+for (const button of keys) button.onclick = () => {
+  for (const other of keys) other.setAttribute('aria-pressed', String(other === button))
+  document.querySelector('output').textContent = 'Caller → '+button.dataset.tone+' → '+destination(button.dataset.tone)
+}
+</script></html>
