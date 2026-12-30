@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One shipment, two dates · Ardent example</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f7;color:#0f1115;font:16px/1.48 Satoshi,Manrope,system-ui,sans-serif;letter-spacing:-.01em}
+main{max-width:980px;margin:auto}header{background:#0f1115;color:white;padding:26px 5% 31px;position:relative;isolation:isolate;overflow:hidden}
+svg{position:absolute;right:0;bottom:0;width:48%;max-width:380px;z-index:-1;opacity:.9}
+header p{max-width:60%;margin:0;color:#ece9df}small{display:block;font-size:12px;line-height:1.45}
+h1{max-width:68%;font-size:clamp(30px,4.8vw,49px);font-weight:600;line-height:1.05;letter-spacing:-.045em;margin:12px 0 13px}
+.k{display:block;text-transform:uppercase;letter-spacing:.13em;font:700 11px/1.6 Manrope,system-ui,sans-serif;letter-spacing:.15em;color:#785c0e}
+header .k{color:#e9ca6a;margin-top:22px}
+.controls{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:22px 5%;background:white;border-bottom:1px solid #d8d5cc}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend,label{font-weight:600;font-size:14px;display:block;margin:0 0 8px;padding:0}
+button{font:600 14px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 15px;background:#fff;color:inherit;border:1px solid #aaa69e;cursor:pointer;border-radius:6px}
+button[aria-pressed=true]{background:#0f1115;color:white;border-color:#0f1115}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1561bd;outline-offset:3px}
+.range{flex:1;min-width:160px}input{width:100%;accent-color:#0f1115;margin:0;height:34px}#reset{align-self:center;border:none;text-decoration:underline;text-underline-offset:4px}
+section{padding:24px 5% 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{padding:16px 18px;background:white;border-radius:10px;border:1px solid #dad7cd}
+article+article{border-top:3px solid #c9a227;padding-top:14px}
+.value{font-size:clamp(24px,4vw,40px);letter-spacing:-.04em;line-height:1.15;margin:9px 0;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:#525254}strong{font-weight:650}
+.row{display:grid;grid-template-columns:48px 1fr 98px;align-items:center;gap:10px;font-size:14px;padding:6px 0}
+.track{position:relative;height:16px;background:#e9e6df;display:flex;border-radius:3px}
+.track:after{content:"";position:absolute;top:-4px;height:24px;width:2px;background:#875c02;left:var(--need)}
+.base{background:#1b2635}.lot{background:repeating-linear-gradient(-45deg,#e7c04a 0px 4px,#f7dc86 4px 7px)}
+.row>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:19px 0 8px;align-items:center}
+.key i{display:inline-block;width:13px;height:12px;vertical-align:middle;margin-right:5px}
+i.need{width:2px;background:#875c02}
+#why{background:#fff3cf;padding:14px 16px;border-left:3px solid #c9a227;margin:18px 0 0}
+footer{padding:0 5% 21px;color:#494944;font-size:13px}a{color:#654b06}
+@media(max-width:560px){.controls{gap:12px}fieldset{width:100%}header p,h1{max-width:100%}svg{display:none}.grid{grid-template-columns:1fr}article{padding:12px 13px}.value{margin:4px 0}.range{min-width:125px}.row{grid-template-columns:32px 1fr 75px;font-size:13px;gap:6px}button{padding:8px 10px}.key{gap:8px}#reset{padding:5px}header{padding-bottom:20px}}
+</style></head><body><main>
+<header><small>Unofficial concept by Kanishk Thakar, not affiliated with Ubisar</small>
+<span class="k">Ardent · Import planning</span>
+<h1>One shipment, two dates</h1>
+<p>Lot B was due in April. Change its expected arrival and see which cartons a buyer can count on.</p>
+<svg viewBox="0 0 360 200" aria-hidden="true" fill="none" stroke="#c9a227" stroke-width="1.5">
+<path d="M35 163H326L297 185H66Z M270 163V94H306V163 M266 94H312V80H266Z M285 80V52M278 62H292"/>
+<defs><g id="crate"><rect x="0" y="0" width="54" height="25" rx="2"/><path d="M8 4V21 M16 4V21 M24 4V21 M32 4V21 M40 4V21 M48 4V21"/></g></defs>
+<use href="#crate" x="70" y="135"/><use href="#crate" x="128" y="135"/><use href="#crate" x="186" y="135"/>
+<use href="#crate" x="128" y="106"/><use href="#crate" x="186" y="106" fill="#795d12"/>
+<path d="M16 190H350M96 197H284M213 98V37H75" stroke-dasharray="4 5"/></svg></header>
+<div class="controls"><fieldset><legend>Revised arrival</legend>
+<button data-month="0" aria-pressed="false">Apr</button>
+<button data-month="1" aria-pressed="true">May</button>
+<button data-month="2" aria-pressed="false">Jun</button></fieldset>
+<div class="range"><label for="qty">Lot B · <output id="size">40</output> cartons</label><input id="qty" type="range" min="10" max="60" step="5" value="40"></div>
+<button id="reset">Reset</button></div>
+<section aria-live="polite" aria-atomic="true">
+<div class="grid"><article><span class="k">Add every filing</span><div class="value" id="raw"></div><div class="sub" id="rawInfo"></div></article>
+<article><span class="k">Latest per lot</span><div class="value" id="clean"></div><div class="sub" id="cleanInfo"></div></article></div>
+<div class="key"><span><i class="base"></i>Other lots</span><span><i class="lot"></i>Lot B</span><span><i class="need"></i>Need after local supply</span></div>
+<div id="bars"></div><p id="why"></p></section>
+<footer>Synthetic example · 30 Dec 2026. Each row shows arrivals / need in cartons. Months are assessed separately, with no starting stock or carryover. The higher revision replaces the original even if the month stays the same. <a href="https://www.ubisar.com/case-studies/food-import-demand-model" target="_blank" rel="noopener">Read Ubisar’s case study</a>. Made with AI coding tools.</footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id), months=['Apr','May','Jun'], need=[60,50,60], fixed=[20,50,60], buttons=[...document.querySelectorAll('[data-month]')];
+let month=1;
+function draw(){
+ const size=Number(byId('qty').value);
+ byId('size').value=size;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(month===i)));
+ const net=fixed.map((n,i)=>n+(month===i?size:0)), gross=[...net];gross[0]+=size;
+ for(const [id,supply] of [['raw',gross],['clean',net]]){
+  const delta=supply[0]-need[0];
+  byId(id).textContent=delta===0?'April covered':Math.abs(delta)+(delta<0?' short':' extra');
+  byId(id+'Info').textContent='April '+supply[0]+' / 60 · Quarter '+supply.reduce((a,b)=>a+b)+' cartons';
+ }
+ byId('bars').innerHTML=months.map((m,i)=>'<div class="row"><span>'+m+'</span><div class="track" aria-hidden="true" style="--need:'+need[i]/1.2+'%"><i class="base" style="width:'+fixed[i]/1.2+'%"></i><i class="lot" style="width:'+(i===month?size/1.2:0)+'%"></i></div><span>'+net[i]+' / '+need[i]+'</span></div>').join('');
+ const gap=60-net[0];
+ byId('why').textContent='Counting both versions adds '+size+' phantom cartons. '+(gap>0?'Check local availability for the '+gap+' missing in April.':gap===0?'April demand is covered exactly.':'Check storage for '+(-gap)+' extra cartons in April.');
+}
+buttons.forEach((b,i)=>b.onclick=()=>{month=i;draw()});
+byId('qty').oninput=draw;byId('reset').onclick=()=>{month=1;byId('qty').value=40;draw()};draw();
+</script></body></html>
