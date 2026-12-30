@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five bug reports and a browser test file · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight checks. Six fail. The fix, and a working demo for the QA Engineer role at Utility Profit. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Eight checks. Six fail.">
+<meta property="og:description" content="Eight checks. Six fail. The fix, and a working demo for the QA Engineer role at Utility Profit. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f7f9f4;--text:#132630;--muted:#3e4f58;--line:#dbe6d5;--primary:#2f6410;--onPrimary:#ffffff;--accent:#3f7514;--radius:12px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/utility-profit/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/utility-profit/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Five bug reports and a browser test file · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Eight checks. Six fail. The fix, and a working demo for the QA Engineer role at Utility Profit. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Utility Profit. <a href="https://www.utilityprofit.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Utility Profit</span><span>QA Engineer · Remote, worldwide</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“the ability to demonstrate relevant work matters more than a rigid number of years”<cite>— <a href="https://job-boards.greenhouse.io/utilityprofit/jobs/4379597009" rel="noopener nofollow" target="_blank">QA Engineer post, read 30 Dec 2026</a></cite></blockquote>
+<h1>Eight checks. Six fail.</h1>
+<p class="lede">Five reproducible bugs on the public pages of utilityprofit.com, and the browser tests that catch them. The app, forms and accounts were not touched. Made for this application with AI coding tools, and each bug was reproduced in a browser.</p>
+<div class="btns"><a class="btn" href="#demo">Read the bug reports</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · QA Engineer role</div><div>Manual and exploratory testing, plus Playwright regression tests in TypeScript or JavaScript. Work from anywhere in the world.</div><a href="https://job-boards.greenhouse.io/utilityprofit/jobs/4379597009" rel="noopener nofollow" target="_blank">https://job-boards.greenhouse.io/utilityprofit/jobs/4379597009</a></li><li><div class="meta">30 Dec 2026 · /podcast</div><div>&quot;ROI for PMs&quot; in the top menu points to &quot;#&quot;, so clicking it does nothing.</div><a href="https://www.utilityprofit.com/podcast" rel="noopener nofollow" target="_blank">https://www.utilityprofit.com/podcast</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What passes matters too</h2><p>The four revenue calculators agree at 100, 750, 1,000 and 5,000 doors. That was worth checking, because each page carries its own copy.</p><p>Three more things for a later look: 11 pages in the sitemap ask search engines not to list them, some footer logos point to &quot;#&quot;, and /pricing-free has no main heading.</p><p>This covers 28 main pages at two screen sizes, in one browser. Safari and Firefox weren&#x27;t tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody><tr><td>Calculators agree</td><td>Pass</td><td>4 pages, 4 values</td></tr><tr><td>Home fits a phone</td><td>Pass</td><td>390 px</td></tr><tr><td>Menu link opens the ROI page</td><td>Fail</td><td>8 pages</td></tr><tr><td>No missing pages from /boost-profits</td><td>Fail</td><td>1 link</td></tr><tr><td>Slider has a name</td><td>Fail</td><td>4 pages</td></tr><tr><td>Pages fit the screen</td><td>Fail</td><td>3 checks, 2 pages</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">public-site.test.ts: run it after every publish</h2><p>Each failure names the page, so nobody has to repeat the search. The tests block trackers and anything that isn&#x27;t a page read, so they never fill your analytics or send a form.</p><p>They pause between requests and take a few minutes. Two small fixes would turn three of the six green: the menu link and the hero image width.</p>
+<pre><code>// Browser checks for the public pages of utilityprofit.com. They read pages and follow links, and never submit a form.
+import test, { before, after } from &#x27;node:test&#x27;; import assert from &#x27;node:assert/strict&#x27;; import { chromium, type Browser, type Page } from &#x27;playwright-core&#x27;;
+const BASE = &#x27;https://www.utilityprofit.com&#x27;, MENU = [&#x27;/podcast&#x27;, &#x27;/faq&#x27;, &#x27;/how-payouts-work&#x27;, &#x27;/boost-profits&#x27;, &#x27;/unlock-payouts&#x27;, &#x27;/institutional&#x27;, &#x27;/vacancy-turnover&#x27;, &#x27;/narpm&#x27;], CALCULATORS = [&#x27;/&#x27;, &#x27;/multifamily&#x27;, &#x27;/sfr&#x27;, &#x27;/roi-property-managers&#x27;];
+let browser: Browser; before(async () =&gt; { browser = await chromium.launch({ executablePath: process.env.CHROME }); }); after(() =&gt; browser.close());
+async function open(path: string, width = 1280): Promise&lt;Page&gt; {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.route(&#x27;**/*&#x27;, r =&gt; r.request().method() !== &#x27;GET&#x27; || /google|doubleclick|facebook|vector\.co|hubspot|linkedin|wistia/.test(r.request().url()) ? r.abort() : r.continue());  // no tracking, nothing sent
+  await page.goto(BASE + path, { waitUntil: &#x27;domcontentloaded&#x27; }); await page.waitForTimeout(1500); return page;
+}
+async function profit(page: Page, doors: number): Promise&lt;string&gt; {
+  await page.locator(&#x27;input[type=range]&#x27;).first().evaluate((e, v) =&gt; { (e as HTMLInputElement).value = String(v); e.dispatchEvent(new Event(&#x27;input&#x27;, { bubbles: true })); }, doors);
+  return page.locator(&#x27;#profitDisplay&#x27;).first().innerText();
+}
+test(&#x27;every calculator gives the same yearly profit for the same doors&#x27;, async () =&gt; {
+  for (const doors of [100, 750, 1000, 5000]) { const seen = new Set&lt;string&gt;(); for (const path of CALCULATORS) { const p = await open(path); seen.add(await profit(p, doors)); await p.close(); } assert.equal(seen.size, 1, `${doors} doors: ${[...seen].join(&#x27; / &#x27;)}`); }
+});
+test(&#x27;the calculator slider has a name a screen reader can say&#x27;, async () =&gt; {
+  const bad: string[] = []; for (const path of CALCULATORS) { const p = await open(path); if (!await p.locator(&#x27;input[type=range]&#x27;).first().evaluate(e =&gt; !!((e as HTMLInputElement).labels?.length || e.getAttribute(&#x27;aria-label&#x27;) || e.getAttribute(&#x27;aria-labelledby&#x27;)))) bad.push(path); await p.close(); } assert.deepEqual(bad, []);
+});
+test(&#x27;&quot;ROI for PMs&quot; in the menu opens the ROI page&#x27;, async () =&gt; {
+  const bad: string[] = []; for (const path of MENU) { const p = await open(path); const link = p.locator(&#x27;a.nav-link&#x27;, { hasText: &#x27;ROI for PMs&#x27; }).filter({ visible: true }).first(); if (await link.count()) { await link.click(); await p.waitForTimeout(800); if (!p.url().includes(&#x27;roi-property-managers&#x27;)) bad.push(path); } await p.close(); } assert.deepEqual(bad, []);
+});
+test(&#x27;no link on /boost-profits leads to a missing page&#x27;, async () =&gt; {
+  const p = await open(&#x27;/boost-profits&#x27;), urls = await p.evaluate(b =&gt; [...new Set([...document.links].map(a =&gt; a.href.split(&#x27;#&#x27;)[0]).filter(h =&gt; h.startsWith(b)))], BASE), bad: string[] = [];
+  for (const u of urls) { const r = await fetch(u); if (r.status === 404) bad.push(u.replace(BASE, &#x27;&#x27;)); await new Promise(done =&gt; setTimeout(done, 400)); } await p.close(); assert.deepEqual(bad, []);
+});
+for (const [path, width] of [[&#x27;/keyrenter&#x27;, 1280], [&#x27;/keyrenter&#x27;, 1440], [&#x27;/support&#x27;, 390], [&#x27;/&#x27;, 390]] as const)
+  test(`${path} fits a screen ${width} wide`, async () =&gt; { const p = await open(path, width); const over = await p.evaluate(() =&gt; document.documentElement.scrollWidth - document.documentElement.clientWidth); await p.close(); assert.ok(over &lt;= 0, `${over} px too wide`); });
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">2 pass, 6 fail, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>CHROME=/path/to/chrome node --test public-site.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Five bug reports</h2><p>Each has steps, expected and actual results. Nothing is saved or sent.</p><div class="demo"><div><label for="upB" style="display:block;font-weight:600">Choose a report</label><select id="upB" style="width:100%;max-width:560px;margin:6px 0 14px"></select><div id="upR" aria-live="polite"></div></div>
+<script>
+(function(){
+const B=[{"t": "\"ROI for PMs\" in the menu goes nowhere on eight pages", "s": "Medium", "w": "A visitor who wants the numbers stays on the same page. On /faq the footer link with the same words works.", "steps": ["Open https://www.utilityprofit.com/podcast on a computer", "Click \"ROI for PMs\" in the top menu"], "e": "The ROI page opens: /roi-property-managers", "a": "The page stays on /podcast. The link points to \"#\"", "p": "/podcast, /faq, /how-payouts-work, /boost-profits, /unlock-payouts, /institutional, /vacancy-turnover, /narpm"}, {"t": "\"Make the switch from Citizen Home Solutions\" opens a missing page", "s": "Medium", "w": "People comparing providers are close to signing up, and they reach a 404.", "steps": ["Open https://www.utilityprofit.com/boost-profits", "Click \"Make the switch from Citizen Home Solutions\""], "e": "The article opens", "a": "404 at /blog/switch-from-citzen-homes. The corrected spelling is a 404 too", "p": "Two pages link to it, /boost-profits among them"}, {"t": "The Keyrenter page scrolls sideways on laptops", "s": "Low", "w": "The first picture runs off the right edge on a partner page.", "steps": ["Open https://www.utilityprofit.com/keyrenter in a window 1280 pixels wide", "Scroll right"], "e": "The page fits the window", "a": "It is 176 pixels too wide at 1280 and 150 at 1440. The hero image wrapper is the widest part", "p": "/keyrenter"}, {"t": "The Support page scrolls sideways on phones", "s": "Low", "w": "Text moves under the thumb when scrolling down.", "steps": ["Open https://www.utilityprofit.com/support on a screen 390 pixels wide", "Swipe left"], "e": "The page fits the screen", "a": "It is 25 pixels too wide, because of a testimonial card", "p": "/support"}, {"t": "The calculator slider has no name for screen readers", "s": "Medium", "w": "Someone who can't see the page hears a number with no meaning.", "steps": ["Open https://www.utilityprofit.com/", "Inspect the slider under Revenue Calculator, or reach it with a screen reader"], "e": "It is announced as Portfolio Door Count", "a": "It has no label, aria-label or aria-labelledby", "p": "/, /multifamily, /sfr, /roi-property-managers"}],g=i=>document.getElementById(i),mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.style.cssText=c;return e;};
+B.forEach((b,i)=>g('upB').add(new Option((i+1)+'. '+b.t,i)));
+const draw=()=>{const b=B[g('upB').value],o=mk('ol','','margin:4px 0 12px;padding-left:22px');o.append(...b.steps.map(s=>mk('li',s,'margin:3px 0')));const row=(h,t)=>{const d=mk('div','','margin-bottom:10px');d.append(mk('strong',h+': '),document.createTextNode(t));return d;};
+g('upR').replaceChildren(row('Severity',b.s+'. '+b.w),mk('strong','Steps'),o,row('Expected',b.e),row('Actual',b.a),row('Where',b.p),row('Seen','30 Dec 2026, Chromium, test file above'));};
+g('upB').onchange=draw;draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">QA Engineer · Remote, worldwide</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Playwright</h3><p>Human Graph, my local AI project, uses Playwright and keeps a person&#x27;s approval before an agent acts.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a separate validator that tests every schedule the solver makes.</p></div><div class="card"><h3>React, Node.js, PostgreSQL</h3><p>They&#x27;re on my resume. At Taiuo Tech I built workflows with Next.js, FastAPI and React Native for US clients.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai as a contractor on my own computer, and can start immediately.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which flow breaks most often?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=QA Engineer%20at%20Utility Profit">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Utility_Profit_QA_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Utility Profit. Colours and type follow <a href="https://www.utilityprofit.com/" rel="noopener nofollow">Utility Profit’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
