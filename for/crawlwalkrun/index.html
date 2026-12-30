@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A check to run before a HubSpot to Attio upload · a job sample by Kanishk Thakar</title>
+<meta name="description" content="18 rows leave HubSpot. 15 reach Attio. No error. The fix, and a working demo for the Attio Implementation Specialist role at Crawl Walk Run. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ec">
+<meta property="og:title" content="18 rows leave HubSpot. 15 reach Attio. No error.">
+<meta property="og:description" content="18 rows leave HubSpot. 15 reach Attio. No error. The fix, and a working demo for the Attio Implementation Specialist role at Crawl Walk Run. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f6f1ec;--surface:#ffffff;--text:#111111;--muted:#574f48;--line:#ddd3c8;--primary:#b32000;--onPrimary:#ffffff;--accent:#b32000;--radius:12px;--display:'Manrope';--body:'Nunito';--mono:'Geist Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/crawlwalkrun/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/crawlwalkrun/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="A check to run before a HubSpot to Attio upload · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="18 rows leave HubSpot. 15 reach Attio. No error. The fix, and a working demo for the Attio Implementation Specialist role at Crawl Walk Run. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Crawl Walk Run. <a href="https://www.crawlwalkrun.co/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Crawl Walk Run</span><span>Attio Implementation Specialist · Remote, AEST hours</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“We migrate HubSpot and Salesforce customers to Attio with every note, task and deal intact”<cite>— <a href="https://www.crawlwalkrun.co/hubspot-salesforce-to-attio-migration" rel="noopener nofollow" target="_blank">Crawl Walk Run, migration page, read 30 Dec 2026</a></cite></blockquote>
+<h1>18 rows leave HubSpot. 15 reach Attio. No error.</h1>
+<p class="lede">Attio matches companies by web domain and people by email. If two branches share a website, uploading the second one updates the first. This check finds those rows before the upload, so the client can decide. Made for this application with Claude Code.</p>
+<div class="btns"><a class="btn" href="#demo">Settle the three questions</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Your migration page</div><div>&quot;Companies, people and deals, deduplicated on the way in&quot;. The hard part is knowing which duplicates are real.</div><a href="https://www.crawlwalkrun.co/hubspot-salesforce-to-attio-migration" rel="noopener nofollow" target="_blank">https://www.crawlwalkrun.co/hubspot-salesforce-to-attio-migration</a></li><li><div class="meta">30 Dec 2026 · Attio docs: companies</div><div>Domains are unique. When a person is added, Attio finds or creates a company from the domain of their email address.</div><a href="https://docs.attio.com/docs/standard-objects/standard-objects-companies" rel="noopener nofollow" target="_blank">https://docs.attio.com/docs/standard-objects/standard-objects-companies</a></li><li><div class="meta">30 Dec 2026 · Attio docs: deals</div><div>Deals have no unique attribute by default, so a repeated upload can&#x27;t tell which ones are already there.</div><a href="https://docs.attio.com/docs/standard-objects/standard-objects-deals" rel="noopener nofollow" target="_blank">https://docs.attio.com/docs/standard-objects/standard-objects-deals</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Three ways a clean upload goes wrong</h2><p>The first is the shared domain. Attio also cuts the path off a web address, so a council and its libraries page become the same company.</p><p>The second is the wrong company. A person is linked by email domain unless the upload names the company. The third is the second run: if an upload stops halfway, rows with no domain, email or unique ID can be added again.</p><div class="tablewrap"><table><thead><tr><th scope="col">In the sample</th><th scope="col">Rows</th></tr></thead><tbody><tr><td>Would merge into another record</td><td>3</td></tr><tr><td>Would sit under the wrong company</td><td>3</td></tr><tr><td>Can&#x27;t be matched on a second run</td><td>6</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Ask first, then upload in a way that can stop</h2><p>Each shared domain or email becomes one question for the client: same business, or keep both? If both stay, the second is added without the shared domain, and its people and deals are linked to it directly.</p><p>Every row also carries its HubSpot ID. After a crash, the upload looks for that ID before adding anything. It waits when Attio says to slow down.</p><p>I tested it against a small copy of Attio&#x27;s published rules, not a real workspace. It covers companies, people and deals, not notes or tasks. I haven&#x27;t seen your n8n pipeline, which may already handle all of this.</p>
+<pre><code>for (const c of companies) {
+  const key = domain(c.domain), first = key &amp;&amp; byDomain.get(key);
+  if (key &amp;&amp; !first) byDomain.set(key, c);
+  // first: the same domain is already taken, so this row
+  // would UPDATE that company instead of adding one
+}</code></pre><p class="kicker">Tests</p><pre><code class="pass">11 tests pass, including a lost connection and a rate limit at each of the 18 rows</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test preflight.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Which of these are really the same?</h2><p>The businesses are made up. The check running here is the same code the tests use. Choose an answer for each one.</p><div class="demo"><div class="cw"><style>
+.cw .n{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:.6em 0 1em}.cw .n div{background:#fff;border:1px solid #ddd3c8;border-radius:10px;padding:.6em .9em}.cw .n b{display:block;font-size:1.9em;line-height:1.2}.cw .n .bad b{color:#b32000}
+.cw .q{background:#fff;border:1px solid #ddd3c8;border-left:5px solid #b32000;border-radius:10px;padding:.8em 1em;margin:.7em 0}.cw .q.done{border-left-color:#1d6b43}.cw .q p{margin:.2em 0 .6em}
+.cw button{min-height:44px;font:inherit;padding:.4em 1em;margin:0 .4em .4em 0;border:1px solid #111;border-radius:999px;background:#fff;color:#111;cursor:pointer}.cw button[aria-pressed=true]{background:#111;color:#fff}.cw ul{padding-left:1.2em}.cw li{margin:.35em 0}
+</style><div class="n" aria-live="polite"><div>In HubSpot<b id="cwA"></b></div><div id="cwBx">Arrive in Attio<b id="cwB"></b></div><div id="cwCx">Under the wrong company<b id="cwC"></b></div></div><div id="cwQ"></div><p id="cwS" aria-live="polite"></p><h3>Can't be matched on a second run</h3><ul id="cwL"></ul></div>
+<script>
+// Checks a HubSpot export against Attio's matching rules before anything is uploaded, then uploads it safely.
+// Rules used (docs.attio.com, read 30 Dec 2026): companies match on `domains`, people on `email_addresses`; a match UPDATES the
+// existing record; paths are cut off domains; deals have no unique attribute; a 429 was not processed and can be retried.
+(function (root) {
+  const domain = v => String(v || '').trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/[/?#:].*$/, '').replace(/^www\./, '').replace(/\.$/, '');
+  const email = v => String(v || '').trim().toLowerCase();
+  const FREE = new Set(['gmail.com', 'outlook.com', 'hotmail.com', 'yahoo.com', 'icloud.com', 'bigpond.com', 'live.com', 'proton.me']);
+
+  function check({ companies = [], contacts = [], deals = [] }) {
+    const rows = [], byDomain = new Map(), byEmail = new Map(), home = new Map();
+    for (const c of companies) {
+      const key = domain(c.domain), first = key && byDomain.get(key);
+      if (key && !first) byDomain.set(key, c);
+      home.set(c.id, first ? first.id : c.id);
+      rows.push(first ? { type: 'company', id: c.id, name: c.name, result: 'merges', key, into: first.id, why: `Same domain as ${first.name}. It would update that record, not add one.` }
+        : key ? { type: 'company', id: c.id, name: c.name, result: 'new', key }
+          : { type: 'company', id: c.id, name: c.name, result: 'no key', why: 'No domain, so running the upload twice adds it twice.' });
+    }
+    for (const p of contacts) {
+      const key = email(p.email), first = key && byEmail.get(key), at = key.split('@')[1] || '';
+      if (key && !first) byEmail.set(key, p);
+      const row = first ? { type: 'contact', id: p.id, name: p.name, result: 'merges', key, into: first.id, why: `Shares an email address with ${first.name}. One person would replace the other.` }
+        : key ? { type: 'contact', id: p.id, name: p.name, result: 'new', key }
+          : { type: 'contact', id: p.id, name: p.name, result: 'no key', why: 'No email, so running the upload twice adds this person twice.' };
+      // Attio links a new person to a company by email domain unless the upload says which one.
+      const guess = at && !FREE.has(at) ? byDomain.get(at) : null;
+      if (!first && p.companyId && at && !FREE.has(at) && (!guess || guess.id !== p.companyId)) row.link = guess ? `Would be linked to ${guess.name} by email domain. HubSpot says otherwise.` : `Would create an extra company for ${at}. HubSpot already has the right one.`;
+      rows.push(row);
+    }
+    for (const d of deals) {
+      const c = companies.find(x => x.id === d.companyId), moved = c && home.get(c.id) !== c.id;
+      rows.push({ type: 'deal', id: d.id, name: d.name, result: 'no key', moved: !!moved, why: moved ? `Would move from ${c.name} to ${companies.find(x => x.id === home.get(c.id)).name}.` : 'Deals have no unique field, so running the upload twice adds it twice.' });
+    }
+    const n = f => rows.filter(f).length;
+    return { rows, inFile: rows.length, wouldArrive: n(r => r.result !== 'merges'), lost: n(r => r.result === 'merges'), wrongCompany: n(r => r.link || r.moved), notSafeToRepeat: n(r => r.result === 'no key') };
+  }
+
+  // Every row carries its HubSpot ID in a text attribute, `hubspot_id`. A row that can't be matched safely is looked up by that ID first.
+  // `keep` lists merging companies or contacts that are really separate; the rest merge on purpose. `done` is saved between runs.
+  async function upload(data, api, { keep = [], done = {}, save = () => {}, wait = ms => new Promise(r => setTimeout(r, ms)), log = [] } = {}) {
+    const report = check(data), src = { company: data.companies || [], contact: data.contacts || [], deal: data.deals || [] }, object = { company: 'companies', contact: 'people', deal: 'deals' };
+    const call = async (name, ...a) => { for (let i = 0; ; i++) try { return await api[name](...a); } catch (e) { if (e.status !== 429 || i === 5) throw e; await wait(Math.max(0, e.retryAt - Date.now()) || 1000); } };
+    for (const r of report.rows) {
+      const k = r.type + ':' + r.id; if (done[k]) continue;
+      const x = src[r.type].find(y => y.id === r.id), split = r.result === 'merges' && keep.includes(k);
+      if (r.result === 'merges' && !split) { done[k] = done[r.type + ':' + r.into]; log.push(`${k} merged into ${r.into}`); save(done); continue; }
+      const v = { name: x.name, hubspot_id: k };
+      if (r.type === 'company' && !split && r.key) v.domains = [r.key];
+      if (r.type === 'contact' && !split && r.key) v.email_addresses = [r.key];
+      if (r.type !== 'company' && x.companyId) { const c = done['company:' + x.companyId]; if (!c) throw new Error(`${k} points to company ${x.companyId}, which isn't in the export`); v[r.type === 'deal' ? 'associated_company' : 'company'] = c; }
+      if (r.type === 'deal') Object.assign(v, { stage: x.stage, value: x.value });
+      const match = v.domains ? 'domains' : v.email_addresses ? 'email_addresses' : null;
+      done[k] = match ? await call('assert', object[r.type], match, v) : await call('find', object[r.type], 'hubspot_id', k) || await call('create', object[r.type], v);
+      save(done);
+    }
+    return { report, done, log };
+  }
+  const out = { check, upload, domain, email, FREE };
+  if (typeof module !== 'undefined') module.exports = out; else root.Preflight = out;
+})(typeof window === 'undefined' ? globalThis : window);
+
+(function(){
+const D={"companies": [{"id": "101", "name": "Tarrawonga Shire Council", "domain": "tarrawongashire.com.au"}, {"id": "102", "name": "Tarrawonga Shire Libraries", "domain": "https://www.tarrawongashire.com.au/libraries"}, {"id": "103", "name": "Bellbird Allied Health, Newcastle", "domain": "bellbirdalliedhealth.com.au"}, {"id": "104", "name": "Bellbird Allied Health, Wollongong", "domain": "bellbirdalliedhealth.com.au"}, {"id": "105", "name": "Corrigan & Vale Lawyers", "domain": "corriganvale.com.au"}, {"id": "106", "name": "Dunmore Freight", "domain": "dunmorefreight.com.au"}, {"id": "107", "name": "Yarra Junction Joinery", "domain": ""}], "contacts": [{"id": "201", "name": "Priya Raman", "email": "priya.raman@tarrawongashire.com.au", "companyId": "101"}, {"id": "202", "name": "Owen Teague", "email": "owen.teague@tarrawongashire.com.au", "companyId": "102"}, {"id": "203", "name": "Sally Brandt", "email": "reception@bellbirdalliedhealth.com.au", "companyId": "103"}, {"id": "204", "name": "Marcus Lim", "email": "reception@bellbirdalliedhealth.com.au", "companyId": "104"}, {"id": "205", "name": "Helen Corrigan", "email": "helen@corriganvale.com.au", "companyId": "105"}, {"id": "206", "name": "Tom Dunmore", "email": "tomdunmore@bigpond.com", "companyId": "106"}, {"id": "207", "name": "Anh Nguyen", "email": "", "companyId": "107"}], "deals": [{"id": "301", "name": "Council CRM renewal", "companyId": "101", "stage": "In Progress", "value": 18500}, {"id": "302", "name": "Library memberships setup", "companyId": "102", "stage": "Lead", "value": 7200}, {"id": "303", "name": "Wollongong onboarding", "companyId": "104", "stage": "In Progress", "value": 9400}, {"id": "304", "name": "Matter intake workflow", "companyId": "105", "stage": "Lead", "value": 12000}]},g=i=>document.getElementById(i),pick={},R=Preflight.check(D),all=[...D.companies,...D.contacts,...D.deals],nm=id=>all.find(x=>x.id===id).name,M=R.rows.filter(r=>r.result==="merges");
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+M.forEach(r=>{const q=el("div","","q");q.dataset.id=r.id;q.append(el("strong",r.name),el("p",r.why));[["keep","Keep both"],["same","Same one, merge"]].forEach(([v,t])=>{const b=el("button",t);b.type="button";b.dataset.v=v;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{pick[r.id]=pick[r.id]===v?undefined:v;show()});q.append(b)});g("cwQ").append(q)});
+R.rows.filter(r=>r.result==="no key").forEach(r=>g("cwL").append(el("li",r.name+": "+(r.type==="deal"?"deals have no unique field.":r.type==="company"?"no domain.":"no email address."))));
+function show(){let kept=0,open=0;M.forEach(r=>{const v=pick[r.id],q=document.querySelector('.cw .q[data-id="'+r.id+'"]');q.classList.toggle("done",!!v);q.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));if(v==="keep")kept++;if(!v)open++});
+const wrong=R.rows.filter(r=>{if(!r.link&&!r.moved)return false;const x=all.find(y=>y.id===r.id);return !pick[x.companyId]}).length;
+g("cwA").textContent=R.inFile;g("cwB").textContent=R.wouldArrive+kept;g("cwC").textContent=wrong;g("cwBx").classList.toggle("bad",open>0);g("cwCx").classList.toggle("bad",wrong>0);
+g("cwS").textContent=open?open+(open===1?" question":" questions")+" to settle with the client before uploading.":"Settled. "+(M.length-kept)+" merged on purpose, "+(R.wouldArrive+kept)+" records to upload."}
+show();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Attio Implementation Specialist · Remote, AEST hours</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I use Claude Code every day, and I&#x27;ve turned messy spreadsheets into schedules that can be checked.</p><div class="cards"><div class="card"><h3>Messy spreadsheets</h3><p>My NMIMS exam timetable generator reads inconsistent spreadsheets, builds a schedule, and has a separate checker for the result.</p></div><div class="card"><h3>Claude Code</h3><p>Claude Cursor is my open-source tool for macOS and Windows, made with Claude Code. It shows where an AI agent is clicking.</p></div><div class="card"><h3>Running a business</h3><p>I led operations and finance at Soul Yatri, which I co-founded, and was Head of Operations at Go Shoonya for almost three years.</p></div><div class="card"><h3>Working with clients</h3><p>At Taiuo Tech I built projects for US clients. I&#x27;ve also coordinated brand deals between creators and brands.</p></div><div class="card"><h3>What would be new</h3><p>Attio, HubSpot and n8n. I haven&#x27;t worked in them yet. I&#x27;ve built with APIs, Python and TypeScript.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Send me your messiest export.</h2><p>Mumbai, UTC+5:30, working remotely.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Attio Implementation Specialist%20at%20Crawl Walk Run">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Crawl_Walk_Run_Attio_Implementation_Specialist.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Crawl Walk Run. Colours and type follow <a href="https://www.crawlwalkrun.co/" rel="noopener nofollow">Crawl Walk Run’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
