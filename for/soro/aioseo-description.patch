@@ -1,0 +1,69 @@
+--- a/soro-seo.php
++++ b/soro-seo.php
+@@ -697,7 +697,7 @@
+                     'success' => true,
+                     'post_id' => $existing_id,
+                     'post_url' => get_permalink($existing_id),
+-                    'edit_url' => get_edit_post_link($existing_id, 'raw'),
++                    'edit_url' => admin_url('post.php?post=' . $existing_id . '&action=edit'),
+                     'duplicate' => true,
+                 ), 200);
+             }
+@@ -808,6 +808,7 @@
+         }
+         
+         $this->rebuild_yoast_indexable($post_id);
++        $this->save_aioseo_data($post_id, $params);
+         
+         // Featured image is non-critical — if it crashes, we still return the post_id
+         // so Soro records the publish and never retries (which would create duplicates).
+@@ -824,7 +825,7 @@
+             'success' => true,
+             'post_id' => $post_id,
+             'post_url' => get_permalink($post_id),
+-            'edit_url' => get_edit_post_link($post_id, 'raw'),
++            'edit_url' => admin_url('post.php?post=' . $post_id . '&action=edit'),
+             'featured_image_id' => $featured_image_id,
+         );
+         
+@@ -994,7 +995,40 @@
+         // Method 2: Fire wpseo_save_indexable action (older Yoast versions)
+         if (class_exists('WPSEO_Meta')) {
+             do_action('wpseo_save_indexable', $post_id, get_post($post_id));
++        }
++    }
++    
++    /**
++     * Save the description and focus keyword in All in One SEO's own table.
++     *
++     * Since version 4, All in One SEO reads them from {prefix}aioseo_posts. It copies them to
++     * _aioseo_* post meta for translation plugins, but doesn't read that meta back.
++     */
++    private function save_aioseo_data($post_id, $params) {
++        $model = '\\AIOSEO\\Plugin\\Common\\Models\\Post';
++        if (!function_exists('aioseo') || !is_callable(array($model, 'savePost'))) {
++            return;
++        }
++        
++        $data = array();
++        if (!empty($params['meta_description'])) {
++            $data['description'] = sanitize_textarea_field($params['meta_description']);
+         }
++        if (!empty($params['focus_keyword'])) {
++            $keyword = sanitize_text_field($params['focus_keyword']);
++            $data['focus_keyword'] = $keyword; // 5.0 and later
++            $data['keyphrases'] = array('focus' => array('keyphrase' => $keyword), 'additional' => array()); // 4.x
++        }
++        if (empty($data)) {
++            return;
++        }
++        
++        // Not critical: the post already exists, so a failure here must not make Soro retry.
++        try {
++            call_user_func(array($model, 'savePost'), $post_id, $data);
++        } catch (\Throwable $e) {
++            return;
++        }
+     }
+     
+     /**
