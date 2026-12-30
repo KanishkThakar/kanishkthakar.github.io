@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scalric role preview · editing study</title>
+<style>
+body{font:16px/1.5 Manrope,Arial,sans-serif;color:#0b0c0e;margin:16px auto;max-width:700px;padding:0 16px}
+button{font:inherit;padding:9px 17px;border:1px solid #1155d9;background:white;color:#1155d9;cursor:pointer}
+button[aria-pressed=true]{background:#1155d9;color:white}button:focus-visible{outline:3px solid #0b0c0e;outline-offset:3px}
+small{color:#454a55;font-size:12px}h1{line-height:1.16;font-size:23px;margin:14px 0}
+output{display:block;font-weight:bold;color:#1155d9}#copy{padding:14px;border-left:4px solid #1155d9;background:#f7f9fd}a{color:#1155d9}
+</style>
+<small>Unofficial concept by Kanishk Thakar, not affiliated with Scalric</small>
+<h1>What fits in the first 86 characters?</h1>
+<button aria-pressed="true" id="before">Original</button> <button id="after" aria-pressed="false">Proposed</button>
+<div aria-live="polite"><p id="copy"></p><output id="score"></output></div>
+<small>30 December 2026 · First 86 characters of the <a href="https://www.scalric.com/careers/video-editor" target="_blank" rel="noopener">role description metadata</a> and an alternative of equal length. This is an editorial limit. Search previews vary.</small>
+<script>
+const text=['Edit videos that tell Scalric’s story, from short social clips to product walkthroughs','Video Editor · Remote in India · 0–2 years. Cut social clips and product walkthroughs.'];
+const buttons=[document.querySelector('#before'),document.querySelector('#after')];
+function show(i){
+ const line=text[i],n=['Remote','India','0–2 years'].filter(x=>line.includes(x)).length;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ document.querySelector('#copy').textContent=line;
+ document.querySelector('#score').textContent=n+' of 3 details · '+line.length+' characters';
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+</script></html>
