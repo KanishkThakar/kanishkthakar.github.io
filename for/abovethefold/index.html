@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scoring Arabic answers, 15 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A right answer in Arabic, marked wrong. The fix, and a working demo for the AI Engineer role at Above The Fold. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="A right answer in Arabic, marked wrong.">
+<meta property="og:description" content="A right answer in Arabic, marked wrong. The fix, and a working demo for the AI Engineer role at Above The Fold. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f5f5f0;--text:#0a0a0a;--muted:#55554f;--line:#dddcd2;--primary:#00693f;--onPrimary:#ffffff;--accent:#00693f;--radius:4px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:900;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/abovethefold/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/abovethefold/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Scoring Arabic answers, 15 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A right answer in Arabic, marked wrong. The fix, and a working demo for the AI Engineer role at Above The Fold. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Above The Fold. <a href="https://abovethefold.tech/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Above The Fold</span><span>AI Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Comfort writing and maintaining evals — not just vibes”<cite>— <a href="https://abovethefold.tech/careers/ai-engineer" rel="noopener nofollow" target="_blank">From the AI Engineer role, read 30 Dec 2026</a></cite></blockquote>
+<h1>A right answer in Arabic, marked wrong.</h1>
+<p class="lede">The role lists Arabic-language model evaluation as a bonus. Exact matching rejects correct Arabic answers over spelling. Treating similar letters as equal lets wrong ones through. This small scorer does neither, and was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try the three rules</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · AI Engineer role</div><div>Asks for evals, guardrails and fallbacks, with Arabic-language model evaluation as a bonus point.</div><a href="https://abovethefold.tech/careers/ai-engineer" rel="noopener nofollow" target="_blank">https://abovethefold.tech/careers/ai-engineer</a></li><li><div class="meta">30 Dec 2026 · Careers page</div><div>Describes a studio in Beirut and Dubai that ships products globally, with AI built into every team.</div><a href="https://abovethefold.tech/careers" rel="noopener nofollow" target="_blank">https://abovethefold.tech/careers</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">Two shortcuts, two kinds of mistake</h2><p>دُبَيّ and دبي are the same city, and ١٬٥٠٠ is 1,500. An exact comparison fails both.</p><p>The usual repair is to treat similar letters as equal. Then the name Ali matches the word &quot;on&quot;, and dropping punctuation makes 3.5 match 35.</p><p>Where two spellings can be two real words, the scorer says so and leaves the choice to a person.</p><div class="tablewrap"><table><thead><tr><th scope="col">12 examples</th><th scope="col">Right answers rejected</th><th scope="col">Wrong or unclear answers accepted</th></tr></thead><tbody><tr><td>Exact match</td><td>6</td><td>0</td></tr><tr><td>Fold every letter</td><td>0</td><td>4</td></tr><tr><td>arabic-match</td><td>0</td><td>0</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">arabic-match.mjs: same, different, or ask a person</h2><p>Vowel marks, stretched letters and digit styles are safe to ignore. A hamza left off the first letter is everyday spelling. Other letter swaps can change the word, so they go to a person.</p><p>The 12 examples were written for this demo, so the score shows that the rules do what they say. It isn&#x27;t a measure of any model. My languages are English, Hindi and Gujarati: an Arabic speaker should check the labels first.</p>
+<pre><code>function word(a, b) {
+  if (a === b) return &#x27;same&#x27;;
+  const x = START.exec(a), y = START.exec(b);
+  // Leaving the hamza off a first alef is everyday spelling. Swapping أ for إ is not: it can be another word.
+  if (x &amp;&amp; y &amp;&amp; x[1] === y[1] &amp;&amp; (x[2] === &#x27;ا&#x27;) !== (y[2] === &#x27;ا&#x27;) &amp;&amp; a.slice(x[0].length) === b.slice(y[0].length)) return &#x27;same&#x27;;
+  return fold(a) === fold(b) ? &#x27;person&#x27; : &#x27;different&#x27;;
+}
+export function arabicMatch(answer, expected) {
+  const a = clean(answer).split(&#x27; &#x27;), b = clean(expected).split(&#x27; &#x27;);
+  if (a.length !== b.length) return &#x27;different&#x27;;
+  const r = a.map((w, i) =&gt; word(w, b[i]));
+  return r.includes(&#x27;different&#x27;) ? &#x27;different&#x27; : r.includes(&#x27;person&#x27;) ? &#x27;person&#x27; : &#x27;same&#x27;;
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">15 passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test arabic-match.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Twelve answers, three ways to score them</h2><p>Choose a rule, or type your own pair. Nothing is saved or sent.</p><div class="demo"><div><div id="abV" role="group" aria-label="Scoring rule" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"></div>
+<p id="abS" aria-live="polite" style="font-weight:700"></p>
+<div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>Model's answer</th><th>Expected</th><th>What differs</th><th>Score</th></tr></thead><tbody id="abR"></tbody></table></div>
+<h3 style="margin-top:22px">Try your own</h3>
+<label style="display:block;margin-bottom:10px">Answer<br><input id="abA" dir="rtl" lang="ar" value="المكتب في دُبَيّ" style="width:100%;padding:10px"></label>
+<label style="display:block;margin-bottom:10px">Expected<br><input id="abB" dir="rtl" lang="ar" value="المكتب في دبي" style="width:100%;padding:10px"></label>
+<p id="abO" aria-live="polite"></p></div>
+<script>
+(function(){
+// Compares a model's Arabic answer with the expected one. Returns 'same', 'different', or 'person' when only the meaning can decide.
+const clean = s => s.normalize('NFKC')
+  .replace(/[\u064B-\u0652\u0670\u0640]/g, '')                              // vowel marks and stretched letters
+  .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0)
+  .replace(/(\d)٫(?=\d)/g, '$1.').replace(/(\d)[٬,](?=\d{3}(?!\d))/g, '$1')  // ٫ is a decimal point, ٬ groups thousands
+  .replace(/\s+/g, ' ').trim();
+const START = /^((?:[وف])?(?:ال)?)([اأإآ])/;                                  // the first letter of the word itself
+const fold = w => w.replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+
+function word(a, b) {
+  if (a === b) return 'same';
+  const x = START.exec(a), y = START.exec(b);
+  // Leaving the hamza off a first alef is everyday spelling. Swapping أ for إ is not: it can be another word.
+  if (x && y && x[1] === y[1] && (x[2] === 'ا') !== (y[2] === 'ا') && a.slice(x[0].length) === b.slice(y[0].length)) return 'same';
+  return fold(a) === fold(b) ? 'person' : 'different';
+}
+function arabicMatch(answer, expected) {
+  const a = clean(answer).split(' '), b = clean(expected).split(' ');
+  if (a.length !== b.length) return 'different';
+  const r = a.map((w, i) => word(w, b[i]));
+  return r.includes('different') ? 'different' : r.includes('person') ? 'person' : 'same';
+}
+const exactMatch = (a, b) => (a === b ? 'same' : 'different');
+const foldAll = (a, b) => { const f = s => fold(clean(s)).replace(/[.,٫٬]/g, ''); return f(a) === f(b) ? 'same' : 'different'; };
+// Written for this demo, not taken from any product. An Arabic speaker should check the labels before anyone relies on them.
+const CASES = [
+  { answer: 'دُبَيّ', expected: 'دبي', want: 'same', note: 'Vowel marks' },
+  { answer: 'بيـــروت', expected: 'بيروت', want: 'same', note: 'Stretched letters' },
+  { answer: 'الامارات', expected: 'الإمارات', want: 'same', note: 'Hamza left off the first letter' },
+  { answer: '٢٠٢٦', expected: '2026', want: 'same', note: 'Arabic digits' },
+  { answer: '١٬٥٠٠', expected: '1,500', want: 'same', note: 'Thousands mark' },
+  { answer: '٣٫٥', expected: '3.5', want: 'same', note: 'Decimal mark' },
+  { answer: '٣٫٥', expected: '35', want: 'different', note: '3.5 is not 35' },
+  { answer: '١٥', expected: '16', want: 'different', note: 'Another number' },
+  { answer: 'بيروت', expected: 'دبي', want: 'different', note: 'Another city' },
+  { answer: 'علي', expected: 'على', want: 'person', note: 'The name Ali, or "on"' },
+  { answer: 'كره', expected: 'كرة', want: 'person', note: '"Hatred", or "ball"' },
+  { answer: 'إن', expected: 'أن', want: 'person', note: 'Two different particles' },
+];
+
+const g=i=>document.getElementById(i),V={'Exact match':exactMatch,'Fold every letter':foldAll,'arabic-match':arabicMatch},L={same:'Correct',different:'Wrong',person:'Ask a person'};let cur='Exact match';
+Object.keys(V).forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{cur=n;show();};g('abV').append(b);});
+const cell=t=>'<span dir="rtl" lang="ar">'+t+'</span>';
+function show(){let bad=0;g('abR').innerHTML=CASES.map(c=>{const r=V[cur](c.answer,c.expected),ok=r===c.want;if(!ok)bad++;return '<tr><td>'+cell(c.answer)+'</td><td>'+cell(c.expected)+'</td><td>'+c.note+'</td><td>'+L[r]+(ok?'':' (should be: '+L[c.want].toLowerCase()+')')+'</td></tr>';}).join('');
+g('abS').textContent=bad?bad+' of '+CASES.length+' scored wrongly':'All '+CASES.length+' scored as labelled';[...g('abV').children].forEach(b=>{const on=b.textContent===cur;b.setAttribute('aria-pressed',on);b.style.opacity=on?1:.7;});mine();}
+function mine(){g('abO').textContent=cur+': '+L[V[cur](g('abA').value,g('abB').value)];}
+g('abA').oninput=g('abB').oninput=mine;show();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">AI Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Fine-tuning, measured</h3><p>I ran three LoRA experiments on a Hindi speech model and chose the adapter by its loss on held-out development data.</p></div><div class="card"><h3>AI features with checks</h3><p>At Taiuo Tech I built skin-analysis workflows with FastAPI, Next.js and Expo/React Native, with local vision models, photo-quality checks and validated responses.</p></div><div class="card"><h3>Local agents</h3><p>Human Graph turns spoken requests into browser and file actions with a local model, and asks for approval.</p></div><div class="card"><h3>Less time than you asked for</h3><p>The role asks for 4+ years in production. I have about two.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which answers would you test first?</h2><p>Based in Mumbai, available immediately for remote contract work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Engineer%20at%20Above The Fold">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Above_The_Fold_AI_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Above The Fold. Colours and type follow <a href="https://abovethefold.tech/" rel="noopener nofollow">Above The Fold’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
