@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Types and spec in Fish Audio&#x27;s library · a job sample by Kanishk Thakar</title>
+<meta name="description" content="The API knows a voice is retiring. The types don&#x27;t. The fix, and a working demo for the Full-Stack Engineer role at 39 AI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fafafa">
+<meta property="og:title" content="The API knows a voice is retiring. The types don&#x27;t.">
+<meta property="og:description" content="The API knows a voice is retiring. The types don&#x27;t. The fix, and a working demo for the Full-Stack Engineer role at 39 AI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#fafafa;--surface:#ffffff;--text:#111111;--muted:#555555;--line:#dddddd;--primary:#111111;--onPrimary:#ffffff;--accent:#111111;--radius:10px;--display:'Inter';--body:'Inter';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/39ai/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/39ai/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Types and spec in Fish Audio&#x27;s library · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="The API knows a voice is retiring. The types don&#x27;t. The fix, and a working demo for the Full-Stack Engineer role at 39 AI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with 39 AI. <a href="https://39-ai.com/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → 39 AI</span><span>Full-Stack Engineer · Palo Alto, Tokyo and global remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“maintain type consistency across frontend and backend”<cite>— <a href="https://39-ai.com/careers/full-stack-engineer-core" rel="noopener nofollow" target="_blank">39 AI&#x27;s Full-Stack Engineer post, read 30 Dec 2026</a></cite></blockquote>
+<h1>The API knows a voice is retiring. The types don&#x27;t.</h1>
+<p class="lede">I compared ten core types in Fish Audio&#x27;s TypeScript library with your published OpenAPI spec. Five match exactly. Five have fallen behind. Here is a checker, and a tested patch for the voice types. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Compare a type</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Your API spec</div><div>The live openapi.json, on docs.fish.audio and on api.fish.audio. Both gave the same result.</div><a href="https://docs.fish.audio/api-reference/openapi.json" rel="noopener nofollow" target="_blank">https://docs.fish.audio/api-reference/openapi.json</a></li><li><div class="meta">30 Dec 2026 · The library, 0.23.2</div><div>Commit d2d46c4. In the published npm package too, the voice types lack these fields.</div><a href="https://github.com/fishaudio/fish-audio-typescript" rel="noopener nofollow" target="_blank">https://github.com/fishaudio/fish-audio-typescript</a></li><li><div class="meta">30 Dec 2026 · The checker</div><div>drift.mjs reads the library and the spec, and lists missing fields. It needs no packages.</div><a href="https://kanishkthakar.github.io/for/39ai/drift.mjs" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/39ai/drift.mjs</a></li><li><div class="meta">30 Dec 2026 · The patch</div><div>Voice types only: 12 fields, one wider type, two tests, and your snapshot of the public types.</div><a href="https://kanishkthakar.github.io/for/39ai/voice-fields.patch" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/39ai/voice-fields.patch</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">34 fields, in five of ten types</h2><p>Text to speech, transcription and voice lists match the spec field for field. A voice misses 11 fields, including pvc_release_state, pvc_retire_effective_at and dmca_taken_down. The wallet types miss 21, and searching and creating voices miss one each.</p><p>TypeScript users get an error or need a cast. In plain JavaScript, voices.search() quietly drops the visibility filter, because it only sends the fields it knows.</p><p>Some gaps may be on purpose, such as the Stripe IDs in the wallet. The API&#x27;s extra fields may also be there at run time. I made no calls to your API.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">You already have the answer in the same repo</h2><p>Your voice agent types are generated from the spec, and CI checks them. The older types are written by hand. So I&#x27;d bring them into the same system, a few at a time, without changing names that people already use.</p><p>The patch is the first small step: it adds the missing voice fields as optional, so no existing code should break. I haven&#x27;t opened a pull request, but I can.</p>
+<pre><code>const voice = await client.voices.get(id);
+if (voice.pvc_release_state === &#x27;retiring&#x27;)
+  warn(voice.pvc_retire_effective_at);
+// today: a type error. With the patch: fine</code></pre><p class="kicker">Tests</p><pre><code class="pass">With the patch, 2,513 tests pass in your suite, two of them new. The search test fails on the current code</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>npx vitest run</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">What&#x27;s missing from a voice?</h2><p>Edit the type, or switch to the patched one. It checks field names, not their types.</p><div class="demo"><div class="tn"><style>
+.tn textarea{width:100%;box-sizing:border-box;min-height:17em;font-family:"IBM Plex Mono",monospace;font-size:.85em;padding:.7em;border:1px solid #6b7280;border-radius:10px;background:#fff;color:#111}
+.tn label{display:block;font-weight:600;margin:0 0 .3em}.tn button{font:inherit;padding:.55em 1em;border:1px solid #111;border-radius:10px;background:#111;color:#fff;margin:.7em .5em 0 0}.tn .o{margin-top:.9em;padding:.7em 1em;border-left:5px solid #b3261e;background:#fff}.tn .o.g{border-color:#1d6b43}.tn .o p{margin:.2em 0;overflow-wrap:anywhere}
+</style><label for="tnT">The ModelEntity type (a voice) in fish-audio 0.23.2</label><textarea id="tnT" spellcheck="false"></textarea>
+<button type="button" id="tnP">Use the patched type</button><button type="button" id="tnR">Start again</button><div class="o" id="tnO" aria-live="polite"></div></div>
+<script>
+// Which fields of the API spec are missing from a TypeScript interface? The same small parser as in drift.mjs.
+(function (root) {
+  function fields(source, name) {
+    const code = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''), start = code.search(new RegExp('interface ' + name + '\\b'));
+    if (start < 0) return null;
+    const out = []; let depth = 0;
+    for (const line of code.slice(start).split('\n')) {
+      const m = depth === 1 && line.match(/^\s*(?:readonly\s+)?["']?(\w+)["']?\??\s*:/); if (m) out.push(m[1]);
+      for (const c of line) depth += c === '{' ? 1 : c === '}' ? -1 : 0;
+      if (depth === 0 && line.includes('}')) break;
+    }
+    return out;
+  }
+  const missing = (source, name, spec) => { const have = fields(source, name); return have && spec.filter(k => !have.includes(k)); };
+  const out = { fields, missing };
+  if (typeof module !== 'undefined') module.exports = out; else root.Fields = out;
+})(typeof window === 'undefined' ? globalThis : window);
+
+(function(){
+const g=i=>document.getElementById(i),SPEC=["_id", "type", "title", "description", "cover_image", "train_mode", "state", "tags", "samples", "created_at", "updated_at", "languages", "visibility", "lock_visibility", "dmca_taken_down", "takedown_category", "default_text", "source", "licensed", "pvc_release_state", "pvc_notice_period_months", "pvc_released_at", "pvc_retire_requested_at", "pvc_retire_effective_at", "quality", "like_count", "mark_count", "shared_count", "task_count", "unliked", "liked", "marked", "author"],OLD="export interface ModelEntity {\n    _id: string;\n    type: \"svc\" | \"tts\";\n    title: string;\n    description: string;\n    cover_image: string;\n    state: \"created\" | \"training\" | \"trained\" | \"failed\";\n    tags: string[];\n    created_at: string;\n    updated_at: string;\n    visibility: \"public\" | \"unlist\" | \"private\";\n    like_count: number;\n    mark_count: number;\n    shared_count: number;\n    task_count: number;\n    author: {\n        _id: string;\n        nickname: string;\n        avatar: string;\n    };\n    train_mode?: \"fast\" | \"full\";\n    /**\n     * Sample clips of the voice. Can be empty: `voices.ivc.create()` returns `[]`\n     * unless it asks for a sample with `generate_sample: true`; then it returns the\n     * generated sample, whose `audio` is a storage key (see {@link ModelSample.audio}).\n     */\n    samples?: ModelSample[];\n    languages?: string[];\n    lock_visibility?: boolean;\n    unliked?: boolean;\n    liked?: boolean;\n    marked?: boolean;\n}\n\n/** One sample clip of a voice. */\nexport interface ModelSample {\n    title: string;\n    text: string;\n    task_id: string;\n    /**\n     * The sample's audio. From `voices.get()` and `voices.search()` it is a URL\n     * to download (from `get()`, a signed one that expires). A voice created\n     * through the API with `generate_sample` returns a storage key here instead;\n     * read the voice again to get a URL.\n     */\n    audio: string;\n}\n",NEW="export interface ModelEntity {\n    _id: string;\n    type: \"svc\" | \"tts\";\n    title: string;\n    description: string;\n    cover_image: string;\n    state: \"created\" | \"training\" | \"trained\" | \"failed\";\n    tags: string[];\n    created_at: string;\n    updated_at: string;\n    visibility: \"public\" | \"unlist\" | \"private\";\n    like_count: number;\n    mark_count: number;\n    shared_count: number;\n    task_count: number;\n    author: {\n        _id: string;\n        nickname: string;\n        avatar: string;\n    };\n    train_mode?: \"fast\" | \"full\";\n    /**\n     * Sample clips of the voice. Can be empty: `voices.ivc.create()` returns `[]`\n     * unless it asks for a sample with `generate_sample: true`; then it returns the\n     * generated sample, whose `audio` is a storage key (see {@link ModelSample.audio}).\n     */\n    samples?: ModelSample[];\n    languages?: string[];\n    lock_visibility?: boolean;\n    unliked?: boolean;\n    liked?: boolean;\n    marked?: boolean;\n    default_text?: string;\n    /** How the voice was made. `voices.search()` can filter by it: see `ModelSource`. */\n    source?: string | null;\n    /** Whether Fish Audio licensed the voice from its owner. */\n    licensed?: boolean;\n    dmca_taken_down?: boolean | null;\n    takedown_category?: \"dmca\" | \"policy\" | null;\n    /** Professional voice clones only. `\"retiring\"` means the voice has an end date: see `pvc_retire_effective_at`. */\n    pvc_release_state?: \"released\" | \"retiring\" | null;\n    pvc_notice_period_months?: number | null;\n    pvc_released_at?: string | null;\n    pvc_retire_requested_at?: string | null;\n    pvc_retire_effective_at?: string | null;\n    quality?: Record<string, unknown> | null;\n}\n\n/** One sample clip of a voice. */\nexport interface ModelSample {\n    title: string;\n    text: string;\n    task_id: string;\n    /**\n     * The sample's audio. From `voices.get()` and `voices.search()` it is a URL\n     * to download (from `get()`, a signed one that expires). A voice created\n     * through the API with `generate_sample` returns a storage key here instead;\n     * read the voice again to get a URL.\n     */\n    audio: string;\n}\n";
+function run(){const m=Fields.missing(g("tnT").value,"ModelEntity",SPEC),bad=!m||m.length;g("tnO").className="o"+(bad?"":" g");
+const t=!m?["There is no ModelEntity interface here."]:m.length?[m.length+" of "+SPEC.length+" fields in the API spec are missing:",m.join(", ")]:["All "+SPEC.length+" fields in the API spec are here."];
+g("tnO").replaceChildren(...t.map(x=>{const p=document.createElement("p");p.textContent=x;return p}))}
+const show=s=>{g("tnT").value=s;run()};g("tnT").addEventListener("input",run);g("tnP").onclick=()=>show(NEW);g("tnR").onclick=()=>show(OLD);show(OLD);
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-Stack Engineer · Palo Alto, Tokyo and global remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I&#x27;ve built with voices, and I like types that tell the truth.</p><div class="cards"><div class="card"><h3>Your stack</h3><p>I&#x27;ve worked with Next.js and FastAPI on apps for US clients, with checks on what AI models return.</p></div><div class="card"><h3>Voice</h3><p>I built local voice prototypes with streaming speech recognition, a language model and speech, including interruptions and turn detection.</p></div><div class="card"><h3>Zero to one</h3><p>I co-founded Soul Yatri, a wellness platform, and led its operations and partnerships.</p></div><div class="card"><h3>Growth side</h3><p>I&#x27;ve done SEO, AEO and GEO work for Soul Yatri, DontGetScammed.ai and Curry.</p></div><div class="card"><h3>What would be new</h3><p>I have about 2 years in software. MongoDB and running a product at your scale would be new for me.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next type that lies.</h2><p>Mumbai, UTC+5:30, looking for remote work. I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-Stack Engineer%20at%2039 AI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_39_AI_Full_Stack_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with 39 AI. Colours and type follow <a href="https://39-ai.com/" rel="noopener nofollow">39 AI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>

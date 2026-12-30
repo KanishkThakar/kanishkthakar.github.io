@@ -1,0 +1,162 @@
+diff --git a/src/api/resources/voices/Client.ts b/src/api/resources/voices/Client.ts
+index 5d5015a..6d00bce 100644
+--- a/src/api/resources/voices/Client.ts
++++ b/src/api/resources/voices/Client.ts
+@@ -27,6 +27,7 @@ const SEARCH_FIELDS: { readonly [K in keyof Required<ModelListRequest>]: true }
+     tag: true,
+     self: true,
+     author_id: true,
++    visibility: true,
+     language: true,
+     title_language: true,
+     licensed: true,
+diff --git a/src/api/resources/voices/requests/ModelListRequest.ts b/src/api/resources/voices/requests/ModelListRequest.ts
+index 09a9998..6606204 100644
+--- a/src/api/resources/voices/requests/ModelListRequest.ts
++++ b/src/api/resources/voices/requests/ModelListRequest.ts
+@@ -8,8 +8,10 @@ export interface ModelListRequest {
+     tag?: string | string[] | undefined;
+     self?: boolean | undefined;
+     author_id?: string | undefined;
++    /** Only voices with this visibility. The API ignores it unless `self` is `true`. */
++    visibility?: 'public' | 'unlist' | 'private' | undefined;
+     language?: string | string[] | undefined;
+-    title_language?: string | undefined;
++    title_language?: string | string[] | undefined;
+     /** Only voices licensed by Fish Audio (rights secured from the voice owner). Ignored with `self: true`. */
+     licensed?: boolean | undefined;
+     /**
+diff --git a/src/api/resources/voices/types/ModelEntity.ts b/src/api/resources/voices/types/ModelEntity.ts
+index 19351a3..cfe074f 100644
+--- a/src/api/resources/voices/types/ModelEntity.ts
++++ b/src/api/resources/voices/types/ModelEntity.ts
+@@ -30,6 +30,20 @@ export interface ModelEntity {
+     unliked?: boolean;
+     liked?: boolean;
+     marked?: boolean;
++    default_text?: string;
++    /** How the voice was made. `voices.search()` can filter by it: see `ModelSource`. */
++    source?: string | null;
++    /** Whether Fish Audio licensed the voice from its owner. */
++    licensed?: boolean;
++    dmca_taken_down?: boolean | null;
++    takedown_category?: "dmca" | "policy" | null;
++    /** Professional voice clones only. `"retiring"` means the voice has an end date: see `pvc_retire_effective_at`. */
++    pvc_release_state?: "released" | "retiring" | null;
++    pvc_notice_period_months?: number | null;
++    pvc_released_at?: string | null;
++    pvc_retire_requested_at?: string | null;
++    pvc_retire_effective_at?: string | null;
++    quality?: Record<string, unknown> | null;
+ }
+ 
+ /** One sample clip of a voice. */
+diff --git a/tests/__snapshots__/public-surface.txt b/tests/__snapshots__/public-surface.txt
+index a164b2a..18cfc89 100644
+--- a/tests/__snapshots__/public-surface.txt
++++ b/tests/__snapshots__/public-surface.txt
+@@ -534,17 +534,28 @@ interface ModelEntity
+   author: { _id: string; nickname: string; avatar: string; }
+   cover_image: string
+   created_at: string
++  default_text?: string
+   description: string
++  dmca_taken_down?: boolean | null
+   languages?: string[]
++  licensed?: boolean
+   like_count: number
+   liked?: boolean
+   lock_visibility?: boolean
+   mark_count: number
+   marked?: boolean
++  pvc_notice_period_months?: number | null
++  pvc_release_state?: "released" | "retiring" | null
++  pvc_released_at?: string | null
++  pvc_retire_effective_at?: string | null
++  pvc_retire_requested_at?: string | null
++  quality?: Record<string, unknown> | null
+   samples?: ModelSample[]
+   shared_count: number
++  source?: string | null
+   state: "created" | "failed" | "trained" | "training"
+   tags: string[]
++  takedown_category?: "dmca" | "policy" | null
+   task_count: number
+   title: string
+   train_mode?: "fast" | "full"
+@@ -564,7 +575,8 @@ interface ModelListRequest
+   source?: ModelSource[] | ModelSource | undefined
+   tag?: string | string[] | undefined
+   title?: string | undefined
+-  title_language?: string | undefined
++  title_language?: string | string[] | undefined
++  visibility?: "private" | "public" | "unlist" | undefined
+ 
+ interface ModelListResponse
+   accessible_upper_bound?: number | null
+@@ -1387,17 +1399,28 @@ interface voices.ModelEntity
+   author: { _id: string; nickname: string; avatar: string; }
+   cover_image: string
+   created_at: string
++  default_text?: string
+   description: string
++  dmca_taken_down?: boolean | null
+   languages?: string[]
++  licensed?: boolean
+   like_count: number
+   liked?: boolean
+   lock_visibility?: boolean
+   mark_count: number
+   marked?: boolean
++  pvc_notice_period_months?: number | null
++  pvc_release_state?: "released" | "retiring" | null
++  pvc_released_at?: string | null
++  pvc_retire_effective_at?: string | null
++  pvc_retire_requested_at?: string | null
++  quality?: Record<string, unknown> | null
+   samples?: ModelSample[]
+   shared_count: number
++  source?: string | null
+   state: "created" | "failed" | "trained" | "training"
+   tags: string[]
++  takedown_category?: "dmca" | "policy" | null
+   task_count: number
+   title: string
+   train_mode?: "fast" | "full"
+@@ -1416,7 +1439,8 @@ interface voices.ModelListRequest
+   source?: ModelSource[] | ModelSource | undefined
+   tag?: string | string[] | undefined
+   title?: string | undefined
+-  title_language?: string | undefined
++  title_language?: string | string[] | undefined
++  visibility?: "private" | "public" | "unlist" | undefined
+ interface voices.ModelListResponse
+   accessible_upper_bound?: number | null
+   has_more?: boolean | null
+diff --git a/tests/voices-spec-fields.test.ts b/tests/voices-spec-fields.test.ts
+new file mode 100644
+index 0000000..a894196
+--- /dev/null
++++ b/tests/voices-spec-fields.test.ts
+@@ -0,0 +1,21 @@
++import { describe, expect, it } from "vitest";
++import { FishAudioClient } from "../src/index.js";
++import type { ModelEntity } from "../src/api/resources/voices/types/ModelEntity.js";
++
++const reply = (body: unknown, seen: string[]) => (async (url: unknown) => { seen.push(String(url instanceof Request ? url.url : url)); return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } }); }) as typeof fetch;
++
++describe("voice fields from the API specification", () => {
++    it("search() sends visibility and several title languages", async () => {
++        const seen: string[] = [], old = globalThis.fetch; globalThis.fetch = reply({ total: 0, items: [] }, seen);
++        try { await new FishAudioClient({ apiKey: "test" }).voices.search({ self: true, visibility: "private", title_language: ["en", "ja"] }); } finally { globalThis.fetch = old; }
++        const query = new URL(seen[0]!).searchParams;
++        expect(query.get("visibility")).toBe("private"); expect(query.getAll("title_language")).toEqual(["en", "ja"]);
++    });
++    it("a retiring voice can be recognised without a cast", async () => {
++        const old = globalThis.fetch; globalThis.fetch = reply({ _id: "v", pvc_release_state: "retiring", pvc_retire_effective_at: "2027-03-01T00:00:00Z" }, []);
++        try {
++            const voice: ModelEntity = await new FishAudioClient({ apiKey: "test" }).voices.get("v");
++            expect(voice.pvc_release_state === "retiring" ? voice.pvc_retire_effective_at : null).toBe("2027-03-01T00:00:00Z");
++        } finally { globalThis.fetch = old; }
++    });
++});
