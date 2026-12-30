@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safe retries for the itellicoAI SDK, 8 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Ask for one agent. Get three. The fix, and a working demo for the Full-Stack Engineer (Next.js) role at itellicoAI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf9f6">
+<meta property="og:title" content="Ask for one agent. Get three.">
+<meta property="og:description" content="Ask for one agent. Get three. The fix, and a working demo for the Full-Stack Engineer (Next.js) role at itellicoAI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#faf9f6;--surface:#f0ede5;--text:#292524;--muted:#57534e;--line:#ddd8cc;--primary:#b8036e;--onPrimary:#ffffff;--accent:#b8036e;--radius:12px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/itellico/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/itellico/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Safe retries for the itellicoAI SDK, 8 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Ask for one agent. Get three. The fix, and a working demo for the Full-Stack Engineer (Next.js) role at itellicoAI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with itellicoAI. <a href="https://itellico.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → itellicoAI</span><span>Full-Stack Engineer (Next.js) · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Build the platform our customers use to configure, monitor, and improve their AI Agents.”<cite>— <a href="https://itellico.ai/careers" rel="noopener nofollow" target="_blank">From the Full-Stack Engineer role, read 30 Dec 2026</a></cite></blockquote>
+<h1>Ask for one agent. Get three.</h1>
+<p class="lede">When a reply gets lost, the TypeScript SDK sends the create request again with nothing to mark it as a repeat. The server may then create a second agent, or a third. This is a tested one-line change, made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Lose a reply</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · SDK 1.1.0, src/client.ts</div><div>Lost connections, timeouts, 409, 429 and 5xx replies are retried twice by default. The code for an idempotency key is there, but idempotencyHeader is never given a name, so no key is sent.</div><a href="https://github.com/itellicoAI/server-sdk-typescript/blob/main/src/client.ts" rel="noopener nofollow" target="_blank">https://github.com/itellicoAI/server-sdk-typescript/blob/main/src/client.ts</a></li><li><div class="meta">30 Dec 2026 · SDK README</div><div>Documents the two automatic retries, and maxRetries to turn them off. It doesn&#x27;t mention creates.</div><a href="https://github.com/itellicoAI/server-sdk-typescript#retries" rel="noopener nofollow" target="_blank">https://github.com/itellicoAI/server-sdk-typescript#retries</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The work was done. Only the answer got lost</h2><p>The published package was run against a small stand-in for the API that creates the agent and then drops the reply. One dropped reply left two agents. Two left three. A 502 after the work was done had the same effect.</p><p>Subaccounts are created the same way. Phone numbers and SIP trunks may be protected by their own rules.</p><p>I can&#x27;t see the real server. It may already catch repeats in another way.</p><div class="tablewrap"><table><thead><tr><th scope="col">Lost replies</th><th scope="col">SDK 1.1.0</th><th scope="col">With a key the server remembers</th></tr></thead><tbody><tr><td>None</td><td>1 agent</td><td>1 agent</td></tr><tr><td>One</td><td>2 agents</td><td>1 agent</td></tr><tr><td>Two</td><td>3 agents</td><td>1 agent</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">One line in the SDK, one lookup on the server</h2><p>With the header named, the SDK sends the same key on every retry of a request, and a new key for each new request. Reads carry none. The server part matters just as much: without it, the key does nothing.</p><p>I haven&#x27;t opened an issue or a pull request. The change is yours to use.</p>
+<pre><code>// src/client.ts, SDK 1.1.0: the retry code already supports a key, but the header name is never set
+protected idempotencyHeader = &#x27;Idempotency-Key&#x27;;
+
+// server: remember the key for a day, and answer a repeat with the first result
+const seen = await store.get(accountId, key);
+if (seen) return reply(seen);
+
+// until both are live, for anyone using the SDK today
+await client.agents.create(accountId, params, { maxRetries: 0 });</code></pre><p class="kicker">Tests</p><pre><code class="pass">8 passing against itellicoai 1.1.0 from npm, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test one-agent.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">What happens when the answer doesn&#x27;t arrive</h2><p>Choose how many replies get lost, then switch versions. This page imitates the exchange; the tests ran the real SDK. Nothing is saved or sent.</p><div class="demo"><div><label style="display:block;margin-bottom:12px">Replies lost on the way back<br><select id="itL" style="width:100%;padding:10px"><option value="0">None</option><option value="1" selected>One</option><option value="2">Two</option></select></label>
+<div id="itV" role="group" aria-label="SDK version" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button type="button">SDK 1.1.0</button><button type="button">With a key</button></div>
+<ol id="itO" aria-live="polite" style="padding-left:1.2rem;margin:0 0 12px"></ol><p id="itS" style="font-weight:700"></p></div>
+<script>
+(function(){
+const g=i=>document.getElementById(i),B=[...g('itV').children];let key=false;
+const show=()=>{const lose=+g('itL').value,out=[];let agents=0;for(let t=0;t<=lose;t++){const made=!key||t===0;if(made)agents++;out.push('POST /agents'+(key?', key 7f3a':', no key')+'. '+(made?'Agent '+agents+' created. ':'Same key: agent 1 returned again. ')+(t<lose?'<strong>Reply lost.</strong> The SDK tries again.':'Reply received.'));}
+g('itO').innerHTML=out.map(x=>'<li style="margin-bottom:8px">'+x+'</li>').join('');g('itS').textContent='You asked for 1 agent. The account now has '+agents+'.';B.forEach((b,i)=>{const on=(i===1)===key;b.setAttribute('aria-pressed',on);b.style.opacity=on?1:.7;});};
+B[0].onclick=()=>{key=false;show();};B[1].onclick=()=>{key=true;show();};g('itL').onchange=show;show();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Full-Stack Engineer (Next.js) · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Next.js in client work</h3><p>At Taiuo Tech I built skin-analysis workflows with Next.js, FastAPI and Expo/React Native, with local vision models and validated responses.</p></div><div class="card"><h3>Voice, close up</h3><p>My voice prototypes for Soul Yatri handle streaming speech recognition, turn detection, interruptions and memory. They&#x27;re prototypes, not live phone agents.</p></div><div class="card"><h3>Speech models</h3><p>I ran three LoRA experiments on a Hindi speech model and chose the adapter by its loss on held-out development data.</p></div><div class="card"><h3>Remote from India</h3><p>I would work as a contractor from Mumbai and can start immediately. My languages are English, Hindi and Gujarati.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which create should be protected first?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Full-Stack Engineer (Next.js)%20at%20itellicoAI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_itellicoAI_Full_Stack_Engineer_Next_js.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with itellicoAI. Colours and type follow <a href="https://itellico.ai/" rel="noopener nofollow">itellicoAI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
