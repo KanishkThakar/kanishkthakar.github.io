@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview before install · Motion concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:#f8fafc;color:#0f1729}main{max-width:790px;margin:auto;padding:20px}
+p{margin:0 0 14px}small{display:block;font-size:13px;color:#465976;margin-bottom:16px}a{color:#0a4880}button,.watch{display:inline-block;font:650 15px/1.3 system-ui;padding:12px 20px;min-height:46px;border-radius:12px;text-decoration:none;border:1px solid #8a98af;color:#091f53;background:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#091f53;color:white}button:focus-visible,a:focus-visible{outline:3px solid #dc721d;outline-offset:4px}
+nav{display:flex;flex-wrap:wrap;gap:10px}article{border-radius:20px;background:linear-gradient(135deg,#071531,#134779);color:white;padding:clamp(19px,4vw,35px);margin:18px 0}
+article p{color:#e3edff}.eyebrow{letter-spacing:.14em;color:#61dfff;font-size:12px;font-weight:700}h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.025em;margin:8px 0 14px}
+code{font:600 15px/1.5 monospace;color:#92eaff}.watch{background:#f8fafc;font-weight:700}footer{color:#415673;font-size:14px}
+</style></head>
+<body><main>
+<small>Unofficial concept by Kanishk Thakar, not affiliated with Talksie Solutions</small>
+<nav aria-label="Compare the two states"><button id="prior" aria-pressed="false">Observed</button><button id="after" aria-pressed="true">Proposed</button></nav>
+<article id="current" hidden><div class="eyebrow">OBSERVED · 30 DEC 2026</div>
+<h1>Two download choices</h1><p>Google Play  ·  <code>href="#"</code><br>App Store  ·  <code>href="#"</code></p>
+<p>Both links point back to the same page. This is a record of the destinations, without active store buttons.</p></article>
+<article id="idea"><div class="eyebrow">INDEPENDENT PREVIEW · 12 SECONDS</div>
+<h1>Explore a Mumbai morning.</h1><p>Follow three fictional creators from the seafront to breakfast and back out on two wheels.</p>
+<a class="watch" href="../#demo" target="_top">Watch the concept →</a></article>
+<footer>Only offer installation when the store URLs are available. <a href="https://talksieapp.in/app" target="_blank" rel="noopener noreferrer">See the original app page</a></footer>
+</main>
+<script>
+const before=document.querySelector('#prior'),after=document.querySelector('#after');
+function switchTo(proposed){
+ document.querySelector('#current').hidden=proposed;
+ document.querySelector('#idea').hidden=!proposed;
+ before.setAttribute('aria-pressed',!proposed);after.setAttribute('aria-pressed',proposed)
+}
+before.onclick=()=>switchTo(false);after.onclick=()=>switchTo(true)
+</script></body></html>
