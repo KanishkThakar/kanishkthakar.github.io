@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six roles, six labels · Orbit Core study</title>
+<style>
+*{box-sizing:border-box}body{background:#0f1110;color:#f2ede2;font:16px/1.5 "Plus Jakarta Sans",Arial,sans-serif;margin:0;padding:18px}
+main{max-width:720px;margin:auto}h1{font-size:clamp(22px,5vw,32px);line-height:1.07;letter-spacing:-.035em;margin:18px 0}
+small{font-size:13px;color:#d9d3c5}button{background:#242724;border:1px solid #625e56;color:white;border-radius:99px;font-size:14px;font-weight:700;line-height:1.5;font-family:inherit;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#c94f16;border-color:#c94f16}button:focus-visible,a:focus-visible{outline:3px solid #ffb48a;outline-offset:3px}
+output{display:block;font-weight:700;margin-top:17px;color:#ffb48a}ol{padding-left:26px;margin:9px 0 14px}li{padding:4px}li::marker{color:#a39d92}a{color:#ffb48a}
+</style>
+<main>
+<small>Unofficial concept by Kanishk Thakar, not affiliated with Orbit Core</small>
+<h1>Which link leads to video editing?</h1>
+<button id="before" aria-pressed="true">Original</button> <button id="after" aria-pressed="false">With roles</button>
+<div aria-live="polite"><output id="score"></output><ol id="names"></ol></div>
+<small>These are text samples from six cards, with no application controls. The seventh card for other roles already has a separate label. Checked 30 December 2026 on the <a href="https://www.orbitcore.in/careers" target="_blank" rel="noopener">careers page</a>.</small>
+</main>
+<script>
+const roles=['Video Editor','Videographer','Social Media Manager','Content Writer','Camera & Lighting Expert','Internship (fresher)'];
+const buttons=document.querySelectorAll('button');
+function compare(proposed){
+ const values=roles.map(x=>proposed?'Apply for '+x+' →':'Apply for this role →');
+ document.querySelector('#names').replaceChildren(...values.map(label=>Object.assign(document.createElement('li'),{textContent:label})));
+ document.querySelector('#score').textContent=new Set(values).size+' distinct '+(proposed?'labels':'label')+' across six roles';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===proposed)))
+}
+buttons.forEach((b,i)=>b.onclick=()=>compare(!!i));compare(false)
+</script></html>
