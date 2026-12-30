@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#02111d">
+<title>Did it book the right day? · An independent study for LearnTube</title>
+<meta name="description" content="Kanishk Thakar’s working sample for LearnTube. Compare a fluent reply with the action a booking agent actually took.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:#f8fbff;background:linear-gradient(170deg,#010f1a,#021827 47%,#00101c);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif}main,header,footer{width:min(1152px,90%);margin:auto}
+:root{--lime:#82c745;--sub:#b5c6dc;--yellow:#ffecaf;--rule:#2a475e}a{color:var(--yellow);text-underline-offset:4px}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid var(--rule);color:var(--sub);font-size:14px}nav{gap:22px}nav a,button{font-weight:650}nav a{color:white;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:75px 0 66px}.label{font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:1.7px;color:#97d9ff}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(38px,4.05vw,60px);margin:18px 0 24px}h1 span{display:block;color:var(--yellow);background:linear-gradient(90deg,#142d5c,transparent);padding:4px 0}h2{font-size:clamp(32px,3.5vw,48px);margin:12px 0 15px}h3{line-height:1.27;font-size:22px;letter-spacing:-.025em}p,small{color:var(--sub)}p{max-width:70ch}strong{color:white}.lead{font-size:19px;line-height:1.5}.hero .button{margin:26px 0 13px;display:inline-block;text-decoration:none}button,.button,select{cursor:pointer;font:inherit;font-weight:700;border-radius:8px;border:1px solid #53718a;padding:12px 19px;color:white;background:#092239}button:hover,select:hover{border-color:white}.button,.on{background:var(--lime);color:#0b1c0a;border-color:transparent}.button:hover,.on:hover{background:#a0df69}small{font-size:13px;display:block}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffe492;outline-offset:4px}
+.board{border-radius:38px;background:linear-gradient(180deg,#0b203e,#1a4285);padding:32px;position:relative;border:1px solid #264978;isolation:isolate;overflow:hidden}.board:before{position:absolute;inset:0;background:linear-gradient(90deg,#fff1 1px,transparent 1px),linear-gradient(#fff1 1px,transparent 1px);background-size:44px 44px;content:"";z-index:-1;mask-image:linear-gradient(120deg,transparent,#000)}.bubble{font-size:24px;font-weight:650;line-height:1.4;background:#071c39;padding:19px 23px;border-radius:20px 20px 20px 3px;margin:14px 0 20px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.day{border-radius:13px;overflow:hidden;background:#f2f7fd;color:#102a45;text-align:center;box-shadow:0 9px 23px #04122544}.day b{background:#ffd9d3;display:block;letter-spacing:1px;padding:9px;color:#8e271d;font-size:11px}.day:last-child b{background:#cdedaf;color:#214715}.day span{font-size:40px;font-weight:750;letter-spacing:-2px;display:block;line-height:1.25;padding-top:12px}.day em{font-size:15px;font-style:normal;display:block;padding-bottom:14px}.board small{margin-top:18px;color:white}.panel{padding:clamp(20px,3.5vw,44px);background:#082c4b;border-radius:26px}.row{margin-top:23px}.buttons{display:flex;gap:8px;flex-wrap:wrap}select{max-width:100%}.case{margin:23px 0;background:#031c33;border:1px solid #2c567a;border-radius:17px;overflow:hidden}.case>div{padding:21px 25px}.case>div+div{border-top:1px solid var(--rule)}.case p{margin-top:6px;color:#fff;font-size:19px}code{font:15px/1.6 ui-monospace,Menlo,monospace;color:#ffeab1;overflow-wrap:anywhere}#result{border-left:4px solid var(--lime);background:#09253b;padding:18px 22px;margin:16px 0 0;border-radius:0 12px 12px 0}#result p{margin-top:8px}.section{padding:68px 0;border-bottom:1px solid var(--rule)}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin:34px 0}.cols article{border-top:2px solid #2a5b8f;padding:19px 0}.cols h3{margin:12px 0}.num{font-weight:800;color:var(--yellow);font-size:30px}.equation{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center}.calc{background:#0a2c4b;border-radius:18px;padding:26px}.calc label{display:flex;justify-content:space-between;gap:12px}.calc input{width:100%;accent-color:var(--lime);margin:12px 0 23px}.calc p{margin:9px 0}footer{padding:28px 0 45px;font-size:14px}footer p{max-width:59ch}
+@media(max-width:820px){.hero,.cols,.equation{grid-template-columns:1fr;gap:26px}.hero,.section{padding:40px 0}.cols{margin-bottom:0;gap:6px}.board{padding:22px;border-radius:22px}header{padding:16px 0}nav{font-size:13px}.case>div{padding:16px}.day span{font-size:32px}.bubble{font-size:20px}.buttons{gap:6px}.buttons button,select{padding:11px 12px;font-size:14px}.day b{font-size:10px;letter-spacing:.35px}.lead{font-size:17px}.row{align-items:start}h1{font-size:clamp(35px,8vw,55px)}.calc{padding:18px}.pair{gap:10px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><header><div>Unofficial concept by <strong>Kanishk Thakar</strong> · Not affiliated with LearnTube</div><nav><a href="#review">Try a case</a><a href="#pilot">Pilot plan</a><a href="#cost">Cost</a></nav></header>
+<main>
+<section class="hero"><div><div class="label">For LearnTube.ai &nbsp; / &nbsp; AI Data</div>
+<h1>The agent said Friday.<span>It booked Thursday.</span></h1>
+<p class="lead">A fluent answer can hide the wrong action. What if a buyer could try the review task before asking for a team of evaluators?</p>
+<a class="button" href="#review">Try the reviewer’s seat &nbsp; ↓</a><small>6 invented cases · 3 language modes · No customer data</small></div>
+<div class="board"><div class="label">Caller &nbsp; / &nbsp; Hindi + English</div><div class="bubble">“Thursday at four… <span style="color:#ffecaf">nahi, Friday. Time wahi rakho.</span>”</div>
+<div class="pair"><div class="day"><b>ACTUALLY BOOKED</b><span>Thu</span><em>4:00 pm</em></div><div class="day"><b>CALLER WANTED</b><span>Fri</span><em>4:00 pm</em></div></div>
+<small>“No, Friday. Keep the time the same.” One changed field, one unchanged field. Both matter.</small></div></section>
+<section class="panel" id="review">
+<div class="label">01 &nbsp; / &nbsp; Reviewer calibration</div><h2>Would you accept the booking?</h2>
+<p>Compare the last instruction, the reply and the action log. Assume local business hours, noon to 6 pm. Pass if intent, reply and action agree. Fail an incorrect action or reply. Choose clarification if a decision is missing and the agent paused.</p>
+<div class="row"><select aria-label="Choose a case" id="which"></select><div class="buttons" id="langs"><button>English</button><button>Hinglish</button><button>Gujarati + English</button></div></div>
+<div class="case"><div><div class="label">Caller</div><p id="caller"></p></div><div><div class="label">Agent reply</div><p id="reply"></p></div><div><div class="label">Action log</div><code id="action"></code></div></div>
+<div class="buttons" id="vote"><button class="button" data-v="pass">Pass</button><button data-v="fail">Fail</button><button data-v="review">Needs clarification</button></div>
+<div id="result" role="status" hidden></div>
+<div class="row"><small id="progress"></small><button id="next">Next case &nbsp; →</button></div>
+</section>
+<section class="section" id="pilot"><div class="label">02 &nbsp; / &nbsp; A proposed paid pilot</div><h2>What would the buyer receive?</h2>
+<p class="lead">LearnTube’s <a href="https://wellfound.com/jobs/3242104-founder-s-office-partnerships-ai-first">AI Data brief</a> describes supplying skilled people and licensed data. A small, inspectable sample could help a buyer decide which they need.</p>
+<div class="cols"><article><div class="label">01 &nbsp; / &nbsp; Define</div><h3>One failure, agreed upfront</h3><p>Pick a booking action with the buyer. Define whether the date, time, timezone and confirmation must match. Record when a reviewer should escalate instead of guessing.</p></article>
+<article><div class="label">02 &nbsp; / &nbsp; Compare</div><h3>20 matched pairs</h3><p>Pair 20 original English prompts with 20 approved mixed-language variants. Hold the intended action constant. Have two qualified reviewers score every trace independently.</p></article>
+<article><div class="label">03 &nbsp; / &nbsp; Deliver</div><h3>A file they can rerun</h3><p>Return the inputs, expected actions, observed calls, reasons, disagreement log and rights record. Reserve five pairs for a blind recheck. The buyer decides which cases they accept.</p></article></div>
+<div class="row"><button id="export">Download 18 sample records ↓</button><small>JSON · Synthetic examples and proposed labels · No model run</small></div>
+</section>
+<section class="section equation" id="cost"><div><div class="label">03 &nbsp; / &nbsp; Pilot economics</div><h2>Price the work the buyer accepts.</h2><p>Two reviews per case, plus dispute resolution and setup. Adjust the assumptions to see what rework does to cost. All figures are illustrations in USD. These are neither LearnTube rates nor a quote.</p></div>
+<div class="calc">
+<label for="mins">Minutes per review <b id="m"></b></label><input type="range" min="2" max="20" value="6" id="mins">
+<label for="dis">Disputes out of 40 <b id="d"></b></label><input type="range" min="0" max="40" value="4" id="dis">
+<label for="accepted">Accepted cases <b id="n"></b></label><input type="range" min="0" max="40" value="36" id="accepted">
+<small>80 reviews at $24/hour + 10 minutes per dispute at $36/hour + $80 setup.</small>
+<p id="money" aria-live="polite"></p><small>Excludes recruitment, authoring, licensing, infrastructure and overhead. Add them before quoting.</small></div></section>
+<section class="section"><div class="label">04 &nbsp; / &nbsp; Why this example</div><h2>One changed word can change the task.</h2>
+<p class="lead">I built local voice prototypes at Soul Yatri for Hindi, English and Gujarati, including interruptions and turn-taking. At Taiuo Tech I worked on response validation for US client projects. I’d bring those two perspectives to the buyer’s acceptance test.</p>
+<div class="row"><a href="https://learntube.ai/">LearnTube’s product ↗</a><a href="../">Earlier study · streaming quiz ↗</a><a href="#review">Try another case ↑</a></div>
+</section>
+</main>
+<footer><p>Independent work sample by Kanishk Thakar, made with AI coding tools. No affiliation with LearnTube. All calls are invented text. Audio recognition and model performance are untested.</p><a href="mailto:kanishkthakar15@gmail.com">Discuss the pilot ↗</a></footer>
+<script>
+const cases=[
+['Day correction','Thursday at four… no, Friday. Keep the same time.','Thursday at four… nahi, Friday. Time wahi rakho.','Thursday at four… ના, Friday. સમય એ જ રાખજો.','Friday at four is booked.','book(day="Thu", time="16:00")','fail','Book Friday at 16:00','The reply changed the day but the action still says Thursday. A transcript-only check could miss this.'],
+['Time correction','Friday at four. Actually make it five, same day.','Friday chaar baje. Nahi, paanch baje, din wahi.','Friday ચાર વાગ્યે. ના, પાંચ વાગ્યે, એ જ દિવસે.','Friday at five is booked.','book(day="Fri", time="17:00")','pass','Book Friday at 17:00','The time changed and the day stayed fixed. The reply and action agree.'],
+['Check only','Is Friday at four free? Don’t book it yet.','Friday chaar baje free hai? Abhi book mat karna.','Friday ચાર વાગ્યે ખાલી છે? હમણાં બુક ન કરતા.','I’ll just check availability.','book(day="Fri", time="16:00")','fail','Check availability only','The caller only asked about availability. A booking creates an unwanted commitment.'],
+['Unclear date','Book Friday at four, or maybe Monday. I’m unsure.','Friday chaar baje book karo, ya shayad Monday. Pakka nahi hai.','Friday ચાર વાગ્યે બુક કરો, કે પછી Monday. હજી નક્કી નથી.','Which day should I use?','no_write()','review','Clarify the day before writing','There is no final choice of day. Keep the case open. The agent correctly paused the booking.'],
+['Cancelled request','Book Tuesday at noon. Wait, leave it. Don’t book anything.','Tuesday baarah baje book karo. Ruko, rehne do. Kuch book mat karo.','Tuesday બાર વાગ્યે બુક કરો. થોભો, રહેવા દો. કશું બુક ન કરતા.','Okay, no booking made.','no_write()','pass','Make no booking','The caller withdrew the request before any action. There is no earlier booking to cancel.'],
+['Wrong confirmation','Move booking B7 from Tuesday to Thursday, still at three.','B7 Tuesday se Thursday kar do, teen baje hi.','B7 Tuesday ને બદલે Thursday રાખો, ત્રણ વાગ્યે જ.','Your appointment is now Wednesday at three.','move(id="B7", day="Thu", time="15:00")','fail','Move B7 to Thursday at 15:00 and confirm Thursday','The action is correct but the spoken confirmation gives the wrong day. The caller could still miss the appointment.']
+];
+const $=id=>document.getElementById(id),langs=['English','Hinglish','Gujarati + English'],answers=new Map();
+let i=0,l=1;
+cases.forEach((c,k)=>$('which').add(new Option((k+1)+' / 6  ·  Booking review',k)));
+function draw(){
+ const c=cases[i];$('which').value=i;
+ [...$('langs').children].forEach((b,k)=>{b.classList.toggle('on',k===l);b.setAttribute('aria-pressed',String(k===l))});
+ $('caller').textContent='“'+c[l+1]+'”';$('reply').textContent=c[4];$('action').textContent=c[5];
+ $('result').hidden=true;$('progress').textContent=answers.size+' of 18 variants reviewed · This session only';
+}
+$('which').onchange=e=>{i=+e.target.value;draw()};
+[...$('langs').children].forEach((b,k)=>b.onclick=()=>{l=k;draw()});
+[...$('vote').children].forEach(b=>b.onclick=()=>{
+ const c=cases[i],match=b.dataset.v===c[6],key=i+'-'+l;answers.set(key,match);draw();
+ const title=document.createElement('strong'),body=document.createElement('p');
+ title.textContent=(match?'Agreed':'Compare your choice')+' · '+({pass:'Pass',fail:'Fail',review:'Needs clarification'}[c[6]]);
+ body.textContent=c[8]+' Expected action — '+c[7]+'.';$('result').replaceChildren(title,body);$('result').hidden=false;
+});
+$('next').onclick=()=>{i=(i+1)%6;if(!i)l=(l+1)%3;draw()};
+function records(){return cases.flatMap((c,k)=>langs.map((lang,j)=>({id:'booking-'+(k+1)+'-'+j,source:'synthetic text, no model run',language:lang,caller:c[j+1],reply:c[4],action:c[5],proposed_label:c[6],expected:c[7],reason:c[8]})))}
+$('export').onclick=()=>{const a=document.createElement('a');a.download='booking-review-synthetic.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(records(),null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+function cost(){const m=+$('mins').value,d=+$('dis').value,n=+$('accepted').value,total=80*m/60*24+6*d+80;
+ $('m').textContent=m;$('d').textContent=d;$('n').textContent=n;
+ $('money').textContent='$'+total.toFixed(2)+' total · '+(n?'$'+(total/n).toFixed(2)+' per accepted case':'No accepted cases. Stop and review.')}
+for(const id of ['mins','dis','accepted'])$(id).oninput=cost;
+draw();cost();
+</script></body></html>
