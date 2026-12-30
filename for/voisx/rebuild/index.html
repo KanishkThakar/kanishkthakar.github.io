@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When does a pause end a turn? · VoisX call settings concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Geist,system-ui,sans-serif;color:#0a0a0f;background:white}
+main{max-width:960px;margin:auto;padding:clamp(14px,4vw,36px);background:radial-gradient(ellipse at 89% 5%,#d8f9f8,transparent 34%),radial-gradient(ellipse at 62% 1%,#eae7ff,transparent 41%)}
+aside,footer{font-size:13px;color:#47495c}a{color:#4133b4;text-underline-offset:3px}header{margin:24px 0 20px}
+h1{font-size:clamp(26px,4.6vw,44px);margin:5px 0;letter-spacing:-.038em;line-height:1.09}p{margin:6px 0;color:#494b60}
+.tag{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:#493dba;text-transform:uppercase}
+.controls,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button{border:1px solid #d3d3e3;border-radius:32px;min-height:42px;padding:8px 15px;color:#242538;font:600 14px/1.35 Geist,system-ui,sans-serif;background:#fff;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#5042ce;border-color:#5042ce}
+:focus-visible{outline:3px solid #007871;outline-offset:3px}button:hover{box-shadow:0 0 0 2px #b9b5ee}
+section{background:#fff;border:1px solid #dedee8;border-radius:20px;box-shadow:0 8px 28px #20165909;margin:16px 0;overflow:hidden}
+.in{padding:clamp(13px,3vw,24px)}blockquote{margin:5px 0 0;font-size:clamp(20px,3vw,26px);font-weight:650;line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere}
+#pause{display:inline-block;vertical-align:middle;color:#5445be;background:#f0eeff;border-radius:8px;font:600 13px/1.55 ui-monospace,monospace;padding:2px 6px}
+.trace{margin:14px 0 4px;background:linear-gradient(90deg,#f4f2ff 1px,transparent 1px) 0 0/10% 100%,#fbfbfe;border-radius:12px;position:relative}
+svg{display:block;width:100%;height:102px}.legend{font-size:13px;font-weight:600;justify-content:space-between;color:#47495c}.legend b{color:#4234b2}.legend strong{color:#006d66}
+label{font-weight:620;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-top:20px}output{font:700 18px/1.5 ui-monospace,monospace;color:#4433b5}
+input{margin:3px 0;display:block;width:100%;height:34px;accent-color:#5548d5;cursor:pointer}
+.result{background:#f5f5fa;padding:15px clamp(13px,3vw,24px);border-top:1px solid #dedee8}
+#verdict{font-size:18px;letter-spacing:-.02em;display:block}.result p{font-size:14px;margin:4px 0 0}
+footer{display:grid;gap:7px}.bar{height:4px;background:linear-gradient(90deg,#6256f5,#17c8bf)}.small{font-size:13px}
+</style>
+</head><body><main>
+<aside>Unofficial concept by Kanishk Thakar, not affiliated with VoisX.</aside>
+<header><div class="tag">Call behavior / Silence timeout</div><h1>Wait for the last word.</h1>
+<p>Someone pauses halfway through a request. Does the timer expire before they finish?</p></header>
+<div class="controls" role="group" aria-label="Synthetic caller example">
+<button data-case="0" aria-pressed="true">English</button><button data-case="1" aria-pressed="false">हिन्दी</button><button data-case="2" aria-pressed="false">ગુજરાતી</button></div>
+<section><div class="bar"></div><div class="in">
+<div class="tag">Synthetic caller · no audio collected</div>
+<blockquote id="phrase"><span id="first"></span> <span id="pause"></span> <span id="last"></span></blockquote>
+<p id="translation" class="small"></p>
+<div class="trace"><svg viewBox="0 0 800 102" preserveAspectRatio="none" role="img" aria-label="Speech before and after a pause with a vertical timeout marker">
+<path d="M0 51H800" stroke="#b2b2cc"/><rect id="gap" x="165" y="9" height="84" fill="#e8e5ff" rx="6"/>
+<g id="wave" stroke="#007f79" stroke-width="4" stroke-linecap="round"></g>
+<path id="marker" stroke="#503cd6" stroke-width="4" d="M0 5V97"/>
+</svg></div>
+<div class="legend"><b id="timerMark"></b><strong id="returnMark"></strong></div>
+<label for="delay">Silence timeout <output id="value" for="delay"></output></label>
+<input type="range" id="delay" min="100" max="1000" step="20" value="300" aria-describedby="rule">
+<div class="controls"><button data-ms="300">Try 300 ms</button><button data-ms="640">Try 640 ms</button></div>
+</div><div class="result" role="status"><strong id="verdict"></strong><p id="explain"></p></div></section>
+<footer><div id="rule">The timer starts after the first phrase. In this simplified model, a tie ends the turn. A real voice detector also has to handle noise and overlapping speech.</div>
+<div>Durations are invented for illustration. They say nothing about how any language is spoken. The bars are schematic.</div>
+<div><a href="https://docs.voisx.ai/agents/call-settings/#call-behavior" target="_blank" rel="noopener noreferrer">VoisX call settings ↗</a> · Checked 30 December 2026 · Made with AI coding tools.</div></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const cases=[
+ ['en','Move my appointment to','Thursday afternoon.',510,''],
+ ['hi','कल की जगह','शुक्रवार कर दीजिए।',620,'Please move it to Friday instead of tomorrow.'],
+ ['gu','મને સવારે','દસ વાગ્યે ફોન કરજો.',360,'Please call me at ten in the morning.']
+];
+let current=0;
+function draw(){
+ const [lang,start,finish,pause,gloss]=cases[current],timeout=Number(byId('delay').value);
+ for(const [id,txt] of Object.entries({first:start,last:finish,pause:pause+' ms',translation:gloss,timerMark:'Timer · '+timeout+' ms',returnMark:'Speech resumes · '+pause+' ms',value:timeout+' ms'}))byId(id).textContent=txt;
+ for(const id of ['first','last'])byId(id).lang=lang;
+ byId('delay').setAttribute('aria-valuetext',timeout+' milliseconds');
+ byId('gap').setAttribute('width',pause*.55);
+ byId('marker').setAttribute('transform','translate('+(165+timeout*.55)+' 0)');
+ const wave=byId('wave');wave.replaceChildren();
+ for(let x=6;x<800;x+=8){
+  if(x>=165&&x<165+.55*pause)continue;
+  const h=Math.round(3+31*Math.abs(Math.sin(x*.104)*Math.cos(x*.039)));
+  const l=document.createElementNS('http://www.w3.org/2000/svg','path');
+  l.setAttribute('d','M'+x+' '+(51-h)+'v'+(2*h));wave.append(l);
+ }
+ byId('verdict').textContent=pause===timeout?'Tie. The timer wins.':pause>timeout?'Turn ends '+(pause-timeout)+' ms too soon.':'Caller keeps the turn with '+(timeout-pause)+' ms to spare.';
+ byId('explain').textContent=pause>=timeout?'The first phrase would be processed without the rest of the request.':'Both phrases stay together. The same timer adds '+timeout+' ms of silence at the actual end.';
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.case)===current));
+}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{current=Number(b.dataset.case);draw()});
+document.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{byId('delay').value=b.dataset.ms;draw()});
+byId('delay').oninput=draw;draw();
+if(window.frameElement&&window.frameElement.closest('.rebuild')){
+ const fit=()=>{window.frameElement.style.height=Math.ceil(document.body.getBoundingClientRect().height+6)+'px'};
+ new ResizeObserver(fit).observe(document.body);
+ window.addEventListener('load',()=>requestAnimationFrame(fit));
+}
+</script></body></html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the caller finish or just pause? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Did the caller finish or just pause? The fix, and a working demo for the Speech AI / Voice Engineer role at VoisX. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Did the caller finish or just pause?">
+<meta property="og:description" content="Did the caller finish or just pause? The fix, and a working demo for the Speech AI / Voice Engineer role at VoisX. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f6f6fa;--text:#0a0a0f;--muted:#4b4c62;--line:#dedee8;--primary:#5041c5;--onPrimary:#ffffff;--accent:#096964;--radius:16px;--display:'Geist';--body:'Geist';--mono:'Geist Mono';--dw:700;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/voisx/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/voisx/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Did the caller finish or just pause? · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Did the caller finish or just pause? The fix, and a working demo for the Speech AI / Voice Engineer role at VoisX. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with VoisX. <a href="https://docs.voisx.ai/agents/call-settings/#call-behavior" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → VoisX</span><span>Speech AI / Voice Engineer · independent study</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Lower replies faster but can cut off slow speakers.”<cite>— <a href="https://docs.voisx.ai/agents/call-settings/#call-behavior" rel="noopener nofollow" target="_blank">VoisX · Call settings</a></cite></blockquote>
+<h1>Did the caller finish or just pause?</h1>
+<p class="lede">A caller says “Move my appointment to” and goes quiet for half a second. Answer now and you miss the date. Wait longer and every complete answer feels slower. Try both choices on 12 synthetic turns.</p>
+<div class="btns"><a class="btn" href="#demo">Compare 12 turns</a><a class="btn alt" href="#found">See the trade-off</a><a class="btn alt" href="#rebuild">See your site rebuilt</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Call behavior</div><div>For OpenAI Realtime, the silence timeout decides when a pause ends the caller’s turn. The guide treats interruptions separately.</div><a href="https://docs.voisx.ai/agents/call-settings/#call-behavior" rel="noopener nofollow" target="_blank">https://docs.voisx.ai/agents/call-settings/#call-behavior</a></li><li><div class="meta">30 Dec 2026 · Playground</div><div>VoisX explains that Playground tests use credits. A timing sketch can help narrow the settings worth testing there.</div><a href="https://docs.voisx.ai/playground/overview/" rel="noopener nofollow" target="_blank">https://docs.voisx.ai/playground/overview/</a></li><li><div class="meta">30 Dec 2026 · Cloud Platform</div><div>The clinic front desk example pairs a realtime model with appointment changes. That gives the caller a reason to pause before saying a date.</div><a href="https://voisx.ai/products/cloud-platform" rel="noopener nofollow" target="_blank">https://voisx.ai/products/cloud-platform</a></li><li><div class="meta">30 Dec 2026 · Speech engineering</div><div>The team wants natural turn-taking and low latency in multilingual calls. A shorter timer helps one goal and can hurt the other.</div><a href="https://voisx.ai/careers/speech-ai-voice-engineer" rel="noopener nofollow" target="_blank">https://voisx.ai/careers/speech-ai-voice-engineer</a></li></ul></section>
+<section id="rebuild" class="rebuild" aria-labelledby="rb-h"><p class="kicker">One part of your site, rebuilt</p><h2 id="rb-h">Try a pause beside the setting.</h2><p>The public call behavior table explains the timer in words. This independent example adds a caller, a gap and a deadline. Choose a sentence, then switch between the two timers. No microphone, account or credits are needed.</p><div class="tablewrap"><table><thead><tr><th scope="col">Public guide</th><th scope="col">Call behavior table</th><th scope="col">Concept</th></tr></thead><tbody><tr><td>Worked pause examples</td><td>0</td><td>3</td></tr><tr><td>Adjustable silence timers</td><td>0</td><td>1</td></tr></tbody></table></div><iframe src="rebuild/" loading="lazy" title="Rebuilt section, unofficial concept" style="height:790px" onload="try{this.style.height=Math.min(1500,this.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}"></iframe><p style="margin-top:14px"><a href="rebuild/">Open the rebuilt part on its own</a> · <a href="https://docs.voisx.ai/agents/call-settings/#call-behavior" rel="noopener nofollow" target="_blank">See the real page</a></p></section>
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">A 510 ms pause changes the request.</h2><p>With a 300 ms timeout, this example closes the turn 210 ms before the caller gives the day. At 640 ms the caller resumes with 130 ms to spare.</p><p>The timings below are invented. The same rule runs on every row. These numbers describe a simulation and do not measure VoisX calls. The public guide already points to a live Playground for real tests.</p><div class="tablewrap"><table><thead><tr><th scope="col">Timer</th><th scope="col">Early endings</th><th scope="col">Added wait¹</th></tr></thead><tbody><tr><td>300 ms</td><td>7 of 12</td><td>0 ms</td></tr><tr><td>640 ms</td><td>1 of 12</td><td>+340 ms</td></tr><tr><td>800 ms</td><td>0 of 12</td><td>+500 ms</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Pick the shortest timer that meets a limit.</h2><p>¹ Added wait is the difference from 300 ms at the true end of a turn. This model assumes the timer fires first on a tie. The 300 ms reference is an example, not a provider default.</p><p>For each candidate, count how many mid-sentence pauses reach the deadline. Stop at the first timer that satisfies the chosen limit. The order matters because every extra millisecond also delays complete turns.</p>
+<pre><code>GAPS = [120, 180, 220, 230, 280, 320, 360, 400, 450, 510, 620, 780]
+TIMERS = range(100, 1001, 20)
+
+
+def early(gaps, timeout):
+    return sum(gap &gt;= timeout for gap in gaps)
+
+
+def choose(gaps, budget):
+    return next((t for t in TIMERS if early(gaps, t) &lt;= budget), None)</code></pre><p class="kicker">Tests</p><pre><code class="pass">12 synthetic gaps · 46 possible timers
+13 of 13 limits returned the shortest feasible timer.
+At 620 ms two turns split. At 640 ms one splits.
+Ties, repeated gaps and an impossible limit passed.</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>Run choose(GAPS, 1) → 640
+Run choose(GAPS, 0) → 800
+Try the same two limits below.</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">How long would you wait?</h2><p>Allow one early ending, then try keeping every request together. The shortest acceptable timer moves by 160 ms.</p><div class="demo"><style>
+.hero{position:relative;isolation:isolate;padding:60px 0 52px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 9%,#d7f8f6,transparent 32%),radial-gradient(ellipse at 45% 11%,#e5e2ff,transparent 42%),linear-gradient(90deg,#e9e9f340 1px,transparent 1px) 0 0/42px 42px,linear-gradient(#e9e9f340 1px,transparent 1px) 0 0/42px 42px;mask-image:radial-gradient(ellipse at 50% 25%,#000 24%,transparent 74%)}
+.hero h1{max-width:19ch;text-wrap:balance;letter-spacing:-.047em;line-height:1.04}.hero blockquote{background:#ffffffb8;max-width:63ch;border:1px solid #dedef1;border-left:4px solid #6357ef;border-radius:12px;padding:12px 20px;font-size:16px}
+.hero .lede{color:#414253;text-wrap:pretty}.btn,.btn.alt{border-radius:36px}.btn:not(.alt){background:linear-gradient(110deg,#5346cb,#156c82);border-color:transparent}
+.btn:hover{box-shadow:0 3px 16px #514bca32}.top .wrap{gap:10px;flex-wrap:wrap}
+a.btn[href="#main"]:focus{position:relative!important;left:0!important;margin:8px 16px;z-index:3}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0b7672;outline-offset:4px}
+.evidence{grid-template-columns:repeat(2,minmax(0,1fr))}.evidence a{font-size:14px}.evidence li{background:white;border-radius:17px}.evidence .meta{margin-bottom:7px;color:#5041c5}
+section h2{text-wrap:balance;letter-spacing:-.037em}#found,#demo,#rebuild{scroll-margin-top:20px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.tablewrap{border:1px solid #e5e5ed;border-radius:16px}table{table-layout:fixed;overflow-wrap:anywhere}th{background:#f5f5fa;font-family:Geist,system-ui,sans-serif;text-transform:none;font-size:15px;letter-spacing:0}
+td:first-child{font-weight:600}tr:last-child td{border-bottom:0}
+.demo{padding:0;background:white;overflow:visible}#vx{padding:clamp(15px,3.4vw,32px);border-radius:16px;background:linear-gradient(144deg,#f4f3ff,white 42%,#f2fcfb)}
+#vx .hint{font-size:14px;color:#4c4d63;line-height:1.5;margin:9px 0}
+#vx label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:17px}
+#vx output{white-space:nowrap;color:#4336b7;font-weight:700}#vx input{accent-color:#5346c9;display:block;margin:9px 0;padding:0;height:34px;cursor:pointer}
+#vx .metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0;gap:10px;border-block:1px solid #dddde7;margin-top:15px}
+#vx .metrics b{display:block;font-size:clamp(20px,3vw,32px);letter-spacing:-.045em;color:#322980}
+#vx .metrics span{font-size:14px;color:#43445a}#vx .metrics div{min-width:0}
+#vx .line{display:grid;grid-template-columns:60px 1fr 55px;gap:9px;align-items:center;font:500 13px/1.6 'Geist Mono',ui-monospace,monospace}
+#vx .track{height:10px;border-radius:20px;background:#efeff7;position:relative}
+#vx .fill{height:100%;border-radius:20px;background:#167d78}
+#vx .line[data-split="true"] .fill{background:repeating-linear-gradient(120deg,#654eca,#654eca 4px,#9183e6 4px,#9183e6 8px)}
+#vx .line[data-split="true"] span:last-child{color:#532db0}
+#vx .track:after{content:'';position:absolute;top:-4px;bottom:-4px;left:var(--end);width:2px;background:#1d1d30}
+#vx #chart{display:grid;gap:5px;margin:18px 0}
+#vx .actions{display:flex;flex-wrap:wrap;gap:10px}#vx button{font:600 14px/1.3 Geist,system-ui,sans-serif;padding:11px 15px;border-radius:26px;cursor:pointer;margin:0;min-height:44px}
+#vx .ghost{background:white;color:#4939b1;border:1px solid #c2bedc}
+#vx .result{margin:17px 0 6px;font-weight:550;line-height:1.45}
+@media(max-width:630px){.evidence{grid-template-columns:1fr}.hero{padding:32px 0}.hero h1{font-size:clamp(34px,9vw,48px)}.top .wrap{display:grid;gap:3px}.btns{gap:8px}.btn{padding:10px 16px;font-size:15px}section{padding:32px 0}td,th{padding:10px 7px;font-size:13px}#vx .line{grid-template-columns:55px 1fr 43px;gap:5px;font-size:12px}#vx .metrics{grid-template-columns:1fr}#vx .metrics div{display:flex;align-items:center;justify-content:space-between}#vx .metrics b{order:2}#vx .metrics span{font-size:14px}}
+</style>
+<div id="vx">
+<p class="kicker">12 synthetic pauses · 20 ms steps</p>
+<label for="budget">Maximum early endings <output id="maxCuts" for="budget"></output></label>
+<input id="budget" type="range" value="1" min="0" max="12" step="1" aria-describedby="aboutBudget">
+<p class="hint" id="aboutBudget">Choose how many unfinished turns you can tolerate splitting. The model finds the shortest timer from 100 to 1,000 ms that stays within your limit.</p>
+<div aria-live="polite" aria-atomic="true">
+<div class="metrics">
+<div><b id="winner"></b><span>Silence timeout</span></div>
+<div><b id="cuts"></b><span>Early endings</span></div>
+<div><b id="cost"></b><span>Wait vs. 300 ms</span></div>
+</div>
+<p class="result" id="contrast"></p></div>
+<p class="hint">The black line is the timer. A striped bar meets or crosses it, so the timer splits the request. Each row is one invented pause.</p>
+<div id="chart" role="list" aria-label="Pause length and result"></div>
+<div class="actions"><button id="strict">Keep all 12 turns</button><button class="ghost" id="reset">Reset to one split</button></div>
+<p class="hint">The waiting time is silence at the true end of a turn. Network, recognition and generation time are excluded.</p>
+</div>
+<script>
+(()=>{
+ const gaps=[120, 180, 220, 230, 280, 320, 360, 400, 450, 510, 620, 780];
+ const el=id=>document.getElementById(id);
+ function show(){
+  const limit=Number(el('budget').value);
+  const count=t=>gaps.filter(g=>g>=t).length;
+  let t=100;
+  while(t<=1000&&count(t)>limit)t+=20;
+  const cuts=count(t);
+  el('maxCuts').textContent=limit+' / 12';
+  el('budget').setAttribute('aria-valuetext',limit+' of 12');
+  el('winner').textContent=t+' ms';
+  el('cuts').textContent=cuts+' / 12';
+  el('cost').textContent=(t>300?'+':'')+(t-300)+' ms';
+  el('contrast').textContent=t===100?'This is the smallest timer in the sweep.':'At '+(t-20)+' ms, '+count(t-20)+' of 12 requests split. At '+t+' ms, '+cuts+' of 12 split.';
+  const chart=el('chart');chart.replaceChildren();chart.style.setProperty('--end',t/10+'%');
+  for(const g of gaps){
+   const row=document.createElement('div');row.className='line';row.dataset.split=String(g>=t);row.setAttribute('role','listitem');
+   const left=document.createElement('span'),right=document.createElement('span');
+   left.textContent=g+' ms';right.textContent=g>=t?'Split':'Kept';
+   const track=document.createElement('div'),fill=document.createElement('div');track.className='track';fill.className='fill';fill.style.width=g/10+'%';track.append(fill);row.append(left,track,right);chart.append(row);
+  }
+ }
+ el('budget').oninput=show;
+ el('strict').onclick=()=>{el('budget').value='0';show()};
+ el('reset').onclick=()=>{el('budget').value='1';show()};
+ show();
+})();
+</script>
+</div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Speech AI / Voice Engineer · independent study</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I study Data Science at NMIMS in Mumbai. My closest project is Soul Yatri Voice, an on-device speech-to-speech prototype.</p><div class="cards"><div class="card"><h3>Following a turn</h3><p>I worked on turn detection and interruption handling so the caller could take the floor again.</p></div><div class="card"><h3>Switching languages</h3><p>The prototype supports English, Hindi and Gujarati. The three examples use those languages without assuming a typical speaking speed.</p></div><div class="card"><h3>Running locally</h3><p>I used MLX on Apple Silicon for on-device speech. This timing example also runs locally, using only synthetic events.</p></div><div class="card"><h3>Keeping context</h3><p>The prototype kept conversational memory. For a scheduling request, the day that comes after a pause belongs with the words before it.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which pauses deserve a second listen?</h2><p>I’d compare the borderline cases against consented, labelled turns before choosing a production setting. I’m available for remote work from Mumbai.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Speech AI / Voice Engineer%20at%20VoisX">Email Kanishk</a><a class="btn alt" href="resume.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with VoisX. Colours and type follow <a href="https://voisx.ai/products/cloud-platform" rel="noopener nofollow">VoisX’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
