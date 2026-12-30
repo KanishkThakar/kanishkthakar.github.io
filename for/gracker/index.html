@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The upgrade that drops an engine · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Upgrading from $99 to $499 removes Google AI Overviews. The fix, and a working demo for the GTM Engineer, Inbound role at GrackerAI. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf7f1">
+<meta property="og:title" content="Upgrading from $99 to $499 removes Google AI Overviews.">
+<meta property="og:description" content="Upgrading from $99 to $499 removes Google AI Overviews. The fix, and a working demo for the GTM Engineer, Inbound role at GrackerAI. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#faf7f1;--surface:#ffffff;--text:#1a1814;--muted:#5c554b;--line:#ddd5c8;--primary:#a8441a;--onPrimary:#ffffff;--accent:#a8441a;--radius:6px;--display:'Inter Tight';--body:'Inter';--mono:'JetBrains Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/gracker/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/gracker/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The upgrade that drops an engine · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Upgrading from $99 to $499 removes Google AI Overviews. The fix, and a working demo for the GTM Engineer, Inbound role at GrackerAI. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with GrackerAI. <a href="https://gracker.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → GrackerAI</span><span>GTM Engineer, Inbound · Remote, work from anywhere</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You&#x27;ll instrument the funnel, run experiments, and turn content into pipeline.”<cite>— <a href="https://gracker.ai/careers" rel="noopener nofollow" target="_blank">GrackerAI careers page, read 30 Dec 2026</a></cite></blockquote>
+<h1>Upgrading from $99 to $499 removes Google AI Overviews.</h1>
+<p class="lede">Individual tracks Google AI Overviews. Team doesn&#x27;t. Your pricing page lists the engines for each plan, but nothing at the upgrade says one goes away. This page has a small fix, and the experiment I&#x27;d run on it. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try the plan check</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Pricing page</div><div>Individual: ChatGPT, Google AI Mode, Google AI Overviews. Team: ChatGPT, Perplexity, Google AI Mode, Bing AI Mode. The pop-up note on Individual&#x27;s engines says &quot;Team and Enterprise add more.&quot;</div><a href="https://gracker.ai/pricing" rel="noopener nofollow" target="_blank">https://gracker.ai/pricing</a></li><li><div class="meta">30 Dec 2026 · Your AI Overviews tools guide</div><div>It recommends Individual for tracking AI Overviews, and says of Team: &quot;No Google AI Overviews on this tier.&quot; So the gap looks deliberate.</div><a href="https://gracker.ai/blog/10-best-google-ai-overview-tracking-tools-2026" rel="noopener nofollow" target="_blank">https://gracker.ai/blog/10-best-google-ai-overview-tracking-tools-2026</a></li><li><div class="meta">30 Dec 2026 · Seven product pages</div><div>The AI Visibility overview and six pages under it each say 8 engines in one place and 10 in another. Pricing and llms.txt say 10.</div><a href="https://gracker.ai/platform/ai-visibility" rel="noopener nofollow" target="_blank">https://gracker.ai/platform/ai-visibility</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The reader who came for AI Overviews is the one who loses them</h2><p>Someone reads your AI Overviews guide, starts on Individual, likes it and upgrades for daily tracking. The engine they came for is gone, and the next plan that has it needs a sales call.</p><p>They may find that out after paying. I don&#x27;t know how often it happens; your upgrade and support data would show it.</p><div class="tablewrap"><table><thead><tr><th scope="col">Move</th><th scope="col">Gains</th><th scope="col">Loses</th></tr></thead><tbody><tr><td>Individual to Team</td><td>Perplexity, Bing AI Mode, daily tracking</td><td>Google AI Overviews</td></tr><tr><td>Team to Enterprise</td><td>Six more engines, hourly tracking</td><td>Nothing</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">Say it at the button, then test it</h2><p>Keep the plans in one record. The upgrade line is worked out from it, so it can&#x27;t hide a loss, and a check lists every upgrade that removes something before a release. The same record can feed the engine counts on product pages.</p><p>The experiment: half of the visitors to the Team card see the honest line, half see today&#x27;s card. I&#x27;d compare trial starts, and also cancellations in the first 30 days. If many people pick Individual because of it, that&#x27;s a good argument for adding AI Overviews to Team.</p><p>I read only public pages, so I haven&#x27;t seen your checkout or your in-app upgrade screen. They may already warn people.</p>
+<pre><code>line(individual, team)
+// Team adds Perplexity and Bing AI Mode.
+// Tracking becomes daily. It doesn&#x27;t include
+// Google AI Overviews, which you have on Individual.</code></pre><p class="kicker">Tests</p><pre><code class="pass">7 tests pass</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test plans.test.js</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Pick the engines, see the plan</h2><p>Plan details were copied from your pricing page on 30 December 2026. The sentences are worked out by the code on this page.</p><div class="demo"><div class="gr"><style>
+.gr .p{border:1px solid #ddd5c8;border-radius:6px;background:#fff;padding:.8em 1em;margin:.8em 0}.gr .no{border-left:5px solid #b3261e}.gr .ok{border-left:5px solid #1d6b43}.gr h3{margin:1.2em 0 .4em}
+.gr fieldset{border:0;padding:0;margin:0}.gr label{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin:0 1em 0 0;cursor:pointer}.gr input{width:20px;height:20px;accent-color:#a8441a}
+</style><h3>The upgrade, in one sentence</h3><div class="p no"><b>From Individual to Team</b><p id="grL"></p></div>
+<fieldset><legend><h3>Which engines does a buyer need?</h3></legend><div id="grE"></div></fieldset><div class="p ok" aria-live="polite"><b id="grP"></b><p id="grW"></p></div></div>
+<script>
+// One plan record. Pages and cards ask it what changes, instead of keeping their own sentence.
+(function (root) {
+  const rank = { weekly: 1, daily: 2, hourly: 3 };
+  // What a customer gains and loses by moving from one plan to another.
+  function change(from, to) {
+    return {
+      gains: to.engines.filter(e => !from.engines.includes(e)),
+      loses: from.engines.filter(e => !to.engines.includes(e)),
+      cadence: rank[to.cadence] > rank[from.cadence] ? to.cadence : null,
+    };
+  }
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  // The line for the upgrade button. It never hides a loss.
+  function line(from, to) {
+    const c = change(from, to), out = [];
+    if (c.gains.length) out.push(`${to.name} adds ${list(c.gains)}.`);
+    if (c.cadence) out.push(`Tracking becomes ${c.cadence}.`);
+    if (c.loses.length) out.push(`It doesn't include ${list(c.loses)}, which you have on ${from.name}.`);
+    return out.join(' ');
+  }
+  // The cheapest plan (first in the list) that covers every engine a buyer needs.
+  const fit = (plans, need) => plans.find(p => need.every(e => p.engines.includes(e))) || null;
+  // Upgrades that remove something. Run it before a release.
+  const surprises = plans => plans.slice(1).map((p, i) => ({ from: plans[i].name, to: p.name, loses: change(plans[i], p).loses })).filter(x => x.loses.length);
+  const out = { change, line, fit, surprises };
+  if (typeof module !== 'undefined') module.exports = out; else root.Plans = out;
+})(typeof window === 'undefined' ? globalThis : window);
+
+(function(){
+const plans=[{"name": "Individual", "price": "$99", "cadence": "weekly", "engines": ["ChatGPT", "Google AI Mode", "Google AI Overviews"]}, {"name": "Team", "price": "$499", "cadence": "daily", "engines": ["ChatGPT", "Perplexity", "Google AI Mode", "Bing AI Mode"]}, {"name": "Enterprise", "price": "custom", "cadence": "hourly", "engines": ["ChatGPT", "Perplexity", "Google AI Mode", "Bing AI Mode", "Google AI Overviews", "Gemini", "DeepSeek", "Grok", "Claude", "Brave Leo"]}],g=i=>document.getElementById(i),on=new Set(["Google AI Overviews","Perplexity"]);
+g("grL").textContent=Plans.line(plans[0],plans[1]);
+const show=()=>{const p=Plans.fit(plans,[...on]);g("grP").textContent="Lowest plan that covers this: "+p.name+(p.price==="custom"?" (custom price)":" ("+p.price+" a month, billed monthly)");
+const t=plans[1],miss=[...on].filter(e=>!t.engines.includes(e));g("grW").textContent=p.name==="Enterprise"?"Team is missing "+miss.join(", ")+".":on.size?"Covers every engine chosen.":"Choose an engine."};
+plans[2].engines.forEach(e=>{const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.value=e;i.checked=on.has(e);i.addEventListener("change",()=>{i.checked?on.add(e):on.delete(e);show()});l.append(i,e);g("grE").append(l)});show();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">GTM Engineer, Inbound · Remote, work from anywhere</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I&#x27;ve worked on growth, and I build the tools for it.</p><div class="cards"><div class="card"><h3>Search and AI answers</h3><p>I&#x27;ve worked on SEO, AEO and GEO for Soul Yatri, DontGetScammed.ai and Curry.</p></div><div class="card"><h3>Building</h3><p>Python, TypeScript, Next.js and SQL. I use Claude Code every day, and made the open-source tool Claude Cursor with it.</p></div><div class="card"><h3>Getting people in</h3><p>I built a WhatsApp community of psychologists in 4 days through LinkedIn outreach, and grew an Instagram account to 4K followers.</p></div><div class="card"><h3>Checking the numbers</h3><p>My exam timetable generator has a separate checker that tests every schedule it makes.</p></div><div class="card"><h3>What would be new</h3><p>HubSpot, and running conversion tests for a B2B product. I have about 2 years in software.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">I&#x27;d like to run this test with you.</h2><p>Mumbai, UTC+5:30, working remotely. I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=GTM Engineer, Inbound%20at%20GrackerAI">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_GrackerAI_GTM_Engineer_Inbound.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with GrackerAI. Colours and type follow <a href="https://gracker.ai/" rel="noopener nofollow">GrackerAI’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
