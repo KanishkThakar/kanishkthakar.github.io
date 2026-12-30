@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorts broken tests from flaky ones, 9 tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight red results. Three things to do. The fix, and a working demo for the Automation QA Engineer role at Devision. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Eight red results. Three things to do.">
+<meta property="og:description" content="Eight red results. Three things to do. The fix, and a working demo for the Automation QA Engineer role at Devision. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#ffffff;--surface:#f4f6f9;--text:#161b26;--muted:#525c6d;--line:#d8dee8;--primary:#1e4e79;--onPrimary:#ffffff;--accent:#1e4e79;--radius:10px;--display:'Inter';--body:'Inter';--mono:'JetBrains Mono';--dw:800;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/devision/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/devision/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sorts broken tests from flaky ones, 9 tests · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="Eight red results. Three things to do. The fix, and a working demo for the Automation QA Engineer role at Devision. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Devision. <a href="https://www.devision.com/careers/automation-qa-engineer/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Devision</span><span>Automation QA Engineer · Remote</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Perform testing, triage test failures and report bugs”<cite>— <a href="https://www.devision.com/careers/automation-qa-engineer/" rel="noopener nofollow" target="_blank">your job page, read 30 Dec 2026</a></cite></blockquote>
+<h1>Eight red results. Three things to do.</h1>
+<p class="lede">A red build says that something failed, not what to do about it. This small file sorts failures into real breaks, flaky tests and shared causes, and names the commit where each one started. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Break a build</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · Automation QA Engineer role</div><div>Test plans, triage, end-to-end tests and CI/CD, with tools such as Selenium, Mocha, Jest or Cypress.</div><a href="https://www.devision.com/careers/automation-qa-engineer/" rel="noopener nofollow" target="_blank">https://www.devision.com/careers/automation-qa-engineer/</a></li><li><div class="meta">30 Dec 2026 · The kind of product</div><div>Home and building automation, fintech, energy and utilities, with many APIs to connect.</div><a href="https://www.devision.com/careers/automation-qa-engineer/" rel="noopener nofollow" target="_blank">https://www.devision.com/careers/automation-qa-engineer/</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">The same code can&#x27;t be both right and wrong</h2><p>If a test passes and fails on one commit, the code didn&#x27;t change. The test, the data or the environment did. Blaming the commit wastes a developer&#x27;s morning.</p><p>When a service is slow, many tests fail with nearly the same message. Numbers and addresses differ, so they look like many bugs. Without those details they are one.</p><p>Only your job page was read. How your team does this today isn&#x27;t visible from outside.</p><div class="tablewrap"><table><thead><tr><th scope="col">What the history shows</th><th scope="col">Often reported as</th><th scope="col">triage says</th></tr></thead><tbody><tr><td>Three timeouts after one commit</td><td>Three bugs</td><td>One break, three tests</td></tr><tr><td>Pass and fail on the same commit</td><td>A bug</td><td>Flaky</td></tr><tr><td>Red since the day it was added</td><td>A regression</td><td>Never passed</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">triage.mjs: history in, a short list out</h2><p>It reads plain results, so a Jest, Mocha or Cypress report needs only a small step to fit. It needs reruns of the same commit to spot flaky tests.</p><p>Its limit: a flaky test that was never run twice on one commit looks like a break that was repaired.</p>
+<pre><code>// Sorts failing tests by what to do next: a real break, a flaky test, or one cause behind many failures.
+// runs: [{ commit, results: [{ test, ok, error }] }], oldest first. A commit may appear more than once when a build was run again.
+const cause = e =&gt; String(e ?? &#x27;no message&#x27;).split(&#x27;\n&#x27;)[0].replace(/https?:\/\/\S+/g, &#x27;URL&#x27;).replace(/0x[0-9a-f]+|\b[0-9a-f]{8,}\b/gi, &#x27;ID&#x27;).replace(/\d+(\.\d+)?/g, &#x27;N&#x27;).replace(/\s+/g, &#x27; &#x27;).trim();
+export function triage(runs) {
+  const tests = new Map();
+  runs.forEach((run, order) =&gt; run.results.forEach(r =&gt; { if (!tests.has(r.test)) tests.set(r.test, []); tests.get(r.test).push({ ...r, commit: run.commit, order }); }));
+  const broken = [], flaky = [], fixed = [], never = [];
+  for (const [test, all] of tests) {
+    const byCommit = new Map(); for (const r of all) byCommit.set(r.commit, [...(byCommit.get(r.commit) ?? []), r.ok]);
+    const mixed = [...byCommit].filter(([, v]) =&gt; v.includes(true) &amp;&amp; v.includes(false)).map(([c]) =&gt; c);   // same code, two answers
+    const last = all.at(-1), fails = all.filter(r =&gt; !r.ok); if (!fails.length) continue;
+    if (mixed.length) { flaky.push({ test, commits: mixed, failRate: fails.length / all.length, cause: cause(fails.at(-1).error) }); continue; }
+    if (last.ok) { fixed.push({ test, since: all[all.findLastIndex(r =&gt; !r.ok) + 1].commit }); continue; }
+    const lastPass = all.findLastIndex(r =&gt; r.ok);
+    if (lastPass &lt; 0) never.push({ test, cause: cause(last.error) });
+    else broken.push({ test, passedAt: all[lastPass].commit, brokeAt: all[lastPass + 1].commit, cause: cause(last.error) });
+  }
+  const groups = Object.values(Object.groupBy(broken, b =&gt; `${b.brokeAt}|${b.cause}`)).map(g =&gt; ({ brokeAt: g[0].brokeAt, passedAt: g[0].passedAt, cause: g[0].cause, tests: g.map(x =&gt; x.test).sort() })).sort((a, b) =&gt; b.tests.length - a.tests.length);
+  return { groups, flaky: flaky.sort((a, b) =&gt; b.failRate - a.failRate), never, fixed };
+}
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">9 passing, 30 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>node --test triage.test.mjs</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">Four tests, four runs</h2><p>The tests and commits are made up. Nothing is saved or sent.</p><div class="demo"><div><strong>Press a result to change it</strong><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin:10px 0 14px"><thead><tr id="tgH"></tr></thead><tbody id="tgB"></tbody></table></div><div id="tgR" aria-live="polite"></div></div>
+<script>
+(function(){
+// Sorts failing tests by what to do next: a real break, a flaky test, or one cause behind many failures.
+// runs: [{ commit, results: [{ test, ok, error }] }], oldest first. A commit may appear more than once when a build was run again.
+const cause = e => String(e ?? 'no message').split('\n')[0].replace(/https?:\/\/\S+/g, 'URL').replace(/0x[0-9a-f]+|\b[0-9a-f]{8,}\b/gi, 'ID').replace(/\d+(\.\d+)?/g, 'N').replace(/\s+/g, ' ').trim();
+function triage(runs) {
+  const tests = new Map();
+  runs.forEach((run, order) => run.results.forEach(r => { if (!tests.has(r.test)) tests.set(r.test, []); tests.get(r.test).push({ ...r, commit: run.commit, order }); }));
+  const broken = [], flaky = [], fixed = [], never = [];
+  for (const [test, all] of tests) {
+    const byCommit = new Map(); for (const r of all) byCommit.set(r.commit, [...(byCommit.get(r.commit) ?? []), r.ok]);
+    const mixed = [...byCommit].filter(([, v]) => v.includes(true) && v.includes(false)).map(([c]) => c);   // same code, two answers
+    const last = all.at(-1), fails = all.filter(r => !r.ok); if (!fails.length) continue;
+    if (mixed.length) { flaky.push({ test, commits: mixed, failRate: fails.length / all.length, cause: cause(fails.at(-1).error) }); continue; }
+    if (last.ok) { fixed.push({ test, since: all[all.findLastIndex(r => !r.ok) + 1].commit }); continue; }
+    const lastPass = all.findLastIndex(r => r.ok);
+    if (lastPass < 0) never.push({ test, cause: cause(last.error) });
+    else broken.push({ test, passedAt: all[lastPass].commit, brokeAt: all[lastPass + 1].commit, cause: cause(last.error) });
+  }
+  const groups = Object.values(Object.groupBy(broken, b => `${b.brokeAt}|${b.cause}`)).map(g => ({ brokeAt: g[0].brokeAt, passedAt: g[0].passedAt, cause: g[0].cause, tests: g.map(x => x.test).sort() })).sort((a, b) => b.tests.length - a.tests.length);
+  return { groups, flaky: flaky.sort((a, b) => b.failRate - a.failRate), never, fixed };
+}
+
+const C=['a1','b2','b2 again','c3'],T=['Turn on the lights','Set a heating plan','Pay a bill','Show energy use'],E=['','timeout after 5012 ms at https://api.example/v1','expected 2 to equal 3'],W=['pass','timeout','wrong value'],G=[[0,1,1,1],[0,1,1,1],[0,0,0,2],[0,2,0,0]],g=i=>document.getElementById(i),mk=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.style.cssText=c;return e;},P='padding:7px;text-align:left;border-top:1px solid var(--line)';
+g('tgH').append(...['Test',...C].map(x=>mk('th',x,'padding:7px;text-align:left')));
+const COL=['#1f7a3d','#a32020','#8a4b00'];
+function draw(){g('tgB').replaceChildren(...T.map((t,i)=>{const r=mk('tr');r.append(mk('td',t,P));C.forEach((c,j)=>{const d=mk('td','',P),b=mk('button',W[G[i][j]]);b.type='button';b.style.background=COL[G[i][j]];b.style.borderColor=COL[G[i][j]];b.style.color='#fff';b.setAttribute('aria-label',t+', '+c+': '+W[G[i][j]]);b.onclick=()=>{G[i][j]=(G[i][j]+1)%3;draw();};d.append(b);r.append(d);});return r;}));
+const x=triage(C.map((c,j)=>({commit:c.split(' ')[0],results:T.map((t,i)=>({test:t,ok:!G[i][j],error:E[G[i][j]]}))}))),L=[];
+x.groups.forEach(q=>L.push(['Fix','Broke at '+q.brokeAt+', last good at '+q.passedAt+'. '+q.cause+'. Tests: '+q.tests.join(', ')]));x.flaky.forEach(f=>L.push(['Flaky',f.test+' passed and failed on '+f.commits.join(', ')+'. Fails '+Math.round(f.failRate*100)+'% of runs']));x.never.forEach(n=>L.push(['Never passed',n.test+'. '+n.cause]));x.fixed.forEach(f=>L.push(['Repaired',f.test+', since '+f.since]));
+const fails=G.flat().filter(Boolean).length;g('tgR').replaceChildren(mk('p',fails+' red results become '+L.filter(l=>l[0]!=='Repaired').length+' things to do','margin:0 0 8px;font-weight:600'),...L.map(([a,b])=>{const d=mk('div','','margin:5px 0');d.append(mk('strong',a+': '),document.createTextNode(b));return d;}));}
+draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Automation QA Engineer · Remote</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Browser automation</h3><p>Human Graph, my local AI project, uses Playwright and keeps a person&#x27;s approval before an agent acts.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a separate validator that tests every schedule the solver makes.</p></div><div class="card"><h3>Checks before the model</h3><p>At Taiuo Tech I built workflows for US clients with photo-quality gates and validated responses.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai as a contractor and can start immediately. QA isn&#x27;t a title on my resume; testing is part of how I build.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Which test wakes your team most?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Automation QA Engineer%20at%20Devision">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Devision_Automation_QA_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Devision. Colours and type follow <a href="https://www.devision.com/careers/automation-qa-engineer/" rel="noopener nofollow">Devision’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
