@@ -1,0 +1,152 @@
+diff --git a/src/altertable/client.py b/src/altertable/client.py
+index 1df1a73..94b4f03 100644
+--- a/src/altertable/client.py
++++ b/src/altertable/client.py
+@@ -7,6 +7,28 @@ TrackingMode = Literal["product", "audience"]
+ def _without_environment(payload: Dict[str, Any]) -> Dict[str, Any]:
+     return {key: value for key, value in payload.items() if key != "environment"}
+ 
++# IDs that mean "no user": sending one merges unrelated people into a single profile.
++# Lists from specs/product-analytics/CONSTANTS.md.
++RESERVED_USER_IDS = frozenset({
++    "anonymous_id", "anonymous", "distinct_id", "distinctid", "false", "guest", "id",
++    "not_authenticated", "true", "undefined", "user_id", "user", "visitor_id", "visitor",
++})
++RESERVED_USER_IDS_CASE_SENSITIVE = frozenset({"[object Object]", "0", "NaN", "none", "None", "null"})
++
++def _validate_user_id(value: Any, field: str) -> None:
++    text = str(value)
++    if not text.strip():
++        raise ValueError(f"{field} cannot be empty or contain only whitespace.")
++    if text.lower() in RESERVED_USER_IDS or text in RESERVED_USER_IDS_CASE_SENSITIVE:
++        raise ValueError(f'{field} "{text}" is a reserved identifier and cannot be used.')
++
++def _validate_records(payload: Union[Dict[str, Any], List[Dict[str, Any]]]) -> None:
++    for record in payload if isinstance(payload, list) else [payload]:
++        for field in ("distinct_id", "new_user_id", "anonymous_id"):
++            # A missing or null value is left to the API; only a value that was given is checked.
++            if record.get(field) is not None:
++                _validate_user_id(record[field], field)
++
+ class AltertableError(Exception):
+     pass
+ 
+@@ -71,6 +93,8 @@ class Altertable:
+         return timestamp
+ 
+     def _post(self, endpoint: str, payload: Union[Dict[str, Any], List[Dict[str, Any]]]):
++        if self._mode == "product":
++            _validate_records(payload)
+         # The API key selects the environment, so the deprecated field is never sent.
+         payload = [_without_environment(record) for record in payload] if isinstance(payload, list) else _without_environment(payload)
+         try:
+@@ -96,7 +120,7 @@ class Altertable:
+             "timestamp": self._get_timestamp(options.get("timestamp")),
+             "event": event,
+             "distinct_id": distinct_id,
+-            "properties": options.get("properties", {})
++            "properties": options.get("properties") or {}
+         }
+         if "anonymous_id" in options:
+             payload["anonymous_id"] = options["anonymous_id"]
+diff --git a/tests/test_audience.py b/tests/test_audience.py
+index ece98e2..a9ecf41 100644
+--- a/tests/test_audience.py
++++ b/tests/test_audience.py
+@@ -124,13 +124,13 @@ def test_product_batch_cannot_select_audience_mode():
+     event = {
+         "mode": "audience",
+         "event": "Product",
+-        "distinct_id": "user",
++        "distinct_id": "user_1",
+         "properties": {"mode": "business-value"},
+     }
+ 
+     client.track([event])
+ 
+     assert sent_payloads(client) == [
+-        [{"event": "Product", "distinct_id": "user", "properties": {"mode": "business-value"}}]
++        [{"event": "Product", "distinct_id": "user_1", "properties": {"mode": "business-value"}}]
+     ]
+     assert event["mode"] == "audience"
+diff --git a/tests/test_spec_v014.py b/tests/test_spec_v014.py
+index 32f4df2..8595303 100644
+--- a/tests/test_spec_v014.py
++++ b/tests/test_spec_v014.py
+@@ -74,6 +74,6 @@ def test_unbound_key_error_never_retries_with_environment(transport):
+     url, records = transport
+     client = Altertable("unbound-key", url, "legacy-environment")
+     with pytest.raises(ApiError, match="environment-not-found"):
+-        client.track("Opened", "user")
++        client.track("Opened", "user_1")
+     assert len(records) == 1
+     assert "environment" not in records[0][2]
+diff --git a/tests/test_user_ids.py b/tests/test_user_ids.py
+new file mode 100644
+index 0000000..cb1e75e
+--- /dev/null
++++ b/tests/test_user_ids.py
+@@ -0,0 +1,63 @@
++"""Reserved user IDs are rejected before any request is sent."""
++
++import json
++import re
++from pathlib import Path
++from unittest.mock import MagicMock
++
++import pytest
++
++from altertable import Altertable
++from altertable.client import RESERVED_USER_IDS, RESERVED_USER_IDS_CASE_SENSITIVE
++
++SPECS = Path(__file__).parents[1] / "specs/product-analytics"
++
++
++@pytest.fixture
++def client():
++    client = Altertable("test-key")
++    client.session.post = MagicMock()
++    return client
++
++
++def test_lists_match_the_spec():
++    text = (SPECS / "CONSTANTS.md").read_text()
++    blocks = re.findall(r"\*\*`RESERVED_USER_IDS\w*`\*\* \([^)]*\):\n\n```\n(.*?)```", text, re.S)
++    listed = [{value.strip() for value in block.replace("\n", " ").split(",")} for block in blocks]
++    assert listed == [RESERVED_USER_IDS, RESERVED_USER_IDS_CASE_SENSITIVE]
++
++
++@pytest.mark.parametrize("bad", ["None", "null", "undefined", "Anonymous", "0", "", "   ", str(None)])
++def test_every_method_rejects_a_reserved_id(client, bad):
++    for call in (
++        lambda: client.track("Signed Up", bad),
++        lambda: client.track("Signed Up", "user_123", {"anonymous_id": bad}),
++        lambda: client.track([{"event": "A", "distinct_id": "user_123"}, {"event": "B", "distinct_id": bad}]),
++        lambda: client.identify(bad),
++        lambda: client.alias("anonymous-1", bad),
++        lambda: client.alias(bad, "user_123"),
++    ):
++        with pytest.raises(ValueError):
++            call()
++    client.session.post.assert_not_called()
++
++
++@pytest.mark.parametrize("good", ["user_123", "NULL", "guest-42", "anonymous-6f1c", "00"])
++def test_ordinary_ids_are_accepted(client, good):
++    client.track("Signed Up", good)
++    client.identify(good)
++    assert client.session.post.call_count == 2
++
++
++def test_audience_mode_is_unchanged():
++    client = Altertable("test-key", mode="audience")
++    client.session.post = MagicMock()
++    client.track("Page Viewed", "None")
++    assert client.identify("None") is None
++    client.session.post.assert_called_once()
++
++
++def test_null_properties_become_an_empty_object(client):
++    fixture = json.loads((SPECS / "fixtures/track_null_properties.json").read_text())["input"]
++    client.track(fixture["event"], fixture["distinct_id"], {"properties": fixture["properties"]})
++    assert client.session.post.call_args.kwargs["json"]["properties"] == {}

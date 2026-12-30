@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserved user IDs in the Python library · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A logged-out visitor becomes a person called &quot;None&quot;. The fix, and a working demo for the Wildcard role at Altertable. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f8f9">
+<meta property="og:title" content="A logged-out visitor becomes a person called &quot;None&quot;.">
+<meta property="og:description" content="A logged-out visitor becomes a person called &quot;None&quot;. The fix, and a working demo for the Wildcard role at Altertable. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#f8f8f9;--surface:#ffffff;--text:#17151f;--muted:#55535f;--line:#d9d8de;--primary:#17151f;--onPrimary:#ffffff;--accent:#17151f;--radius:8px;--display:'IBM Plex Sans';--body:'IBM Plex Sans';--mono:'IBM Plex Mono';--dw:600;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/altertable/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/altertable/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reserved user IDs in the Python library · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="A logged-out visitor becomes a person called &quot;None&quot;. The fix, and a working demo for the Wildcard role at Altertable. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Altertable. <a href="https://altertable.ai/" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Altertable</span><span>Wildcard · Remote, worldwide</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“You&#x27;ve shipped real things”<cite>— <a href="https://altertable.ai/careers/wildcard" rel="noopener nofollow" target="_blank">Altertable&#x27;s Wildcard post, read 30 Dec 2026</a></cite></blockquote>
+<h1>A logged-out visitor becomes a person called &quot;None&quot;.</h1>
+<p class="lede">Your analytics spec tells every SDK to reject placeholder user IDs such as &quot;null&quot; and &quot;undefined&quot;. The JavaScript library does. The Python and Ruby ones don&#x27;t, so many visitors can end up as one person. This page has a tested patch for Python. Made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Try some IDs</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 30 Dec 2026</p><ul class="evidence"><li><div class="meta">30 Dec 2026 · The rule in your spec</div><div>Phase 4, server tier: &quot;Validate reserved IDs but don&#x27;t manage transitions.&quot; It&#x27;s also on the checklist for finished SDKs.</div><a href="https://github.com/altertable-ai/altertable-client-specs/blob/main/product-analytics/SPEC.md" rel="noopener nofollow" target="_blank">https://github.com/altertable-ai/altertable-client-specs/blob/main/product-analytics/SPEC.md</a></li><li><div class="meta">30 Dec 2026 · altertable-python</div><div>At commit 000bd26, track() with the ID str(None) sends distinct_id &quot;None&quot;. Two of its own tests use the reserved ID &quot;user&quot;.</div><a href="https://github.com/altertable-ai/altertable-python/blob/main/src/altertable/client.py" rel="noopener nofollow" target="_blank">https://github.com/altertable-ai/altertable-python/blob/main/src/altertable/client.py</a></li><li><div class="meta">30 Dec 2026 · altertable-ruby</div><div>track() with the ID &quot;undefined&quot; builds a request with it too.</div><a href="https://github.com/altertable-ai/altertable-ruby/blob/main/lib/altertable/client.rb" rel="noopener nofollow" target="_blank">https://github.com/altertable-ai/altertable-ruby/blob/main/lib/altertable/client.rb</a></li><li><div class="meta">30 Dec 2026 · The Python patch</div><div>One changed file in the library, one new test file, and three changed test lines. Four of your tests need your mock server; here they ran against a small stand-in.</div><a href="https://kanishkthakar.github.io/for/altertable/reserved-ids.patch" rel="noopener nofollow" target="_blank">https://kanishkthakar.github.io/for/altertable/reserved-ids.patch</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">One line of ordinary Python is enough</h2><p>In Python, str(user_id) turns a missing user into the text &quot;None&quot;. Every logged-out visitor then shares one ID, so counts of people, funnels and retention are wrong, and nothing fails.</p><p>The check looked at what the libraries send, with no real requests to your API. I don&#x27;t know whether your API or the data team&#x27;s queries catch these IDs later.</p></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">The check, in the one place every call passes through</h2><p>track, identify and alias, single or in batches, now refuse the 20 reserved IDs and empty ones before any request is sent. Audience mode is untouched, because it sends no IDs. Missing properties become an empty object, as your test plan asks.</p><p>One new test reads the lists straight from your spec, so the library can&#x27;t drift from it unnoticed.</p><p>This turns a silent mistake into an error, so it deserves a line in the release notes. The same change for Ruby would be next. I haven&#x27;t opened a pull request.</p>
+<pre><code>client.track(&quot;Signed Up&quot;, str(user_id))   # user_id is None
+# before: sends distinct_id &quot;None&quot;
+# after:  ValueError: distinct_id &quot;None&quot; is a
+#         reserved identifier and cannot be used.</code></pre><p class="kicker">Tests</p><pre><code class="pass">36 tests pass: the 20 you had (three lines changed, because they used &quot;user&quot; as an ID) and 16 new</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>python -m pytest</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">How many people signed up?</h2><p>Change the IDs and compare. The second box uses the two lists from your spec.</p><div class="demo"><div class="al"><style>
+.al textarea{width:100%;box-sizing:border-box;min-height:11em;font:inherit;font-family:"IBM Plex Mono",monospace;padding:.7em;border:1px solid #17151f;border-radius:8px;background:#fff;color:#17151f}
+.al .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:.8em;margin-top:.8em}.al .c{border:1px solid #d9d8de;border-radius:8px;background:#fff;padding:.8em 1em;min-width:0}.al .c p{margin:.3em 0;overflow-wrap:anywhere}.al .n{font-size:2em;font-weight:600}.al .bad{border-left:5px solid #b3261e}.al .ok{border-left:5px solid #1d6b43}
+</style><label for="alT">User ID sent with each sign-up, one per line</label><textarea id="alT" spellcheck="false">user_1041
+None
+user_1042
+None
+undefined
+user_1043
+None</textarea>
+<div class="g" aria-live="polite"><div class="c bad"><b>Python library today</b><p class="n" id="alA"></p><p id="alB"></p></div><div class="c ok"><b>With the check from your spec</b><p class="n" id="alC"></p><p id="alD"></p></div></div></div>
+<script>
+// Which user IDs mean "nobody"? Lists from Altertable's product-analytics/CONSTANTS.md, read 30 December 2026.
+(function (root) {
+  const ANY = new Set(['anonymous_id', 'anonymous', 'distinct_id', 'distinctid', 'false', 'guest', 'id', 'not_authenticated', 'true', 'undefined', 'user_id', 'user', 'visitor_id', 'visitor']);
+  const EXACT = new Set(['[object Object]', '0', 'NaN', 'none', 'None', 'null']);
+  const reserved = id => !id.trim() || ANY.has(id.toLowerCase()) || EXACT.has(id);
+  // One ID per event. "people" is what a count of distinct IDs gives; "stopped" is what the check refuses.
+  function split(ids) {
+    const kept = ids.filter(i => !reserved(i)), stopped = ids.filter(reserved);
+    return { today: new Set(ids).size, checked: new Set(kept).size, stopped };
+  }
+  const out = { reserved, split };
+  if (typeof module !== 'undefined') module.exports = out; else root.Ids = out;
+})(typeof window === 'undefined' ? globalThis : window);
+
+(function(){
+const g=i=>document.getElementById(i),pl=(n,w,m)=>n+" "+(n===1?w:m);
+function draw(){const ids=g("alT").value.split("\n").filter(x=>x!==""),r=Ids.split(ids),by={};r.stopped.forEach(x=>by[x]=(by[x]||0)+1);
+g("alA").textContent=pl(r.today,"person","people");g("alB").textContent=r.stopped.length?"Merged into fake people: "+Object.entries(by).map(([k,n])=>'"'+k+'" ('+pl(n,"event","events")+")").join(", ")+".":"No placeholder IDs.";
+g("alC").textContent=pl(r.checked,"person","people");g("alD").textContent=r.stopped.length?pl(r.stopped.length,"call","calls")+" stopped with an error that names the bad ID.":"Nothing to stop."}
+g("alT").addEventListener("input",draw);draw();
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">Wildcard · Remote, worldwide</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk. I&#x27;m early in my career, and I&#x27;ve shipped real things.</p><div class="cards"><div class="card"><h3>Open source</h3><p>I released Claude Cursor, made with Claude Code. It shows where an AI agent is clicking on macOS and Windows.</p></div><div class="card"><h3>Across the stack</h3><p>I&#x27;ve worked with FastAPI, Next.js and React Native on apps for US clients.</p></div><div class="card"><h3>Data that has to be right</h3><p>My exam timetable generator reads messy spreadsheets, and a separate checker tests every schedule it makes.</p></div><div class="card"><h3>Skin in the game</h3><p>I co-founded Soul Yatri, a wellness platform, and led its finance, operations and partnerships.</p></div><div class="card"><h3>What would be new</h3><p>Your post says Senior, and I have about 2 years in software. C++, Rust and database internals would be new for me.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Give me the next SDK to bring in line.</h2><p>Mumbai, UTC+5:30, with good overlap with Paris. I can start immediately.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wildcard%20at%20Altertable">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Altertable_Wildcard.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 30 Dec 2026. Not affiliated with Altertable. Colours and type follow <a href="https://altertable.ai/" rel="noopener nofollow">Altertable’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
