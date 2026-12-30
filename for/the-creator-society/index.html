@@ -106,6 +106,16 @@ new Set([...rows].map(row =&gt; row.textContent)).size === 2</code></pre></secti
 #qc details{font-size:14px}#qc summary{cursor:pointer;font-weight:600}#qc ol{padding-left:20px}#qc li{padding-bottom:6px}
 @media(max-width:710px){#qc{display:block}#qc canvas{max-width:222px;margin:0 auto 12px}#qc .pair button{flex:auto}#qc .desk{max-width:420px;margin:auto}#qc button{font-size:14px;padding:8px}}
 @media(max-width:430px){header.top .wrap{flex-wrap:wrap;gap:6px}.wrap{padding-inline:16px}.demo{padding:9px}th,td{font-size:13px;padding:10px 6px}}
+#qc .proof{grid-column:1/-1;background:#fffefa;border-radius:12px;padding:clamp(13px,2.5vw,26px);min-width:0}
+#qc .proof h3{font-size:24px}#qc .proof p{max-width:63ch}
+#qc .proof ul{padding:0;list-style:none;margin:16px 0}
+#qc .proof li{border-top:1px solid #dedcd6;display:grid;grid-template-columns:54px 1fr auto;gap:6px 13px;padding:12px 0;align-items:center;font-size:16px;line-height:1.5}
+#qc .proof li span{overflow-wrap:anywhere}
+#qc .proof li small{font-size:13px}
+#qc .proof s{color:#700000;background:#ffe3dd;padding:1px 4px;border-radius:3px;text-decoration-thickness:1.5px}
+#qc .proof strong{font-size:14px;color:#126445}#qc .proof output{display:block;font:700 17px/1.4 Inter,system-ui;color:#242424}
+#qc .proof button[disabled]{color:#126445;border-color:#126445;cursor:default;background:#eff8ef}
+@media(max-width:710px){#qc .proof{margin-top:20px}#qc .proof li{grid-template-columns:minmax(0,1fr) auto}#qc .proof li span{grid-column:1/-1;grid-row:2}#qc .proof li button{padding:8px 10px}}
 </style>
 <div id="qc">
 <canvas id="vertical" width="1080" height="1920" role="img" aria-label="Original vertical ad concept. Three notifications interrupt a microphone recording. A focus switch clears the screen for a quiet take."></canvas>
@@ -120,6 +130,15 @@ new Set([...rows].map(row =&gt; row.textContent)).size === 2</code></pre></secti
 <button id="jump">Show first result</button>
 <p>Both cuts use the same four shots. The timer marks the first frame with a clear screen and a green recording light.</p>
 <details><summary>Read the sequence</summary><ol id="script"></ol></details>
+</div>
+<div class="proof">
+<small>CAPTION REVIEW / SAMPLE DRAFT</small>
+<h3>Catch the wrong word before export</h3>
+<p>The brief flags words that differ from the script. Two deliberate errors appear below. Compare each line with the film and restore the wording. The finished cuts already have the correct captions.</p>
+<output aria-live="polite" id="remaining"></output>
+<ul id="cues"></ul>
+<button id="resetProof">Reset example</button>
+<p>Timecodes follow the selected opening. This checks exact script text after trimming extra spaces. It does not transcribe audio.</p>
 </div></div>
 <script>
 (()=>{
@@ -218,8 +237,44 @@ function tick(now){if(!run)return;t=Math.max(0,Math.min(12,(now-start)/1000));fr
 $('roll').onclick=()=>{if(run){pause();return}if(t>=12)t=0;start=performance.now()-1000*t;run=true;$('roll').textContent='Pause';raf=requestAnimationFrame(tick)}
 $('track').oninput=e=>seek(+e.target.value)
 $('jump').onclick=()=>seek(order===fast?0:5)
+const initial=['Three pins. One ruined take.','Switch on focus.','A quite take.','Try it before you record.']
+let draft=initial.slice()
+const clean=s=>s.trim().replace(/\s+/g,' ')
+function review(){
+ let at=0,count=0
+ const rows=order.map(k=>{
+  const cue=at;at+=lengths[k]
+  const row=document.createElement('li'),time=document.createElement('small'),line=document.createElement('span'),ok=clean(draft[k])===clean(caps[k])
+  row.dataset.cue=k;time.textContent='00:'+String(cue).padStart(2,'0')
+  row.append(time,line)
+  if(ok){
+   line.textContent=caps[k]
+   const badge=document.createElement('strong');badge.textContent='Match';row.append(badge)
+  }else{
+   count++
+   const correct=clean(caps[k]).split(' ')
+   clean(draft[k]).split(' ').forEach((word,i)=>{
+    if(i)line.append(' ')
+    if(word===correct[i])line.append(word)
+    else{const mark=document.createElement('s');mark.textContent=word;line.append(mark)}
+   })
+   const fix=document.createElement('button')
+   fix.textContent='Use “'+correct.find((word,i)=>word!==draft[k].split(' ')[i])+'”'
+   fix.onclick=()=>{
+    draft[k]=caps[k];seek(cue);review()
+    const next=$('cues').querySelector('button')||$('resetProof')
+    next.focus({preventScroll:true})
+   }
+   row.append(fix)
+  }
+  return row
+ })
+ $('cues').replaceChildren(...rows)
+ $('remaining').textContent=['All 4 captions match the script.','1 line needs review','2 lines need review'][count]
+}
+$('resetProof').onclick=()=>{draft=initial.slice();review()}
 function select(seq){
- order=seq
+ order=seq;review()
  $('fast').setAttribute('aria-pressed',seq===fast);$('slow').setAttribute('aria-pressed',seq===slow)
  $('lead').textContent=seq===fast?'Start on the clean recording, then rewind to the interruptions.':'Let three alerts cover the microphone before showing the fix.'
  let x=0
