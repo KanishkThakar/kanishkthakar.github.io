@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three bug reports and the test that catches them · a job sample by Kanishk Thakar</title>
+<meta name="description" content="If the connection drops, your form says nothing. The fix, and a working demo for the QA Engineer role at Perspective Unity. Job sample by Kanishk Thakar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050705">
+<meta property="og:title" content="If the connection drops, your form says nothing.">
+<meta property="og:description" content="If the connection drops, your form says nothing. The fix, and a working demo for the QA Engineer role at Perspective Unity. Job sample by Kanishk Thakar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>:root{--bg:#050705;--surface:#15161c;--text:#f4f6f0;--muted:#b4b8ae;--line:#33363a;--primary:#b5d84a;--onPrimary:#0a0c06;--accent:#c8f04f;--radius:4px;--display:'Red Hat Display';--body:'Red Hat Display';--mono:'JetBrains Mono';--dw:700;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}h1,h2,h3,p,blockquote,.card{overflow-wrap:anywhere}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body),system-ui,sans-serif}
+a{color:var(--primary)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;font:500 14px var(--mono);color:var(--muted)}
+.hero{padding:72px 0 48px}
+blockquote{margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;font:400 15px/1.6 var(--mono);color:var(--muted)}
+blockquote cite{display:block;margin-top:6px;font-style:normal;font-size:13px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}h3{font-size:1.2rem}
+.lede{font-size:1.15rem;max-width:62ch;color:var(--text)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 20px;border-radius:var(--radius);background:var(--primary);color:var(--onPrimary);text-decoration:none;font-weight:600;border:1px solid var(--primary)}
+.unofficial{margin:0;background:var(--primary);color:var(--onPrimary);font-size:14px;padding:10px 0}.unofficial .wrap{display:block}.unofficial a{color:inherit}
+.rebuild iframe{display:block;width:100%;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:20px}
+.btn.alt{background:transparent;color:var(--primary)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.evidence{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.evidence li{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.evidence .meta{font:500 13px var(--mono);color:var(--muted)}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;overflow-x:auto;font:400 14px/1.55 var(--mono);margin:16px 0}
+.pass{color:var(--primary);font-weight:600}
+.demo{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:20px}
+.demo input,.demo textarea,.demo select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:calc(var(--radius) / 2);padding:10px 12px;width:100%}
+.demo button{font:600 15px var(--body);background:var(--primary);color:var(--onPrimary);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--muted)}
+.cta{text-align:left}.cta .btns{margin-top:20px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media (max-width:600px){body{font-size:16px}.hero{padding:48px 0 32px}section{padding:40px 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://kanishkthakar.github.io/for/perspective-unity/">
+<meta property="og:url" content="https://kanishkthakar.github.io/for/perspective-unity/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kanishk Thakar">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Three bug reports and the test that catches them · a job sample by Kanishk Thakar">
+<meta name="twitter:description" content="If the connection drops, your form says nothing. The fix, and a working demo for the QA Engineer role at Perspective Unity. Job sample by Kanishk Thakar.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kanishk Thakar", "url": "https://kanishkthakar.github.io/", "jobTitle": "AI / full-stack engineer and video editor", "address": {"@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN"}, "sameAs": ["https://github.com/KanishkThakar", "https://www.linkedin.com/in/kanishkthakar"]}</script>
+</head>
+<body>
+<a class="btn" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<p class="unofficial"><span class="wrap">Unofficial concept by Kanishk Thakar, not affiliated with Perspective Unity. <a href="https://perspectiveunity.com/careers/qa-engineer-perspectiveunity" rel="noopener nofollow">See their real site</a></span></p><header class="top"><div class="wrap"><span>Kanishk Thakar → Perspective Unity</span><span>QA Engineer · Remote, full time</span></div></header>
+<main id="main" class="wrap">
+<div class="hero">
+<blockquote>“Document bugs with enough information for the team to investigate and verify the fix.”<cite>— <a href="https://perspectiveunity.com/careers/qa-engineer-perspectiveunity" rel="noopener nofollow" target="_blank">your QA Engineer post, 31 Dec 2026</a></cite></blockquote>
+<h1>If the connection drops, your form says nothing.</h1>
+<p class="lede">Three bugs in the application form for this job, each with steps, and one browser test file that shows them. It was made for this application with AI coding tools.</p>
+<div class="btns"><a class="btn" href="#demo">Read the bug reports</a><a class="btn alt" href="#found">See the evidence</a></div>
+</div>
+<section aria-labelledby="ev"><p class="kicker" id="ev">Live evidence · checked 31 Dec 2026</p><ul class="evidence"><li><div class="meta">31 Dec 2026 · Application form</div><div>With the network cut, pressing Submit Application changes nothing on the page.</div><a href="https://perspectiveunity.com/careers/qa-engineer-perspectiveunity" rel="noopener nofollow" target="_blank">https://perspectiveunity.com/careers/qa-engineer-perspectiveunity</a></li><li><div class="meta">31 Dec 2026 · Same role</div><div>Asks for application testing, test plans and cases, and clear bug documentation. Remote, full time.</div><a href="https://perspectiveunity.com/careers/qa-engineer-perspectiveunity" rel="noopener nofollow" target="_blank">https://perspectiveunity.com/careers/qa-engineer-perspectiveunity</a></li></ul></section>
+
+<section id="found" aria-labelledby="found-h"><p class="kicker">What I found</p><h2 id="found-h">What was tested, and what held up</h2><p>The form was tried with empty fields, a bad email address, a wrong file type, a file that is too large, an empty file, a name of spaces, and no connection. Each run started in a new session.</p><p>Required fields, email format, file type and file size all give a clear message. Three cases fail.</p><p>One browser was used, at 1366 and 375 pixels wide. Safari and Firefox weren&#x27;t tested. Every request that would send data was stopped inside the browser, so no test application reached you. Your server may reject some of these; that wasn&#x27;t tested.</p><div class="tablewrap"><table><thead><tr><th scope="col">Case</th><th scope="col">Severity</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Complete application is sent once</td><td></td><td>Pass</td></tr><tr><td>Lost connection shows a message</td><td>High</td><td>Fail</td></tr><tr><td>Empty resume is refused</td><td>Medium</td><td>Fail</td></tr><tr><td>Name of spaces is refused</td><td>Low</td><td>Fail</td></tr></tbody></table></div></section>
+<section aria-labelledby="fix-h"><p class="kicker">The fix</p><h2 id="fix-h">apply-form.test.ts: four checks to keep</h2><p>Run it before a release. It fails today on three of four checks, and passes when they are fixed.</p><p>Likely fixes: show an error when the request fails, refuse a file with size 0, and trim the name before checking it.</p>
+<pre><code>// Checks the QA Engineer application form. Every request that would send data is stopped in this browser, so no test application reaches the company.
+import test, { before, after } from &#x27;node:test&#x27;;
+import assert from &#x27;node:assert/strict&#x27;;
+import { chromium, type Browser, type Page } from &#x27;playwright-core&#x27;;
+
+const FORM = &#x27;https://perspectiveunity.com/careers/qa-engineer-perspectiveunity&#x27;;
+const PDF = { name: &#x27;cv.pdf&#x27;, mimeType: &#x27;application/pdf&#x27;, buffer: Buffer.from(&#x27;%PDF-1.4\n&#x27;) };
+let browser: Browser;
+before(async () =&gt; { browser = await chromium.launch({ executablePath: process.env.CHROME }); });
+after(() =&gt; browser.close());
+
+async function apply({ name = &#x27;Alex Morgan&#x27;, file = PDF } = {}) {
+  const page: Page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+  const sent: string[] = [];
+  await page.route(&#x27;**/*&#x27;, (route) =&gt; {
+    const request = route.request();
+    if (request.method() === &#x27;GET&#x27;) return route.continue();
+    if (request.url().endsWith(&#x27;/api/applications&#x27;)) sent.push(request.postData() ?? &#x27;&#x27;);
+    return route.abort(&#x27;internetdisconnected&#x27;);
+  });
+  await page.goto(FORM);
+  await page.waitForTimeout(1500);
+  const form = page.locator(&#x27;form&#x27;, { has: page.locator(&#x27;[name=summary]&#x27;) });
+  await form.locator(&#x27;[name=name]&#x27;).fill(name);
+  await form.locator(&#x27;[name=email]&#x27;).fill(&#x27;alex.morgan@example.com&#x27;);
+  await form.locator(&#x27;[name=summary]&#x27;).fill(&#x27;Practice&#x27;);
+  await form.locator(&#x27;[name=resume]&#x27;).setInputFiles(file);
+  await form.locator(&#x27;[name=agree]&#x27;).check({ force: true });
+  const before = await page.locator(&#x27;body&#x27;).innerText();
+  await form.locator(&#x27;[type=submit]&#x27;).click();
+  await page.waitForTimeout(3000);
+  const changed = (await page.locator(&#x27;body&#x27;).innerText()) !== before;
+  await page.close();
+  return { sent, changed };
+}
+
+test(&#x27;a complete application is sent once&#x27;, async () =&gt; assert.equal((await apply()).sent.length, 1));
+test(&#x27;a lost connection is shown to the applicant&#x27;, async () =&gt; assert.equal((await apply()).changed, true));
+test(&#x27;a name made of spaces is refused&#x27;, async () =&gt; assert.equal((await apply({ name: &#x27;   &#x27; })).sent.length, 0));
+test(&#x27;an empty resume file is refused&#x27;, async () =&gt; assert.equal((await apply({ file: { ...PDF, buffer: Buffer.alloc(0) } })).sent.length, 0));
+</code></pre><p class="kicker">Tests</p><pre><code class="pass">1 pass, 3 fail, 31 Dec 2026</code></pre>
+<p class="kicker">Check it after deploy</p><pre><code>CHROME=/path/to/chrome node --test apply-form.test.ts</code></pre></section>
+<section id="demo" aria-labelledby="demo-h"><p class="kicker">For the job itself</p><h2 id="demo-h">The three bug reports</h2><p>Choose a bug to see what should happen and what does. Nothing is sent.</p><div class="demo"><div><div role="group" aria-label="Bug" id="puG" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"></div><div aria-live="polite"><p style="margin:0 0 6px"><strong id="puS"></strong></p><p id="puC" style="margin:0 0 14px"></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><div style="border:1px solid var(--line);border-radius:4px;padding:16px"><strong>Expected</strong><p id="puE" style="margin:8px 0 0"></p></div><div style="border:2px solid var(--accent);border-radius:4px;padding:16px"><strong>Actual</strong><p id="puA" style="margin:8px 0 0"></p></div></div></div></div>
+<script>
+(function(){
+const B=[["Lost connection", "High", "The applicant presses Submit Application and the network drops.", "A message says it wasn't sent, and the button can be pressed again.", "Nothing on the page changes. The applicant can't tell if it was sent."], ["Empty resume", "Medium", "The resume is a PDF of 0 bytes, for example a broken download.", "The form says the file is empty.", "The file is shown as added, and the form sends it."], ["Name of spaces", "Low", "The Name box holds three spaces.", "The form asks for a name.", "The form sends an application with no name."]],g=i=>document.getElementById(i);
+const show=i=>{const b=B[i];g('puS').textContent='Severity: '+b[1];g('puC').textContent=b[2];g('puE').textContent=b[3];g('puA').textContent=b[4];g('puG').querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-pressed',k===i));};
+B.forEach((b,i)=>{const x=document.createElement('button');x.type='button';x.textContent=b[0];x.onclick=()=>show(i);g('puG').append(x);});show(0);
+})();
+</script></div></section>
+<section aria-labelledby="fit-h"><p class="kicker">QA Engineer · Remote, full time</p><h2 id="fit-h">Why I’d be good at this.</h2><p>I&#x27;m Kanishk, a developer in Mumbai with about two years in software.</p><div class="cards"><div class="card"><h3>Playwright</h3><p>Human Graph, my local AI project, uses Playwright, Python and TypeScript.</p></div><div class="card"><h3>A checker beside the maker</h3><p>My exam timetable generator has a separate validator that tests every schedule the solver makes.</p></div><div class="card"><h3>Web services</h3><p>FastAPI, PostgreSQL and Docker are on my resume. At Taiuo Tech I built workflows with validated responses for US clients.</p></div><div class="card"><h3>Remote from India</h3><p>I would work from Mumbai and can start immediately. QA isn&#x27;t a title on my resume; testing is part of how I build.</p></div></div></section>
+<section class="cta" aria-labelledby="cta-h"><h2 id="cta-h">Is India possible for this role?</h2><p>Based in Mumbai, available immediately for full-time remote work.</p>
+<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=QA Engineer%20at%20Perspective Unity">Email Kanishk</a><a class="btn alt" href="/resumes/Kanishk_Thakar_Resume_Perspective_Unity_QA_Engineer.pdf">Résumé (PDF)</a></div>
+<p style="margin-top:16px"><a href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a> · <a href="https://github.com/KanishkThakar">GitHub</a> · <a href="https://www.linkedin.com/in/kanishkthakar">LinkedIn</a></p></section>
+</main>
+<footer><div class="wrap">Made for Kanishk Thakar’s application with AI coding tools, as an independent job sample. Checks run on 31 Dec 2026. Not affiliated with Perspective Unity. Colours and type follow <a href="https://perspectiveunity.com/careers/qa-engineer-perspectiveunity" rel="noopener nofollow">Perspective Unity’s site</a> so it feels familiar; no logos or artwork are used.</div></footer>
+</body>
+</html>
